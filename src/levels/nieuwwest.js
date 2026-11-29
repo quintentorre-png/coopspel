@@ -8,6 +8,8 @@
 // (vallen om na een knuffel) en meeuwen die af en toe duiken (bukken!). Bewoners knuffel je ook,
 // die zeggen iets aardigs terug.
 //
+// Ladders en lantaarnpalen kun je beklimmen (omhoog/omlaag), en je kunt boven het scherm uit: de camera gaat mee.
+//
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt, D deur,
 // M de coöperatieman (gesprek eindigt het level), r Rat, z Zakenman, m Meeuw, b Bewoner.
 
@@ -20,7 +22,7 @@ export const nieuwwest = {
   veiligVanaf: 156,
   // Twee kamers: de straat en de buurtkamer. De camera blijft binnen de kamer waar je bent.
   kamers: [
-    { naam: 'straat', vanX: 0, totX: 164 },
+    { naam: 'straat', vanX: 0, totX: 164, boven: 320 }, // boven: zo ver mag de camera boven het scherm komen
     { naam: 'buurtkamer', vanX: 165, totX: 199 },
   ],
   gevel: { vanX: 150, totX: 164, vanY: 4 },
@@ -43,6 +45,15 @@ export const nieuwwest = {
     { soort: 'kraam_blauw', x: 135 },
     { soort: 'kraam_rood', x: 140 },
     { soort: 'lamp', x: 146 },
+  ],
+  // Losse ladders: x = midden in tegels, van = bovenkant, tot = onderkant (in tegels).
+  ladders: [
+    { x: 95, van: 4.15, tot: 12 },     // brandladder tegen de portiekflat, tot op het dak
+  ],
+  // Munten die hoger liggen dan de kaart (boven het scherm): x en y in tegels.
+  extraMunten: [
+    { x: 56, y: -1 },
+    { x: 120, y: -2 }, { x: 121, y: -2.5 }, { x: 122, y: -2.7 }, { x: 123, y: -2.5 }, { x: 124, y: -2 },
   ],
   kaart: [
     '#                                                                                                                                                                    ##                       ##########',
@@ -102,31 +113,15 @@ export const nieuwwest = {
   },
   // Het gesprek bij M (teksten van het Verhaal-spoor). Daarna krijg je het zwaard en is het level klaar.
   missie: [
-    { spreker: 'Jij', tekst: 'Ze zeiden dat ik me hier moest melden. Bij de man van CWB?' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Kom binnen. Je hebt de wijk vandaag gezien.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Ratten in de goot. Pakken die je wegduwen. Meeuwen die alles pikken.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Elke euro die hier verdiend wordt, vliegt de wijk uit.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Naar mensen die hier nog nooit op een bushokje hebben gewacht.' },
-    { spreker: 'Jij', tekst: 'Zo gaat het toch altijd?' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Zo gaat het al heel lang. Niet altijd. Laat me je een verhaal vertellen.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Engeland, 1844. Achtentwintig arbeiders, geen geld, geen macht.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Ze legden hun laatste muntjes bij elkaar en openden één winkeltje.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Niet van een baas. Van henzelf. Dat was het begin van de coöperatie.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Nu zijn er wereldwijd miljoenen. Banken, boerderijen, energie, huizen.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Het idee is simpel. Wie meedoet, is eigenaar.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Eén lid, één stem. Niet wie het meeste geld heeft, beslist. Iedereen beslist.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Wat je samen verdient, blijft bij de leden. En dus in de wijk.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Iedereen mag erbij. En coöps helpen elkaar, in plaats van elkaar op te eten.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Dat noemen we Community Wealth Building. De rijkdom van de buurt, in handen van de buurt.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Stroom van je eigen dak. Huizen die niet te koop staan. Eten van om de hoek.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Het gaat goed met de coöps in deze stad. Te goed, voor sommigen.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'In Zuidoost kopen ze de energiecoöps op. Fossiel & Co wil de zon weer uitzetten.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Zij hebben geld. Wij hebben elkaar. En dat is sterker, als we het slim spelen.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Daarom krijg je dit. Het coöperatiezwaard.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Het is niet van mij en niet van jou. Het is van iedereen die meedoet.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Wie het alleen voor zichzelf gebruikt, merkt dat het zwaar wordt.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Ga naar Zuidoost. Daar wacht iemand op je die alles weet van de zon.' },
-    { spreker: 'Jij', tekst: 'Een zwaard van iedereen. Dan moet ik er maar goed op passen.' },
-    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Niet oppassen. Gebruiken. Samen.' },
+    { spreker: 'Jij', tekst: 'Ze zeiden dat ik me hier moest melden?' },
+    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Goed dat je er bent.' },
+    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Het gaat goed met de coöps in deze stad. Maar sommigen willen dat tegenhouden.' },
+    { spreker: 'Jij', tekst: 'Coöps? Wat is dat eigenlijk?' },
+    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Mensen die het zelf regelen. Samen eigenaar, samen beslissen.' },
+    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Samen goedkoper eten inkopen. Zelf stroom opwekken. Samen een huis bouwen.' },
+    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'En wat het oplevert, blijft gewoon in de wijk.' },
+    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'In Zuidoost kopen ze nu de energiecoöps op. Daar moet jij heen.' },
+    { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Neem dit mee. Het coöperatiezwaard. Het is van iedereen die meedoet.' },
+    { spreker: 'Jij', tekst: 'Komt goed. Samen.' },
   ],
 };

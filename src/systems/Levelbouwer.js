@@ -115,6 +115,11 @@ export function bouwLevel(scene, level) {
     });
   });
 
+  // Munten die hoger liggen dan de kaart (boven het scherm).
+  (level.extraMunten || []).forEach((m) => {
+    uit.munten.create(m.x * TEGEL + TEGEL / 2, m.y * TEGEL + TEGEL / 2, 'munt');
+  });
+
   // Vijanden die los in het level staan (x in tegels, op de vloer van rij 12).
   (level.vijanden || []).forEach((v) => {
     uit.vijandPlekken.push({ naam: v.naam, x: v.x * TEGEL + TEGEL / 2, y: (v.vloer ?? hoogte - 2) * TEGEL });

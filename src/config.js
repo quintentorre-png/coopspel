@@ -7,10 +7,11 @@ export const TEGEL = 16;
 // Held: tekenvlak 64x64 (zoals de sprite), raakvlak kleiner. Figuur is ongeveer 48 hoog.
 export const HELD = {
   VLAK: 64,
-  RAAK_B: 20,
-  RAAK_H: 46,        // held A is groot en breed (figuur ~61 hoog)
-  RAAK_BUK: 30,      // raakvlak als je bukt (een duikende meeuw scheert erover)
-  KNUFFEL_MS: 650,   // zo lang duurt een knuffel
+  RAAK_B: 18,
+  RAAK_H: 41,        // held A op 0,9x (figuur ~55 hoog)
+  RAAK_BUK: 27,      // raakvlak als je bukt (een duikende meeuw scheert erover)
+  KNUFFEL_MS: 650,
+  KLIM: 95,          // zo snel klim je op een ladder of paal   // zo lang duurt een knuffel
   LOOP: 150,         // pixels per seconde (Q, ronde 5: 1,15 x zo snel als 130)
   VERSNELLING: 1800, // hoe snel je op snelheid bent
   REMMEN: 2400,      // hoe snel je stilstaat

@@ -18,13 +18,13 @@ const LIJST = [
 
   // Opening, Nieuw-West (Q, ronde 3): alleen ratten, zakenmensen en meeuwen, plus bewoners om te knuffelen.
   // knuffel: 'ko' = valt om na een knuffel, 'blij' = vindt het fijn en zegt iets.
-  { naam: 'Rat', level: 'Nieuw-West', b: 29, h: 13, kleur: 0x6a6a6a, levens: 1, knuffel: 'ko',
+  { naam: 'Rat', level: 'Nieuw-West', b: 26, h: 12, kleur: 0x6a6a6a, levens: 1, knuffel: 'ko',
     gedrag: [lopen({ snelheid: 48 })] },
-  { naam: 'Zakenman', level: 'Nieuw-West', b: 18, h: 41, kleur: 0x8c8c8c, levens: 2, schade: 0, knuffel: 'ko',
+  { naam: 'Zakenman', level: 'Nieuw-West', b: 16, h: 37, kleur: 0x8c8c8c, levens: 2, schade: 0, knuffel: 'ko',
     vervanger: 'vijand_Maatpakje', gedrag: [achtervolgen({ snelheid: 34, bereik: 150 }), duwen()] },
-  { naam: 'Meeuw', level: 'Nieuw-West', b: 22, h: 13, kleur: 0xf0f0f0, levens: 1, knuffel: 'ko',
+  { naam: 'Meeuw', level: 'Nieuw-West', b: 20, h: 12, kleur: 0xf0f0f0, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, hoogte: 92, gedrag: [meeuwDuik()] },
-  { naam: 'Bewoner', level: 'Nieuw-West', b: 18, h: 41, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
+  { naam: 'Bewoner', level: 'Nieuw-West', b: 16, h: 37, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
     vriendelijk: true, pogoBaar: false, art: ['bewoner_1', 'bewoner_2', 'bewoner_3'],
     vervanger: ['persoon_1', 'persoon_2'], gedrag: [lopen({ snelheid: 16 })] },
   { naam: 'Folderjongen', level: 'Nieuw-West', b: 18, h: 38, kleur: 0xa8a8a8, levens: 1,
