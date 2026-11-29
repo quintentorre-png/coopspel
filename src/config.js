@@ -9,11 +9,26 @@ export const HELD = {
   VLAK: 48,
   RAAK_B: 14,
   RAAK_H: 28,
-  LOOP: 95,          // pixels per seconde
-  VERSNELLING: 900,
-  REMMEN: 1100,
-  SPRONG: 300,       // beginsnelheid omhoog
+  LOOP: 120,         // pixels per seconde
+  VERSNELLING: 1800, // hoe snel je op snelheid bent
+  REMMEN: 2400,      // hoe snel je stilstaat
+  LUCHT_STUUR: 0.85, // hoeveel je in de lucht kunt bijsturen (1 = net zoveel als op de grond)
+  SPRONG: 340,       // beginsnelheid omhoog
   SPRONG_AFKAP: 0.45, // knop los = sprong korter
+  ZWEEF_TOP: 0.5,    // bovenin de sprong even zweven (lagere zwaartekracht als je vasthoudt)
+  VAL_EXTRA: 0.45,   // naar beneden valt hij sneller dan hij omhoog gaat
+
+  // Extra bewegingen. Aan of uit te zetten in de testomgeving.
+  KAN_RENNEN: true,
+  RENNEN_NA_MS: 450, // zo lang in één richting lopen, dan ga je rennen
+  RENNEN_FACTOR: 1.6,
+  KAN_DUBBELSPRONG: true,
+  DUBBEL_KRACHT: 0.85,
+  KAN_DASH: true,
+  DASH_SNELHEID: 320,
+  DASH_MS: 150,
+  KAN_MUURSPRONG: true,
+  MUUR_GLIJ: 70,     // zo snel glij je langs een muur naar beneden
   COYOTE_MS: 90,     // nog springen net na de rand
   BUFFER_MS: 110,    // sprongknop iets te vroeg mag
   POGO_STUIT: 270,   // terugstuiteren op vijand of blok

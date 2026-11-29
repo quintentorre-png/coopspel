@@ -3,8 +3,22 @@
 import { HELD, WERELD, STANDAARD, TEGEL } from '../config.js';
 import { SOORTEN_PER_LEVEL } from '../objects/vijanden/soorten.js';
 
+// Extra bewegingen: aan/uit.
+const SCHAKELAARS = [
+  { sleutel: 'KAN_RENNEN', naam: 'Rennen (blijf even één kant op lopen)' },
+  { sleutel: 'KAN_DUBBELSPRONG', naam: 'Dubbelsprong (spring nog eens in de lucht)' },
+  { sleutel: 'KAN_DASH', naam: 'Dash (C of shift, telefoon: D)' },
+  { sleutel: 'KAN_MUURSPRONG', naam: 'Muursprong (tegen muur duwen en springen)' },
+];
+
 const SCHUIFJES = [
   { groep: HELD, sleutel: 'LOOP', naam: 'Loopsnelheid', min: 40, max: 220, stap: 5 },
+  { groep: HELD, sleutel: 'RENNEN_FACTOR', naam: 'Rennen: zoveel keer sneller', min: 1, max: 2.5, stap: 0.1 },
+  { groep: HELD, sleutel: 'LUCHT_STUUR', naam: 'Bijsturen in de lucht', min: 0.2, max: 1.5, stap: 0.05 },
+  { groep: HELD, sleutel: 'ZWEEF_TOP', naam: 'Zweven bovenin de sprong', min: 0, max: 0.9, stap: 0.05 },
+  { groep: HELD, sleutel: 'VAL_EXTRA', naam: 'Sneller vallen', min: 0, max: 1.5, stap: 0.05 },
+  { groep: HELD, sleutel: 'DUBBEL_KRACHT', naam: 'Kracht dubbelsprong', min: 0.4, max: 1.2, stap: 0.05 },
+  { groep: HELD, sleutel: 'DASH_SNELHEID', naam: 'Dash-snelheid', min: 150, max: 600, stap: 10 },
   { groep: HELD, sleutel: 'VERSNELLING', naam: 'Optrekken', min: 200, max: 4000, stap: 50 },
   { groep: HELD, sleutel: 'REMMEN', naam: 'Afremmen', min: 200, max: 4000, stap: 50 },
   { groep: HELD, sleutel: 'SPRONG', naam: 'Sprongkracht', min: 150, max: 500, stap: 5 },
@@ -17,7 +31,8 @@ const SCHUIFJES = [
   { groep: HELD, sleutel: 'SLAG_PAUZE_MS', naam: 'Tijd tussen slagen (ms)', min: 100, max: 800, stap: 10 },
 ];
 
-const OPSLAG = 'coopspel-testwaarden';
+// Nieuwe naam als de standaardwaarden veranderen, zodat oude bewaarde waarden niet blijven hangen.
+const OPSLAG = 'coopspel-testwaarden-v2';
 
 function laad() {
   try {
@@ -71,7 +86,7 @@ function maakVijandDeel(spel) {
   };
   knop('zet neer', (l) => l.zetVijandNeer(keuze.value, l.held.x + l.held.kijkt * 90, l.held.body.bottom));
   knop('alle weg', (l) => l.vijanden.allesWeg());
-  knop('naar arena', (l) => { l.held.setPosition(l.lvl.breedte - 40 * TEGEL, l.held.y - 40); l.held.setVelocity(0, 0); });
+  knop('naar arena', (l) => { l.held.setPosition(l.lvl.arenaX, l.held.y - 40); l.held.setVelocity(0, 0); });
   deel.append(keuze, rij);
   return deel;
 }
@@ -97,6 +112,15 @@ export function maakTestpaneel(spel) {
   const teken = () => {
     paneel.innerHTML = `<b>Testomgeving</b>
       <div class="info">Springhoogte nu: <span id="tp-hoogte">${springhoogte()}</span> tegels</div>`;
+    SCHAKELAARS.forEach((s) => {
+      const label = document.createElement('label');
+      const vink = document.createElement('input');
+      vink.type = 'checkbox';
+      vink.checked = !!HELD[s.sleutel];
+      vink.onchange = () => { HELD[s.sleutel] = vink.checked; bewaar(); vink.blur(); };
+      label.append(vink, ' ' + s.naam);
+      paneel.append(label);
+    });
     SCHUIFJES.forEach((s) => {
       const label = document.createElement('label');
       const waarde = document.createElement('span');
@@ -131,7 +155,8 @@ export function maakTestpaneel(spel) {
       teken();
     });
     maakKnop('kopieer waarden', () => {
-      const tekst = SCHUIFJES.map((s) => `${s.naam}: ${s.groep[s.sleutel]}`).join('\n');
+      const tekst = [...SCHAKELAARS.map((s) => `${s.naam}: ${HELD[s.sleutel] ? 'aan' : 'uit'}`),
+        ...SCHUIFJES.map((s) => `${s.naam}: ${s.groep[s.sleutel]}`)].join('\n');
       const klaar = () => { rij.lastChild.textContent = 'gekopieerd!'; };
       if (navigator.clipboard) navigator.clipboard.writeText(tekst).then(klaar, () => window.prompt('Kopieer dit:', tekst));
       else window.prompt('Kopieer dit:', tekst);

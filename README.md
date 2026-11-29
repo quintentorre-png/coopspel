@@ -12,6 +12,10 @@ Alles is nu nog grijs. Zo testen we eerst of het lopen, springen en slaan goed v
 | Lopen | pijltjes of A/D | `<` en `>` |
 | Springen (langer vasthouden = hoger) | spatie, pijl omhoog, W, Z of K | `A` |
 | Slaan | X of J | `X` |
+| Dash | C, L of shift | `D` |
+| Dubbelsprong | nog eens springen in de lucht | nog eens `A` |
+| Muursprong | in de lucht tegen een muur duwen en springen | idem |
+| Rennen | blijf even één kant op lopen | idem |
 | Stuiteren: in de lucht omlaag houden en op een vijand of blok landen | pijl omlaag of S | `v` |
 | Praten (bij iemand met een wolkje) | pijl omhoog, W of X | `X` |
 | Uitleg besturing aan/uit | H | `?` linksboven |
@@ -21,7 +25,8 @@ Alles is nu nog grijs. Zo testen we eerst of het lopen, springen en slaan goed v
 Open https://quintentorre-png.github.io/coopspel/?test
 
 Een rommelig grijs veld met alles naast elkaar: muurtjes van 1 tot 5 tegels hoog, gaten van 2 tot 6 tegels breed, vijanden, breekbare blokken, stuiteren boven een put en iemand om mee te praten. Je kunt niet doodgaan.
-Bovenin zit de knop **waarden**. Daarmee pas je live aan hoe snel de held loopt, hoe hoog hij springt, hoe zwaar hij valt enzovoort. Je browser onthoudt je instellingen. Met **kopieer waarden** kopieer je ze, zodat ze in het echte spel gezet kunnen worden.
+Na de arena komt de **vijandenstraat**: elke vijandsoort in een eigen hokje.
+Bovenin zit de knop **waarden**. Daar zet je ook rennen, dubbelsprong, dash en muursprong aan of uit. Daarmee pas je live aan hoe snel de held loopt, hoe hoog hij springt, hoe zwaar hij valt enzovoort. Je browser onthoudt je instellingen. Met **kopieer waarden** kopieer je ze, zodat ze in het echte spel gezet kunnen worden.
 Nieuwe vijanden en vaardigheden komen eerst hier, en pas in een level als ze goed voelen.
 
 Onder **waarden** staat ook **Vijanden**: kies een soort (per level gegroepeerd) en druk op **zet neer**; hij verschijnt vlak voor de held. **naar arena** brengt je naar een vlak stuk aan het eind, **alle weg** haalt ze weg.

@@ -1,6 +1,7 @@
-// De speler. Besturing in de geest van Shovel Knight:
-// strak lopen, sprong die korter wordt als je de knop loslaat,
-// slaan naar voren, en in de lucht omlaag drukken om op dingen te stuiteren.
+// De speler. Strakke platformbesturing:
+// snel optrekken en stoppen, sprong die korter wordt als je de knop loslaat,
+// even zweven bovenin, sneller vallen, slaan naar voren en stuiteren (omlaag in de lucht).
+// Extra's (aan/uit in config.js of de testomgeving): rennen, dubbelsprong, dash, muursprong.
 import { HELD, WERELD } from '../config.js';
 
 export class Held extends Phaser.Physics.Arcade.Sprite {
@@ -24,7 +25,12 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.terugslag = 0;
     this.pogo = false;
     this.snelheidsFactor = 1; // lager op bijvoorbeeld vers asfalt
-    this.stuiterGeteld = false;
+    this.renTijd = 0;         // hoe lang al in dezelfde richting
+    this.luchtSprongen = 0;   // dubbelsprong over
+    this.dashTijd = 0;
+    this.dashKlaar = true;    // één dash per sprong
+    this.muurKant = 0;        // -1 of 1 als je langs een muur glijdt
+    this.muurSlot = 0;        // na een muursprong even geen stuur
 
     // Zichtbare slag en het vlak waarmee je raakt.
     this.slagBeeld = scene.add.image(0, 0, 'slag').setVisible(false).setDepth(11);
@@ -35,47 +41,119 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   get opGrond() { return this.body.blocked.down || this.body.touching.down; }
   get slaat() { return this.slagTijd > 0; }
 
+  get rent() { return HELD.KAN_RENNEN && this.renTijd >= HELD.RENNEN_NA_MS; }
+
   bijwerken(b, dt) {
     const ms = dt * 1000;
+    const g = WERELD.ZWAARTEKRACHT;
     this.body.setMaxVelocityY(WERELD.MAX_VAL);
-    this.coyote = this.opGrond ? HELD.COYOTE_MS : Math.max(0, this.coyote - ms);
+    const grond = this.opGrond;
+    this.coyote = grond ? HELD.COYOTE_MS : Math.max(0, this.coyote - ms);
     this.buffer = b.net('spring') ? HELD.BUFFER_MS : Math.max(0, this.buffer - ms);
     this.slagTijd = Math.max(0, this.slagTijd - ms);
     this.slagPauze = Math.max(0, this.slagPauze - ms);
     this.onkwetsbaar = Math.max(0, this.onkwetsbaar - ms);
     this.terugslag = Math.max(0, this.terugslag - ms);
+    this.muurSlot = Math.max(0, this.muurSlot - ms);
+    if (grond) {
+      this.luchtSprongen = HELD.KAN_DUBBELSPRONG ? 1 : 0;
+      this.dashKlaar = true;
+    }
 
-    // Lopen (niet tijdens terugslag na een klap).
-    if (this.terugslag <= 0) {
-      const richting = (b.vast('rechts') ? 1 : 0) - (b.vast('links') ? 1 : 0);
+    const richting = (b.vast('rechts') ? 1 : 0) - (b.vast('links') ? 1 : 0);
+
+    // Dash: kort en snel vooruit, zonder zwaartekracht.
+    if (HELD.KAN_DASH && b.net('dash') && this.dashKlaar && this.dashTijd <= 0) {
+      this.dashTijd = HELD.DASH_MS;
+      this.dashKlaar = false;
+      if (richting !== 0) this.kijkt = richting;
+    }
+    if (this.dashTijd > 0) {
+      this.dashTijd -= ms;
+      this.body.setAllowGravity(false);
+      this.setVelocity(this.kijkt * HELD.DASH_SNELHEID, 0);
+      if (this.dashTijd <= 0) this.body.setAllowGravity(true);
+      this.naloop();
+      return;
+    }
+
+    // Rennen: lang genoeg dezelfde kant op lopen.
+    if (richting !== 0 && richting === this.renRichting && (grond || this.renTijd > 0)) this.renTijd += ms;
+    else if (grond || richting !== this.renRichting) this.renTijd = 0;
+    this.renRichting = richting;
+
+    // Lopen (niet tijdens terugslag na een klap of vlak na een muursprong).
+    if (this.terugslag <= 0 && this.muurSlot <= 0) {
       const vx = this.body.velocity.x;
+      const stuur = grond ? 1 : HELD.LUCHT_STUUR;
       if (richting !== 0) {
         if (!this.slaat) this.kijkt = richting;
-        const doel = richting * HELD.LOOP * this.snelheidsFactor;
-        const stap = HELD.VERSNELLING * dt * (Math.sign(doel) !== Math.sign(vx) ? 2 : 1);
+        const snel = this.rent ? HELD.RENNEN_FACTOR : 1;
+        const doel = richting * HELD.LOOP * snel * this.snelheidsFactor;
+        const stap = HELD.VERSNELLING * stuur * dt * (Math.sign(doel) !== Math.sign(vx) ? 2 : 1);
         this.setVelocityX(Phaser.Math.Clamp(doel, vx - stap, vx + stap));
       } else {
-        const stap = HELD.REMMEN * dt;
+        const stap = HELD.REMMEN * stuur * dt;
         this.setVelocityX(Math.abs(vx) <= stap ? 0 : vx - Math.sign(vx) * stap);
       }
     }
 
-    // Springen, met een beetje speling aan de rand en bij te vroeg drukken.
-    if (this.buffer > 0 && this.coyote > 0) {
-      this.setVelocityY(-HELD.SPRONG);
-      this.buffer = 0;
-      this.coyote = 0;
+    // Muur: in de lucht tegen een muur aan duwen = langzaam naar beneden glijden.
+    this.muurKant = 0;
+    if (HELD.KAN_MUURSPRONG && !grond) {
+      if (this.body.blocked.left && richting < 0) this.muurKant = -1;
+      if (this.body.blocked.right && richting > 0) this.muurKant = 1;
+      if (this.muurKant !== 0 && this.body.velocity.y > HELD.MUUR_GLIJ) this.setVelocityY(HELD.MUUR_GLIJ);
+    }
+
+    // Springen: gewone sprong, muursprong of dubbelsprong.
+    if (this.buffer > 0) {
+      if (this.coyote > 0) {
+        this.setVelocityY(-HELD.SPRONG);
+        this.coyote = 0;
+        this.buffer = 0;
+      } else if (this.muurKant !== 0) {
+        this.setVelocity(-this.muurKant * HELD.LOOP * 1.3, -HELD.SPRONG * 0.95);
+        this.kijkt = -this.muurKant;
+        this.muurSlot = 160;
+        this.buffer = 0;
+      } else if (this.luchtSprongen > 0) {
+        this.setVelocityY(-HELD.SPRONG * HELD.DUBBEL_KRACHT);
+        this.luchtSprongen -= 1;
+        this.buffer = 0;
+        this.dubbelWolkje();
+      }
     }
     if (b.los('spring') && this.body.velocity.y < 0) {
       this.setVelocityY(this.body.velocity.y * HELD.SPRONG_AFKAP);
     }
 
-    // In de lucht omlaag houden = stuiterhouding.
-    this.pogo = !this.opGrond && b.vast('omlaag') && !this.slaat;
+    // Zwaartekracht bijsturen: bovenin zweven als je vasthoudt, sneller vallen.
+    const vy = this.body.velocity.y;
+    let extra = 0;
+    if (vy > 0) extra = g * HELD.VAL_EXTRA;
+    else if (Math.abs(vy) < 60 && b.vast('spring')) extra = -g * HELD.ZWEEF_TOP;
+    this.body.setGravityY(extra);
 
+    // In de lucht omlaag houden = stuiterhouding.
+    this.pogo = !grond && b.vast('omlaag') && !this.slaat;
+    this.naloop();
+  }
+
+  naloop() {
     this.setFlipX(this.kijkt < 0);
     this.setAlpha(this.onkwetsbaar > 0 && Math.floor(this.onkwetsbaar / 80) % 2 ? 0.3 : 1);
+    // Rennen en dashen zie je aan een lichte veeg achter de held.
+    if ((this.rent && this.opGrond && Math.abs(this.body.velocity.x) > HELD.LOOP) || this.dashTijd > 0) {
+      const veeg = this.scene.add.rectangle(this.x - this.kijkt * 8, this.body.bottom - 14, 6, 20, 0xffffff, 0.3).setDepth(9);
+      this.scene.tweens.add({ targets: veeg, alpha: 0, duration: 160, onComplete: () => veeg.destroy() });
+    }
     this.werkVlakkenBij();
+  }
+
+  dubbelWolkje() {
+    const w = this.scene.add.rectangle(this.x, this.body.bottom + 2, 16, 3, 0xffffff, 0.7).setDepth(9);
+    this.scene.tweens.add({ targets: w, scaleX: 2, alpha: 0, duration: 220, onComplete: () => w.destroy() });
   }
 
   probeerSlag() {
@@ -89,6 +167,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   stuiter() {
     this.setVelocityY(-HELD.POGO_STUIT);
     this.coyote = 0;
+    this.dashKlaar = true; // na een stuiter mag je weer dashen
   }
 
   raak(vanX) {
