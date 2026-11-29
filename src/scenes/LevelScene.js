@@ -114,7 +114,10 @@ export class LevelScene extends Phaser.Scene {
     }
 
     // Praten gaat voor springen en slaan: bij iemand met een wolkje praat je.
-    const persoon = this.lvl.personen.find((p) => p.dichtbij(held) && held.opGrond);
+    // Na een gesprek eerst 3 seconden niet opnieuw beginnen (anders start de laatste klik hem weer).
+    this.gesprekPauze = Math.max(0, (this.gesprekPauze || 0) - deltaMs);
+    const persoon = this.gesprekPauze > 0 ? null
+      : this.lvl.personen.find((p) => p.dichtbij(held) && held.opGrond);
     this.lvl.personen.forEach((p) => p.toonWolkje(p === persoon));
     if (persoon && doe) {
       this.checkpoint = { x: persoon.x, y: persoon.y };
@@ -126,6 +129,12 @@ export class LevelScene extends Phaser.Scene {
     this.lvl.personen.forEach((p) => p.setFlipX(held.x < p.x));
 
     held.bijwerken(b, dt);
+    // Omhoog (springen, klimmen of pijl omhoog vasthouden): de camera kijkt verder naar boven,
+    // zodat je ziet waar je heen gaat.
+    const cam = this.cameras.main;
+    const kijkOp = b.vast('omhoog') || held.body.velocity.y < -40 || held.klimt;
+    const doel = kijkOp ? 70 : 24;
+    cam.followOffset.y += (doel - cam.followOffset.y) * Math.min(1, dt * (kijkOp ? 4 : 2));
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
     this.vijanden.bijwerken(dt);
 
@@ -232,6 +241,7 @@ export class LevelScene extends Phaser.Scene {
     this.lvl.personen.forEach((p) => p.toonWolkje(false));
     this.hud.dialoog.open(gesprek, () => {
       this.inGesprek = false;
+      this.gesprekPauze = 3000;
       this.physics.resume();
       if (eindigtLevel && this.levelData.zwaardNaGesprek) this.krijgZwaard();
       else if (eindigtLevel) this.levelKlaar('Missie gekregen!');
@@ -285,14 +295,26 @@ export class LevelScene extends Phaser.Scene {
 
   // Een wolkje met tekst boven iemands hoofd.
   zegIets(wie, tekst) {
+    // Alleen als je de spreker ook echt ziet: geen tekstballonnetjes uit het niets.
+    const zicht = this.cameras.main.worldView;
+    if (!wie || !wie.active || !wie.visible || !wie.body) return;
+    if (wie.x < zicht.x + 4 || wie.x > zicht.right - 4 || wie.body.bottom < zicht.y || wie.body.top > zicht.bottom) return;
     if (wie.zegt) wie.zegt.destroy();
     const t = this.add.text(wie.x, wie.body.top - 6, tekst, {
       fontFamily: 'monospace', fontSize: '8px', color: '#111111', backgroundColor: '#ffffff',
       padding: { x: 3, y: 2 }, wordWrap: { width: 130 }, align: 'center',
     }).setOrigin(0.5, 1).setDepth(40);
-    // Binnen beeld houden.
-    const zicht = this.cameras.main.worldView;
-    t.x = Phaser.Math.Clamp(t.x, zicht.x + t.width / 2 + 2, zicht.right - t.width / 2 - 2);
+    // Het ballonnetje blijft bij de spreker (en binnen beeld).
+    const volg = () => {
+      if (!t.active) return;
+      if (!wie.active || !wie.body) { t.destroy(); return; }
+      const z = this.cameras.main.worldView;
+      t.x = Phaser.Math.Clamp(wie.x, z.x + t.width / 2 + 2, z.right - t.width / 2 - 2);
+      t.y = wie.body.top - 6;
+    };
+    volg();
+    this.events.on('update', volg);
+    t.once('destroy', () => this.events.off('update', volg));
     wie.zegt = t;
     this.tweens.add({ targets: t, alpha: 0, delay: 2300, duration: 300, onComplete: () => t.destroy() });
   }
