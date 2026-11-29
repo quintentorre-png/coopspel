@@ -1,6 +1,5 @@
 // Leest een level uit tekst (zie src/levels/) en zet alles in de scène.
 import { TEGEL } from '../config.js';
-import { Vijand } from '../objects/Vijand.js';
 import { Persoon } from '../objects/Persoon.js';
 
 export function bouwLevel(scene, level) {
@@ -27,6 +26,7 @@ export function bouwLevel(scene, level) {
     blokken: scene.physics.add.staticGroup(),
     munten: scene.physics.add.group({ allowGravity: false, immovable: true }),
     vijanden: [],
+    vijandPlekken: [],   // de scène zet ze neer zodra de held er is
     personen: [],
     vlag: null,
     oneindigLeven: !!level.oneindigLeven,
@@ -41,7 +41,7 @@ export function bouwLevel(scene, level) {
         case 'P': uit.start = { x, y: onder }; break;
         case 'B': uit.blokken.create(x, ty * TEGEL + TEGEL / 2, 'breekbaar'); break;
         case 'o': uit.munten.create(x, ty * TEGEL + TEGEL / 2, 'munt'); break;
-        case 'E': uit.vijanden.push(new Vijand(scene, x, onder, laag)); break;
+        case 'E': uit.vijandPlekken.push({ naam: 'Loper', x, y: onder }); break;
         case 'N': {
           const gesprek = level.gesprekken[gesprekNr % level.gesprekken.length];
           gesprekNr += 1;

@@ -24,12 +24,22 @@ Een rommelig grijs veld met alles naast elkaar: muurtjes van 1 tot 5 tegels hoog
 Bovenin zit de knop **waarden**. Daarmee pas je live aan hoe snel de held loopt, hoe hoog hij springt, hoe zwaar hij valt enzovoort. Je browser onthoudt je instellingen. Met **kopieer waarden** kopieer je ze, zodat ze in het echte spel gezet kunnen worden.
 Nieuwe vijanden en vaardigheden komen eerst hier, en pas in een level als ze goed voelen.
 
+Onder **waarden** staat ook **Vijanden**: kies een soort (per level gegroepeerd) en druk op **zet neer**; hij verschijnt vlak voor de held. **naar arena** brengt je naar een vlak stuk aan het eind, **alle weg** haalt ze weg.
+
+### Vijanden bouwen
+Elke vijand is een lijstje bouwstenen uit `src/objects/vijanden/gedrag/`:
+- `beweging.js` lopen, achtervolgen, afstand houden, golven, zweven naar de held, rollen, hoppen, rails, zigzag, slingeren, bewaken, stormen, boven je hangen, duiken
+- `aanval.js` gooien in een boog, boemerang, sproeien, uit de grond komen, paal boren
+- `extra.js` munten stelen, schild, splitsen, donker maken, spook, duwen, asfaltspoor, wegslaanbaar
+
+Een nieuwe soort is één regel in `src/objects/vijanden/soorten.js`.
+
 ## Bestanden
 - `index.html` laadt Phaser en `src/main.js`. Verder niets.
 - `src/config.js` alle maten op één plek: 400x224, tegels van 16, held 48x48, sprongkracht, snelheden.
 - `src/scenes/` BootScene (maakt de grijze plaatjes), LevelScene (het spel), HudScene (levens, munten, dialoog, knoppen).
-- `src/objects/` Held, Vijand, Persoon.
-- `src/systems/` Besturing (toetsen en aanraken samen), Levelbouwer (leest een level uit tekst), Parallax (achtergrondlagen).
+- `src/objects/` Held, Persoon, en `vijanden/` (basis, projectielen, bouwstenen, soorten).
+- `src/systems/` Besturing (toetsen en aanraken samen), Levelbouwer (leest een level uit tekst), Parallax (achtergrondlagen), Vijandbeheer (vijanden en projectielen bijhouden).
 - `src/ui/` Dialoog (paneel met hoofd van 64x64), Aanraakknoppen.
 - `src/ui/Testpaneel.js` de schuifjes van de testomgeving.
 - `src/levels/` levels als tekst (`speeltuin.js` is de testomgeving). Elk teken is één tegel. Uitleg staat bovenin het bestand.

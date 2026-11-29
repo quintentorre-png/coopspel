@@ -23,6 +23,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.onkwetsbaar = 0;
     this.terugslag = 0;
     this.pogo = false;
+    this.snelheidsFactor = 1; // lager op bijvoorbeeld vers asfalt
     this.stuiterGeteld = false;
 
     // Zichtbare slag en het vlak waarmee je raakt.
@@ -50,7 +51,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       const vx = this.body.velocity.x;
       if (richting !== 0) {
         if (!this.slaat) this.kijkt = richting;
-        const doel = richting * HELD.LOOP;
+        const doel = richting * HELD.LOOP * this.snelheidsFactor;
         const stap = HELD.VERSNELLING * dt * (Math.sign(doel) !== Math.sign(vx) ? 2 : 1);
         this.setVelocityX(Phaser.Math.Clamp(doel, vx - stap, vx + stap));
       } else {
