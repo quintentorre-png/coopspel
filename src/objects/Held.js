@@ -38,8 +38,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
     // Zichtbare slag en het vlak waarmee je raakt.
     this.slagBeeld = scene.add.sprite(0, 0, 'slag').setVisible(false).setDepth(11);
-    this.slagVlak = new Phaser.Geom.Rectangle(0, 0, 28, 16);
-    this.pogoVlak = new Phaser.Geom.Rectangle(0, 0, HELD.RAAK_B, 8);
+    this.slagVlak = new Phaser.Geom.Rectangle(0, 0, 42, 24);   // 1,5x zo groot als eerst (Q)
+    // Stuitervlak onder de voeten: 2x zo breed als de held en flink diep (Q: makkelijker raken).
+    this.pogoVlak = new Phaser.Geom.Rectangle(0, 0, HELD.RAAK_B * 2, 20);
   }
 
   get opGrond() { return this.body.blocked.down || this.body.touching.down; }
@@ -128,6 +129,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.luchtSprongen -= 1;
         this.buffer = 0;
         this.dubbelWolkje();
+        // De sprong-animatie opnieuw vanaf het begin, zodat je ziet dat je nog eens afzet.
+        if (this.scene.anims.exists('held_springen')) this.play('held_springen');
       }
     }
     // Knop los = korter springen. Niet bij de dubbelsprong: die gaat altijd helemaal door,
@@ -227,14 +230,14 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const body = this.body;
     if (this.slaat) {
       const x = this.kijkt > 0 ? body.right : body.left - this.slagVlak.width;
-      this.slagVlak.setPosition(x, body.top + HELD.RAAK_H * 0.25);
+      this.slagVlak.setPosition(x, body.top + HELD.RAAK_H * 0.15);
       this.slagBeeld.setPosition(this.slagVlak.centerX, this.slagVlak.centerY)
-        .setAngle(0).setScale(1).setFlipX(this.kijkt < 0).setVisible(true);
+        .setAngle(0).setScale(1.5).setFlipX(this.kijkt < 0).setVisible(true);
     } else if (this.pogo) {
-      this.slagBeeld.setPosition(this.x, body.bottom + 4).setAngle(90).setScale(0.5, 1).setFlipX(false).setVisible(true);
+      this.slagBeeld.setPosition(this.x, body.bottom + 6).setAngle(90).setScale(1, 2.2).setFlipX(false).setVisible(true);
     } else {
       this.slagBeeld.setVisible(false);
     }
-    this.pogoVlak.setPosition(body.left, body.bottom - 2);
+    this.pogoVlak.setPosition(body.center.x - this.pogoVlak.width / 2, body.bottom - 4);
   }
 }

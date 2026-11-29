@@ -20,7 +20,9 @@ const spel = new Phaser.Game({
   input: { activePointers: 4 },
   physics: {
     default: 'arcade',
-    arcade: { gravity: { y: WERELD.ZWAARTEKRACHT }, debug: false },
+    // fixedStep uit: de natuurkunde loopt mee met elk beeld. Met vaste stappen van 1/60 s
+    // hapert het op schermen van 90 of 120 Hz (veel telefoons en laptops).
+    arcade: { gravity: { y: WERELD.ZWAARTEKRACHT }, debug: false, fixedStep: false },
   },
   scene: [BootScene, LevelScene, HudScene],
 });
