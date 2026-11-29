@@ -3,7 +3,9 @@ import { TEGEL } from '../config.js';
 import { Persoon } from '../objects/Persoon.js';
 
 // Letters in de kaart die een vijandsoort neerzetten.
-const VIJAND_LETTERS = { E: 'Loper', p: 'Maatpakje', j: 'Folderjongen', k: 'Opkoopbrief' };
+const VIJAND_LETTERS = {
+  E: 'Loper', p: 'Maatpakje', j: 'Folderjongen', k: 'Opkoopbrief', r: 'Rat', z: 'Zakenman', m: 'Meeuw', b: 'Bewoner',
+};
 
 const TEGELSOORTEN = { straat: 1, platform: 3, school: 5, vloer: 7 };
 
