@@ -1,0 +1,38 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#spel {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+
+#spel canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Rechtop gehouden telefoon: vraag om te draaien */
+#draai {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000;
+  color: #ddd;
+  font: 18px/1.4 monospace;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+  #draai { display: flex; }
+}

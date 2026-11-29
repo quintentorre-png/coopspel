@@ -1,0 +1,55 @@
+// Speeltuin: de testomgeving. Open de speellink met ?test erachter.
+// Alles naast elkaar om bewegingen en nieuwe onderdelen uit te proberen.
+// Tekens: zie testlevel.js. 'bordjes' zijn tekstjes in het level (x en y in tegels).
+
+export const speeltuin = {
+  naam: 'Speeltuin',
+  oneindigLeven: true,
+  kaart: [
+    '#                                                                                                                  #',
+    '#                                                                                                                  #',
+    '#                                                                                                                  #',
+    '#                                                                                                                  #',
+    '#                                                                                                                  #',
+    '#                                                                                                                  #',
+    '#                                                                                                                  #',
+    '#                      ##                                                                                          #',
+    '#                  ##                                                                                              #',
+    '#               #                                                                  BB   B   B   B                  #',
+    '#           #   #                                                 #             #  BB                              #',
+    '#  P    #   #   #                                                 #   E   E  E  #  BB                N             #',
+    '##############################  ###   ###    ###     ###      #########################           ##################',
+    '##############################  ###   ###    ###     ###      #########################           ##################',
+  ],
+  bordjes: [
+    { x: 8.5, y: 10.8, tekst: '1' },
+    { x: 12.5, y: 9.8, tekst: '2' },
+    { x: 16.5, y: 8.8, tekst: '3' },
+    { x: 20, y: 7.8, tekst: '4' },
+    { x: 24, y: 6.8, tekst: '5' },
+    { x: 1.5, y: 11.75, tekst: '1-' },
+    { x: 1.5, y: 10.75, tekst: '2-' },
+    { x: 1.5, y: 9.75, tekst: '3-' },
+    { x: 1.5, y: 8.75, tekst: '4-' },
+    { x: 1.5, y: 7.75, tekst: '5-' },
+    { x: 1.5, y: 6.75, tekst: '6-' },
+    { x: 1.5, y: 5.75, tekst: '7-' },
+    { x: 14, y: 4, tekst: 'hoogte in tegels' },
+    { x: 31.0, y: 11.5, tekst: '2' },
+    { x: 36.5, y: 11.5, tekst: '3' },
+    { x: 43.0, y: 11.5, tekst: '4' },
+    { x: 50.5, y: 11.5, tekst: '5' },
+    { x: 59.0, y: 11.5, tekst: '6' },
+    { x: 44, y: 4, tekst: 'gaten in tegels' },
+    { x: 73.5, y: 7, tekst: 'vijanden' },
+    { x: 84, y: 8.5, tekst: 'slaan' },
+    { x: 92.5, y: 6, tekst: 'stuiteren (omlaag)' },
+    { x: 101.5, y: 7.5, tekst: 'praten' },
+  ],
+  gesprekken: [
+    [
+      { spreker: 'Tester', tekst: 'Dit is de speeltuin. Hier proberen we nieuwe dingen uit voordat ze in een echt level komen.' },
+      { spreker: 'Tester', tekst: 'Rechtsboven zit de knop "waarden". Daarmee pas je springen, lopen en vallen live aan.' },
+    ],
+  ],
+};
