@@ -26,7 +26,9 @@ export const wonen = {
     { soort: 'lantaarn', x: 20 },
     { soort: 'lantaarn', x: 43 },
     { soort: 'lantaarn', x: 75, y: 20 },
+    { soort: 'zuil', poster: 'cwb', x: 82, y: 20 },
     { soort: 'lantaarn', x: 88, y: 20 },
+    { soort: 'zuil', poster: 'meentcoop', x: 100 }, // aanplakzuilen: CWB en Meentcoop komen in elk stadsdeel terug
     { soort: 'lantaarn', x: 104 },
     { soort: 'bouwsteiger', x: 117 },
     { soort: 'lantaarn', x: 138 },
