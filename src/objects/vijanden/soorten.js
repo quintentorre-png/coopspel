@@ -5,7 +5,7 @@
 // gedrag (lijst bouwstenen).
 import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
-  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, gansBlazen, winkelwagen } from './gedrag/beweging.js';
+  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen } from './gedrag/beweging.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -33,8 +33,6 @@ const LIJST = [
     gedrag: [winkelwagen()] }, // Q: van een bewoner, op hol als een zakenpersoon die opzij duwt
   { naam: 'Fatbike', level: 'Nieuw-West', b: 32, h: 22, kleur: 0x606060, levens: 1, knuffel: 'ko',
     gedrag: [verkeer()] },
-  { naam: 'Gans', level: 'Nieuw-West', b: 18, h: 20, kleur: 0xd8d8d8, levens: 1, knuffel: 'ko',
-    gedrag: [gansBlazen()] },
   { naam: 'Folderjongen', level: 'Nieuw-West', b: 18, h: 38, kleur: 0xa8a8a8, levens: 1,
     gedrag: [lopen({ snelheid: 22 }), gooienBoog({ pauze: 2800, kracht: 0.85, plaatje: 'folder' })] },
   { naam: 'Maatpakje', level: 'Nieuw-West', b: 18, h: 40, kleur: 0x8c8c8c, levens: 2, schade: 0,
