@@ -9,6 +9,7 @@
 //   lagen:    [ { bestand, factor, herhaal } ]             achtergrond van ver naar dichtbij
 //   voorgrond:{ bestand, factor }                          optioneel, vóór de held
 //   decor:    [ { bestand, x, y, voor } ]                  losse dingen, x/y in tegels (onderkant midden)
+//   erft:     "nieuwwest"                               neem alles van dat level over wat hier niet staat
 //   raakvlakken: { sleutel: { onder } }                    hoeveel pixels het raakvlak boven de onderkant van het plaatje zit
 //
 // Sleutels die het spel kent: zie assets/LEESMIJ.md.
@@ -17,20 +18,42 @@
 export function laadArt(scene, map) {
   scene.registry.set('art', null);
   if (!map) return;
-  const basis = `assets/${map}/`;
-  scene.load.json('artLijst', `${basis}lijst.json`);
-  scene.load.on('filecomplete-json-artLijst', (sleutel, type, lijst) => {
-    scene.registry.set('art', { map, ...lijst });
-    Object.entries(lijst.plaatjes || {}).forEach(([k, pad]) => scene.load.image(k, basis + pad));
-    Object.entries(lijst.stroken || {}).forEach(([k, s]) => {
-      scene.load.spritesheet(k, basis + s.bestand, { frameWidth: s.b, frameHeight: s.h });
+  scene.load.json('artLijst', `assets/${map}/lijst.json`);
+  scene.load.once('filecomplete-json-artLijst', (sleutel, type, lijst) => {
+    // erft: "nieuwwest" = neem de held, munten, mensen enz. van dat level over (eigen plaatjes gaan voor).
+    if (!lijst.erft) { laadLijst(scene, map, lijst); return; }
+    scene.load.json('artErf', `assets/${lijst.erft}/lijst.json`);
+    scene.load.once('filecomplete-json-artErf', (s2, t2, erf) => {
+      laadLijst(scene, map, voegSamen(lijst, erf, `../${lijst.erft}/`));
     });
-    (lijst.lagen || []).forEach((l, i) => scene.load.image(`art_laag_${i}`, basis + l.bestand));
-    if (lijst.voorgrond) scene.load.image('art_voorgrond', basis + lijst.voorgrond.bestand);
-    (lijst.decor || []).forEach((d, i) => scene.load.image(`art_decor_${i}`, basis + d.bestand));
   });
   // Een bestand dat (nog) niet bestaat is geen probleem: dan blijft het grijs.
   scene.load.on('loaderror', (bestand) => console.info('[art] nog niet aanwezig:', bestand.src));
+}
+
+// Lijst van een ander level eronder leggen. Paden van dat level krijgen een voorvoegsel (../nieuwwest/).
+function voegSamen(eigen, erf, pad) {
+  const plaatjes = Object.fromEntries(Object.entries(erf.plaatjes || {}).map(([k, v]) => [k, pad + v]));
+  const stroken = Object.fromEntries(Object.entries(erf.stroken || {}).map(([k, v]) => [k, { ...v, bestand: pad + v.bestand }]));
+  return {
+    ...eigen,
+    plaatjes: { ...plaatjes, ...(eigen.plaatjes || {}) },
+    stroken: { ...stroken, ...(eigen.stroken || {}) },
+    anims: { ...(erf.anims || {}), ...(eigen.anims || {}) },
+    raakvlakken: { ...(erf.raakvlakken || {}), ...(eigen.raakvlakken || {}) },
+  };
+}
+
+function laadLijst(scene, map, lijst) {
+  const basis = `assets/${map}/`;
+  scene.registry.set('art', { map, ...lijst });
+  Object.entries(lijst.plaatjes || {}).forEach(([k, pad]) => scene.load.image(k, basis + pad));
+  Object.entries(lijst.stroken || {}).forEach(([k, s]) => {
+    scene.load.spritesheet(k, basis + s.bestand, { frameWidth: s.b, frameHeight: s.h });
+  });
+  (lijst.lagen || []).forEach((l, i) => scene.load.image(`art_laag_${i}`, basis + l.bestand));
+  if (lijst.voorgrond) scene.load.image('art_voorgrond', basis + lijst.voorgrond.bestand);
+  (lijst.decor || []).forEach((d, i) => scene.load.image(`art_decor_${i}`, basis + d.bestand));
 }
 
 // In create van de BootScene: animaties maken uit de stroken.
