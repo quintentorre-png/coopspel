@@ -125,7 +125,10 @@ export class LevelScene extends Phaser.Scene {
     } else if (b.net('sla') && held.probeerKnuffel()) {
       // Geen zwaard: je aanval is een knuffel.
       const wie = this.vijanden.zoekKnuffel(held.knuffelVlak);
-      if (wie) wie.geknuffeld();
+      if (wie) {
+        held.kijkt = wie.x < held.x ? -1 : 1;
+        wie.geknuffeld(held);
+      }
       else this.hartjes(held.x + held.kijkt * 12, held.body.top + 6, 1);
     }
 

@@ -4,7 +4,7 @@
 //
 // Q, ronde 3: platformen zijn echte dingen uit de wijk (tramhalte, container, lantaarnpaal,
 // verhuiswagen, portiekflat met balkons, steiger, marktkramen, bootje). Je loopt erlangs of springt erop.
-// Nog geen wapen en geen dubbelsprong: je aanval is een knuffel. Vijanden: ratten, zakenmensen
+// Nog geen wapen: je aanval is een knuffel (je pakt ze echt vast). Vijanden: ratten, zakenmensen
 // (vallen om na een knuffel) en meeuwen die af en toe duiken (bukken!). Bewoners knuffel je ook,
 // die zeggen iets aardigs terug.
 //
@@ -14,7 +14,7 @@
 export const nieuwwest = {
   naam: 'Nieuw-West',
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
-  vaardigheden: { zwaard: false, dubbelsprong: false },
+  vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
   // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen niet bij de deur van de buurtkamer.
   veiligVanaf: 156,

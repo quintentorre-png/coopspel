@@ -10,13 +10,13 @@ export const HELD = {
   RAAK_B: 20,
   RAAK_H: 46,        // held A is groot en breed (figuur ~61 hoog)
   RAAK_BUK: 30,      // raakvlak als je bukt (een duikende meeuw scheert erover)
-  KNUFFEL_MS: 420,   // zo lang duurt een knuffel
-  LOOP: 130,         // pixels per seconde (Q: net iets sneller dan 110)
+  KNUFFEL_MS: 650,   // zo lang duurt een knuffel
+  LOOP: 150,         // pixels per seconde (Q, ronde 5: 1,15 x zo snel als 130)
   VERSNELLING: 1800, // hoe snel je op snelheid bent
   REMMEN: 2400,      // hoe snel je stilstaat
   LUCHT_REMMEN: 320, // in de lucht richting loslaten: rustig afremmen en doorglijden (Q, ronde 4)
   LUCHT_STUUR: 0.85, // hoeveel je in de lucht kunt bijsturen (1 = net zoveel als op de grond)
-  SPRONG: 355,       // beginsnelheid omhoog (iets hoger sinds de held groter is: net 4 tegels)
+  SPRONG: 381,       // beginsnelheid omhoog (Q, ronde 5: sprong 1,15 x zo hoog als bij 355)
   SPRONG_AFKAP: 0.45, // knop los = sprong korter
   ZWEEF_TOP: 0.5,    // bovenin de sprong even zweven (lagere zwaartekracht als je vasthoudt)
   VAL_EXTRA: 0.45,   // naar beneden valt hij sneller dan hij omhoog gaat
