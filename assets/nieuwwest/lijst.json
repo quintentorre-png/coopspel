@@ -30,32 +30,38 @@
   "held_stil": {
    "bestand": "held/held_stil.png",
    "b": 64,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "held_lopen": {
    "bestand": "held/held_lopen.png",
    "b": 64,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "held_springen": {
    "bestand": "held/held_springen.png",
    "b": 64,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "held_vallen": {
    "bestand": "held/held_vallen.png",
    "b": 64,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "held_geraakt": {
    "bestand": "held/held_geraakt.png",
    "b": 64,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "held_landen": {
    "bestand": "held/held_landen.png",
    "b": 64,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "vijand_Maatpakje": {
    "bestand": "vijanden/vijand_Maatpakje.png",
@@ -79,18 +85,19 @@
    "bestand": "personen/persoon_1.png",
    "b": 48,
    "h": 48,
-   "schaal": 1.4666
+   "schaal": 1.32
   },
   "persoon_2": {
    "bestand": "personen/persoon_2.png",
    "b": 48,
    "h": 48,
-   "schaal": 1.3333
+   "schaal": 1.2
   },
   "persoon_missie": {
    "bestand": "personen/persoon_missie.png",
    "b": 64,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "checkpoint": {
    "bestand": "objecten/checkpoint.png",
@@ -105,133 +112,156 @@
   "held_bukken": {
    "bestand": "held/held_bukken.png",
    "b": 64,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "held_knuffelen": {
    "bestand": "held/held_knuffelen.png",
    "b": 64,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "held_stuiteren": {
    "bestand": "held/held_stuiteren.png",
    "b": 64,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "heldz_stil": {
    "bestand": "held/heldz_stil.png",
    "b": 96,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "heldz_lopen": {
    "bestand": "held/heldz_lopen.png",
    "b": 96,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "heldz_springen": {
    "bestand": "held/heldz_springen.png",
    "b": 96,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "heldz_vallen": {
    "bestand": "held/heldz_vallen.png",
    "b": 96,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "heldz_bukken": {
    "bestand": "held/heldz_bukken.png",
    "b": 96,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "heldz_slaan": {
    "bestand": "held/heldz_slaan.png",
    "b": 96,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "heldz_omhoog": {
    "bestand": "held/heldz_omhoog.png",
    "b": 96,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "heldz_stuiteren": {
    "bestand": "held/heldz_stuiteren.png",
    "b": 96,
-   "h": 64
+   "h": 64,
+   "schaal": 0.9
   },
   "vijand_Rat": {
    "bestand": "vijanden/vijand_Rat.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "vijand_Rat_ko": {
    "bestand": "vijanden/vijand_Rat_ko.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "vijand_Zakenman": {
    "bestand": "vijanden/vijand_Zakenman.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "vijand_Zakenman_ko": {
    "bestand": "vijanden/vijand_Zakenman_ko.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "vijand_Meeuw": {
    "bestand": "vijanden/vijand_Meeuw.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "vijand_Meeuw_duik": {
    "bestand": "vijanden/vijand_Meeuw_duik.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "vijand_Meeuw_ko": {
    "bestand": "vijanden/vijand_Meeuw_ko.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "bewoner_1": {
    "bestand": "personen/bewoner_1.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "bewoner_1_blij": {
    "bestand": "personen/bewoner_1_blij.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "bewoner_2": {
    "bestand": "personen/bewoner_2.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "bewoner_2_blij": {
    "bestand": "personen/bewoner_2_blij.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "bewoner_3": {
    "bestand": "personen/bewoner_3.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.81
   },
   "bewoner_3_blij": {
    "bestand": "personen/bewoner_3_blij.png",
    "b": 64,
+   "h": 64,
+   "schaal": 0.81
+  },
+  "held_klimmen": {
+   "bestand": "held/held_klimmen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "heldz_klimmen": {
+   "bestand": "held/heldz_klimmen.png",
+   "b": 96,
    "h": 64,
    "schaal": 0.9
   }
@@ -637,6 +667,24 @@
    "strook": "bewoner_3_blij",
    "frames": [
     0,
+    4
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "held_klimmen": {
+   "strook": "held_klimmen",
+   "frames": [
+    1,
+    4
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "heldz_klimmen": {
+   "strook": "heldz_klimmen",
+   "frames": [
+    1,
     4
    ],
    "fps": 8,

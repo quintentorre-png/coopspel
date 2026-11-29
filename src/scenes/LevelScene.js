@@ -1,5 +1,8 @@
 // Het speelbare level: held, grond, vijanden, munten, gesprekken.
 import { HOOGTE, TEGEL, WERELD } from '../config.js';
+
+// Zo hoog (in pixels boven rij 0) kan de held maximaal komen.
+const BOVEN_MAX = 600;
 import { LEVELS } from '../levels/alle.js';
 
 import { bouwLevel } from '../systems/Levelbouwer.js';
@@ -49,8 +52,9 @@ export class LevelScene extends Phaser.Scene {
     this.held = new Held(this, this.lvl.start.x, this.lvl.start.y);
 
     const { laag, blokken, munten, vlag } = this.lvl;
-    this.physics.world.setBounds(0, 0, this.lvl.breedte, this.lvl.hoogte + 200);
-    // Boven en opzij een rand (je kunt niet uit beeld springen), onder niet (vallen in een gat).
+    // Je mag boven het scherm uit (Q): de wereld loopt tot ver boven rij 0, de camera gaat mee.
+    this.physics.world.setBounds(0, -BOVEN_MAX, this.lvl.breedte, this.lvl.hoogte + 200 + BOVEN_MAX);
+    // Opzij een rand, onder niet (vallen in een gat).
     this.physics.world.setBoundsCollision(true, true, true, false);
     this.held.setCollideWorldBounds(true);
 
@@ -117,6 +121,9 @@ export class LevelScene extends Phaser.Scene {
       this.startGesprek(persoon.gesprek, persoon.eindigtLevel);
       return;
     }
+
+    // Mensen kijken naar je (ook de coöperatieman).
+    this.lvl.personen.forEach((p) => p.setFlipX(held.x < p.x));
 
     held.bijwerken(b, dt);
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
@@ -302,7 +309,9 @@ export class LevelScene extends Phaser.Scene {
   zetKamer(x) {
     const kamer = this.lvl.kamers.find((k) => x >= k.links && x < k.rechts) || this.lvl.kamers[0];
     this.kamer = kamer;
-    this.cameras.main.setBounds(kamer.links, 0, kamer.rechts - kamer.links, HOOGTE);
+    // boven: zo ver mag de camera boven rij 0 kijken (binnen in de buurtkamer 0: daar is een plafond).
+    const boven = kamer.boven || 0;
+    this.cameras.main.setBounds(kamer.links, -boven, kamer.rechts - kamer.links, HOOGTE + boven);
   }
 
   gaDoorDeur(deur) {

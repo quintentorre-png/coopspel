@@ -117,6 +117,13 @@ export class BootScene extends Phaser.Scene {
       t.fillStyle(0x8a5a2b).fillRect(1, 4, 6, 2);
       t.fillStyle(0xff5d8f).fillRect(0, 4, 1, 2);
     });
+    // Ladder (herhaalt naar beneden): twee stijlen en elke 6 pixels een sport.
+    maak('ladder', 14, 6, (t) => {
+      t.fillStyle(0x3b2a1e).fillRect(0, 0, 3, 6).fillRect(11, 0, 3, 6);
+      t.fillStyle(0x8a6a44).fillRect(1, 0, 1, 6).fillRect(12, 0, 1, 6);
+      t.fillStyle(0x3b2a1e).fillRect(3, 2, 8, 2);
+      t.fillStyle(0xb08a5a).fillRect(3, 2, 8, 1);
+    });
     maak('hart', 8, 8, (t) => { t.fillStyle(0xffffff).fillRect(0, 0, 8, 8); });
     maak('hartLeeg', 8, 8, (t) => { t.lineStyle(1, 0xffffff).strokeRect(0.5, 0.5, 7, 7); });
 
