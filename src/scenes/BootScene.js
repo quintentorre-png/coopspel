@@ -166,18 +166,21 @@ export class BootScene extends Phaser.Scene {
   // Alle tegelsoorten in één rij, zodat de tilemap ze kan gebruiken (zie TEGELSETS in Levelbouwer).
   // Zonder art voor een soort: de gewone (grijze) straattegels.
   maakTegelset() {
-    const doek = this.textures.createCanvas('tegels_alle', TEGEL * 8, TEGEL);
+    const doek = this.textures.createCanvas('tegels_alle', TEGEL * 12, TEGEL);
     const ctx = doek.getContext();
     const teken = (sleutel, bronX, plek) => {
       const bron = this.textures.exists(sleutel) ? sleutel : 'tegels';
       const img = this.textures.get(bron).getSourceImage();
       ctx.drawImage(img, bron === 'tegels' && sleutel === 'vloer' ? TEGEL * 2 : bronX, 0, TEGEL, TEGEL, plek * TEGEL, 0, TEGEL, TEGEL);
     };
-    // 1-2 straat, 3-4 losse blokken (platform), 5-6 school, 7 vloer binnen.
+    // 1-2 straat, 3-4 losse blokken (platform), 5-6 school, 7 vloer binnen, 8-9 markt, 10-11 park.
     teken('tegels', TEGEL, 1); teken('tegels', TEGEL * 2, 2);
     teken('tegels_platform', TEGEL, 3); teken('tegels_platform', TEGEL * 2, 4);
     teken('tegels_school', TEGEL, 5); teken('tegels_school', TEGEL * 2, 6);
     teken('vloer', 0, 7);
+    // 8-9 klinkers (markt), 10-11 gras (park). Zonder eigen plaatje: straattegels.
+    teken('tegels_markt', TEGEL, 8); teken('tegels_markt', TEGEL * 2, 9);
+    teken('tegels_park', TEGEL, 10); teken('tegels_park', TEGEL * 2, 11);
     doek.refresh();
   }
 }
