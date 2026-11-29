@@ -2,6 +2,9 @@
 import { TEGEL } from '../config.js';
 import { Persoon } from '../objects/Persoon.js';
 
+// Letters in de kaart die een vijandsoort neerzetten.
+const VIJAND_LETTERS = { E: 'Loper', p: 'Maatpakje', j: 'Folderjongen', k: 'Opkoopbrief' };
+
 export function bouwLevel(scene, level) {
   const rijen = level.kaart;
   const hoogte = rijen.length;
@@ -26,7 +29,8 @@ export function bouwLevel(scene, level) {
     blokken: scene.physics.add.staticGroup(),
     munten: scene.physics.add.group({ allowGravity: false, immovable: true }),
     vijanden: [],
-    vijandPlekken: [],   // de scène zet ze neer zodra de held er is
+    vijandPlekken: [],
+    checkpoints: [],   // de scène zet ze neer zodra de held er is
     personen: [],
     vlag: null,
     oneindigLeven: !!level.oneindigLeven,
@@ -41,7 +45,13 @@ export function bouwLevel(scene, level) {
         case 'P': uit.start = { x, y: onder }; break;
         case 'B': uit.blokken.create(x, ty * TEGEL + TEGEL / 2, 'breekbaar'); break;
         case 'o': uit.munten.create(x, ty * TEGEL + TEGEL / 2, 'munt'); break;
-        case 'E': uit.vijandPlekken.push({ naam: 'Loper', x, y: onder }); break;
+        case 'C': uit.checkpoints.push({ x, y: onder, paal: scene.add.rectangle(x, onder, 2, 24, 0x999999).setOrigin(0.5, 1).setDepth(2) }); break;
+        case 'M': {
+          const p = new Persoon(scene, x, onder, level.missie);
+          p.eindigtLevel = true;
+          uit.personen.push(p);
+          break;
+        }
         case 'N': {
           const gesprek = level.gesprekken[gesprekNr % level.gesprekken.length];
           gesprekNr += 1;
@@ -53,7 +63,9 @@ export function bouwLevel(scene, level) {
           uit.vlag.refreshBody();
           break;
         }
-        default: break;
+        default:
+          if (VIJAND_LETTERS[teken]) uit.vijandPlekken.push({ naam: VIJAND_LETTERS[teken], x, y: onder });
+          break;
       }
     });
   });

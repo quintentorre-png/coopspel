@@ -89,7 +89,9 @@ export class BootScene extends Phaser.Scene {
 
     g.destroy();
     // Met ?test in de link start de speeltuin in plaats van het echte level.
-    const test = new URLSearchParams(location.search).has('test');
-    this.scene.start('level', { level: test ? 'speeltuin' : 'testlevel' });
+    // Met ?level=testlevel kies je een ander level.
+    const zoek = new URLSearchParams(location.search);
+    const level = zoek.has('test') ? 'speeltuin' : (zoek.get('level') || 'nieuwwest');
+    this.scene.start('level', { level });
   }
 }

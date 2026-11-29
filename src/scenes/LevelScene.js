@@ -2,6 +2,7 @@
 import { HOOGTE, TEGEL, WERELD } from '../config.js';
 import { testlevel } from '../levels/testlevel.js';
 import { speeltuin } from '../levels/speeltuin.js';
+import { nieuwwest } from '../levels/nieuwwest.js';
 
 import { bouwLevel } from '../systems/Levelbouwer.js';
 import { Vijandbeheer } from '../systems/Vijandbeheer.js';
@@ -9,12 +10,13 @@ import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
 
-const LEVELS = { testlevel, speeltuin };
+const LEVELS = { nieuwwest, testlevel, speeltuin };
 
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
 
-  init(data) { this.levelNaam = (data && data.level) || this.levelNaam || 'testlevel'; }
+  init(data) { this.levelNaam = (data && data.level) || this.levelNaam || 'nieuwwest';
+    if (!LEVELS[this.levelNaam]) this.levelNaam = 'nieuwwest'; }
 
   create() {
     this.besturing = new Besturing(this);
@@ -80,7 +82,7 @@ export class LevelScene extends Phaser.Scene {
     this.lvl.personen.forEach((p) => p.toonWolkje(p === persoon));
     if (persoon && (b.net('omhoog') || b.net('sla'))) {
       this.checkpoint = { x: persoon.x, y: persoon.y };
-      this.startGesprek(persoon.gesprek);
+      this.startGesprek(persoon.gesprek, persoon.eindigtLevel);
       return;
     }
 
@@ -92,6 +94,14 @@ export class LevelScene extends Phaser.Scene {
     if (held.slaat) this.controleerSlag();
 
     this.vijanden.controleerAanraking();
+
+    // Checkpoints: voorbij een paaltje = daar begin je weer als je valt.
+    this.lvl.checkpoints.forEach((c) => {
+      if (held.x > c.x && this.checkpoint.x < c.x) {
+        this.checkpoint = { x: c.x, y: c.y };
+        c.paal.setFillStyle(0xffffff);
+      }
+    });
 
     // In een put gevallen.
     if (held.y > this.lvl.hoogte + 40) {
@@ -153,7 +163,7 @@ export class LevelScene extends Phaser.Scene {
     this.hud.werkBij();
   }
 
-  startGesprek(gesprek) {
+  startGesprek(gesprek, eindigtLevel = false) {
     this.inGesprek = true;
     this.physics.pause();
     this.held.setVelocity(0, 0);
@@ -161,6 +171,7 @@ export class LevelScene extends Phaser.Scene {
     this.hud.dialoog.open(gesprek, () => {
       this.inGesprek = false;
       this.physics.resume();
+      if (eindigtLevel) this.levelKlaar('Missie gekregen!');
     });
   }
 
@@ -171,11 +182,11 @@ export class LevelScene extends Phaser.Scene {
     this.hud.werkBij();
   }
 
-  levelKlaar() {
+  levelKlaar(titel) {
     if (this.klaar) return;
     this.klaar = true;
     this.physics.pause();
-    this.hud.toonKlaar(this.munten);
+    this.hud.toonKlaar(this.munten, titel);
   }
 
   herstart() {

@@ -31,8 +31,8 @@ export class HudScene extends Phaser.Scene {
     this.muntTekst.setText(`munten ${this.level.munten}`);
   }
 
-  toonKlaar(munten) {
-    this.klaarTekst.setText(`Level gehaald!\n${munten} munten\n\nspringen = opnieuw`).setVisible(true);
+  toonKlaar(munten, titel = 'Level gehaald!') {
+    this.klaarTekst.setText(`${titel}\n${munten} munten\n\nspringen = opnieuw`).setVisible(true);
   }
 
   update(tijd, deltaMs) {
