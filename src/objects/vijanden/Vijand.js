@@ -155,23 +155,47 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
 
   // De held knuffelt deze vijand (of bewoner). Zakenmensen kunnen niet tegen liefde en vallen om;
   // bewoners vinden het prima en zeggen iets aardigs.
-  geknuffeld() {
+  geknuffeld(held) {
     if (!this.active || this.ko || this.knuffelBezig) return;
     const s = this.scene;
     const zinnen = (s.levelData && s.levelData.knuffelZinnen && s.levelData.knuffelZinnen[this.soort.knuffelZinnen || this.naam]) || [];
     this.knuffelBezig = true;
+    this.duikt = false;
+    this.verdoofd = 99999;
     this.setVelocity(0, 0);
-    this.verdoofd = 900;
-    s.hartjes(this.x, this.body.top);
-    if (zinnen.length) s.zegIets(this, Phaser.Utils.Array.GetRandom(zinnen));
-    if (this.soort.knuffel === 'blij') {
-      // Even blij stilstaan, dan weer verder.
-      if (this.artSleutel && s.anims.exists(`${this.artSleutel}_blij`)) this.play(`${this.artSleutel}_blij`);
-      s.time.delayedCall(1600, () => { if (this.active) this.knuffelBezig = false; });
-      return;
-    }
-    s.time.delayedCall(450, () => { if (this.active) this.sterf(); });
+    this.body.setAllowGravity(false);
+    // Echt vastgepakt (Q): hij wordt de armen van de held in getrokken, iets opgetild en fijngeknepen.
+    const kant = held.kijkt;
+    this.richting = -kant;
+    this.setFlipX(kant > 0);
+    const klein = this.soort.h < 30;   // een rat of meeuw til je op tot borsthoogte
+    const naarX = held.x + kant * (klein ? 12 : 14);
+    const naarY = held.body.bottom - (klein ? 16 : 3);
+    const sx = this.scaleX; const sy = this.scaleY;
+    this.setDepth(held.depth - 1);
+    s.tweens.add({ targets: this, x: naarX, y: naarY, duration: 110, ease: 'Quad.out' });
+    s.tweens.add({ targets: this, scaleX: sx * 0.86, scaleY: sy * 1.06, duration: 130, delay: 120, yoyo: true, repeat: 1 });
+    s.time.delayedCall(140, () => this.active && s.hartjes(this.x, this.y - (klein ? 12 : 40), 5));
+    if (zinnen.length) s.time.delayedCall(250, () => this.active && s.zegIets(this, Phaser.Utils.Array.GetRandom(zinnen)));
+    const vasthouden = held.knuffelTijd > 0 ? held.knuffelTijd : 600;
+    s.time.delayedCall(vasthouden, () => {
+      if (!this.active) return;
+      this.setScale(sx, sy);
+      if (this.soort.knuffel === 'blij') {
+        // Weer neerzetten, even blij, dan verder.
+        this.y = held.body.bottom;
+        this.body.setAllowGravity(this.soort.zwaartekracht ?? true);
+        this.setDepth(5);
+        if (this.artSleutel && s.anims.exists(`${this.artSleutel}_blij`)) this.play(`${this.artSleutel}_blij`);
+        s.time.delayedCall(1300, () => { if (this.active) { this.knuffelBezig = false; this.verdoofd = 0; } });
+        return;
+      }
+      this.x += kant * 6;
+      this.body.setAllowGravity(this.soort.zwaartekracht ?? true);
+      this.sterf();
+    });
   }
+
 
   // De vloer recht onder de vijand (voor zwevende vijanden die neervallen).
   zoekVloer() {
