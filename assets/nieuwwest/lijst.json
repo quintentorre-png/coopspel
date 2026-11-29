@@ -85,19 +85,18 @@
    "bestand": "personen/persoon_1.png",
    "b": 48,
    "h": 48,
-   "schaal": 1.32
+   "schaal": 1.4666
   },
   "persoon_2": {
    "bestand": "personen/persoon_2.png",
    "b": 48,
    "h": 48,
-   "schaal": 1.2
+   "schaal": 1.3333
   },
   "persoon_missie": {
    "bestand": "personen/persoon_missie.png",
    "b": 64,
-   "h": 64,
-   "schaal": 0.9
+   "h": 64
   },
   "checkpoint": {
    "bestand": "objecten/checkpoint.png",
@@ -179,79 +178,79 @@
    "bestand": "vijanden/vijand_Rat.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "vijand_Rat_ko": {
    "bestand": "vijanden/vijand_Rat_ko.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "vijand_Zakenman": {
    "bestand": "vijanden/vijand_Zakenman.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "vijand_Zakenman_ko": {
    "bestand": "vijanden/vijand_Zakenman_ko.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "vijand_Meeuw": {
    "bestand": "vijanden/vijand_Meeuw.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "vijand_Meeuw_duik": {
    "bestand": "vijanden/vijand_Meeuw_duik.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "vijand_Meeuw_ko": {
    "bestand": "vijanden/vijand_Meeuw_ko.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "bewoner_1": {
    "bestand": "personen/bewoner_1.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "bewoner_1_blij": {
    "bestand": "personen/bewoner_1_blij.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "bewoner_2": {
    "bestand": "personen/bewoner_2.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "bewoner_2_blij": {
    "bestand": "personen/bewoner_2_blij.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "bewoner_3": {
    "bestand": "personen/bewoner_3.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "bewoner_3_blij": {
    "bestand": "personen/bewoner_3_blij.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.81
+   "schaal": 0.9
   },
   "held_klimmen": {
    "bestand": "held/held_klimmen.png",
