@@ -9,7 +9,7 @@ export const HELD = {
   VLAK: 48,
   RAAK_B: 14,
   RAAK_H: 28,
-  LOOP: 120,         // pixels per seconde
+  LOOP: 110,         // pixels per seconde
   VERSNELLING: 1800, // hoe snel je op snelheid bent
   REMMEN: 2400,      // hoe snel je stilstaat
   LUCHT_STUUR: 0.85, // hoeveel je in de lucht kunt bijsturen (1 = net zoveel als op de grond)
@@ -21,9 +21,9 @@ export const HELD = {
   // Extra bewegingen. Aan of uit te zetten in de testomgeving.
   KAN_RENNEN: true,
   RENNEN_NA_MS: 450, // zo lang in één richting lopen, dan ga je rennen
-  RENNEN_FACTOR: 1.6,
+  RENNEN_FACTOR: 1.25, // rennen is een kwart sneller dan lopen, niet meer
   KAN_DUBBELSPRONG: true,
-  DUBBEL_KRACHT: 0.85,
+  DUBBEL_KRACHT: 0.8,
   KAN_DASH: true,
   DASH_SNELHEID: 320,
   DASH_MS: 150,

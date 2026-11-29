@@ -78,7 +78,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     }
 
     // Rennen: lang genoeg dezelfde kant op lopen.
-    if (richting !== 0 && richting === this.renRichting && (grond || this.renTijd > 0)) this.renTijd += ms;
+    if (richting !== 0 && richting === this.renRichting && grond) this.renTijd += ms;
     else if (grond || richting !== this.renRichting) this.renTijd = 0;
     this.renRichting = richting;
 
@@ -118,13 +118,18 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.muurSlot = 160;
         this.buffer = 0;
       } else if (this.luchtSprongen > 0) {
-        this.setVelocityY(-HELD.SPRONG * HELD.DUBBEL_KRACHT);
+        // Altijd een echte nieuwe sprong omhoog, ook als je nog aan het stijgen was.
+        this.setVelocityY(Math.min(this.body.velocity.y, -HELD.SPRONG * HELD.DUBBEL_KRACHT));
+        this.dubbelBezig = true;
         this.luchtSprongen -= 1;
         this.buffer = 0;
         this.dubbelWolkje();
       }
     }
-    if (b.los('spring') && this.body.velocity.y < 0) {
+    // Knop los = korter springen. Niet bij de dubbelsprong: die gaat altijd helemaal door,
+    // anders voelt een snelle tik als "er gebeurt niks".
+    if (grond) this.dubbelBezig = false;
+    if (b.los('spring') && this.body.velocity.y < 0 && !this.dubbelBezig) {
       this.setVelocityY(this.body.velocity.y * HELD.SPRONG_AFKAP);
     }
 

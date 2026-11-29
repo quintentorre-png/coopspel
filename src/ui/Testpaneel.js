@@ -13,7 +13,7 @@ const SCHAKELAARS = [
 
 const SCHUIFJES = [
   { groep: HELD, sleutel: 'LOOP', naam: 'Loopsnelheid', min: 40, max: 220, stap: 5 },
-  { groep: HELD, sleutel: 'RENNEN_FACTOR', naam: 'Rennen: zoveel keer sneller', min: 1, max: 2.5, stap: 0.1 },
+  { groep: HELD, sleutel: 'RENNEN_FACTOR', naam: 'Rennen: zoveel keer sneller', min: 1, max: 2, stap: 0.05 },
   { groep: HELD, sleutel: 'LUCHT_STUUR', naam: 'Bijsturen in de lucht', min: 0.2, max: 1.5, stap: 0.05 },
   { groep: HELD, sleutel: 'ZWEEF_TOP', naam: 'Zweven bovenin de sprong', min: 0, max: 0.9, stap: 0.05 },
   { groep: HELD, sleutel: 'VAL_EXTRA', naam: 'Sneller vallen', min: 0, max: 1.5, stap: 0.05 },
@@ -32,7 +32,7 @@ const SCHUIFJES = [
 ];
 
 // Nieuwe naam als de standaardwaarden veranderen, zodat oude bewaarde waarden niet blijven hangen.
-const OPSLAG = 'coopspel-testwaarden-v2';
+const OPSLAG = 'coopspel-testwaarden-v3';
 
 function laad() {
   try {
