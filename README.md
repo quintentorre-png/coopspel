@@ -3,6 +3,10 @@ Pixel-art platformer over coöperaties in Amsterdam.
 
 Spelen: https://quintentorre-png.github.io/coopspel/
 
+## Levels
+- De speellink start **level 1, Nieuw-West**: je loopt door je wijk naar de buurtkamer, leert onderweg de besturing (springen, slaan, raken in de lucht, stuiteren) en krijgt binnen de missie.
+- Het oude testlevel: `?level=testlevel`. De speeltuin: `?test`.
+
 ## Fase 1: grijze blokjes
 Alles is nu nog grijs. Zo testen we eerst of het lopen, springen en slaan goed voelt, voordat er art in komt.
 
@@ -47,7 +51,7 @@ Een nieuwe soort is één regel in `src/objects/vijanden/soorten.js`.
 - `src/systems/` Besturing (toetsen en aanraken samen), Levelbouwer (leest een level uit tekst), Parallax (achtergrondlagen), Vijandbeheer (vijanden en projectielen bijhouden).
 - `src/ui/` Dialoog (paneel met hoofd van 64x64), Aanraakknoppen.
 - `src/ui/Testpaneel.js` de schuifjes van de testomgeving.
-- `src/levels/` levels als tekst (`speeltuin.js` is de testomgeving). Elk teken is één tegel. Uitleg staat bovenin het bestand.
+- `src/levels/` levels als tekst (`nieuwwest.js` is level 1, `speeltuin.js` de testomgeving). Elk teken is één tegel. Uitleg staat bovenin het bestand.
 - `lib/phaser.min.js` Phaser 3.80.1, zelf meegeleverd zodat het spel niet afhangt van een andere site.
 
 Lokaal proberen: `python3 -m http.server` in deze map en open http://localhost:8000.
