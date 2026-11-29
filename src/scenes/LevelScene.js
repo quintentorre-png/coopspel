@@ -236,7 +236,7 @@ export class LevelScene extends Phaser.Scene {
     this.registry.set('zwaard', true);
     held.omhoogHouden = true;
     held.naloop();
-    const zwaard = this.add.image(held.x + 60, held.body.top - 40, 'zwaard').setDepth(30).setAngle(-90).setAlpha(0);
+    const zwaard = this.add.image(held.x + 60, held.body.top - 40, 'zwaard').setDepth(30).setAngle(-45).setAlpha(0);
     const glans = this.add.circle(held.x, held.body.top - 14, 4, 0xfff4b0, 0.7).setDepth(29).setAlpha(0);
     this.tweens.add({ targets: zwaard, alpha: 1, duration: 300 });
     this.tweens.add({

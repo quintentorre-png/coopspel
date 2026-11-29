@@ -207,7 +207,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.terugslag > 0) return 'geraakt';
     if (this.omhoogHouden) return 'omhoog';
     if (this.dashTijd > 0) return 'dash';
-    if (this.slaat) return 'slaan';
+    // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
+    if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
+      && this.anims.currentAnim.key === 'heldz_slaan' && this.slagPauze > 0)) return 'slaan';
     if (this.knuffelt) return 'knuffelen';
     if (this.bukt) return 'bukken';
     if (this.pogo) return 'stuiteren';

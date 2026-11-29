@@ -54,7 +54,9 @@ export function speel(sprite, sleutel, staat) {
   const anims = sprite.scene.anims;
   const naam = anims.exists(`${sleutel}_${staat}`) ? `${sleutel}_${staat}`
     : anims.exists(`${sleutel}_stil`) ? `${sleutel}_stil` : null;
-  if (naam) sprite.play(naam, true);
+  // Niet opnieuw starten als hij al loopt of net klaar is (een animatie zonder herhaling blijft
+  // dan op het laatste beeld staan, zoals gehurkt bij bukken).
+  if (naam && !(sprite.anims.currentAnim && sprite.anims.currentAnim.key === naam)) sprite.play(naam);
 }
 
 // Hoeveel pixels zit het raakvlak boven de onderkant van het plaatje? (Meestal 0: voeten onderaan.)
