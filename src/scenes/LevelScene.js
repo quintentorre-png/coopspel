@@ -84,11 +84,15 @@ export class LevelScene extends Phaser.Scene {
 
     if (this.doorDeur) return;
 
-    // Bij een deur: pijl omhoog = erdoor (gaat voor springen, net als praten).
+    // Omhoog, springen en slaan doen allemaal hetzelfde als je bij een deur of iemand staat
+    // (Q, ronde 4): naar binnen gaan of praten. Dat gaat voor springen en slaan.
+    const doe = b.net('omhoog') || b.net('spring') || b.net('sla');
+
+    // Bij een deur: erdoor.
     const deur = this.lvl.deuren.find((d) => d.naar && Math.abs(held.x - d.x) < 12
       && Math.abs(held.body.bottom - d.y) < 4 && held.opGrond);
     this.lvl.deuren.forEach((d) => d.pijl.setVisible(d === deur));
-    if (deur && b.net('omhoog')) {
+    if (deur && doe) {
       this.gaDoorDeur(deur);
       return;
     }
@@ -96,7 +100,7 @@ export class LevelScene extends Phaser.Scene {
     // Praten gaat voor springen en slaan: bij iemand met een wolkje praat je.
     const persoon = this.lvl.personen.find((p) => p.dichtbij(held) && held.opGrond);
     this.lvl.personen.forEach((p) => p.toonWolkje(p === persoon));
-    if (persoon && (b.net('omhoog') || b.net('sla'))) {
+    if (persoon && doe) {
       this.checkpoint = { x: persoon.x, y: persoon.y };
       this.startGesprek(persoon.gesprek, persoon.eindigtLevel);
       return;

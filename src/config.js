@@ -12,6 +12,7 @@ export const HELD = {
   LOOP: 130,         // pixels per seconde (Q: net iets sneller dan 110)
   VERSNELLING: 1800, // hoe snel je op snelheid bent
   REMMEN: 2400,      // hoe snel je stilstaat
+  LUCHT_REMMEN: 320, // in de lucht richting loslaten: rustig afremmen en doorglijden (Q, ronde 4)
   LUCHT_STUUR: 0.85, // hoeveel je in de lucht kunt bijsturen (1 = net zoveel als op de grond)
   SPRONG: 355,       // beginsnelheid omhoog (iets hoger sinds de held groter is: net 4 tegels)
   SPRONG_AFKAP: 0.45, // knop los = sprong korter

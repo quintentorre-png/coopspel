@@ -21,6 +21,7 @@ const SCHUIFJES = [
   { groep: HELD, sleutel: 'DASH_SNELHEID', naam: 'Dash-snelheid', min: 150, max: 600, stap: 10 },
   { groep: HELD, sleutel: 'VERSNELLING', naam: 'Optrekken', min: 200, max: 4000, stap: 50 },
   { groep: HELD, sleutel: 'REMMEN', naam: 'Afremmen', min: 200, max: 4000, stap: 50 },
+  { groep: HELD, sleutel: 'LUCHT_REMMEN', naam: 'Afremmen in de lucht', min: 0, max: 2400, stap: 20 },
   { groep: HELD, sleutel: 'SPRONG', naam: 'Sprongkracht', min: 150, max: 500, stap: 5 },
   { groep: WERELD, sleutel: 'ZWAARTEKRACHT', naam: 'Zwaartekracht', min: 300, max: 2200, stap: 25 },
   { groep: WERELD, sleutel: 'MAX_VAL', naam: 'Max valsnelheid', min: 150, max: 800, stap: 10 },
