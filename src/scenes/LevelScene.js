@@ -11,11 +11,14 @@ import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
 import { bouwDingen } from '../systems/Dingen.js';
+import { markeerGehaald } from '../kaart/plekken.js';
 
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
 
   init(data) { this.levelNaam = (data && data.level) || this.levelNaam || 'nieuwwest';
+    // Via de kaart gekomen? Dan ga je na het level terug naar de kaart.
+    if (data && data.level) this.vanKaart = !!data.vanKaart;
     if (!LEVELS[this.levelNaam]) this.levelNaam = 'nieuwwest'; }
 
   create() {
@@ -250,7 +253,7 @@ export class LevelScene extends Phaser.Scene {
     const glans = this.add.circle(held.x, held.body.top - 14, 4, 0xfff4b0, 0.7).setDepth(29).setAlpha(0);
     this.tweens.add({ targets: zwaard, alpha: 1, duration: 300 });
     this.tweens.add({
-      targets: zwaard, x: held.x + held.kijkt * 2, y: held.body.top - 14, duration: 900, ease: 'Sine.inOut',
+      targets: zwaard, x: held.x + held.kijkt * 2, y: held.body.top - 14, duration: 900, ease: 'Sine.easeInOut',
       onComplete: () => {
         this.tweens.add({ targets: glans, alpha: 0.9, scale: 9, duration: 500, yoyo: true });
         this.hartjes(held.x, held.body.top - 10, 6);
@@ -350,6 +353,11 @@ export class LevelScene extends Phaser.Scene {
 
   herstart() {
     this.scene.stop('hud');
+    if (this.klaar && this.vanKaart) {
+      markeerGehaald(this.levelNaam);
+      this.scene.start('kaart', { vorige: this.levelNaam });
+      return;
+    }
     this.scene.restart();
   }
 }

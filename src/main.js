@@ -3,6 +3,9 @@ import { BREEDTE, HOOGTE, WERELD } from './config.js';
 import { BootScene } from './scenes/BootScene.js';
 import { LevelScene } from './scenes/LevelScene.js';
 import { HudScene } from './scenes/HudScene.js';
+import { TitelScene } from './scenes/TitelScene.js';
+import { KaartScene } from './scenes/KaartScene.js';
+import { ReisScene } from './scenes/ReisScene.js';
 
 const spel = new Phaser.Game({
   type: Phaser.AUTO,
@@ -24,7 +27,7 @@ const spel = new Phaser.Game({
     // hapert het op schermen van 90 of 120 Hz (veel telefoons en laptops).
     arcade: { gravity: { y: WERELD.ZWAARTEKRACHT }, debug: false, fixedStep: false },
   },
-  scene: [BootScene, LevelScene, HudScene],
+  scene: [BootScene, LevelScene, HudScene, TitelScene, KaartScene, ReisScene],
 });
 
 // Handig om in de console te proberen.
