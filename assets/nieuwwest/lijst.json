@@ -13,7 +13,17 @@
   "portret_buurtbewoner": "portretten/portret_buurtbewoner.png",
   "portret_buurtbewoner_1": "portretten/portret_buurtbewoner_1.png",
   "portret_buurtbewoner_2": "portretten/portret_buurtbewoner_2.png",
-  "portret_cwb-man": "portretten/portret_cwb-man.png"
+  "portret_cwb-man": "portretten/portret_cwb-man.png",
+  "ding_halte": "dingen/halte.png",
+  "ding_container": "dingen/container.png",
+  "ding_lamp": "dingen/lamp.png",
+  "ding_steiger": "dingen/steiger.png",
+  "ding_vrachtwagen": "dingen/vrachtwagen.png",
+  "ding_flat": "dingen/flat.png",
+  "ding_boot": "dingen/boot.png",
+  "ding_kraam_rood": "objecten/kraam_rood.png",
+  "ding_kraam_blauw": "objecten/kraam_blauw.png",
+  "ding_bushokje": "objecten/bushokje.png"
  },
  "stroken": {
   "held_stil": {
@@ -337,37 +347,17 @@
   },
   {
    "bestand": "objecten/fietsenrek.png",
-   "x": 38,
+   "x": 44,
    "y": 12
   },
   {
    "bestand": "objecten/bank.png",
-   "x": 60,
-   "y": 12
-  },
-  {
-   "bestand": "objecten/bushokje.png",
-   "x": 90,
+   "x": 64,
    "y": 12
   },
   {
    "bestand": "objecten/haltebord.png",
-   "x": 97,
-   "y": 12
-  },
-  {
-   "bestand": "objecten/kraam_rood.png",
-   "x": 124,
-   "y": 12
-  },
-  {
-   "bestand": "objecten/kraam_blauw.png",
-   "x": 131,
-   "y": 12
-  },
-  {
-   "bestand": "objecten/kraam_rood.png",
-   "x": 143,
+   "x": 27,
    "y": 12
   },
   {

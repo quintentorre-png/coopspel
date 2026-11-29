@@ -7,7 +7,12 @@ import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen',
+  landen: 'stil', bukken: 'stil', knuffelen: 'stil', omhoog: 'stil',
 };
+
+// Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
+// Nieuw-West nog geen zwaard en geen dubbelsprong: die krijg je later.
+export const ALLE_VAARDIGHEDEN = { zwaard: true, dubbelsprong: true, stuiteren: true };
 
 export class Held extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y) {
@@ -35,6 +40,12 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.dashKlaar = true;    // één dash per sprong
     this.muurKant = 0;        // -1 of 1 als je langs een muur glijdt
     this.muurSlot = 0;        // na een muursprong even geen stuur
+    this.bukt = false;
+    this.knuffelTijd = 0;     // bezig met een knuffel (zonder zwaard is dat je aanval)
+    this.knuffelPauze = 0;
+    this.doorvallen = 0;      // even door dunne vlakken (bushokje, balkon) heen vallen
+    this.vaardig = { ...ALLE_VAARDIGHEDEN, ...(scene.vaardigheden || {}) };
+    this.knuffelVlak = new Phaser.Geom.Rectangle(0, 0, 26, 34);
 
     // Zichtbare slag en het vlak waarmee je raakt.
     this.slagBeeld = scene.add.sprite(0, 0, 'slag').setVisible(false).setDepth(11);
@@ -45,6 +56,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   get opGrond() { return this.body.blocked.down || this.body.touching.down; }
   get slaat() { return this.slagTijd > 0; }
+  get knuffelt() { return this.knuffelTijd > 0; }
+  get zwaard() { return !!this.vaardig.zwaard; }
+  get raakH() { return this.bukt ? HELD.RAAK_BUK : HELD.RAAK_H; }
 
   get rent() { return HELD.KAN_RENNEN && this.renTijd >= HELD.RENNEN_NA_MS; }
 
@@ -60,12 +74,32 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.onkwetsbaar = Math.max(0, this.onkwetsbaar - ms);
     this.terugslag = Math.max(0, this.terugslag - ms);
     this.muurSlot = Math.max(0, this.muurSlot - ms);
+    this.knuffelTijd = Math.max(0, this.knuffelTijd - ms);
+    this.knuffelPauze = Math.max(0, this.knuffelPauze - ms);
+    this.doorvallen = Math.max(0, this.doorvallen - ms);
     if (grond) {
-      this.luchtSprongen = HELD.KAN_DUBBELSPRONG ? 1 : 0;
+      this.luchtSprongen = HELD.KAN_DUBBELSPRONG && this.vaardig.dubbelsprong ? 1 : 0;
       this.dashKlaar = true;
     }
 
-    const richting = (b.vast('rechts') ? 1 : 0) - (b.vast('links') ? 1 : 0);
+    let richting = (b.vast('rechts') ? 1 : 0) - (b.vast('links') ? 1 : 0);
+
+    // Bukken: op de grond omlaag houden. Je wordt kleiner (een duikende meeuw mist je)
+    // en blijft staan; je kunt wel nog omdraaien.
+    const bukt = grond && b.vast('omlaag') && !this.slaat && this.dashTijd <= 0;
+    if (bukt !== this.bukt) { this.bukt = bukt; this.pasRaakvlakAan(); }
+    if (this.bukt) {
+      if (richting !== 0) this.kijkt = richting;
+      richting = 0;
+      // Omlaag + springen: door een dun vlak (dak, balkon) naar beneden vallen.
+      if (b.net('spring')) {
+        this.doorvallen = 220;
+        this.buffer = 0;
+        this.y += 2;
+      }
+    }
+    // Tijdens een knuffel sta je stil.
+    if (this.knuffelt) richting = 0;
 
     // Dash: kort en snel vooruit, zonder zwaartekracht.
     if (HELD.KAN_DASH && b.net('dash') && this.dashKlaar && this.dashTijd <= 0) {
@@ -123,7 +157,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.kijkt = -this.muurKant;
         this.muurSlot = 160;
         this.buffer = 0;
-      } else if (this.luchtSprongen > 0) {
+      } else if (this.luchtSprongen > 0 && this.vaardig.dubbelsprong) {
         // Altijd een echte nieuwe sprong omhoog, ook als je nog aan het stijgen was.
         this.setVelocityY(Math.min(this.body.velocity.y, -HELD.SPRONG * HELD.DUBBEL_KRACHT));
         this.dubbelBezig = true;
@@ -149,7 +183,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.body.setGravityY(extra);
 
     // In de lucht omlaag houden = stuiterhouding.
-    this.pogo = !grond && b.vast('omlaag') && !this.slaat;
+    this.pogo = this.vaardig.stuiteren && this.zwaard && !grond && b.vast('omlaag') && !this.slaat;
     this.naloop();
   }
 
@@ -163,15 +197,19 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const H = this.frame.realHeight;
     const onder = raakvlakOnder(this.scene, sleutel);
     this.setScale(s);
-    this.body.setSize(HELD.RAAK_B / s, HELD.RAAK_H / s, false);
-    this.body.setOffset((F - HELD.RAAK_B / s) / 2, H - onder - HELD.RAAK_H / s);
+    const raakH = this.raakH;
+    this.body.setSize(HELD.RAAK_B / s, raakH / s, false);
+    this.body.setOffset((F - HELD.RAAK_B / s) / 2, H - onder - raakH / s);
   }
 
   // Welke animatie hoort bij wat de held nu doet? (Alleen als er art is.)
   staat() {
     if (this.terugslag > 0) return 'geraakt';
+    if (this.omhoogHouden) return 'omhoog';
     if (this.dashTijd > 0) return 'dash';
     if (this.slaat) return 'slaan';
+    if (this.knuffelt) return 'knuffelen';
+    if (this.bukt) return 'bukken';
     if (this.pogo) return 'stuiteren';
     if (!this.opGrond) {
       if (this.muurKant !== 0) return 'muurglijden';
@@ -184,9 +222,13 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   naloop() {
     this.setFlipX(this.kijkt < 0);
     // Ontbreekt een animatie, dan de beste vervanger (rennen -> lopen, vallen -> springen, ...).
+    // Met zwaard: de heldz_-animaties (held met zwaard in de hand), als die er zijn.
+    const anims = this.scene.anims;
     let staat = this.staat();
-    while (TERUGVAL[staat] && !this.scene.anims.exists(`held_${staat}`)) staat = TERUGVAL[staat];
-    speel(this, 'held', staat);
+    const metZwaard = this.zwaard && anims.exists(`heldz_${staat}`);
+    if (!metZwaard) while (TERUGVAL[staat] && !anims.exists(`held_${staat}`)) staat = TERUGVAL[staat];
+    speel(this, metZwaard ? 'heldz' : 'held', staat);
+
     if (this.texture.key !== this.vorigPlaatje) this.pasRaakvlakAan();
     this.setAlpha(this.onkwetsbaar > 0 && Math.floor(this.onkwetsbaar / 80) % 2 ? 0.3 : 1);
     // Rennen en dashen zie je aan een lichte veeg achter de held.
@@ -200,6 +242,15 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   dubbelWolkje() {
     const w = this.scene.add.rectangle(this.x, this.body.bottom + 2, 16, 3, 0xffffff, 0.7).setDepth(9);
     this.scene.tweens.add({ targets: w, scaleX: 2, alpha: 0, duration: 220, onComplete: () => w.destroy() });
+  }
+
+  // De aanval: met zwaard een slag, zonder zwaard een knuffel.
+  probeerKnuffel() {
+    if (this.knuffelPauze > 0 || this.knuffelt || !this.opGrond) return false;
+    this.knuffelTijd = HELD.KNUFFEL_MS;
+    this.knuffelPauze = HELD.KNUFFEL_MS + 150;
+    this.setVelocityX(0);
+    return true;
   }
 
   probeerSlag() {
@@ -219,6 +270,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   raak(vanX) {
     if (this.onkwetsbaar > 0) return false;
+    this.knuffelTijd = 0;
     this.levens -= 1;
     this.onkwetsbaar = HELD.ONKWETSBAAR_MS;
     this.terugslag = 250;
@@ -240,5 +292,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       this.slagBeeld.setVisible(false);
     }
     this.pogoVlak.setPosition(body.center.x - this.pogoVlak.width / 2, body.bottom - 4);
+    const kv = this.knuffelVlak;
+    kv.setPosition(this.kijkt > 0 ? body.center.x : body.center.x - kv.width, body.bottom - kv.height);
   }
 }

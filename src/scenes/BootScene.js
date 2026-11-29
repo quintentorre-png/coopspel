@@ -100,6 +100,21 @@ export class BootScene extends Phaser.Scene {
       t.lineStyle(1, 0xcccccc).strokeRect(0.5, 0.5, 63, 63);
     });
 
+    // Roze hartje dat opstijgt bij een knuffel.
+    maak('liefde', 7, 6, (t) => {
+      t.fillStyle(0xff5d8f).fillRect(1, 0, 2, 1).fillRect(4, 0, 2, 1).fillRect(0, 1, 7, 2).fillRect(1, 3, 5, 1)
+        .fillRect(2, 4, 3, 1).fillRect(3, 5, 1, 1);
+      t.fillStyle(0xffffff).fillRect(1, 1, 1, 1);
+    });
+    // Het coöperatiezwaard, tot de ontwerpers een echt plaatje leveren (punt naar rechts).
+    maak('zwaard', 30, 10, (t) => {
+      t.fillStyle(0x222222).fillRect(0, 3, 30, 4);
+      t.fillStyle(0xdfe8f0).fillRect(9, 4, 19, 2);
+      t.fillStyle(0xffffff).fillRect(10, 4, 16, 1).fillRect(28, 4, 1, 1);
+      t.fillStyle(0xe8b33a).fillRect(7, 0, 2, 10);
+      t.fillStyle(0x8a5a2b).fillRect(1, 4, 6, 2);
+      t.fillStyle(0xff5d8f).fillRect(0, 4, 1, 2);
+    });
     maak('hart', 8, 8, (t) => { t.fillStyle(0xffffff).fillRect(0, 0, 8, 8); });
     maak('hartLeeg', 8, 8, (t) => { t.lineStyle(1, 0xffffff).strokeRect(0.5, 0.5, 7, 7); });
 

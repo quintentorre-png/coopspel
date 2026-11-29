@@ -96,18 +96,24 @@ export class Vijandbeheer {
   // De slag van de held raakt vijanden en projectielen.
   controleerSlag(vlak, vanX) {
     this.lijst.forEach((v) => {
-      if (v.active && v.body.enable && raakt(vlak, v.getBounds())) v.raak(vanX);
+      if (v.active && v.body.enable && !v.soort.vriendelijk && raakt(vlak, v.getBounds())) v.raak(vanX);
     });
     [...this.scene.projectielen].forEach((p) => {
       if (p.active && p.slaanbaar && raakt(vlak, p.getBounds())) p.weg();
     });
   }
 
+  // Knuffel: de eerste vijand of bewoner binnen het knuffelvlak. Geeft hem terug (of null).
+  zoekKnuffel(vlak) {
+    return this.lijst.find((v) => v.active && v.body.enable && !v.ko && !v.knuffelBezig
+      && v.soort.knuffel && raakt(vlak, v.body)) || null;
+  }
+
   // Botsingen tussen held en vijanden.
   controleerAanraking() {
     const held = this.scene.held;
     this.lijst.forEach((v) => {
-      if (!v.active || !v.body.enable) return;
+      if (!v.active || !v.body.enable || v.soort.vriendelijk || v.knuffelBezig) return;
       // Stuiteren: het brede vlak onder de voeten mag de vijand raken, ook net naast je.
       if (held.pogo && v.pogoBaar && held.body.velocity.y > -20 && held.body.bottom < v.body.bottom
         && raakt(held.pogoVlak, v.body)) {

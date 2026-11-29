@@ -7,6 +7,7 @@ import { Vijandbeheer } from '../systems/Vijandbeheer.js';
 import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
+import { bouwDingen } from '../systems/Dingen.js';
 
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
@@ -17,8 +18,13 @@ export class LevelScene extends Phaser.Scene {
   create() {
     this.besturing = new Besturing(this);
     const level = LEVELS[this.levelNaam];
+    this.levelData = level;
     this.toonNamen = !!level.toonNamen;
+    // Wat de held in dit level kan (bijv. nog geen zwaard). Wie het zwaard al kreeg, houdt het.
+    this.vaardigheden = { ...(level.vaardigheden || {}) };
+    if (this.registry.get('zwaard')) this.vaardigheden.zwaard = true;
     this.lvl = bouwLevel(this, level);
+    this.lvl.dingVlakken = bouwDingen(this, level, this.lvl.hoogte - 2 * TEGEL);
     (level.bordjes || []).forEach((b) => {
       // Donker randje erachter, zodat het ook op een drukke achtergrond leesbaar is.
       this.add.text(b.x * TEGEL, b.y * TEGEL, b.tekst, {
@@ -47,6 +53,9 @@ export class LevelScene extends Phaser.Scene {
 
     this.physics.add.collider(this.held, laag);
     this.physics.add.collider(this.held, blokken, (h, blok) => this.landOpBlok(blok));
+    // Daken, balkons en steigers: alleen van boven, en niet als je er bewust doorheen valt.
+    this.physics.add.collider(this.held, this.lvl.dingVlakken, null,
+      (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + 10);
     this.vijanden = new Vijandbeheer(this);
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y));
     this.physics.add.overlap(this.held, munten, (h, m) => this.pakMunt(m));
@@ -110,8 +119,15 @@ export class LevelScene extends Phaser.Scene {
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
     this.vijanden.bijwerken(dt);
 
-    if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
-    if (held.slaat) this.controleerSlag();
+    if (held.zwaard) {
+      if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
+      if (held.slaat) this.controleerSlag();
+    } else if (b.net('sla') && held.probeerKnuffel()) {
+      // Geen zwaard: je aanval is een knuffel.
+      const wie = this.vijanden.zoekKnuffel(held.knuffelVlak);
+      if (wie) wie.geknuffeld();
+      else this.hartjes(held.x + held.kijkt * 12, held.body.top + 6, 1);
+    }
 
     this.vijanden.controleerAanraking();
 
@@ -204,8 +220,76 @@ export class LevelScene extends Phaser.Scene {
     this.hud.dialoog.open(gesprek, () => {
       this.inGesprek = false;
       this.physics.resume();
-      if (eindigtLevel) this.levelKlaar('Missie gekregen!');
+      if (eindigtLevel && this.levelData.zwaardNaGesprek) this.krijgZwaard();
+      else if (eindigtLevel) this.levelKlaar('Missie gekregen!');
     });
+  }
+
+  // Het coöperatiezwaard: het zwaard komt naar je toe, je houdt het omhoog, en dan is het level klaar.
+  krijgZwaard() {
+    const held = this.held;
+    this.inGesprek = true;
+    this.physics.pause();
+    held.setVelocity(0, 0);
+    this.vaardigheden.zwaard = true;
+    held.vaardig.zwaard = true;
+    this.registry.set('zwaard', true);
+    held.omhoogHouden = true;
+    held.naloop();
+    const zwaard = this.add.image(held.x + 60, held.body.top - 40, 'zwaard').setDepth(30).setAngle(-90).setAlpha(0);
+    const glans = this.add.circle(held.x, held.body.top - 14, 4, 0xfff4b0, 0.7).setDepth(29).setAlpha(0);
+    this.tweens.add({ targets: zwaard, alpha: 1, duration: 300 });
+    this.tweens.add({
+      targets: zwaard, x: held.x + held.kijkt * 2, y: held.body.top - 14, duration: 900, ease: 'Sine.inOut',
+      onComplete: () => {
+        this.tweens.add({ targets: glans, alpha: 0.9, scale: 9, duration: 500, yoyo: true });
+        this.hartjes(held.x, held.body.top - 10, 6);
+        const tekst = this.add.text(held.x, held.body.top - 44, 'het coöperatiezwaard!', {
+          fontFamily: 'monospace', fontSize: '9px', color: '#fff4b0', backgroundColor: 'rgba(0,0,0,0.6)', padding: { x: 4, y: 2 },
+        }).setOrigin(0.5, 1).setDepth(31);
+        this.tweens.add({ targets: tekst, y: tekst.y - 6, duration: 600 });
+        this.time.delayedCall(2200, () => {
+          zwaard.destroy(); glans.destroy(); tekst.destroy();
+          held.omhoogHouden = false;
+          held.naloop();
+          this.inGesprek = false;
+          this.levelKlaar('Je hebt het coöperatiezwaard!');
+        });
+      },
+    });
+  }
+
+  // Hartjes die opstijgen (bij een knuffel).
+  hartjes(x, y, aantal = 4) {
+    for (let i = 0; i < aantal; i++) {
+      const h = this.add.image(x + Phaser.Math.Between(-10, 10), y + Phaser.Math.Between(-4, 6), 'liefde').setDepth(26);
+      this.tweens.add({
+        targets: h, y: h.y - Phaser.Math.Between(18, 30), x: h.x + Phaser.Math.Between(-6, 6), alpha: 0,
+        delay: i * 70, duration: 750, onComplete: () => h.destroy(),
+      });
+    }
+  }
+
+  // Een wolkje met tekst boven iemands hoofd.
+  zegIets(wie, tekst) {
+    if (wie.zegt) wie.zegt.destroy();
+    const t = this.add.text(wie.x, wie.body.top - 6, tekst, {
+      fontFamily: 'monospace', fontSize: '8px', color: '#111111', backgroundColor: '#ffffff',
+      padding: { x: 3, y: 2 }, wordWrap: { width: 130 }, align: 'center',
+    }).setOrigin(0.5, 1).setDepth(40);
+    // Binnen beeld houden.
+    const zicht = this.cameras.main.worldView;
+    t.x = Phaser.Math.Clamp(t.x, zicht.x + t.width / 2 + 2, zicht.right - t.width / 2 - 2);
+    wie.zegt = t;
+    this.tweens.add({ targets: t, alpha: 0, delay: 2300, duration: 300, onComplete: () => t.destroy() });
+  }
+
+  // Een kort teken boven een vijand (bijv. ! als een meeuw gaat duiken).
+  roep(wie, teken) {
+    const t = this.add.text(wie.x, wie.y - 18, teken, {
+      fontFamily: 'monospace', fontSize: '10px', color: '#ffdd55', stroke: '#000000', strokeThickness: 2,
+    }).setOrigin(0.5, 1).setDepth(40);
+    this.tweens.add({ targets: t, y: t.y - 6, alpha: 0, duration: 500, onComplete: () => t.destroy() });
   }
 
   // De camera blijft binnen de kamer (straat of binnen) waar x in ligt.

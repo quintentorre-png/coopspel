@@ -1,15 +1,18 @@
 // Uitleg van de besturing. Staat bij de start in beeld en verdwijnt als je
 // een stukje gelopen hebt. Met H of het vraagteken haal je hem terug.
 
+// Elke rij: [toets, wat het doet, alleen als (vaardigheid)]. 'aanval' wordt slaan of knuffelen.
 const TOETSEN = [
   ['pijltjes', 'lopen'],
   ['spatie of pijl omhoog', 'springen (langer = hoger)'],
-  ['X', 'slaan'],
+  ['X', 'aanval'],
+  ['pijl omlaag', 'bukken'],
+  ['omlaag + spatie', 'door een dak naar beneden'],
   ['C of shift', 'dash'],
-  ['in de lucht pijl omlaag', 'stuiteren op vijand of blok'],
+  ['in de lucht pijl omlaag', 'stuiteren op vijand of blok', 'stuiteren'],
   ['X, spatie of omhoog bij een wolkje', 'praten'],
   ['X, spatie of omhoog bij een deur', 'naar binnen'],
-  ['nog eens springen in de lucht', 'dubbelsprong'],
+  ['nog eens springen in de lucht', 'dubbelsprong', 'dubbelsprong'],
   ['tegen muur + springen', 'muursprong'],
   ['H', 'uitleg aan of uit'],
 ];
@@ -17,12 +20,14 @@ const TOETSEN = [
 const AANRAAK = [
   ['< >', 'lopen'],
   ['A', 'springen (langer = hoger)'],
-  ['X', 'slaan'],
+  ['X', 'aanval'],
+  ['v', 'bukken'],
+  ['v + A', 'door een dak naar beneden'],
   ['D', 'dash'],
-  ['in de lucht v', 'stuiteren op vijand of blok'],
+  ['in de lucht v', 'stuiteren op vijand of blok', 'stuiteren'],
   ['X, A of ^ bij een wolkje', 'praten'],
   ['X, A of ^ bij een deur', 'naar binnen'],
-  ['nog eens A in de lucht', 'dubbelsprong'],
+  ['nog eens A in de lucht', 'dubbelsprong', 'dubbelsprong'],
   ['?', 'uitleg aan of uit'],
 ];
 
@@ -48,7 +53,12 @@ export class Uitleg {
 
   vulTekst() {
     this.aanraak = this.knoppen.aan;
-    const rijen = this.aanraak ? AANRAAK : TOETSEN;
+    const held = this.scene.level && this.scene.level.held;
+    const kan = (held && held.vaardig) || {};
+    const zwaard = !held || held.zwaard;
+    const rijen = (this.aanraak ? AANRAAK : TOETSEN)
+      .filter((r) => !r[2] || (kan[r[2]] !== false && (r[2] !== 'stuiteren' || zwaard)))
+      .map(([k, w]) => [k, w === 'aanval' ? (zwaard ? 'slaan met het zwaard' : 'knuffelen') : w]);
     const breed = Math.max(...rijen.map((r) => r[0].length));
     this.tekst.setText(['BESTURING', ...rijen.map(([k, w]) => `${k.padEnd(breed)}  ${w}`)].join('\n'));
   }

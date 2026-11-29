@@ -27,8 +27,17 @@ function zorgVoorPlaatje(scene, sleutel, b, h, kleur, vorm) {
 export class Vijand extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y, soort) {
     // Echte art als die er is (vijand_<naam>), anders een grijs blokje op maat.
-    const artSleutel = `vijand_${soort.naam}`;
-    const metArt = scene.textures.exists(artSleutel);
+    // Welk plaatje: vijand_<naam>, of uit soort.art (een lijstje, bijv. drie verschillende bewoners),
+    // of zolang dat er niet is soort.vervanger (een ouder plaatje).
+    const keuzes = soort.art ? [].concat(soort.art) : [`vijand_${soort.naam}`];
+    Vijand.teller = (Vijand.teller || 0) + 1;
+    let artSleutel = keuzes[Vijand.teller % keuzes.length];
+    if (!scene.textures.exists(artSleutel)) artSleutel = keuzes.find((k) => scene.textures.exists(k));
+    if (!artSleutel && soort.vervanger) {
+      const v = [].concat(soort.vervanger);
+      artSleutel = v[Vijand.teller % v.length];
+    }
+    const metArt = !!artSleutel && scene.textures.exists(artSleutel);
     const sleutel = metArt ? artSleutel : `v_${soort.b}x${soort.h}_${soort.kleur || 0x9a9a9a}_${soort.vorm || 'blok'}`;
     if (!metArt) zorgVoorPlaatje(scene, sleutel, soort.b, soort.h, soort.kleur || 0x9a9a9a, soort.vorm);
     super(scene, x, y, sleutel);
@@ -83,7 +92,10 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     this.verdoofd = Math.max(0, this.verdoofd - dt * 1000);
     this.gedrag.forEach((g) => g.bijwerken && g.bijwerken(this, dt));
     this.setFlipX(this.richting < 0);
-    if (this.artSleutel) speel(this, this.artSleutel, Math.abs(this.body.velocity.x) > 5 ? 'lopen' : 'stil');
+    if (this.artSleutel && !this.knuffelBezig) {
+      const staat = (this.duikt && 'duik') || (Math.abs(this.body.velocity.x) > 5 ? 'lopen' : 'stil');
+      speel(this, this.artSleutel, staat === 'duik' && !this.scene.anims.exists(`${this.artSleutel}_duik`) ? 'lopen' : staat);
+    }
     if (this.label) this.label.setPosition(this.x, this.body.top - 2);
   }
 
@@ -139,6 +151,26 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
       }).setOrigin(0.5).setDepth(4);
       this.scene.tweens.add({ targets: ster, y: vloer - 22, alpha: 0, duration: 1400, onComplete: () => ster.destroy() });
     });
+  }
+
+  // De held knuffelt deze vijand (of bewoner). Zakenmensen kunnen niet tegen liefde en vallen om;
+  // bewoners vinden het prima en zeggen iets aardigs.
+  geknuffeld() {
+    if (!this.active || this.ko || this.knuffelBezig) return;
+    const s = this.scene;
+    const zinnen = (s.levelData && s.levelData.knuffelZinnen && s.levelData.knuffelZinnen[this.soort.knuffelZinnen || this.naam]) || [];
+    this.knuffelBezig = true;
+    this.setVelocity(0, 0);
+    this.verdoofd = 900;
+    s.hartjes(this.x, this.body.top);
+    if (zinnen.length) s.zegIets(this, Phaser.Utils.Array.GetRandom(zinnen));
+    if (this.soort.knuffel === 'blij') {
+      // Even blij stilstaan, dan weer verder.
+      if (this.artSleutel && s.anims.exists(`${this.artSleutel}_blij`)) this.play(`${this.artSleutel}_blij`);
+      s.time.delayedCall(1600, () => { if (this.active) this.knuffelBezig = false; });
+      return;
+    }
+    s.time.delayedCall(450, () => { if (this.active) this.sterf(); });
   }
 
   // De vloer recht onder de vijand (voor zwevende vijanden die neervallen).
