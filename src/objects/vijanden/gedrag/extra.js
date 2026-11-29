@@ -82,6 +82,64 @@ export const duwen = ({ kracht = 160 } = {}) => () => ({
   },
 });
 
+// Echte duw-aanval (zakenman, Q ronde 7): staat stil, zet zich schrap en duwt met twee handen.
+// De held valt om (kost geen leven). Ook bewoners die in de weg lopen worden omvergeduwd.
+export const duwAanval = ({ bereik = 22, opbouwMs = 260, naMs = 380, pauzeMs = 900, kracht = 170, bewoners = true } = {}) => () => ({
+  start(v) { v.duwT = 0; v.duwPauze = 0; },
+  bijwerken(v, dt) {
+    const ms = dt * 1000;
+    v.duwPauze = Math.max(0, v.duwPauze - ms);
+    if (v.duwT > 0) {
+      const voor = v.duwT;
+      v.duwT -= ms;
+      v.setVelocityX(0);
+      // Het moment van de duw.
+      if (voor > naMs && v.duwT <= naMs && v.duwDoel && v.duwDoel.active) {
+        const d = v.duwDoel;
+        const dx = (d.x - v.x) * v.richting;
+        if (dx > -12 && dx < bereik + 16 && Math.abs(d.body.bottom - v.body.bottom) < 24) {
+          if (d === v.held) { if (d.duwOm(v.x, kracht)) v.scene.hud.werkBij(); } else d.duwOm(v.x);
+        }
+      }
+      if (v.duwT <= 0) { v.duwt = false; v.duwPauze = pauzeMs; }
+      return;
+    }
+    if (v.duwPauze > 0 || !v.body.blocked.down) return;
+    const voorMij = (d) => {
+      const dx = (d.x - v.x) * v.richting;
+      return dx > 0 && dx < bereik && Math.abs(d.body.bottom - v.body.bottom) < 20;
+    };
+    let doel = null;
+    const h = v.held;
+    if (h && !h.neerTijd && !h.valtNeer && h.onkwetsbaar <= 0 && voorMij(h)) doel = h;
+    if (!doel && bewoners) {
+      doel = v.scene.vijanden.lijst.find((a) => a !== v && a.active && !a.ko && a.soort.vriendelijk
+        && !a.knuffelBezig && voorMij(a)) || null;
+    }
+    if (!doel) return;
+    v.duwDoel = doel;
+    v.duwT = opbouwMs + naMs;
+    v.duwt = true;
+    v.setVelocityX(0);
+  },
+  // Tegen hem aan lopen: hij draait zich om en duwt (of, net na een duw, een zacht zetje terug).
+  bijAanraking(v, held) {
+    if (held.onkwetsbaar > 0 || held.neerTijd > 0 || held.valtNeer || v.duwt) return true;
+    if (v.duwPauze <= 0) {
+      v.richting = held.x < v.x ? -1 : 1;
+      v.duwDoel = held;
+      v.duwT = opbouwMs * 0.6 + naMs;
+      v.duwt = true;
+      v.setVelocityX(0);
+      return true;
+    }
+    const weg = held.x < v.x ? -1 : 1;
+    held.setVelocity(weg * 80, -40);
+    held.terugslag = 120;
+    return true;
+  },
+});
+
 // Laat een spoor asfalt achter waarop de held langzamer loopt.
 export const asfaltSpoor = ({ elkeMs = 250, blijftMs = 6000, factor = 0.45 } = {}) => () => ({
   start(v) { v.spoorT = 0; },

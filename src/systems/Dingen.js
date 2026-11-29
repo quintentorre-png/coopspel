@@ -21,6 +21,13 @@ export const DINGEN = {
   kraam_rood: { b: 39, h: 45, vlakken: [[0, 38, 43]] },
   kraam_blauw: { b: 50, h: 47, vlakken: [[0, 49, 45]] },
   boot: { b: 71, h: 29, vlakken: [[2, 67, 24]] },
+  // Ronde 7: Osdorpplein, de bouwcoöperatie en het Sloterpark. zak = zoveel pixels stoep onderaan het plaatje
+  // (die zakt in de straat weg).
+  winkelcentrum: { b: 256, h: 139, zak: 10, vlakken: [[9, 35, 79], [36, 70, 108], [71, 104, 116], [105, 138, 124], [139, 172, 132], [173, 226, 137], [227, 249, 130]] },
+  bouwplaats: { b: 256, h: 137, zak: 9, vlakken: [[29, 70, 38], [107, 129, 35], [107, 129, 54], [107, 129, 74], [70, 131, 104],
+    [187, 230, 36], [187, 230, 55], [187, 230, 74], [187, 230, 94], [132, 182, 105], [132, 255, 130]], klim: [[124, 74, 9], [212, 130, 36]] },
+  meervaart: { b: 256, h: 151, zak: 9, vlakken: [[10, 38, 52], [39, 72, 136], [73, 111, 147], [112, 125, 141], [126, 156, 93], [157, 212, 99], [213, 230, 95]] },
+  ylamp: { b: 31, h: 104, vlakken: [[0, 30, 101]], klim: [[15, 101, 0]] },
 
   // Wonen (Oost)
   lantaarn: { b: 26, h: 128, vlakken: [[2, 23, 120]], klim: [[13, 120, 0]] }, // Amsterdamse lantaarnpaal met kroon
@@ -46,7 +53,7 @@ export function bouwDingen(scene, level, vloerY) {
     const soort = DINGEN[d.soort];
     if (!soort) return;
     const midden = d.x * TEGEL + TEGEL / 2;
-    const onder = d.y !== undefined ? d.y * TEGEL : vloerY;
+    const onder = (d.y !== undefined ? d.y * TEGEL : vloerY) + (soort.zak || 0);
     const links = Math.round(midden - soort.b / 2);
     const sleutel = scene.textures.exists(`ding_${d.soort}`) ? `ding_${d.soort}` : null;
     if (sleutel) {

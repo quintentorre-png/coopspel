@@ -10,10 +10,13 @@ function grondVoor(v) {
 }
 
 // Heen en weer lopen, omdraaien bij muur of rand.
-export const lopen = ({ snelheid = 28, randOmdraaien = true } = {}) => () => ({
+export const lopen = ({ snelheid = 28, randOmdraaien = true, bereik = 0 } = {}) => () => ({
   bijwerken(v) {
     if (v.verdoofd > 0) return;
     const b = v.body;
+    // bereik: niet verder dan zoveel pixels van de startplek (heen en weer).
+    if (bereik && v.x < v.thuis.x - bereik) v.richting = 1;
+    if (bereik && v.x > v.thuis.x + bereik) v.richting = -1;
     if (b.blocked.left) v.richting = 1;
     if (b.blocked.right) v.richting = -1;
     if (randOmdraaien && b.blocked.down && !grondVoor(v)) v.richting *= -1;
@@ -267,5 +270,66 @@ export const meeuwDuik = ({
       v.richting = Math.sign(v.duikNaar.x - v.x) || 1;
       v.scene.roep(v, '!');
     }
+  },
+});
+
+// Verkeer (fatbike, Q ronde 7): wacht tot de held in zicht is en scheurt dan hard voorbij.
+// Hij wil je niet raken, het is gewoon verkeer: bellen, schelden dat je opzij moet, en door.
+// Voorbij de held (of van het scherm af) komt hij na een tijdje weer vanaf zijn startplek.
+export const verkeer = ({ snelheid = 150, zicht = 330, scheldZinnen = ['Opzij!', 'Kijk uit, man!', 'Uit de weg!', 'Fietspad, hallo!', 'Ring ring!'] } = {}) => () => ({
+  start(v) { v.rijdt = false; v.geroepen = false; v.richting = -1; },
+  bijwerken(v) {
+    if (v.verdoofd > 0) return;
+    const h = v.held;
+    if (!v.rijdt) {
+      v.setVelocityX(0);
+      if (Math.abs(h.x - v.x) < zicht) {
+        v.rijdt = true; v.geroepen = false; v.richting = h.x < v.x ? -1 : 1;
+        v.scene.zegIets(v, 'Ring ring!');
+      }
+      return;
+    }
+    v.setVelocityX(v.richting * snelheid);
+    const voor = (h.x - v.x) * v.richting;
+    if (!v.geroepen && voor > 0 && voor < 110) {
+      v.geroepen = true;
+      v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(scheldZinnen));
+    }
+    // Ver voorbij de held of tegen een muur: terug naar het begin en wachten.
+    if (voor < -320 || v.body.blocked.left || v.body.blocked.right) {
+      v.setPosition(v.thuis.x, v.thuis.y);
+      v.rijdt = false;
+      v.verdoofd = 1500;
+    }
+  },
+  bijHeldGeraakt(v) { v.scene.zegIets(v, 'Kijk dan uit waar je loopt!'); },
+});
+
+// Gans uit het Sloterpark: waggelt rond, en als je te dichtbij komt rent hij blazend op je af.
+export const gansBlazen = ({ snelheid = 20, aanval = 105, bereik = 70, aanvalMs = 900 } = {}) => () => ({
+  start(v) { v.blaasT = 0; v.blaasPauze = 0; },
+  bijwerken(v, dt) {
+    if (v.verdoofd > 0) return;
+    const ms = dt * 1000;
+    v.blaasPauze = Math.max(0, v.blaasPauze - ms);
+    if (v.blaasT > 0) {
+      v.blaasT -= ms;
+      v.setVelocityX(v.richting * aanval);
+      if (v.blaasT <= 0) { v.duwt = false; v.blaasPauze = 1400; }
+      return;
+    }
+    const d = Math.abs(v.held.x - v.x);
+    if (v.blaasPauze <= 0 && d < bereik && Math.abs(v.held.body.bottom - v.body.bottom) < 30) {
+      v.richting = v.richtingNaarHeld();
+      v.blaasT = aanvalMs;
+      v.duwt = true; // speelt de _duwen (blazen) animatie als die er is
+      v.scene.zegIets(v, 'SSSSS!');
+      return;
+    }
+    const b = v.body;
+    if (b.blocked.left) v.richting = 1;
+    if (b.blocked.right) v.richting = -1;
+    if (b.blocked.down && !grondVoor(v)) v.richting *= -1;
+    v.setVelocityX(v.richting * snelheid);
   },
 });

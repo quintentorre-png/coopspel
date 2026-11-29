@@ -6,7 +6,7 @@ import { HELD, WERELD } from '../config.js';
 import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 
 const TERUGVAL = {
-  rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen',
+  rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
   landen: 'stil', bukken: 'stil', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
 };
 
@@ -43,6 +43,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.bukt = false;
     this.knuffelTijd = 0;     // bezig met een knuffel (zonder zwaard is dat je aanval)
     this.knuffelPauze = 0;
+    this.neerTijd = 0;        // na een klap even op de grond liggen
+    this.valtNeer = false;
     this.doorvallen = 0;      // even door dunne vlakken (bushokje, balkon) heen vallen
     this.vaardig = { ...ALLE_VAARDIGHEDEN, ...(scene.vaardigheden || {}) };
     this.knuffelVlak = new Phaser.Geom.Rectangle(0, 0, 26, 34);
@@ -80,6 +82,24 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (grond) {
       this.luchtSprongen = HELD.KAN_DUBBELSPRONG && this.vaardig.dubbelsprong ? 1 : 0;
       this.dashKlaar = true;
+    }
+
+    // Geraakt: je vliegt even weg, valt op de grond en blijft daar kort liggen (Q, ronde 7).
+    if (this.valtNeer && grond && this.terugslag <= 0) {
+      this.valtNeer = false;
+      this.neerTijd = HELD.NEER_MS;
+      this.onkwetsbaar = Math.max(this.onkwetsbaar, HELD.NEER_MS + 700);
+    }
+    if (this.neerTijd > 0) {
+      this.neerTijd -= ms;
+      this.buffer = 0;
+      this.pogo = false;
+      const vx = this.body.velocity.x;
+      const stap = HELD.REMMEN * dt * 0.5;
+      this.setVelocityX(Math.abs(vx) <= stap ? 0 : vx - Math.sign(vx) * stap);
+      this.body.setGravityY(0);
+      this.naloop();
+      return;
     }
 
     // Klimmen op een ladder of paal: omhoog of omlaag houden als je ervoor staat.
@@ -221,7 +241,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   // Welke animatie hoort bij wat de held nu doet? (Alleen als er art is.)
   staat() {
-    if (this.terugslag > 0) return 'geraakt';
+    if (this.neerTijd > 0) return 'neer';
+    if (this.terugslag > 0 || this.valtNeer) return 'geraakt';
     if (this.omhoogHouden) return 'omhoog';
     if (this.klimt) return 'klimmen';
     if (this.dashTijd > 0) return 'dash';
@@ -248,6 +269,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const metZwaard = this.zwaard && anims.exists(`heldz_${staat}`);
     if (!metZwaard) while (TERUGVAL[staat] && !anims.exists(`held_${staat}`)) staat = TERUGVAL[staat];
     speel(this, metZwaard ? 'heldz' : 'held', staat);
+    // Nog geen plaatje van liggen: dan kantelt de held plat op de grond.
+    const plat = this.neerTijd > 0 && !anims.exists(`${metZwaard ? 'heldz' : 'held'}_neer`);
+    const hoek = plat ? this.neerKant * 90 * Math.min(1, (HELD.NEER_MS - this.neerTijd) / 120) : 0;
+    if (this.angle !== hoek) this.setAngle(hoek);
     // Op de ladder: alleen bewegen als je klimt.
     if (this.klimt) {
       if (this.body.velocity.y === 0) this.anims.pause(); else this.anims.resume();
@@ -341,14 +366,31 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   raak(vanX) {
     if (this.onkwetsbaar > 0) return false;
+    this.levens -= 1;
+    this.omver(vanX, 120, -180);
+    this.onkwetsbaar = HELD.ONKWETSBAAR_MS;
+    return true;
+  }
+
+  // Omvergeduwd (door een zakenman): je valt op de grond, maar het kost geen leven.
+  duwOm(vanX, kracht = 170) {
+    if (this.onkwetsbaar > 0 || this.neerTijd > 0) return false;
+    this.omver(vanX, kracht, -150);
+    this.onkwetsbaar = 400;
+    return true;
+  }
+
+  omver(vanX, vx, vy) {
     this.knuffelTijd = 0;
     if (this.klimt) this.stopKlimmen();
-    this.levens -= 1;
-    this.onkwetsbaar = HELD.ONKWETSBAAR_MS;
+    this.dashTijd = 0;
+    this.body.setAllowGravity(true);
     this.terugslag = 250;
     const weg = this.x < vanX ? -1 : 1;
-    this.setVelocity(weg * 120, -180);
-    return true;
+    this.setVelocity(weg * vx, vy);
+    this.valtNeer = true;
+    this.neerKant = weg;
+    if (this.bukt) { this.bukt = false; this.pasRaakvlakAan(); }
   }
 
   werkVlakkenBij() {

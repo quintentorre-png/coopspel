@@ -93,8 +93,9 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     this.gedrag.forEach((g) => g.bijwerken && g.bijwerken(this, dt));
     this.setFlipX(this.richting < 0);
     if (this.artSleutel && !this.knuffelBezig) {
-      const staat = (this.duikt && 'duik') || (Math.abs(this.body.velocity.x) > 5 ? 'lopen' : 'stil');
-      speel(this, this.artSleutel, staat === 'duik' && !this.scene.anims.exists(`${this.artSleutel}_duik`) ? 'lopen' : staat);
+      let staat = (this.duwt && 'duwen') || (this.duikt && 'duik') || (Math.abs(this.body.velocity.x) > 5 ? 'lopen' : 'stil');
+      if (!this.scene.anims.exists(`${this.artSleutel}_${staat}`)) staat = Math.abs(this.body.velocity.x) > 5 ? 'lopen' : 'stil';
+      speel(this, this.artSleutel, staat);
     }
     if (this.label) this.label.setPosition(this.x, this.body.top - 2);
   }
@@ -205,6 +206,35 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
       if (y > this.scene.lvl.hoogte) break;
     }
     return this.body.bottom;
+  }
+
+  // Omvergeduwd (een bewoner door een zakenman): even op de grond, opstaan en er iets van zeggen.
+  duwOm(vanX) {
+    if (!this.active || this.ko || this.knuffelBezig) return false;
+    const s = this.scene;
+    const kant = this.x < vanX ? -1 : 1;
+    this.knuffelBezig = true;
+    this.verdoofd = 99999;
+    this.setVelocity(kant * 60, -90);
+    const neer = this.artSleutel && `${this.artSleutel}_neer`;
+    const opstaan = () => {
+      if (!this.active) return;
+      this.knuffelBezig = false;
+      this.verdoofd = 0;
+      const zinnen = (s.levelData && s.levelData.duwZinnen && s.levelData.duwZinnen[this.naam]) || [];
+      if (zinnen.length) s.zegIets(this, Phaser.Utils.Array.GetRandom(zinnen));
+    };
+    if (neer && s.anims.exists(neer)) {
+      this.anims.stop();
+      this.play(neer);
+      this.once('animationcomplete', opstaan);
+    } else {
+      // Geen plaatje van liggen: omkantelen om de voeten, even liggen, weer overeind.
+      this.anims.stop();
+      s.tweens.add({ targets: this, angle: 90 * kant, duration: 200, ease: 'Quad.in', delay: 120 });
+      s.tweens.add({ targets: this, angle: 0, duration: 220, ease: 'Back.out', delay: 1100, onComplete: opstaan });
+    }
+    return true;
   }
 
   // De held botst tegen deze vijand.

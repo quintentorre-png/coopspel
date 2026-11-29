@@ -5,6 +5,7 @@ import { Persoon } from '../objects/Persoon.js';
 // Letters in de kaart die een vijandsoort neerzetten.
 const VIJAND_LETTERS = {
   E: 'Loper', p: 'Maatpakje', j: 'Folderjongen', k: 'Opkoopbrief', r: 'Rat', z: 'Zakenman', m: 'Meeuw', b: 'Bewoner',
+  w: 'Winkelwagen', f: 'Fatbike', g: 'Gans',
 };
 
 const TEGELSOORTEN = { straat: 1, platform: 3, school: 5, vloer: 7 };
