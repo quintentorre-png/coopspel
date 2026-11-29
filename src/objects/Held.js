@@ -7,7 +7,7 @@ import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen',
-  landen: 'stil', bukken: 'stil', knuffelen: 'stil', omhoog: 'stil',
+  landen: 'stil', bukken: 'stil', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -80,6 +80,23 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (grond) {
       this.luchtSprongen = HELD.KAN_DUBBELSPRONG && this.vaardig.dubbelsprong ? 1 : 0;
       this.dashKlaar = true;
+    }
+
+    // Klimmen op een ladder of paal: omhoog of omlaag houden als je ervoor staat.
+    const ladder = this.zoekLadder();
+    if (!this.klimt && ladder && this.dashTijd <= 0 && !this.knuffelt && this.terugslag <= 0) {
+      const omhoog = b.vast('omhoog') && this.body.bottom > ladder.top + 2;
+      const omlaag = b.vast('omlaag') && this.body.bottom < ladder.bottom - 2
+        && (!grond || Math.abs(this.body.bottom - ladder.top) < 4);
+      if (omhoog || omlaag) {
+        this.klimt = ladder;
+        this.buffer = 0;
+        if (omlaag) this.y += 3;
+      }
+    }
+    if (this.klimt) {
+      this.klimmen(b);
+      return;
     }
 
     let richting = (b.vast('rechts') ? 1 : 0) - (b.vast('links') ? 1 : 0);
@@ -206,6 +223,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   staat() {
     if (this.terugslag > 0) return 'geraakt';
     if (this.omhoogHouden) return 'omhoog';
+    if (this.klimt) return 'klimmen';
     if (this.dashTijd > 0) return 'dash';
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
@@ -230,6 +248,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const metZwaard = this.zwaard && anims.exists(`heldz_${staat}`);
     if (!metZwaard) while (TERUGVAL[staat] && !anims.exists(`held_${staat}`)) staat = TERUGVAL[staat];
     speel(this, metZwaard ? 'heldz' : 'held', staat);
+    // Op de ladder: alleen bewegen als je klimt.
+    if (this.klimt) {
+      if (this.body.velocity.y === 0) this.anims.pause(); else this.anims.resume();
+    }
 
     if (this.texture.key !== this.vorigPlaatje) this.pasRaakvlakAan();
     this.setAlpha(this.onkwetsbaar > 0 && Math.floor(this.onkwetsbaar / 80) % 2 ? 0.3 : 1);
@@ -244,6 +266,53 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   dubbelWolkje() {
     const w = this.scene.add.rectangle(this.x, this.body.bottom + 2, 16, 3, 0xffffff, 0.7).setDepth(9);
     this.scene.tweens.add({ targets: w, scaleX: 2, alpha: 0, duration: 220, onComplete: () => w.destroy() });
+  }
+
+  // Staat er een ladder of paal waar de held nu is?
+  zoekLadder() {
+    const body = this.body;
+    return (this.scene.ladders || []).find((l) => Math.abs(this.x - l.x) < 9
+      && body.bottom >= l.top - 2 && body.top <= l.bottom) || null;
+  }
+
+  stopKlimmen() {
+    this.klimt = null;
+    this.body.setAllowGravity(true);
+  }
+
+  // Op de ladder: omhoog en omlaag, springen = eraf springen, opzij = eraf stappen.
+  klimmen(b) {
+    const l = this.klimt;
+    if (this.bukt) { this.bukt = false; this.pasRaakvlakAan(); }
+    this.body.setAllowGravity(false);
+    this.body.setGravityY(0);
+    this.x = l.x;
+    this.doorvallen = 120; // door de planken van een steiger heen klimmen
+    this.luchtSprongen = HELD.KAN_DUBBELSPRONG && this.vaardig.dubbelsprong ? 1 : 0;
+    this.dashKlaar = true;
+    const r = (b.vast('omlaag') ? 1 : 0) - (b.vast('omhoog') ? 1 : 0);
+    const opzij = (b.vast('rechts') ? 1 : 0) - (b.vast('links') ? 1 : 0);
+    this.setVelocity(0, r * HELD.KLIM);
+    if (opzij !== 0) this.kijkt = opzij;
+    // Pijl omhoog is ook springen: alleen een sprong zonder omhoog telt als eraf springen.
+    if (b.net('spring') && !b.vast('omhoog')) {
+      this.stopKlimmen();
+      this.doorvallen = 0;
+      this.setVelocity(opzij * HELD.LOOP, -HELD.SPRONG * 0.85);
+    } else if (opzij !== 0 && (b.net('rechts') || b.net('links'))) {
+      this.stopKlimmen();
+      this.doorvallen = 0;
+      this.setVelocity(opzij * HELD.LOOP * 0.6, 0);
+    } else if (r < 0 && this.body.bottom <= l.top) {
+      // Boven: op het dak of de lamp gaan staan.
+      this.stopKlimmen();
+      this.doorvallen = 0;
+      this.y -= this.body.bottom - l.top;
+      this.setVelocityY(0);
+    } else if (r > 0 && this.body.bottom >= l.bottom - 1) {
+      this.stopKlimmen();
+    }
+    this.naloop();
   }
 
   // De aanval: met zwaard een slag, zonder zwaard een knuffel.
@@ -273,6 +342,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   raak(vanX) {
     if (this.onkwetsbaar > 0) return false;
     this.knuffelTijd = 0;
+    if (this.klimt) this.stopKlimmen();
     this.levens -= 1;
     this.onkwetsbaar = HELD.ONKWETSBAAR_MS;
     this.terugslag = 250;

@@ -263,7 +263,7 @@ export const meeuwDuik = ({
       v.setVelocity(0, 0);
       v.duikVan = { x: v.x, y: v.y };
       // Laagste punt: net boven een gebukte held (raakvlak van een staande held wel).
-      v.duikNaar = { x: v.held.x + v.held.body.velocity.x * 0.35, y: v.held.body.bottom - 40 };
+      v.duikNaar = { x: v.held.x + v.held.body.velocity.x * 0.35, y: v.held.body.bottom - 36 };
       v.richting = Math.sign(v.duikNaar.x - v.x) || 1;
       v.scene.roep(v, '!');
     }

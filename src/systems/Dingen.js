@@ -9,12 +9,13 @@ import { TEGEL } from '../config.js';
 
 // Per soort: maat van het plaatje (b x h) en de vlakken waar je op kunt staan:
 // [van x, tot x, hoogte boven de onderkant], in pixels van het plaatje.
+// klim: [x, hoogte boven, hoogte onder] = een ladder of paal die je op kunt klimmen.
 export const DINGEN = {
   halte: { b: 103, h: 52, vlakken: [[0, 101, 51]] },
   bushokje: { b: 57, h: 46, vlakken: [[0, 56, 45]] },
   container: { b: 64, h: 43, vlakken: [[2, 61, 41]] },
-  lamp: { b: 20, h: 102, vlakken: [[0, 19, 97]] },
-  steiger: { b: 80, h: 139, vlakken: [[0, 79, 41], [0, 79, 79], [0, 79, 117]] },
+  lamp: { b: 20, h: 102, vlakken: [[0, 19, 97]], klim: [[10, 97, 0]] },
+  steiger: { b: 80, h: 139, vlakken: [[0, 79, 41], [0, 79, 79], [0, 79, 117]], klim: [[24, 117, 0]] },
   vrachtwagen: { b: 159, h: 84, vlakken: [[2, 117, 83], [118, 146, 67]] },
   flat: { b: 118, h: 131, vlakken: [[41, 73, 46], [33, 81, 59], [33, 81, 90], [0, 117, 125]] },
   kraam_rood: { b: 39, h: 45, vlakken: [[0, 38, 43]] },
@@ -25,6 +26,15 @@ export const DINGEN = {
 // Zet alle dingen neer. Geeft de groep met stavlakken terug.
 export function bouwDingen(scene, level, vloerY) {
   const vlakken = scene.physics.add.staticGroup();
+  const ladders = [];
+  // Een stavlak (alleen de bovenkant botst).
+  const maakVlak = (x, y, b) => {
+    const vlak = scene.add.zone(x + b / 2, y + 4, b, 8);
+    vlakken.add(vlak);
+    vlak.body.checkCollision.down = false;
+    vlak.body.checkCollision.left = false;
+    vlak.body.checkCollision.right = false;
+  };
   (level.dingen || []).forEach((d) => {
     const soort = DINGEN[d.soort];
     if (!soort) return;
@@ -43,13 +53,22 @@ export function bouwDingen(scene, level, vloerY) {
       const y = onder - hoog;
       const b = tot - van + 1;
       if (!sleutel) scene.add.rectangle(x, y, b, 4, 0x9a9a9a).setOrigin(0).setDepth(-1);
-      const vlak = scene.add.zone(x + b / 2, y + 4, b, 8);
-      vlakken.add(vlak);
       // Alleen de bovenkant telt: van onder of opzij ga je er gewoon langs.
-      vlak.body.checkCollision.down = false;
-      vlak.body.checkCollision.left = false;
-      vlak.body.checkCollision.right = false;
+      maakVlak(x, y, b);
+    });
+    (soort.klim || []).forEach(([kx, boven, onderkant]) => {
+      ladders.push({ x: links + kx, top: onder - boven, bottom: onder - onderkant });
     });
   });
+  // Losse ladders (getekend), met bovenaan een vlak om op te staan.
+  (level.ladders || []).forEach((l) => {
+    const x = l.x * TEGEL + TEGEL / 2;
+    const top = l.van * TEGEL;
+    const bottom = l.tot * TEGEL;
+    scene.add.tileSprite(x, top, 14, bottom - top, 'ladder').setOrigin(0.5, 0).setDepth(-1);
+    maakVlak(x - 10, top, 20);
+    ladders.push({ x, top, bottom });
+  });
+  scene.ladders = ladders;
   return vlakken;
 }
