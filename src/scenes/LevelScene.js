@@ -73,10 +73,8 @@ export class LevelScene extends Phaser.Scene {
     }
 
     const held = this.held;
-    held.bijwerken(b, dt);
-    this.lvl.vijanden.forEach((v) => v.bijwerken(dt));
 
-    // Praten of slaan.
+    // Praten gaat voor springen en slaan: bij iemand met een wolkje praat je.
     const persoon = this.lvl.personen.find((p) => p.dichtbij(held) && held.opGrond);
     this.lvl.personen.forEach((p) => p.toonWolkje(p === persoon));
     if (persoon && (b.net('omhoog') || b.net('sla'))) {
@@ -84,6 +82,11 @@ export class LevelScene extends Phaser.Scene {
       this.startGesprek(persoon.gesprek);
       return;
     }
+
+    held.bijwerken(b, dt);
+    if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
+    this.lvl.vijanden.forEach((v) => v.bijwerken(dt));
+
     if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
     if (held.slaat) this.controleerSlag();
 

@@ -10,10 +10,11 @@ Alles is nu nog grijs. Zo testen we eerst of het lopen, springen en slaan goed v
 | Wat | Toetsenbord | Telefoon |
 |---|---|---|
 | Lopen | pijltjes of A/D | `<` en `>` |
-| Springen (langer vasthouden = hoger) | spatie, Z of K | `A` |
+| Springen (langer vasthouden = hoger) | spatie, pijl omhoog, W, Z of K | `A` |
 | Slaan | X of J | `X` |
 | Stuiteren: in de lucht omlaag houden en op een vijand of blok landen | pijl omlaag of S | `v` |
 | Praten (bij iemand met een wolkje) | pijl omhoog, W of X | `X` |
+| Uitleg besturing aan/uit | H | `?` linksboven |
 | Gesprek verder | spring, sla of omhoog | tik op het scherm |
 
 ## Testomgeving (speeltuin)

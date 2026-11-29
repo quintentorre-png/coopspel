@@ -2,8 +2,8 @@
 // De rest van het spel vraagt alleen: "is links ingedrukt?", "is springen net ingedrukt?".
 //
 // Toetsenbord:
-//   pijltjes of WASD   lopen, omlaag = stuiteren in de lucht, omhoog = praten
-//   spatie, Z of K     springen
+//   pijltjes of WASD   lopen, omlaag = stuiteren in de lucht
+//   spatie, pijl omhoog, W, Z of K   springen (bij iemand met een wolkje: praten)
 //   X of J             slaan (en praten als je bij iemand staat)
 
 const KNOPPEN = ['links', 'rechts', 'omhoog', 'omlaag', 'spring', 'sla'];
@@ -21,7 +21,7 @@ export class Besturing {
       rechts: maak(K.RIGHT, K.D),
       omhoog: maak(K.UP, K.W),
       omlaag: maak(K.DOWN, K.S),
-      spring: maak(K.SPACE, K.Z, K.K),
+      spring: maak(K.SPACE, K.UP, K.W, K.Z, K.K),
       sla: maak(K.X, K.J),
     };
     this.nu = {};
