@@ -3,7 +3,7 @@
 // even zweven bovenin, sneller vallen, slaan naar voren en stuiteren (omlaag in de lucht).
 // Extra's (aan/uit in config.js of de testomgeving): rennen, dubbelsprong, dash, muursprong.
 import { HELD, WERELD } from '../config.js';
-import { speel } from '../systems/Art.js';
+import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen',
@@ -16,8 +16,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     scene.physics.add.existing(this);
 
     this.setOrigin(0.5, 1);
-    this.body.setSize(HELD.RAAK_B, HELD.RAAK_H);
-    this.body.setOffset((HELD.VLAK - HELD.RAAK_B) / 2, HELD.VLAK - HELD.RAAK_H);
+    this.pasRaakvlakAan();
     this.setDepth(10);
 
     this.kijkt = 1;          // 1 = rechts, -1 = links
@@ -38,8 +37,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.muurSlot = 0;        // na een muursprong even geen stuur
 
     // Zichtbare slag en het vlak waarmee je raakt.
-    this.slagBeeld = scene.add.image(0, 0, 'slag').setVisible(false).setDepth(11);
-    this.slagVlak = new Phaser.Geom.Rectangle(0, 0, 22, 12);
+    this.slagBeeld = scene.add.sprite(0, 0, 'slag').setVisible(false).setDepth(11);
+    this.slagVlak = new Phaser.Geom.Rectangle(0, 0, 28, 16);
     this.pogoVlak = new Phaser.Geom.Rectangle(0, 0, HELD.RAAK_B, 8);
   }
 
@@ -150,6 +149,20 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.naloop();
   }
 
+  // Het raakvlak is altijd HELD.RAAK_B x RAAK_H in de wereld, onderaan in het midden,
+  // ook als het plaatje een andere maat heeft of (tijdelijk) groter getekend wordt.
+  pasRaakvlakAan() {
+    const sleutel = this.texture.key;
+    this.vorigPlaatje = sleutel;
+    const s = schaalVan(this.scene, sleutel);
+    const F = this.frame.realWidth;
+    const H = this.frame.realHeight;
+    const onder = raakvlakOnder(this.scene, sleutel);
+    this.setScale(s);
+    this.body.setSize(HELD.RAAK_B / s, HELD.RAAK_H / s, false);
+    this.body.setOffset((F - HELD.RAAK_B / s) / 2, H - onder - HELD.RAAK_H / s);
+  }
+
   // Welke animatie hoort bij wat de held nu doet? (Alleen als er art is.)
   staat() {
     if (this.terugslag > 0) return 'geraakt';
@@ -170,6 +183,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     let staat = this.staat();
     while (TERUGVAL[staat] && !this.scene.anims.exists(`held_${staat}`)) staat = TERUGVAL[staat];
     speel(this, 'held', staat);
+    if (this.texture.key !== this.vorigPlaatje) this.pasRaakvlakAan();
     this.setAlpha(this.onkwetsbaar > 0 && Math.floor(this.onkwetsbaar / 80) % 2 ? 0.3 : 1);
     // Rennen en dashen zie je aan een lichte veeg achter de held.
     if ((this.rent && this.opGrond && Math.abs(this.body.velocity.x) > HELD.LOOP) || this.dashTijd > 0) {
@@ -188,6 +202,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.slagPauze > 0 || this.pogo) return false;
     this.slagTijd = HELD.SLAG_MS;
     this.slagPauze = HELD.SLAG_PAUZE_MS;
+    if (this.scene.anims.exists('slag')) this.slagBeeld.play('slag');
     return true;
   }
 
@@ -212,11 +227,11 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const body = this.body;
     if (this.slaat) {
       const x = this.kijkt > 0 ? body.right : body.left - this.slagVlak.width;
-      this.slagVlak.setPosition(x, body.top + 8);
+      this.slagVlak.setPosition(x, body.top + HELD.RAAK_H * 0.25);
       this.slagBeeld.setPosition(this.slagVlak.centerX, this.slagVlak.centerY)
-        .setAngle(0).setScale(1).setVisible(true);
+        .setAngle(0).setScale(1).setFlipX(this.kijkt < 0).setVisible(true);
     } else if (this.pogo) {
-      this.slagBeeld.setPosition(this.x, body.bottom + 4).setAngle(90).setScale(0.5, 1).setVisible(true);
+      this.slagBeeld.setPosition(this.x, body.bottom + 4).setAngle(90).setScale(0.5, 1).setFlipX(false).setVisible(true);
     } else {
       this.slagBeeld.setVisible(false);
     }

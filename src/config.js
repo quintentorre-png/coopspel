@@ -4,22 +4,23 @@ export const BREEDTE = 400;
 export const HOOGTE = 224;
 export const TEGEL = 16;
 
-// Held: tekenvlak 48x48 (zoals de latere sprite), raakvlak kleiner.
+// Held: tekenvlak 64x64 (zoals de sprite), raakvlak kleiner. Figuur is ongeveer 48 hoog.
 export const HELD = {
-  VLAK: 48,
-  RAAK_B: 14,
-  RAAK_H: 28,
+  VLAK: 64,
+  RAAK_B: 18,
+  RAAK_H: 40,
   LOOP: 110,         // pixels per seconde
   VERSNELLING: 1800, // hoe snel je op snelheid bent
   REMMEN: 2400,      // hoe snel je stilstaat
   LUCHT_STUUR: 0.85, // hoeveel je in de lucht kunt bijsturen (1 = net zoveel als op de grond)
-  SPRONG: 340,       // beginsnelheid omhoog
+  SPRONG: 355,       // beginsnelheid omhoog (iets hoger sinds de held groter is: net 4 tegels)
   SPRONG_AFKAP: 0.45, // knop los = sprong korter
   ZWEEF_TOP: 0.5,    // bovenin de sprong even zweven (lagere zwaartekracht als je vasthoudt)
   VAL_EXTRA: 0.45,   // naar beneden valt hij sneller dan hij omhoog gaat
 
   // Extra bewegingen. Aan of uit te zetten in de testomgeving.
-  KAN_RENNEN: true,
+  // Rennen staat uit: Q wil één vaste snelheid, geen versnelling als je lang dezelfde kant op loopt.
+  KAN_RENNEN: false,
   RENNEN_NA_MS: 450, // zo lang in één richting lopen, dan ga je rennen
   RENNEN_FACTOR: 1.25, // rennen is een kwart sneller dan lopen, niet meer
   KAN_DUBBELSPRONG: true,

@@ -8,6 +8,7 @@ const TOETSEN = [
   ['C of shift', 'dash'],
   ['in de lucht pijl omlaag', 'stuiteren op vijand of blok'],
   ['X of omhoog bij een wolkje', 'praten'],
+  ['pijl omhoog bij een deur', 'naar binnen'],
   ['nog eens springen in de lucht', 'dubbelsprong'],
   ['tegen muur + springen', 'muursprong'],
   ['H', 'uitleg aan of uit'],
@@ -19,7 +20,8 @@ const AANRAAK = [
   ['X', 'slaan'],
   ['D', 'dash'],
   ['in de lucht v', 'stuiteren op vijand of blok'],
-  ['X bij een wolkje', 'praten'],
+  ['X of ^ bij een wolkje', 'praten'],
+  ['^ bij een deur', 'naar binnen'],
   ['nog eens A in de lucht', 'dubbelsprong'],
   ['?', 'uitleg aan of uit'],
 ];

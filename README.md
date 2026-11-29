@@ -6,6 +6,8 @@ Spelen: https://quintentorre-png.github.io/coopspel/
 ## Levels
 - De speellink start **level 1, Nieuw-West**: je loopt door je wijk naar de buurtkamer, leert onderweg de besturing (springen, slaan, raken in de lucht, stuiteren) en krijgt binnen de missie.
 - Het oude testlevel: `?level=testlevel`. De speeltuin: `?test`.
+- Deuren: een `D` in de kaart. Twee D's horen bij elkaar; met pijl omhoog (telefoon: ^) ga je erdoor. Een level kan kamers hebben (`kamers` in het level): de camera blijft binnen de kamer waar je bent.
+- Verslagen vijanden gaan knock-out: ze vallen om en blijven liggen (met art: `vijand_<Naam>_ko`).
 
 ## Echt of grijs
 Hetzelfde level heeft twee gezichten:

@@ -19,77 +19,92 @@
   "held_stil": {
    "bestand": "held/held_stil.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "held_lopen": {
    "bestand": "held/held_lopen.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "held_rennen": {
    "bestand": "held/held_rennen.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "held_springen": {
    "bestand": "held/held_springen.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "held_vallen": {
    "bestand": "held/held_vallen.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "held_slaan": {
    "bestand": "held/held_slaan.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "held_dash": {
    "bestand": "held/held_dash.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "held_geraakt": {
    "bestand": "held/held_geraakt.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "held_landen": {
    "bestand": "held/held_landen.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "vijand_Maatpakje": {
    "bestand": "vijanden/vijand_Maatpakje.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "vijand_Folderjongen": {
    "bestand": "vijanden/vijand_Folderjongen.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "vijand_Opkoopbrief": {
    "bestand": "vijanden/vijand_Opkoopbrief.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "persoon_1": {
    "bestand": "personen/persoon_1.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "persoon_2": {
    "bestand": "personen/persoon_2.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "persoon_missie": {
    "bestand": "personen/persoon_missie.png",
    "b": 48,
-   "h": 48
+   "h": 48,
+   "schaal": 1.3333
   },
   "checkpoint": {
    "bestand": "objecten/checkpoint.png",
@@ -306,6 +321,11 @@
    "diepte": -6
   },
   {
+   "bestand": "objecten/metro_lelylaan.png",
+   "x": 8,
+   "y": 12.25
+  },
+  {
    "bestand": "objecten/bank.png",
    "x": 12,
    "y": 12
@@ -351,19 +371,27 @@
    "y": 12
   },
   {
-   "bestand": "objecten/prullenbak.png",
-   "x": 152,
-   "y": 12
-  },
-  {
-   "bestand": "objecten/fietsenrek.png",
-   "x": 161,
-   "y": 12
+   "bestand": "objecten/gevel_rupare.png",
+   "x": 160.31,
+   "y": 12.06
   }
  ],
  "raakvlakken": {
   "vijand_Opkoopbrief": {
    "onder": 19
   }
- }
+ },
+ "gevelArt": true,
+ "verbergDeuren": [
+  0
+ ],
+ "onzichtbaar": [
+  {
+   "vanX": 0,
+   "totX": 0,
+   "vanY": 0,
+   "totY": 11,
+   "_waarom": "metrostation staat ervoor"
+  }
+ ]
 }
