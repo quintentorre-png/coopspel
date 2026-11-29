@@ -5,11 +5,11 @@
 // gedrag (lijst bouwstenen).
 import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
-  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik,
+  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, gansBlazen,
 } from './gedrag/beweging.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
-  muntenStelen, schild, splitsen, donkerMaken, spook, duwen, asfaltSpoor, wegslaanbaar,
+  muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
 } from './gedrag/extra.js';
 
 const LIJST = [
@@ -18,15 +18,24 @@ const LIJST = [
 
   // Opening, Nieuw-West (Q, ronde 3): alleen ratten, zakenmensen en meeuwen, plus bewoners om te knuffelen.
   // knuffel: 'ko' = valt om na een knuffel, 'blij' = vindt het fijn en zegt iets.
-  { naam: 'Rat', level: 'Nieuw-West', b: 29, h: 13, kleur: 0x6a6a6a, levens: 1, knuffel: 'ko',
+  // Ratten (Q, ronde 7): klein (0,6x) en niet te knuffelen; spring eroverheen.
+  { naam: 'Rat', level: 'Nieuw-West', b: 17, h: 8, kleur: 0x6a6a6a, levens: 1,
     gedrag: [lopen({ snelheid: 48 })] },
   { naam: 'Zakenman', level: 'Nieuw-West', b: 18, h: 41, kleur: 0x8c8c8c, levens: 2, schade: 0, knuffel: 'ko',
-    vervanger: 'vijand_Maatpakje', gedrag: [achtervolgen({ snelheid: 34, bereik: 150 }), duwen()] },
+    art: ['vijand_Zakenman', 'vijand_Zakenman2', 'vijand_Zakenman3', 'vijand_Zakenman4', 'vijand_Zakenman5'],
+    vervanger: 'vijand_Maatpakje', gedrag: [achtervolgen({ snelheid: 34, bereik: 150 }), duwAanval()] },
   { naam: 'Meeuw', level: 'Nieuw-West', b: 22, h: 13, kleur: 0xf0f0f0, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, hoogte: 92, gedrag: [meeuwDuik()] },
   { naam: 'Bewoner', level: 'Nieuw-West', b: 18, h: 41, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
     vriendelijk: true, pogoBaar: false, art: ['bewoner_1', 'bewoner_2', 'bewoner_3'],
     vervanger: ['persoon_1', 'persoon_2'], gedrag: [lopen({ snelheid: 16 })] },
+  // Osdorpplein en Sloterpark (Q, ronde 7).
+  { naam: 'Winkelwagen', level: 'Nieuw-West', b: 20, h: 18, kleur: 0xb0b0b0, levens: 1, knuffel: 'ko',
+    gedrag: [lopen({ snelheid: 70, bereik: 100 })] },
+  { naam: 'Fatbike', level: 'Nieuw-West', b: 32, h: 22, kleur: 0x606060, levens: 1, knuffel: 'ko',
+    gedrag: [verkeer()] },
+  { naam: 'Gans', level: 'Nieuw-West', b: 18, h: 20, kleur: 0xd8d8d8, levens: 1, knuffel: 'ko',
+    gedrag: [gansBlazen()] },
   { naam: 'Folderjongen', level: 'Nieuw-West', b: 18, h: 38, kleur: 0xa8a8a8, levens: 1,
     gedrag: [lopen({ snelheid: 22 }), gooienBoog({ pauze: 2800, kracht: 0.85, plaatje: 'folder' })] },
   { naam: 'Maatpakje', level: 'Nieuw-West', b: 18, h: 40, kleur: 0x8c8c8c, levens: 2, schade: 0,

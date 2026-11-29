@@ -11,7 +11,7 @@ export const HELD = {
   RAAK_H: 41,        // held A op 0,9x (figuur ~55 hoog)
   RAAK_BUK: 27,      // raakvlak als je bukt (een duikende meeuw scheert erover)
   KNUFFEL_MS: 650,
-  KLIM: 95,          // zo snel klim je op een ladder of paal   // zo lang duurt een knuffel
+  KLIM: 95,          // zo snel klim je op een ladder of paal
   LOOP: 150,         // pixels per seconde (Q, ronde 5: 1,15 x zo snel als 130)
   VERSNELLING: 1800, // hoe snel je op snelheid bent
   REMMEN: 2400,      // hoe snel je stilstaat
@@ -40,6 +40,7 @@ export const HELD = {
   SLAG_MS: 180,
   SLAG_PAUZE_MS: 320,
   LEVENS: 6,
+  NEER_MS: 750,     // zo lang lig je op de grond na een klap
   ONKWETSBAAR_MS: 1000,
 };
 
