@@ -37,16 +37,13 @@
   "ding_landschap": "dingen/landschap.png",
   "ding_zuil_cwb": "dingen/zuil_cwb.png",
   "ding_zuil_devlugt": "dingen/zuil_devlugt.png",
-  "ding_zuil_duurzaamslotervaart": "dingen/zuil_duurzaamslotervaart.png",
   "ding_zuil_fruittuin": "dingen/zuil_fruittuin.png",
-  "ding_zuil_lolaluid": "dingen/zuil_lolaluid.png",
   "ding_zuil_meentcoop": "dingen/zuil_meentcoop.png",
   "ding_zuil_renieuw": "dingen/zuil_renieuw.png",
-  "ding_zuil_stadskas": "dingen/zuil_stadskas.png",
-  "ding_zuil_theater": "dingen/zuil_theater.png",
-  "ding_zuil_westerlicht": "dingen/zuil_westerlicht.png",
   "ding_iamsterdam": "objecten/iamsterdam.png",
-  "ding_galerijflat": "objecten/galerijflat.png"
+  "ding_galerijflat": "objecten/galerijflat.png",
+  "ding_zuil_rupare": "dingen/zuil_rupare.png",
+  "ding_zuil_tuinenvanwest": "dingen/zuil_tuinenvanwest.png"
  },
  "stroken": {
   "held_stil": {
