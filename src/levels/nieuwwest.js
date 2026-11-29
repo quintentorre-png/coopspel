@@ -77,23 +77,20 @@ export const nieuwwest = {
     { soort: 'meervaart', x: 470 },
     { soort: 'ylamp', x: 484 },
     // Aanplakzuilen met posters (je kunt erop staan). Community Wealth Building en Meentcoop komen
-    // in elk stadsdeel vaker terug, de rest zijn coöperaties en broedplaatsen uit Nieuw-West.
+    // in elk stadsdeel vaker terug, de rest zijn echte organisaties uit Nieuw-West met hun eigen logo
+    // (Cinema De Vlugt, Ru Paré Community, Fruittuin van West, Tuinen van West). Niets verzonnen (Q).
     { soort: 'zuil', poster: 'devlugt', x: 21 },
     { soort: 'zuil', poster: 'cwb', x: 40 },
-    { soort: 'zuil', poster: 'theater', x: 96 },
-    { soort: 'zuil', poster: 'meentcoop', x: 125 },
+    { soort: 'zuil', poster: 'rupare', x: 96 },
     { soort: 'zuil', poster: 'renieuw', x: 158 },
     { soort: 'zuil', poster: 'cwb', x: 185 },
     { soort: 'zuil', poster: 'renieuw', x: 249 },
-    { soort: 'zuil', poster: 'westerlicht', x: 258 },
     { soort: 'zuil', poster: 'meentcoop', x: 272 },
-    { soort: 'zuil', poster: 'lolaluid', x: 314 },
-    { soort: 'zuil', poster: 'stadskas', x: 331 },
     { soort: 'zuil', poster: 'cwb', x: 347 },
     { soort: 'zuil', poster: 'fruittuin', x: 375 },
-    { soort: 'zuil', poster: 'cwb', x: 437 },
-    { soort: 'zuil', poster: 'meentcoop', x: 457 },
-    { soort: 'zuil', poster: 'duurzaamslotervaart', x: 492 },
+    { soort: 'zuil', poster: 'tuinenvanwest', x: 437 },
+    { soort: 'zuil', poster: 'cwb', x: 457 },
+    { soort: 'zuil', poster: 'rupare', x: 492 },
   ],
   // Losse ladders: x = midden in tegels, van = bovenkant, tot = onderkant (in tegels).
   ladders: [
