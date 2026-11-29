@@ -5,8 +5,9 @@
 //   pijltjes of WASD   lopen, omlaag = stuiteren in de lucht
 //   spatie, pijl omhoog, W, Z of K   springen (bij iemand met een wolkje: praten)
 //   X of J             slaan (en praten als je bij iemand staat)
+//   C, L of shift      dash (als die aan staat)
 
-const KNOPPEN = ['links', 'rechts', 'omhoog', 'omlaag', 'spring', 'sla'];
+const KNOPPEN = ['links', 'rechts', 'omhoog', 'omlaag', 'spring', 'sla', 'dash'];
 
 // De aanraakknoppen (HudScene) schrijven hierin.
 export const aanraak = Object.fromEntries(KNOPPEN.map((k) => [k, false]));
@@ -23,6 +24,7 @@ export class Besturing {
       omlaag: maak(K.DOWN, K.S),
       spring: maak(K.SPACE, K.UP, K.W, K.Z, K.K),
       sla: maak(K.X, K.J),
+      dash: maak(K.C, K.L, K.SHIFT),
     };
     this.nu = {};
     this.vorige = {};
