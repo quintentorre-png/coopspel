@@ -1,0 +1,109 @@
+// Houdt alle vijanden en wat ze gooien bij: neerzetten, bijwerken,
+// raken met de slag, botsen met de held, donkerte en asfalt.
+import { BREEDTE, HOOGTE } from '../config.js';
+import { Vijand } from '../objects/vijanden/Vijand.js';
+import { SOORTEN } from '../objects/vijanden/soorten.js';
+
+const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
+
+export class Vijandbeheer {
+  constructor(scene) {
+    this.scene = scene;
+    this.lijst = scene.lvl.vijanden;   // gedeeld met de rest van het level
+    scene.projectielen = [];
+    scene.asfalt = [];
+    scene.donkerte = 0;
+    this.donker = scene.add.rectangle(0, 0, BREEDTE, HOOGTE, 0x000000)
+      .setOrigin(0).setScrollFactor(0).setDepth(50).setAlpha(0);
+  }
+
+  // Zet een vijand neer. x is het midden, y de vloer waar hij op staat.
+  zetNeer(naam, x, y) {
+    const soort = SOORTEN[naam];
+    if (!soort) return null;
+    const s = this.scene;
+    const v = new Vijand(s, x, y - (soort.hoogte || 0), soort);
+    if (soort.botst !== false) {
+      s.physics.add.collider(v, s.lvl.laag);
+      s.physics.add.collider(v, s.lvl.blokken);
+    }
+    if (soort.draagbaar) {
+      // Erop staan kan: alleen van boven, als de held naar beneden beweegt.
+      s.physics.add.collider(s.held, v, null,
+        (h) => h.body.velocity.y >= 0 && h.body.bottom <= v.body.top + 6);
+    }
+    this.lijst.push(v);
+    return v;
+  }
+
+  allesWeg() {
+    this.lijst.forEach((v) => v.active && v.ruimOp());
+    this.lijst.length = 0;
+    [...this.scene.projectielen].forEach((p) => p.weg());
+  }
+
+  bijwerken(dt) {
+    const s = this.scene;
+    const held = s.held;
+    s.donkerte = 0;
+
+    // Opruimen wat verslagen is.
+    for (let i = this.lijst.length - 1; i >= 0; i--) if (!this.lijst[i].active) this.lijst.splice(i, 1);
+    this.lijst.forEach((v) => v.bijwerken(dt));
+    [...s.projectielen].forEach((p) => p.active && p.bijwerken(dt));
+
+    // Meerijden op iets waar je op staat (bijvoorbeeld een kolenkarretje).
+    this.lijst.forEach((v) => {
+      if (!v.soort.draagbaar || !v.active) return;
+      const opDak = Math.abs(held.body.bottom - v.body.top) < 3
+        && held.body.right > v.body.left && held.body.left < v.body.right;
+      if (opDak) held.x += v.body.velocity.x * dt;
+    });
+
+    // Projectielen die de held raken.
+    [...s.projectielen].forEach((p) => {
+      if (p.active && raakt(p.getBounds(), held.body) && held.raak(p.x)) {
+        s.hud.werkBij();
+        if (!p.opties.blijft) p.weg();
+      }
+    });
+
+    // Vers asfalt maakt de held trager.
+    held.snelheidsFactor = 1;
+    if (held.opGrond) {
+      s.asfalt.forEach((a) => {
+        if (Math.abs(a.x - held.x) < 12 && Math.abs(a.y - held.body.bottom) < 6) {
+          held.snelheidsFactor = Math.min(held.snelheidsFactor, a.factor);
+        }
+      });
+    }
+
+    this.donker.setAlpha(Phaser.Math.Linear(this.donker.alpha, s.donkerte, 0.1));
+  }
+
+  // De slag van de held raakt vijanden en projectielen.
+  controleerSlag(vlak, vanX) {
+    this.lijst.forEach((v) => {
+      if (v.active && v.body.enable && raakt(vlak, v.getBounds())) v.raak(vanX);
+    });
+    [...this.scene.projectielen].forEach((p) => {
+      if (p.active && p.slaanbaar && raakt(vlak, p.getBounds())) p.weg();
+    });
+  }
+
+  // Botsingen tussen held en vijanden.
+  controleerAanraking() {
+    const held = this.scene.held;
+    this.lijst.forEach((v) => {
+      if (!v.active || !v.body.enable) return;
+      if (!raakt(held.body, v.body)) return;
+      // Van boven, in stuiterhouding: stuiteren (en raken als dat kan).
+      if (held.pogo && v.pogoBaar && held.body.velocity.y > 0 && held.body.bottom < v.body.top + 8) {
+        v.raak(held.x);
+        held.stuiter();
+      } else {
+        v.aanraking(held);
+      }
+    });
+  }
+}

@@ -3,11 +3,13 @@ import { HOOGTE, TEGEL, WERELD } from '../config.js';
 import { testlevel } from '../levels/testlevel.js';
 import { speeltuin } from '../levels/speeltuin.js';
 
-const LEVELS = { testlevel, speeltuin };
 import { bouwLevel } from '../systems/Levelbouwer.js';
+import { Vijandbeheer } from '../systems/Vijandbeheer.js';
 import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
+
+const LEVELS = { testlevel, speeltuin };
 
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
@@ -17,6 +19,7 @@ export class LevelScene extends Phaser.Scene {
   create() {
     this.besturing = new Besturing(this);
     const level = LEVELS[this.levelNaam];
+    this.toonNamen = !!level.toonNamen;
     this.lvl = bouwLevel(this, level);
     (level.bordjes || []).forEach((b) => {
       this.add.text(b.x * TEGEL, b.y * TEGEL, b.tekst, { fontFamily: 'monospace', fontSize: '8px', color: '#bbbbbb' })
@@ -32,17 +35,15 @@ export class LevelScene extends Phaser.Scene {
 
     this.held = new Held(this, this.lvl.start.x, this.lvl.start.y);
 
-    const { laag, blokken, munten, vijanden, vlag } = this.lvl;
+    const { laag, blokken, munten, vlag } = this.lvl;
     this.physics.world.setBounds(0, 0, this.lvl.breedte, this.lvl.hoogte + 200);
     this.physics.world.setBoundsCollision(true, true, false, false);
     this.held.setCollideWorldBounds(true);
 
     this.physics.add.collider(this.held, laag);
     this.physics.add.collider(this.held, blokken, (h, blok) => this.landOpBlok(blok));
-    vijanden.forEach((v) => {
-      this.physics.add.collider(v, laag);
-      this.physics.add.collider(v, blokken);
-    });
+    this.vijanden = new Vijandbeheer(this);
+    this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y));
     this.physics.add.overlap(this.held, munten, (h, m) => this.pakMunt(m));
     if (vlag) this.physics.add.overlap(this.held, vlag, () => this.levelKlaar());
 
@@ -85,12 +86,12 @@ export class LevelScene extends Phaser.Scene {
 
     held.bijwerken(b, dt);
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
-    this.lvl.vijanden.forEach((v) => v.bijwerken(dt));
+    this.vijanden.bijwerken(dt);
 
     if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
     if (held.slaat) this.controleerSlag();
 
-    this.controleerVijanden();
+    this.vijanden.controleerAanraking();
 
     // In een put gevallen.
     if (held.y > this.lvl.hoogte + 40) {
@@ -105,29 +106,10 @@ export class LevelScene extends Phaser.Scene {
 
   controleerSlag() {
     const vlak = this.held.slagVlak;
-    this.lvl.vijanden.forEach((v) => {
-      if (v.active && v.body.enable && Phaser.Geom.Intersects.RectangleToRectangle(vlak, v.getBounds())) {
-        v.raak(this.held.x);
-      }
-    });
+    this.vijanden.controleerSlag(vlak, this.held.x);
     this.lvl.blokken.getChildren().forEach((blok) => {
       if (blok.active && Phaser.Geom.Intersects.RectangleToRectangle(vlak, blok.getBounds())) {
         this.breekBlok(blok);
-      }
-    });
-  }
-
-  controleerVijanden() {
-    const held = this.held;
-    this.lvl.vijanden.forEach((v) => {
-      if (!v.active || !v.body.enable) return;
-      if (!Phaser.Geom.Intersects.RectangleToRectangle(held.body, v.body)) return;
-      // Van boven, in stuiterhouding: stuiteren en raken.
-      if (held.pogo && held.body.velocity.y > 0 && held.body.bottom < v.body.top + 8) {
-        v.raak(held.x);
-        held.stuiter();
-      } else if (held.raak(v.x)) {
-        this.hud.werkBij();
       }
     });
   }
@@ -155,6 +137,15 @@ export class LevelScene extends Phaser.Scene {
       });
     }
   }
+
+  // Een munt die ergens uit valt (bijvoorbeeld van een verslagen dief).
+  strooiMunt(x, y) {
+    const munt = this.lvl.munten.create(x + Phaser.Math.Between(-10, 10), y, 'munt');
+    this.tweens.add({ targets: munt, y: y - Phaser.Math.Between(10, 24), duration: 200, yoyo: true, ease: 'Sine.out' });
+  }
+
+  // Voor de testomgeving.
+  zetVijandNeer(naam, x, y) { return this.vijanden.zetNeer(naam, x, y); }
 
   pakMunt(munt) {
     munt.destroy();

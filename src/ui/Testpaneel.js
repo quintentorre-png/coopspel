@@ -1,6 +1,7 @@
 // Testpaneel: schuifjes om de besturing live aan te passen.
 // Alleen zichtbaar met ?test in de link. Waarden worden in deze browser onthouden.
 import { HELD, WERELD, STANDAARD, TEGEL } from '../config.js';
+import { SOORTEN_PER_LEVEL } from '../objects/vijanden/soorten.js';
 
 const SCHUIFJES = [
   { groep: HELD, sleutel: 'LOOP', naam: 'Loopsnelheid', min: 40, max: 220, stap: 5 },
@@ -46,6 +47,34 @@ const CSS = `
 #testpaneel button { font: 12px monospace; background: #444; color: #fff; border: 1px solid #888; padding: 5px 8px; border-radius: 3px; }
 #testpaneel .info { color: #bbb; margin-top: 6px; }
 `;
+
+// Vijand kiezen en vlak voor de held neerzetten.
+function maakVijandDeel(spel) {
+  const deel = document.createElement('div');
+  deel.innerHTML = '<br><b>Vijanden</b>';
+  const keuze = document.createElement('select');
+  keuze.style.cssText = 'width:100%;margin-top:6px;font:12px monospace';
+  Object.entries(SOORTEN_PER_LEVEL).forEach(([level, namen]) => {
+    const groep = document.createElement('optgroup');
+    groep.label = level;
+    namen.forEach((n) => groep.append(new Option(n, n)));
+    keuze.append(groep);
+  });
+  keuze.onchange = () => keuze.blur();
+  const rij = document.createElement('div');
+  rij.className = 'rij';
+  const knop = (tekst, actie) => {
+    const b = document.createElement('button');
+    b.textContent = tekst;
+    b.onclick = () => { b.blur(); actie(spel.scene.getScene('level')); };
+    rij.append(b);
+  };
+  knop('zet neer', (l) => l.zetVijandNeer(keuze.value, l.held.x + l.held.kijkt * 90, l.held.body.bottom));
+  knop('alle weg', (l) => l.vijanden.allesWeg());
+  knop('naar arena', (l) => { l.held.setPosition(l.lvl.breedte - 40 * TEGEL, l.held.y - 40); l.held.setVelocity(0, 0); });
+  deel.append(keuze, rij);
+  return deel;
+}
 
 export function maakTestpaneel(spel) {
   laad();
@@ -108,6 +137,7 @@ export function maakTestpaneel(spel) {
       else window.prompt('Kopieer dit:', tekst);
     });
     paneel.append(rij);
+    paneel.append(maakVijandDeel(spel));
 
     const uitleg = document.createElement('div');
     uitleg.className = 'info';

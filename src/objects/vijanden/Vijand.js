@@ -1,0 +1,118 @@
+// Basis voor elke vijand. Wat een vijand doet, komt uit losse bouwstenen
+// (zie gedrag/). Een soort (zie soorten.js) is een lijstje bouwstenen plus
+// een paar getallen. Zo zijn 20 soorten vooral variaties op elkaar.
+//
+// Een bouwsteen is een object met (allemaal optioneel):
+//   start(v)                    eenmalig bij het maken
+//   bijwerken(v, dt)            elke frame
+//   bijRaak(v, vanX)            held slaat; geef false terug om de klap te blokkeren
+//   bijAanraking(v, held)       held raakt vijand; geef true terug als dit het afhandelt
+//   bijHeldGeraakt(v, held)     vijand heeft de held net pijn gedaan
+//   bijDood(v)                  vijand is verslagen
+
+function zorgVoorPlaatje(scene, sleutel, b, h, kleur, vorm) {
+  if (scene.textures.exists(sleutel)) return;
+  const g = scene.add.graphics();
+  g.fillStyle(kleur);
+  if (vorm === 'rond') g.fillCircle(b / 2, h / 2, Math.min(b, h) / 2);
+  else g.fillRect(0, 0, b, h);
+  // Oogjes rechts: zo zie je welke kant hij op kijkt.
+  g.fillStyle(0x000000).fillRect(b - 5, Math.min(4, h / 3), 2, 2);
+  g.generateTexture(sleutel, b, h);
+  g.destroy();
+}
+
+export class Vijand extends Phaser.Physics.Arcade.Sprite {
+  constructor(scene, x, y, soort) {
+    const sleutel = `v_${soort.b}x${soort.h}_${soort.kleur || 0x9a9a9a}_${soort.vorm || 'blok'}`;
+    zorgVoorPlaatje(scene, sleutel, soort.b, soort.h, soort.kleur || 0x9a9a9a, soort.vorm);
+    super(scene, x, y, sleutel);
+    scene.add.existing(this);
+    scene.physics.add.existing(this);
+    this.setOrigin(0.5, 1).setDepth(5);
+
+    this.soort = soort;
+    this.naam = soort.naam;
+    this.levens = soort.levens ?? 2;
+    this.schade = soort.schade ?? 1;
+    this.onkwetsbaar = !!soort.onkwetsbaar;
+    this.pogoBaar = soort.pogoBaar ?? true;
+    this.richting = -1;
+    this.verdoofd = 0;
+    this.thuis = { x, y };
+    this.buit = 0;
+    this.body.setAllowGravity(soort.zwaartekracht ?? true);
+    if (soort.vast) this.body.setImmovable(true);
+
+    this.gedrag = (soort.gedrag || []).map((maak) => maak());
+    this.gedrag.forEach((g) => g.start && g.start(this));
+
+    if (scene.toonNamen) {
+      this.label = scene.add.text(x, y, soort.naam, { fontFamily: 'monospace', fontSize: '7px', color: '#dddddd' })
+        .setOrigin(0.5, 1).setDepth(6);
+    }
+  }
+
+  get held() { return this.scene.held; }
+  get laag() { return this.scene.lvl.laag; }
+
+  // Kijkt de vijand naar de held toe?
+  richtingNaarHeld() { return this.held.x < this.x ? -1 : 1; }
+  afstandTotHeld() { return Phaser.Math.Distance.Between(this.x, this.y, this.held.x, this.held.y); }
+
+  bijwerken(dt) {
+    if (!this.active) return;
+    this.verdoofd = Math.max(0, this.verdoofd - dt * 1000);
+    this.gedrag.forEach((g) => g.bijwerken && g.bijwerken(this, dt));
+    this.setFlipX(this.richting < 0);
+    if (this.label) this.label.setPosition(this.x, this.body.top - 2);
+  }
+
+  // Geeft true terug als de vijand hierdoor verslagen is.
+  raak(vanX) {
+    if (!this.active || !this.body.enable) return false;
+    for (const g of this.gedrag) {
+      if (g.bijRaak && g.bijRaak(this, vanX) === false) return false;
+    }
+    if (this.onkwetsbaar || this.verdoofd > 0) return false;
+    this.levens -= 1;
+    this.verdoofd = 250;
+    this.setTintFill(0xffffff);
+    this.scene.time.delayedCall(90, () => this.active && this.clearTint());
+    if (this.levens <= 0) {
+      this.sterf();
+      return true;
+    }
+    if (this.body.allowGravity && !this.soort.vast) this.setVelocity(this.x < vanX ? -80 : 80, -100);
+    return false;
+  }
+
+  sterf() {
+    this.gedrag.forEach((g) => g.bijDood && g.bijDood(this));
+    this.body.enable = false;
+    if (this.label) this.label.destroy();
+    this.scene.tweens.add({
+      targets: this, alpha: 0, scaleX: 1.5, scaleY: 0.2, duration: 150,
+      onComplete: () => this.destroy(),
+    });
+  }
+
+  // De held botst tegen deze vijand.
+  aanraking(held) {
+    for (const g of this.gedrag) {
+      if (g.bijAanraking && g.bijAanraking(this, held)) return;
+    }
+    if (this.schade > 0 && held.raak(this.x)) {
+      this.gedrag.forEach((g) => g.bijHeldGeraakt && g.bijHeldGeraakt(this, held));
+      this.scene.hud.werkBij();
+    }
+  }
+
+  // Weghalen zonder dood (testomgeving): ook losse onderdelen opruimen.
+  ruimOp() {
+    if (this.label) this.label.destroy();
+    if (this.touw) this.touw.destroy();
+    if (this.schildBeeld) this.schildBeeld.destroy();
+    this.destroy();
+  }
+}

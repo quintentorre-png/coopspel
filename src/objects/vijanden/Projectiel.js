@@ -1,0 +1,40 @@
+// Iets dat een vijand gooit of schiet. Doet de held pijn bij aanraking.
+// Opties:
+//   b, h, kleur        maat en grijstint
+//   vx, vy             beginsnelheid
+//   zwaartekracht      valt het (boog) of vliegt het recht
+//   doorMuren          vliegt door muren heen (boemerang, wolk)
+//   leeftijd           na hoeveel ms het verdwijnt
+//   slaanbaar          kun je het kapotslaan
+//   bijwerken(p, dt)   eigen gedrag per frame (bijvoorbeeld terugkeren)
+
+export class Projectiel extends Phaser.GameObjects.Rectangle {
+  constructor(scene, x, y, opties) {
+    super(scene, x, y, opties.b || 6, opties.h || 6, opties.kleur || 0xdddddd);
+    scene.add.existing(this);
+    scene.physics.add.existing(this);
+    this.setDepth(7);
+    this.opties = opties;
+    this.body.setAllowGravity(!!opties.zwaartekracht);
+    this.body.setVelocity(opties.vx || 0, opties.vy || 0);
+    this.leeftijd = opties.leeftijd || 4000;
+    this.t = 0;
+    this.slaanbaar = opties.slaanbaar ?? true;
+    scene.projectielen.push(this);
+  }
+
+  bijwerken(dt) {
+    this.t += dt * 1000;
+    if (this.opties.bijwerken) this.opties.bijwerken(this, dt);
+    const b = this.body;
+    const inMuur = !this.opties.doorMuren && this.scene.lvl.laag.getTileAtWorldXY(this.x, this.y);
+    if (this.t > this.leeftijd || inMuur || this.y > this.scene.lvl.hoogte + 40) this.weg();
+    return b;
+  }
+
+  weg() {
+    if (!this.active) return;
+    this.scene.projectielen = this.scene.projectielen.filter((p) => p !== this);
+    this.destroy();
+  }
+}

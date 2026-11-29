@@ -1,0 +1,124 @@
+// Bouwstenen voor hoe een vijand aanvalt: gooien, schieten, uit de grond komen.
+import { Projectiel } from '../Projectiel.js';
+
+// Gooit iets in een boog naar de held.
+// steedsSneller: de pauze tussen worpen wordt elke keer korter (tot minPauze).
+export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSneller = false, minPauze = 800, kleur = 0xdddddd } = {}) => () => ({
+  start(v) { v.gooiWacht = pauze; v.gooiPauze = pauze; },
+  bijwerken(v, dt) {
+    v.gooiWacht -= dt * 1000;
+    if (v.gooiWacht > 0 || v.afstandTotHeld() > bereik || v.verdoofd > 0) return;
+    // Een boog die precies bij de held uitkomt (in 'tijd' seconden).
+    const dx = v.held.x - v.x;
+    const dy = (v.held.body.top + 8) - (v.body.top + 4);
+    const tijd = 1.0 / kracht;
+    const g = v.scene.physics.world.gravity.y;
+    new Projectiel(v.scene, v.x, v.body.top + 4, {
+      b: 6, h: 6, kleur, zwaartekracht: true,
+      vx: dx / tijd,
+      vy: dy / tijd - 0.5 * g * tijd,
+    });
+    v.richting = Math.sign(dx) || v.richting;
+    if (steedsSneller) v.gooiPauze = Math.max(minPauze, v.gooiPauze * 0.8);
+    v.gooiWacht = v.gooiPauze;
+  },
+});
+
+// Gooit een bord als boemerang: vliegt weg en komt terug.
+export const boemerang = ({ pauze = 2600, bereik = 200, afstand = 130, snelheid = 150 } = {}) => () => ({
+  start(v) { v.gooiWacht = 1000; },
+  bijwerken(v, dt) {
+    v.gooiWacht -= dt * 1000;
+    if (v.gooiWacht > 0 || v.afstandTotHeld() > bereik || v.verdoofd > 0) return;
+    v.gooiWacht = pauze;
+    const richting = v.richtingNaarHeld();
+    const startX = v.x;
+    new Projectiel(v.scene, v.x, v.body.top + 6, {
+      b: 12, h: 8, kleur: 0xeeeeee, doorMuren: true, leeftijd: 5000,
+      vx: richting * snelheid,
+      bijwerken: (p) => {
+        const ver = Math.abs(p.x - startX);
+        if (!p.keert && ver > afstand) p.keert = true;
+        if (p.keert) {
+          if (!v.active) { p.weg(); return; }
+          const terug = Math.sign(v.x - p.x);
+          p.body.setVelocity(terug * snelheid, (v.body.top + 6 - p.y) * 2);
+          if (Math.abs(v.x - p.x) < 8) p.weg();
+        }
+        p.angle += 12;
+      },
+    });
+  },
+});
+
+// Laat een wolk recht naar beneden vallen (sproeien).
+export const sproeien = ({ pauze = 2000, bereik = 60 } = {}) => () => ({
+  start(v) { v.sproeiWacht = pauze; },
+  bijwerken(v, dt) {
+    v.sproeiWacht -= dt * 1000;
+    if (v.sproeiWacht > 0 || Math.abs(v.held.x - v.x) > bereik) return;
+    v.sproeiWacht = pauze;
+    new Projectiel(v.scene, v.x, v.body.bottom + 4, {
+      b: 14, h: 10, kleur: 0xbbbbbb, vy: 70, leeftijd: 2200, doorMuren: false, slaanbaar: false,
+      bijwerken: (p) => { p.setAlpha(1 - p.t / 2600); },
+    });
+  },
+});
+
+// Komt uit de grond als de held dichtbij is, bijt, en zakt weer weg.
+// Alleen te raken (en gevaarlijk) als hij boven is.
+export const uitGrond = ({ bereik = 50, bovenMs = 900, wachtMs = 1400, hoogte = 26 } = {}) => () => ({
+  start(v) {
+    v.fase = 'onder'; v.faseT = 0;
+    v.grondY = v.thuis.y + hoogte;
+    v.body.reset(v.thuis.x, v.grondY);
+    v.setAlpha(0.25);
+  },
+  bijwerken(v, dt) {
+    v.faseT += dt * 1000;
+    if (v.fase === 'onder' && v.faseT > wachtMs && Math.abs(v.held.x - v.x) < bereik) {
+      v.fase = 'omhoog'; v.faseT = 0; v.setAlpha(1);
+    } else if (v.fase === 'omhoog') {
+      const f = Math.min(1, v.faseT / 180);
+      v.body.reset(v.thuis.x, v.grondY - hoogte * f);
+      if (f >= 1) { v.fase = 'boven'; v.faseT = 0; }
+    } else if (v.fase === 'boven' && v.faseT > bovenMs) {
+      v.fase = 'omlaag'; v.faseT = 0;
+    } else if (v.fase === 'omlaag') {
+      const f = Math.min(1, v.faseT / 250);
+      v.body.reset(v.thuis.x, v.thuis.y + hoogte * f);
+      if (f >= 1) { v.fase = 'onder'; v.faseT = 0; v.setAlpha(0.25); }
+    }
+  },
+  bijRaak(v) { if (v.fase === 'onder') return false; },
+  bijAanraking(v) { return v.fase === 'onder'; },
+});
+
+// Boort een paal omhoog uit de vloer, precies waar de held staat.
+// Eerst een waarschuwing, dan de paal. Tijdens het boren is de robot onkwetsbaar.
+export const paalBoren = ({ pauze = 2200, waarschuwMs = 650, paalMs = 600, bereik = 180 } = {}) => () => ({
+  start(v) { v.boorWacht = pauze; v.boort = false; },
+  bijwerken(v, dt) {
+    v.boorWacht -= dt * 1000;
+    if (v.boort || v.boorWacht > 0 || v.afstandTotHeld() > bereik) return;
+    v.boort = true;
+    v.setTint(0x666666);
+    const x = v.held.x;
+    const vloer = v.held.body.bottom;
+    const teken = v.scene.add.rectangle(x, vloer - 1, 16, 2, 0xffffff).setDepth(6);
+    v.scene.tweens.add({ targets: teken, alpha: 0.2, yoyo: true, repeat: -1, duration: 90 });
+    v.scene.time.delayedCall(waarschuwMs, () => {
+      teken.destroy();
+      if (!v.active) return;
+      const paal = new Projectiel(v.scene, x, vloer - 16, {
+        b: 10, h: 32, kleur: 0xcccccc, doorMuren: true, leeftijd: paalMs, slaanbaar: false,
+      });
+      paal.setAlpha(0.9);
+      v.scene.time.delayedCall(paalMs, () => {
+        if (!v.active) return;
+        v.boort = false; v.clearTint(); v.boorWacht = pauze;
+      });
+    });
+  },
+  bijRaak(v) { if (v.boort) return false; },
+});
