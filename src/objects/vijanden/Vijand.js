@@ -128,18 +128,19 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     if (this.label) this.label.destroy();
     this.setDepth(3);
     const kant = this.x < this.held.x ? -1 : 1; // valt van de held af
+    this.vloerX = this.x;
     const vloer = this.zoekVloer();
     const koAnim = this.artSleutel && `${this.artSleutel}_ko`;
     if (koAnim && this.scene.anims.exists(koAnim)) {
       this.anims.stop();
       this.setFlipX(kant < 0);
       this.play(koAnim);
-      this.scene.tweens.add({ targets: this, y: vloer, duration: 250, ease: 'Quad.in' });
+      this.scene.tweens.add({ targets: this, y: vloer, x: this.vloerX, duration: 250, ease: 'Quad.in' });
     } else {
       // Zelf omvallen: draaien om de voeten en iets zakken zodat hij óp de grond ligt.
       this.anims.stop();
       this.scene.tweens.add({
-        targets: this, angle: 90 * kant, y: vloer - this.soort.b / 2 + 1, x: this.x + kant * 4,
+        targets: this, angle: 90 * kant, y: vloer - this.soort.b / 2 + 1, x: this.vloerX + kant * 4,
         duration: 260, ease: 'Quad.in',
       });
     }
@@ -198,12 +199,19 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
   }
 
 
-  // De vloer recht onder de vijand (voor zwevende vijanden die neervallen).
+  // De vloer onder de vijand (voor wie knock-out neervalt). Hangt hij boven een gat of water,
+  // dan schuift hij naar de dichtstbijzijnde rand: hij komt altijd op de grond terecht (Q).
   zoekVloer() {
     const laag = this.laag;
-    for (let y = this.body.bottom; y < this.scene.lvl.hoogte; y += 4) {
-      if (laag.getTileAtWorldXY(this.x, y)) return Math.floor(y / 16) * 16;
-      if (y > this.scene.lvl.hoogte) break;
+    const hoog = this.scene.lvl.hoogte;
+    const van = Math.min(this.body.bottom, this.y) - 2;
+    for (const dx of [0, -6, 6, -12, 12, -18, 18, -24, 24, -32, 32, -40, 40, -48, 48]) {
+      for (let y = Math.max(0, van); y < hoog; y += 4) {
+        if (laag.getTileAtWorldXY(this.x + dx, y)) {
+          this.vloerX = this.x + dx;
+          return Math.floor(y / 16) * 16;
+        }
+      }
     }
     return this.body.bottom;
   }
@@ -213,6 +221,12 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     if (!this.active || this.ko || this.knuffelBezig) return false;
     const s = this.scene;
     const kant = this.x < vanX ? -1 : 1;
+    // Duwde iemand een winkelwagen? Die schiet los en rolt op hol.
+    if (this.wagen && !this.wagen.opHol && this.wagen.active && !this.wagen.ko) {
+      const w = this.wagen;
+      w.opHol = true; w.holT = 3200; w.richting = kant; w.eigenaar = null;
+      this.wagen = null;
+    }
     this.knuffelBezig = true;
     this.verdoofd = 99999;
     this.setVelocity(kant * 60, -90);

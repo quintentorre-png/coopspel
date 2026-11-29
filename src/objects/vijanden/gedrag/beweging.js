@@ -353,3 +353,41 @@ export const gansBlazen = ({ snelheid = 20, aanval = 105, bereik = 70, aanvalMs 
     v.setVelocityX(v.richting * snelheid);
   },
 });
+
+// Winkelwagen met een eigenaar (Q): een bewoner duwt hem rustig voor zich uit. Pas als een
+// zakenpersoon die bewoner opzij duwt, schiet de wagen los en rolt hij op hol (dan doet hij pijn).
+export const winkelwagen = ({ hol = 125, holMs = 3200, rondje = 80 } = {}) => () => ({
+  start(v) { v.opHol = false; v.holT = 0; v.eigenaar = undefined; },
+  bijwerken(v, dt) {
+    if (v.verdoofd > 0) return;
+    const b = v.body;
+    if (v.eigenaar === undefined) {
+      // Eerste keer: de dichtstbijzijnde bewoner is de eigenaar.
+      const lijst = v.scene.vijanden.lijst.filter((a) => a.soort.vriendelijk && Math.abs(a.x - v.x) < 56);
+      lijst.sort((a, c) => Math.abs(a.x - v.x) - Math.abs(c.x - v.x));
+      v.eigenaar = lijst[0] || null;
+      if (v.eigenaar) v.eigenaar.wagen = v;
+    }
+    if (v.opHol) {
+      v.holT -= dt * 1000;
+      if (b.blocked.left) v.richting = 1;
+      if (b.blocked.right) v.richting = -1;
+      if (b.blocked.down && !grondVoor(v)) v.richting *= -1;
+      const f = Phaser.Math.Clamp(v.holT / 800, 0, 1); // remt op het eind af
+      v.setVelocityX(v.richting * hol * f);
+      if (v.holT <= 0) { v.opHol = false; v.setVelocityX(0); }
+      return;
+    }
+    const e = v.eigenaar;
+    if (!e || !e.active || e.ko) { v.setVelocityX(0); return; }
+    if (e.knuffelBezig) { v.setVelocityX(0); return; }
+    // De eigenaar loopt een rondje rond zijn plek, de wagen rijdt voor hem uit.
+    if (e.x > e.thuis.x + rondje) e.richting = -1;
+    if (e.x < e.thuis.x - rondje) e.richting = 1;
+    v.richting = e.richting;
+    const doel = e.x + e.richting * 17;
+    v.setVelocityX(Phaser.Math.Clamp((doel - v.x) * 6, -60, 60));
+  },
+  // Zolang hij rustig geduwd wordt (of stilstaat) doet hij niks.
+  bijAanraking(v) { return !v.opHol; },
+});

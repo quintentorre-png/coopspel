@@ -5,8 +5,7 @@
 // gedrag (lijst bouwstenen).
 import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
-  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, gansBlazen,
-} from './gedrag/beweging.js';
+  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, gansBlazen, winkelwagen } from './gedrag/beweging.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -23,7 +22,7 @@ const LIJST = [
     gedrag: [lopen({ snelheid: 48 })] },
   { naam: 'Zakenman', level: 'Nieuw-West', b: 18, h: 41, kleur: 0x8c8c8c, levens: 2, schade: 0, knuffel: 'ko',
     art: ['vijand_Zakenman', 'vijand_Zakenman2', 'vijand_Zakenman3', 'vijand_Zakenman4', 'vijand_Zakenman5'],
-    vervanger: 'vijand_Maatpakje', gedrag: [achtervolgen({ snelheid: 34, bereik: 150 }), duwAanval()] },
+    vervanger: 'vijand_Maatpakje', gedrag: [lopen({ snelheid: 32, bereik: 96 }), duwAanval()] }, // Q: lopen hun eigen pad, duwen wie in de weg staat
   { naam: 'Meeuw', level: 'Nieuw-West', b: 22, h: 13, kleur: 0xf0f0f0, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, hoogte: 92, gedrag: [meeuwDuik()] },
   { naam: 'Bewoner', level: 'Nieuw-West', b: 18, h: 41, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
@@ -31,7 +30,7 @@ const LIJST = [
     vervanger: ['persoon_1', 'persoon_2'], gedrag: [lopen({ snelheid: 16 })] },
   // Osdorpplein en Sloterpark (Q, ronde 7).
   { naam: 'Winkelwagen', level: 'Nieuw-West', b: 20, h: 18, kleur: 0xb0b0b0, levens: 1, knuffel: 'ko',
-    gedrag: [lopen({ snelheid: 70, bereik: 100 })] },
+    gedrag: [winkelwagen()] }, // Q: van een bewoner, op hol als een zakenpersoon die opzij duwt
   { naam: 'Fatbike', level: 'Nieuw-West', b: 32, h: 22, kleur: 0x606060, levens: 1, knuffel: 'ko',
     gedrag: [verkeer()] },
   { naam: 'Gans', level: 'Nieuw-West', b: 18, h: 20, kleur: 0xd8d8d8, levens: 1, knuffel: 'ko',
