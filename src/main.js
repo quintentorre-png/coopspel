@@ -1,5 +1,5 @@
 // Startpunt: zet Phaser op in het vaste formaat en laadt de scènes.
-import { BREEDTE, HOOGTE, ZWAARTEKRACHT } from './config.js';
+import { BREEDTE, HOOGTE, WERELD } from './config.js';
 import { BootScene } from './scenes/BootScene.js';
 import { LevelScene } from './scenes/LevelScene.js';
 import { HudScene } from './scenes/HudScene.js';
@@ -20,10 +20,15 @@ const spel = new Phaser.Game({
   input: { activePointers: 4 },
   physics: {
     default: 'arcade',
-    arcade: { gravity: { y: ZWAARTEKRACHT }, debug: false },
+    arcade: { gravity: { y: WERELD.ZWAARTEKRACHT }, debug: false },
   },
   scene: [BootScene, LevelScene, HudScene],
 });
 
 // Handig om in de console te proberen.
 window.spel = spel;
+
+// Testomgeving: dezelfde link met ?test erachter.
+if (new URLSearchParams(location.search).has('test')) {
+  import('./ui/Testpaneel.js').then(({ maakTestpaneel }) => maakTestpaneel(spel));
+}

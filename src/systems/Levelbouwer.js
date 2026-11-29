@@ -29,6 +29,7 @@ export function bouwLevel(scene, level) {
     vijanden: [],
     personen: [],
     vlag: null,
+    oneindigLeven: !!level.oneindigLeven,
   };
 
   let gesprekNr = 0;

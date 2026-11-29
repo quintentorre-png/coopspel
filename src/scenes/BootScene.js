@@ -88,6 +88,8 @@ export class BootScene extends Phaser.Scene {
     maakAchtergrondLagen(g, HOOGTE);
 
     g.destroy();
-    this.scene.start('level');
+    // Met ?test in de link start de speeltuin in plaats van het echte level.
+    const test = new URLSearchParams(location.search).has('test');
+    this.scene.start('level', { level: test ? 'speeltuin' : 'testlevel' });
   }
 }

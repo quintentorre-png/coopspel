@@ -23,8 +23,14 @@ export const HELD = {
   ONKWETSBAAR_MS: 1000,
 };
 
-export const ZWAARTEKRACHT = 900;
-export const MAX_VAL = 420;
+// Wereld. Een object (geen losse getallen), zodat de testomgeving het live kan aanpassen.
+export const WERELD = {
+  ZWAARTEKRACHT: 900,
+  MAX_VAL: 420,       // hoogste valsnelheid
+};
+
+// Standaardwaarden bewaren, voor de knop "standaard" in de testomgeving.
+export const STANDAARD = { HELD: { ...HELD }, WERELD: { ...WERELD } };
 
 // Grijstinten, alleen voor fase 1. Echte kleuren komen uit de stijlgids.
 export const GRIJS = {

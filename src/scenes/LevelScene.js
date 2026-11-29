@@ -1,6 +1,9 @@
 // Het speelbare level: held, grond, vijanden, munten, gesprekken.
-import { HOOGTE, TEGEL } from '../config.js';
+import { HOOGTE, TEGEL, WERELD } from '../config.js';
 import { testlevel } from '../levels/testlevel.js';
+import { speeltuin } from '../levels/speeltuin.js';
+
+const LEVELS = { testlevel, speeltuin };
 import { bouwLevel } from '../systems/Levelbouwer.js';
 import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
@@ -9,9 +12,16 @@ import { Held } from '../objects/Held.js';
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
 
+  init(data) { this.levelNaam = (data && data.level) || this.levelNaam || 'testlevel'; }
+
   create() {
     this.besturing = new Besturing(this);
-    this.lvl = bouwLevel(this, testlevel);
+    const level = LEVELS[this.levelNaam];
+    this.lvl = bouwLevel(this, level);
+    (level.bordjes || []).forEach((b) => {
+      this.add.text(b.x * TEGEL, b.y * TEGEL, b.tekst, { fontFamily: 'monospace', fontSize: '8px', color: '#bbbbbb' })
+        .setOrigin(0.5, 1).setDepth(3);
+    });
     this.munten = 0;
     this.klaar = false;
     this.inGesprek = false;
@@ -50,6 +60,7 @@ export class LevelScene extends Phaser.Scene {
     const dt = Math.min(deltaMs / 1000, 1 / 30);
     const b = this.besturing;
     b.bijwerken();
+    this.physics.world.gravity.y = WERELD.ZWAARTEKRACHT;
 
     if (this.inGesprek) {
       if (b.net('spring') || b.net('sla') || b.net('omhoog') || this.hud.getikt) this.hud.dialoog.verder();
@@ -83,6 +94,7 @@ export class LevelScene extends Phaser.Scene {
       held.levens -= 1;
       this.naarCheckpoint();
     }
+    if (this.lvl.oneindigLeven && held.levens < 1) { held.levens = 3; this.hud.werkBij(); }
     if (held.levens <= 0) this.herstart();
 
     this.werkAchtergrondBij(this.cameras.main);

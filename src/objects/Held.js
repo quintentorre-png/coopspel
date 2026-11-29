@@ -1,7 +1,7 @@
 // De speler. Besturing in de geest van Shovel Knight:
 // strak lopen, sprong die korter wordt als je de knop loslaat,
 // slaan naar voren, en in de lucht omlaag drukken om op dingen te stuiteren.
-import { HELD, MAX_VAL } from '../config.js';
+import { HELD, WERELD } from '../config.js';
 
 export class Held extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y) {
@@ -12,7 +12,6 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.setOrigin(0.5, 1);
     this.body.setSize(HELD.RAAK_B, HELD.RAAK_H);
     this.body.setOffset((HELD.VLAK - HELD.RAAK_B) / 2, HELD.VLAK - HELD.RAAK_H);
-    this.body.setMaxVelocityY(MAX_VAL);
     this.setDepth(10);
 
     this.kijkt = 1;          // 1 = rechts, -1 = links
@@ -37,6 +36,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   bijwerken(b, dt) {
     const ms = dt * 1000;
+    this.body.setMaxVelocityY(WERELD.MAX_VAL);
     this.coyote = this.opGrond ? HELD.COYOTE_MS : Math.max(0, this.coyote - ms);
     this.buffer = b.net('spring') ? HELD.BUFFER_MS : Math.max(0, this.buffer - ms);
     this.slagTijd = Math.max(0, this.slagTijd - ms);
