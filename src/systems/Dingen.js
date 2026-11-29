@@ -11,7 +11,7 @@ import { TEGEL } from '../config.js';
 // [van x, tot x, hoogte boven de onderkant], in pixels van het plaatje.
 // klim: [x, hoogte boven, hoogte onder] = een ladder of paal die je op kunt klimmen.
 export const DINGEN = {
-  halte: { b: 103, h: 52, vlakken: [[0, 101, 51]] },
+  halte: { b: 109, h: 52, vlakken: [[0, 107, 51]] },
   bushokje: { b: 57, h: 46, vlakken: [[0, 56, 45]] },
   container: { b: 64, h: 43, vlakken: [[2, 61, 41]] },
   lamp: { b: 20, h: 102, vlakken: [[0, 19, 97]], klim: [[10, 97, 0]] },
