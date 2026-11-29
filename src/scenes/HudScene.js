@@ -10,7 +10,7 @@ export class HudScene extends Phaser.Scene {
   init(data) { this.level = data.level; }
 
   create() {
-    this.harten = Array.from({ length: HELD.LEVENS }, (_, i) => this.add.image(8 + i * 11, 8, 'hart').setOrigin(0));
+    this.harten = Array.from({ length: HELD.LEVENS }, (_, i) => this.add.image(8 + i * 9, 8, 'hart').setOrigin(0));
     this.muntTekst = this.add.text(BREEDTE - 8, 6, '', { fontFamily: 'monospace', fontSize: '9px', color: '#ffffff' }).setOrigin(1, 0);
     this.knoppen = new Aanraakknoppen(this);
     this.uitleg = new Uitleg(this, this.knoppen);

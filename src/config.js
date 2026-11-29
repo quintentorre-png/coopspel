@@ -39,7 +39,7 @@ export const HELD = {
   POGO_STUIT: 270,   // terugstuiteren op vijand of blok
   SLAG_MS: 180,
   SLAG_PAUZE_MS: 320,
-  LEVENS: 3,
+  LEVENS: 6,
   ONKWETSBAAR_MS: 1000,
 };
 

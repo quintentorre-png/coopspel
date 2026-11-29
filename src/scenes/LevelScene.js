@@ -1,5 +1,5 @@
 // Het speelbare level: held, grond, vijanden, munten, gesprekken.
-import { HOOGTE, TEGEL, WERELD } from '../config.js';
+import { HOOGTE, TEGEL, WERELD, HELD } from '../config.js';
 
 // Zo hoog (in pixels boven rij 0) kan de held maximaal komen.
 const BOVEN_MAX = 600;
@@ -167,7 +167,7 @@ export class LevelScene extends Phaser.Scene {
       held.levens -= 1;
       this.naarCheckpoint();
     }
-    if (this.lvl.oneindigLeven && held.levens < 1) { held.levens = 3; this.hud.werkBij(); }
+    if (this.lvl.oneindigLeven && held.levens < 1) { held.levens = HELD.LEVENS; this.hud.werkBij(); }
     if (held.levens <= 0) this.herstart();
 
     this.werkAchtergrondBij(this.cameras.main);
