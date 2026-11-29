@@ -4,6 +4,7 @@ import { GRIJS, TEGEL, HELD, HOOGTE } from '../config.js';
 import { maakAchtergrondLagen } from '../systems/Parallax.js';
 import { laadArt, maakAnimaties } from '../systems/Art.js';
 import { kiesLevel } from '../levels/alle.js';
+import { laadKaartArt, maakKaartTexturen } from '../kaart/laadKaartArt.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('boot'); }
@@ -11,6 +12,7 @@ export class BootScene extends Phaser.Scene {
   preload() {
     this.keuze = kiesLevel();
     laadArt(this, this.keuze.art);
+    laadKaartArt(this);
   }
 
   create() {
@@ -129,8 +131,15 @@ export class BootScene extends Phaser.Scene {
     g.destroy();
     this.maakTegelset();
     maakAnimaties(this);
-    // Met ?test in de link start de speeltuin, met ?level=testlevel een ander level.
-    this.scene.start('level', { level: this.keuze.naam });
+    maakKaartTexturen(this);
+    // Zonder iets in de link: titelscherm, dan de kaart. Met ?test de speeltuin, met ?level=naam
+    // meteen dat level (handig om te testen), met ?kaart meteen de kaart.
+    // ?level=naam&reis komt van de kaart (als een level andere art nodig had): eerst de reis.
+    const zoek = new URLSearchParams(location.search);
+    if (zoek.has('reis')) this.scene.start('reis', { level: this.keuze.naam });
+    else if (zoek.has('test') || zoek.has('level')) this.scene.start('level', { level: this.keuze.naam });
+    else if (zoek.has('kaart')) this.scene.start('kaart');
+    else this.scene.start('titel');
   }
 
   // Alle tegelsoorten in één rij, zodat de tilemap ze kan gebruiken (zie TEGELSETS in Levelbouwer).
