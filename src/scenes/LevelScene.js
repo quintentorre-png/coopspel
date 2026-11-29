@@ -308,7 +308,8 @@ export class LevelScene extends Phaser.Scene {
     this.kamer = kamer;
     // boven: zo ver mag de camera boven rij 0 kijken (binnen in de buurtkamer 0: daar is een plafond).
     const boven = kamer.boven || 0;
-    this.cameras.main.setBounds(kamer.links, -boven, kamer.rechts - kamer.links, HOOGTE + boven);
+    // Een level kan ook hoger zijn dan het scherm (meer rijen): dan mag de camera omlaag tot de onderkant.
+    this.cameras.main.setBounds(kamer.links, -boven, kamer.rechts - kamer.links, Math.max(HOOGTE, this.lvl.hoogte) + boven);
   }
 
   gaDoorDeur(deur) {

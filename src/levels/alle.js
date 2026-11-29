@@ -3,8 +3,9 @@
 import { nieuwwest } from './nieuwwest.js';
 import { testlevel } from './testlevel.js';
 import { speeltuin } from './speeltuin.js';
+import { wonen } from './wonen.js';
 
-export const LEVELS = { nieuwwest, testlevel, speeltuin };
+export const LEVELS = { nieuwwest, testlevel, speeltuin, wonen };
 
 // Welk level start er, en met welke art?
 export function kiesLevel() {
