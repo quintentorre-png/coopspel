@@ -18,7 +18,7 @@ const LIJST = [
 
   // Opening, Nieuw-West
   { naam: 'Folderjongen', level: 'Nieuw-West', b: 14, h: 26, kleur: 0xa8a8a8, levens: 1,
-    gedrag: [lopen({ snelheid: 22 }), gooienBoog({ pauze: 2800, kracht: 0.85 })] },
+    gedrag: [lopen({ snelheid: 22 }), gooienBoog({ pauze: 2800, kracht: 0.85, plaatje: 'folder' })] },
   { naam: 'Maatpakje', level: 'Nieuw-West', b: 14, h: 28, kleur: 0x8c8c8c, levens: 2, schade: 0,
     gedrag: [achtervolgen({ snelheid: 40 }), duwen()] },
   { naam: 'Opkoopbrief', level: 'Nieuw-West', b: 14, h: 10, kleur: 0xe0e0e0, levens: 1,

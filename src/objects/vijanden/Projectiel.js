@@ -7,6 +7,7 @@
 //   leeftijd           na hoeveel ms het verdwijnt
 //   slaanbaar          kun je het kapotslaan
 //   bijwerken(p, dt)   eigen gedrag per frame (bijvoorbeeld terugkeren)
+//   plaatje            sleutel van echte art (bijv. 'folder'); zonder art een grijs blokje
 
 export class Projectiel extends Phaser.GameObjects.Rectangle {
   constructor(scene, x, y, opties) {
@@ -21,12 +22,17 @@ export class Projectiel extends Phaser.GameObjects.Rectangle {
     this.t = 0;
     this.slaanbaar = opties.slaanbaar ?? true;
     scene.projectielen.push(this);
+    if (opties.plaatje && scene.textures.exists(opties.plaatje)) {
+      this.setFillStyle(0, 0);
+      this.beeld = scene.add.image(x, y, opties.plaatje).setDepth(7);
+    }
   }
 
   bijwerken(dt) {
     this.t += dt * 1000;
     if (this.opties.bijwerken) this.opties.bijwerken(this, dt);
     const b = this.body;
+    if (this.beeld) this.beeld.setPosition(this.x, this.y).setAngle(this.beeld.angle + dt * 360 * Math.sign(b.velocity.x || 1));
     const inMuur = !this.opties.doorMuren && this.scene.lvl.laag.getTileAtWorldXY(this.x, this.y);
     if (this.t > this.leeftijd || inMuur || this.y > this.scene.lvl.hoogte + 40) this.weg();
     return b;
@@ -35,6 +41,7 @@ export class Projectiel extends Phaser.GameObjects.Rectangle {
   weg() {
     if (!this.active) return;
     this.scene.projectielen = this.scene.projectielen.filter((p) => p !== this);
+    if (this.beeld) this.beeld.destroy();
     this.destroy();
   }
 }

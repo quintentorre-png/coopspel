@@ -3,6 +3,11 @@
 // even zweven bovenin, sneller vallen, slaan naar voren en stuiteren (omlaag in de lucht).
 // Extra's (aan/uit in config.js of de testomgeving): rennen, dubbelsprong, dash, muursprong.
 import { HELD, WERELD } from '../config.js';
+import { speel } from '../systems/Art.js';
+
+const TERUGVAL = {
+  rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen',
+};
 
 export class Held extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y) {
@@ -145,8 +150,26 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.naloop();
   }
 
+  // Welke animatie hoort bij wat de held nu doet? (Alleen als er art is.)
+  staat() {
+    if (this.terugslag > 0) return 'geraakt';
+    if (this.dashTijd > 0) return 'dash';
+    if (this.slaat) return 'slaan';
+    if (this.pogo) return 'stuiteren';
+    if (!this.opGrond) {
+      if (this.muurKant !== 0) return 'muurglijden';
+      return this.body.velocity.y < 0 ? 'springen' : 'vallen';
+    }
+    if (Math.abs(this.body.velocity.x) > 10) return this.rent ? 'rennen' : 'lopen';
+    return 'stil';
+  }
+
   naloop() {
     this.setFlipX(this.kijkt < 0);
+    // Ontbreekt een animatie, dan de beste vervanger (rennen -> lopen, vallen -> springen, ...).
+    let staat = this.staat();
+    while (TERUGVAL[staat] && !this.scene.anims.exists(`held_${staat}`)) staat = TERUGVAL[staat];
+    speel(this, 'held', staat);
     this.setAlpha(this.onkwetsbaar > 0 && Math.floor(this.onkwetsbaar / 80) % 2 ? 0.3 : 1);
     // Rennen en dashen zie je aan een lichte veeg achter de held.
     if ((this.rent && this.opGrond && Math.abs(this.body.velocity.x) > HELD.LOOP) || this.dashTijd > 0) {

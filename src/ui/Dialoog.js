@@ -44,8 +44,11 @@ export class Dialoog {
   toonRegel() {
     const regel = this.regels[this.nr];
     this.naam.setText(regel.spreker);
-    // Later: portret per spreker, bijvoorbeeld 'portret_' + regel.portret.
-    this.portret.setTexture(regel.portret && this.scene.textures.exists(regel.portret) ? regel.portret : 'portret');
+    // Portret: eigen sleutel in de regel, anders 'portret_' + spreker (bijv. portret_cwb-man), anders grijs.
+    const t = this.scene.textures;
+    const opNaam = `portret_${regel.spreker.toLowerCase().replace(/\s+/g, '-')}`;
+    const sleutel = [regel.portret, opNaam].find((k) => k && t.exists(k)) || 'portret';
+    this.portret.setTexture(sleutel);
     this.volledig = regel.tekst;
     this.getoond = 0;
     this.tekst.setText('');

@@ -3,7 +3,7 @@ import { Projectiel } from '../Projectiel.js';
 
 // Gooit iets in een boog naar de held.
 // steedsSneller: de pauze tussen worpen wordt elke keer korter (tot minPauze).
-export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSneller = false, minPauze = 800, kleur = 0xdddddd } = {}) => () => ({
+export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSneller = false, minPauze = 800, kleur = 0xdddddd, plaatje } = {}) => () => ({
   start(v) { v.gooiWacht = pauze; v.gooiPauze = pauze; },
   bijwerken(v, dt) {
     v.gooiWacht -= dt * 1000;
@@ -14,7 +14,7 @@ export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSnell
     const tijd = 1.0 / kracht;
     const g = v.scene.physics.world.gravity.y;
     new Projectiel(v.scene, v.x, v.body.top + 4, {
-      b: 6, h: 6, kleur, zwaartekracht: true,
+      b: 6, h: 6, kleur, plaatje, zwaartekracht: true,
       vx: dx / tijd,
       vy: dy / tijd - 0.5 * g * tijd,
     });

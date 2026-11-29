@@ -1,0 +1,369 @@
+{
+ "_uitleg": "Art van Nieuw-West (gemaakt door het Art-spoor). Zie src/systems/Art.js voor wat elk veld betekent.",
+ "lucht": "#9ec3e6",
+ "plaatjes": {
+  "tegels": "tegels/tegels.png",
+  "tegels_platform": "tegels/tegels_platform.png",
+  "tegels_school": "tegels/tegels_school.png",
+  "vloer": "tegels/vloer.png",
+  "breekbaar": "objecten/breekbaar.png",
+  "munt": "objecten/munt.png",
+  "folder": "objecten/folder.png",
+  "portret_jij": "portretten/portret_jij.png",
+  "portret_buurtbewoner": "portretten/portret_buurtbewoner.png",
+  "portret_buurtbewoner_1": "portretten/portret_buurtbewoner_1.png",
+  "portret_buurtbewoner_2": "portretten/portret_buurtbewoner_2.png",
+  "portret_cwb-man": "portretten/portret_cwb-man.png"
+ },
+ "stroken": {
+  "held_stil": {
+   "bestand": "held/held_stil.png",
+   "b": 48,
+   "h": 48
+  },
+  "held_lopen": {
+   "bestand": "held/held_lopen.png",
+   "b": 48,
+   "h": 48
+  },
+  "held_rennen": {
+   "bestand": "held/held_rennen.png",
+   "b": 48,
+   "h": 48
+  },
+  "held_springen": {
+   "bestand": "held/held_springen.png",
+   "b": 48,
+   "h": 48
+  },
+  "held_vallen": {
+   "bestand": "held/held_vallen.png",
+   "b": 48,
+   "h": 48
+  },
+  "held_slaan": {
+   "bestand": "held/held_slaan.png",
+   "b": 48,
+   "h": 48
+  },
+  "held_dash": {
+   "bestand": "held/held_dash.png",
+   "b": 48,
+   "h": 48
+  },
+  "held_geraakt": {
+   "bestand": "held/held_geraakt.png",
+   "b": 48,
+   "h": 48
+  },
+  "held_landen": {
+   "bestand": "held/held_landen.png",
+   "b": 48,
+   "h": 48
+  },
+  "vijand_Maatpakje": {
+   "bestand": "vijanden/vijand_Maatpakje.png",
+   "b": 48,
+   "h": 48
+  },
+  "vijand_Folderjongen": {
+   "bestand": "vijanden/vijand_Folderjongen.png",
+   "b": 48,
+   "h": 48
+  },
+  "vijand_Opkoopbrief": {
+   "bestand": "vijanden/vijand_Opkoopbrief.png",
+   "b": 48,
+   "h": 48
+  },
+  "persoon_1": {
+   "bestand": "personen/persoon_1.png",
+   "b": 48,
+   "h": 48
+  },
+  "persoon_2": {
+   "bestand": "personen/persoon_2.png",
+   "b": 48,
+   "h": 48
+  },
+  "persoon_missie": {
+   "bestand": "personen/persoon_missie.png",
+   "b": 48,
+   "h": 48
+  },
+  "checkpoint": {
+   "bestand": "objecten/checkpoint.png",
+   "b": 16,
+   "h": 32
+  },
+  "water": {
+   "bestand": "tegels/water.png",
+   "b": 16,
+   "h": 32
+  }
+ },
+ "anims": {
+  "held_stil": {
+   "strook": "held_stil",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "held_lopen": {
+   "strook": "held_lopen",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "held_rennen": {
+   "strook": "held_rennen",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "held_springen": {
+   "strook": "held_springen",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "held_vallen": {
+   "strook": "held_vallen",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "held_slaan": {
+   "strook": "held_slaan",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 30,
+   "herhaal": false
+  },
+  "held_dash": {
+   "strook": "held_dash",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "held_geraakt": {
+   "strook": "held_geraakt",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 15,
+   "herhaal": false
+  },
+  "held_landen": {
+   "strook": "held_landen",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 15,
+   "herhaal": false
+  },
+  "vijand_Maatpakje_lopen": {
+   "strook": "vijand_Maatpakje",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Maatpakje_stil": {
+   "strook": "vijand_Maatpakje",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Folderjongen_lopen": {
+   "strook": "vijand_Folderjongen",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Folderjongen_stil": {
+   "strook": "vijand_Folderjongen",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Opkoopbrief_stil": {
+   "strook": "vijand_Opkoopbrief",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Opkoopbrief_lopen": {
+   "strook": "vijand_Opkoopbrief",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "persoon_1_stil": {
+   "strook": "persoon_1",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "persoon_2_stil": {
+   "strook": "persoon_2",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "persoon_missie_stil": {
+   "strook": "persoon_missie",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "water_golf": {
+   "strook": "water",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2.5,
+   "herhaal": true
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/laag_0_lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1_ver.png",
+   "factor": 0.1,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_2_midden.png",
+   "factor": 0.3,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_3_dichtbij.png",
+   "factor": 0.6,
+   "herhaal": false
+  }
+ ],
+ "decor": [
+  {
+   "bestand": "achtergrond/buurtkamer_binnen.png",
+   "x": 167,
+   "y": 4,
+   "linksboven": true,
+   "diepte": -6
+  },
+  {
+   "bestand": "objecten/bank.png",
+   "x": 12,
+   "y": 12
+  },
+  {
+   "bestand": "objecten/prullenbak.png",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "bestand": "objecten/fietsenrek.png",
+   "x": 38,
+   "y": 12
+  },
+  {
+   "bestand": "objecten/bank.png",
+   "x": 60,
+   "y": 12
+  },
+  {
+   "bestand": "objecten/bushokje.png",
+   "x": 90,
+   "y": 12
+  },
+  {
+   "bestand": "objecten/haltebord.png",
+   "x": 97,
+   "y": 12
+  },
+  {
+   "bestand": "objecten/kraam_rood.png",
+   "x": 124,
+   "y": 12
+  },
+  {
+   "bestand": "objecten/kraam_blauw.png",
+   "x": 131,
+   "y": 12
+  },
+  {
+   "bestand": "objecten/kraam_rood.png",
+   "x": 143,
+   "y": 12
+  },
+  {
+   "bestand": "objecten/prullenbak.png",
+   "x": 152,
+   "y": 12
+  },
+  {
+   "bestand": "objecten/fietsenrek.png",
+   "x": 161,
+   "y": 12
+  }
+ ],
+ "raakvlakken": {
+  "vijand_Opkoopbrief": {
+   "onder": 19
+  }
+ }
+}

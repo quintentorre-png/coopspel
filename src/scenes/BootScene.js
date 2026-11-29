@@ -1,15 +1,24 @@
-// Maakt alle grijze blokjes als plaatjes, zodat er nog geen art nodig is.
-// In fase 4 vervangen we dit door echte sprites uit assets/.
+// Laadt de echte art van het level (als die er is) en maakt grijze blokjes
+// voor alles wat nog ontbreekt. Met ?grijs in de link is alles grijs.
 import { GRIJS, TEGEL, HELD, HOOGTE } from '../config.js';
 import { maakAchtergrondLagen } from '../systems/Parallax.js';
+import { laadArt, maakAnimaties } from '../systems/Art.js';
+import { kiesLevel } from '../levels/alle.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('boot'); }
 
+  preload() {
+    this.keuze = kiesLevel();
+    laadArt(this, this.keuze.art);
+  }
+
   create() {
     const g = this.add.graphics();
 
+    // Alleen een grijs plaatje maken als er geen echte art voor is.
     const maak = (sleutel, b, h, teken) => {
+      if (this.textures.exists(sleutel)) return;
       g.clear();
       teken(g);
       g.generateTexture(sleutel, b, h);
@@ -81,17 +90,35 @@ export class BootScene extends Phaser.Scene {
     maak('hartLeeg', 8, 8, (t) => { t.lineStyle(1, 0xffffff).strokeRect(0.5, 0.5, 7, 7); });
 
     maak('knop', 30, 30, (t) => {
-      t.fillStyle(0xffffff, 0.18).fillCircle(15, 15, 15);
-      t.lineStyle(1, 0xffffff, 0.5).strokeCircle(15, 15, 14);
+      // Donker met witte rand: ook goed te zien op een drukke achtergrond.
+      t.fillStyle(0x000000, 0.35).fillCircle(15, 15, 15);
+      t.lineStyle(1, 0xffffff, 0.8).strokeCircle(15, 15, 14);
     });
 
     maakAchtergrondLagen(g, HOOGTE);
 
     g.destroy();
-    // Met ?test in de link start de speeltuin in plaats van het echte level.
-    // Met ?level=testlevel kies je een ander level.
-    const zoek = new URLSearchParams(location.search);
-    const level = zoek.has('test') ? 'speeltuin' : (zoek.get('level') || 'nieuwwest');
-    this.scene.start('level', { level });
+    this.maakTegelset();
+    maakAnimaties(this);
+    // Met ?test in de link start de speeltuin, met ?level=testlevel een ander level.
+    this.scene.start('level', { level: this.keuze.naam });
+  }
+
+  // Alle tegelsoorten in één rij, zodat de tilemap ze kan gebruiken (zie TEGELSETS in Levelbouwer).
+  // Zonder art voor een soort: de gewone (grijze) straattegels.
+  maakTegelset() {
+    const doek = this.textures.createCanvas('tegels_alle', TEGEL * 8, TEGEL);
+    const ctx = doek.getContext();
+    const teken = (sleutel, bronX, plek) => {
+      const bron = this.textures.exists(sleutel) ? sleutel : 'tegels';
+      const img = this.textures.get(bron).getSourceImage();
+      ctx.drawImage(img, bron === 'tegels' && sleutel === 'vloer' ? TEGEL * 2 : bronX, 0, TEGEL, TEGEL, plek * TEGEL, 0, TEGEL, TEGEL);
+    };
+    // 1-2 straat, 3-4 losse blokken (platform), 5-6 school, 7 vloer binnen.
+    teken('tegels', TEGEL, 1); teken('tegels', TEGEL * 2, 2);
+    teken('tegels_platform', TEGEL, 3); teken('tegels_platform', TEGEL * 2, 4);
+    teken('tegels_school', TEGEL, 5); teken('tegels_school', TEGEL * 2, 6);
+    teken('vloer', 0, 7);
+    doek.refresh();
   }
 }
