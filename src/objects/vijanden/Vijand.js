@@ -1,3 +1,5 @@
+import { speel, raakvlakOnder } from '../../systems/Art.js';
+
 // Basis voor elke vijand. Wat een vijand doet, komt uit losse bouwstenen
 // (zie gedrag/). Een soort (zie soorten.js) is een lijstje bouwstenen plus
 // een paar getallen. Zo zijn 20 soorten vooral variaties op elkaar.
@@ -24,12 +26,25 @@ function zorgVoorPlaatje(scene, sleutel, b, h, kleur, vorm) {
 
 export class Vijand extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y, soort) {
-    const sleutel = `v_${soort.b}x${soort.h}_${soort.kleur || 0x9a9a9a}_${soort.vorm || 'blok'}`;
-    zorgVoorPlaatje(scene, sleutel, soort.b, soort.h, soort.kleur || 0x9a9a9a, soort.vorm);
+    // Echte art als die er is (vijand_<naam>), anders een grijs blokje op maat.
+    const artSleutel = `vijand_${soort.naam}`;
+    const metArt = scene.textures.exists(artSleutel);
+    const sleutel = metArt ? artSleutel : `v_${soort.b}x${soort.h}_${soort.kleur || 0x9a9a9a}_${soort.vorm || 'blok'}`;
+    if (!metArt) zorgVoorPlaatje(scene, sleutel, soort.b, soort.h, soort.kleur || 0x9a9a9a, soort.vorm);
     super(scene, x, y, sleutel);
     scene.add.existing(this);
     scene.physics.add.existing(this);
     this.setOrigin(0.5, 1).setDepth(5);
+    if (metArt) {
+      // Het plaatje mag groter zijn dan het raakvlak: raakvlak onderaan in het midden.
+      // Het raakvlak mag ook hoger in het plaatje zitten (bijv. een zwevende brief in het midden).
+      const onder = raakvlakOnder(scene, artSleutel);
+      this.setOrigin(0.5, (this.height - onder) / this.height);
+      this.body.setSize(soort.b, soort.h);
+      this.body.setOffset((this.width - soort.b) / 2, this.height - soort.h - onder);
+      this.artSleutel = artSleutel;
+      speel(this, artSleutel, 'stil');
+    }
 
     this.soort = soort;
     this.naam = soort.naam;
@@ -65,6 +80,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     this.verdoofd = Math.max(0, this.verdoofd - dt * 1000);
     this.gedrag.forEach((g) => g.bijwerken && g.bijwerken(this, dt));
     this.setFlipX(this.richting < 0);
+    if (this.artSleutel) speel(this, this.artSleutel, Math.abs(this.body.velocity.x) > 5 ? 'lopen' : 'stil');
     if (this.label) this.label.setPosition(this.x, this.body.top - 2);
   }
 

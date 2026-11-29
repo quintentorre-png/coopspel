@@ -52,6 +52,18 @@ export class Vijandbeheer {
     this.lijst.forEach((v) => v.bijwerken(dt));
     [...s.projectielen].forEach((p) => p.active && p.bijwerken(dt));
 
+    // Veilige plek (bijvoorbeeld de buurtkamer): vijanden keren om, wat ze gooien verdwijnt.
+    const grens = s.lvl.veiligX;
+    if (grens < Infinity) {
+      this.lijst.forEach((v) => {
+        if (!v.active || v.body.right < grens) return;
+        v.x -= v.body.right - grens;
+        v.richting = -1;
+        if (v.body.velocity.x > 0) v.setVelocityX(0);
+      });
+      [...s.projectielen].forEach((p) => p.active && p.x > grens && p.weg());
+    }
+
     // Meerijden op iets waar je op staat (bijvoorbeeld een kolenkarretje).
     this.lijst.forEach((v) => {
       if (!v.soort.draagbaar || !v.active) return;

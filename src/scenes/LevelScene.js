@@ -1,16 +1,12 @@
 // Het speelbare level: held, grond, vijanden, munten, gesprekken.
 import { HOOGTE, TEGEL, WERELD } from '../config.js';
-import { testlevel } from '../levels/testlevel.js';
-import { speeltuin } from '../levels/speeltuin.js';
-import { nieuwwest } from '../levels/nieuwwest.js';
+import { LEVELS } from '../levels/alle.js';
 
 import { bouwLevel } from '../systems/Levelbouwer.js';
 import { Vijandbeheer } from '../systems/Vijandbeheer.js';
 import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
-
-const LEVELS = { nieuwwest, testlevel, speeltuin };
 
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
@@ -24,13 +20,18 @@ export class LevelScene extends Phaser.Scene {
     this.toonNamen = !!level.toonNamen;
     this.lvl = bouwLevel(this, level);
     (level.bordjes || []).forEach((b) => {
-      this.add.text(b.x * TEGEL, b.y * TEGEL, b.tekst, { fontFamily: 'monospace', fontSize: '8px', color: '#bbbbbb' })
+      // Donker randje erachter, zodat het ook op een drukke achtergrond leesbaar is.
+      this.add.text(b.x * TEGEL, b.y * TEGEL, b.tekst, {
+        fontFamily: 'monospace', fontSize: '8px', color: '#ffffff',
+        backgroundColor: 'rgba(0,0,0,0.45)', padding: { x: 3, y: 1 },
+      })
         .setOrigin(0.5, 1).setDepth(3);
     });
     this.munten = 0;
     this.klaar = false;
     this.inGesprek = false;
     this.checkpoint = { ...this.lvl.start };
+    this.kapotteBlokken = [];
 
     const grondY = this.lvl.hoogte - 2 * TEGEL;
     this.werkAchtergrondBij = plaatsAchtergrond(this, grondY);
@@ -39,7 +40,8 @@ export class LevelScene extends Phaser.Scene {
 
     const { laag, blokken, munten, vlag } = this.lvl;
     this.physics.world.setBounds(0, 0, this.lvl.breedte, this.lvl.hoogte + 200);
-    this.physics.world.setBoundsCollision(true, true, false, false);
+    // Boven en opzij een rand (je kunt niet uit beeld springen), onder niet (vallen in een gat).
+    this.physics.world.setBoundsCollision(true, true, true, false);
     this.held.setCollideWorldBounds(true);
 
     this.physics.add.collider(this.held, laag);
@@ -99,7 +101,9 @@ export class LevelScene extends Phaser.Scene {
     this.lvl.checkpoints.forEach((c) => {
       if (held.x > c.x && this.checkpoint.x < c.x) {
         this.checkpoint = { x: c.x, y: c.y };
-        c.paal.setFillStyle(0xffffff);
+        if (c.paal.setFillStyle) c.paal.setFillStyle(0xffffff);
+        else if (c.paal.texture.frameTotal > 2) c.paal.setFrame(1);
+        else c.paal.setTint(0xffffaa);
       }
     });
 
@@ -135,6 +139,9 @@ export class LevelScene extends Phaser.Scene {
   breekBlok(blok) {
     const { x, y } = blok;
     blok.destroy();
+    // Onthouden: als je valt komen kapotte blokken terug, anders kun je vast komen te zitten
+    // (bijvoorbeeld boven het grote gat, waar je de blokken nodig hebt om over te steken).
+    this.kapotteBlokken.push({ x, y });
     for (let i = 0; i < 4; i++) {
       const brok = this.add.rectangle(x, y, 4, 4, 0x707070).setDepth(6);
       this.tweens.add({
@@ -176,6 +183,8 @@ export class LevelScene extends Phaser.Scene {
   }
 
   naarCheckpoint() {
+    this.kapotteBlokken.forEach(({ x, y }) => this.lvl.blokken.create(x, y, 'breekbaar'));
+    this.kapotteBlokken = [];
     this.held.setPosition(this.checkpoint.x, this.checkpoint.y);
     this.held.setVelocity(0, 0);
     this.held.onkwetsbaar = 1000;

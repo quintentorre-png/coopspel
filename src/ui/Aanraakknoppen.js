@@ -22,7 +22,7 @@ export class Aanraakknoppen {
     this.beelden = KNOPPEN.map((k) => {
       const img = scene.add.image(k.x, k.y, 'knop').setDepth(90).setVisible(false);
       const txt = scene.add.text(k.x, k.y, k.label, { fontFamily: 'monospace', fontSize: '10px', color: '#ffffff' })
-        .setOrigin(0.5).setAlpha(0.7).setDepth(91).setVisible(false);
+        .setOrigin(0.5).setAlpha(0.9).setDepth(91).setVisible(false);
       return { ...k, img, txt };
     });
 
@@ -42,12 +42,14 @@ export class Aanraakknoppen {
     const vingers = this.scene.input.manager.pointers.filter((p) => p.isDown);
     this.beelden.forEach((b) => {
       // Knoppen voor extra bewegingen alleen tonen als die aan staan.
-      const zichtbaar = !b.alleenAls || HELD[b.alleenAls];
+      // Tijdens een gesprek weg, zodat ze het paneel niet bedekken (tikken = verder).
+      const gesprek = this.scene.level && this.scene.level.inGesprek;
+      const zichtbaar = (!b.alleenAls || HELD[b.alleenAls]) && !gesprek;
       b.img.setVisible(zichtbaar); b.txt.setVisible(zichtbaar);
       if (!zichtbaar) { aanraak[b.naam] = false; return; }
       const ingedrukt = vingers.some((p) => Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y) <= STRAAL + 4);
       aanraak[b.naam] = ingedrukt;
-      b.img.setAlpha(ingedrukt ? 1 : 0.6);
+      b.img.setAlpha(ingedrukt ? 1 : 0.75);
     });
   }
 }

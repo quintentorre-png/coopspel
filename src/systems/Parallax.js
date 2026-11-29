@@ -1,5 +1,5 @@
 // Achtergrond in lagen. Hoe verder weg, hoe langzamer de laag meeschuift.
-// Nu grijze vlakken; in fase 4 wordt elke laag een eigen plaatje.
+// Grijze vlakken, tenzij het level echte lagen heeft (assets/<map>/lijst.json).
 import { BREEDTE, HOOGTE, GRIJS } from '../config.js';
 
 // Elke laag: sleutel, kleur, hoe snel hij meeschuift (0 = stil, 1 = mee met de wereld),
@@ -36,6 +36,10 @@ export function maakAchtergrondLagen(g, hoogte) {
 
 // Zet de lagen in de scène. Geeft een functie terug die je elke frame aanroept.
 export function plaatsAchtergrond(scene, grondY) {
+  const art = scene.registry.get('art');
+  if (art && art.lagen && art.lagen.some((l, i) => scene.textures.exists(`art_laag_${i}`))) {
+    return plaatsArtLagen(scene, art);
+  }
   scene.add.rectangle(0, 0, BREEDTE, HOOGTE, GRIJS.lucht).setOrigin(0).setScrollFactor(0).setDepth(-100);
 
   const sprites = LAGEN.map((laag, i) => {
@@ -50,5 +54,35 @@ export function plaatsAchtergrond(scene, grondY) {
       s.tilePositionX = camera.scrollX * LAGEN[i].snelheid;
       s.y = (grondY - HOOGTE + 8 * (LAGEN.length - i)) - camera.scrollY * LAGEN[i].snelheid;
     });
+  };
+}
+
+// Echte lagen. Factor 0 = staat stil, 1 = schuift mee met de wereld.
+// herhaal: false = één lang plaatje (breedte 400 + levelbreedte x factor), anders herhaalt hij
+// naar links en rechts. Onderkant op de onderkant van het scherm (met 'y' te verschuiven).
+function plaatsArtLagen(scene, art) {
+  scene.cameras.main.setBackgroundColor(art.lucht || '#000000');
+  const lagen = [];
+  art.lagen.forEach((l, i) => {
+    const sleutel = `art_laag_${i}`;
+    if (!scene.textures.exists(sleutel)) return;
+    const h = scene.textures.get(sleutel).getSourceImage().height;
+    if (l.herhaal === false) {
+      scene.add.image(0, HOOGTE - h + (l.y || 0), sleutel).setOrigin(0)
+        .setScrollFactor(l.factor ?? 0, 0).setDepth(-90 + i);
+      return;
+    }
+    const s = scene.add.tileSprite(0, HOOGTE - h + (l.y || 0), BREEDTE, h, sleutel)
+      .setOrigin(0).setScrollFactor(0).setDepth(-90 + i);
+    lagen.push({ s, factor: l.factor ?? 0.1 * i });
+  });
+  if (art.voorgrond && scene.textures.exists('art_voorgrond')) {
+    const h = scene.textures.get('art_voorgrond').getSourceImage().height;
+    const s = scene.add.tileSprite(0, HOOGTE - h + (art.voorgrond.y || 0), BREEDTE, h, 'art_voorgrond')
+      .setOrigin(0).setScrollFactor(0).setDepth(30);
+    lagen.push({ s, factor: art.voorgrond.factor ?? 1.25 });
+  }
+  return (camera) => {
+    lagen.forEach(({ s, factor }) => { s.tilePositionX = Math.round(camera.scrollX * factor); });
   };
 }

@@ -5,10 +5,20 @@
 
 export const nieuwwest = {
   naam: 'Nieuw-West',
+  art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
+  // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen de buurtkamer niet in.
+  veiligVanaf: 165,
+  // Welke tegels waar (alleen te zien met art): de buurtkamer is een oude school met houten vloer,
+  // losse blokken boven de straat zijn betonnen galerijplaten.
+  tegelsoorten: [
+    { soort: 'school', vanX: 166, totY: 11 },
+    { soort: 'vloer', vanX: 167, totX: 189, vanY: 12, totY: 12 },
+    { soort: 'platform', totY: 11 },
+  ],
   kaart: [
-    '#                                                                                                                                                                                             ##########',
-    '#                                                                                                                                                                                             ##########',
-    '#                                                                                                                                                                                             ##########',
+    '#                                                                                                                                                                     #                       ##########',
+    '#                                                                                                                                                                     #                       ##########',
+    '#                                                                                                                                                                     #                       ##########',
     '#                                                                                                                                                                    ###################################',
     '#                                                                                                                                                                    #                       ###########',
     '#                                                                                                                                        oo                          #                       ###########',
@@ -17,7 +27,7 @@ export const nieuwwest = {
     '#                                                                     o                       oo                                   ###        ###                    #                       ###########',
     '#                              ooo                     B    B        ###                     ####           B  B  B                                                                          ###########',
     '#            o o o         #                           B    B                       #                                         ###                       k                                    ###########',
-    '#  P     N          ##    ##        C       p     p    B oo B     k     k     C     #     j         j                  C N            E            p  j     C                          M     ###########',
+    '#      P    N       ##    ##        C       p     p    B oo B     k     k     C     #     j         j                  C N            p            p  j     C                          M     ###########',
     '###############################   ########################################################################           ###################################################################################',
     '###############################   ########################################################################           ###################################################################################',
   ],
@@ -32,12 +42,12 @@ export const nieuwwest = {
   // Gesprekken met buurtbewoners, in volgorde van de N's in de kaart.
   gesprekken: [
     [
-      { spreker: 'Buurtbewoner', tekst: 'Ga je naar de buurtkamer? Ze zochten je al.' },
-      { spreker: 'Buurtbewoner', tekst: 'Pas op voor die types in pak. Ze lopen de hele dag rond met opkoopbrieven.' },
+      { spreker: 'Buurtbewoner', portret: 'portret_buurtbewoner_1', tekst: 'Ga je naar de buurtkamer? Ze zochten je al.' },
+      { spreker: 'Buurtbewoner', portret: 'portret_buurtbewoner_1', tekst: 'Pas op voor die types in pak. Ze lopen de hele dag rond met opkoopbrieven.' },
     ],
     [
-      { spreker: 'Buurtbewoner', tekst: 'Mijn huis kregen ze niet. Een brief is nog geen koopcontract.' },
-      { spreker: 'Buurtbewoner', tekst: 'De buurtkamer is daar, in de oude school. Doorlopen en dan naar binnen.' },
+      { spreker: 'Buurtbewoner', portret: 'portret_buurtbewoner_2', tekst: 'Mijn huis kregen ze niet. Een brief is nog geen koopcontract.' },
+      { spreker: 'Buurtbewoner', portret: 'portret_buurtbewoner_2', tekst: 'De buurtkamer is daar, in de oude school. Doorlopen en dan naar binnen.' },
     ],
   ],
   // Het gesprek bij M. Na dit gesprek is het level klaar.
