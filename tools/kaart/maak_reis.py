@@ -1,4 +1,4 @@
-# Tekent de plaatjes voor het titelscherm en de metro-reis.
+# Tekent de plaatjes voor de metro-reis (metro, pont, viaduct, skyline).
 # Draaien: python3 tools/kaart/maak_reis.py  ->  assets/kaart/*.png
 import random
 from PIL import Image, ImageDraw
@@ -131,48 +131,4 @@ def skyline(breedte, hoogte, soort, seed):
 skyline(800, 110, ['gracht'] * 6 + ['kerk', 'flat', 'flat', 'toren', 'boom', 'boom', 'leeg', 'kraan', 'molen'], 11).save(UIT + 'skyline_ver.png')
 skyline(800, 80, ['flat', 'flat', 'gracht', 'gracht', 'boom', 'boom', 'boom', 'leeg', 'toren'], 12).save(UIT + 'skyline_dichtbij.png')
 
-# ---------- Titel: COOPSPEL in dikke pixelletters ----------
-LETTERS = {
-    'C': ["01111", "11000", "11000", "11000", "11000", "11000", "01111"],
-    'O': ["01110", "11011", "11011", "11011", "11011", "11011", "01110"],
-    'P': ["11110", "11011", "11011", "11110", "11000", "11000", "11000"],
-    'S': ["01111", "11000", "11000", "01110", "00011", "00011", "11110"],
-    'E': ["11111", "11000", "11000", "11110", "11000", "11000", "11111"],
-    'L': ["11000", "11000", "11000", "11000", "11000", "11000", "11111"],
-}
-S = 5          # pixels per letterblokje
-woord = 'COOPSPEL'
-lb = 5 * S; gat = S
-B = len(woord) * (lb + gat) - gat + 12; H = 7 * S + 14
-titel = Image.new('RGBA', (B, H), (0, 0, 0, 0))
-dt = ImageDraw.Draw(titel)
-vul = [P['geel'], P['geel'], P['geel'], P['dak2'], P['dak'], P['dak'], P['baks3']]  # verloop per rij
-def letter(ch, ox, oy, kleur=None):
-    for ry, rij in enumerate(LETTERS[ch]):
-        for rx, c in enumerate(rij):
-            if c == '1':
-                dt.rectangle([ox + rx * S, oy + ry * S, ox + rx * S + S - 1, oy + ry * S + S - 1], fill=kleur or vul[ry])
-# schaduw, dan omlijning, dan vulling
-for i, ch in enumerate(woord):
-    ox = 6 + i * (lb + gat)
-    letter(ch, ox + 3, 7 + 4, P['nacht'])
-for i, ch in enumerate(woord):
-    ox = 6 + i * (lb + gat)
-    for dx in (-2, -1, 0, 1, 2):
-        for dy in (-2, -1, 0, 1, 2):
-            letter(ch, ox + dx, 7 + dy, P['nacht'])
-for i, ch in enumerate(woord):
-    ox = 6 + i * (lb + gat)
-    # de twee O's zijn de coöperatie: twee ringen die in elkaar haken (roze en groen)
-    kleur = {1: P['roze'], 2: P['teal']}.get(i)
-    letter(ch, ox, 7, kleur)
-    # glimlijntje bovenaan
-    for rx, c in enumerate(LETTERS[ch][0]):
-        if c == '1':
-            dt.rectangle([ox + rx * S, 7, ox + rx * S + S - 1, 7], fill=P['wit'] if not kleur else P['creme'])
-# haakje tussen de O's
-o1 = 6 + 1 * (lb + gat); o2 = 6 + 2 * (lb + gat)
-dt.rectangle([o1 + lb - 2, 7 + 3 * S - 1, o2 + 1, 7 + 4 * S], fill=P['nacht'])
-dt.rectangle([o1 + lb - 1, 7 + 3 * S, o2, 7 + 4 * S - 1], fill=P['creme'])
-titel.save(UIT + 'titel.png')
-print('ok', titel.size)
+print('ok')

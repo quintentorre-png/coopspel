@@ -139,14 +139,14 @@ export class BootScene extends Phaser.Scene {
     this.maakTegelset();
     maakAnimaties(this);
     maakKaartTexturen(this);
-    // Zonder iets in de link: titelscherm, dan de kaart. Met ?test de speeltuin, met ?level=naam
-    // meteen dat level (handig om te testen), met ?kaart meteen de kaart.
+    // Gewone speellink: meteen Nieuw-West, zoals altijd. Met ?test de speeltuin, met ?level=naam dat level.
+    // Titelscherm en kaart staan (nog) los om te testen: ?menu = titelscherm, ?kaart = meteen de kaart.
     // ?level=naam&reis komt van de kaart (als een level andere art nodig had): eerst de reis.
     const zoek = new URLSearchParams(location.search);
     if (zoek.has('reis')) this.scene.start('reis', { level: this.keuze.naam });
-    else if (zoek.has('test') || zoek.has('level')) this.scene.start('level', { level: this.keuze.naam });
+    else if (zoek.has('menu')) this.scene.start('titel');
     else if (zoek.has('kaart')) this.scene.start('kaart');
-    else this.scene.start('titel');
+    else this.scene.start('level', { level: this.keuze.naam });
   }
 
   // Alle tegelsoorten in één rij, zodat de tilemap ze kan gebruiken (zie TEGELSETS in Levelbouwer).

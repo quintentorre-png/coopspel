@@ -1,7 +1,15 @@
 // Plaatjes voor titelscherm, kaart en metro-reis (assets/kaart/, gemaakt met tools/kaart/*.py).
+export const STADSDELEN = ['B', 'E', 'F', 'A', 'N', 'K', 'M', 'T'];
+
 export function laadKaartArt(scene) {
-  ['kaart', 'titel', 'metro', 'pont', 'viaduct', 'skyline_ver', 'skyline_dichtbij']
+  ['kaart_basis', 'kaart_boven', 'metro', 'pont', 'viaduct', 'skyline_ver', 'skyline_dichtbij',
+    'titel_lucht', 'titel_greep', 'titel_stad', 'titel_logo']
     .forEach((n) => scene.load.image(`kaart_${n}`, `assets/kaart/${n}.png`));
+  STADSDELEN.forEach((c) => {
+    scene.load.image(`stadsdeel_${c}`, `assets/kaart/stadsdeel_${c}.png`);
+    scene.load.image(`stadsdeel_${c}_rand`, `assets/kaart/stadsdeel_${c}_rand.png`);
+  });
+  scene.load.json('kaart_stadsdelen', 'assets/kaart/stadsdelen.json');
 }
 
 // Klein metrootje en bootje voor op de kaart, en een slotje.

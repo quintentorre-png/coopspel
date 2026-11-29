@@ -1,5 +1,6 @@
 // De plekken op de kaart van Amsterdam, in de volgorde van het verhaal.
-// x en y zijn pixels op assets/kaart/kaart.png (400x224).
+// punt en route zijn echte lengte- en breedtegraden; het spel rekent ze om naar de kaart.
+//   stadsdeel  code van het stadsdeel op de kaart (F Nieuw-West, T Zuidoost, M Oost, N Noord, A Centrum)
 //
 //   level     sleutel in LEVELS (src/levels/alle.js). Bestaat die nog niet, dan staat er "binnenkort".
 //   route     het stukje metrolijn dat je op de kaart aflegt om er te komen (van de vorige plek).
@@ -9,36 +10,42 @@
 //   tekst     wat er tijdens de reis in beeld komt.
 export const PLEKKEN = [
   {
-    id: 'nieuwwest', level: 'nieuwwest', naam: 'Nieuw-West', plek: 'RuParé, Slotervaart', sector: 'Het begin',
-    x: 98, y: 152, lucht: '#9ec3e6', voertuig: 'metro', halte: 'Volgende halte: Lelylaan',
-    route: [[206, 82], [170, 84], [128, 82], [124, 100], [124, 122], [112, 138], [98, 152]],
+    id: 'nieuwwest', level: 'nieuwwest', stadsdeel: 'F', naam: 'Nieuw-West', plek: 'RuParé, Slotervaart', sector: 'Het begin',
+    punt: [4.826, 52.356], lucht: '#9ec3e6', voertuig: 'metro', halte: 'Volgende halte: Lelylaan',
+    route: [[4.900, 52.379], [4.837, 52.389], [4.834, 52.358], [4.826, 52.356]],
     tekst: ['Vandaag is de dag.', 'Bij RuParé in Slotervaart wacht iemand op je.', 'De buurt rekent op je!'],
   },
   {
-    id: 'zuidoost', level: 'energie', naam: 'Zuidoost', plek: 'De Groene Hub', sector: 'Energie',
-    x: 344, y: 184, lucht: '#f2c9a0', voertuig: 'metro', halte: 'Volgende halte: Holendrecht',
-    route: [[98, 152], [118, 160], [124, 172], [136, 180], [190, 182], [250, 184], [300, 192], [330, 188], [344, 184]],
+    id: 'zuidoost', level: 'energie', stadsdeel: 'T', naam: 'Zuidoost', plek: 'De Groene Hub', sector: 'Energie',
+    punt: [4.958, 52.298], lucht: '#f2c9a0', voertuig: 'metro', halte: 'Volgende halte: Holendrecht',
+    route: [[4.826, 52.356], [4.834, 52.358], [4.873, 52.339], [4.917, 52.331], [4.944, 52.312], [4.958, 52.298]],
     tekst: ['Vandaag is de dag.', 'Fossiel & Co pakt de energiecoöps in Zuidoost af.', 'Op naar De Groene Hub!'],
   },
   {
-    id: 'oost', level: 'wonen', naam: 'Oost', plek: 'De Nieuwe Meent', sector: 'Wonen',
-    x: 292, y: 140, lucht: '#c8a0d0', voertuig: 'metro', halte: 'Richting Watergraafsmeer',
-    route: [[344, 184], [330, 188], [300, 192], [266, 178], [270, 160], [282, 148], [292, 140]],
+    id: 'oost', level: 'wonen', stadsdeel: 'M', naam: 'Oost', plek: 'De Nieuwe Meent', sector: 'Wonen',
+    punt: [4.938, 52.352], lucht: '#c8a0d0', voertuig: 'metro', halte: 'Richting Watergraafsmeer',
+    route: [[4.958, 52.298], [4.944, 52.312], [4.917, 52.331], [4.915, 52.346], [4.938, 52.352]],
     tekst: ['Vandaag is de dag.', 'In Oost bouwen buren samen hun eigen huis.', 'Niet iedereen vindt dat leuk...'],
   },
   {
-    id: 'noord', level: 'voedsel', naam: 'Noord', plek: 'NoordOogst', sector: 'Voedsel',
-    x: 228, y: 26, lucht: '#bfe0f0', voertuig: 'pont', halte: 'Pont naar Buiksloterweg', pontVanaf: 5,
-    route: [[292, 140], [262, 150], [240, 120], [218, 98], [208, 84], [208, 80], [214, 64], [222, 46], [228, 26]],
+    id: 'noord', level: 'voedsel', stadsdeel: 'N', naam: 'Noord', plek: 'NoordOogst', sector: 'Voedsel',
+    punt: [4.935, 52.398], lucht: '#bfe0f0', voertuig: 'pont', halte: 'Pont naar Buiksloterweg', pontVanaf: 2,
+    route: [[4.938, 52.352], [4.917, 52.358], [4.900, 52.379], [4.902, 52.386], [4.935, 52.398]],
     tekst: ['Vandaag is de dag.', 'Met de pont naar Noord, waar buren samen eten verbouwen.'],
   },
   {
-    id: 'centraal', level: 'greep', naam: 'Centraal', plek: 'Amsterdam Centraal', sector: 'De Greep',
-    x: 206, y: 70, lucht: '#4a4458', voertuig: 'pont', halte: 'Pont naar Centraal Station', pontVanaf: 0,
-    route: [[228, 26], [222, 46], [214, 62], [206, 70]],
+    id: 'centraal', level: 'greep', stadsdeel: 'A', naam: 'Centrum', plek: 'Amsterdam Centraal', sector: 'De Greep',
+    punt: [4.900, 52.379], lucht: '#4a4458', voertuig: 'pont', halte: 'Pont naar Centraal Station', pontVanaf: 0,
+    route: [[4.935, 52.398], [4.902, 52.386], [4.900, 52.379]],
     tekst: ['Dit is het moment.', 'De Greep zit bovenop Centraal.', 'Samen zijn we sterker.'],
   },
 ];
+
+// Van lengte- en breedtegraad naar pixels op de kaart (zelfde rekensom als tools/kaart/maak_kaart.py).
+export function naarKaart(projectie, [lon, lat]) {
+  const p = projectie;
+  return { x: Math.round(p.ox + (lon * p.k - p.x0) * p.schaal), y: Math.round(p.oy + (p.y1 - lat) * p.schaal) };
+}
 
 export const plekVanLevel = (level) => PLEKKEN.find((p) => p.level === level || p.id === level);
 

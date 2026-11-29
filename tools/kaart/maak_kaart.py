@@ -1,158 +1,187 @@
-# Tekent de pixel-art kaart van Amsterdam (400x224) voor het kaartscherm.
-# Draaien: python3 tools/kaart/maak_kaart.py  ->  assets/kaart/kaart.png
-# Vaste kleuren uit het palet van de stijlgids. Plekken (stippen, namen) tekent het spel zelf.
-import math, random
-from PIL import Image, ImageDraw
+# Tekent de kaart van Amsterdam met de echte vormen van de stadsdelen (400x224).
+# Bron vormen: tools/kaart/stadsdelen.geojson (open data Gemeente Amsterdam, gebiedsindeling).
+# Draaien: python3 tools/kaart/maak_kaart.py
+# Uitvoer in assets/kaart/:
+#   kaart_basis.png          water, schaduwen en rand
+#   stadsdeel_<code>.png     elk stadsdeel los (400x224, doorzichtig), zodat het spel er één kan oplichten
+#   stadsdeel_<code>_rand.png witte rand om dat stadsdeel (voor als je het kiest)
+#   kaart_boven.png          het IJ, de Amstel, plassen, grachten en herkenningspunten
+#   stadsdelen.json          midden van elk stadsdeel (voor de namen)
+import json, math, random
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 
 B, H = 400, 224
-random.seed(7)
-P = dict(
-    nacht='#1a1423', donker='#2e2639', grijs1='#4a4458', grijs2='#6e6a7c', grijs3='#9a96a3', licht='#c8c4c8', creme='#efeae0',
-    baks1='#4a2a2a', baks2='#7a3b33', baks3='#a8543f', dak='#cf7c56', dak2='#e8a87c',
-    groen1='#1f3b2d', groen2='#2f5d3a', groen3='#4e8a43', groen4='#8bbd5a', groen5='#cde07a',
-    blauw1='#1c2c4c', blauw2='#2d4f7c', blauw3='#4b7fb3', blauw4='#7fb4d9', blauw5='#bfe0f0',
-    hout1='#3b2219', hout2='#6b3f2a', hout3='#a06a48', huid='#d49a72', zand='#f2c9a0',
-    rood='#d64045', geel='#f2b33d', teal='#3fa39b', paars='#8a5ab5', wit='#ffffff')
+UIT = 'assets/kaart/'
+random.seed(5)
+C = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
-img = Image.new('RGB', (B, H), P['groen3'])
-d = ImageDraw.Draw(img)
+# Kleur per stadsdeel: (vlak, licht, donker)
+KLEUR = {
+    'F': ('#3fa39b', '#7fd0c4', '#22665f'),   # Nieuw-West
+    'E': ('#e8a87c', '#f2c9a0', '#a8543f'),   # West
+    'B': ('#6e6a7c', '#9a96a3', '#4a4458'),   # Westpoort (havens)
+    'A': ('#d64045', '#f07a6e', '#7a3b33'),   # Centrum
+    'N': ('#4e8a43', '#8bbd5a', '#2f5d3a'),   # Noord
+    'K': ('#9a96a3', '#c8c4c8', '#6e6a7c'),   # Zuid
+    'M': ('#8a5ab5', '#b48ad6', '#55357a'),   # Oost
+    'T': ('#f2b33d', '#f7d37a', '#a8742a'),   # Zuidoost
+}
+WATER = C('#2d4f7c'); WATER_L = C('#4b7fb3'); WATER_D = C('#1c2c4c'); NACHT = C('#1a1423')
 
-# --- 1. Polder: akkers in stroken ---------------------------------------------
-for y in range(0, H, 6):
-    for x in range(0, B, 14):
-        kleur = random.choice([P['groen3'], P['groen3'], P['groen3'], P['groen4']])
-        d.rectangle([x, y, x + 13, y + 5], fill=kleur)
-        d.line([x + 13, y, x + 13, y + 5], fill=P['blauw2'] if random.random() < 0.5 else P['groen2'])  # sloten
+d = json.load(open('tools/kaart/stadsdelen.geojson'))
+delen = {f['properties']['Stadsdeelcode']: (f['properties']['Stadsdeel'], f['geometry']['coordinates'][0])
+         for f in d['features'] if f['properties']['Stadsdeelcode'] in KLEUR}
 
-# --- 2. Stadsdelen als bebouwde vlakken ---------------------------------------
-def wijk(poly, basis, dak, straat, stap=5, kans=0.75):
-    """Vlak met huizenblokjes en straatjes, alleen binnen de veelhoek."""
-    masker = Image.new('L', (B, H), 0)
-    ImageDraw.Draw(masker).polygon(poly, fill=255)
-    laag = Image.new('RGB', (B, H), basis)
-    ld = ImageDraw.Draw(laag)
-    for y in range(0, H, stap):
-        for x in range(0, B, stap):
-            if random.random() < kans:
-                ld.rectangle([x + 1, y + 1, x + stap - 2, y + stap - 2], fill=random.choice(dak))
-    for y in range(0, H, stap):
-        ld.line([0, y, B, y], fill=straat)
-    for x in range(0, B, stap):
-        ld.line([x, 0, x, H], fill=straat)
-    img.paste(laag, (0, 0), masker)
+# Projectie: lengtegraad korter maken (52 graden noord), en passend in het beeld.
+K = math.cos(math.radians(52.36))
+alle = [p for _, ring in delen.values() for p in ring]
+x0, x1 = min(p[0] for p in alle) * K, max(p[0] for p in alle) * K
+y0, y1 = min(p[1] for p in alle), max(p[1] for p in alle)
+RAND_L, RAND_R, RAND_B, RAND_O = 4, 104, 6, 6   # rechts ruimte voor het kaartje met uitleg
+schaal = min((B - RAND_L - RAND_R) / (x1 - x0), (H - RAND_B - RAND_O) / (y1 - y0))
+ox = RAND_L + ((B - RAND_L - RAND_R) - (x1 - x0) * schaal) / 2
+oy = RAND_B + ((H - RAND_B - RAND_O) - (y1 - y0) * schaal) / 2
+def proj(lon, lat):
+    return (ox + (lon * K - x0) * schaal, oy + (y1 - lat) * schaal)
 
-# Noord (dorps, veel groen tussen de huizen)
-wijk([(96, 0), (330, 0), (338, 30), (322, 52), (240, 56), (150, 58), (100, 60)],
-     P['groen4'], [P['dak'], P['baks3'], P['dak2'], P['groen3']], P['groen3'], stap=6, kans=0.55)
-# Westelijke havens / Sloterdijk
-wijk([(60, 62), (120, 64), (150, 74), (150, 96), (95, 98), (60, 90)],
-     P['grijs2'], [P['grijs3'], P['licht'], P['grijs1']], P['grijs1'], stap=7, kans=0.6)
-# Nieuw-West (tuinsteden: lichte stroken, flats in rijen)
-wijk([(0, 92), (60, 90), (95, 98), (118, 100), (122, 150), (118, 186), (60, 190), (0, 186)],
-     P['groen4'], [P['licht'], P['creme'], P['dak2']], P['groen3'], stap=6, kans=0.7)
-# Oud-West, Zuid, Oost (19e-eeuwse ring, baksteen)
-wijk([(122, 92), (175, 84), (205, 78), (250, 82), (300, 96), (318, 130), (300, 168), (240, 176), (160, 178), (122, 168)],
-     P['dak2'], [P['baks3'], P['dak'], P['baks2']], P['zand'], stap=5, kans=0.8)
-# Binnenstad (dicht, rood)
-d.pieslice([205 - 44, 78 - 44, 205 + 44, 78 + 44], 0, 180, fill=P['baks2'])
-masker_centrum = [(205 + 44 * math.cos(math.radians(a)), 78 + 44 * math.sin(math.radians(a))) for a in range(0, 181, 5)]
-wijk(masker_centrum, P['baks2'], [P['baks3'], P['dak'], P['baks1']], P['hout2'], stap=4, kans=0.85)
-# Oostelijke eilanden en IJburg
-wijk([(255, 70), (330, 66), (340, 78), (300, 86), (256, 82)], P['grijs3'], [P['licht'], P['dak2'], P['grijs2']], P['grijs2'], stap=5)
-wijk([(352, 116), (392, 112), (396, 128), (360, 134)], P['licht'], [P['creme'], P['dak2'], P['grijs3']], P['grijs3'], stap=4)
-# Zuidas (glas en staal, grijs-blauw)
-wijk([(160, 178), (230, 176), (232, 188), (162, 190)], P['grijs3'], [P['blauw4'], P['licht'], P['blauw3']], P['grijs2'], stap=4, kans=0.9)
-# Zuidoost (Bijlmer, aparte stad achter de A9)
-wijk([(296, 182), (398, 176), (400, 224), (290, 224)], P['groen4'], [P['licht'], P['grijs3']], P['groen3'], stap=7, kans=0.35)
+def masker(ring):
+    m = Image.new('L', (B, H), 0)
+    ImageDraw.Draw(m).polygon([proj(*p) for p in ring], fill=255)
+    return np.array(m) > 0
 
-# --- 3. Water -----------------------------------------------------------------
-W, W2, W3 = P['blauw3'], P['blauw2'], P['blauw4']
-# Noordzeekanaal en het IJ
-d.polygon([(0, 60), (96, 58), (150, 58), (240, 56), (322, 52), (345, 40), (400, 30), (400, 112), (352, 110), (340, 92),
-           (330, 68), (250, 70), (205, 72), (150, 66), (96, 64), (0, 66)], fill=W)
-# IJmeer schuin, iets donkerder ver weg
-for i, x0 in enumerate(range(370, 400, 6)):
-    d.polygon([(x0, 34), (x0 + 6, 32), (x0 + 6, 106), (x0, 104)], fill=W2 if i % 2 else W)
-d.polygon([(388, 30), (400, 28), (400, 110), (388, 106)], fill=W2)
-# Rand en golfjes
-for _ in range(90):
-    x, y = random.randint(0, B - 4), random.randint(30, 110)
-    if img.getpixel((x, y)) == Image.new('RGB', (1, 1), W).getpixel((0, 0)) and img.getpixel((x + 3, y)) == img.getpixel((x, y)):
-        d.line([x, y, x + 2, y], fill=W3)
-# Sloterplas
-d.ellipse([46, 120, 92, 140], fill=W); d.ellipse([52, 123, 86, 137], fill=W)
-d.line([56, 126, 62, 126], fill=W3); d.line([72, 132, 78, 132], fill=W3)
-# Grachtengordel: halve ringen rond het centrum
-for r in (14, 21, 28, 35):
-    d.arc([205 - r, 78 - r, 205 + r, 78 + r], 2, 178, fill=W, width=2)
-# Singelgracht
-d.arc([205 - 44, 78 - 44, 205 + 44, 78 + 44], 0, 180, fill=W2, width=2)
-# Amstel: van centrum naar het zuiden
-amstel = [(214, 100), (220, 112), (230, 126), (238, 140), (244, 156), (250, 172), (258, 190), (262, 206), (266, 224)]
-d.line(amstel, fill=W, width=4, joint='curve')
-# Gaasperplas en vijvers Zuidoost
-d.ellipse([370, 206, 392, 218], fill=W)
-# Nieuwe Meer en Bosbaan
-d.ellipse([90, 176, 120, 190], fill=W)
-d.line([110, 198, 150, 198], fill=W, width=2)
+maskers = {code: masker(ring) for code, (naam, ring) in delen.items()}
+land = np.zeros((H, B), bool)
+for m in maskers.values(): land |= m
 
-# --- 4. Parken ------------------------------------------------------------------
-def park(box, ell=False):
-    (d.ellipse if ell else d.rectangle)(box, fill=P['groen3'])
-    for _ in range(int((box[2] - box[0]) * (box[3] - box[1]) / 10)):
-        x = random.randint(box[0] + 1, box[2] - 2); y = random.randint(box[1] + 1, box[3] - 2)
-        if img.getpixel((x, y)) == Image.new('RGB', (1, 1), P['groen3']).getpixel((0, 0)):
-            d.point((x, y), fill=random.choice([P['groen2'], P['groen4']]))
-park([160, 116, 196, 122])                # Vondelpark
-park([284, 134, 300, 146])                # Park Frankendael (Watergraafsmeer)
-park([92, 192, 160, 224])                 # Amsterdamse Bos
-park([240, 110, 256, 120])                # Oosterpark
-park([300, 186, 316, 200])                # Bijlmerpark
-park([150, 8, 172, 22], ell=True)         # Noorderpark
-park([108, 148, 116, 168])                # Rembrandtpark-strook
+# --- Basis: water met golfjes, schaduw van het land -----------------------------
+basis = np.zeros((H, B, 3), np.uint8); basis[:] = WATER
+for _ in range(260):
+    x, y = random.randrange(0, B - 4), random.randrange(0, H)
+    basis[y, x:x + 3] = WATER_L if random.random() < 0.6 else WATER_D
+schaduw = np.zeros_like(land)
+schaduw[4:, 3:] = land[:-4, :-3]
+basis[schaduw & ~land] = WATER_D
+Image.fromarray(basis).save(UIT + 'kaart_basis.png')
 
-# --- 5. Ring A10 en A9 --------------------------------------------------------
-ring = [(124, 64), (124, 170), (134, 180), (300, 180), (312, 170), (318, 130), (312, 100), (300, 90)]
-d.line(ring, fill=P['grijs1'], width=2, joint='curve')
-d.line([(124, 64), (124, 40), (140, 34), (300, 34), (314, 46)], fill=P['grijs1'], width=2, joint='curve')
-d.line([(124, 186), (200, 192), (290, 194), (400, 172)], fill=P['grijs1'], width=2)   # A9 langs Zuidoost
-for x in range(0, B, 1):  # snelweg onderbreken op water (tunnels)
-    for y in (33, 34, 35, 46, 47, 63, 64, 65, 66):
-        pass
+# --- Elk stadsdeel los, met reliëf (licht randje boven-links, donker onder-rechts) en een fijn patroon
+def schuif(m, dx, dy):
+    r = np.zeros_like(m)
+    r[max(dy, 0):H + min(dy, 0), max(dx, 0):B + min(dx, 0)] = m[max(-dy, 0):H + min(-dy, 0), max(-dx, 0):B + min(-dx, 0)]
+    return r
 
-# --- 6. Bijlmer-honingraatflats ---------------------------------------------
-def hraat(cx, cy, s):
-    pts = [(cx - s, cy), (cx - s // 2, cy - s), (cx + s // 2, cy - s), (cx + s, cy), (cx + s // 2, cy + s), (cx - s // 2, cy + s)]
-    d.line(pts + [pts[0]], fill=P['creme'], width=2)
-for cx, cy in [(334, 196), (352, 192), (343, 208), (361, 207), (325, 212)]:
-    hraat(cx, cy, 6)
+info = {}
+for code, (naam, ring) in delen.items():
+    m = maskers[code]
+    vlak, licht, donker = (C(k) for k in KLEUR[code])
+    im = np.zeros((H, B, 4), np.uint8)
+    im[m] = (*vlak, 255)
+    # patroon: schuine streepjes in een iets donkere tint
+    yy, xx = np.mgrid[0:H, 0:B]
+    streep = ((xx + yy) % 6 == 0) & m
+    mid = tuple((a * 3 + b) // 4 for a, b in zip(vlak, donker))
+    im[streep] = (*mid, 255)
+    # reliëf
+    rand_lb = m & ~schuif(m, 1, 1)           # boven/links rand
+    rand_ro = m & ~schuif(m, -1, -1)         # onder/rechts rand
+    im[rand_lb] = (*licht, 255)
+    im[rand_ro] = (*donker, 255)
+    # donkere omlijning buiten het vlak (scheidt de stadsdelen)
+    buiten = (schuif(m, 1, 0) | schuif(m, -1, 0) | schuif(m, 0, 1) | schuif(m, 0, -1)) & ~m
+    im[buiten] = (*NACHT, 255)
+    Image.fromarray(im).save(UIT + f'stadsdeel_{code}.png')
+    # witte rand voor als je hem kiest
+    r = np.zeros((H, B, 4), np.uint8)
+    rand2 = (schuif(m, 2, 0) | schuif(m, -2, 0) | schuif(m, 0, 2) | schuif(m, 0, -2) | buiten) & ~m
+    r[rand2] = (255, 255, 255, 255)
+    Image.fromarray(r).save(UIT + f'stadsdeel_{code}_rand.png')
+    ys, xs = np.nonzero(m)
+    info[code] = {'naam': naam, 'x': int(xs.mean()), 'y': int(ys.mean())}
 
-# --- 7. Centraal Station (op een eiland in het IJ) ----------------------------
-d.rectangle([194, 72, 218, 80], fill=P['baks2'])
-d.rectangle([194, 72, 218, 73], fill=P['baks1'])
-d.rectangle([199, 68, 201, 72], fill=P['baks3']); d.rectangle([211, 68, 213, 72], fill=P['baks3'])
-d.point((200, 67), fill=P['geel']); d.point((212, 67), fill=P['geel'])
-for x in range(196, 217, 3):
-    d.point((x, 76), fill=P['geel'])
+# --- Bovenlaag: water en herkenningspunten -----------------------------------
+boven = Image.new('RGBA', (B, H), (0, 0, 0, 0))
+bd = ImageDraw.Draw(boven)
+def lijn(punten, breed, kleur=WATER, rand=True):
+    pts = [proj(*p) for p in punten]
+    if rand: bd.line(pts, fill=NACHT, width=breed + 2, joint='curve')
+    bd.line(pts, fill=kleur, width=breed, joint='curve')
+# Het IJ en het Noordzeekanaal
+IJ = [(4.74, 52.418), (4.80, 52.408), (4.845, 52.400), (4.875, 52.392), (4.895, 52.384), (4.915, 52.381),
+      (4.94, 52.380), (4.965, 52.378), (4.99, 52.376), (5.02, 52.372)]
+lijn(IJ, 6)
+lijn(IJ, 2, WATER_L, rand=False)
+# Amstel
+lijn([(4.897, 52.368), (4.905, 52.356), (4.911, 52.347), (4.916, 52.338), (4.918, 52.325)], 2)
+# Plassen
+def plas(lon, lat, rx, ry):
+    x, y = proj(lon, lat)
+    bd.ellipse([x - rx - 1, y - ry - 1, x + rx + 1, y + ry + 1], fill=NACHT)
+    bd.ellipse([x - rx, y - ry, x + rx, y + ry], fill=WATER)
+    bd.line([x - rx + 2, y - 1, x - rx + 5, y - 1], fill=WATER_L)
+plas(4.807, 52.364, 7, 3)      # Sloterplas
+plas(4.995, 52.306, 4, 2)      # Gaasperplas
+plas(4.805, 52.342, 4, 2)      # Nieuwe Meer
+# Grachtengordel: halve ringen in het Centrum
+cx, cy = proj(4.9005, 52.3785)
+for r in (7, 11, 15):
+    bd.arc([cx - r, cy - r, cx + r, cy + r], 5, 175, fill=WATER, width=1)
+# Centraal Station
+bd.rectangle([cx - 7, cy - 4, cx + 7, cy], fill=C('#7a3b33'), outline=NACHT)
+bd.rectangle([cx - 4, cy - 7, cx - 3, cy - 4], fill=C('#7a3b33')); bd.rectangle([cx + 3, cy - 7, cx + 4, cy - 4], fill=C('#7a3b33'))
+# Zuidas-torens (Zuid)
+zx, zy = proj(4.872, 52.338)
+for i, h in enumerate((7, 10, 6, 9)):
+    x = zx + i * 4
+    bd.rectangle([x, zy - h, x + 2, zy], fill=C('#bfe0f0'), outline=NACHT)
+# Molen De Gooyer (Oost)
+mx, my = proj(4.926, 52.367)
+bd.polygon([(mx - 2, my + 3), (mx - 1, my - 3), (mx + 1, my - 3), (mx + 2, my + 3)], fill=C('#efeae0'), outline=NACHT)
+bd.line([mx - 4, my - 6, mx + 4, my + 0], fill=NACHT); bd.line([mx - 4, my + 0, mx + 4, my - 6], fill=NACHT)
+# Honingraatflats (Zuidoost)
+hx, hy = proj(4.965, 52.318)
+for dx, dy in ((0, 0), (6, -3), (6, 4)):
+    x, y = hx + dx, hy + dy
+    bd.polygon([(x - 3, y), (x - 1, y - 2), (x + 1, y - 2), (x + 3, y), (x + 1, y + 2), (x - 1, y + 2)], outline=C('#efeae0'))
+# A'DAM-toren (Noord)
+ax, ay = proj(4.901, 52.384)
+bd.rectangle([ax - 1, ay - 9, ax + 2, ay], fill=C('#efeae0'), outline=NACHT)
+# Windmolens in de havens (Westpoort)
+for lon in (4.78, 4.80):
+    wx, wy = proj(lon, 52.405)
+    bd.line([wx, wy, wx, wy - 7], fill=C('#efeae0'))
+    bd.line([wx - 3, wy - 9, wx + 3, wy - 5], fill=C('#efeae0')); bd.line([wx - 3, wy - 5, wx + 3, wy - 9], fill=C('#efeae0'))
+# Namen van de stadsdelen in kleine pixelletters (3x5), wit met donkere rand.
+F = {'A': ["010", "101", "111", "101", "101"], 'C': ["011", "100", "100", "100", "011"], 'D': ["110", "101", "101", "101", "110"],
+     'E': ["111", "100", "110", "100", "111"], 'I': ["111", "010", "010", "010", "111"], 'M': ["101", "111", "111", "101", "101"],
+     'N': ["101", "111", "111", "111", "101"], 'O': ["010", "101", "101", "101", "010"], 'P': ["110", "101", "110", "100", "100"],
+     'R': ["110", "101", "110", "101", "101"], 'S': ["011", "100", "010", "001", "110"], 'T': ["111", "010", "010", "010", "010"],
+     'U': ["101", "101", "101", "101", "111"], 'W': ["101", "101", "101", "111", "101"], 'Z': ["111", "001", "010", "100", "111"],
+     '-': ["000", "000", "111", "000", "000"]}
+def schrijf(tekst, mx, my):
+    b = len(tekst) * 4 - 1
+    x0_, y0_ = int(mx - b / 2), int(my - 2)
+    for laag, kleur in ((1, NACHT), (0, (255, 255, 255))):
+        x = x0_
+        for ch in tekst:
+            for r, rij in enumerate(F[ch]):
+                for k, bit in enumerate(rij):
+                    if bit == '1':
+                        for dx in range(-laag, laag + 1):
+                            for dy in range(-laag, laag + 1):
+                                boven.putpixel((x + k + dx, y0_ + r + dy), (*kleur, 255) if len(kleur) == 3 else kleur)
+            x += 4
+NAAMPLEK = {'F': (0, -12), 'E': (0, -6), 'B': (-18, 8), 'A': (2, 8), 'N': (0, -8), 'K': (-6, 12), 'M': (4, 6), 'T': (-2, -12)}
+for code, (naam, ring) in delen.items():
+    ys, xs = np.nonzero(maskers[code])
+    dx, dy = NAAMPLEK[code]
+    schrijf(naam.upper(), xs.mean() + dx, ys.mean() + dy)
+boven.save(UIT + 'kaart_boven.png')
 
-# Zuidas-torens
-for x, h in [(176, 10), (186, 14), (196, 9), (206, 12), (216, 8)]:
-    d.rectangle([x, 186 - h, x + 4, 186], fill=P['blauw4']); d.line([x, 186 - h, x, 186], fill=P['blauw5'])
+json.dump({'stadsdelen': info, 'projectie': {'k': K, 'x0': x0, 'y1': y1, 'schaal': schaal, 'ox': ox, 'oy': oy}}, open(UIT + 'stadsdelen.json', 'w'), ensure_ascii=False, indent=1)
 
-# Oevers: waterpixels naast land krijgen een donkere rand, land erboven een lichte.
-px = img.load()
-wset = {Image.new('RGB', (1, 1), c).getpixel((0, 0)) for c in (W, W2, W3)}
-kopie = img.copy().load()
-for y in range(1, H - 1):
-    for x in range(1, B - 1):
-        if kopie[x, y] in wset and any(kopie[x + dx, y + dy] not in wset for dx, dy in ((0, -1), (-1, 0), (1, 0))):
-            px[x, y] = Image.new('RGB', (1, 1), P['blauw2']).getpixel((0, 0))
-        elif kopie[x, y] not in wset and kopie[x, y + 1] in wset:
-            px[x, y] = Image.new('RGB', (1, 1), P['zand']).getpixel((0, 0))
-
-# Rand en schaduw rond de kaart (vignet)
-for i in range(3):
-    d.rectangle([i, i, B - 1 - i, H - 1 - i], outline=[P['nacht'], P['donker'], P['grijs1']][i])
-
-img.save('assets/kaart/kaart.png')
-print('ok')
+# Voorbeeld alles samen
+vb = Image.open(UIT + 'kaart_basis.png').convert('RGBA')
+for code in delen: vb.alpha_composite(Image.open(UIT + f'stadsdeel_{code}.png'))
+vb.alpha_composite(boven)
+vb.save('/tmp/claude-0/kaart_vb.png')
+print(info)
