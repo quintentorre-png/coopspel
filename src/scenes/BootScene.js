@@ -124,8 +124,22 @@ export class BootScene extends Phaser.Scene {
       t.fillStyle(0x3b2a1e).fillRect(3, 2, 8, 2);
       t.fillStyle(0xb08a5a).fillRect(3, 2, 8, 1);
     });
-    maak('hart', 8, 8, (t) => { t.fillStyle(0xffffff).fillRect(0, 0, 8, 8); });
-    maak('hartLeeg', 8, 8, (t) => { t.lineStyle(1, 0xffffff).strokeRect(0.5, 0.5, 7, 7); });
+    // Levens: rood hartje met donkere rand en een glimpje; leeg hartje is donker.
+    const HART = [
+      '.XX.XX.',
+      'XooXooX',
+      'XowoooX',
+      'XoooooX',
+      '.XoooX.',
+      '..XoX..',
+      '...X...',
+    ];
+    const tekenHart = (t, kleuren) => HART.forEach((rij, y) => [...rij].forEach((c, x) => {
+      if (kleuren[c] === undefined) return;
+      t.fillStyle(kleuren[c]).fillRect(x, y, 1, 1);
+    }));
+    maak('hart', 7, 7, (t) => tekenHart(t, { X: 0x2a0a12, o: 0xe8344e, w: 0xffd0d8 }));
+    maak('hartLeeg', 7, 7, (t) => tekenHart(t, { X: 0x2a0a12, o: 0x5a4a50, w: 0x5a4a50 }));
 
     maak('knop', 30, 30, (t) => {
       // Donker met witte rand: ook goed te zien op een drukke achtergrond.

@@ -1,5 +1,6 @@
 // Uitleg van de besturing. Staat bij de start in beeld en verdwijnt als je
 // een stukje gelopen hebt. Met H of het vraagteken haal je hem terug.
+import { HELD } from '../config.js';
 
 // Elke rij: [toets, wat het doet, alleen als (vaardigheid)]. 'aanval' wordt slaan of knuffelen.
 const TOETSEN = [
@@ -41,7 +42,7 @@ export class Uitleg {
       backgroundColor: 'rgba(0,0,0,0.75)', padding: { x: 8, y: 6 },
     }).setOrigin(0.5, 0).setDepth(80);
 
-    this.vraag = scene.add.text(44, 6, '?', {
+    this.vraag = scene.add.text(12 + HELD.LEVENS * 9, 6, '?', {
       fontFamily: 'monospace', fontSize: '10px', color: '#ffffff',
       backgroundColor: '#444444', padding: { x: 3, y: 0 },
     }).setDepth(80).setInteractive();
