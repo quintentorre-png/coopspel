@@ -133,7 +133,7 @@
     0,
     7
    ],
-   "fps": 10,
+   "fps": 12,
    "herhaal": true
   },
   "held_rennen": {
@@ -151,7 +151,7 @@
     0,
     1
    ],
-   "fps": 10,
+   "fps": 8,
    "herhaal": false
   },
   "held_vallen": {
@@ -161,7 +161,7 @@
     0
    ],
    "fps": 1,
-   "herhaal": true
+   "herhaal": false
   },
   "held_slaan": {
    "strook": "held_slaan",
@@ -179,7 +179,7 @@
     1
    ],
    "fps": 12,
-   "herhaal": true
+   "herhaal": false
   },
   "held_geraakt": {
    "strook": "held_geraakt",

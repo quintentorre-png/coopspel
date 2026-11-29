@@ -9,7 +9,7 @@ export const HELD = {
   VLAK: 64,
   RAAK_B: 18,
   RAAK_H: 40,
-  LOOP: 110,         // pixels per seconde
+  LOOP: 130,         // pixels per seconde (Q: net iets sneller dan 110)
   VERSNELLING: 1800, // hoe snel je op snelheid bent
   REMMEN: 2400,      // hoe snel je stilstaat
   LUCHT_STUUR: 0.85, // hoeveel je in de lucht kunt bijsturen (1 = net zoveel als op de grond)

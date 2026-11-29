@@ -108,6 +108,13 @@ export class Vijandbeheer {
     const held = this.scene.held;
     this.lijst.forEach((v) => {
       if (!v.active || !v.body.enable) return;
+      // Stuiteren: het brede vlak onder de voeten mag de vijand raken, ook net naast je.
+      if (held.pogo && v.pogoBaar && held.body.velocity.y > -20 && held.body.bottom < v.body.bottom
+        && raakt(held.pogoVlak, v.body)) {
+        v.raak(held.x);
+        held.stuiter();
+        return;
+      }
       if (!raakt(held.body, v.body)) return;
       // Van boven, in stuiterhouding: stuiteren (en raken als dat kan).
       if (held.pogo && v.pogoBaar && held.body.velocity.y > 0 && held.body.bottom < v.body.top + 8) {

@@ -54,7 +54,9 @@ export class LevelScene extends Phaser.Scene {
 
     const cam = this.cameras.main;
     this.zetKamer(this.held.x);
-    cam.startFollow(this.held, true, 0.15, 0.15, 0, 24);
+    // Horizontaal zit de camera strak vast aan de held (lerp 1): anders schuift de held
+    // steeds een halve pixel heen en weer ten opzichte van de achtergrond en voelt lopen haperig.
+    cam.startFollow(this.held, true, 1, 0.15, 0, 24);
     cam.setDeadzone(40, 60);
     cam.setRoundPixels(true);
 
@@ -108,6 +110,14 @@ export class LevelScene extends Phaser.Scene {
     if (held.slaat) this.controleerSlag();
 
     this.vijanden.controleerAanraking();
+
+    // Stuiteren op een doos: het brede vlak onder de voeten telt.
+    if (held.pogo && held.body.velocity.y > -20) {
+      const blok = this.lvl.blokken.getChildren().find((k) => k.active
+        && k.body.top >= held.body.bottom - 8
+        && Phaser.Geom.Intersects.RectangleToRectangle(held.pogoVlak, k.getBounds()));
+      if (blok) { this.breekBlok(blok); held.stuiter(); }
+    }
 
     // Checkpoints: voorbij een paaltje = daar begin je weer als je valt.
     this.lvl.checkpoints.forEach((c) => {
