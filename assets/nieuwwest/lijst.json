@@ -23,62 +23,39 @@
   "ding_boot": "dingen/boot.png",
   "ding_kraam_rood": "objecten/kraam_rood.png",
   "ding_kraam_blauw": "objecten/kraam_blauw.png",
-  "ding_bushokje": "objecten/bushokje.png"
+  "ding_bushokje": "objecten/bushokje.png",
+  "zwaard": "objecten/zwaard.png"
  },
  "stroken": {
   "held_stil": {
    "bestand": "held/held_stil.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.3333
+   "b": 64,
+   "h": 64
   },
   "held_lopen": {
    "bestand": "held/held_lopen.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.3333
-  },
-  "held_rennen": {
-   "bestand": "held/held_rennen.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.3333
+   "b": 64,
+   "h": 64
   },
   "held_springen": {
    "bestand": "held/held_springen.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.3333
+   "b": 64,
+   "h": 64
   },
   "held_vallen": {
    "bestand": "held/held_vallen.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.3333
-  },
-  "held_slaan": {
-   "bestand": "held/held_slaan.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.3333
-  },
-  "held_dash": {
-   "bestand": "held/held_dash.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.3333
+   "b": 64,
+   "h": 64
   },
   "held_geraakt": {
    "bestand": "held/held_geraakt.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.3333
+   "b": 64,
+   "h": 64
   },
   "held_landen": {
    "bestand": "held/held_landen.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.3333
+   "b": 64,
+   "h": 64
   },
   "vijand_Maatpakje": {
    "bestand": "vijanden/vijand_Maatpakje.png",
@@ -112,9 +89,8 @@
   },
   "persoon_missie": {
    "bestand": "personen/persoon_missie.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.3333
+   "b": 64,
+   "h": 64
   },
   "checkpoint": {
    "bestand": "objecten/checkpoint.png",
@@ -125,6 +101,126 @@
    "bestand": "tegels/water.png",
    "b": 16,
    "h": 32
+  },
+  "held_bukken": {
+   "bestand": "held/held_bukken.png",
+   "b": 64,
+   "h": 64
+  },
+  "held_knuffelen": {
+   "bestand": "held/held_knuffelen.png",
+   "b": 64,
+   "h": 64
+  },
+  "held_stuiteren": {
+   "bestand": "held/held_stuiteren.png",
+   "b": 64,
+   "h": 64
+  },
+  "heldz_stil": {
+   "bestand": "held/heldz_stil.png",
+   "b": 96,
+   "h": 64
+  },
+  "heldz_lopen": {
+   "bestand": "held/heldz_lopen.png",
+   "b": 96,
+   "h": 64
+  },
+  "heldz_springen": {
+   "bestand": "held/heldz_springen.png",
+   "b": 96,
+   "h": 64
+  },
+  "heldz_vallen": {
+   "bestand": "held/heldz_vallen.png",
+   "b": 96,
+   "h": 64
+  },
+  "heldz_bukken": {
+   "bestand": "held/heldz_bukken.png",
+   "b": 96,
+   "h": 64
+  },
+  "heldz_slaan": {
+   "bestand": "held/heldz_slaan.png",
+   "b": 96,
+   "h": 64
+  },
+  "heldz_omhoog": {
+   "bestand": "held/heldz_omhoog.png",
+   "b": 96,
+   "h": 64
+  },
+  "heldz_stuiteren": {
+   "bestand": "held/heldz_stuiteren.png",
+   "b": 96,
+   "h": 64
+  },
+  "vijand_Rat": {
+   "bestand": "vijanden/vijand_Rat.png",
+   "b": 64,
+   "h": 64
+  },
+  "vijand_Rat_ko": {
+   "bestand": "vijanden/vijand_Rat_ko.png",
+   "b": 64,
+   "h": 64
+  },
+  "vijand_Zakenman": {
+   "bestand": "vijanden/vijand_Zakenman.png",
+   "b": 64,
+   "h": 64
+  },
+  "vijand_Zakenman_ko": {
+   "bestand": "vijanden/vijand_Zakenman_ko.png",
+   "b": 64,
+   "h": 64
+  },
+  "vijand_Meeuw": {
+   "bestand": "vijanden/vijand_Meeuw.png",
+   "b": 64,
+   "h": 64
+  },
+  "vijand_Meeuw_duik": {
+   "bestand": "vijanden/vijand_Meeuw_duik.png",
+   "b": 64,
+   "h": 64
+  },
+  "vijand_Meeuw_ko": {
+   "bestand": "vijanden/vijand_Meeuw_ko.png",
+   "b": 64,
+   "h": 64
+  },
+  "bewoner_1": {
+   "bestand": "personen/bewoner_1.png",
+   "b": 64,
+   "h": 64
+  },
+  "bewoner_1_blij": {
+   "bestand": "personen/bewoner_1_blij.png",
+   "b": 64,
+   "h": 64
+  },
+  "bewoner_2": {
+   "bestand": "personen/bewoner_2.png",
+   "b": 64,
+   "h": 64
+  },
+  "bewoner_2_blij": {
+   "bestand": "personen/bewoner_2_blij.png",
+   "b": 64,
+   "h": 64
+  },
+  "bewoner_3": {
+   "bestand": "personen/bewoner_3.png",
+   "b": 64,
+   "h": 64
+  },
+  "bewoner_3_blij": {
+   "bestand": "personen/bewoner_3_blij.png",
+   "b": 64,
+   "h": 64
   }
  },
  "anims": {
@@ -132,81 +228,54 @@
    "strook": "held_stil",
    "frames": [
     0,
-    3
+    8
    ],
-   "fps": 6,
+   "fps": 7,
    "herhaal": true
   },
   "held_lopen": {
    "strook": "held_lopen",
    "frames": [
     0,
-    7
+    8
    ],
-   "fps": 12,
-   "herhaal": true
-  },
-  "held_rennen": {
-   "strook": "held_rennen",
-   "frames": [
-    0,
-    5
-   ],
-   "fps": 12,
+   "fps": 13,
    "herhaal": true
   },
   "held_springen": {
    "strook": "held_springen",
    "frames": [
     0,
-    1
+    4
    ],
-   "fps": 8,
+   "fps": 12,
    "herhaal": false
   },
   "held_vallen": {
    "strook": "held_vallen",
    "frames": [
     0,
-    0
+    4
    ],
-   "fps": 1,
-   "herhaal": false
-  },
-  "held_slaan": {
-   "strook": "held_slaan",
-   "frames": [
-    0,
-    5
-   ],
-   "fps": 30,
-   "herhaal": false
-  },
-  "held_dash": {
-   "strook": "held_dash",
-   "frames": [
-    0,
-    1
-   ],
-   "fps": 12,
-   "herhaal": false
+   "fps": 10,
+   "herhaal": true
   },
   "held_geraakt": {
    "strook": "held_geraakt",
    "frames": [
     0,
-    5
+    4
    ],
    "fps": 15,
-   "herhaal": false
+   "herhaal": true
   },
   "held_landen": {
    "strook": "held_landen",
    "frames": [
     0,
-    1
+    4
    ],
-   "fps": 15,
+   "fps": 18,
    "herhaal": false
   },
   "vijand_Maatpakje_lopen": {
@@ -285,9 +354,9 @@
    "strook": "persoon_missie",
    "frames": [
     0,
-    3
+    4
    ],
-   "fps": 4,
+   "fps": 6,
    "herhaal": true
   },
   "water_golf": {
@@ -297,6 +366,267 @@
     1
    ],
    "fps": 2.5,
+   "herhaal": true
+  },
+  "held_bukken": {
+   "strook": "held_bukken",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 24,
+   "herhaal": false
+  },
+  "held_knuffelen": {
+   "strook": "held_knuffelen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 22,
+   "herhaal": false
+  },
+  "held_stuiteren": {
+   "strook": "held_stuiteren",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": true
+  },
+  "heldz_stil": {
+   "strook": "heldz_stil",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "heldz_lopen": {
+   "strook": "heldz_lopen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 13,
+   "herhaal": true
+  },
+  "heldz_springen": {
+   "strook": "heldz_springen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "heldz_vallen": {
+   "strook": "heldz_vallen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "heldz_bukken": {
+   "strook": "heldz_bukken",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 24,
+   "herhaal": false
+  },
+  "heldz_slaan": {
+   "strook": "heldz_slaan",
+   "frames": [
+    0,
+    12
+   ],
+   "fps": 40,
+   "herhaal": false
+  },
+  "heldz_omhoog": {
+   "strook": "heldz_omhoog",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 8,
+   "herhaal": false
+  },
+  "heldz_stuiteren": {
+   "strook": "heldz_stuiteren",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": true
+  },
+  "vijand_Rat_lopen": {
+   "strook": "vijand_Rat",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": true
+  },
+  "vijand_Rat_stil": {
+   "strook": "vijand_Rat",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Rat_ko": {
+   "strook": "vijand_Rat_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Zakenman_lopen": {
+   "strook": "vijand_Zakenman",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Zakenman_stil": {
+   "strook": "vijand_Zakenman",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Zakenman_ko": {
+   "strook": "vijand_Zakenman_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Meeuw_lopen": {
+   "strook": "vijand_Meeuw",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 11,
+   "herhaal": true
+  },
+  "vijand_Meeuw_duik": {
+   "strook": "vijand_Meeuw_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Meeuw_ko": {
+   "strook": "vijand_Meeuw_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "bewoner_1_lopen": {
+   "strook": "bewoner_1",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "bewoner_1_stil": {
+   "strook": "bewoner_1",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "bewoner_1_blij": {
+   "strook": "bewoner_1_blij",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "bewoner_2_lopen": {
+   "strook": "bewoner_2",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "bewoner_2_stil": {
+   "strook": "bewoner_2",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "bewoner_2_blij": {
+   "strook": "bewoner_2_blij",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "bewoner_3_lopen": {
+   "strook": "bewoner_3",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "bewoner_3_stil": {
+   "strook": "bewoner_3",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "bewoner_3_blij": {
+   "strook": "bewoner_3_blij",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 8,
    "herhaal": true
   }
  },
@@ -369,6 +699,9 @@
  "raakvlakken": {
   "vijand_Opkoopbrief": {
    "onder": 19
+  },
+  "vijand_Meeuw": {
+   "onder": 15
   }
  },
  "gevelArt": true,

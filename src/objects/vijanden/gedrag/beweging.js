@@ -232,7 +232,7 @@ export const duiken = ({ bereik = 90, wachtMs = 1600, duikMs = 900 } = {}) => ()
 // Meeuw: vliegt heen en weer boven een stukje straat en duikt af en toe in een boog
 // op hoofdhoogte naar je toe, en weer omhoog. Bukken = hij scheert over je heen.
 export const meeuwDuik = ({
-  bereik = 150, wachtMs = 2600, duikMs = 1100, aanloopMs = 380, patrouille = 64, snelheid = 38,
+  bereik = 150, wachtMs = 2600, duikMs = 1100, aanloopMs = 520, patrouille = 64, snelheid = 38,
 } = {}) => () => ({
   start(v) { v.duikWacht = 600 + Math.random() * wachtMs; v.duikt = false; },
   bijwerken(v, dt) {
@@ -263,7 +263,7 @@ export const meeuwDuik = ({
       v.setVelocity(0, 0);
       v.duikVan = { x: v.x, y: v.y };
       // Laagste punt: net boven een gebukte held (raakvlak van een staande held wel).
-      v.duikNaar = { x: v.held.x + v.held.body.velocity.x * 0.35, y: v.held.body.bottom - 26 };
+      v.duikNaar = { x: v.held.x + v.held.body.velocity.x * 0.35, y: v.held.body.bottom - 40 };
       v.richting = Math.sign(v.duikNaar.x - v.x) || 1;
       v.scene.roep(v, '!');
     }
