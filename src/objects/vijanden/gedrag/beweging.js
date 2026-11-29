@@ -273,33 +273,53 @@ export const meeuwDuik = ({
   },
 });
 
-// Verkeer (fatbike, Q ronde 7): wacht tot de held in zicht is en scheurt dan hard voorbij.
-// Hij wil je niet raken, het is gewoon verkeer: bellen, schelden dat je opzij moet, en door.
-// Voorbij de held (of van het scherm af) komt hij na een tijdje weer vanaf zijn startplek.
-export const verkeer = ({ snelheid = 150, zicht = 330, scheldZinnen = ['Opzij!', 'Kijk uit, man!', 'Uit de weg!', 'Fietspad, hallo!', 'Ring ring!'] } = {}) => () => ({
-  start(v) { v.rijdt = false; v.geroepen = false; v.richting = -1; },
-  bijwerken(v) {
+// Fatbike: gewoon verkeer. Hij is er pas als hij in beeld rijdt: hij komt rustig van rechts het
+// scherm in, belt, roept iets nonchalants en rijdt door naar links. Bij water of een gat draait
+// hij om (niet erin). Uit beeld verdwijnt hij, en na een poosje komt er weer een van rechts.
+export const verkeer = ({ snelheid = 115, gebied = 420, scheldZinnen = ['Opzij!', 'Kijk uit, man!', 'Uit de weg!', 'Fietspad, hallo!', 'Rustig, rustig...'] } = {}) => () => ({
+  start(v) {
+    v.rijdt = false; v.geroepen = false; v.richting = -1; v.wacht = 600;
+    v.setVisible(false); v.body.enable = false;
+  },
+  bijwerken(v, dt) {
     if (v.verdoofd > 0) return;
     const h = v.held;
+    const cam = v.scene.cameras.main.worldView;
     if (!v.rijdt) {
-      v.setVelocityX(0);
-      if (Math.abs(h.x - v.x) < zicht) {
-        v.rijdt = true; v.geroepen = false; v.richting = h.x < v.x ? -1 : 1;
-        v.scene.zegIets(v, 'Ring ring!');
-      }
+      v.wacht -= dt * 1000;
+      // Alleen in zijn eigen stuk straat, en alleen als de held op straathoogte is.
+      if (v.wacht > 0 || Math.abs(h.x - v.thuis.x) > gebied) return;
+      const x = cam.right + 30;
+      // Er moet straat zijn waar hij binnenkomt (geen water, geen gat, geen muur).
+      if (!v.laag.getTileAtWorldXY(x, v.thuis.y + 24) || v.laag.getTileAtWorldXY(x, v.thuis.y)) { v.wacht = 500; return; }
+      v.body.enable = true;
+      v.setPosition(x, v.thuis.y);
+      v.body.reset(x, v.thuis.y);
+      v.setVisible(true);
+      v.rijdt = true; v.geroepen = false; v.richting = -1; v.gebeld = false;
       return;
     }
     v.setVelocityX(v.richting * snelheid);
+    const b = v.body;
+    // Bij water of een gat: omdraaien, nooit erin.
+    if (b.blocked.down && !grondVoor(v)) v.richting *= -1;
+    if (b.blocked.left) v.richting = 1;
+    if (b.blocked.right) v.richting = -1;
+    const inBeeld = v.x > cam.x && v.x < cam.right;
+    if (!v.gebeld && inBeeld) { v.gebeld = true; v.scene.zegIets(v, 'Ring ring!'); }
     const voor = (h.x - v.x) * v.richting;
-    if (!v.geroepen && voor > 0 && voor < 110) {
+    if (!v.geroepen && inBeeld && voor > 0 && voor < 90) {
       v.geroepen = true;
       v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(scheldZinnen));
     }
-    // Ver voorbij de held of tegen een muur: terug naar het begin en wachten.
-    if (voor < -320 || v.body.blocked.left || v.body.blocked.right) {
-      v.setPosition(v.thuis.x, v.thuis.y);
+    // Uit beeld: weg, en later komt er weer een.
+    if (v.x < cam.x - 50 || v.x > cam.right + 60 || v.y > cam.bottom + 80) {
       v.rijdt = false;
-      v.verdoofd = 1500;
+      v.setVelocity(0, 0);
+      v.body.enable = false;
+      v.setVisible(false);
+      if (v.zegt) v.zegt.destroy();
+      v.wacht = 3500 + Math.random() * 3500;
     }
   },
   bijHeldGeraakt(v) { v.scene.zegIets(v, 'Kijk dan uit waar je loopt!'); },

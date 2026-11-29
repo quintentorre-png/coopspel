@@ -28,7 +28,25 @@
   "ding_winkelcentrum": "dingen/winkelcentrum.png",
   "ding_bouwplaats": "dingen/bouwplaats.png",
   "ding_meervaart": "dingen/meervaart.png",
-  "ding_ylamp": "dingen/ylamp.png"
+  "ding_ylamp": "dingen/ylamp.png",
+  "ding_glazenhuis": "dingen/glazenhuis.png",
+  "ding_westerlicht": "dingen/westerlicht.png",
+  "ding_verfdoos": "dingen/verfdoos.png",
+  "ding_bret": "dingen/bret.png",
+  "ding_kaskantine": "dingen/kaskantine.png",
+  "ding_landschap": "dingen/landschap.png",
+  "ding_zuil_cwb": "dingen/zuil_cwb.png",
+  "ding_zuil_devlugt": "dingen/zuil_devlugt.png",
+  "ding_zuil_duurzaamslotervaart": "dingen/zuil_duurzaamslotervaart.png",
+  "ding_zuil_fruittuin": "dingen/zuil_fruittuin.png",
+  "ding_zuil_lolaluid": "dingen/zuil_lolaluid.png",
+  "ding_zuil_meentcoop": "dingen/zuil_meentcoop.png",
+  "ding_zuil_renieuw": "dingen/zuil_renieuw.png",
+  "ding_zuil_stadskas": "dingen/zuil_stadskas.png",
+  "ding_zuil_theater": "dingen/zuil_theater.png",
+  "ding_zuil_westerlicht": "dingen/zuil_westerlicht.png",
+  "ding_iamsterdam": "objecten/iamsterdam.png",
+  "ding_galerijflat": "objecten/galerijflat.png"
  },
  "stroken": {
   "held_stil": {
@@ -348,15 +366,15 @@
   },
   "vijand_Fatbike": {
    "bestand": "vijanden/vijand_Fatbike.png",
-   "b": 96,
+   "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 1
   },
   "vijand_Fatbike_ko": {
    "bestand": "vijanden/vijand_Fatbike_ko.png",
-   "b": 96,
+   "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 1
   },
   "vijand_Gans": {
    "bestand": "vijanden/vijand_Gans.png",
@@ -1142,7 +1160,7 @@
  "decor": [
   {
    "bestand": "achtergrond/buurtkamer_binnen.png",
-   "x": 430,
+   "x": 516,
    "y": 4,
    "linksboven": true,
    "diepte": -6
@@ -1179,45 +1197,17 @@
   },
   {
    "bestand": "objecten/gevel_rupare.png",
-   "x": 423.31,
+   "x": 509.31,
    "y": 12.06
   },
   {
-   "bestand": "objecten/poster_renieuw.png",
-   "x": 158,
-   "y": 12
-  },
-  {
-   "bestand": "objecten/galerijflat.png",
-   "x": 176,
-   "y": 12.2,
-   "diepte": -7
-  },
-  {
-   "bestand": "objecten/galerijflat.png",
-   "x": 236,
-   "y": 12.2,
-   "diepte": -7
-  },
-  {
-   "bestand": "objecten/poster_renieuw.png",
-   "x": 249,
-   "y": 12
-  },
-  {
-   "bestand": "objecten/iamsterdam.png",
-   "x": 338,
-   "y": 12,
-   "diepte": -6
-  },
-  {
    "bestand": "objecten/bank.png",
-   "x": 334,
+   "x": 420,
    "y": 12
   },
   {
    "bestand": "objecten/bank.png",
-   "x": 364,
+   "x": 450,
    "y": 12
   },
   {
@@ -1229,6 +1219,42 @@
    "bestand": "objecten/fietsenrek.png",
    "x": 262,
    "y": 12
+  },
+  {
+   "bestand": "objecten/muurschildering.png",
+   "x": 292,
+   "y": 12.1,
+   "diepte": -6
+  },
+  {
+   "bestand": "objecten/appelboom.png",
+   "x": 349,
+   "y": 12.1,
+   "diepte": -6
+  },
+  {
+   "bestand": "objecten/appelboom.png",
+   "x": 352,
+   "y": 12.1,
+   "diepte": -6
+  },
+  {
+   "bestand": "objecten/appelboom.png",
+   "x": 385,
+   "y": 12.1,
+   "diepte": -6
+  },
+  {
+   "bestand": "objecten/appelboom.png",
+   "x": 391,
+   "y": 12.1,
+   "diepte": -6
+  },
+  {
+   "bestand": "objecten/appelboom.png",
+   "x": 232,
+   "y": 12.1,
+   "diepte": -8
   }
  ],
  "raakvlakken": {

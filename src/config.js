@@ -9,7 +9,7 @@ export const HELD = {
   VLAK: 64,
   RAAK_B: 18,
   RAAK_H: 41,        // held A op 0,9x (figuur ~55 hoog)
-  RAAK_BUK: 27,      // raakvlak als je bukt (een duikende meeuw scheert erover)
+  RAAK_BUK: 23,      // raakvlak als je bukt (een duikende meeuw scheert erover)
   KNUFFEL_MS: 650,
   KLIM: 95,          // zo snel klim je op een ladder of paal
   LOOP: 150,         // pixels per seconde (Q, ronde 5: 1,15 x zo snel als 130)

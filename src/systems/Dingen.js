@@ -28,6 +28,17 @@ export const DINGEN = {
     [187, 230, 36], [187, 230, 55], [187, 230, 74], [187, 230, 94], [132, 182, 105], [132, 255, 130]], klim: [[124, 74, 9], [212, 130, 36]] },
   meervaart: { b: 256, h: 151, zak: 9, vlakken: [[10, 38, 52], [39, 72, 136], [73, 111, 147], [112, 125, 141], [126, 156, 93], [157, 212, 99], [213, 230, 95]] },
   ylamp: { b: 31, h: 104, vlakken: [[0, 30, 101]], klim: [[15, 101, 0]] },
+  // Ronde 8: bekende plekken en gemeenschapsplekken in Nieuw-West.
+  glazenhuis: { b: 60, h: 50, zak: 2, vlakken: [[4, 59, 49]] },           // Glazen Huis, Plein '40-'45
+  westerlicht: { b: 121, h: 97, zak: 3, vlakken: [[14, 108, 79], [63, 105, 45]], klim: [[42, 79, 3]] }, // energiecoöp: groen dak, zonnepanelen, ladder
+  verfdoos: { b: 256, h: 137, zak: 4, vlakken: [[46, 68, 22], [46, 68, 42], [46, 68, 62], [46, 68, 82], [46, 68, 102], [92, 113, 22], [92, 113, 42], [92, 113, 62], [92, 113, 82], [92, 113, 102], [155, 177, 22], [155, 177, 42], [155, 177, 62], [155, 177, 82], [155, 177, 102], [202, 222, 22], [202, 222, 42], [202, 222, 62], [202, 222, 82], [202, 222, 102], [11, 242, 124]] }, // flat in Ongenae-kleuren
+  bret: { b: 117, h: 99, zak: 1, vlakken: [[20, 92, 77], [75, 108, 42], [95, 113, 25], [3, 20, 41]], klim: [[12, 41, 1]] }, // BRET: containers met dakterras
+  kaskantine: { b: 122, h: 91, zak: 12, vlakken: [[40, 80, 90], [82, 110, 66], [60, 96, 56]], klim: [[112, 66, 12]] },
+  // Aanplakzuil met een poster (in het level: { soort: 'zuil', poster: 'cwb', x }). Bovenop kun je staan.
+  zuil: { b: 60, h: 62, vlakken: [[1, 58, 61]] },
+  iamsterdam: { b: 330, h: 57, vlakken: [[0, 23, 55], [44, 66, 36], [71, 113, 37], [124, 141, 37], [148, 160, 47], [161, 191, 38], [198, 234, 37], [240, 252, 55], [257, 276, 38], [284, 308, 37], [312, 325, 37]] },
+  galerijflat: { b: 191, h: 143, zak: 3, vlakken: [[24, 166, 31], [24, 166, 61], [24, 166, 91], [24, 166, 121], [0, 190, 139]], klim: [[11, 139, 3]] }, // Osdorp: galerijflat, trappenhuis = ladder
+  landschap: { b: 128, h: 110, vlakken: [[65, 118, 58], [38, 90, 76], [40, 73, 88], [15, 50, 103]] }, // Groot Landschap (Couzijn)
 
   // Wonen (Oost)
   lantaarn: { b: 26, h: 128, vlakken: [[2, 23, 120]], klim: [[13, 120, 0]] }, // Amsterdamse lantaarnpaal met kroon
@@ -55,7 +66,8 @@ export function bouwDingen(scene, level, vloerY) {
     const midden = d.x * TEGEL + TEGEL / 2;
     const onder = (d.y !== undefined ? d.y * TEGEL : vloerY) + (soort.zak || 0);
     const links = Math.round(midden - soort.b / 2);
-    const sleutel = scene.textures.exists(`ding_${d.soort}`) ? `ding_${d.soort}` : null;
+    const naam = d.poster ? `ding_${d.soort}_${d.poster}` : `ding_${d.soort}`;
+    const sleutel = scene.textures.exists(naam) ? naam : null;
     if (sleutel) {
       scene.add.image(links, onder, sleutel).setOrigin(0, 1).setDepth(d.voor ? 25 : -2);
     } else {
