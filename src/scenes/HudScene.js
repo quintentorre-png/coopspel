@@ -2,6 +2,7 @@
 import { BREEDTE, HOOGTE, HELD } from '../config.js';
 import { Dialoog } from '../ui/Dialoog.js';
 import { Aanraakknoppen } from '../ui/Aanraakknoppen.js';
+import { Uitleg } from '../ui/Uitleg.js';
 
 export class HudScene extends Phaser.Scene {
   constructor() { super('hud'); }
@@ -12,6 +13,7 @@ export class HudScene extends Phaser.Scene {
     this.harten = Array.from({ length: HELD.LEVENS }, (_, i) => this.add.image(8 + i * 11, 8, 'hart').setOrigin(0));
     this.muntTekst = this.add.text(BREEDTE - 8, 6, '', { fontFamily: 'monospace', fontSize: '9px', color: '#ffffff' }).setOrigin(1, 0);
     this.knoppen = new Aanraakknoppen(this);
+    this.uitleg = new Uitleg(this, this.knoppen);
     this.dialoog = new Dialoog(this);
     this.klaarTekst = this.add.text(BREEDTE / 2, HOOGTE / 2 - 20, '', {
       fontFamily: 'monospace', fontSize: '10px', color: '#ffffff', align: 'center',
