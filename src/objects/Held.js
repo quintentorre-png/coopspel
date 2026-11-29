@@ -98,7 +98,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         const stap = HELD.VERSNELLING * stuur * dt * (Math.sign(doel) !== Math.sign(vx) ? 2 : 1);
         this.setVelocityX(Phaser.Math.Clamp(doel, vx - stap, vx + stap));
       } else {
-        const stap = HELD.REMMEN * stuur * dt;
+        // Op de grond sta je meteen stil; in de lucht glij je nog even door.
+        const stap = (grond ? HELD.REMMEN : HELD.LUCHT_REMMEN) * dt;
         this.setVelocityX(Math.abs(vx) <= stap ? 0 : vx - Math.sign(vx) * stap);
       }
     }

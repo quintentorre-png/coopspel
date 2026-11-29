@@ -6,11 +6,17 @@ import { HELD } from '../config.js';
 
 // Grote knoppen (Q: "veel groter"). Links een kruis om te lopen, omhoog (deur, praten)
 // en omlaag (stuiteren). Rechts springen (A), slaan (X) en dash (D).
+// De vier richtingen zijn even groot (Q, ronde 4) en staan in een kruis rond (68, 156).
+const KRUIS = { x: 68, y: 156, afstand: 40, r: 26 };
+// Tikzone: zoveel pixels ruimer dan de knop die je ziet. Net ernaast tikken telt dus ook.
+// Valt een tik in twee zones, dan telt de dichtstbijzijnde knop.
+const EXTRA_TIKZONE = 14;
+
 const KNOPPEN = [
-  { naam: 'links', x: 30, y: 168, r: 24, label: '<' },
-  { naam: 'rechts', x: 98, y: 168, r: 24, label: '>' },
-  { naam: 'omhoog', x: 64, y: 128, r: 18, label: '^' },
-  { naam: 'omlaag', x: 64, y: 204, r: 18, label: 'v' },
+  { naam: 'links', x: KRUIS.x - KRUIS.afstand, y: KRUIS.y, r: KRUIS.r, label: '<' },
+  { naam: 'rechts', x: KRUIS.x + KRUIS.afstand, y: KRUIS.y, r: KRUIS.r, label: '>' },
+  { naam: 'omhoog', x: KRUIS.x, y: KRUIS.y - KRUIS.afstand, r: KRUIS.r, label: '^' },
+  { naam: 'omlaag', x: KRUIS.x, y: KRUIS.y + KRUIS.afstand, r: KRUIS.r, label: 'v' },
   { naam: 'sla', x: 306, y: 192, r: 26, label: 'X' },
   { naam: 'spring', x: 368, y: 160, r: 28, label: 'A' },
   { naam: 'dash', x: 368, y: 96, r: 20, label: 'D', alleenAls: 'KAN_DASH' },
@@ -41,17 +47,27 @@ export class Aanraakknoppen {
   bijwerken() {
     if (!this.aan) return;
     const vingers = this.scene.input.manager.pointers.filter((p) => p.isDown);
+    const gesprek = this.scene.level && this.scene.level.inGesprek;
+    // Knoppen voor extra bewegingen alleen tonen als die aan staan.
+    // Tijdens een gesprek weg, zodat ze het paneel niet bedekken (tikken = verder).
     this.beelden.forEach((b) => {
-      // Knoppen voor extra bewegingen alleen tonen als die aan staan.
-      // Tijdens een gesprek weg, zodat ze het paneel niet bedekken (tikken = verder).
-      const gesprek = this.scene.level && this.scene.level.inGesprek;
-      const zichtbaar = (!b.alleenAls || HELD[b.alleenAls]) && !gesprek;
-      b.img.setVisible(zichtbaar); b.txt.setVisible(zichtbaar);
-      if (!zichtbaar) { aanraak[b.naam] = false; return; }
-      // Iets ruimer dan de knop zelf, zodat je hem makkelijk raakt.
-      const ingedrukt = vingers.some((p) => Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y) <= b.r + 6);
-      aanraak[b.naam] = ingedrukt;
-      b.img.setAlpha(ingedrukt ? 1 : 0.75);
+      b.zichtbaar = (!b.alleenAls || HELD[b.alleenAls]) && !gesprek;
+      b.img.setVisible(b.zichtbaar); b.txt.setVisible(b.zichtbaar);
+      b.ingedrukt = false;
+    });
+    // Elke vinger drukt de dichtstbijzijnde knop in waarvan hij binnen de tikzone zit.
+    vingers.forEach((p) => {
+      let beste = null; let besteAfstand = Infinity;
+      this.beelden.forEach((b) => {
+        if (!b.zichtbaar) return;
+        const d = Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y);
+        if (d <= b.r + EXTRA_TIKZONE && d < besteAfstand) { beste = b; besteAfstand = d; }
+      });
+      if (beste) beste.ingedrukt = true;
+    });
+    this.beelden.forEach((b) => {
+      aanraak[b.naam] = b.ingedrukt;
+      b.img.setAlpha(b.ingedrukt ? 1 : 0.75);
     });
   }
 }
