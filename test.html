@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Coopspel: looptest</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas {
+    aspect-ratio: 400 / 224;
+    width: min(100vw, calc(100vh * 400 / 224));
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #1b1b2f;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="400" height="224"></canvas>
+<script>
+// Minimale looptest: de buurtbewoner loopt heen en weer op 400 x 224.
+const c = document.getElementById('c');
+const g = c.getContext('2d');
+g.imageSmoothingEnabled = false;
+
+const sheet = new Image();
+sheet.src = 'assets/test/buurtbewoner_lopen.png';
+
+const FRAME = 48, FRAMES = 8, GROND = 176;
+let x = -FRAME, richting = 1, vorige = 0, tijd = 0;
+
+function teken(nu) {
+  const dt = Math.min((nu - vorige) / 1000, 0.05);
+  vorige = nu;
+  tijd += dt;
+
+  x += richting * 40 * dt;
+  if (x > 400) richting = -1;
+  if (x < -FRAME) richting = 1;
+
+  // lucht
+  g.fillStyle = '#3a4466';
+  g.fillRect(0, 0, 400, 224);
+  // verre huizenrij (langzaamste laag, nu nog blokken)
+  g.fillStyle = '#2c3350';
+  for (let i = 0; i < 12; i++) g.fillRect(i * 36, 96 - (i * 37 % 28), 34, 80 + (i * 37 % 28));
+  // kade
+  g.fillStyle = '#5a4a42';
+  g.fillRect(0, GROND, 400, 48);
+  g.fillStyle = '#7a665a';
+  g.fillRect(0, GROND, 400, 3);
+
+  if (sheet.complete) {
+    const f = Math.floor(tijd * 10) % FRAMES;
+    const px = Math.round(x), py = GROND - 37;
+    g.save();
+    if (richting < 0) { g.translate(px + FRAME, py); g.scale(-1, 1); g.drawImage(sheet, f * FRAME, 0, FRAME, FRAME, 0, 0, FRAME, FRAME); }
+    else g.drawImage(sheet, f * FRAME, 0, FRAME, FRAME, px, py, FRAME, FRAME);
+    g.restore();
+  }
+  requestAnimationFrame(teken);
+}
+requestAnimationFrame(teken);
+</script>
+</body>
+</html>
