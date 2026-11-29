@@ -21,6 +21,13 @@ export const DINGEN = {
   kraam_rood: { b: 39, h: 45, vlakken: [[0, 38, 43]] },
   kraam_blauw: { b: 50, h: 47, vlakken: [[0, 49, 45]] },
   boot: { b: 71, h: 29, vlakken: [[2, 67, 24]] },
+
+  // Wonen (Oost)
+  lantaarn: { b: 26, h: 128, vlakken: [[2, 23, 120]], klim: [[13, 120, 0]] }, // Amsterdamse lantaarnpaal met kroon
+  blok: { b: 144, h: 208, vlakken: [[20, 123, 74], [20, 123, 134], [0, 143, 204]] }, // Amsterdamse School, balkons en dak
+  bouwsteiger: { b: 96, h: 192, vlakken: [[10, 86, 59], [10, 86, 97], [10, 86, 142], [20, 80, 167]], klim: [[50, 167, 0]] },
+  meent: { b: 256, h: 160, vlakken: [[0, 150, 33], [0, 150, 65], [0, 150, 94], [0, 255, 128]], klim: [[198, 128, 0]] },
+  kraan: { b: 128, h: 256, vlakken: [[18, 70, 19], [86, 122, 135], [30, 125, 214]], klim: [[44, 214, 0]] }, // bouwkraan
 };
 
 // Zet alle dingen neer. Geeft de groep met stavlakken terug.
