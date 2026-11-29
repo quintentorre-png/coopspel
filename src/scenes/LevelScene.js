@@ -1,0 +1,179 @@
+// Het speelbare level: held, grond, vijanden, munten, gesprekken.
+import { HOOGTE, TEGEL } from '../config.js';
+import { testlevel } from '../levels/testlevel.js';
+import { bouwLevel } from '../systems/Levelbouwer.js';
+import { plaatsAchtergrond } from '../systems/Parallax.js';
+import { Besturing } from '../systems/Besturing.js';
+import { Held } from '../objects/Held.js';
+
+export class LevelScene extends Phaser.Scene {
+  constructor() { super('level'); }
+
+  create() {
+    this.besturing = new Besturing(this);
+    this.lvl = bouwLevel(this, testlevel);
+    this.munten = 0;
+    this.klaar = false;
+    this.inGesprek = false;
+    this.checkpoint = { ...this.lvl.start };
+
+    const grondY = this.lvl.hoogte - 2 * TEGEL;
+    this.werkAchtergrondBij = plaatsAchtergrond(this, grondY);
+
+    this.held = new Held(this, this.lvl.start.x, this.lvl.start.y);
+
+    const { laag, blokken, munten, vijanden, vlag } = this.lvl;
+    this.physics.world.setBounds(0, 0, this.lvl.breedte, this.lvl.hoogte + 200);
+    this.physics.world.setBoundsCollision(true, true, false, false);
+    this.held.setCollideWorldBounds(true);
+
+    this.physics.add.collider(this.held, laag);
+    this.physics.add.collider(this.held, blokken, (h, blok) => this.landOpBlok(blok));
+    vijanden.forEach((v) => {
+      this.physics.add.collider(v, laag);
+      this.physics.add.collider(v, blokken);
+    });
+    this.physics.add.overlap(this.held, munten, (h, m) => this.pakMunt(m));
+    if (vlag) this.physics.add.overlap(this.held, vlag, () => this.levelKlaar());
+
+    const cam = this.cameras.main;
+    cam.setBounds(0, 0, this.lvl.breedte, HOOGTE);
+    cam.startFollow(this.held, true, 0.15, 0.15, 0, 24);
+    cam.setDeadzone(40, 60);
+    cam.setRoundPixels(true);
+
+    this.scene.launch('hud', { level: this });
+    this.hud = this.scene.get('hud');
+  }
+
+  update(tijd, deltaMs) {
+    const dt = Math.min(deltaMs / 1000, 1 / 30);
+    const b = this.besturing;
+    b.bijwerken();
+
+    if (this.inGesprek) {
+      if (b.net('spring') || b.net('sla') || b.net('omhoog') || this.hud.getikt) this.hud.dialoog.verder();
+      this.hud.getikt = false;
+      return;
+    }
+    if (this.klaar) {
+      if (b.net('spring')) this.herstart();
+      return;
+    }
+
+    const held = this.held;
+    held.bijwerken(b, dt);
+    this.lvl.vijanden.forEach((v) => v.bijwerken(dt));
+
+    // Praten of slaan.
+    const persoon = this.lvl.personen.find((p) => p.dichtbij(held) && held.opGrond);
+    this.lvl.personen.forEach((p) => p.toonWolkje(p === persoon));
+    if (persoon && (b.net('omhoog') || b.net('sla'))) {
+      this.checkpoint = { x: persoon.x, y: persoon.y };
+      this.startGesprek(persoon.gesprek);
+      return;
+    }
+    if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
+    if (held.slaat) this.controleerSlag();
+
+    this.controleerVijanden();
+
+    // In een put gevallen.
+    if (held.y > this.lvl.hoogte + 40) {
+      held.levens -= 1;
+      this.naarCheckpoint();
+    }
+    if (held.levens <= 0) this.herstart();
+
+    this.werkAchtergrondBij(this.cameras.main);
+  }
+
+  controleerSlag() {
+    const vlak = this.held.slagVlak;
+    this.lvl.vijanden.forEach((v) => {
+      if (v.active && v.body.enable && Phaser.Geom.Intersects.RectangleToRectangle(vlak, v.getBounds())) {
+        v.raak(this.held.x);
+      }
+    });
+    this.lvl.blokken.getChildren().forEach((blok) => {
+      if (blok.active && Phaser.Geom.Intersects.RectangleToRectangle(vlak, blok.getBounds())) {
+        this.breekBlok(blok);
+      }
+    });
+  }
+
+  controleerVijanden() {
+    const held = this.held;
+    this.lvl.vijanden.forEach((v) => {
+      if (!v.active || !v.body.enable) return;
+      if (!Phaser.Geom.Intersects.RectangleToRectangle(held.body, v.body)) return;
+      // Van boven, in stuiterhouding: stuiteren en raken.
+      if (held.pogo && held.body.velocity.y > 0 && held.body.bottom < v.body.top + 8) {
+        v.raak(held.x);
+        held.stuiter();
+      } else if (held.raak(v.x)) {
+        this.hud.werkBij();
+      }
+    });
+  }
+
+  landOpBlok(blok) {
+    const held = this.held;
+    if (held.pogo && held.body.touching.down) {
+      this.breekBlok(blok);
+      held.stuiter();
+    }
+  }
+
+  breekBlok(blok) {
+    const { x, y } = blok;
+    blok.destroy();
+    for (let i = 0; i < 4; i++) {
+      const brok = this.add.rectangle(x, y, 4, 4, 0x707070).setDepth(6);
+      this.tweens.add({
+        targets: brok,
+        x: x + Phaser.Math.Between(-20, 20),
+        y: y + Phaser.Math.Between(-24, 8),
+        alpha: 0,
+        duration: 300,
+        onComplete: () => brok.destroy(),
+      });
+    }
+  }
+
+  pakMunt(munt) {
+    munt.destroy();
+    this.munten += 1;
+    this.hud.werkBij();
+  }
+
+  startGesprek(gesprek) {
+    this.inGesprek = true;
+    this.physics.pause();
+    this.held.setVelocity(0, 0);
+    this.lvl.personen.forEach((p) => p.toonWolkje(false));
+    this.hud.dialoog.open(gesprek, () => {
+      this.inGesprek = false;
+      this.physics.resume();
+    });
+  }
+
+  naarCheckpoint() {
+    this.held.setPosition(this.checkpoint.x, this.checkpoint.y);
+    this.held.setVelocity(0, 0);
+    this.held.onkwetsbaar = 1000;
+    this.hud.werkBij();
+  }
+
+  levelKlaar() {
+    if (this.klaar) return;
+    this.klaar = true;
+    this.physics.pause();
+    this.hud.toonKlaar(this.munten);
+  }
+
+  herstart() {
+    this.scene.stop('hud');
+    this.scene.restart();
+  }
+}

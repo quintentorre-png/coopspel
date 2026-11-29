@@ -3,23 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Coopspel</title>
-<style>
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-  body { display: flex; align-items: center; justify-content: center; }
-  /* Vast liggend telefoonformaat (16:9), ook op de laptop */
-  #scherm {
-    aspect-ratio: 16 / 9;
-    width: min(100vw, calc(100vh * 16 / 9));
-    background: #1b1b2f;
-    color: #e8d9a8;
-    font: 16px/1.4 monospace;
-    display: flex; align-items: center; justify-content: center;
-    image-rendering: pixelated;
-  }
-</style>
+<link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-  <div id="scherm">Coopspel: het geraamte komt eraan.</div>
+  <div id="spel"></div>
+  <div id="draai">Draai je telefoon een kwartslag</div>
+  <script src="lib/phaser.min.js"></script>
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>

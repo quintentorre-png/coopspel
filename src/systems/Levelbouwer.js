@@ -1,0 +1,61 @@
+// Leest een level uit tekst (zie src/levels/) en zet alles in de scène.
+import { TEGEL } from '../config.js';
+import { Vijand } from '../objects/Vijand.js';
+import { Persoon } from '../objects/Persoon.js';
+
+export function bouwLevel(scene, level) {
+  const rijen = level.kaart;
+  const hoogte = rijen.length;
+  const breedte = Math.max(...rijen.map((r) => r.length));
+
+  // Vaste grond als tilemap: 1 = grond, 2 = grond met bovenrand.
+  const data = rijen.map((rij, y) => Array.from({ length: breedte }, (_, x) => {
+    if (rij[x] !== '#') return 0;
+    const erboven = y > 0 ? rijen[y - 1][x] : ' ';
+    return erboven === '#' ? 1 : 2;
+  }));
+  const kaart = scene.make.tilemap({ data, tileWidth: TEGEL, tileHeight: TEGEL });
+  const set = kaart.addTilesetImage('tegels', 'tegels', TEGEL, TEGEL, 0, 0, 0);
+  const laag = kaart.createLayer(0, set, 0, 0);
+  laag.setCollision([1, 2]);
+
+  const uit = {
+    laag,
+    breedte: breedte * TEGEL,
+    hoogte: hoogte * TEGEL,
+    start: { x: 2 * TEGEL, y: (hoogte - 2) * TEGEL },
+    blokken: scene.physics.add.staticGroup(),
+    munten: scene.physics.add.group({ allowGravity: false, immovable: true }),
+    vijanden: [],
+    personen: [],
+    vlag: null,
+  };
+
+  let gesprekNr = 0;
+  rijen.forEach((rij, ty) => {
+    [...rij].forEach((teken, tx) => {
+      const x = tx * TEGEL + TEGEL / 2;
+      const onder = (ty + 1) * TEGEL;
+      switch (teken) {
+        case 'P': uit.start = { x, y: onder }; break;
+        case 'B': uit.blokken.create(x, ty * TEGEL + TEGEL / 2, 'breekbaar'); break;
+        case 'o': uit.munten.create(x, ty * TEGEL + TEGEL / 2, 'munt'); break;
+        case 'E': uit.vijanden.push(new Vijand(scene, x, onder, laag)); break;
+        case 'N': {
+          const gesprek = level.gesprekken[gesprekNr % level.gesprekken.length];
+          gesprekNr += 1;
+          uit.personen.push(new Persoon(scene, x, onder, gesprek));
+          break;
+        }
+        case 'F': {
+          uit.vlag = scene.physics.add.staticImage(x, onder, 'vlag').setOrigin(0.5, 1);
+          uit.vlag.refreshBody();
+          break;
+        }
+        default: break;
+      }
+    });
+  });
+
+  return uit;
+}
