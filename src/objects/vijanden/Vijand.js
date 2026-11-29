@@ -1,4 +1,4 @@
-import { speel, raakvlakOnder } from '../../systems/Art.js';
+import { speel, raakvlakOnder, schaalVan } from '../../systems/Art.js';
 
 // Basis voor elke vijand. Wat een vijand doet, komt uit losse bouwstenen
 // (zie gedrag/). Een soort (zie soorten.js) is een lijstje bouwstenen plus
@@ -38,10 +38,13 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     if (metArt) {
       // Het plaatje mag groter zijn dan het raakvlak: raakvlak onderaan in het midden.
       // Het raakvlak mag ook hoger in het plaatje zitten (bijv. een zwevende brief in het midden).
+      // Oude kleine plaatjes worden tijdelijk groter getekend (schaal); het raakvlak blijft b x h.
       const onder = raakvlakOnder(scene, artSleutel);
+      const sc = schaalVan(scene, artSleutel);
       this.setOrigin(0.5, (this.height - onder) / this.height);
-      this.body.setSize(soort.b, soort.h);
-      this.body.setOffset((this.width - soort.b) / 2, this.height - soort.h - onder);
+      this.setScale(sc);
+      this.body.setSize(soort.b / sc, soort.h / sc, false);
+      this.body.setOffset((this.width - soort.b / sc) / 2, this.height - onder - soort.h / sc);
       this.artSleutel = artSleutel;
       speel(this, artSleutel, 'stil');
     }
@@ -76,7 +79,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
   afstandTotHeld() { return Phaser.Math.Distance.Between(this.x, this.y, this.held.x, this.held.y); }
 
   bijwerken(dt) {
-    if (!this.active) return;
+    if (!this.active || this.ko) return;
     this.verdoofd = Math.max(0, this.verdoofd - dt * 1000);
     this.gedrag.forEach((g) => g.bijwerken && g.bijwerken(this, dt));
     this.setFlipX(this.richting < 0);
@@ -103,14 +106,49 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     return false;
   }
 
+  // Verslagen: niet weg en niet dood, maar knock-out. Hij valt om (of speelt zijn ko-animatie),
+  // zakt naar de grond als hij zweefde, en blijft liggen. Daarna telt hij niet meer mee.
   sterf() {
     this.gedrag.forEach((g) => g.bijDood && g.bijDood(this));
+    this.ko = true;
     this.body.enable = false;
     if (this.label) this.label.destroy();
-    this.scene.tweens.add({
-      targets: this, alpha: 0, scaleX: 1.5, scaleY: 0.2, duration: 150,
-      onComplete: () => this.destroy(),
+    this.setDepth(3);
+    const kant = this.x < this.held.x ? -1 : 1; // valt van de held af
+    const vloer = this.zoekVloer();
+    const koAnim = this.artSleutel && `${this.artSleutel}_ko`;
+    if (koAnim && this.scene.anims.exists(koAnim)) {
+      this.anims.stop();
+      this.setFlipX(kant < 0);
+      this.play(koAnim);
+      this.scene.tweens.add({ targets: this, y: vloer, duration: 250, ease: 'Quad.in' });
+    } else {
+      // Zelf omvallen: draaien om de voeten en iets zakken zodat hij óp de grond ligt.
+      this.anims.stop();
+      this.scene.tweens.add({
+        targets: this, angle: 90 * kant, y: vloer - this.soort.b / 2 + 1, x: this.x + kant * 4,
+        duration: 260, ease: 'Quad.in',
+      });
+    }
+    this.scene.time.delayedCall(280, () => {
+      if (!this.active) return;
+      this.setTint(0x9a9a9a);
+      // Sterretjes boven het hoofd: even knock-out.
+      const ster = this.scene.add.text(this.x + kant * 10, vloer - 14, '* *', {
+        fontFamily: 'monospace', fontSize: '8px', color: '#ffffff',
+      }).setOrigin(0.5).setDepth(4);
+      this.scene.tweens.add({ targets: ster, y: vloer - 22, alpha: 0, duration: 1400, onComplete: () => ster.destroy() });
     });
+  }
+
+  // De vloer recht onder de vijand (voor zwevende vijanden die neervallen).
+  zoekVloer() {
+    const laag = this.laag;
+    for (let y = this.body.bottom; y < this.scene.lvl.hoogte; y += 4) {
+      if (laag.getTileAtWorldXY(this.x, y)) return Math.floor(y / 16) * 16;
+      if (y > this.scene.lvl.hoogte) break;
+    }
+    return this.body.bottom;
   }
 
   // De held botst tegen deze vijand.

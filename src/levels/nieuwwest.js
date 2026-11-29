@@ -1,33 +1,42 @@
 // Level 1: Nieuw-West. Je loopt door je eigen wijk naar de buurtkamer
 // en leert onderweg de besturing. Binnen krijg je de missie.
 // Tekens: zie testlevel.js. Extra: p = Maatpakje, j = Folderjongen, k = Opkoopbrief,
-// C = checkpoint, M = persoon met de missie (gesprek eindigt het level).
+// C = checkpoint, M = persoon met de missie (gesprek eindigt het level),
+// D = deur (pijl omhoog: naar de andere deur).
 
 export const nieuwwest = {
   naam: 'Nieuw-West',
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
-  // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen de buurtkamer niet in.
-  veiligVanaf: 165,
+  // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen niet bij de deur van de buurtkamer.
+  veiligVanaf: 156,
+  // Twee kamers: de straat en de buurtkamer. De camera blijft binnen de kamer waar je bent.
+  // Je gaat naar binnen door de deur (D) met pijl omhoog. Twee D's horen bij elkaar.
+  kamers: [
+    { naam: 'straat', vanX: 0, totX: 164 },
+    { naam: 'buurtkamer', vanX: 165, totX: 199 },
+  ],
+  // Zolang er nog geen echte gevel is: een grijze gevel achter de deur (tegels).
+  gevel: { vanX: 150, totX: 164, vanY: 4 },
   // Welke tegels waar (alleen te zien met art): de buurtkamer is een oude school met houten vloer,
   // losse blokken boven de straat zijn betonnen galerijplaten.
   tegelsoorten: [
-    { soort: 'school', vanX: 166, totY: 11 },
     { soort: 'vloer', vanX: 167, totX: 189, vanY: 12, totY: 12 },
+    { soort: 'school', vanX: 165 },
     { soort: 'platform', totY: 11 },
   ],
   kaart: [
-    '#                                                                                                                                                                     #                       ##########',
-    '#                                                                                                                                                                     #                       ##########',
-    '#                                                                                                                                                                     #                       ##########',
+    '#                                                                                                                                                                    ##                       ##########',
+    '#                                                                                                                                                                    ##                       ##########',
+    '#                                                                                                                                                                    ##                       ##########',
     '#                                                                                                                                                                    ###################################',
-    '#                                                                                                                                                                    #                       ###########',
-    '#                                                                                                                                        oo                          #                       ###########',
-    '#                                                                                                           o  o  o                     ####                         #                       ###########',
-    '#                                                                                                                                                                    #   #######             ###########',
-    '#                                                                     o                       oo                                   ###        ###                    #                       ###########',
-    '#                              ooo                     B    B        ###                     ####           B  B  B                                                                          ###########',
-    '#            o o o         #                           B    B                       #                                         ###                       k                                    ###########',
-    '#      P    N       ##    ##        C       p     p    B oo B     k     k     C     #     j         j                  C N            p            p  j     C                          M     ###########',
+    '#                                                                                                                                                                    ##                      ###########',
+    '#                                                                                                                                        oo                          ##                      ###########',
+    '#                                                                                                           o  o  o                     ####                         ##                      ###########',
+    '#                                                                     o                       oo                                                                     ##  #######             ###########',
+    '#                                                                     ###                     ####                                 ###        ###                    ##                      ###########',
+    '#                              ooo                     B    B        #                       #              B  B  B                                                  ##                      ###########',
+    '#            o o o         #                           B    B                       #                                         ###                       k            ##                      ###########',
+    '#      P    N       ##    ##        C       p     p    B oo B     k     k     C     #     j         j                  C N            p            p  j     C   D    ##  D             M     ###########',
     '###############################   ########################################################################           ###################################################################################',
     '###############################   ########################################################################           ###################################################################################',
   ],

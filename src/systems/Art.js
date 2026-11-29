@@ -3,7 +3,8 @@
 // Per level staat in assets/<map>/lijst.json:
 //   lucht:    "#88aadd"                                   kleur achter alle lagen
 //   plaatjes: { sleutel: "pad.png" }                       losse plaatjes
-//   stroken:  { sleutel: { bestand, b, h } }                plaatjes met frames naast elkaar
+//   stroken:  { sleutel: { bestand, b, h, schaal } }        plaatjes met frames naast elkaar
+//                                                          (schaal: tijdelijk vergroten, bijv. oude 48x48-figuren)
 //   anims:    { naam: { strook, frames: [van, tot], fps, herhaal } }   bijv. held_lopen, vijand_Maatpakje_lopen
 //   lagen:    [ { bestand, factor, herhaal } ]             achtergrond van ver naar dichtbij
 //   voorgrond:{ bestand, factor }                          optioneel, vóór de held
@@ -60,4 +61,11 @@ export function speel(sprite, sleutel, staat) {
 export function raakvlakOnder(scene, sleutel) {
   const lijst = scene.registry.get('art');
   return (lijst && lijst.raakvlakken && lijst.raakvlakken[sleutel] && lijst.raakvlakken[sleutel].onder) || 0;
+}
+
+// Hoeveel groter tekenen we dit plaatje? (1 = gewoon; oude kleine figuren tijdelijk groter.)
+export function schaalVan(scene, sleutel) {
+  const lijst = scene.registry.get('art');
+  const s = lijst && ((lijst.stroken || {})[sleutel] || {}).schaal;
+  return s || 1;
 }

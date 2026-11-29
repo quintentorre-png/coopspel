@@ -23,7 +23,9 @@ export function bouwLevel(scene, level) {
   // Vaste grond als tilemap. Elke soort heeft twee tegels: binnenin en bovenkant
   // (straat 1-2, platform 3-4, school 5-6, vloer 7). Welke soort waar: level.tegelsoorten.
   const data = rijen.map((rij, y) => Array.from({ length: breedte }, (_, x) => {
-    if (rij[x] !== '#') return 0;
+    // Leeg = -1 (niet 0): anders geeft Phaser ook voor lege vakjes een tegel terug,
+    // en denken vijanden en folders dat er overal grond of muur is.
+    if (rij[x] !== '#') return -1;
     const soort = tegelsoort(level, x, y);
     if (soort === 'vloer') return 7;
     // Bovenkant als er niks boven zit, of iets van een andere soort (een paaltje op de stoep).
@@ -55,6 +57,10 @@ export function bouwLevel(scene, level) {
     vijandPlekken: [],
     checkpoints: [],   // de scène zet ze neer zodra de held er is
     personen: [],
+    deuren: [],        // twee aan twee: deur 0 <-> deur 1, deur 2 <-> deur 3
+    kamers: (level.kamers || [{ vanX: 0, totX: breedte - 1 }]).map((k) => ({
+      ...k, links: k.vanX * TEGEL, rechts: (k.totX + 1) * TEGEL,
+    })),
     vlag: null,
     oneindigLeven: !!level.oneindigLeven,
     veiligX: level.veiligVanaf ? level.veiligVanaf * TEGEL : Infinity, // vijanden komen hier niet voorbij
@@ -74,6 +80,13 @@ export function bouwLevel(scene, level) {
             ? scene.add.sprite(x, onder, 'checkpoint').setOrigin(0.5, 1).setDepth(2)
             : scene.add.rectangle(x, onder, 2, 24, 0x999999).setOrigin(0.5, 1).setDepth(2);
           uit.checkpoints.push({ x, y: onder, paal });
+          break;
+        }
+        case 'D': {
+          const beeld = scene.add.image(x, onder, 'deur').setOrigin(0.5, 1).setDepth(-3);
+          const pijl = scene.add.image(x, onder - 50, 'pijlOmhoog').setVisible(false).setDepth(20);
+          scene.tweens.add({ targets: pijl, y: onder - 54, yoyo: true, repeat: -1, duration: 400 });
+          uit.deuren.push({ x, y: onder, beeld, pijl });
           break;
         }
         case 'M': {
@@ -106,8 +119,32 @@ export function bouwLevel(scene, level) {
   });
   uit.arenaX = (level.arenaX ?? breedte - 40) * TEGEL;
 
-  // Losse decorplaatjes uit de art-lijst (huizen, bomen, de buurtkamer).
+  // Deuren koppelen: elke deur weet waar hij uitkomt.
+  uit.deuren.forEach((d, i) => { d.naar = uit.deuren[i % 2 === 0 ? i + 1 : i - 1]; });
+
   const art = scene.registry.get('art');
+  // Een deur die al in een getekende gevel zit, hoeft niet nog eens getekend.
+  ((art && art.verbergDeuren) || []).forEach((i) => uit.deuren[i] && uit.deuren[i].beeld.setVisible(false));
+  // Tegels die je niet ziet maar wel voelt (er staat een getekend gebouw voor).
+  ((art && art.onzichtbaar) || []).forEach((v) => {
+    laag.forEachTile((t) => { t.alpha = 0; }, scene, v.vanX, v.vanY, v.totX - v.vanX + 1, v.totY - v.vanY + 1);
+  });
+
+  // Tijdelijke gevel (tot er een getekende gevel is): een vlak achter de deur.
+  if (level.gevel && !(art && art.gevelArt)) {
+    const g = level.gevel;
+    const x0 = g.vanX * TEGEL;
+    const y0 = g.vanY * TEGEL;
+    const b = (g.totX - g.vanX + 1) * TEGEL;
+    const h = (hoogte - 2) * TEGEL - y0;
+    scene.add.rectangle(x0, y0, b, h, art ? 0x9a5a44 : 0x585858).setOrigin(0).setDepth(-4);
+    scene.add.rectangle(x0 - 4, y0 - 6, b + 8, 6, art ? 0x6b3a2c : 0x777777).setOrigin(0).setDepth(-4);
+    for (let wx = x0 + 12; wx < x0 + b - 20; wx += 40) {
+      scene.add.rectangle(wx, y0 + 16, 20, 26, art ? 0xcfe3ef : 0x3c3c3c).setOrigin(0).setDepth(-4);
+    }
+  }
+
+  // Losse decorplaatjes uit de art-lijst (huizen, bomen, de buurtkamer).
   ((art && art.decor) || []).forEach((d, i) => {
     if (!scene.textures.exists(`art_decor_${i}`)) return;
     // x/y = onderkant midden van tegel x, of met linksboven: true de linkerbovenhoek.
@@ -115,6 +152,14 @@ export function bouwLevel(scene, level) {
       ? scene.add.image(d.x * TEGEL, d.y * TEGEL, `art_decor_${i}`).setOrigin(0)
       : scene.add.image(d.x * TEGEL + TEGEL / 2, d.y * TEGEL, `art_decor_${i}`).setOrigin(0.5, 1);
     img.setDepth(d.voor ? 25 : (d.diepte ?? -5));
+    // Niet over de rand van de kamer heen tekenen (de gevel mag niet binnen te zien zijn).
+    const kamer = uit.kamers.find((k) => img.x >= k.links && img.x < k.rechts);
+    if (kamer && uit.kamers.length > 1) {
+      const links = img.x - img.displayOriginX;
+      const van = Math.max(0, kamer.links - links);
+      const tot = Math.min(img.width, kamer.rechts - links);
+      if (van > 0 || tot < img.width) img.setCrop(van, 0, tot - van, img.height);
+    }
   });
 
   return uit;

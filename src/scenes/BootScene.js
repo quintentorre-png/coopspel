@@ -49,8 +49,10 @@ export class BootScene extends Phaser.Scene {
       t.fillStyle(0x000000).fillRect(x + HELD.RAAK_B - 4, y + 5, 2, 3);
     });
 
-    maak('slag', 22, 10, (t) => {
-      t.fillStyle(0xffffff, 0.8).fillRect(0, 2, 22, 6);
+    // Grijze slag: een boogje (een zwaai), tot Art een echte slag levert.
+    maak('slag', 28, 16, (t) => {
+      t.lineStyle(3, 0xffffff, 0.85).beginPath().arc(4, 8, 20, -0.9, 0.9).strokePath();
+      t.lineStyle(1, 0xffffff, 0.4).beginPath().arc(4, 8, 15, -0.7, 0.7).strokePath();
     });
 
     maak('vijand', TEGEL, TEGEL, (t) => {
@@ -60,8 +62,8 @@ export class BootScene extends Phaser.Scene {
 
     maak('persoon', HELD.VLAK, HELD.VLAK, (t) => {
       t.lineStyle(1, GRIJS.heldVlak, 0.15).strokeRect(0.5, 0.5, HELD.VLAK - 1, HELD.VLAK - 1);
-      t.fillStyle(GRIJS.persoon).fillRect(16, 16, 16, 32);
-      t.fillStyle(0x000000).fillRect(19, 21, 2, 3).fillRect(27, 21, 2, 3);
+      t.fillStyle(GRIJS.persoon).fillRect(23, 22, 18, 42);
+      t.fillStyle(0x000000).fillRect(27, 28, 2, 3).fillRect(35, 28, 2, 3);
     });
 
     maak('munt', 8, 8, (t) => {
@@ -72,6 +74,18 @@ export class BootScene extends Phaser.Scene {
     maak('vlag', TEGEL, TEGEL * 3, (t) => {
       t.fillStyle(GRIJS.vlag).fillRect(2, 0, 2, TEGEL * 3);
       t.fillRect(4, 1, 11, 9);
+    });
+
+    // Deur op ooghoogte (16 breed, 40 hoog) en het pijltje dat zegt: omhoog = naar binnen.
+    maak('deur', 16, 40, (t) => {
+      t.fillStyle(0x2e2e2e).fillRect(0, 0, 16, 40);
+      t.fillStyle(0x4a4a4a).fillRect(2, 2, 12, 38);
+      t.fillStyle(0x6a6a6a).fillRect(4, 5, 8, 10);
+      t.fillStyle(0xdddddd).fillRect(11, 22, 2, 2);
+    });
+    maak('pijlOmhoog', 11, 11, (t) => {
+      t.fillStyle(0xffffff).fillRect(0, 0, 11, 11);
+      t.fillStyle(0x000000).fillTriangle(5.5, 2, 1.5, 7, 9.5, 7).fillRect(4, 7, 3, 3);
     });
 
     maak('praatwolkje', 9, 11, (t) => {

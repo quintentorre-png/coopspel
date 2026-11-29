@@ -30,6 +30,7 @@ export class LevelScene extends Phaser.Scene {
     this.munten = 0;
     this.klaar = false;
     this.inGesprek = false;
+    this.doorDeur = false;
     this.checkpoint = { ...this.lvl.start };
     this.kapotteBlokken = [];
 
@@ -52,7 +53,7 @@ export class LevelScene extends Phaser.Scene {
     if (vlag) this.physics.add.overlap(this.held, vlag, () => this.levelKlaar());
 
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, this.lvl.breedte, HOOGTE);
+    this.zetKamer(this.held.x);
     cam.startFollow(this.held, true, 0.15, 0.15, 0, 24);
     cam.setDeadzone(40, 60);
     cam.setRoundPixels(true);
@@ -78,6 +79,17 @@ export class LevelScene extends Phaser.Scene {
     }
 
     const held = this.held;
+
+    if (this.doorDeur) return;
+
+    // Bij een deur: pijl omhoog = erdoor (gaat voor springen, net als praten).
+    const deur = this.lvl.deuren.find((d) => d.naar && Math.abs(held.x - d.x) < 12
+      && Math.abs(held.body.bottom - d.y) < 4 && held.opGrond);
+    this.lvl.deuren.forEach((d) => d.pijl.setVisible(d === deur));
+    if (deur && b.net('omhoog')) {
+      this.gaDoorDeur(deur);
+      return;
+    }
 
     // Praten gaat voor springen en slaan: bij iemand met een wolkje praat je.
     const persoon = this.lvl.personen.find((p) => p.dichtbij(held) && held.opGrond);
@@ -182,11 +194,38 @@ export class LevelScene extends Phaser.Scene {
     });
   }
 
+  // De camera blijft binnen de kamer (straat of binnen) waar x in ligt.
+  zetKamer(x) {
+    const kamer = this.lvl.kamers.find((k) => x >= k.links && x < k.rechts) || this.lvl.kamers[0];
+    this.kamer = kamer;
+    this.cameras.main.setBounds(kamer.links, 0, kamer.rechts - kamer.links, HOOGTE);
+  }
+
+  gaDoorDeur(deur) {
+    const naar = deur.naar;
+    const cam = this.cameras.main;
+    this.doorDeur = true;
+    this.physics.pause();
+    deur.pijl.setVisible(false);
+    cam.fadeOut(160, 0, 0, 0);
+    cam.once('camerafadeoutcomplete', () => {
+      this.held.setPosition(naar.x, naar.y);
+      this.held.setVelocity(0, 0);
+      this.zetKamer(naar.x);
+      cam.centerOn(naar.x, naar.y);
+      this.checkpoint = { x: naar.x, y: naar.y };
+      cam.fadeIn(200, 0, 0, 0);
+      this.physics.resume();
+      this.doorDeur = false;
+    });
+  }
+
   naarCheckpoint() {
     this.kapotteBlokken.forEach(({ x, y }) => this.lvl.blokken.create(x, y, 'breekbaar'));
     this.kapotteBlokken = [];
     this.held.setPosition(this.checkpoint.x, this.checkpoint.y);
     this.held.setVelocity(0, 0);
+    this.zetKamer(this.checkpoint.x);
     this.held.onkwetsbaar = 1000;
     this.hud.werkBij();
   }
