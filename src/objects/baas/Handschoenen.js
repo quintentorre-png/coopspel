@@ -757,7 +757,7 @@ export class Handschoenen {
   bedankt() {
     const s = this.s;
     const B = (tekst) => ({ spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst });
-    const M = (tekst) => ({ spreker: 'Bewoner', portret: 'portret_oost5_bewoner', tekst });
+    const M = (tekst) => ({ spreker: 'Buurvrouw', portret: 'portret_oost5_bewoner', tekst });
     const gesprek = [
       B('Kijk nou... ze zijn leeg! Er zat helemaal niemand in.'),
       M('Natuurlijk niet. De oude economie is een hand die alles grijpt. Maar er zit geen mens achter.'),

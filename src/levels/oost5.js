@@ -149,9 +149,9 @@ export const oost5 = {
       { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'Zijn handlangers zijn overal in het trappenhuis. Klim naar boven, verdieping voor verdieping. Wij houden hier beneden de deur dicht.' },
     ],
     [ // 2 bewoner in de gemeenschappelijke keuken
-      { spreker: 'Bewoner', portret: 'portret_oost5_bewoner', tekst: 'Thee? Hier in de keuken eten we elke week samen. Met z\'n allen, jong en oud.' },
-      { spreker: 'Bewoner', portret: 'portret_oost5_bewoner', tekst: 'Dit huis hebben we samen gebouwd, van hout. Het is van ons allemaal: een wooncoöperatie. Er komt nooit een belegger aan te pas.' },
-      { spreker: 'Bewoner', portret: 'portret_oost5_bewoner', tekst: 'Niemand verdient aan onze huur. Daarom blijft het betaalbaar, ook voor wie na ons komt. Dat kan De Oude Economie niet uitstaan.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost5_bewoner', tekst: 'Kijk, stekjes voor de daktuin! Hier in de keuken eten we elke week samen. Met z\'n allen, jong en oud.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost5_bewoner', tekst: 'Dit huis hebben we samen gebouwd, van hout. Het is van ons allemaal: een wooncoöperatie. Er komt nooit een belegger aan te pas.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost5_bewoner', tekst: 'Niemand verdient aan onze huur. Daarom blijft het betaalbaar, ook voor wie na ons komt. Dat kan De Oude Economie niet uitstaan.' },
     ],
   ],
 };
