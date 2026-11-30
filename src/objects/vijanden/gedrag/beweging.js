@@ -316,8 +316,9 @@ export const meeuwDuik = ({
 // Reiger op de Dappermarkt (Q 30-11): zit eerst rustig op een kraam of op straat te lummelen.
 // Pas als je dichtbij én in beeld bent vliegt hij op, en dan duikt hij naar je zoals een meeuw.
 // paal (Q, deel 3, aalscholver): een los plaatje van de meerpaal waar hij op zat; die blijft staan als hij opvliegt.
-export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, paal = null, ...duik } = {}) => () => {
-  const d = meeuwDuik(duik)();
+// aanval: een andere aanval na het opvliegen (bijv. steekDuik); anders duikt hij als een meeuw.
+export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, paal = null, aanval = null, ...duik } = {}) => () => {
+  const d = (aanval || meeuwDuik)(duik)();
   return {
     start(v) { v.zit = true; v.staatExtra = 'zitten'; d.start(v); },
     bijwerken(v, dt) {
@@ -345,6 +346,84 @@ export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, paal = null
       }
       d.bijwerken(v, dt);
     },
+    bijAanraking(v, held) { return !v.zit && d.bijAanraking ? d.bijAanraking(v, held) : false; },
+    bijDood(v) { if (d.bijDood) d.bijDood(v); },
+  };
+};
+
+// Aalscholver (Q 30-11): zweeft boven je, mikt, en duikt dan in een rechte lijn schuin naar beneden op je af.
+// Met zijn snavel blijft hij even in de grond steken: dan kun je hem raken (en doet hij geen pijn).
+// Daarna vliegt hij weer omhoog en begint het opnieuw.
+export const steekDuik = ({ wachtMs = 1500, mikMs = 520, snelheid = 250, steekMs = 1300, patrouille = 48, zweefSnelheid = 34, bereik = 190 } = {}) => () => {
+  // De vloer onder (x, y): een tegel, een dak of balkon, of het water.
+  const vloerOnder = (v, x, y) => {
+    const s = v.scene; const laag = s.lvl.laag;
+    const vlakken = s.lvl.dingVlakken ? s.lvl.dingVlakken.getChildren() : [];
+    for (let yy = y; yy < s.lvl.hoogte; yy += 4) {
+      if (laag.getTileAtWorldXY(x, yy)) return Math.floor(yy / 16) * 16;
+      const vlak = vlakken.find((d) => x >= d.body.left && x <= d.body.right && yy >= d.body.top && yy < d.body.top + 4);
+      if (vlak) return vlak.body.top;
+      if (s.lvl.water && s.lvl.water.has(Math.floor(x / 16)) && yy >= s.lvl.waterBoven) return s.lvl.waterBoven;
+    }
+    return y;
+  };
+  return {
+    start(v) { v.fase = 'zweef'; v.duikWacht = 600; v.faseT = 0; },
+    bijwerken(v, dt) {
+      const ms = dt * 1000;
+      v.faseT += ms;
+      if (v.fase === 'zweef') {
+        v.setVelocityY((v.thuis.y - v.y) * 2);
+        if (Math.abs(v.x - v.thuis.x) > patrouille) v.richting = v.x > v.thuis.x ? -1 : 1;
+        v.setVelocityX(v.richting * zweefSnelheid);
+        v.duikWacht -= ms;
+        const dx = v.held.x - v.x;
+        if (v.duikWacht <= 0 && Math.abs(dx) < bereik && Math.abs(dx) > 16 && v.held.body.bottom > v.body.bottom + 20) {
+          v.fase = 'mik'; v.faseT = 0; v.setVelocity(0, 0);
+          v.richting = Math.sign(dx) || 1;
+          v.scene.roep(v, '!');
+        }
+      } else if (v.fase === 'mik') {
+        // Even stilhangen en een stukje terugdeinzen: zo zie je hem aankomen.
+        v.setVelocity(-v.richting * 14, -10);
+        v.richting = v.richtingNaarHeld();
+        if (v.faseT >= mikMs) {
+          const doelX = v.held.x;
+          const doelY = v.held.body.blocked.down ? v.held.body.bottom : vloerOnder(v, doelX, v.held.body.bottom);
+          const dir = new Phaser.Math.Vector2(doelX - v.x, doelY - v.body.bottom).normalize();
+          v.duikRichting = dir; v.doelY = doelY;
+          v.fase = 'duik'; v.faseT = 0; v.duikt = true;
+          v.richting = Math.sign(dir.x) || v.richting;
+          const graden = Phaser.Math.RadToDeg(Math.atan2(dir.y, Math.abs(dir.x)));
+          v.setAngle(v.richting * graden * 0.75);
+        }
+      } else if (v.fase === 'duik') {
+        v.setVelocity(v.duikRichting.x * snelheid, v.duikRichting.y * snelheid);
+        const muur = v.scene.lvl.laag.getTileAtWorldXY(v.x + v.richting * 14, v.body.bottom);
+        if (v.body.bottom >= v.doelY - 3 || muur || v.faseT > 2200) {
+          v.fase = 'steekt'; v.faseT = 0; v.setVelocity(0, 0);
+          v.scene.cameras.main.shake(70, 0.002);
+          const stof = v.scene.add.circle(v.x + v.richting * 12, v.doelY - 2, 4, 0xc8c4c8, 0.8).setDepth(6);
+          v.scene.tweens.add({ targets: stof, radius: 12, alpha: 0, duration: 380, onComplete: () => stof.destroy() });
+        }
+      } else if (v.fase === 'steekt') {
+        // Vast met de snavel: hij wiebelt om los te komen.
+        v.setVelocity(0, 0);
+        v.x += Math.floor(v.faseT / 70) % 2 ? 0.4 : -0.4;
+        if (v.faseT >= steekMs) {
+          v.fase = 'terug'; v.faseT = 0; v.duikt = false; v.setAngle(0);
+        }
+      } else if (v.fase === 'terug') {
+        const dy = v.thuis.y - v.y;
+        v.setVelocity(-v.richting * 30, Math.max(-150, dy * 3));
+        if (Math.abs(dy) < 4 || v.faseT > 2000) {
+          v.fase = 'zweef'; v.faseT = 0; v.thuis.x = v.x; v.duikWacht = wachtMs;
+        }
+      }
+    },
+    // Vast in de grond doet hij geen pijn: dat is je kans.
+    bijAanraking(v) { return v.fase === 'steekt'; },
+    bijDood(v) { v.setAngle(0); v.duikt = false; },
   };
 };
 
@@ -513,7 +592,7 @@ export const snoekSprong = ({ pauze = 2400, kracht = 330, zwaarte = 700, waarsch
 });
 
 // Kraanlast (Q, Oost deel 3): een container die aan de ligger van een havenkraan heen en weer slingert,
-// dwars over de loopbrug. Niet te verslaan. Van opzij doet hij pijn; bovenop kun je staan en meerijden.
+// dwars over de loopbrug. Niet te verslaan. Van opzij duwt hij je weg (geen schade); bovenop kun je staan en meerijden.
 // Eronderdoor kan ook: bukken, glijden, of wachten tot hij uitzwaait (dan hangt hij hoger).
 // thuis = het ophangpunt. De haak zit bovenaan het plaatje, de onderkant van de container 'haak' pixels lager.
 export const kraanSlinger = ({ lengte = 58, hoek = 50, tijd = 2.8, haak = 56 } = {}) => () => {
@@ -543,8 +622,14 @@ export const kraanSlinger = ({ lengte = 58, hoek = 50, tijd = 2.8, haak = 56 } =
       v.touw.lineStyle(1, 0x9a96a3).lineBetween(v.anker.x, v.anker.y, hx, hy);
     },
     bijRaak() { return false; },
-    // Bovenop staan doet geen pijn.
-    bijAanraking(v, held) { return held.body.bottom <= v.body.top + 5; },
+    // Geen schade (Q 30-11): bovenop sta je gewoon, van opzij duwt hij je weg.
+    bijAanraking(v, held) {
+      if (held.body.bottom <= v.body.top + 5) return true;
+      const weg = held.x < v.x ? -1 : 1;
+      held.setVelocity(weg * 190, -110);
+      held.terugslag = 220;
+      return true;
+    },
     bijDood(v) { v.touw.destroy(); },
   };
 };
