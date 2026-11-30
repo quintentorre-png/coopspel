@@ -38,7 +38,7 @@ export class HudScene extends Phaser.Scene {
     this.klaarTekst.setText(`${titel}\n${munten} munten\n\nspringen = ${this.level.vanKaart ? 'naar de kaart' : 'opnieuw'}`).setVisible(true);
   }
 
-  // Bliksemschot: een klein bliksemicoontje naast de hartjes, dat vol loopt tijdens het opladen.
+  // Bliksemschot: een klein bliksemicoontje naast de hartjes. Tijdens het opladen (X vasthouden) loopt het balkje vol.
   tekenBliksem() {
     const lv = this.level;
     if (!lv.vaardigheden || !lv.vaardigheden.bliksem) return;
@@ -47,9 +47,9 @@ export class HudScene extends Phaser.Scene {
     const vorm = [[x + 5, y], [x + 1, y + 7], [x + 4, y + 7], [x + 2, y + 13], [x + 8, y + 5], [x + 5, y + 5], [x + 7, y]];
     const pts = vorm.map(([a, b]) => ({ x: a, y: b }));
     g.clear();
-    g.fillStyle(k >= 1 ? 0xf2d23d : 0x4a4458, 1).fillPoints(pts, true);
+    g.fillStyle(k >= 1 && Math.floor(this.time.now / 80) % 2 ? 0xffffff : 0xf2d23d, 1).fillPoints(pts, true);
     g.lineStyle(1, 0x1a1423, 1).strokePoints(pts, true);
-    if (k < 1) { g.fillStyle(0x1a1423, 1).fillRect(x - 1, y + 15, 11, 3); g.fillStyle(0xf2d23d, 1).fillRect(x, y + 16, Math.round(9 * k), 1); }
+    if (k > 0 && k < 1) { g.fillStyle(0x1a1423, 1).fillRect(x - 1, y + 15, 11, 3); g.fillStyle(0xf2d23d, 1).fillRect(x, y + 16, Math.round(9 * k), 1); }
   }
 
   update(tijd, deltaMs) {
