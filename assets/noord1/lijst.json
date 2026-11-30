@@ -76,6 +76,12 @@
    "h": 64,
    "schaal": 0.9
   },
+  "nd_menno_zwaaien": {
+   "bestand": "personen/nd_menno_zwaaien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
   "vijand_Fuut": {
    "bestand": "vijanden/vijand_Fuut.png",
    "b": 48,
@@ -106,9 +112,9 @@
    "strook": "nd_menno",
    "frames": [
     0,
-    1
+    5
    ],
-   "fps": 1.5,
+   "fps": 4,
    "herhaal": true
   },
   "nd_pont_stil": {
@@ -154,6 +160,15 @@
     1
    ],
    "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_menno_zwaaien": {
+   "strook": "nd_menno_zwaaien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
    "herhaal": true
   },
   "vijand_Fuut_stil": {
