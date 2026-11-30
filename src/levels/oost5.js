@@ -5,10 +5,10 @@
 //   1e verdieping (rij 41): de woongang naar links, over de boekenkasten door het gat omhoog.
 //   2e verdieping (rij 31): naar rechts, de trap op en de ladder door het gat.
 //   3e verdieping (rij 21): naar links, het dakluik.
-//   Daktuin (rij 11): de eindbaas, De Witte Handschoenen (de Geest van de Oude Economie). Eén scherm:
+//   Daktuin (rij 11): de eindbaas, De Oude Economie (twee witte handschoenen en een hoge hoed). Eén scherm:
 //   het luik gaat dicht en rechts staat een hoog hek. Kas (dak hoog, moestuinbak laag) en twee pergola's om op te staan.
 //   Zie src/objects/baas/Handschoenen.js.
-// Vijanden: de handlangers van de Geest die het huis binnen zijn geslopen.
+// Vijanden: de handlangers van De Oude Economie die het huis binnen zijn geslopen.
 //
 // Tekens: # vloer en muren, P start, N bewoner om mee te praten, C checkpoint, o munt.
 
@@ -16,7 +16,7 @@ export const oost5 = {
   naam: 'Oost 5: De Nieuwe Meent',
   art: 'oost5', // plaatjes in assets/oost5/ (erft van oost4 -> oost3 -> oost2 -> oost1 -> Nieuw-West)
   vaardigheden: { zwaard: true },
-  klaarTekst: 'De Witte Handschoenen verslagen! De Nieuwe Meent blijft van ons allemaal.',
+  klaarTekst: 'De Oude Economie verslagen! De Nieuwe Meent blijft van ons allemaal.',
   // De eindbaas op het dak (in tegels): arena van x tot x, vloer = bovenkant van het dak, luik = gat waar je doorheen kwam,
   // hek = kolom die dichtgaat, camera = linkerkant van het vaste scherm, start = vanaf hier begint het gevecht.
   baas: 'handschoenen',
@@ -145,13 +145,13 @@ export const oost5 = {
   gesprekken: [
     [ // 1 bewoonster bij de voordeur (praat zelf, uitroepteken)
       { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'Gelukkig, je bent er! Welkom in De Nieuwe Meent. Maar kijk uit: we zijn niet alleen vannacht.' },
-      { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'De Geest van de Oude Economie zit boven op ons dak, in de daktuin. Twee witte handschoenen en een hoge hoed. Hij wil dat dit huis weer gewoon handelswaar wordt.' },
+      { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'De Oude Economie zit boven op ons dak, in de daktuin. Twee witte handschoenen en een hoge hoed. Hij wil dat dit huis weer gewoon handelswaar wordt.' },
       { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'Zijn handlangers zijn overal in het trappenhuis. Klim naar boven, verdieping voor verdieping. Wij houden hier beneden de deur dicht.' },
     ],
     [ // 2 bewoner in de gemeenschappelijke keuken
       { spreker: 'Bewoner', portret: 'portret_oost5_bewoner', tekst: 'Thee? Hier in de keuken eten we elke week samen. Met z\'n allen, jong en oud.' },
       { spreker: 'Bewoner', portret: 'portret_oost5_bewoner', tekst: 'Dit huis hebben we samen gebouwd, van hout. Het is van ons allemaal: een wooncoöperatie. Er komt nooit een belegger aan te pas.' },
-      { spreker: 'Bewoner', portret: 'portret_oost5_bewoner', tekst: 'Niemand verdient aan onze huur. Daarom blijft het betaalbaar, ook voor wie na ons komt. Dat kan de Geest niet uitstaan.' },
+      { spreker: 'Bewoner', portret: 'portret_oost5_bewoner', tekst: 'Niemand verdient aan onze huur. Daarom blijft het betaalbaar, ook voor wie na ons komt. Dat kan De Oude Economie niet uitstaan.' },
     ],
   ],
 };

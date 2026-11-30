@@ -1,5 +1,5 @@
-// Eindbaas van de woonwereld Oost (deel 5, daktuin van De Nieuwe Meent): De Witte Handschoenen.
-// De Geest van de Oude Economie heeft geen lijf: twee witte handschoenen en een zwevende hoge hoed met monocle.
+// Eindbaas van de woonwereld Oost (deel 5, daktuin van De Nieuwe Meent): De Oude Economie (Q 30-11: zo heet hij).
+// De Oude Economie heeft geen lijf: twee witte handschoenen en een zwevende hoge hoed met monocle.
 // Ontwerp: project-map art/oost5/vijanden/handschoenen/LIJSTJE.md (Q koos dit ontwerp, 30-11).
 //
 // Regels:
@@ -178,6 +178,8 @@ export class Handschoenen {
     for (let y = 0; y < a.vloer; y++) laag.putTileAt(y === 0 ? 6 : 5, a.hek, y);
     s.cameras.main.setBounds(a.camera * 16, 0, 400, 224);
     s.cameras.main.shake(200, 0.004);
+    // Alleen jij tegen De Oude Economie (Q): geen andere vijanden meer (bijv. een wurgcontract van de verdieping eronder).
+    s.vijanden.allesWeg();
     // De hoed verschijnt met een wolk, de handen vliegen erbij.
     this.hoed.setVisible(true).setPosition(this.midden, 54).setAlpha(0);
     s.tweens.add({ targets: this.hoed, alpha: 1, duration: 500 });
@@ -220,7 +222,7 @@ export class Handschoenen {
 
   maakBalk() {
     const s = this.s;
-    this.balkNaam = s.add.text(200, 200, 'DE WITTE HANDSCHOENEN', {
+    this.balkNaam = s.add.text(200, 200, 'DE OUDE ECONOMIE', {
       fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 2,
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(45);
     this.balk = s.add.graphics().setScrollFactor(0).setDepth(45);
