@@ -7,7 +7,6 @@
   "tegels_park": "tegels/tegels_park.png",
   "tegels_platform": "tegels/tegels_platform.png",
   "tegels_school": "tegels/tegels_school.png",
-  "vijand_munten": "vijanden/munten.png",
   "ding_boom": "dingen/boom.png",
   "ding_kraam_0": "dingen/kraam_0.png",
   "ding_kraam_1": "dingen/kraam_1.png",
@@ -27,7 +26,8 @@
   "ding_zuil_dynamo": "dingen/zuil_dynamo.png",
   "portret_oost_koopvrouw": "portretten/portret_oost_koopvrouw.png",
   "portret_oost_dynamo": "portretten/portret_oost_dynamo.png",
-  "portret_oost_visboer": "portretten/portret_oost_visboer.png"
+  "portret_oost_visboer": "portretten/portret_oost_visboer.png",
+  "vijand_melkfles": "vijanden/melkfles.png"
  },
  "stroken": {
   "water": {
@@ -89,59 +89,65 @@
    "h": 32,
    "schaal": 0.8
   },
-  "vijand_Toerist1": {
-   "bestand": "vijanden/vijand_Toerist1.png",
+  "vijand_Huisjeskoe": {
+   "bestand": "vijanden/vijand_Huisjeskoe.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Huisjeskoe_remmen": {
+   "bestand": "vijanden/vijand_Huisjeskoe_remmen.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Huisjeskoe_draaien": {
+   "bestand": "vijanden/vijand_Huisjeskoe_draaien.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Huisjeskoe_geraakt": {
+   "bestand": "vijanden/vijand_Huisjeskoe_geraakt.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Huisjeskoe_ko": {
+   "bestand": "vijanden/vijand_Huisjeskoe_ko.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Melker": {
+   "bestand": "vijanden/vijand_Melker.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
   },
-  "vijand_Toerist1_ko": {
-   "bestand": "vijanden/vijand_Toerist1_ko.png",
+  "vijand_Melker_gooien": {
+   "bestand": "vijanden/vijand_Melker_gooien.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
   },
-  "vijand_Toerist2": {
-   "bestand": "vijanden/vijand_Toerist2.png",
+  "vijand_Melker_ko": {
+   "bestand": "vijanden/vijand_Melker_ko.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
   },
-  "vijand_Toerist2_ko": {
-   "bestand": "vijanden/vijand_Toerist2_ko.png",
+  "vijand_Reiger_idle": {
+   "bestand": "vijanden/vijand_Reiger_idle.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 0.7
   },
-  "vijand_Toerist3": {
-   "bestand": "vijanden/vijand_Toerist3.png",
+  "vijand_Reiger_opvliegen": {
+   "bestand": "vijanden/vijand_Reiger_opvliegen.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
-  },
-  "vijand_Toerist3_ko": {
-   "bestand": "vijanden/vijand_Toerist3_ko.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "vijand_Huisjesmelker": {
-   "bestand": "vijanden/vijand_Huisjesmelker.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "vijand_Huisjesmelker_gooien": {
-   "bestand": "vijanden/vijand_Huisjesmelker_gooien.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "vijand_Huisjesmelker_ko": {
-   "bestand": "vijanden/vijand_Huisjesmelker_ko.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
+   "schaal": 0.7
   }
  },
  "anims": {
@@ -235,44 +241,17 @@
    "fps": 10,
    "herhaal": true
   },
-  "vijand_Toerist1_lopen": {
-   "strook": "vijand_Toerist1",
+  "vijand_Huisjeskoe_lopen": {
+   "strook": "vijand_Huisjeskoe",
    "frames": [
     0,
     8
    ],
-   "fps": 10,
+   "fps": 14,
    "herhaal": true
   },
-  "vijand_Toerist1_ko": {
-   "strook": "vijand_Toerist1_ko",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 12,
-   "herhaal": false
-  },
-  "vijand_Toerist1_stil": {
-   "strook": "vijand_Toerist1",
-   "frames": [
-    0,
-    0
-   ],
-   "fps": 1,
-   "herhaal": true
-  },
-  "vijand_Toerist2_lopen": {
-   "strook": "vijand_Toerist2",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Toerist2_ko": {
-   "strook": "vijand_Toerist2_ko",
+  "vijand_Huisjeskoe_remmen": {
+   "strook": "vijand_Huisjeskoe_remmen",
    "frames": [
     0,
     8
@@ -280,26 +259,8 @@
    "fps": 12,
    "herhaal": false
   },
-  "vijand_Toerist2_stil": {
-   "strook": "vijand_Toerist2",
-   "frames": [
-    0,
-    0
-   ],
-   "fps": 1,
-   "herhaal": true
-  },
-  "vijand_Toerist3_lopen": {
-   "strook": "vijand_Toerist3",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Toerist3_ko": {
-   "strook": "vijand_Toerist3_ko",
+  "vijand_Huisjeskoe_omdraaien": {
+   "strook": "vijand_Huisjeskoe_draaien",
    "frames": [
     0,
     8
@@ -307,8 +268,26 @@
    "fps": 12,
    "herhaal": false
   },
-  "vijand_Toerist3_stil": {
-   "strook": "vijand_Toerist3",
+  "vijand_Huisjeskoe_geraakt": {
+   "strook": "vijand_Huisjeskoe_geraakt",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 20,
+   "herhaal": false
+  },
+  "vijand_Huisjeskoe_ko": {
+   "strook": "vijand_Huisjeskoe_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Huisjeskoe_stil": {
+   "strook": "vijand_Huisjeskoe",
    "frames": [
     0,
     0
@@ -316,8 +295,8 @@
    "fps": 1,
    "herhaal": true
   },
-  "vijand_Huisjesmelker_lopen": {
-   "strook": "vijand_Huisjesmelker",
+  "vijand_Melker_lopen": {
+   "strook": "vijand_Melker",
    "frames": [
     0,
     8
@@ -325,8 +304,8 @@
    "fps": 10,
    "herhaal": true
   },
-  "vijand_Huisjesmelker_gooien": {
-   "strook": "vijand_Huisjesmelker_gooien",
+  "vijand_Melker_gooien": {
+   "strook": "vijand_Melker_gooien",
    "frames": [
     0,
     8
@@ -334,8 +313,8 @@
    "fps": 14,
    "herhaal": false
   },
-  "vijand_Huisjesmelker_ko": {
-   "strook": "vijand_Huisjesmelker_ko",
+  "vijand_Melker_ko": {
+   "strook": "vijand_Melker_ko",
    "frames": [
     0,
     8
@@ -343,14 +322,32 @@
    "fps": 12,
    "herhaal": false
   },
-  "vijand_Huisjesmelker_stil": {
-   "strook": "vijand_Huisjesmelker",
+  "vijand_Melker_stil": {
+   "strook": "vijand_Melker",
    "frames": [
     0,
     0
    ],
    "fps": 1,
    "herhaal": true
+  },
+  "vijand_Reiger_zitten": {
+   "strook": "vijand_Reiger_idle",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Reiger_opvliegen": {
+   "strook": "vijand_Reiger_opvliegen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 8,
+   "herhaal": false
   }
  },
  "lagen": [

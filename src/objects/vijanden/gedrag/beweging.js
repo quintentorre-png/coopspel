@@ -200,6 +200,40 @@ export const stormen = ({ zicht = 160, snelheid = 230, verdoofdMs = 1200 } = {})
   },
 });
 
+// Huisjeskoe (Q 30-11): een huis op koeienpoten. Ziet hij je op zijn hoogte, dan zet hij zich in beweging
+// en wordt steeds sneller. Mist hij je, dan remt hij lang af (staat 'remmen'), draait langzaam om
+// ('omdraaien') en komt terug. Veel vaart: je springt er vooral overheen.
+export const huisjeskoe = ({ zicht = 220, max = 175, optrekken = 240, remmen = 150, draaiMs = 750 } = {}) => () => ({
+  start(v) { v.koe = 'wacht'; v.vx = 0; },
+  bijwerken(v, dt) {
+    const b = v.body;
+    const dx = v.held.x - v.x;
+    const zelfde = Math.abs(v.held.body.bottom - b.bottom) < 40;
+    const muur = (v.richting < 0 && b.blocked.left) || (v.richting > 0 && b.blocked.right) || (b.blocked.down && !grondVoor(v));
+    if (v.koe === 'wacht') {
+      v.vx = 0;
+      if (zelfde && Math.abs(dx) < zicht) { v.richting = Math.sign(dx) || v.richting; v.koe = 'ren'; }
+    } else if (v.koe === 'ren') {
+      v.vx = Math.min(max, Math.abs(v.vx) + optrekken * dt) * v.richting;
+      if (muur) { v.vx = 0; v.koe = 'draai'; v.draai = draaiMs; v.scene.cameras.main.shake(80, 0.004); }
+      else if (Math.sign(dx) !== v.richting && Math.abs(dx) > 20) v.koe = 'rem';   // voorbij de held: afremmen
+    } else if (v.koe === 'rem') {
+      v.vx = muur ? 0 : Math.max(0, Math.abs(v.vx) - remmen * dt) * v.richting;
+      if (v.vx === 0) { v.koe = 'draai'; v.draai = draaiMs; }
+    } else if (v.koe === 'draai') {
+      v.vx = 0;
+      v.draai -= dt * 1000;
+      if (v.draai <= 0) {
+        v.richting = Math.sign(dx) || -v.richting;
+        v.koe = zelfde && Math.abs(dx) < zicht * 1.5 ? 'ren' : 'wacht';
+      }
+    }
+    v.setVelocityX(v.vx);
+    v.remt = v.koe === 'rem';
+    v.draait = v.koe === 'draai';
+  },
+});
+
 // Boven de held hangen en hem langzaam volgen (voor drones en meeuwen).
 export const hangenBoven = ({ snelheid = 35, bereik = 220 } = {}) => () => ({
   bijwerken(v) {
@@ -278,6 +312,36 @@ export const meeuwDuik = ({
     }
   },
 });
+
+// Reiger op de Dappermarkt (Q 30-11): zit eerst rustig op een kraam of op straat te lummelen.
+// Pas als je dichtbij én in beeld bent vliegt hij op, en dan duikt hij naar je zoals een meeuw.
+export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, ...duik } = {}) => () => {
+  const d = meeuwDuik(duik)();
+  return {
+    start(v) { v.zit = true; v.staatExtra = 'zitten'; d.start(v); },
+    bijwerken(v, dt) {
+      if (v.knuffelBezig) return;
+      if (v.zit) {
+        v.setVelocity(0, 0);
+        v.richting = v.richtingNaarHeld();
+        const zicht = v.scene.cameras.main.worldView;
+        if (v.x > zicht.x + 30 && v.x < zicht.right - 30 && Math.abs(v.held.x - v.x) < dichtbij) {
+          v.zit = false; v.opT = 0; v.opVan = { x: v.x, y: v.y }; v.staatExtra = 'opvliegen';
+          v.scene.roep(v, '!');
+        }
+        return;
+      }
+      if (v.opT != null) {
+        v.opT += dt * 1000;
+        const f = Math.min(1, v.opT / opMs);
+        v.body.reset(v.opVan.x - v.richting * 20 * f, v.opVan.y - hoogte * Math.sin(f * Math.PI / 2));
+        if (f >= 1) { v.opT = null; v.staatExtra = null; v.thuis.x = v.x; v.thuis.y = v.y; v.duikWacht = 500; }
+        return;
+      }
+      d.bijwerken(v, dt);
+    },
+  };
+};
 
 // Fatbike: gewoon verkeer. Hij is er pas als hij in beeld rijdt: hij komt rustig van rechts het
 // scherm in, belt, roept iets nonchalants en rijdt door naar links. Bij water of een gat draait

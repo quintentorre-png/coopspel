@@ -170,7 +170,8 @@ export class LevelScene extends Phaser.Scene {
     const persoon = this.gesprekPauze > 0 ? null
       : this.lvl.personen.find((p) => p.dichtbij(held) && held.opGrond);
     this.lvl.personen.forEach((p) => p.toonWolkje(p === persoon));
-    if (persoon && doe) {
+    // Praten alleen met omhoog (Q 30-11): springen en slaan bij iemand doen gewoon wat ze altijd doen.
+    if (persoon && b.net('omhoog')) {
       persoon.alGesproken = true; if (persoon.uitroep) persoon.uitroep.destroy();
       this.checkpoint = { x: persoon.x, y: persoon.y };
       this.startGesprek(persoon.gesprek, persoon.eindigtLevel);

@@ -3,7 +3,7 @@ import { Projectiel } from '../Projectiel.js';
 
 // Gooit iets in een boog naar de held.
 // steedsSneller: de pauze tussen worpen wordt elke keer korter (tot minPauze).
-export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSneller = false, minPauze = 800, kleur = 0xdddddd, plaatje, schaal = 1 } = {}) => () => ({
+export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSneller = false, minPauze = 800, kleur = 0xdddddd, plaatje, reserveplaatje, schaal = 1, slaanbaar = true } = {}) => () => ({
   start(v) { v.gooiWacht = pauze; v.gooiPauze = pauze; },
   bijwerken(v, dt) {
     // Pas gooien als hij goed in beeld is, en dan nog even wachten: nooit iets uit het niets.
@@ -17,7 +17,8 @@ export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSnell
     const tijd = 1.0 / kracht;
     const g = v.scene.physics.world.gravity.y;
     new Projectiel(v.scene, v.x, v.body.top + 4, {
-      b: 8, h: 8, kleur, plaatje, schaal, zwaartekracht: true,
+      b: 8, h: 8, kleur, schaal, slaanbaar, zwaartekracht: true,
+      plaatje: plaatje && !v.scene.textures.exists(plaatje) ? reserveplaatje : plaatje,
       vx: dx / tijd,
       vy: dy / tijd - 0.5 * g * tijd,
     });
@@ -68,7 +69,18 @@ export const boemerang = ({ pauze = 2600, bereik = 200, afstand = 130, snelheid 
       const bord = new Projectiel(v.scene, start.x, start.y, {
         b: sleutel ? 18 : 12, h: sleutel ? 16 : 8, kleur: 0xeeeeee, doorMuren: true, leeftijd: 6000, plaatje: sleutel, schaal,
         vx: Math.cos(hoek) * snelheid, vy: Math.sin(hoek) * snelheid,
+        // Teruggeslagen (Q): het bord vliegt hard terug naar de makelaar en doet hem 1 schade.
+        terugslaan: (p) => { v.scene.cameras.main.shake(60, 0.003); },
         bijwerken: (p) => {
+          if (p.teruggeslagen) {
+            if (!v.active || v.ko) { p.weg(); return; }
+            const naar = new Phaser.Math.Vector2(v.x - p.x, v.body.center.y - p.y);
+            if (naar.length() < 14) { v.raak(p.x); p.weg(); return; }
+            naar.normalize().scale(300);
+            p.body.setVelocity(naar.x, naar.y);
+            p.angle += 20;
+            return;
+          }
           const ver = Phaser.Math.Distance.Between(p.x, p.y, start.x, start.y);
           if (!p.keert && ver > afstand) p.keert = true;
           if (p.keert) {
