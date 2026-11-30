@@ -66,9 +66,24 @@ export class LevelScene extends Phaser.Scene {
     this.physics.add.collider(this.held, this.lvl.dingVlakken, null,
       (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + 10);
     this.vijanden = new Vijandbeheer(this);
-    this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y));
+    this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));
     this.physics.add.overlap(this.held, munten, (h, m) => this.pakMunt(m));
     if (vlag) this.physics.add.overlap(this.held, vlag, () => this.levelKlaar());
+
+    // Testtrucje (Q): met &cp=N in de link begin je meteen bij checkpoint N (1 = de eerste paal).
+    // Alleen bij de eerste keer laden; na doodgaan of opnieuw beginnen gewoon vanaf dat checkpoint.
+    const zoek = new URLSearchParams(location.search);
+    const cpNr = parseInt(zoek.get('cp'), 10);
+    if (cpNr > 0 && !LevelScene.cpGebruikt && zoek.get('level') === this.levelNaam) {
+      LevelScene.cpGebruikt = true;
+      const cps = [...this.lvl.checkpoints].sort((a, b) => a.x - b.x);
+      const cp = cps[Math.min(cpNr, cps.length) - 1];
+      if (cp) {
+        this.checkpoint = { x: cp.x, y: cp.y };
+        this.held.setPosition(cp.x, cp.y - 2);
+        this.lvl.personen.forEach((q) => { if (q.x < cp.x) q.alGesproken = true; });
+      }
+    }
 
     const cam = this.cameras.main;
     this.zetKamer(this.held.x);

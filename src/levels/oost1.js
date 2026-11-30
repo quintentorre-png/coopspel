@@ -21,7 +21,7 @@ export const oost1 = {
   randjes: true,       // dun donker randje op alles waar je kunt staan (Q, ronde 3)
   kamers: [
     { naam: 'metro', vanX: 0, totX: 39, top: 10 },
-    { naam: 'straat', vanX: 40, totX: 261 },
+    { naam: 'straat', vanX: 40, totX: 264 },
   ],
   tegelsoorten: [
     { soort: 'platform', vanX: 0, totX: 39 },            // metro: blauwe vloeren met lichte rand
@@ -31,8 +31,8 @@ export const oost1 = {
     { soort: 'school', vanX: 224, totX: 224, vanY: 32 },  // kademuurtje
     { soort: 'school', vanX: 225, totX: 225, vanY: 34 },
     { soort: 'school', vanX: 238, totX: 239, vanY: 34 },
-    { soort: 'school', vanX: 249, totX: 249, vanY: 32 },  // kademuurtje
-    { soort: 'school', vanX: 250, totX: 250, vanY: 34 },
+    { soort: 'school', vanX: 251, totX: 251, vanY: 32 },  // kademuurtje
+    { soort: 'school', vanX: 252, totX: 252, vanY: 34 },
   ],
   dingen: [
     { soort: 'roltrap', x: 9.5, y: 27 },
@@ -64,7 +64,7 @@ export const oost1 = {
     { soort: 'pakhuis_b', x: 210.5 },
     { soort: 'pakhuis', x: 227.5 },
     { soort: 'pakhuis_b', x: 235.5 },
-    { soort: 'pakhuis', x: 252.5 },  // laatste pakhuis: alleen via de daken te halen
+    { soort: 'pakhuis', x: 255.5 },  // laatste pakhuis: alleen via de daken te halen
   ],
   ladders: [],
   // Vijanden (Q 30-11): ratten in de metro, daarna makelaars; snoeken in het water, halsbandparkieten in de lucht.
@@ -73,63 +73,71 @@ export const oost1 = {
     { naam: 'Rat', x: 16, vloer: 34 },        // metro, perron
     { naam: 'Rat', x: 27, vloer: 34 },
     { naam: 'Rat', x: 20, vloer: 26 },        // metro, tussenverdieping
-    // Geen makelaar meteen aan het begin (Q): pas na de gracht, een paar op straat en op de daken.
+    // Makelaars (Q): de oma bij het tramhokje waarschuwt, één pand later de eerste. Daarna vooral op de daken.
+    { naam: 'Makelaar', x: 80, vloer: 34 },     // Weesperplein, voor het café
+    { naam: 'Makelaar', x: 126, vloer: 22.8 },  // dak rood pand na de gracht
+    { naam: 'Makelaar', x: 146, vloer: 23.4 },  // dak, Plantage Middenlaan
+    { naam: 'Makelaar', x: 162, vloer: 23.4 },  // dak
+    { naam: 'Makelaar', x: 189, vloer: 34 },    // bij Artis
+    { naam: 'Makelaar', x: 203, vloer: 21.75 }, // dak eerste pakhuis
+    { naam: 'Makelaar', x: 229, vloer: 21.75 }, // dak pakhuis
+    { naam: 'Makelaar', x: 256, vloer: 21.75 }, // dak laatste pakhuis
     { naam: 'Snoek', x: 105, vloer: 35.5 },   // Nieuwe Herengracht
-    { naam: 'Makelaar', x: 130, vloer: 34 },  // na de gracht, vlak na de bewoner in badjas
+    { naam: 'Snoek', x: 219, vloer: 35.5 },   // Entrepotdok
+    { naam: 'Snoek', x: 243, vloer: 35.5, fase: 0 },    // laatste water: twee om en om (Q)
+    { naam: 'Snoek', x: 248, vloer: 35.5, fase: 0.55 },
     { naam: 'Parkiet', x: 80, vloer: 30 },    // Weesperplein
+    { naam: 'Parkiet', x: 104, vloer: 28 },   // boven de gracht
     { naam: 'Parkiet', x: 138, vloer: 34 },   // Hortus
     { naam: 'Parkiet', x: 150, vloer: 34 },   // Plantage Middenlaan
     { naam: 'Parkiet', x: 175, vloer: 26 },   // boven de daken
+    { naam: 'Parkiet', x: 196, vloer: 28 },   // Artis
     { naam: 'Parkiet', x: 205, vloer: 30 },   // Entrepotdok
-    { naam: 'Makelaar', x: 162, vloer: 23 },  // op het dak, Plantage Middenlaan
-    { naam: 'Makelaar', x: 189, vloer: 34 },  // bij Artis
-    { naam: 'Snoek', x: 219, vloer: 35.5 },   // Entrepotdok
-    { naam: 'Makelaar', x: 229, vloer: 21 },  // op het dak van een pakhuis
     { naam: 'Parkiet', x: 230, vloer: 30 },   // boven de pakhuizen
-    { naam: 'Makelaar', x: 208, vloer: 34 },  // Entrepotdok, op de kade (de vijfde makelaar)
+    { naam: 'Parkiet', x: 246, vloer: 24 },   // boven het laatste water
   ],
-  // Geen pop-up-uitleg (Q): bewoners waarschuwen je. De schoonmaker voor de ratten, de bewoner in badjas voor de makelaars.
-  // Alleen die twee spreken je zelf aan, en pas als je vlak naast ze staat. De bewoner in badjas heeft een uitroepteken.
-  vanzelfPraten: [2, 6],
-  uitroep: [6],
-  praters: ['oost_student', 'oost_schoonmaker', 'oost_fietser', 'oost_buurvrouw', 'oost_2', 'oost_badjas', 'oost_3', 'oost_4', 'oost_5'],
+  // Geen pop-up-uitleg (Q): bewoners waarschuwen je. De schoonmaker voor de ratten, de oma bij het tramhokje voor de makelaars.
+  // Alleen die twee spreken je zelf aan, en pas als je vlak naast ze staat. De oma heeft een uitroepteken.
+  vanzelfPraten: [2, 4],
+  uitroep: [4],
+  praters: ['oost_student', 'oost_schoonmaker', 'oost_fietser', 'oost_buurvrouw', 'oost_2', 'oost_3', 'oost_4', 'oost_5'],
   kaart: [
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "########################################                                                                                                                                                                                                                              ",
-    "#                                      #                                                                                                                                                                                                                              ",
-    "#                                      #                                                                                                                                                                                                                              ",
-    "#                                      #                                                                                                                                                                                                                              ",
-    "#                                      #                                                                                                                                                                                                                              ",
-    "#                                      #                                                                                                                                                                                                                              ",
-    "#                     ooooo            #                                                                                                                                                                                                                              ",
-    "#                    N            D    #                                                                                                                                                                                                                              ",
-    "#                 ######################                                                                             ooo                                                                                                                                              ",
-    "#                 ######################                                                                                                         o o o o o o o o o o o o o o                         o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o             ",
-    "#                                      #                                                                                                                                                                                                                              ",
-    "#                                      #                              ooooooooo                                                                                                                                                                                       ",
-    "#                                      #                                         o o o                                                                                                                                                                                ",
-    "#                                      #                                                                                                                                                                                                                              ",
-    "#                                      #           o                                                                                 o                      ####                                  o                                                                   ",
-    "###########################  ooo       #                                                                                                                    ####                                                                                                      ",
-    "###########################            #                                                                                                                    ####                                                                                                      ",
-    "#                            ###       #                                                                                                                    ####                                                                                                      ",
-    "#                                  ooo #                       ooooo                                                                                        ####                                                                                                      ",
-    "#                                      #                                                                                                                    ####                                                                                                      ",
-    "#                                 ######                                                           ooo      ooo                                             ####                                                                                                      ",
-    "#                                      #                                                                                                                    ####                                                                #                        #            ",
-    "#  P   N                               #   D    N     C         N                        N                            N            C    N                   ####                C               N  C   N                        # C                      #            ",
-    "################################################################################################                   ####################################################################################################         ################         #############",
-    "################################################################################################                   ####################################################################################################         ################         #############"
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "########################################                                                                                                                                                                                                                                 ",
+    "#                                      #                                                                                                                                                                                                                                 ",
+    "#                                      #                                                                                                                                                                                                                                 ",
+    "#                                      #                                                                                                                                                                                                                                 ",
+    "#                                      #                                                                                                                                                                                                                                 ",
+    "#                                      #                                                                                                                                                                                                                                 ",
+    "#                     ooooo            #                                                                                                                                                                                                                                 ",
+    "#                    N            D    #                                                                                                                                                                                                                                 ",
+    "#                 ######################                                                                             ooo                                                                                                                                                 ",
+    "#                 ######################                                                                                                         o o o o o o o o o o o o o o                         o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o                ",
+    "#                                      #                                                                                                                                                                                                                                 ",
+    "#                                      #                              ooooooooo                                                                                                                                                                                          ",
+    "#                                      #                                         o o o                                                                                                                                                                                   ",
+    "#                                      #                                                                                                                                                                                                                                 ",
+    "#                                      #           o                                                                                 o                      ####                                  o                                                                      ",
+    "###########################  ooo       #                                                                                                                    ####                                                                                                         ",
+    "###########################            #                                                                                                                    ####                                                                                                         ",
+    "#                            ###       #                                                                                                                    ####                                                                                                         ",
+    "#                                  ooo #                       ooooo                                                                                        ####                                                                                                         ",
+    "#                                      #                                                                                                                    ####                                                                                                         ",
+    "#                                 ######                                                           ooo      ooo                                             ####                                                                                                         ",
+    "#                                      #                                                                                                                    ####                                                                #                          #             ",
+    "#  P   N                               #   D    N     C         N                        N                                         C    N                   ####                C               N  C   N                        # C                        #             ",
+    "################################################################################################                   ####################################################################################################         ################           ##############",
+    "################################################################################################                   ####################################################################################################         ################           ##############"
   ],
   bordjes: [
     { x: 7, y: 30, tekst: 'metro Weesperplein' },
@@ -139,7 +147,7 @@ export const oost1 = {
     { x: 136, y: 28, tekst: 'Hortus Botanicus' },
     { x: 150, y: 18.5, tekst: 'Plantage Middenlaan' },
     { x: 218, y: 17, tekst: 'Entrepotdok' },
-    { x: 259, y: 29, tekst: 'naar de Dapperbuurt  >>' },
+    { x: 262, y: 29, tekst: 'naar de Dapperbuurt  >>' },
   ],
   // Gesprekken, in volgorde van de N's in de kaart.
   gesprekken: [
@@ -155,18 +163,13 @@ export const oost1 = {
     [ // 3 net buiten de metro
       { spreker: 'Fietser', portret: 'portret_oost_fietser', tekst: 'Sorry, sorry! Moet door, heb een bezichtiging met 80 andere mensen.' },
     ],
-    [ // 4 bij het tramhokje
+    [ // 4 bij het tramhokje (praat zelf, uitroepteken): waarschuwt kort voor de makelaars (Q)
       { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Welkom in Oost, jongen. Mooi hè? Geniet ervan zolang het nog kan.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Elke week hangt er weer een bordje TE KOOP. En dan komt er nooit meer iemand wonen.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Pas op voor de makelaars!' },
     ],
     [
       { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Zie je die zuil? Buurtorganisatie 1018.' },
       { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Van en voor de buurt: de Plantage, de Weesperbuurt en de eilanden. Ze maken zelfs een eigen buurtblad.' },
-    ],
-    [ // 6 na de gracht, vlak voor de eerste makelaar (praat zelf, uitroepteken)
-      { spreker: 'Bewoner', portret: 'portret_oost_badjas', tekst: 'Pas op! Makelaars!' },
-      { spreker: 'Bewoner', portret: 'portret_oost_badjas', tekst: 'Ze gooien met bordjes. TE KOOP, TE KOOP, en die bordjes komen gewoon terug als een boemerang.' },
-      { spreker: 'Bewoner', portret: 'portret_oost_badjas', tekst: "Sla zo'n bordje terug, dan krijgen ze hun eigen verkooppraatje tegen hun kop." },
     ],
     [
       { spreker: 'Buurman', portret: 'portret_oost_3', tekst: 'Daar achter ligt de Hortus Botanicus. Die tuin is er al sinds 1638!' },

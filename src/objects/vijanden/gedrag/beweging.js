@@ -40,7 +40,8 @@ export const achtervolgen = ({ snelheid = 45, bereik = 160 } = {}) => () => ({
 });
 
 // Afstand houden: wegstappen als de held te dichtbij komt, naderen als hij ver weg is.
-export const afstandHouden = ({ dichtbij = 80, ver = 150, snelheid = 40 } = {}) => () => ({
+// thuis: hoe ver hij van zijn eigen plek mag gaan (zo lopen makelaars niet naar één plek toe).
+export const afstandHouden = ({ dichtbij = 80, ver = 150, snelheid = 40, thuis = 0 } = {}) => () => ({
   bijwerken(v) {
     if (v.verdoofd > 0) return;
     const d = Math.abs(v.held.x - v.x);
@@ -53,6 +54,7 @@ export const afstandHouden = ({ dichtbij = 80, ver = 150, snelheid = 40 } = {}) 
       const oud = v.richting;
       v.richting = Math.sign(vx);
       if ((v.body.blocked.down || v.body.touching.down) && !grondVoor(v)) vx = 0;
+      if (thuis && (v.x - v.thuis.x) * Math.sign(vx) > 0 && Math.abs(v.x - v.thuis.x) > thuis) vx = 0;
       v.richting = oud;
     }
     v.setVelocityX(vx);
@@ -400,7 +402,8 @@ export const winkelwagen = ({ hol = 125, holMs = 3200, rondje = 80 } = {}) => ()
 // Vlak voor de sprong borrelt het water (gemormel). Je kunt hem raken als hij boven is.
 export const snoekSprong = ({ pauze = 2400, kracht = 330, zwaarte = 700, waarschuw = 800 } = {}) => () => ({
   start(v) {
-    v.wacht = 400 + Math.random() * pauze;
+    // Met een fase springen twee snoeken om en om; anders een willekeurig begin.
+    v.wacht = v.soort.fase != null ? 400 + v.soort.fase * pauze : 400 + Math.random() * pauze;
     v.springt = false;
     v.setVisible(false);
     v.body.enable = false;
