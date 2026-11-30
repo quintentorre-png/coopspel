@@ -391,3 +391,45 @@ export const winkelwagen = ({ hol = 125, holMs = 3200, rondje = 80 } = {}) => ()
   // Zolang hij rustig geduwd wordt (of stilstaat) doet hij niks.
   bijAanraking(v) { return !v.opHol; },
 });
+
+// Snoek (Q, Oost): ligt onzichtbaar in het water en springt in een vast ritme recht omhoog.
+// Vlak voor de sprong borrelt het water (gemormel). Je kunt hem raken als hij boven is.
+export const snoekSprong = ({ pauze = 2400, kracht = 330, zwaarte = 700, waarschuw = 800 } = {}) => () => ({
+  start(v) {
+    v.wacht = 400 + Math.random() * pauze;
+    v.springt = false;
+    v.setVisible(false);
+    v.body.enable = false;
+    const sc = v.scene;
+    const water = sc.lvl.hoogte - 32;  // het water ligt op de onderste twee rijen
+    if (sc.textures.exists('vijand_Snoek_gemormel')) {
+      v.gemormel = sc.add.sprite(v.thuis.x, water + 4, 'vijand_Snoek_gemormel').setOrigin(0.5, 1).setDepth(4)
+        .setScale(0.8).setVisible(false);
+      if (sc.anims.exists('vijand_Snoek_gemormel_stil')) v.gemormel.play('vijand_Snoek_gemormel_stil');
+    }
+  },
+  bijwerken(v, dt) {
+    if (!v.springt) {
+      v.wacht -= dt * 1000;
+      if (v.gemormel) v.gemormel.setVisible(v.wacht < waarschuw);
+      if (v.wacht > 0) return;
+      if (v.gemormel) v.gemormel.setVisible(false);
+      v.springt = true;
+      v.richting = v.held.x < v.x ? -1 : 1;
+      v.setVisible(true);
+      v.body.enable = true;
+      v.body.reset(v.thuis.x, v.thuis.y);
+      v.body.setVelocityY(-kracht);
+    }
+    v.body.velocity.y += zwaarte * dt;
+    if (v.body.velocity.y > 0 && v.y >= v.thuis.y) {
+      v.springt = false;
+      v.wacht = pauze;
+      v.body.setVelocity(0, 0);
+      v.body.reset(v.thuis.x, v.thuis.y);
+      v.setVisible(false);
+      v.body.enable = false;
+    }
+  },
+  bijDood(v) { if (v.gemormel) v.gemormel.destroy(); },
+});

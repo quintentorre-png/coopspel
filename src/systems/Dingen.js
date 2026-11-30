@@ -48,12 +48,12 @@ export const DINGEN = {
   woonboot_c: { b: 128, h: 48, vlakken: [[10, 117, 30]] },
   // Roltrap (staat stil): trap = [van x, hoogte, tot x, hoogte], treetjes van 2 pixels. Voorkant: ding_roltrap_voor.
   roltrap: { b: 256, h: 216, randje: false, vlakken: [[0, 56, 16], [192, 254, 128]], trap: [56, 16, 192, 128] },
-  gevel_wit: { b: 128, h: 208, zak: 16, vlakken: [[31, 97, 74], [31, 97, 117], [4, 124, 185]] },          // twee balkons (achter het hek) en het dak
-  gevel_wit_b: { b: 128, h: 208, zak: 16, vlakken: [[31, 97, 74], [31, 97, 117], [4, 124, 185]] },
-  gevel_rood: { b: 128, h: 208, zak: 11, vlakken: [[12, 116, 63], [25, 53, 112], [13, 115, 190]] }, // lijst boven de winkel, dak van de erker, dakterras achter de balustrade
-  gevel_cafe: { b: 128, h: 176, zak: 2, vlakken: [[9, 105, 48], [28, 50, 62], [79, 102, 62], [28, 50, 111], [79, 102, 111], [8, 116, 165]] }, // luifel, vier balkons, dakterras
-  gevel_gracht: { b: 112, h: 224, zak: 6, vlakken: [[9, 50, 35], [11, 44, 84], [9, 36, 177], [76, 104, 177], [46, 66, 216]] }, // stoep (achter het hek), kroonlijst boven de deur, schouders en top van de gevel
-  gevel_flat: { b: 176, h: 192, zak: 1, vlakken: [[1, 175, 40], [1, 175, 70], [1, 175, 100], [1, 175, 131], [1, 175, 162]] }, // galerijen en dak, achter de borstweringen
+  gevel_wit: { b: 128, h: 208, zak: 16, vlakken: [[31, 97, 74], [31, 97, 117], [4, 124, 185]], hekjes: [[30, 98, 85, 75], [30, 98, 127, 118]] },          // twee balkons (achter het hek) en het dak
+  gevel_wit_b: { b: 128, h: 208, zak: 16, vlakken: [[31, 97, 74], [31, 97, 117], [4, 124, 185]], hekjes: [[30, 98, 85, 75], [30, 98, 127, 118]] },
+  gevel_rood: { b: 128, h: 208, zak: 11, vlakken: [[12, 116, 63], [25, 53, 112], [13, 115, 190]], hekjes: [[11, 117, 200, 191]] }, // lijst boven de winkel, dak van de erker, dakterras achter de balustrade
+  gevel_cafe: { b: 128, h: 176, zak: 2, vlakken: [[9, 105, 48], [28, 50, 62], [79, 102, 62], [28, 50, 111], [79, 102, 111], [8, 116, 165]], hekjes: [[26, 52, 72, 63], [77, 104, 72, 63], [26, 52, 120, 112], [77, 104, 120, 112], [6, 118, 176, 166]] }, // luifel, vier balkons, dakterras
+  gevel_gracht: { b: 112, h: 224, zak: 6, vlakken: [[9, 50, 35], [11, 44, 84], [9, 36, 177], [76, 104, 177], [46, 66, 216]], hekjes: [[8, 51, 50, 36]] }, // stoep (achter het hek), kroonlijst boven de deur, schouders en top van de gevel
+  gevel_flat: { b: 176, h: 192, zak: 1, vlakken: [[1, 175, 40], [1, 175, 70], [1, 175, 100], [1, 175, 131], [1, 175, 162]], hekjes: [[0, 176, 48, 41], [0, 176, 78, 71], [0, 176, 108, 101], [0, 176, 140, 132], [0, 176, 177, 163]] }, // galerijen en dak, achter de borstweringen
   pakhuis: { b: 128, h: 224, zak: 12, vlakken: [[45, 80, 45], [45, 80, 95], [45, 80, 142], [4, 124, 208]] }, // laaddeuren in het midden en het dak
   pakhuis_b: { b: 128, h: 224, zak: 12, vlakken: [[48, 83, 45], [48, 83, 95], [48, 83, 142], [4, 124, 208]] },
 };
@@ -62,6 +62,7 @@ export const DINGEN = {
 export function bouwDingen(scene, level, vloerY) {
   const vlakken = scene.physics.add.staticGroup();
   const ladders = [];
+  const hekjes = [];  // balkonhekjes die voor of achter de held komen (zie scene.hekjes)
   // Een stavlak (alleen de bovenkant botst).
   const maakVlak = (x, y, b) => {
     const vlak = scene.add.zone(x + b / 2, y + 4, b, 8);
@@ -81,7 +82,18 @@ export function bouwDingen(scene, level, vloerY) {
     if (sleutel) {
       scene.add.image(links, onder, sleutel).setOrigin(0, 1).setDepth(d.voor ? 25 : -2);
       // Een voorkant (bijv. de leuning van de roltrap) komt vóór de held: dan loop je er echt in.
-      if (scene.textures.exists(`${sleutel}_voor`)) scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(26);
+      // Hekjes van balkons (soort.hekjes = [x0, x1, hoogte boven, hoogte onder]): alleen het hek van het balkon
+      // waar je op staat (of boven bent) komt vóór je; hekjes van balkons boven je blijven achter je (Q).
+      if (scene.textures.exists(`${sleutel}_voor`)) {
+        if (soort.hekjes) {
+          const h = scene.textures.get(`${sleutel}_voor`).getSourceImage().height;
+          soort.hekjes.forEach(([x0, x1, boven, onderkant]) => {
+            const beeld = scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(-1.5)
+              .setCrop(x0, h - boven, x1 - x0, boven - onderkant);
+            hekjes.push({ beeld, vloerY: onder - (onderkant - 1) });
+          });
+        } else scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(26);
+      }
     } else {
       // Grijs: een kader in de maat van het plaatje, en de vlakken iets lichter.
       scene.add.rectangle(links, onder, soort.b, soort.h, 0x4a4a4a, 0.6).setOrigin(0, 1).setDepth(-2);
@@ -127,5 +139,6 @@ export function bouwDingen(scene, level, vloerY) {
     ladders.push({ x, top, bottom });
   });
   scene.ladders = ladders;
+  scene.hekjes = hekjes;
   return vlakken;
 }
