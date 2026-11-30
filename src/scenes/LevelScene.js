@@ -21,8 +21,9 @@ export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
 
   init(data) { this.levelNaam = (data && data.level) || this.levelNaam || 'nieuwwest';
-    // Via de kaart gekomen? Dan ga je na het level terug naar de kaart.
-    if (data && data.level) this.vanKaart = !!data.vanKaart;
+    // Via de kaart gekomen? Dan ga je na het level terug naar de kaart. vanKaart is dan de plek
+    // op de kaart (bijv. 'wonen'), ook als je inmiddels in een volgend deel zit (oost2, oost3...).
+    if (data && data.level) this.vanKaart = data.vanKaart ? (typeof data.vanKaart === 'string' ? data.vanKaart : this.levelNaam) : null;
     if (!LEVELS[this.levelNaam]) this.levelNaam = 'nieuwwest'; }
 
   create() {
@@ -139,19 +140,19 @@ export class LevelScene extends Phaser.Scene {
     if (this.uitgangOpen && held.body.right >= this.lvl.breedte - 2) {
       // Loopt het level door in een volgend deel (Oost 1 > Oost 2): meteen verder, met een korte overgang.
       const volgende = this.levelData.volgende;
-      if (volgende && LEVELS[volgende] && (LEVELS[volgende].art || null) === (this.levelData.art || null) && !this.vanKaart) {
+      if (volgende && LEVELS[volgende] && (LEVELS[volgende].art || null) === (this.levelData.art || null)) {
         this.doorDeur = true;
         this.physics.pause();
         this.cameras.main.fadeOut(300, 0, 0, 0);
-        this.cameras.main.once('camerafadeoutcomplete', () => { this.scene.stop('hud'); this.scene.restart({ level: volgende }); });
+        this.cameras.main.once('camerafadeoutcomplete', () => { this.scene.stop('hud'); this.scene.restart({ level: volgende, vanKaart: this.vanKaart }); });
         return;
       }
-      if (volgende && LEVELS[volgende] && !this.vanKaart) {
+      if (volgende && LEVELS[volgende]) {
         // Ander deel met eigen plaatjes: de pagina opnieuw laden met dat deel.
         this.doorDeur = true;
         this.physics.pause();
         this.cameras.main.fadeOut(300, 0, 0, 0);
-        this.cameras.main.once('camerafadeoutcomplete', () => { location.search = `?level=${volgende}`; });
+        this.cameras.main.once('camerafadeoutcomplete', () => { location.search = this.linkNaar(volgende); });
         return;
       }
       this.levelKlaar(this.levelData.klaarTekst || 'Nieuw-West gehaald!');
@@ -489,11 +490,11 @@ export class LevelScene extends Phaser.Scene {
     // Een deur naar een volgend level (bijv. naar binnen bij De Nieuwe Meent). Bestaat dat level nog niet: level gehaald.
     if (deur.naarLevel) {
       deur.pijl.setVisible(false);
-      if (LEVELS[deur.naarLevel] && !this.vanKaart) {
+      if (LEVELS[deur.naarLevel]) {
         this.doorDeur = true;
         this.physics.pause();
         cam.fadeOut(300, 0, 0, 0);
-        cam.once('camerafadeoutcomplete', () => { location.search = `?level=${deur.naarLevel}`; });
+        cam.once('camerafadeoutcomplete', () => { location.search = this.linkNaar(deur.naarLevel); });
       } else this.levelKlaar(this.levelData.klaarTekst || 'Gehaald!');
       return;
     }
@@ -530,11 +531,19 @@ export class LevelScene extends Phaser.Scene {
     this.hud.toonKlaar(this.munten, titel);
   }
 
+  // Link naar een volgend deel. Kwam je via de kaart (het hele spel), dan onthoudt de link dat,
+  // zodat je na het laatste deel weer op de kaart uitkomt.
+  linkNaar(level) {
+    const grijs = new URLSearchParams(location.search).has('grijs') ? '&grijs' : '';
+    return `?level=${level}${this.vanKaart ? `&wereld=${this.vanKaart}` : ''}${grijs}`;
+  }
+
   herstart() {
     this.scene.stop('hud');
     if (this.klaar && this.vanKaart) {
+      markeerGehaald(this.vanKaart);
       markeerGehaald(this.levelNaam);
-      this.scene.start('kaart', { vorige: this.levelNaam });
+      this.scene.start('kaart', { vorige: this.vanKaart });
       return;
     }
     this.scene.restart();

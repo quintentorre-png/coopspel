@@ -158,7 +158,8 @@ export class BootScene extends Phaser.Scene {
     // ?level=naam&reis komt van de kaart (als een level andere art nodig had): eerst de reis.
     const zoek = new URLSearchParams(location.search);
     if (zoek.has('reis')) this.scene.start('reis', { level: this.keuze.naam });
-    else if (zoek.has('menu')) this.scene.start('titel');
+    else if (zoek.get('wereld')) this.scene.start('level', { level: this.keuze.naam, vanKaart: zoek.get('wereld') });
+    else if (zoek.has('menu') || zoek.has('spel')) this.scene.start('titel');
     else if (zoek.has('kaart')) this.scene.start('kaart');
     else this.scene.start('level', { level: this.keuze.naam });
   }

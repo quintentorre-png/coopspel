@@ -180,7 +180,7 @@ export class KaartScene extends Phaser.Scene {
     const nodig = new URLSearchParams(location.search).has('grijs') ? null : (LEVELS[p.level].art || null);
     if (nodig !== geladen) {
       const zoek = new URLSearchParams(location.search);
-      ['test', 'kaart', 'art', 'menu'].forEach((s) => zoek.delete(s));
+      ['test', 'kaart', 'art', 'menu', 'spel', 'wereld'].forEach((s) => zoek.delete(s));
       zoek.set('level', p.level); zoek.set('reis', '');
       location.search = zoek.toString().replace('reis=', 'reis');
       return;

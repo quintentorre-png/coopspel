@@ -57,7 +57,7 @@ export class ReisScene extends Phaser.Scene {
     if (this.weg) return;
     this.weg = true;
     this.cameras.main.fadeOut(500, 0, 0, 0);
-    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('level', { level: this.levelNaam, vanKaart: true }));
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('level', { level: this.levelNaam, vanKaart: this.levelNaam }));
   }
 
   update(tijd, deltaMs) {
