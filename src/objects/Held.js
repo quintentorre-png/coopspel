@@ -7,7 +7,7 @@ import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', bukslaan: 'bukken', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
+  landen: 'stil', bukken: 'stil', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -87,6 +87,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const grond = this.opGrond;
     this.coyote = grond ? HELD.COYOTE_MS : Math.max(0, this.coyote - ms);
     this.dashVast = b.vast('dash');
+    this.omhoogVast = b.vast('omhoog');
     this.buffer = b.net('spring') ? HELD.BUFFER_MS : Math.max(0, this.buffer - ms);
     this.slagTijd = Math.max(0, this.slagTijd - ms);
     this.slagPauze = Math.max(0, this.slagPauze - ms);
@@ -108,7 +109,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.valtNeer && grond && this.terugslag <= 0) {
       this.valtNeer = false;
       this.neerTijd = HELD.NEER_MS;
-      this.onkwetsbaar = Math.max(this.onkwetsbaar, HELD.NEER_MS + 700);
+      this.onkwetsbaar = Math.max(this.onkwetsbaar, (HELD.NEER_MS + 700) * 1.5); // 1,5 x zo lang (Q)
     }
     if (this.neerTijd > 0) {
       this.neerTijd -= ms;
@@ -318,9 +319,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.dashTijd > 0) return 'dash';
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
-      && /^heldz_(slaan|bukslaan|dashslag|slag\d)$/.test(this.anims.currentAnim.key) && this.slagPauze > 0)) {
+      && /^heldz_(slaan|bukslaan|omhoogslaan|dashslag|slag\d)$/.test(this.anims.currentAnim.key) && this.slagPauze > 0)) {
       if (this.anims.currentAnim.key === 'heldz_dashslag') return 'dashslag'; // de stoot laten uitspelen
       if (this.bukSlag && this.bukt) return 'bukslaan';
+      if (this.omhoogSlag) return 'omhoogslaan';
       return this.comboStap ? `slag${this.comboStap}` : 'slaan';
     }
     if (this.knuffelt) return 'knuffelen';
@@ -333,6 +335,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       return this.body.velocity.y < 0 ? 'springen' : 'vallen';
     }
     if (Math.abs(this.body.velocity.x) > 10) return this.rent ? 'rennen' : 'lopen';
+    if (this.omhoogVast) return 'omhoogkijken';
     return 'stil';
   }
 
@@ -495,6 +498,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.slagKracht = 1;
     this.bukSlag = !!this.bukt;
     this.comboStap = 0;
+    this.omhoogSlag = false;
     this.herstartSlag = true;
     // Net gedasht of aan het rennen: een dash-aanval (verder, harder, je schiet door).
     if (this.magDashSlag()) {
@@ -502,6 +506,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       this.slagTijd = HELD.DASHSLAG_MS;
       this.slagPauze = HELD.DASHSLAG_MS + 120;
       this.slagKracht = HELD.DASHSLAG_KRACHT;
+    } else if (this.omhoogVast && !this.bukSlag) {
+      // Pijl omhoog + slaan: een slag recht omhoog (Q, 30-11).
+      this.omhoogSlag = true;
     } else if (!this.bukSlag) {
       // Drieslag (Q, 30-11): snel achter elkaar slaan = slag 1, 2 en een grote derde.
       const stap = this.comboTijd > 0 && this.vorigeStap < 3 ? this.vorigeStap + 1 : 1;
@@ -552,7 +559,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   duwOm(vanX, kracht = 170) {
     if (this.onkwetsbaar > 0 || this.neerTijd > 0) return false;
     this.omver(vanX, kracht, -150);
-    this.onkwetsbaar = 400;
+    this.onkwetsbaar = 600;
     return true;
   }
 
@@ -572,7 +579,14 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   werkVlakkenBij() {
     const body = this.body;
-    if (this.slaat) {
+    if (this.slaat && this.omhoogSlag) {
+      // Omhoog slaan: het raakvlak boven je hoofd.
+      this.slagVlak.setSize(34, 40);
+      this.slagVlak.setPosition(body.center.x - 17, body.top - 36);
+      this.slagBeeld.setPosition(this.slagVlak.centerX, this.slagVlak.centerY)
+        .setAngle(-90).setScale(1.5, 1.5).setFlipX(false).setFlipY(this.kijkt < 0)
+        .setVisible(!(this.zwaard && this.scene.anims.exists('heldz_omhoogslaan')));
+    } else if (this.slaat) {
       const groot = this.dashSlagTijd > 0 || this.comboStap === 3;
       this.slagVlak.width = groot ? 56 : 42; // de dash-aanval en de derde slag reiken verder
       this.slagVlak.height = this.comboStap === 3 ? 34 : 24;
