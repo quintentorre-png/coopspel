@@ -116,7 +116,7 @@ export function startVerdrinken(scene, naAfloop) {
       held.body.reset(plek.x, plek.y);
       scene.zetKamer(plek.x);
       held.levens -= 1;
-      held.onkwetsbaar = 1500;
+      held.onkwetsbaar = 2250; // 1,5 x zo lang (Q)
       held.setAlpha(1);
       scene.verdrinkt = false;
       scene.hud.werkBij();

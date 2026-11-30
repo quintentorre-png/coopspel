@@ -109,7 +109,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.valtNeer && grond && this.terugslag <= 0) {
       this.valtNeer = false;
       this.neerTijd = HELD.NEER_MS;
-      this.onkwetsbaar = Math.max(this.onkwetsbaar, HELD.NEER_MS + 700);
+      this.onkwetsbaar = Math.max(this.onkwetsbaar, (HELD.NEER_MS + 700) * 1.5); // 1,5 x zo lang (Q)
     }
     if (this.neerTijd > 0) {
       this.neerTijd -= ms;
@@ -537,7 +537,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   duwOm(vanX, kracht = 170) {
     if (this.onkwetsbaar > 0 || this.neerTijd > 0) return false;
     this.omver(vanX, kracht, -150);
-    this.onkwetsbaar = 400;
+    this.onkwetsbaar = 600;
     return true;
   }
 

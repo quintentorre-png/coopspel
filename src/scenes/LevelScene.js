@@ -485,7 +485,7 @@ export class LevelScene extends Phaser.Scene {
     this.held.setPosition(this.checkpoint.x, this.checkpoint.y);
     this.held.setVelocity(0, 0);
     this.zetKamer(this.checkpoint.x);
-    this.held.onkwetsbaar = 1000;
+    this.held.onkwetsbaar = HELD.ONKWETSBAAR_MS;
     this.hud.werkBij();
   }
 

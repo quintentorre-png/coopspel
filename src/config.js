@@ -54,7 +54,7 @@ export const HELD = {
   DASHSLAG_SNELHEID: 330,
   LEVENS: 6,
   NEER_MS: 750,     // zo lang lig je op de grond na een klap
-  ONKWETSBAAR_MS: 1000,
+  ONKWETSBAAR_MS: 1500, // na schade (Q 30-11: 1,5 x zo lang als eerst)
 };
 
 // Wereld. Een object (geen losse getallen), zodat de testomgeving het live kan aanpassen.
