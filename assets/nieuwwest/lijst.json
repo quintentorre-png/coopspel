@@ -682,6 +682,24 @@
       "b": 96,
       "h": 64,
       "schaal": 0.9
+    },
+    "heldz_omhoogslaan": {
+      "bestand": "held/heldz_omhoogslaan.png",
+      "b": 96,
+      "h": 96,
+      "schaal": 0.9
+    },
+    "held_omhoogkijken": {
+      "bestand": "held/held_omhoogkijken.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "heldz_omhoogkijken": {
+      "bestand": "held/heldz_omhoogkijken.png",
+      "b": 96,
+      "h": 64,
+      "schaal": 0.9
     }
   },
   "anims": {
@@ -1826,6 +1844,33 @@
         7
       ],
       "fps": 15,
+      "herhaal": true
+    },
+    "heldz_omhoogslaan": {
+      "strook": "heldz_omhoogslaan",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 18,
+      "herhaal": false
+    },
+    "held_omhoogkijken": {
+      "strook": "held_omhoogkijken",
+      "frames": [
+        0,
+        1
+      ],
+      "fps": 2,
+      "herhaal": true
+    },
+    "heldz_omhoogkijken": {
+      "strook": "heldz_omhoogkijken",
+      "frames": [
+        0,
+        1
+      ],
+      "fps": 2,
       "herhaal": true
     }
   },
