@@ -1,10 +1,10 @@
 // Zuidoost, deel 3: Reigersbos, het Gaasperpark en de Gaasperplas (Q 30-11). Zonsondergang.
 // Gemaakt met project-map art/zuidoost3/stijlgids/level.py (pas dat script aan en draai het opnieuw).
-//   0-30     Reigersbosmarkt: kramen, posters voor samen eten en de buurtmoestuin.
-//   30-100   Winkelcentrum Reigersbos en de woonerven: rijtjeshuizen met zonnepanelen, een buurtmoestuin met kasje.
+//   0-29     Metro Reigersbos en het winkelcentrum (galerij, glazen trappenhuizen, dak), naar foto's (ronde 2).
+//   30-100   De Reigersbosmarkt en de woonerven: rijtjeshuizen met zonnepanelen, een buurtmoestuin met kasje.
 //   104-206  Gaasperpark en de Gaasperplas: een strandje, dan water. Over de steigers en de uitkijktoren van de strandwacht.
 //            Snoekbaarzen springen tussen de steigers, visdieven duiken, rivierkreeften kruipen op de oevers.
-//   206-261  Holendrecht: De Groene Hub. Fossiel & Co heeft hem in handen. Door de voordeur naar binnen (deel 4).
+//   206-261  Holendrecht: station Holendrecht (hoog perron), De Groene Hub. Fossiel & Co heeft hem in handen. Door de voordeur naar binnen (deel 4).
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt, D deur.
 import { ZUIDOOST3_DINGEN } from './zuidoost3_dingen.js';
@@ -37,20 +37,22 @@ export const zuidoost3 = {
     { soort: 'park', vanX: 198, totX: 206, vanY: 34 },
   ],
   dingen: [
-    { soort: 'fruit', x: 6 },
-    { soort: 'zuil', poster: 'samenEten', x: 14 },
-    { soort: 'fruit_b', x: 20 },
-    { soort: 'zuil', poster: 'moestuin', x: 26 },
-    { soort: 'winkelcentrum_rb', x: 37.5 },
+    { soort: 'reigersbos', x: 13.8 },
+    { soort: 'fruit', x: 32 },
+    { soort: 'zuil', poster: 'samenEten', x: 37 },
+    { soort: 'fruit_b', x: 41 },
+    { soort: 'zuil', poster: 'moestuin', x: 45 },
+    { soort: 'tjasker', x: 104 },
     { soort: 'rijtjes', x: 52 },
     { soort: 'rijtjes_b', x: 64.5 },
     { soort: 'moestuin', x: 76 },
     { soort: 'rijtjes', x: 87 },
     { soort: 'zuil', poster: 'energiecafe', x: 95 },
     { soort: 'uitkijktoren', x: 146 },
-    { soort: 'zuil', poster: 'zon', x: 212 },
-    { soort: 'zuil', poster: 'groenehub', x: 222 },
+    { soort: 'zuil', poster: 'zon', x: 209 },
+    { soort: 'holendrecht', x: 227 },
     { soort: 'groenehub', x: 248 },
+    { soort: 'zuil', poster: 'groenehub', x: 258 },
     { soort: 'steiger_6_10', x: 125 },
     { soort: 'steiger_5_40', x: 133 },
     { soort: 'steiger_9_10', x: 142.5 },
@@ -108,23 +110,23 @@ export const zuidoost3 = {
     "                                                                                                                                                                                                                                                                      ",
     "                                                                                                                                                                                                                                                                      ",
     "                                                                                                                                                                                                                                                                      ",
-    "                                                                                                                                                                                                                                                                      ",
+    "      o   o   o   o   o   o                                                                                                                                                                                                                                           ",
     "                                                                                                                                                                                                                                                                      ",
     "                                                                                                                                                  oo                                                                                                                  ",
     "                                                  o  o  o     o  o  o                                                                                                                                                                                                 ",
     "                                                                                                                                                                                                                                                                      ",
-    "                               o  o  o  o  o                                                                                                                                                                                                                          ",
-    "                                                                        o o o                                                                                                                                                                                         ",
+    "          o   o   o                                                                                                                                                                                                                                                   ",
+    "                                                                        o o o                                                                                                                                           o   o   o   o   o   o                         ",
     "                                                                                                                                                                                                                                                                      ",
     "                                                                                                                                                                                o  o  o  o                                                                            ",
-    "                                                                                                                            o o o                                                                                   o   o   o   o                                     ",
+    "                                                                                                                            o o o                                                                                                                                     ",
     "                                                                                                                                                                                                                                                                      ",
-    "   P      N                                   C                              N                        C           N                                                                                         C                           C       N       D             ",
+    "   P                              N           C                              N                        C           N                                                                                         C                           C       N       D             ",
     "########################################################################################################################                                                                              ################################################################",
     "########################################################################################################################                                                                              ################################################################"
   ],
   bordjes: [
-    { x: 2, y: 29, tekst: 'Reigersbosmarkt' },
+    { x: 30, y: 29, tekst: 'Reigersbosmarkt' },
     { x: 46, y: 29, tekst: 'Reigersbos' },
     { x: 104, y: 29, tekst: 'Gaasperplas' },
     { x: 206, y: 29, tekst: 'Holendrecht' },
