@@ -5,7 +5,7 @@
 // gedrag (lijst bouwstenen).
 import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
-  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel } from './gedrag/beweging.js';
+  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik } from './gedrag/beweging.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -109,10 +109,11 @@ const LIJST = [
   { naam: 'Baars', level: 'Oost', b: 34, h: 20, kleur: 0x4e8a43, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, vast: true, vervanger: 'vijand_Snoek',
     gedrag: [snoekSprong({ pauze: 2600, kracht: 360, zwaarte: 650 })] },
-  // Aalscholver: zit op een meerpaal zijn vleugels te drogen, vliegt op als je dichtbij en in beeld bent, en duikt.
+  // Aalscholver: zit op een meerpaal zijn vleugels te drogen, vliegt op als je dichtbij en in beeld bent.
+  // Dan mikt hij, duikt schuin recht op je af en blijft even met zijn snavel in de grond steken (Q 30-11).
   { naam: 'Aalscholver', level: 'Oost', b: 28, h: 14, kleur: 0x2e2639, levens: 1, knuffel: 'ko', koOnderaan: true,
     zwaartekracht: false, botst: false, vervanger: 'vijand_Meeuw',
-    gedrag: [opvliegen({ paal: 'aalscholver_paal', dichtbij: 130, hoogte: 70 })] },
+    gedrag: [opvliegen({ paal: 'aalscholver_paal', dichtbij: 130, hoogte: 70, aanval: steekDuik })] },
   // Huizenbubbel (Q: veel in dit verticale level): zweeft naar je toe, groeit, knalt vanzelf als je hem niet doorprikt.
   { naam: 'Huizenbubbel', level: 'Oost', b: 30, h: 30, kleur: 0x7fb4d9, vorm: 'rond', levens: 1, knuffel: false, koOnderaan: true,
     zwaartekracht: false, botst: false, pogoBaar: true, gedrag: [bubbel()] },

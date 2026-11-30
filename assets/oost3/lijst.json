@@ -364,7 +364,7 @@
  },
  "decor": [
   {
-   "x": 191.5,
+   "x": 171.5,
    "y": 23,
    "linksboven": true,
    "diepte": -1,
@@ -373,7 +373,7 @@
   },
   {
    "bestand": "dingen/containermuur.png",
-   "x": 199,
+   "x": 179,
    "y": 24,
    "linksboven": true,
    "diepte": 1
@@ -381,8 +381,8 @@
  ],
  "onzichtbaar": [
   {
-   "vanX": 199,
-   "totX": 201,
+   "vanX": 179,
+   "totX": 181,
    "vanY": 24,
    "totY": 33,
    "_waarom": "containermuur-plaatje staat ervoor"
