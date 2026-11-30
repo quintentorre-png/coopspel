@@ -35,7 +35,7 @@ export const oost1 = {
   dingen: [
     { soort: 'roltrap', x: 9.5, y: 27 },
     // Weesperplein
-    { soort: 'lantaarn', x: 44 },
+    { soort: 'lantaarn', x: 51 },
     { soort: 'zuil', poster: 'cwb', x: 58 },
     { soort: 'tramhokje', x: 65 },
     { soort: 'gevel_flat', x: 74 },
@@ -43,8 +43,8 @@ export const oost1 = {
     { soort: 'zuil', poster: '1018', x: 91 },
     { soort: 'lantaarn', x: 94 },
     // Nieuwe Herengracht
-    { soort: 'woonboot_a', x: 100, y: 35.5 },
-    { soort: 'woonboot_b', x: 109, y: 35.5 },
+    { soort: 'woonboot_a', x: 100, y: 34.5 },
+    { soort: 'woonboot_b', x: 109, y: 34.5 },
     { soort: 'gevel_gracht', x: 118 },
     { soort: 'gevel_rood', x: 125.5 },
     // Hortus
@@ -69,7 +69,7 @@ export const oost1 = {
     { x: 20, vloer: 26 },        // metro, tussenverdieping
     { x: 63, vloer: 34 },        // Weesperplein
     { x: 74, vloer: 23.875 },    // dak van de galerijflat
-    { x: 109, vloer: 33.7 },     // woonboot
+    { x: 109, vloer: 32.7 },     // woonboot
     { x: 154, vloer: 22.44 },    // dak op de Plantage Middenlaan
     { x: 189, vloer: 34 },       // bij Artis
     { x: 231, vloer: 21.6 },     // dak van een pakhuis
@@ -101,23 +101,22 @@ export const oost1 = {
     "#                                      #                              ooooooooo                                                                                                                                                                                       ",
     "#                                      #                                         o o o                                                                                                                                                                                ",
     "#                                      #                                                                                                                                                                                                                              ",
-    "#                                      #    o                                                                                        o                      ####                                  o                            #                        #             ",
+    "#                                      #           o                                                                                 o                      ####                                  o                            #                        #             ",
     "###########################  ooo       #                                                                                                                    ####                                                               #                        #             ",
     "###########################            #                                                                                                                    ####                                                               #                        #             ",
     "#                            ###       #                                                                                                                    ####                                                               #                        #             ",
     "#                                  ooo #                       ooooo                                                                                        ####                                                               #                        #             ",
     "#                                      #                                                                                                                    ####                                                               #                        #             ",
-    "#                                 ######                                                                                                                    ####                                                               #                        #             ",
-    "#                                      #                                                           ooo      ooo                                             ####                                                               #                        #             ",
-    "#  P       N                           #           D  C      N                                                                     C    N                   ####                C               N  C   N                       #  C                     #             ",
+    "#                                 ######                                                           ooo      ooo                                             ####                                                               #                        #             ",
+    "#                                      #                                                                                                                    ####                                                               #                        #             ",
+    "#  P       N                           #    D         C      N                                                                     C    N                   ####                C               N  C   N                       #  C                     #             ",
     "################################################################################################                   ####################################################################################################         ################         #############",
     "################################################################################################                   ####################################################################################################         ################         #############"
   ],
   bordjes: [
     { x: 7, y: 30, tekst: 'metro Weesperplein' },
     { x: 30, y: 25, tekst: 'naar boven!' },
-    { x: 34, y: 15.5, tekst: 'uitgang' },
-    { x: 58, y: 29, tekst: 'Weesperplein' },
+    { x: 56, y: 29, tekst: 'Weesperplein' },
     { x: 105, y: 28, tekst: 'Nieuwe Herengracht' },
     { x: 136, y: 28, tekst: 'Hortus Botanicus' },
     { x: 150, y: 18.5, tekst: 'Plantage Middenlaan' },
