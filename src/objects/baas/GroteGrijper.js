@@ -517,7 +517,11 @@ export class GroteGrijper {
     if (sleutel) {
       const p = s.add.sprite(this.links + 20, this.vloer, sleutel).setOrigin(0.5, 1).setScale(0.9).setDepth(2).setFlipX(true);
       if (s.anims.exists(`${sleutel}_stil`)) p.play(`${sleutel}_stil`);
-      s.tweens.add({ targets: p, x: s.held.x - 26, duration: 1300, onComplete: () => this.bedankt() });
+      s.tweens.add({ targets: p, x: s.held.x - 26, duration: 1300, onComplete: () => {
+        // Hij zwaait even naar je, dan praat hij.
+        if (s.anims.exists('nd_menno_zwaaien')) { p.play('nd_menno_zwaaien'); s.time.delayedCall(1100, () => p.play(`${sleutel}_stil`)); }
+        s.time.delayedCall(700, () => this.bedankt());
+      } });
     } else this.bedankt();
   }
 
