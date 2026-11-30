@@ -1,0 +1,141 @@
+// Zuidoost, deel 3: Reigersbos, het Gaasperpark en de Gaasperplas (Q 30-11). Zonsondergang.
+// Gemaakt met project-map art/zuidoost3/stijlgids/level.py (pas dat script aan en draai het opnieuw).
+//   0-30     Reigersbosmarkt: kramen, posters voor samen eten en de buurtmoestuin.
+//   30-100   Winkelcentrum Reigersbos en de woonerven: rijtjeshuizen met zonnepanelen, een buurtmoestuin met kasje.
+//   104-206  Gaasperpark en de Gaasperplas: een strandje, dan water. Over de steigers en de uitkijktoren van de strandwacht.
+//            Snoekbaarzen springen tussen de steigers, visdieven duiken, rivierkreeften kruipen op de oevers.
+//   206-261  Holendrecht: De Groene Hub. Fossiel & Co heeft hem in handen. Door de voordeur naar binnen (deel 4).
+//
+// Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt, D deur.
+import { ZUIDOOST3_DINGEN } from './zuidoost3_dingen.js';
+
+export const zuidoost3 = {
+  naam: 'Zuidoost 3: Gaasperplas',
+  art: 'zuidoost3', // plaatjes in assets/zuidoost3/ (erft van zuidoost2 -> zuidoost1 -> oost1 -> Nieuw-West)
+  vaardigheden: { zwaard: true },
+  klaarTekst: 'De Groene Hub bereikt!',
+  // Het level eindigt bij de voordeur van De Groene Hub: omhoog = naar binnen, naar deel 4.
+  deurNaarLevel: { 0: 'zuidoost4' },
+  deurBreedte: { 0: [3944, 4008] },
+  randjes: true,
+  eigenDingen: ZUIDOOST3_DINGEN,
+  kamers: [{ naam: 'straat', vanX: 0, totX: 261 }],
+  tegelsoorten: [
+    { soort: 'park', vanX: 106, totX: 119, vanY: 34 },
+    { soort: 'park', vanX: 198, totX: 206, vanY: 34 },
+  ],
+  dingen: [
+    { soort: 'fruit', x: 6 },
+    { soort: 'zuil', poster: 'samenEten', x: 14 },
+    { soort: 'fruit_b', x: 20 },
+    { soort: 'zuil', poster: 'moestuin', x: 26 },
+    { soort: 'winkelcentrum_rb', x: 37.5 },
+    { soort: 'rijtjes', x: 52 },
+    { soort: 'rijtjes_b', x: 64.5 },
+    { soort: 'moestuin', x: 76 },
+    { soort: 'rijtjes', x: 87 },
+    { soort: 'zuil', poster: 'energiecafe', x: 95 },
+    { soort: 'uitkijktoren', x: 146 },
+    { soort: 'zuil', poster: 'zon', x: 212 },
+    { soort: 'zuil', poster: 'groenehub', x: 222 },
+    { soort: 'groenehub', x: 248 },
+    { soort: 'steiger_6_10', x: 125 },
+    { soort: 'steiger_5_40', x: 133 },
+    { soort: 'steiger_9_10', x: 142.5 },
+    { soort: 'steiger_8_64', x: 153 },
+    { soort: 'steiger_6_10', x: 166 },
+    { soort: 'steiger_5_36', x: 174.5 },
+    { soort: 'steiger_6_10', x: 183 },
+    { soort: 'steiger_5_28', x: 191 },
+  ],
+  ladders: [],
+  vijanden: [
+    // Reigersbos: olievaten van Fossiel & Co tussen de buren.
+    { naam: 'Poortganger', x: 8, vloer: 34 }, { naam: 'Poortganger', x: 18, vloer: 34 }, { naam: 'Poortganger', x: 30, vloer: 34 },
+    { naam: 'Poortganger', x: 58, vloer: 34 }, { naam: 'Poortganger', x: 82, vloer: 34 },
+    { naam: 'Olievat', x: 34, vloer: 34 }, { naam: 'Olievat', x: 60, vloer: 34 }, { naam: 'Olievat', x: 92, vloer: 34 },
+    // Gaasperplas
+    { naam: 'Rivierkreeft', x: 110, vloer: 34 }, { naam: 'Rivierkreeft', x: 116, vloer: 34 },
+    { naam: 'Rivierkreeft', x: 125, vloer: 33.375 }, { naam: 'Rivierkreeft', x: 141, vloer: 33.375 }, { naam: 'Rivierkreeft', x: 166, vloer: 33.375 },
+    { naam: 'Rivierkreeft', x: 183, vloer: 33.375 },
+    { naam: 'Rivierkreeft', x: 202, vloer: 34 },
+    { naam: 'Snoekbaars', x: 129.5, vloer: 35.5, fase: 0 }, { naam: 'Snoekbaars', x: 137, vloer: 35.5, fase: 0.5 },
+    { naam: 'Snoekbaars', x: 151, vloer: 35.5, fase: 0.25 }, { naam: 'Snoekbaars', x: 161, vloer: 35.5, fase: 0.75 },
+    { naam: 'Snoekbaars', x: 178.5, vloer: 35.5, fase: 0 }, { naam: 'Snoekbaars', x: 195, vloer: 35.5, fase: 0.5 },
+    { naam: 'Visdief', x: 138, vloer: 34 }, { naam: 'Visdief', x: 165, vloer: 34 }, { naam: 'Visdief', x: 186, vloer: 34 },
+    // Holendrecht: Fossiel & Co houdt De Groene Hub bezet.
+    { naam: 'Olievat', x: 214, vloer: 34 }, { naam: 'Olievat', x: 226, vloer: 34 }, { naam: 'Olievat', x: 236, vloer: 34 },
+    { naam: 'Olievat', x: 244, vloer: 34 },
+  ],
+  vanzelfPraten: [3],
+  uitroep: [3],
+  praters: ['zo_markt3', 'zo_tuinier', 'zo_steward', 'zo_bewoonster'],
+  knuffelZinnen: {
+    Poortganger: ['Ach, lief van je!', 'Kom je vrijdag mee-eten?', 'Mooie avond, hè?', 'Welkom in Reigersbos!'],
+  },
+  kaart: [
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                  oo                                                                                                                  ",
+    "                                                  o  o  o     o  o  o                                                                                                                                                                                                 ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                               o  o  o  o  o                                                                                                                                                                                                                          ",
+    "                                                                        o o o                                                                                                                                                                                         ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                o  o  o  o                                                                            ",
+    "                                                                                                                            o o o                                                                                   o   o   o   o                                     ",
+    "                                                                                                                                                                                                                                                                      ",
+    "   P      N                                   C                              N                        C           N                                                                                         C                           C       N       D             ",
+    "########################################################################################################################                                                                              ################################################################",
+    "########################################################################################################################                                                                              ################################################################"
+  ],
+  bordjes: [
+    { x: 2, y: 29, tekst: 'Reigersbosmarkt' },
+    { x: 46, y: 29, tekst: 'Reigersbos' },
+    { x: 104, y: 29, tekst: 'Gaasperplas' },
+    { x: 206, y: 29, tekst: 'Holendrecht' },
+    { x: 238, y: 29, tekst: 'De Groene Hub' },
+  ],
+  gesprekken: [
+    [ // 1 marktkoopman
+      { spreker: 'Marktkoopman', portret: 'portret_zo_markt3', tekst: 'Goedenavond! Laatste kans voor verse groente. Wat over blijft, gaat vrijdag naar de buurtmaaltijd.' },
+      { spreker: 'Marktkoopman', portret: 'portret_zo_markt3', tekst: 'Iedereen kookt mee, iedereen eet mee. Zo doen we dat in Reigersbos.' },
+    ],
+    [ // 2 tuinier
+      { spreker: 'Tuinier', portret: 'portret_zo_tuinier', tekst: 'Dit is onze buurtmoestuin. De regenton vangt water op, de kas houdt de tomaten warm.' },
+      { spreker: 'Tuinier', portret: 'portret_zo_tuinier', tekst: 'En op alle daken liggen zonnepanelen van de energiecoöp. Zo houden we de rekening laag.' },
+    ],
+    [ // 3 strandwacht (praat zelf, uitroepteken)
+      { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Ho! Zwemmen is er nu niet bij, de plas is te diep en te koud. Neem de steigers.' },
+      { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Er zitten rivierkreeften. Van voren knippen ze je, spring er bovenop. En kijk uit voor de snoekbaarzen tussen de steigers.' },
+      { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Visdieven duiken pijlsnel omlaag. Te ver? Klim op mijn uitkijktoren, daar kom je verder.' },
+    ],
+    [ // 4 buurtbewoonster bij De Groene Hub
+      { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Je bent er! Dit is De Groene Hub, het hart van alle energiecoöperaties in Zuidoost.' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Maar Fossiel & Co heeft hem ingepikt. Kijk al die olievaten. En binnen zit iets... iets groots en zwarts.' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Ga naar binnen, door de voordeur. Wij staan achter je!' },
+    ],
+  ],
+};
