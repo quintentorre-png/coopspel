@@ -1,4 +1,4 @@
-// Titelscherm van Co-op Fighter: zonsondergang boven Amsterdam, De Greep reikt naar Centraal,
+// Titelscherm van Coop Fighter: zonsondergang boven Amsterdam, De Greep reikt naar Centraal,
 // het logo knalt in beeld en de held staat klaar. Tik of druk op een knop.
 import { BREEDTE, HOOGTE } from '../config.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
