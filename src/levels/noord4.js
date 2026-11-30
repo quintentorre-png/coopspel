@@ -6,7 +6,7 @@
 //   95-110   Het oude badhuis (nu wonen en werken).
 //   111-123  De sloot: over de slagroomwolkjes (blijf niet te lang staan) of over de spreeuwenbrug.
 //   124-150  NoordOogst: boomgaard, bijenkasten, de schuur met het grasdak, de houten uitkijktoren.
-//   151-213  Het veld van NoordOogst: de Graaimachine. Rechts eruit, naar Het Groene Veld.
+//   151-213  Het veld van NoordOogst: een muur van oogstkratten (via de boom erover), de Graaimachine. Rechts eruit, naar Het Groene Veld.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
 import { NOORD1_DINGEN } from './noord1_dingen.js';
@@ -23,7 +23,10 @@ export const noord4 = {
   randjes: true,
   eigenDingen: { ...NOORD1_DINGEN, ...NOORD4_DINGEN },
   kamers: [{ naam: 'buiten', vanX: 0, totX: 213 }],
-  tegelsoorten: [],
+  tegelsoorten: [
+    { soort: 'platform', vanX: 164, totX: 165, vanY: 26, totY: 33 }, // oogstkratten: via de boom erover
+    { soort: 'park', vanX: 124, totX: 213, vanY: 34 },          // NoordOogst: gras en klei
+  ],
   dingen: [
     { soort: 'boom', x: 3 },
     { soort: 'tuindorp_0', x: 12 },
@@ -107,15 +110,15 @@ export const noord4 = {
     "                    o     o     o     o                                   o   o   o   o   o                                                                                     o   o   o   o   o                     ",
     "                                                                                                                                                                                                                      ",
     "                                                  o   o   o   o   o                                                                                                                                                   ",
-    "                                                                                                                                              ooo                                                                     ",
-    "           o     o           o     o                                                                                                                                                                                  ",
-    "                                                                                                                                                                                                                      ",
-    "                                                                                                                                                                                                                      ",
-    "                                                                                                                 o   o   o                                                                                            ",
-    "                                                                                                                                                                                                                      ",
-    "                                                                                                                                                                                                                      ",
-    "                                                                                                                                                                                                                      ",
-    "  P  N               C                        N C                       C                N                N C                 C                          N           C                                                ",
+    "                                                                                                                                              ooo                   oo                                                ",
+    "           o     o           o     o                                                                                                                                ##                                                ",
+    "                                                                                                                                                                    ##                                                ",
+    "                                                                                                                                                                    ##                                                ",
+    "                                                                                                                 o   o   o                                          ##                                                ",
+    "                                                                                                                                                                    ##                                                ",
+    "                                                                                                                                                                    ##                                                ",
+    "                                                                                                                                                                    ##                                                ",
+    "  P  N               C                        N C                       C                N                N C                 C                          N          ##                                                ",
     "###############################################################################################################             ##########################################################################################",
     "###############################################################################################################             ##########################################################################################"
   ],
