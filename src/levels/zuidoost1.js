@@ -145,7 +145,7 @@ export const zuidoost1 = {
   ],
   vanzelfPraten: [1],
   uitroep: [1],
-  praters: ['zo_steward', 'zo_markt', 'zo_dj', 'zo_sjaal', 'zo_bewoonster'],
+  praters: ['zo_pionier', 'zo_markt', 'zo_dj', 'zo_sjaal', 'zo_bewoonster'],
   knuffelZinnen: {
     Supporter: ['Haha, jij bent ook blij!', 'Een knuffel van een held!', 'Wat een dag, hè?'],
     Poortganger: ['Ach, lief van je!', 'Welkom in de Poort!', 'Jij bent hier nieuw, hè?', 'Kom je ook naar de markt?', 'Fijne dag, schat!'],
@@ -198,11 +198,11 @@ export const zuidoost1 = {
   ],
   gesprekken: [
     [ // 1 de energiepionier op het perron (opdrachtgever; praat zelf, uitroepteken). Zij geeft de missie.
-      { spreker: 'Energiepionier', portret: 'portret_zo_steward', tekst: 'Daar ben je! Welkom in Zuidoost. Fijn dat je wilt helpen, want we hebben een groot probleem.' },
-      { spreker: 'Energiepionier', portret: 'portret_zo_steward', tekst: 'Hier wekken buren samen hun eigen stroom op: zonnepanelen op de daken, van en voor de buurt. Dat zijn onze energiecoöperaties.' },
-      { spreker: 'Energiepionier', portret: 'portret_zo_steward', tekst: 'Maar Fossiel & Co neemt ze een voor een over. En in De Groene Hub, ons hart, zit nu iets groots en zwarts. Een monster van olie.' },
-      { spreker: 'Energiepionier', portret: 'portret_zo_steward', tekst: 'Ga naar De Groene Hub in Holendrecht. Door de Poort, langs de ArenA, door de flats van het Kraaiennest en langs de Gaasperplas.' },
-      { spreker: 'Energiepionier', portret: 'portret_zo_steward', tekst: 'Kijk uit: de wedstrijd is net afgelopen, het is overal druk. En er stuiteren voetballen rond. Spring eroverheen of sla ze weg!' },
+      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Daar ben je! Welkom in Zuidoost. Fijn dat je wilt helpen, want we hebben een groot probleem.' },
+      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Hier wekken buren samen hun eigen stroom op: zonnepanelen op de daken, van en voor de buurt. Dat zijn onze energiecoöperaties.' },
+      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Maar Fossiel & Co neemt ze een voor een over. En in De Groene Hub, ons hart, zit nu iets groots en zwarts. Een monster van olie.' },
+      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Ga naar De Groene Hub in Holendrecht. Door de Poort, langs de ArenA, door de flats van het Kraaiennest en langs de Gaasperplas.' },
+      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Kijk uit: de wedstrijd is net afgelopen, het is overal druk. En er stuiteren voetballen rond. Spring eroverheen of sla ze weg!' },
     ],
     [ // 2 marktkoopvrouw
       { spreker: 'Marktkoopvrouw', portret: 'portret_zo_markt', tekst: 'Mango, cassave, bakbanaan! Proef maar, schat. Welkom op de markt van de Poort!' },
