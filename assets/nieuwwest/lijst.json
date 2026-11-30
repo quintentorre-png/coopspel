@@ -712,6 +712,30 @@
       "b": 96,
       "h": 64,
       "schaal": 0.9
+    },
+    "held_hangen": {
+      "bestand": "held/held_hangen.png",
+      "b": 64,
+      "h": 136,
+      "schaal": 0.9
+    },
+    "heldz_hangen": {
+      "bestand": "held/heldz_hangen.png",
+      "b": 96,
+      "h": 136,
+      "schaal": 0.9
+    },
+    "held_optrekken": {
+      "bestand": "held/held_optrekken.png",
+      "b": 64,
+      "h": 136,
+      "schaal": 0.9
+    },
+    "heldz_optrekken": {
+      "bestand": "held/heldz_optrekken.png",
+      "b": 96,
+      "h": 136,
+      "schaal": 0.9
     }
   },
   "anims": {
@@ -1902,6 +1926,42 @@
       ],
       "fps": 9,
       "herhaal": true
+    },
+    "held_hangen": {
+      "strook": "held_hangen",
+      "frames": [
+        0,
+        1
+      ],
+      "fps": 3,
+      "herhaal": true
+    },
+    "heldz_hangen": {
+      "strook": "heldz_hangen",
+      "frames": [
+        0,
+        1
+      ],
+      "fps": 3,
+      "herhaal": true
+    },
+    "held_optrekken": {
+      "strook": "held_optrekken",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 14,
+      "herhaal": false
+    },
+    "heldz_optrekken": {
+      "strook": "heldz_optrekken",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 14,
+      "herhaal": false
     }
   },
   "lagen": [

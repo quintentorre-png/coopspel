@@ -118,6 +118,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     this.levens -= 1;
     this.verdoofd = Math.max(this.verdoofd, 250 * kracht);
     if (kracht >= 2) this.scene.cameras.main.shake(90, 0.004);
+    if (this.scene.hitStop) this.scene.hitStop(kracht >= 2 ? 90 : 45); // treffer voelen: heel even stilstaan
     this.setTintFill(0xffffff);
     this.scene.time.delayedCall(90, () => this.active && this.clearTint());
     if (this.levens <= 0) {

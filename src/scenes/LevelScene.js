@@ -44,6 +44,7 @@ export class LevelScene extends Phaser.Scene {
     this.munten = 0;
     this.klaar = false;
     this.ko = false;
+    this.hitStopBezig = false;
     this.verdrinkt = false;
     this.veiligePlek = null;
     this.inGesprek = false;
@@ -324,6 +325,19 @@ export class LevelScene extends Phaser.Scene {
     munt.destroy();
     this.munten += 1;
     this.hud.werkBij();
+  }
+
+  // Hit-stop (Q, 30-11): bij een treffer staat alles heel even stil, zodat slaan stevig voelt.
+  hitStop(ms) {
+    if (this.ko || this.verdrinkt || this.doorDeur || this.klaar || this.inGesprek || this.hitStopBezig) return;
+    this.hitStopBezig = true;
+    this.physics.pause();
+    this.anims.pauseAll();
+    this.time.delayedCall(ms, () => {
+      this.hitStopBezig = false;
+      this.anims.resumeAll();
+      if (!this.ko && !this.verdrinkt && !this.doorDeur && !this.klaar && !this.inGesprek) this.physics.resume();
+    });
   }
 
   startGesprek(gesprek, eindigtLevel = false) {
