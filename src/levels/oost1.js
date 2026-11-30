@@ -65,7 +65,7 @@ export const oost1 = {
     { x: 181, vloer: 25 },    // bij Artis
     { x: 207, vloer: 24.7 },  // woonboot bij het Entrepotdok
   ],
-  praters: ['park_1', 'bewoner_1', 'markt_2', 'bewoner_2', 'park_2'],
+  praters: ['markt_1', 'bewoner_1', 'markt_2', 'bewoner_3', 'park_2'], // hedendaags gekleed (Q, 30-11)
   kaart: [
     "########################################                                                                                                                                                                                                     ",
     "########################################                                                                                                                                                                                                     ",
