@@ -5,7 +5,8 @@ import { HELD } from '../config.js';
 // Elke rij: [toets, wat het doet, alleen als (vaardigheid)]. 'aanval' wordt slaan of knuffelen.
 const TOETSEN = [
   ['pijltjes', 'lopen'],
-  ['spatie of pijl omhoog', 'springen (langer = hoger)'],
+  ['spatie of Z', 'springen (langer = hoger)'],
+  ['pijl omhoog', 'omhoog kijken (+ X: omhoog slaan)'],
   ['X', 'aanval'],
   ['pijl omlaag', 'bukken'],
   ['omlaag + spatie', 'door een dak naar beneden'],
