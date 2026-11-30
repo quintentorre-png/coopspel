@@ -700,6 +700,18 @@
       "b": 96,
       "h": 64,
       "schaal": 0.9
+    },
+    "held_bukklopen": {
+      "bestand": "held/held_bukklopen.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "heldz_bukklopen": {
+      "bestand": "held/heldz_bukklopen.png",
+      "b": 96,
+      "h": 64,
+      "schaal": 0.9
     }
   },
   "anims": {
@@ -1871,6 +1883,24 @@
         1
       ],
       "fps": 2,
+      "herhaal": true
+    },
+    "held_bukklopen": {
+      "strook": "held_bukklopen",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 9,
+      "herhaal": true
+    },
+    "heldz_bukklopen": {
+      "strook": "heldz_bukklopen",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 9,
       "herhaal": true
     }
   },

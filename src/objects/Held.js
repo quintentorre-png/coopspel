@@ -363,7 +363,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       && this.anims.currentFrame.index < this.anims.currentAnim.frames.length) {
       this.play({ key: nu, startFrame: this.anims.currentAnim.frames.length - 1 });
     }
-    if (vorige && nu !== vorige && (vorige.endsWith('_bukslaan') || vorige.endsWith('_slide')) && nu.endsWith('_bukken')) {
+    if (vorige && nu !== vorige && (vorige.endsWith('_bukslaan') || vorige.endsWith('_slide') || vorige.endsWith('_bukklopen')) && nu.endsWith('_bukken')) {
       this.play({ key: nu, startFrame: this.anims.currentAnim.frames.length - 1 });
     }
     // Nog geen plaatje van liggen: dan kantelt de held plat op de grond.
