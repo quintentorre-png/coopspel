@@ -58,6 +58,7 @@ export function plaatsAchtergrond(scene, grondY) {
 }
 
 // Echte lagen. Factor 0 = staat stil, 1 = schuift mee met de wereld.
+// factorY: hoe snel hij omhoog/omlaag meeschuift (1 = vast aan de straat, standaard de helft van factor).
 // herhaal: false = één lang plaatje (breedte 400 + levelbreedte x factor), anders herhaalt hij
 // naar links en rechts. Onderkant op de onderkant van het scherm (met 'y' te verschuiven).
 function plaatsArtLagen(scene, art) {
@@ -69,7 +70,7 @@ function plaatsArtLagen(scene, art) {
     const h = scene.textures.get(sleutel).getSourceImage().height;
     if (l.herhaal === false) {
       scene.add.image(0, HOOGTE - h + (l.y || 0), sleutel).setOrigin(0)
-        .setScrollFactor(l.factor ?? 0, (l.factor ?? 0) * 0.5).setDepth(-90 + i);
+        .setScrollFactor(l.factor ?? 0, l.factorY ?? (l.factor ?? 0) * 0.5).setDepth(-90 + i);
       return;
     }
     const s = scene.add.tileSprite(0, HOOGTE - h + (l.y || 0), BREEDTE, h, sleutel)

@@ -45,6 +45,8 @@ export class LevelScene extends Phaser.Scene {
     this.doorDeur = false;
     this.checkpoint = { ...this.lvl.start };
     this.kapotteBlokken = [];
+    // Sommige levels hebben geen zwaardmoment: dan is rechts het scherm uit meteen de uitgang.
+    this.uitgangOpen = !!this.levelData.uitgangOpen;
 
     const grondY = this.lvl.hoogte - 2 * TEGEL;
     this.werkAchtergrondBij = plaatsAchtergrond(this, grondY);
@@ -102,7 +104,7 @@ export class LevelScene extends Phaser.Scene {
 
     // Rechts het scherm uit (als de uitgang open is): level gehaald.
     if (this.uitgangOpen && held.body.right >= this.lvl.breedte - 2) {
-      this.levelKlaar('Nieuw-West gehaald!');
+      this.levelKlaar(this.levelData.klaarTekst || 'Nieuw-West gehaald!');
       return;
     }
 
@@ -364,6 +366,12 @@ export class LevelScene extends Phaser.Scene {
     this.kamer = kamer;
     // boven: zo ver mag de camera boven rij 0 kijken (binnen in de buurtkamer 0: daar is een plafond).
     const boven = kamer.boven || 0;
+    // top (in tegels): hoger dan dit komt de camera niet (bijv. het plafond van het metrostation).
+    if (kamer.top) {
+      const top = kamer.top * TEGEL;
+      this.cameras.main.setBounds(kamer.links, top, kamer.rechts - kamer.links, Math.max(HOOGTE, this.lvl.hoogte - top));
+      return;
+    }
     // Een level kan ook hoger zijn dan het scherm (meer rijen): dan mag de camera omlaag tot de onderkant.
     this.cameras.main.setBounds(kamer.links, -boven, kamer.rechts - kamer.links, Math.max(HOOGTE, this.lvl.hoogte) + boven);
   }

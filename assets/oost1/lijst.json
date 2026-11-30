@@ -1,5 +1,5 @@
 {
- "_uitleg": "Art van Oost deel 1: Weesperplein en de Plantage (late middag, warm goud). erft: held, munten en mensen komen uit assets/nieuwwest/. Bronnen en script: project-map art/oost1 (stijlgids/maak.py). Lagen zijn 140 px langer naar onder (geen gaten als je hoog klimt); y = 112 x factor + 140.",
+ "_uitleg": "Art van Oost deel 1: Weesperplein en de Plantage (late middag, warm goud). erft: held, munten en mensen komen uit assets/nieuwwest/. Bronnen en script: project-map art/oost1 (stijlgids/maak.py). Achtergrondlagen schuiven verticaal mee met de straat (factorY 1, y = straat 544 - 200).",
  "erft": "nieuwwest",
  "lucht": "#f2c9a0",
  "plaatjes": {
@@ -13,7 +13,16 @@
   "ding_woonboot_b": "dingen/woonboot_b.png",
   "ding_woonboot_c": "dingen/woonboot_c.png",
   "ding_roltrap": "dingen/roltrap.png",
-  "ding_zuil_1018": "dingen/zuil_1018.png"
+  "ding_zuil_1018": "dingen/zuil_1018.png",
+  "ding_gevel_wit": "dingen/gevel_wit.png",
+  "ding_gevel_wit_b": "dingen/gevel_wit_b.png",
+  "ding_gevel_rood": "dingen/gevel_rood.png",
+  "ding_gevel_cafe": "dingen/gevel_cafe.png",
+  "ding_gevel_gracht": "dingen/gevel_gracht.png",
+  "ding_gevel_flat": "dingen/gevel_flat.png",
+  "ding_pakhuis": "dingen/pakhuis.png",
+  "ding_pakhuis_b": "dingen/pakhuis_b.png",
+  "ding_roltrap_voor": "dingen/roltrap_voor.png"
  },
  "stroken": {
   "water": {
@@ -31,20 +40,16 @@
   {
    "bestand": "achtergrond/laag_1.png",
    "factor": 0.1,
+   "factorY": 1,
    "herhaal": false,
-   "y": 151
+   "y": 330
   },
   {
    "bestand": "achtergrond/laag_2.png",
    "factor": 0.3,
+   "factorY": 1,
    "herhaal": false,
-   "y": 174
-  },
-  {
-   "bestand": "achtergrond/laag_3.png",
-   "factor": 0.6,
-   "herhaal": false,
-   "y": 207
+   "y": 344
   }
  ],
  "decor": [
@@ -59,35 +64,24 @@
   {
    "bestand": "objecten/paviljoen.png",
    "x": 45,
-   "y": 25.5,
+   "y": 34.5,
    "diepte": -3,
    "_waarom": "ingang metro Weesperplein (je komt hier naar buiten)"
   },
   {
-   "bestand": "objecten/hortus.png",
-   "x": 114,
-   "y": 25,
-   "diepte": -5
-  },
-  {
-   "bestand": "objecten/schouwburg.png",
-   "x": 150,
-   "y": 25.0625,
-   "diepte": -5
-  },
-  {
    "bestand": "objecten/artis.png",
-   "x": 174,
-   "y": 25.1875,
-   "diepte": -5
+   "x": 176.5,
+   "y": 34.1875,
+   "diepte": -5,
+   "_waarom": "Artis-poort, op de plek waar eerst de Schouwburg stond (Q)"
   },
   {
    "bestand": "dingen/steigerdoek.png",
-   "x": 133,
-   "y": 16,
+   "x": 150,
+   "y": 25,
    "linksboven": true,
    "diepte": 1,
-   "_waarom": "pand in de verbouwing: hier moet je over de steiger"
+   "_waarom": "verbouwing: de stoep is dicht, over de panden"
   }
  ],
  "verbergDeuren": [
@@ -96,10 +90,10 @@
  ],
  "onzichtbaar": [
   {
-   "vanX": 133,
-   "totX": 136,
-   "vanY": 16,
-   "totY": 24,
+   "vanX": 150,
+   "totX": 153,
+   "vanY": 25,
+   "totY": 33,
    "_waarom": "steigerdoek staat ervoor"
   }
  ]
