@@ -3,13 +3,15 @@
 // Ontwerp: project-map art/oost5/vijanden/handschoenen/LIJSTJE.md (Q koos dit ontwerp, 30-11).
 //
 // Regels:
-// - Alleen de hoed telt: 9 treffers, 3 per fase. De hoed hangt hoog; hij zakt pas als er genoeg handen verdoofd zijn
-//   (fase 1: één hand, fase 2 en 3: allebei). Een teruggeslagen munt of stoel raakt de hoed altijd.
-// - Een hand die je 4 keer raakt (zwaard of erop stuiteren) is even verdoofd: dan is hij een platform.
+// - Alleen de hoed telt: 9 treffers, 3 per fase. De hoed is onkwetsbaar (je klinkt er vanaf) tot allebei de
+//   handschoenen neer zijn (Q 30-11). Een hand die neer is blijft liggen tot de andere ook neer is.
+//   Dan zakt de hoed en knippert hij: even (VENSTER ms) kun je hem raken. Daarna staan de handen op
+//   en wordt alles iets sneller (elke ronde ~10%).
+// - Een hand die je 4 keer raakt (zwaard of erop stuiteren) gaat neer: dan is hij een platform.
 // - Een hand die aanvalt kost een hartje als hij je raakt. Elke aanval wordt aangekondigd (trillen, schaduw).
 // - Fase 1: vuistplet, vegen, vuistplet, muntknip. Fase 2 (sneller): klap, grijp, aanwijzen (TE KOOP-borden), muntwaaier.
 //   Fase 3 (nog sneller, oog rood): dubbele vuistplet met schokgolf, meubelworp, klap, grijp.
-//   In fase 3 komen er bewoners die een verdoofde hand vasthouden (langer verdoofd). Niemand haalt dit alleen.
+//   In fase 3 komen er bewoners die een neergeslagen hand vasthouden. Niemand haalt dit alleen.
 // - Verslagen: de handschoenen blijken leeg. De bewoonster bedankt je.
 import { Projectiel } from '../vijanden/Projectiel.js';
 import { geefSchildstoot } from '../../systems/Schildstoot.js';
@@ -31,7 +33,8 @@ const STANDEN = {
 };
 const WAARSCHUW = [700, 500, 350];   // ms aankondiging per fase
 const TEMPO = [1, 1.25, 1.5];
-const VERDOOFD = [3000, 4000, 4000];  // ms (fase 3 met bewoners erbij: 6000)
+const VENSTER = 4500;   // ms dat de hoed kwetsbaar is als allebei de handen neer zijn
+const SNELLER = 0.1;   // per ronde zoveel sneller
 const KRETEN = {
   intro: 'Wat een charmant pandje. Nog niet te koop? Dat regelen wij wel!',
   fase2: 'Genoeg gespeeld. Alles moet weg!',
@@ -57,6 +60,8 @@ export class Handschoenen {
     this.fase = 0;            // 0, 1, 2 (= fase 1, 2, 3)
     this.treffers = 0;        // in deze fase
     this.stap = 0;            // welke aanval uit de lijst
+    this.ronde = 0;           // hoe vaak de handen allebei neer zijn geweest (alles wordt iets sneller)
+    this.kwetsbaar = false;   // allebei de handen neer: de hoed kun je raken
     this.wacht = 0;           // ms tot de volgende aanval
     this.tijd = 0;
     this.bewoners = [];
@@ -68,6 +73,9 @@ export class Handschoenen {
 
   // ---------- Hulpjes
   get held() { return this.s.held; }
+  // Tempo en aankondiging: per fase, en elke ronde (handen allebei neer en weer op) nog iets sneller.
+  get k() { return TEMPO[this.fase] * (1 + SNELLER * this.ronde); }
+  get w() { return WAARSCHUW[this.fase] / (1 + SNELLER * this.ronde); }
   bestaat(sleutel) { return this.s.textures.exists(sleutel); }
 
   maakHand(kant) {
@@ -196,7 +204,7 @@ export class Handschoenen {
     this.maakBalk();
     this.wacht = 2600;
     // Een bewoonster steekt haar hoofd door het luik en roept een tip (Q: een bewoner waarschuwt, geen uitlegtekst).
-    this.s.time.delayedCall(2700, () => this.tip('Sla op die handschoenen! Een verdoofde hand trekt de hoed omlaag!'));
+    this.s.time.delayedCall(2700, () => this.tip('Sla allebei de handschoenen neer! Dan kun je de hoed raken!'));
   }
 
   wolk(x, y, kleur) {
@@ -275,7 +283,7 @@ export class Handschoenen {
       if (h.jaag > 0) {
         h.jaag -= ms;
         const doel = new Phaser.Math.Vector2(held.x - h.beeld.x, held.body.center.y - 6 - h.beeld.y);
-        const v = 85 * TEMPO[this.fase] * dt;
+        const v = 85 * this.k * dt;
         if (doel.length() > v) doel.setLength(v);
         h.beeld.x += doel.x; h.beeld.y += doel.y;
         this.zetStand(h, 'grijp', Math.sign(held.x - h.beeld.x) || 1);
@@ -290,8 +298,7 @@ export class Handschoenen {
     });
 
     // De hoed: hoog, of laag als er genoeg handen verdoofd zijn.
-    const verdoofd = this.handen.filter((h) => h.verdoofd > 0).length;
-    const laag = verdoofd >= (this.fase === 0 ? 1 : 2);
+    const laag = this.kwetsbaar;
     const doelY = laag ? this.vloer - 62 : 54 + Math.sin(this.tijd * 1.5) * 5;
     let doelX;
     if (laag) {
@@ -303,7 +310,18 @@ export class Handschoenen {
     }
     this.hoed.x += (doelX - this.hoed.x) * Math.min(1, dt * (laag ? 3 : 1.2));
     this.hoed.y += (doelY - this.hoed.y) * Math.min(1, dt * (laag ? 4 : 2));
-    if (this.fase === 2 && !this.hoed.onkw) this.hoed.setTint(Math.floor(this.tijd * 4) % 2 ? 0xffb0b0 : 0xffffff);
+    // Kwetsbaar: de hoed knippert goud en klopt (nu raken!). Fase 3: het oog flitst rood.
+    if (this.kwetsbaar) {
+      if (!this.hoed.onkw) this.hoed.setTint(Math.floor(this.tijd * 8) % 2 ? 0xfff2a0 : 0xffffff);
+      this.hoed.setScale(1 + 0.06 * Math.sin(this.tijd * 12));
+      if (!this.gloed) this.gloed = this.s.add.ellipse(0, 0, 70, 90, 0xf2b33d, 0.25).setDepth(7);
+      this.gloed.setVisible(true).setPosition(this.hoed.x, this.hoed.y).setAlpha(0.15 + 0.15 * Math.sin(this.tijd * 12));
+    } else {
+      this.hoed.setScale(1);
+      if (this.gloed) this.gloed.setVisible(false);
+      if (this.fase === 2 && !this.hoed.onkw) this.hoed.setTint(Math.floor(this.tijd * 4) % 2 ? 0xffb0b0 : 0xffffff);
+      else if (!this.hoed.onkw) this.hoed.clearTint();
+    }
 
     // Volgende aanval.
     this.wacht -= ms;
@@ -370,7 +388,14 @@ export class Handschoenen {
     h.bezig = true;
     h.slagen = 0;
     const metHulp = this.fase === 2;
-    h.verdoofd = metHulp ? 6000 : VERDOOFD[this.fase];
+    // Blijft liggen tot de andere hand ook neer is (Q 30-11). Dan kun je even de hoed raken.
+    h.verdoofd = Infinity;
+    if (this.handen.every((x) => x.verdoofd > 0)) {
+      this.kwetsbaar = true;
+      this.handen.forEach((x) => { x.verdoofd = VENSTER; });
+      this.praat(this.hoed, 'Nee! Mijn handen!', 1200);
+      this.s.cameras.main.flash(120, 255, 240, 160);
+    }
     this.zetStand(h, 'verdoofd', h.kant < 0 ? 1 : -1);
     const x = Phaser.Math.Clamp(h.beeld.x, this.links + 30, this.rechts - 30);
     const y = this.vloer - h.beeld.displayHeight / 2 + 4;
@@ -387,6 +412,8 @@ export class Handschoenen {
 
   wordWakker(h) {
     h.verdoofd = 0;
+    // Allebei weer op: de ronde is voorbij en alles gaat iets sneller.
+    if (this.kwetsbaar) { this.kwetsbaar = false; this.ronde += 1; this.wacht = Math.max(this.wacht, 900); }
     if (h.vlak) { h.vlak.destroy(); h.vlak = null; }
     (h.helpers || []).forEach((b) => this.s.tweens.add({ targets: b, x: this.links + 24, alpha: 0, duration: 600, onComplete: () => b.destroy() }));
     h.helpers = [];
@@ -412,6 +439,7 @@ export class Handschoenen {
 
   raakHoed() {
     if (this.hoed.onkw > 0 || this.over) return;
+    if (!this.kwetsbaar) { this.klink(); return; }
     this.hoed.onkw = 800;
     this.treffers += 1;
     this.tekenBalk();
@@ -429,6 +457,21 @@ export class Handschoenen {
     } else this.praat(this.hoed, Phaser.Utils.Array.GetRandom(KRETEN.geraakt), 1200);
   }
 
+  // Onkwetsbaar: je slaat er met een klink vanaf (vonkjes, de hoed schudt even).
+  klink() {
+    this.hoed.onkw = 300;
+    const h = this.hoed;
+    for (let i = 0; i < 6; i++) {
+      const v = this.s.add.rectangle(h.x, h.y, 2, 2, 0xffffff).setDepth(9);
+      const hoek = Math.random() * Math.PI * 2;
+      this.s.tweens.add({ targets: v, x: h.x + Math.cos(hoek) * 18, y: h.y + Math.sin(hoek) * 18, alpha: 0, duration: 250, onComplete: () => v.destroy() });
+    }
+    h.setTint(0x9a96a3);
+    this.s.time.delayedCall(120, () => { if (!this.kwetsbaar) h.clearTint(); });
+    this.s.tweens.add({ targets: h, x: h.x + 3, duration: 40, yoyo: true, repeat: 2 });
+    if (Math.random() < 0.4) this.praat(h, Phaser.Utils.Array.GetRandom(['Hah! Onaantastbaar!', 'Mijn handen beschermen mij!', 'Probeer het maar!']), 1100);
+  }
+
   volgendeFase() {
     this.fase += 1;
     this.treffers = 0;
@@ -436,13 +479,14 @@ export class Handschoenen {
     this.tekenBalk();
     // Alles stopt, de handen worden wakker en komen terug.
     this.handen.forEach((h) => { this.stopHand(h); h.verdoofd = 0.001; h.slagen = 0; });
+    // (wordWakker zet de ronde verder: alles iets sneller)
     [...this.s.projectielen].forEach((p) => p.weg());
     this.praat(this.hoed, this.fase === 1 ? KRETEN.fase2 : KRETEN.fase3, 2200);
     this.s.tweens.add({ targets: this.hoed, angle: 360, duration: 600, onComplete: () => this.hoed.setAngle(0) });
     this.wacht = 2400;
     const tips = [null,
-      'Nu moeten ze allebei verdoofd zijn! En bukken voor de klap!',
-      'Wij helpen je! Verdoof een hand, dan houden wij hem vast!'];
+      'Hij wordt sneller! Bukken voor de klap!',
+      'Wij helpen je! Sla ze neer, wij houden ze vast!'];
     this.s.time.delayedCall(2500, () => this.tip(tips[this.fase]));
   }
 
@@ -460,8 +504,8 @@ export class Handschoenen {
     // Om de beurt een hand (de andere als die verdoofd is).
     const h = wakker.find((x) => x.kant === (this.stap % 2 ? 1 : -1)) || wakker[0];
     this.stap += 1;
-    const k = TEMPO[this.fase];
-    const w = WAARSCHUW[this.fase];
+    const k = this.k;
+    const w = this.w;
     let duur;
     switch (naam) {
       case 'vuist': duur = this.vuistplet(h, false); break;
@@ -486,7 +530,7 @@ export class Handschoenen {
 
   // Vuistplet: hangt boven de held (schaduw volgt), trilt, valt, blijft even in de vloer steken.
   vuistplet(h, schokgolf) {
-    const k = TEMPO[this.fase]; const w = WAARSCHUW[this.fase];
+    const k = this.k; const w = this.w;
     h.bezig = true;
     this.zetStand(h, 'vuist');
     const volgMs = 800 / k;
@@ -522,7 +566,7 @@ export class Handschoenen {
 
   // Vegen: platte hand schuift over de vloer van de ene naar de andere kant. Overheen springen.
   vegen(h) {
-    const k = TEMPO[this.fase]; const w = WAARSCHUW[this.fase];
+    const k = this.k; const w = this.w;
     h.bezig = true;
     const van = h.kant < 0 ? this.links - 30 : this.rechts + 30;
     const naar = h.kant < 0 ? this.rechts + 40 : this.links - 40;
@@ -544,9 +588,9 @@ export class Handschoenen {
     return 450 / k + w + veeg + 550 / k;
   }
 
-  // Muntknip: knipt munten in een boog naar de held. Terugslaan raakt de hoed!
+  // Muntknip: knipt munten in een boog naar de held. Kapot te slaan.
   muntknip(h, aantal) {
-    const k = TEMPO[this.fase]; const w = WAARSCHUW[this.fase];
+    const k = this.k; const w = this.w;
     h.bezig = true;
     this.zetStand(h, 'knip', h.kant < 0 ? 1 : -1);
     const t = this.thuis(h);
@@ -566,7 +610,7 @@ export class Handschoenen {
     return klaar + 400;
   }
 
-  // Iets in een boog naar een plek gooien. Terugslaan (met het zwaard) stuurt het naar de hoed: 1 treffer.
+  // Iets in een boog naar een plek gooien. Met het zwaard sla je het kapot.
   gooi(x, y, doelX, plaatje, kleur, kracht = 1) {
     const s = this.s;
     const tijd = 1.0 / kracht;
@@ -575,20 +619,12 @@ export class Handschoenen {
     return new Projectiel(s, x, y, {
       b: 8, h: 8, kleur, zwaartekracht: true, plaatje: s.textures.exists(plaatje) ? plaatje : null, spat: kleur,
       vx: (doelX - x) / tijd, vy: dy / tijd - 0.5 * g * tijd, leeftijd: 3500,
-      terugslaan: (p) => { p.body.setAllowGravity(false); s.cameras.main.shake(60, 0.003); },
-      bijwerken: (p) => {
-        if (!p.teruggeslagen) return;
-        const naar = new Phaser.Math.Vector2(this.hoed.x - p.x, this.hoed.y - p.y);
-        if (naar.length() < 16 || this.over) { if (!this.over) this.raakHoed(); p.weg(); return; }
-        naar.normalize().scale(320);
-        p.body.setVelocity(naar.x, naar.y);
-      },
     });
   }
 
   // Klap: beide handen schieten van links en rechts naar de held, laag over de vloer. Bukken of op de moestuinbak.
   klap() {
-    const k = TEMPO[this.fase]; const w = WAARSCHUW[this.fase];
+    const k = this.k; const w = this.w;
     const x = Phaser.Math.Clamp(this.held.x, this.links + 50, this.rechts - 50);
     this.praat(this.hoed, Phaser.Utils.Array.GetRandom(KRETEN.klap), 1200);
     this.handen.forEach((h) => {
@@ -617,7 +653,7 @@ export class Handschoenen {
 
   // Grijp: de hand jaagt de held een tijdje achterna. Gepakt = vast (snel springen) en een hartje kwijt.
   grijp(h) {
-    const k = TEMPO[this.fase]; const w = WAARSCHUW[this.fase];
+    const k = this.k; const w = this.w;
     h.bezig = true;
     this.zetStand(h, 'grijp', Math.sign(this.held.x - h.beeld.x) || 1);
     this.tril(h, w);
@@ -627,7 +663,7 @@ export class Handschoenen {
 
   // Aanwijzen: drie plekken; daar vallen even later TE KOOP-borden uit de lucht.
   aanwijzen(h) {
-    const k = TEMPO[this.fase];
+    const k = this.k;
     h.bezig = true;
     this.praat(this.hoed, Phaser.Utils.Array.GetRandom(KRETEN.wijs), 1400);
     const hx = this.held.x;
@@ -655,9 +691,9 @@ export class Handschoenen {
     return klaar + 1000 / k + 400;
   }
 
-  // Meubelworp: pakt een stoel en gooit hem naar je toe (twee keer). Terugslaan raakt de hoed.
+  // Meubelworp: pakt een stoel en gooit hem naar je toe (twee keer). Kapot te slaan.
   meubelworp(h) {
-    const k = TEMPO[this.fase]; const w = WAARSCHUW[this.fase];
+    const k = this.k; const w = this.w;
     h.bezig = true;
     this.zetStand(h, 'grijp', h.kant < 0 ? 1 : -1);
     const t = this.thuis(h);
