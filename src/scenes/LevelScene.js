@@ -100,12 +100,18 @@ export class LevelScene extends Phaser.Scene {
 
     if (this.doorDeur) return;
 
+    // Rechts het scherm uit (als de uitgang open is): level gehaald.
+    if (this.uitgangOpen && held.body.right >= this.lvl.breedte - 2) {
+      this.levelKlaar('Nieuw-West gehaald!');
+      return;
+    }
+
     // Omhoog, springen en slaan doen allemaal hetzelfde als je bij een deur of iemand staat
     // (Q, ronde 4): naar binnen gaan of praten. Dat gaat voor springen en slaan.
     const doe = b.net('omhoog') || b.net('spring') || b.net('sla');
 
     // Bij een deur: erdoor.
-    const deur = this.lvl.deuren.find((d) => d.naar && Math.abs(held.x - d.x) < 12
+    const deur = this.lvl.deuren.find((d) => d.naar && (!d.naZwaard || this.vaardigheden.zwaard) && Math.abs(held.x - d.x) < 12
       && Math.abs(held.body.bottom - d.y) < 4 && held.opGrond);
     this.lvl.deuren.forEach((d) => d.pijl.setVisible(d === deur));
     if (deur && doe) {
@@ -259,6 +265,13 @@ export class LevelScene extends Phaser.Scene {
     this.registry.set('zwaard', true);
     held.omhoogHouden = true;
     held.naloop();
+    // Daarna zegt de coöperatieman alleen nog waar je heen moet (en geeft hij niet opnieuw een zwaard).
+    this.lvl.personen.filter((p) => p.eindigtLevel).forEach((p) => {
+      p.eindigtLevel = false;
+      p.gesprek = this.levelData.naMissie || [
+        { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Ga maar door de achterdeur. Oefen buiten even met je zwaard.' },
+      ];
+    });
     const zwaard = this.add.image(held.x + 60, held.body.top - 40, 'zwaard').setDepth(30).setAngle(-45).setAlpha(0);
     const glans = this.add.circle(held.x, held.body.top - 14, 4, 0xfff4b0, 0.7).setDepth(29).setAlpha(0);
     this.tweens.add({ targets: zwaard, alpha: 1, duration: 300 });
@@ -276,10 +289,28 @@ export class LevelScene extends Phaser.Scene {
           held.omhoogHouden = false;
           held.naloop();
           this.inGesprek = false;
-          this.levelKlaar('Je hebt het coöperatiezwaard!');
+          if (this.levelData.uitgangRechts) this.toonUitgang();
+          else this.levelKlaar('Je hebt het coöperatiezwaard!');
         });
       },
     });
+  }
+
+  // Na het zwaard (Q, 30-11): naar buiten, oefenen, en rechts het scherm uit naar het volgende level.
+  toonUitgang() {
+    const tekst = this.levelData.zwaardKlaarTekst || 'Je hebt het coöperatiezwaard!';
+    const t = this.add.text(200, 40, tekst, {
+      fontFamily: 'monospace', fontSize: '9px', color: '#fff4b0', backgroundColor: 'rgba(0,0,0,0.65)',
+      padding: { x: 5, y: 3 }, wordWrap: { width: 300 }, align: 'center',
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(40);
+    this.tweens.add({ targets: t, alpha: 0, delay: 3500, duration: 600, onComplete: () => t.destroy() });
+    // Een knipperende pijl bij de rechterrand: die kant op.
+    const x = this.lvl.breedte - 20;
+    const pijl = this.add.text(x, 150, '>>', {
+      fontFamily: 'monospace', fontSize: '16px', color: '#fff4b0', stroke: '#000000', strokeThickness: 3,
+    }).setOrigin(0.5).setDepth(40);
+    this.tweens.add({ targets: pijl, x: x + 6, yoyo: true, repeat: -1, duration: 350 });
+    this.uitgangOpen = true;
   }
 
   // Hartjes die opstijgen (bij een knuffel).

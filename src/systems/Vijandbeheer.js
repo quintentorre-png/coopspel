@@ -53,15 +53,17 @@ export class Vijandbeheer {
     [...s.projectielen].forEach((p) => p.active && p.bijwerken(dt));
 
     // Veilige plek (bijvoorbeeld de buurtkamer): vijanden keren om, wat ze gooien verdwijnt.
+    // Achter veiligTotX (buiten, achter de buurtkamer) geldt de grens niet meer.
     const grens = s.lvl.veiligX;
+    const totX = s.lvl.veiligTotX;
     if (grens < Infinity) {
       this.lijst.forEach((v) => {
-        if (!v.active || v.body.right < grens) return;
+        if (!v.active || v.body.right < grens || v.x >= totX) return;
         v.x -= v.body.right - grens;
         v.richting = -1;
         if (v.body.velocity.x > 0) v.setVelocityX(0);
       });
-      [...s.projectielen].forEach((p) => p.active && p.x > grens && p.weg());
+      [...s.projectielen].forEach((p) => p.active && p.x > grens && p.x < totX && p.weg());
     }
 
     // Meerijden op iets waar je op staat (bijvoorbeeld een kolenkarretje).
