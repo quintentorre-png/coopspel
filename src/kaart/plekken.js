@@ -16,7 +16,7 @@ export const PLEKKEN = [
     tekst: ['Vandaag is de dag.', 'Bij RuParé in Slotervaart wacht iemand op je.', 'De buurt rekent op je!'],
   },
   {
-    id: 'zuidoost', level: 'energie', stadsdeel: 'T', naam: 'Zuidoost', plek: 'De Groene Hub', sector: 'Energie',
+    id: 'zuidoost', level: 'zuidoost1', stadsdeel: 'T', naam: 'Zuidoost', plek: 'De Groene Hub', sector: 'Energie',
     punt: [4.958, 52.298], lucht: '#f2c9a0', voertuig: 'metro', halte: 'Volgende halte: Holendrecht',
     route: [[4.826, 52.356], [4.834, 52.358], [4.873, 52.339], [4.917, 52.331], [4.944, 52.312], [4.958, 52.298]],
     tekst: ['Vandaag is de dag.', 'Fossiel & Co pakt de energiecoöps in Zuidoost af.', 'Op naar De Groene Hub!'],
