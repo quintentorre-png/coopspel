@@ -86,6 +86,7 @@ export const oost1 = {
     { naam: 'Snoek', x: 219, vloer: 35.5 },   // Entrepotdok
     { naam: 'Makelaar', x: 229, vloer: 21 },  // op het dak van een pakhuis
     { naam: 'Parkiet', x: 230, vloer: 30 },   // boven de pakhuizen
+    { naam: 'Makelaar', x: 208, vloer: 34 },  // Entrepotdok, op de kade (de vijfde makelaar)
   ],
   // Geen pop-up-uitleg (Q): bewoners waarschuwen je. De schoonmaker voor de ratten, de bewoner in badjas voor de makelaars.
   // Alleen die twee spreken je zelf aan, en pas als je vlak naast ze staat. De bewoner in badjas heeft een uitroepteken.
