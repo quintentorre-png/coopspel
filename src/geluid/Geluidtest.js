@@ -19,6 +19,12 @@ for (const n of NUMMERS) {
   if (a) MUZIEK[n.naam + '_b'] = { ...a, bestand: a.bestand.replace('_a.mp3', '_b.mp3') };
 }
 
+// En versie B van elk effect.
+const EFFECT_SLEUTELS = Object.keys(EFFECTEN);
+for (const n of EFFECT_SLEUTELS) {
+  EFFECTEN[n + '_b'] = { ...EFFECTEN[n], bestand: EFFECTEN[n].bestand.replace('_a.wav', '_b.wav') };
+}
+
 const css = `
   #geluidtest{position:fixed;inset:0;overflow:auto;background:#1b1530;color:#f3ead7;
     font:16px/1.35 system-ui,sans-serif;padding:16px;z-index:10;-webkit-user-select:none;user-select:none}
@@ -44,7 +50,7 @@ export function maakGeluidtest() {
     <p>Tik op een knop om te luisteren. Op een telefoon: zet het geluid van je telefoon aan (niet op stil).</p>
     <h2>Muziek</h2><div id="muziek"></div>
     <div class="rij"><button id="stop">Muziek stoppen</button></div>
-    <h2>Effecten</h2><div class="effecten" id="effecten"></div>`;
+    <h2>Effecten (nieuw, zachter)</h2><div id="effecten"></div>`;
   document.body.appendChild(doos);
 
   const muziekKnoppen = [];
@@ -64,12 +70,17 @@ export function maakGeluidtest() {
   doos.querySelector('#stop').onclick = () => { geluid.stopMuziek(); toonMuziek(null); };
 
   const eDoos = doos.querySelector('#effecten');
-  for (const naam of Object.keys(EFFECTEN)) {
-    const k = document.createElement('button'); k.textContent = EFFECT_NAMEN[naam] || naam;
-    k.onclick = () => { geluid.ontgrendel(); geluid.laad(EFFECTEN[naam].bestand).then(() => geluid.effect(naam)); };
-    eDoos.appendChild(k);
+  for (const naam of EFFECT_SLEUTELS) {
+    const rij = document.createElement('div'); rij.className = 'rij';
+    rij.innerHTML = `<span>${EFFECT_NAMEN[naam] || naam}</span>`;
+    for (const [label, sleutel] of [['A', naam], ['B', naam + '_b']]) {
+      const k = document.createElement('button'); k.textContent = label;
+      k.onclick = () => { geluid.ontgrendel(); geluid.laad(EFFECTEN[sleutel].bestand).then(() => geluid.effect(sleutel, { toon: 1 })); };
+      rij.appendChild(k);
+    }
+    eDoos.appendChild(rij);
   }
-  geluid.laadAlles();
+  geluid.laadAlles(Object.keys(EFFECTEN));
 
   const uit = doos.querySelector('#uit');
   const toonUit = () => { uit.textContent = geluid.uit ? '🔇 Geluid is uit' : '🔊 Geluid is aan'; };

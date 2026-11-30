@@ -1,7 +1,7 @@
 // Alle geluiden van het spel op een rij (spoor Geluid).
 // Muziek: per wereld een nummer. lusStart/lusEind (seconden) = het stuk dat herhaalt;
 // zonder lus-punten herhaalt het hele nummer.
-// Effecten: korte geluidjes, met een eigen volume (0 tot 1).
+// Effecten: korte, zachte geluidjes (Q 30-11: niet te dramatisch), met een eigen volume (0 tot 1).
 const MAP = 'assets/geluid/';
 
 export const MUZIEK = {
@@ -11,12 +11,12 @@ export const MUZIEK = {
 };
 
 export const EFFECTEN = {
-  springen:    { bestand: MAP + 'effecten/springen.wav', volume: 0.45 },
-  dubbelsprong:{ bestand: MAP + 'effecten/dubbelsprong.wav', volume: 0.45 },
-  dash:        { bestand: MAP + 'effecten/dash.wav', volume: 0.5 },
-  zwaard:      { bestand: MAP + 'effecten/zwaard.wav', volume: 0.5 },
-  knuffel:     { bestand: MAP + 'effecten/knuffel.wav', volume: 0.55 },
-  knockout:    { bestand: MAP + 'effecten/knockout.wav', volume: 0.55 },
-  munt:        { bestand: MAP + 'effecten/munt.wav', volume: 0.45 },
-  geraakt:     { bestand: MAP + 'effecten/geraakt.wav', volume: 0.55 },
+  springen:    { bestand: MAP + 'effecten/springen_a.wav', volume: 0.35 },
+  dubbelsprong:{ bestand: MAP + 'effecten/dubbelsprong_a.wav', volume: 0.35 },
+  dash:        { bestand: MAP + 'effecten/dash_a.wav', volume: 0.35 },
+  zwaard:      { bestand: MAP + 'effecten/zwaard_a.wav', volume: 0.35 },
+  knuffel:     { bestand: MAP + 'effecten/knuffel_a.wav', volume: 0.35 },
+  knockout:    { bestand: MAP + 'effecten/knockout_a.wav', volume: 0.35 },
+  munt:        { bestand: MAP + 'effecten/munt_a.wav', volume: 0.35 },
+  geraakt:     { bestand: MAP + 'effecten/geraakt_a.wav', volume: 0.35 },
 };
