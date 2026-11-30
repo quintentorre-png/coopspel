@@ -102,7 +102,7 @@ export function bouwDingen(scene, level, vloerY) {
           soort.hekjes.forEach(([x0, x1, boven, onderkant]) => {
             const beeld = scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(-1.5)
               .setCrop(x0, h - boven, x1 - x0, boven - onderkant);
-            hekjes.push({ beeld, vloerY: onder - (onderkant - 1) });
+            hekjes.push({ beeld, vloerY: onder - (onderkant - 1), links: links + x0, rechts: links + x1, boven: onder - boven, onder: onder - onderkant });
           });
         } else scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(26);
       }

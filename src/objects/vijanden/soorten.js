@@ -72,7 +72,7 @@ const LIJST = [
     art: ['vijand_Makelaar', 'vijand_Makelaar2', 'vijand_Makelaar3', 'vijand_Makelaar4', 'vijand_Makelaar5'], vervanger: 'vijand_Zakenman',
     // Kreten uit het vijandendoc (Teksten): bij elke worp een willekeurige, en één als hij knock-out gaat.
     kreten: { gooien: ['Boven vraag!', 'Charmant opknappertje!', 'Bieden vanaf een ton!', 'Bezichtiging 5 minuten!'], ko: ['...onder voorbehoud...'] },
-    gedrag: [afstandHouden({ thuis: 40 }), boemerang({ achtRichtingen: true, plaatje: (v) => `bordje_${v.artSleutel}`, reserveplaatje: 'bordje_tekoop', schaal: 0.9, pauze: 2400, bereik: 230, afstand: 170, snelheid: 160 })] },
+    gedrag: [afstandHouden({ thuis: 40 }), boemerang({ mikken: true, plaatje: (v) => `bordje_${v.artSleutel}`, reserveplaatje: 'bordje_tekoop', schaal: 0.9, pauze: 2400, bereik: 230, afstand: 170, snelheid: 160 })] },
   // Snoek (Q 30-11): springt in een vast ritme recht omhoog uit de gracht.
   { naam: 'Snoek', level: 'Oost', b: 30, h: 24, kleur: 0x6f8f5a, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, vast: true, gedrag: [snoekSprong()] },
