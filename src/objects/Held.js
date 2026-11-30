@@ -62,7 +62,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   get zwaard() { return !!this.vaardig.zwaard; }
   get raakH() { return this.bukt ? HELD.RAAK_BUK : HELD.RAAK_H; }
 
-  get rent() { return HELD.KAN_RENNEN && this.renTijd >= HELD.RENNEN_NA_MS; }
+  // Rennen (Q, 30-11): dashknop vasthouden, dan ren je na de dash door (iets sneller dan lopen).
+  get rent() { return (HELD.KAN_RENNEN && this.renTijd >= HELD.RENNEN_NA_MS) || (HELD.DASH_RENNEN && this.dashVast); }
 
   bijwerken(b, dt) {
     const ms = dt * 1000;
@@ -70,6 +71,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.body.setMaxVelocityY(WERELD.MAX_VAL);
     const grond = this.opGrond;
     this.coyote = grond ? HELD.COYOTE_MS : Math.max(0, this.coyote - ms);
+    this.dashVast = b.vast('dash');
     this.buffer = b.net('spring') ? HELD.BUFFER_MS : Math.max(0, this.buffer - ms);
     this.slagTijd = Math.max(0, this.slagTijd - ms);
     this.slagPauze = Math.max(0, this.slagPauze - ms);

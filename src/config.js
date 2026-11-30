@@ -30,6 +30,7 @@ export const HELD = {
   KAN_DUBBELSPRONG: true,
   DUBBEL_KRACHT: 0.8,
   KAN_DASH: true,
+  DASH_RENNEN: true, // dashknop vasthouden = rennen (RENNEN_FACTOR), ook als KAN_RENNEN uit staat
   DASH_SNELHEID: 320,
   DASH_MS: 150,
   KAN_MUURSPRONG: true,
