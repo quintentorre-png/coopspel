@@ -17,7 +17,8 @@ export const oost3 = {
   naam: 'Oost 3: het Oostelijk Havengebied',
   art: 'oost3', // plaatjes in assets/oost3/ (erft van oost2 -> oost1 -> Nieuw-West)
   vaardigheden: { zwaard: true },
-  uitgangOpen: true,   // rechts het scherm uit = naar deel 4 (komt nog)
+  uitgangOpen: true,   // rechts het scherm uit = naar deel 4
+  volgende: 'oost4',
   klaarTekst: 'Het Oostelijk Havengebied gehaald!',
   randjes: true,
   kamers: [{ naam: 'straat', vanX: 0, totX: 269 }],

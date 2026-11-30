@@ -6,6 +6,7 @@
 import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
+import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -131,6 +132,20 @@ const LIJST = [
     zwaartekracht: false, botst: false,
     kreten: { gooien: ['Volgens het rapport...', 'Zie bijlage 7!', 'Eerst een haalbaarheidsstudie!', 'Data zegt nee.'], ko: ['...dit was niet gemodelleerd...'] },
     gedrag: [hangenBoven({ snelheid: 30, bereik: 240 }), gooienBoog({ pauze: 2300, bereik: 240, kracht: 0.95, plaatje: 'vijand_rapport', kleur: 0xffffff, loslaten: 300 })] },
+  // ---- Oost deel 4: Watergraafsmeer en Betondorp, het enge nachtlevel (Q 30-11) ----
+  // Schimmelwoning: waggelt heen en weer en laat sporenwolken achter (die kosten een hartje).
+  { naam: 'Schimmelwoning', level: 'Oost', b: 30, h: 40, kleur: 0x4e8a43, levens: 3, knuffel: 'ko', zwaar: true,
+    gedrag: [lopen({ snelheid: 20, bereik: 70 }), schimmelSporen()] },
+  // Wurgcontract: zweeft deinend op je af en wikkelt zich om je heen (even vast, een hartje kwijt).
+  { naam: 'Wurgcontract', level: 'Oost', b: 34, h: 22, kleur: 0xefeae0, levens: 2, knuffel: false, koOnderaan: true,
+    zwaartekracht: false, botst: false, gedrag: [wurgen()] },
+  // Systeemverdedigers: zombies met blinddoek en oordoppen. Knuffel of sla ze wakker (dan gaan ze verbaasd zitten).
+  { naam: 'Systeemverdediger', level: 'Oost', b: 18, h: 40, kleur: 0x9a96a3, levens: 2, knuffel: 'ko',
+    art: ['vijand_Systeemverdediger1', 'vijand_Systeemverdediger2', 'vijand_Systeemverdediger3'], gedrag: [schuifelen()],
+    kreten: { ko: ['Huh? Waar ben ik?', 'Wat doe ik hier?', 'Oh... ik zag het niet.', 'Wacht, het kan ook anders?'] } },
+  // Horde: onzichtbaar; als je voorbij bent komen er systeemverdedigers van links achter je aan.
+  { naam: 'Horde', level: 'Oost', b: 8, h: 8, levens: 1, onkwetsbaar: true, schade: 0, verborgen: true,
+    zwaartekracht: false, botst: false, gedrag: [horde()] },
   { naam: 'Huurverhoger', level: 'Oost', b: 18, h: 34, kleur: 0x989898, levens: 2,
     gedrag: [afstandHouden({ dichtbij: 100, ver: 180, snelheid: 25 }),
       gooienBoog({ pauze: 2200, bereik: 220, kracht: 1.1, steedsSneller: true, kleur: 0xffffff })] },
