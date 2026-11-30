@@ -23,6 +23,8 @@ export class Vijandbeheer {
     if (!soort) return null;
     if (extra) soort = { ...soort, ...extra };
     const s = this.scene;
+    // Sommige vijanden komen pas in het spel als hun plaatje er is (bijv. de Technocraat, Q 30-11).
+    if (soort.alleenMetArt && !s.textures.exists(`vijand_${soort.naam}`)) return null;
     const v = new Vijand(s, x, y - (soort.hoogte || 0), soort);
     if (soort.botst !== false) {
       s.physics.add.collider(v, s.lvl.laag);

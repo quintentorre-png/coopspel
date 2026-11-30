@@ -68,6 +68,17 @@ export const DINGEN = {
   visbus: { b: 112, h: 56, zak: 7, vlakken: [[27, 81, 46]] },
   oba: { b: 176, h: 176, zak: 14, vlakken: [[0, 175, 73], [11, 175, 105], [11, 175, 130], [0, 175, 163]] }, // OBA Linnaeusstraat: luifel, vensterbanken, dak
   boom: { b: 112, h: 176, zak: 3, vlakken: [[0, 30, 58], [66, 110, 78], [30, 85, 158]] }, // twee takken en de kruin
+  // Oost deel 3: het Oostelijk Havengebied. trappen = meerdere trappen (zelfde als trap), bijv. een brug op en af.
+  javahuis_a: { b: 112, h: 224, zak: 17, vlakken: [[44, 66, 72], [44, 66, 110], [44, 66, 148], [13, 37, 112], [5, 102, 187]] }, // balkons, erker, daktuin
+  javahuis_a_b: { b: 112, h: 224, zak: 17, vlakken: [[45, 67, 72], [45, 67, 110], [45, 67, 148], [74, 98, 112], [9, 106, 187]] },
+  javahuis_b: { b: 112, h: 224, zak: 16, vlakken: [[16, 68, 74], [16, 68, 112], [16, 68, 150], [12, 98, 193], [62, 94, 209]] }, // drie balkons, dakterras, opbouw
+  javahuis_b_b: { b: 112, h: 224, zak: 16, vlakken: [[43, 95, 74], [43, 95, 112], [43, 95, 150], [13, 99, 193], [17, 49, 209]] },
+  eester: { b: 176, h: 144, vlakken: [[40, 133, 66], [22, 154, 114], [38, 72, 139]] }, // buurtcoöperatie De Eester: bord, daklijst, torentje
+  // Havenkraan: machinehuis, de giek als loopbrug, ladder langs de poot (Q: hier MOET je de hoogte in).
+  kraan_a: { b: 288, h: 368, randje: false, vlakken: [[20, 130, 160], [0, 287, 192]], klim: [[60, 192, 0]] },
+  kraan_b: { b: 288, h: 368, randje: false, vlakken: [[157, 267, 160], [0, 287, 192]], klim: [[227, 192, 0]] },
+  javabrug: { b: 112, h: 40, randje: false, vlakken: [[32, 80, 16]], trappen: [[0, 0, 32, 16], [80, 16, 111, 0]] },
+  pythonbrug: { b: 320, h: 144, randje: false, vlakken: [[150, 170, 100]], trappen: [[0, 0, 150, 100], [170, 100, 319, 0]] }, // Sporenburg: de rode bult
 };
 
 // Zet alle dingen neer. Geeft de groep met stavlakken terug.
@@ -112,15 +123,14 @@ export function bouwDingen(scene, level, vloerY) {
     }
     // Een trap wordt een rij smalle treetjes van 2 pixels hoog: zo loop je er gewoon op.
     const vlakkenHier = [...soort.vlakken];
-    if (soort.trap) {
-      const [x0, h0, x1, h1] = soort.trap;
+    [...(soort.trap ? [soort.trap] : []), ...(soort.trappen || [])].forEach(([x0, h0, x1, h1]) => {
       const stappen = Math.round(Math.abs(h1 - h0) / 2);
       for (let i = 0; i < stappen; i++) {
         const van = Math.round(x0 + (x1 - x0) * i / stappen);
         const tot = Math.round(x0 + (x1 - x0) * (i + 1) / stappen);
         vlakkenHier.push([van, tot, Math.round(h0 + (h1 - h0) * (i + 1) / stappen)]);
       }
-    }
+    });
     vlakkenHier.forEach(([van, tot, hoog]) => {
       const x = links + van;
       const y = onder - hoog;

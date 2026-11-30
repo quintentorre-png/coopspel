@@ -5,7 +5,7 @@
 // gedrag (lijst bouwstenen).
 import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
-  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen } from './gedrag/beweging.js';
+  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel } from './gedrag/beweging.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -68,7 +68,7 @@ const LIJST = [
 
   // Wonen, Oost
   // Makelaar (Q 30-11): frisbeet TE KOOP-bordjes in 8 richtingen, niet precies gericht, die als boemerang terugkomen.
-  { naam: 'Makelaar', level: 'Oost', b: 18, h: 41, kleur: 0xc0c0c0, levens: 2, knuffel: 'ko',
+  { naam: 'Makelaar', level: 'Oost', b: 14, h: 37, kleur: 0xc0c0c0, levens: 2, knuffel: 'ko',
     art: ['vijand_Makelaar', 'vijand_Makelaar2', 'vijand_Makelaar3', 'vijand_Makelaar4', 'vijand_Makelaar5'], vervanger: 'vijand_Zakenman',
     // Kreten uit het vijandendoc (Teksten): bij elke worp een willekeurige, en één als hij knock-out gaat.
     kreten: { gooien: ['Boven vraag!', 'Charmant opknappertje!', 'Bieden vanaf een ton!', 'Bezichtiging 5 minuten!'], ko: ['...onder voorbehoud...'] },
@@ -95,13 +95,38 @@ const LIJST = [
     gedrag: [opvliegen()] },
   // Huisjesmelkers (Q 30-11): twee vijanden die samenwerken.
   // De huisjeskoe: een huis op koeienpoten, rent op je af met veel vaart. Niet weg te slaan (zwaar: geen terugslag),
-  // wel 6 klappen voor knock-out. Net als de fatbike spring je er vooral overheen.
-  { naam: 'Huisjeskoe', level: 'Oost', b: 52, h: 48, kleur: 0xa8543f, levens: 6, zwaar: true, vast: true,
+  // wel 8 klappen voor knock-out (Q 30-11). Net als de fatbike spring je er vooral overheen.
+  // Raakvlakken van koe, makelaar en melker strakker (Q 30-11): alleen het lijf doet pijn.
+  // Raakvlak (Q 30-11): strak om het huis en de poten, niet om de lucht en de staart ernaast.
+  { naam: 'Huisjeskoe', level: 'Oost', b: 34, h: 44, kleur: 0xa8543f, levens: 8, zwaar: true, vast: true,
     gedrag: [huisjeskoe()] },
   // De melker: een dikke zakelijke stier die van boven (daken, bij de makelaars) melkflessen in een boogje gooit.
-  { naam: 'Melker', level: 'Oost', b: 20, h: 42, kleur: 0x8c8c8c, levens: 3, knuffel: 'ko',
+  { naam: 'Melker', level: 'Oost', b: 16, h: 38, kleur: 0x8c8c8c, levens: 4, knuffel: 'ko',
     vervanger: 'vijand_Zakenman', kreten: { gooien: ['Huuuur!', 'Servicekosten!', 'Indexatie!', 'Melken maar!'], ko: ['...mijn huisjes...'] },
     gedrag: [afstandHouden({ thuis: 32 }), gooienBoog({ pauze: 2000, bereik: 210, kracht: 1.1, plaatje: 'vijand_melkfles', schaal: 1, slaanbaar: false })] },
+  // Oost deel 3, Oostelijk Havengebied (Q 30-11). Plaatjes van de art-thread in assets/oost3/vijanden/.
+  // Baars: springt uit de grachtjes van het Java-eiland, twee om en om.
+  { naam: 'Baars', level: 'Oost', b: 34, h: 20, kleur: 0x4e8a43, levens: 1, knuffel: 'ko',
+    zwaartekracht: false, botst: false, vast: true, vervanger: 'vijand_Snoek',
+    gedrag: [snoekSprong({ pauze: 2600, kracht: 360, zwaarte: 650 })] },
+  // Aalscholver: zit op een meerpaal zijn vleugels te drogen, vliegt op als je dichtbij en in beeld bent, en duikt.
+  { naam: 'Aalscholver', level: 'Oost', b: 28, h: 14, kleur: 0x2e2639, levens: 1, knuffel: 'ko', koOnderaan: true,
+    zwaartekracht: false, botst: false, vervanger: 'vijand_Meeuw',
+    gedrag: [opvliegen({ paal: 'aalscholver_paal', dichtbij: 130, hoogte: 70 })] },
+  // Huizenbubbel (Q: veel in dit verticale level): zweeft naar je toe, groeit, knalt vanzelf als je hem niet doorprikt.
+  { naam: 'Huizenbubbel', level: 'Oost', b: 30, h: 30, kleur: 0x7fb4d9, vorm: 'rond', levens: 1, knuffel: false, koOnderaan: true,
+    zwaartekracht: false, botst: false, pogoBaar: true, gedrag: [bubbel()] },
+  // Leegstandspook (KNSM, leeg pakhuis): kijk je ernaar dan verdwijnt hij, draai je je om dan komt hij.
+  { naam: 'Leegstandspook', level: 'Oost', b: 22, h: 30, kleur: 0xeeeeee, levens: 2, knuffel: 'ko', koOnderaan: true,
+    zwaartekracht: false, botst: false, gedrag: [spook()] },
+  // Kraanlast: een container die aan een havenkraan slingert. Niet te verslaan; bovenop kun je meerijden.
+  { naam: 'Kraanlast', level: 'Oost', b: 56, h: 34, kleur: 0xa8543f, onkwetsbaar: true, vast: true, draagbaar: true,
+    zwaartekracht: false, botst: false, gedrag: [kraanSlinger()] },
+  // Technocraat (Q 30-11): zweeft boven je en gooit beleidsrapporten. Komt pas in het spel als zijn plaatje er is.
+  { naam: 'Technocraat', level: 'Oost', b: 26, h: 32, kleur: 0xc8c4c8, levens: 3, knuffel: 'ko', koOnderaan: true, alleenMetArt: true,
+    zwaartekracht: false, botst: false,
+    kreten: { gooien: ['Volgens het rapport...', 'Zie bijlage 7!', 'Eerst een haalbaarheidsstudie!', 'Data zegt nee.'], ko: ['...dit was niet gemodelleerd...'] },
+    gedrag: [hangenBoven({ snelheid: 30, bereik: 240 }), gooienBoog({ pauze: 2300, bereik: 240, kracht: 0.95, plaatje: 'vijand_rapport', kleur: 0xffffff, loslaten: 300 })] },
   { naam: 'Huurverhoger', level: 'Oost', b: 18, h: 34, kleur: 0x989898, levens: 2,
     gedrag: [afstandHouden({ dichtbij: 100, ver: 180, snelheid: 25 }),
       gooienBoog({ pauze: 2200, bereik: 220, kracht: 1.1, steedsSneller: true, kleur: 0xffffff })] },

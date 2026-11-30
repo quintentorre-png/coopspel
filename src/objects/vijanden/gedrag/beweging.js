@@ -315,7 +315,8 @@ export const meeuwDuik = ({
 
 // Reiger op de Dappermarkt (Q 30-11): zit eerst rustig op een kraam of op straat te lummelen.
 // Pas als je dichtbij én in beeld bent vliegt hij op, en dan duikt hij naar je zoals een meeuw.
-export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, ...duik } = {}) => () => {
+// paal (Q, deel 3, aalscholver): een los plaatje van de meerpaal waar hij op zat; die blijft staan als hij opvliegt.
+export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, paal = null, ...duik } = {}) => () => {
   const d = meeuwDuik(duik)();
   return {
     start(v) { v.zit = true; v.staatExtra = 'zitten'; d.start(v); },
@@ -327,6 +328,10 @@ export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, ...duik } =
         const zicht = v.scene.cameras.main.worldView;
         if (v.x > zicht.x + 30 && v.x < zicht.right - 30 && Math.abs(v.held.x - v.x) < dichtbij) {
           v.zit = false; v.opT = 0; v.opVan = { x: v.x, y: v.y }; v.staatExtra = 'opvliegen';
+          if (paal && v.scene.textures.exists(paal)) {
+            v.paalBeeld = v.scene.add.image(v.x, v.y, paal).setOrigin(v.originX, v.originY)
+              .setScale(v.scaleX, v.scaleY).setFlipX(v.flipX).setDepth(4);
+          }
           v.scene.roep(v, '!');
         }
         return;
@@ -505,4 +510,94 @@ export const snoekSprong = ({ pauze = 2400, kracht = 330, zwaarte = 700, waarsch
     }
   },
   bijDood(v) { if (v.gemormel) v.gemormel.destroy(); },
+});
+
+// Kraanlast (Q, Oost deel 3): een container die aan de ligger van een havenkraan heen en weer slingert,
+// dwars over de loopbrug. Niet te verslaan. Van opzij doet hij pijn; bovenop kun je staan en meerijden.
+// Eronderdoor kan ook: bukken, glijden, of wachten tot hij uitzwaait (dan hangt hij hoger).
+// thuis = het ophangpunt. De haak zit bovenaan het plaatje, de onderkant van de container 'haak' pixels lager.
+export const kraanSlinger = ({ lengte = 58, hoek = 50, tijd = 2.8, haak = 56 } = {}) => () => {
+  const plek = (v) => {
+    const a = Phaser.Math.DegToRad(Math.sin((v.t / tijd) * Math.PI * 2) * hoek);
+    return { x: v.anker.x + Math.sin(a) * lengte, y: v.anker.y + Math.cos(a) * lengte };
+  };
+  return {
+    start(v) {
+      v.t = (v.soort.fase || 0) * tijd;
+      v.anker = { x: v.thuis.x, y: v.thuis.y };
+      v.touw = v.scene.add.graphics().setDepth(4);
+      v.body.friction.x = 0;   // meerijden regelt Vijandbeheer (draagbaar), niet de physics: anders dubbel
+      const p = plek(v);
+      v.body.reset(p.x, p.y + haak);
+    },
+    bijwerken(v, dt) {
+      if (dt <= 0) return;
+      v.t += dt;
+      const p = plek(v);
+      // Met snelheid bewegen (niet verzetten): dan rijdt de held mee en duwt de container hem echt.
+      v.body.setVelocity((p.x - v.x) / dt, (p.y + haak - v.y) / dt);
+      v.richting = 1;
+      const hx = v.x; const hy = v.y - haak;
+      v.touw.clear();
+      v.touw.lineStyle(3, 0x1a1423).lineBetween(v.anker.x, v.anker.y, hx, hy);
+      v.touw.lineStyle(1, 0x9a96a3).lineBetween(v.anker.x, v.anker.y, hx, hy);
+    },
+    bijRaak() { return false; },
+    // Bovenop staan doet geen pijn.
+    bijAanraking(v, held) { return held.body.bottom <= v.body.top + 5; },
+    bijDood(v) { v.touw.destroy(); },
+  };
+};
+
+// Huizenbubbel (Q, Oost deel 3): zweeft traag naar je toe en wordt steeds dikker. Eén klap en hij knapt (knock-out).
+// Laat je hem te dik worden, dan knalt hij vanzelf: wie te dichtbij is, verliest een hartje.
+// Daarna groeit er op zijn plek een nieuwe.
+export const bubbel = ({ snelheid = 16, bereik = 260, groeiMs = 7500, max = 1.8, knal = 56, terugMs = 3000 } = {}) => () => ({
+  start(v) { v.basisSchaal = v.scaleX; v.groei = 0; v.t = Math.random() * 6; v.wegT = 0; },
+  bijwerken(v, dt) {
+    const ms = dt * 1000;
+    if (v.wegT > 0) {
+      v.wegT -= ms;
+      if (v.wegT <= 0) {
+        // Een nieuwe bubbel op de oude plek.
+        v.groei = 0; v.setScale(v.basisSchaal * 0.3); v.body.reset(v.thuis.x, v.thuis.y);
+        v.setVisible(true); v.body.enable = true; v.knapt = false; v.staatExtra = null;
+        v.scene.tweens.add({ targets: v, scaleX: v.basisSchaal, scaleY: v.basisSchaal, duration: 500, ease: 'Back.out' });
+      }
+      return;
+    }
+    if (v.knapt) { v.setVelocity(0, 0); return; }
+    v.t += dt;
+    const wiebel = Math.sin(v.t * 2.2) * 10;
+    if (v.afstandTotHeld() > bereik) { v.setVelocity(0, wiebel); return; }
+    v.groei = Math.min(1, v.groei + ms / groeiMs);
+    if (!v.scene.tweens.isTweening(v)) v.setScale(v.basisSchaal * (1 + (max - 1) * v.groei));
+    const hoek = Phaser.Math.Angle.Between(v.x, v.body.center.y, v.held.x, v.held.body.center.y);
+    v.setVelocity(Math.cos(hoek) * snelheid, Math.sin(hoek) * snelheid + wiebel);
+    v.richting = v.richtingNaarHeld();
+    // Bijna te dik: hij knippert rood.
+    if (v.groei > 0.7 && v.verdoofd <= 0) {
+      if (Math.floor(v.t * (v.groei > 0.9 ? 10 : 5)) % 2) v.setTint(0xff8080); else v.clearTint();
+    }
+    if (v.groei >= 1) {
+      v.knapt = true;
+      v.clearTint();
+      v.setVelocity(0, 0);
+      const s = v.scene;
+      s.cameras.main.shake(120, 0.006);
+      const straal = knal * v.scaleX / v.basisSchaal;
+      if (Phaser.Math.Distance.Between(v.body.center.x, v.body.center.y, v.held.body.center.x, v.held.body.center.y) < straal
+        && v.held.raak(v.x)) s.hud.werkBij();
+      // Kring van de knal
+      const kring = s.add.circle(v.body.center.x, v.body.center.y, 8, 0xffffff, 0).setStrokeStyle(2, 0xf2c9a0).setDepth(6);
+      s.tweens.add({ targets: kring, radius: straal, alpha: 0, duration: 300, onComplete: () => kring.destroy() });
+      v.body.enable = false;
+      const ko = v.artSleutel && `${v.artSleutel}_ko`;
+      const klaar = () => { if (!v.active) return; v.setVisible(false); v.wegT = terugMs; };
+      // staatExtra = 'ko': anders zet Vijand.bijwerken hem elke frame terug op zweven.
+      if (ko && s.anims.exists(ko)) { v.staatExtra = 'ko'; v.anims.stop(); v.play(ko); v.once('animationcomplete', klaar); } else klaar();
+    }
+  },
+  bijRaak(v) { if (v.knapt || v.wegT > 0) return false; },
+  bijAanraking(v) { return v.knapt || v.wegT > 0; },
 });

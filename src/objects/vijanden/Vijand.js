@@ -142,6 +142,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     this.vloerX = this.x;
     const vloer = this.zoekVloer();
     const koAnim = this.artSleutel && `${this.artSleutel}_ko`;
+    // Zit het raakvlak hoog in het plaatje (bubbel, spook, vogel), dan eindigt de ko-animatie onderaan het plaatje: zet dat op de vloer.
+    if (this.soort.koOnderaan) this.setOrigin(0.5, 1);
     if (koAnim && this.scene.anims.exists(koAnim)) {
       this.anims.stop();
       this.setFlipX(kant < 0);
