@@ -1,5 +1,5 @@
 {
- "_uitleg": "Art van Zuidoost deel 1: Bijlmer ArenA (helder middaglicht na de Ajaxwedstrijd). erft: oost1 -> nieuwwest (held, munten, geest, zuilen). Bronnen en script: project-map art/zuidoost1 (stijlgids/maak.py).",
+ "_uitleg": "Art van Zuidoost deel 1, ronde 2: Amsterdamse Poort, station Bijlmer ArenA, ArenA Boulevard (helder middaglicht na de Ajaxwedstrijd). erft: oost1 -> nieuwwest (held, munten, geest, zuilen). Bronnen en script: project-map art/zuidoost1 (stijlgids/maak.py).",
  "erft": "oost1",
  "lucht": "#a9d0f0",
  "plaatjes": {
@@ -7,6 +7,9 @@
   "tegels_platform": "tegels/tegels_platform.png",
   "tegels_school": "tegels/tegels_school.png",
   "vijand_Voetbal": "vijanden/vijand_Voetbal.png",
+  "ding_dj": "dingen/dj.png",
+  "ding_fruit": "dingen/fruit.png",
+  "ding_fruit_b": "dingen/fruit_b.png",
   "ding_kantoor_grijs": "dingen/kantoor_grijs.png",
   "ding_kantoor_grijs_b": "dingen/kantoor_grijs_b.png",
   "ding_kantoor_grijs_b_voor": "dingen/kantoor_grijs_b_voor.png",
@@ -18,19 +21,36 @@
   "ding_kraam": "dingen/kraam.png",
   "ding_kraam_b": "dingen/kraam_b.png",
   "ding_ledbord": "dingen/ledbord.png",
+  "ding_metro": "dingen/metro.png",
+  "ding_mural": "dingen/mural.png",
   "ding_pathe": "dingen/pathe.png",
   "ding_podiumtrap": "dingen/podiumtrap.png",
   "ding_podiumtrap_voor": "dingen/podiumtrap_voor.png",
+  "ding_poort_ah": "dingen/poort_ah.png",
+  "ding_poort_ah_b": "dingen/poort_ah_b.png",
+  "ding_poort_ah_b_voor": "dingen/poort_ah_b_voor.png",
+  "ding_poort_ah_voor": "dingen/poort_ah_voor.png",
+  "ding_poort_boog": "dingen/poort_boog.png",
+  "ding_poort_boog_voor": "dingen/poort_boog_voor.png",
+  "ding_poort_winkels": "dingen/poort_winkels.png",
+  "ding_poort_winkels_voor": "dingen/poort_winkels_voor.png",
   "ding_snack": "dingen/snack.png",
   "ding_snack_b": "dingen/snack_b.png",
-  "ding_trap_station": "dingen/trap_station.png",
-  "ding_trap_station_voor": "dingen/trap_station_voor.png",
+  "ding_stationsdak": "dingen/stationsdak.png",
+  "ding_trap_af": "dingen/trap_af.png",
+  "ding_trap_af_voor": "dingen/trap_af_voor.png",
+  "ding_trap_op": "dingen/trap_op.png",
+  "ding_trap_op_voor": "dingen/trap_op_voor.png",
   "ding_vlag": "dingen/vlag.png",
   "ding_zuil_groenehub": "dingen/zuil_groenehub.png",
   "portret_zo_steward": "portretten/portret_zo_steward.png",
   "portret_zo_bewoonster": "portretten/portret_zo_bewoonster.png",
   "portret_zo_sjaal": "portretten/portret_zo_sjaal.png",
-  "portret_zo_buurman": "portretten/portret_zo_buurman.png"
+  "portret_zo_buurman": "portretten/portret_zo_buurman.png",
+  "portret_zo_markt": "portretten/portret_zo_markt.png",
+  "portret_zo_dj": "portretten/portret_zo_dj.png",
+  "tegels_markt": "tegels/tegels_markt.png",
+  "vijand_walnoot": "vijanden/walnoot.png"
  },
  "stroken": {
   "zo_steward": {
@@ -53,6 +73,66 @@
   },
   "zo_buurman": {
    "bestand": "personen/zo_buurman.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_markt": {
+   "bestand": "personen/zo_markt.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_dj": {
+   "bestand": "personen/zo_dj.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_mens1": {
+   "bestand": "personen/zo_mens1.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_mens2": {
+   "bestand": "personen/zo_mens2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_mens3": {
+   "bestand": "personen/zo_mens3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_mens4": {
+   "bestand": "personen/zo_mens4.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_mens5": {
+   "bestand": "personen/zo_mens5.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_mens6": {
+   "bestand": "personen/zo_mens6.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_mens7": {
+   "bestand": "personen/zo_mens7.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_mens8": {
+   "bestand": "personen/zo_mens8.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -86,6 +166,150 @@
    "b": 64,
    "h": 64,
    "schaal": 0.9
+  },
+  "vijand_Brasem": {
+   "bestand": "vijanden/vijand_Brasem.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.75
+  },
+  "vijand_Brasem_gemormel": {
+   "bestand": "vijanden/vijand_Brasem_gemormel.png",
+   "b": 48,
+   "h": 32,
+   "schaal": 0.75
+  },
+  "vijand_Brasem_ko": {
+   "bestand": "vijanden/vijand_Brasem_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.75
+  },
+  "vijand_Kauw": {
+   "bestand": "vijanden/vijand_Kauw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Kauw_duik": {
+   "bestand": "vijanden/vijand_Kauw_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Kauw_ko": {
+   "bestand": "vijanden/vijand_Kauw_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Kraai": {
+   "bestand": "vijanden/vijand_Kraai.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Kraai_duik": {
+   "bestand": "vijanden/vijand_Kraai_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Kraai_idle": {
+   "bestand": "vijanden/vijand_Kraai_idle.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Kraai_ko": {
+   "bestand": "vijanden/vijand_Kraai_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Kraai_opvliegen": {
+   "bestand": "vijanden/vijand_Kraai_opvliegen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Olievat": {
+   "bestand": "vijanden/vijand_Olievat.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Olievat_ko": {
+   "bestand": "vijanden/vijand_Olievat_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Olievat_rollen": {
+   "bestand": "vijanden/vijand_Olievat_rollen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Rivierkreeft": {
+   "bestand": "vijanden/vijand_Rivierkreeft.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  },
+  "vijand_Rivierkreeft_ko": {
+   "bestand": "vijanden/vijand_Rivierkreeft_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  },
+  "vijand_Snoekbaars": {
+   "bestand": "vijanden/vijand_Snoekbaars.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Snoekbaars_gemormel": {
+   "bestand": "vijanden/vijand_Snoekbaars_gemormel.png",
+   "b": 48,
+   "h": 32,
+   "schaal": 0.8
+  },
+  "vijand_Snoekbaars_ko": {
+   "bestand": "vijanden/vijand_Snoekbaars_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Veegwagen": {
+   "bestand": "vijanden/vijand_Veegwagen.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Veegwagen_ko": {
+   "bestand": "vijanden/vijand_Veegwagen_ko.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Visdief": {
+   "bestand": "vijanden/vijand_Visdief.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Visdief_duik": {
+   "bestand": "vijanden/vijand_Visdief_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Visdief_ko": {
+   "bestand": "vijanden/vijand_Visdief_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
   }
  },
  "anims": {
@@ -123,6 +347,168 @@
     11
    ],
    "fps": 6,
+   "herhaal": true
+  },
+  "zo_markt_stil": {
+   "strook": "zo_markt",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_dj_stil": {
+   "strook": "zo_dj",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_mens1_lopen": {
+   "strook": "zo_mens1",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "zo_mens1_stil": {
+   "strook": "zo_mens1",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_mens2_lopen": {
+   "strook": "zo_mens2",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "zo_mens2_stil": {
+   "strook": "zo_mens2",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_mens3_lopen": {
+   "strook": "zo_mens3",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "zo_mens3_stil": {
+   "strook": "zo_mens3",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_mens4_lopen": {
+   "strook": "zo_mens4",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "zo_mens4_stil": {
+   "strook": "zo_mens4",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_mens5_lopen": {
+   "strook": "zo_mens5",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "zo_mens5_stil": {
+   "strook": "zo_mens5",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_mens6_lopen": {
+   "strook": "zo_mens6",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "zo_mens6_stil": {
+   "strook": "zo_mens6",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_mens7_lopen": {
+   "strook": "zo_mens7",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "zo_mens7_stil": {
+   "strook": "zo_mens7",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_mens8_lopen": {
+   "strook": "zo_mens8",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "zo_mens8_stil": {
+   "strook": "zo_mens8",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
    "herhaal": true
   },
   "vijand_Supporter1_lopen": {
@@ -214,6 +600,294 @@
    ],
    "fps": 1,
    "herhaal": true
+  },
+  "vijand_Brasem_lopen": {
+   "strook": "vijand_Brasem",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Brasem_stil": {
+   "strook": "vijand_Brasem",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Brasem_gemormel_stil": {
+   "strook": "vijand_Brasem_gemormel",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Brasem_ko": {
+   "strook": "vijand_Brasem_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kauw_lopen": {
+   "strook": "vijand_Kauw",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Kauw_stil": {
+   "strook": "vijand_Kauw",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Kauw_duik": {
+   "strook": "vijand_Kauw_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kauw_ko": {
+   "strook": "vijand_Kauw_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kraai_lopen": {
+   "strook": "vijand_Kraai",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Kraai_stil": {
+   "strook": "vijand_Kraai",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Kraai_duik": {
+   "strook": "vijand_Kraai_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kraai_zitten": {
+   "strook": "vijand_Kraai_idle",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Kraai_ko": {
+   "strook": "vijand_Kraai_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kraai_opvliegen": {
+   "strook": "vijand_Kraai_opvliegen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Olievat_lopen": {
+   "strook": "vijand_Olievat",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Olievat_stil": {
+   "strook": "vijand_Olievat",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Olievat_ko": {
+   "strook": "vijand_Olievat_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Olievat_rollen": {
+   "strook": "vijand_Olievat_rollen",
+   "frames": [
+    4,
+    8
+   ],
+   "fps": 14,
+   "herhaal": true
+  },
+  "vijand_Rivierkreeft_lopen": {
+   "strook": "vijand_Rivierkreeft",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Rivierkreeft_stil": {
+   "strook": "vijand_Rivierkreeft",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Rivierkreeft_ko": {
+   "strook": "vijand_Rivierkreeft_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Snoekbaars_lopen": {
+   "strook": "vijand_Snoekbaars",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Snoekbaars_stil": {
+   "strook": "vijand_Snoekbaars",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Snoekbaars_gemormel_stil": {
+   "strook": "vijand_Snoekbaars_gemormel",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Snoekbaars_ko": {
+   "strook": "vijand_Snoekbaars_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Veegwagen_lopen": {
+   "strook": "vijand_Veegwagen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Veegwagen_stil": {
+   "strook": "vijand_Veegwagen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Veegwagen_ko": {
+   "strook": "vijand_Veegwagen_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Visdief_lopen": {
+   "strook": "vijand_Visdief",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Visdief_stil": {
+   "strook": "vijand_Visdief",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Visdief_duik": {
+   "strook": "vijand_Visdief_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Visdief_ko": {
+   "strook": "vijand_Visdief_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
   }
  },
  "lagen": [
@@ -240,22 +914,23 @@
  "decor": [
   {
    "bestand": "dingen/station.png",
-   "x": 0,
-   "y": 8,
+   "x": 96,
+   "y": 22,
    "linksboven": true,
-   "_waarom": "metrostation Bijlmer ArenA: golfdak, kolommen, metro, hal"
+   "diepte": 1,
+   "_waarom": "station Bijlmer ArenA: het dek met de NS-band, de doorgang met V-kolommen"
   },
   {
    "bestand": "dingen/hek.png",
-   "x": 121,
-   "y": 23,
+   "x": 97,
+   "y": 24,
    "linksboven": true,
    "diepte": 1,
    "_waarom": "hekken over de boulevard"
   },
   {
    "bestand": "dingen/podium.png",
-   "x": 210,
+   "x": 242,
    "y": 28,
    "linksboven": true,
    "diepte": 1,
@@ -264,15 +939,22 @@
  ],
  "onzichtbaar": [
   {
-   "vanX": 121,
-   "totX": 123,
-   "vanY": 23,
+   "vanX": 97,
+   "totX": 98,
+   "vanY": 24,
    "totY": 33,
    "_waarom": "hek-plaatje staat ervoor"
   },
   {
-   "vanX": 210,
-   "totX": 243,
+   "vanX": 96,
+   "totX": 151,
+   "vanY": 22,
+   "totY": 23,
+   "_waarom": "het spoordek: station-plaatje staat ervoor"
+  },
+  {
+   "vanX": 242,
+   "totX": 261,
    "vanY": 28,
    "totY": 33,
    "_waarom": "podium-plaatje staat ervoor"
