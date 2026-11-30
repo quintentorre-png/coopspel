@@ -1,0 +1,281 @@
+{
+ "_uitleg": "Art van Zuidoost deel 1: Bijlmer ArenA (helder middaglicht na de Ajaxwedstrijd). erft: oost1 -> nieuwwest (held, munten, geest, zuilen). Bronnen en script: project-map art/zuidoost1 (stijlgids/maak.py).",
+ "erft": "oost1",
+ "lucht": "#a9d0f0",
+ "plaatjes": {
+  "tegels": "tegels/tegels.png",
+  "tegels_platform": "tegels/tegels_platform.png",
+  "tegels_school": "tegels/tegels_school.png",
+  "vijand_Voetbal": "vijanden/vijand_Voetbal.png",
+  "ding_kantoor_grijs": "dingen/kantoor_grijs.png",
+  "ding_kantoor_grijs_b": "dingen/kantoor_grijs_b.png",
+  "ding_kantoor_grijs_b_voor": "dingen/kantoor_grijs_b_voor.png",
+  "ding_kantoor_grijs_voor": "dingen/kantoor_grijs_voor.png",
+  "ding_kantoor_kleur": "dingen/kantoor_kleur.png",
+  "ding_kantoor_kleur_b": "dingen/kantoor_kleur_b.png",
+  "ding_kantoor_kleur_b_voor": "dingen/kantoor_kleur_b_voor.png",
+  "ding_kantoor_kleur_voor": "dingen/kantoor_kleur_voor.png",
+  "ding_kraam": "dingen/kraam.png",
+  "ding_kraam_b": "dingen/kraam_b.png",
+  "ding_ledbord": "dingen/ledbord.png",
+  "ding_pathe": "dingen/pathe.png",
+  "ding_podiumtrap": "dingen/podiumtrap.png",
+  "ding_podiumtrap_voor": "dingen/podiumtrap_voor.png",
+  "ding_snack": "dingen/snack.png",
+  "ding_snack_b": "dingen/snack_b.png",
+  "ding_trap_station": "dingen/trap_station.png",
+  "ding_trap_station_voor": "dingen/trap_station_voor.png",
+  "ding_vlag": "dingen/vlag.png",
+  "ding_zuil_groenehub": "dingen/zuil_groenehub.png",
+  "portret_zo_steward": "portretten/portret_zo_steward.png",
+  "portret_zo_bewoonster": "portretten/portret_zo_bewoonster.png",
+  "portret_zo_sjaal": "portretten/portret_zo_sjaal.png",
+  "portret_zo_buurman": "portretten/portret_zo_buurman.png"
+ },
+ "stroken": {
+  "zo_steward": {
+   "bestand": "personen/zo_steward.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_bewoonster": {
+   "bestand": "personen/zo_bewoonster.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_sjaal": {
+   "bestand": "personen/zo_sjaal.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_buurman": {
+   "bestand": "personen/zo_buurman.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Supporter1": {
+   "bestand": "vijanden/vijand_Supporter1.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Supporter2": {
+   "bestand": "vijanden/vijand_Supporter2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Supporter3": {
+   "bestand": "vijanden/vijand_Supporter3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Supporter4": {
+   "bestand": "vijanden/vijand_Supporter4.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Supporter5": {
+   "bestand": "vijanden/vijand_Supporter5.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "zo_steward_stil": {
+   "strook": "zo_steward",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "zo_bewoonster_stil": {
+   "strook": "zo_bewoonster",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "zo_sjaal_stil": {
+   "strook": "zo_sjaal",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "zo_buurman_stil": {
+   "strook": "zo_buurman",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Supporter1_lopen": {
+   "strook": "vijand_Supporter1",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Supporter1_stil": {
+   "strook": "vijand_Supporter1",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Supporter2_lopen": {
+   "strook": "vijand_Supporter2",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Supporter2_stil": {
+   "strook": "vijand_Supporter2",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Supporter3_lopen": {
+   "strook": "vijand_Supporter3",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Supporter3_stil": {
+   "strook": "vijand_Supporter3",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Supporter4_lopen": {
+   "strook": "vijand_Supporter4",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Supporter4_stil": {
+   "strook": "vijand_Supporter4",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Supporter5_lopen": {
+   "strook": "vijand_Supporter5",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Supporter5_stil": {
+   "strook": "vijand_Supporter5",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ],
+ "decor": [
+  {
+   "bestand": "dingen/station.png",
+   "x": 0,
+   "y": 8,
+   "linksboven": true,
+   "_waarom": "metrostation Bijlmer ArenA: golfdak, kolommen, metro, hal"
+  },
+  {
+   "bestand": "dingen/hek.png",
+   "x": 121,
+   "y": 23,
+   "linksboven": true,
+   "diepte": 1,
+   "_waarom": "hekken over de boulevard"
+  },
+  {
+   "bestand": "dingen/podium.png",
+   "x": 210,
+   "y": 28,
+   "linksboven": true,
+   "diepte": 1,
+   "_waarom": "podium van de ArenA"
+  }
+ ],
+ "onzichtbaar": [
+  {
+   "vanX": 121,
+   "totX": 123,
+   "vanY": 23,
+   "totY": 33,
+   "_waarom": "hek-plaatje staat ervoor"
+  },
+  {
+   "vanX": 210,
+   "totX": 243,
+   "vanY": 28,
+   "totY": 33,
+   "_waarom": "podium-plaatje staat ervoor"
+  }
+ ]
+}
