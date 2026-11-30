@@ -221,6 +221,8 @@ export class LevelScene extends Phaser.Scene {
       else this.hartjes(held.x + held.kijkt * 12, held.body.top + 6, 1);
     }
 
+    // Een slide raakt alles wat laag voor je staat (Q, 30-11).
+    if (held.glijdt) this.vijanden.controleerSlag(held.slideVlak, held.x);
     this.vijanden.controleerAanraking();
 
     // Stuiteren op een doos: het brede vlak onder de voeten telt.

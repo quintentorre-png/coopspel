@@ -582,6 +582,18 @@
       "b": 96,
       "h": 64,
       "schaal": 0.9
+    },
+    "held_slide": {
+      "bestand": "held/held_slide.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "heldz_slide": {
+      "bestand": "held/heldz_slide.png",
+      "b": 96,
+      "h": 64,
+      "schaal": 0.9
     }
   },
   "anims": {
@@ -1564,6 +1576,24 @@
         4
       ],
       "fps": 16,
+      "herhaal": false
+    },
+    "held_slide": {
+      "strook": "held_slide",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 11,
+      "herhaal": false
+    },
+    "heldz_slide": {
+      "strook": "heldz_slide",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 11,
       "herhaal": false
     }
   },
