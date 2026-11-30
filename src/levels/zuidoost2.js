@@ -61,7 +61,7 @@ export const zuidoost2 = {
     { naam: 'Poortganger', x: 178, vloer: 38 },
     { naam: 'Poortganger', x: 186, vloer: 38 },
     { naam: 'Fatbike', x: 182, vloer: 38 },
-    { naam: 'Olievat', x: 170, vloer: 38 },
+    { naam: 'Netknoop', x: 170, vloer: 38, panelen: [[-34, 40], [10, 80], [54, 120]] },
     { naam: 'Kraai', x: 166, vloer: 31.938 },
   ],
   vanzelfPraten: [2],

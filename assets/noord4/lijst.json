@@ -3,6 +3,7 @@
  "erft": "noord3",
  "lucht": "#a6cfe8",
  "plaatjes": {
+  "tegels": "tegels/tegels.png",
   "ding_badhuis": "dingen/badhuis.png",
   "ding_noordoogst": "dingen/noordoogst.png",
   "ding_tuindorp_0": "dingen/tuindorp_0.png",

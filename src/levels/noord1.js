@@ -27,6 +27,8 @@ export const noord1 = {
     { soort: 'school', vanX: 0, totX: 25, vanY: 34 },          // de kade aan het IJ (natuursteen)
     { soort: 'school', vanX: 92, totX: 99, vanY: 34 },
     { soort: 'platform', vanX: 138, totX: 139, totY: 33 },    // het bouwhek (plaatje staat ervoor)
+    { soort: 'markt', vanX: 125, totX: 162, vanY: 34 },             // A'DAM en Overhoeks: grijze klinkers
+    { soort: 'park', vanX: 163, totX: 198, vanY: 34 },              // de Tolhuistuin: gras
   ],
   dingen: [
     { soort: 'cs_steiger', x: 12 },

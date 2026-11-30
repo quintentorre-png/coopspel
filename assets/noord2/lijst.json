@@ -3,6 +3,7 @@
  "erft": "noord1",
  "lucht": "#a6cfec",
  "plaatjes": {
+  "tegels_platform": "tegels/tegels_platform.png",
   "ding_bad": "dingen/bad.png",
   "ding_kraam_a": "dingen/kraam_a.png",
   "ding_kraam_b": "dingen/kraam_b.png",

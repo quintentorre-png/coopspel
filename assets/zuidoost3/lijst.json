@@ -23,7 +23,12 @@
   "ding_uitkijktoren": "dingen/uitkijktoren.png",
   "ding_zuil_energiecafe": "dingen/zuil_energiecafe.png",
   "ding_zuil_moestuin": "dingen/zuil_moestuin.png",
-  "ding_zuil_samenEten": "dingen/zuil_samenEten.png"
+  "ding_zuil_samenEten": "dingen/zuil_samenEten.png",
+  "ding_riet0": "dingen/riet0.png",
+  "ding_riet2": "dingen/riet2.png",
+  "ding_watersport": "dingen/watersport.png",
+  "ding_wilg_eiland": "dingen/wilg_eiland.png",
+  "ding_wilg_oever": "dingen/wilg_oever.png"
  },
  "stroken": {
   "zo_markt3": {

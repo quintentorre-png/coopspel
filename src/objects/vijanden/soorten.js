@@ -8,7 +8,7 @@ import {
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
 import { graaien } from './gedrag/zuid.js';
-import { supporterStroom, voetbalStroom, olievat, kreeft } from './gedrag/zuidoost.js';
+import { supporterStroom, voetbalStroom, olievat, kreeft, walnotenGooien, netknoop, stroompje } from './gedrag/zuidoost.js';
 import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
@@ -82,10 +82,10 @@ const LIJST = [
       v.duikWacht = 900 + (v.soort.fase || 0) * 320;
       if (v.artSleutel === 'vijand_Meeuw') v.setTint(0x4a4a58);
     } })] },
-  // Zwarte kraai (deel 2): zit op een flatrand of lantaarnpaal, krast KRA! en duikt dan.
+  // Zwarte kraai (deel 2): zit op een flatrand of lantaarnpaal, krast KRA! en duikt dan. In de lucht laat hij walnoten vallen.
   { naam: 'Kraai', level: 'Zuidoost', b: 19, h: 14, kleur: 0x1c1c22, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, hoogte: 10, vervanger: 'vijand_Meeuw',
-    gedrag: [opvliegen({ dichtbij: 140, hoogte: 60 }), () => ({ start(v) { if (v.artSleutel === 'vijand_Meeuw') v.setTint(0x30303a); } })] },
+    gedrag: [opvliegen({ dichtbij: 140, hoogte: 60 }), walnotenGooien(), () => ({ start(v) { if (v.artSleutel === 'vijand_Meeuw') v.setTint(0x30303a); } })] },
   // Visdief (deel 3): hangt boven het water, mikt en stort zich pijlsnel omlaag.
   { naam: 'Visdief', level: 'Zuidoost', b: 23, h: 10, kleur: 0xf4f4f4, levens: 1, knuffel: 'ko', koOnderaan: true,
     zwaartekracht: false, botst: false, hoogte: 80, vervanger: 'vijand_Meeuw',
@@ -104,6 +104,12 @@ const LIJST = [
   // Veegwagen (deel 1): na afloop veegt hij de straat. Niet te verslaan; spring erover of rij mee op zijn dak.
   { naam: 'Veegwagen', level: 'Zuidoost', b: 76, h: 40, kleur: 0xe8e8e0, levens: 1, onkwetsbaar: true, vast: true, draagbaar: true,
     gedrag: [verkeer({ snelheid: 70, gebied: 480, bel: 'Piep piep!', scheldZinnen: ['Even vegen!', 'Opzij, schoonmaak!', 'Al die patatbakjes...', 'Wij vegen, jullie feesten!'] })] },
+  // Netcongestie (vijandendoc, Q "ook leuk"): een boze kabelknoop met een kabel over straat. Overbelastingsgolf in vast
+  // ritme (springen), stroompjes die op je af stuiteren. 4 klappen: de zonnepanelen van de coöp gaan aan en worden platforms.
+  { naam: 'Netknoop', level: 'Zuidoost', b: 30, h: 28, kleur: 0x2a2a2e, levens: 4, knuffel: false, pogoBaar: true, vast: true,
+    kreten: { ko: ['Ruimte op het net!'] }, gedrag: [netknoop()] },
+  { naam: 'Stroompje', level: 'Zuidoost', b: 12, h: 12, kleur: 0xf2d23d, vorm: 'rond', levens: 1, knuffel: 'ko', pogoBaar: true,
+    gedrag: [stroompje()] },
   { naam: 'Roetwolk', level: 'Zuidoost', b: 29, h: 21, kleur: 0x505050, vorm: 'rond', levens: 1,
     zwaartekracht: false, botst: false, hoogte: 30, gedrag: [zwevenNaarHeld(), donkerMaken()] },
   { naam: 'Pijpleidingworm', level: 'Zuidoost', b: 16, h: 34, kleur: 0x7c7c7c, levens: 2,

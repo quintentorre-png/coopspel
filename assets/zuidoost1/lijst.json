@@ -66,7 +66,8 @@
   "ding_hek": "dingen/hek.png",
   "ding_podium": "dingen/podium.png",
   "ding_station": "dingen/station.png",
-  "portret_zo_pionier": "portretten/portret_zo_pionier.png"
+  "portret_zo_pionier": "portretten/portret_zo_pionier.png",
+  "zo_zonnepaneel": "zo_zonnepaneel.png"
  },
  "stroken": {
   "zo_steward": {
@@ -338,6 +339,18 @@
    "b": 64,
    "h": 64,
    "schaal": 0.9
+  },
+  "vijand_Netknoop": {
+   "bestand": "vijanden/vijand_Netknoop.png",
+   "b": 48,
+   "h": 48,
+   "schaal": 1
+  },
+  "vijand_Stroompje": {
+   "bestand": "vijanden/vijand_Stroompje.png",
+   "b": 24,
+   "h": 24,
+   "schaal": 0.75
   }
  },
  "anims": {
@@ -785,11 +798,11 @@
   "vijand_Olievat_rollen": {
    "strook": "vijand_Olievat_rollen",
    "frames": [
-    4,
-    8
+    0,
+    9
    ],
-   "fps": 14,
-   "herhaal": true
+   "fps": 18,
+   "herhaal": false
   },
   "vijand_Rivierkreeft_lopen": {
    "strook": "vijand_Rivierkreeft",
@@ -933,6 +946,51 @@
     8
    ],
    "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Olievat_rolt": {
+   "strook": "vijand_Olievat_rollen",
+   "frames": [
+    10,
+    17
+   ],
+   "fps": 17,
+   "herhaal": true
+  },
+  "vijand_Netknoop_stil": {
+   "strook": "vijand_Netknoop",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Netknoop_lopen": {
+   "strook": "vijand_Netknoop",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Stroompje_stil": {
+   "strook": "vijand_Stroompje",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Stroompje_lopen": {
+   "strook": "vijand_Stroompje",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
    "herhaal": true
   }
  },
