@@ -2,13 +2,15 @@
 export const STADSDELEN = ['B', 'E', 'F', 'A', 'N', 'K', 'M', 'T'];
 
 export function laadKaartArt(scene) {
-  ['kaart_basis', 'kaart_boven', 'metro', 'pont', 'viaduct', 'skyline_ver', 'skyline_dichtbij',
-    'titel_lucht', 'titel_greep', 'titel_stad', 'titel_logo']
+  ['kaart_basis', 'kaart_namen', 'metro', 'pont', 'viaduct', 'skyline_ver', 'skyline_dichtbij',
+    'titel_lucht', 'titel_greep', 'titel_stad', 'titel_logo', 'metro_binnen', 'metro_lus']
     .forEach((n) => scene.load.image(`kaart_${n}`, `assets/kaart/${n}.png`));
   STADSDELEN.forEach((c) => {
     scene.load.image(`stadsdeel_${c}`, `assets/kaart/stadsdeel_${c}.png`);
     scene.load.image(`stadsdeel_${c}_rand`, `assets/kaart/stadsdeel_${c}_rand.png`);
+    scene.load.image(`icoon_${c}`, `assets/kaart/icoon_${c}.png`);
   });
+  scene.load.spritesheet('kaart_metro_reizigers', 'assets/kaart/metro_reizigers.png', { frameWidth: 26, frameHeight: 42 });
   scene.load.json('kaart_stadsdelen', 'assets/kaart/stadsdelen.json');
 }
 
