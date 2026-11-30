@@ -3,9 +3,10 @@
 import { nieuwwest } from './nieuwwest.js';
 import { testlevel } from './testlevel.js';
 import { speeltuin } from './speeltuin.js';
-import { wonen } from './wonen.js';
+import { oost1 } from './oost1.js';
 
-export const LEVELS = { nieuwwest, testlevel, speeltuin, wonen };
+// Oost deel 1 (Q, 30-11). 'wonen' blijft de sleutel die de kaart gebruikt voor Oost.
+export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, wonen: oost1 };
 
 // Welk level start er, en met welke art?
 export function kiesLevel() {
