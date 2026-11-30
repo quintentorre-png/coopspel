@@ -14,7 +14,7 @@ import { Held } from '../objects/Held.js';
 import { Handschoenen } from '../objects/baas/Handschoenen.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
 import { bouwDingen } from '../systems/Dingen.js';
-import { markeerGehaald } from '../kaart/plekken.js';
+import { markeerGehaald, gehaald, plekVanLevel, extraHarten } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken } from '../systems/Verdrinken.js';
 
@@ -63,7 +63,10 @@ export class LevelScene extends Phaser.Scene {
     const grondY = this.lvl.hoogte - 2 * TEGEL;
     this.werkAchtergrondBij = plaatsAchtergrond(this, grondY);
 
+    // Hoeveel harten: het gewone aantal, plus één per wereld die je al gehaald hebt (alleen in het hele spel, via de kaart).
+    this.maxLevens = HELD.LEVENS + (this.vanKaart ? extraHarten() : 0);
     this.held = new Held(this, this.lvl.start.x, this.lvl.start.y);
+    this.held.levens = this.maxLevens;
 
     const { laag, blokken, munten, vlag } = this.lvl;
     // Je mag boven het scherm uit (Q): de wereld loopt tot ver boven rij 0, de camera gaat mee.
@@ -279,7 +282,7 @@ export class LevelScene extends Phaser.Scene {
       held.levens -= 1;
       this.naarCheckpoint();
     }
-    if (this.lvl.oneindigLeven && held.levens < 1) { held.levens = HELD.LEVENS; this.hud.werkBij(); }
+    if (this.lvl.oneindigLeven && held.levens < 1) { held.levens = this.maxLevens; this.hud.werkBij(); }
     if (held.levens <= 0) { if (KO_AAN()) { this.hud.werkBij(); startKnockout(this); } else this.herstart(); }
 
     this.werkAchtergrondBij(this.cameras.main);
@@ -543,9 +546,10 @@ export class LevelScene extends Phaser.Scene {
   herstart() {
     this.scene.stop('hud');
     if (this.klaar && this.vanKaart) {
+      const nieuw = !gehaald().includes(this.vanKaart) && !!plekVanLevel(this.vanKaart);
       markeerGehaald(this.vanKaart);
       markeerGehaald(this.levelNaam);
-      this.scene.start('kaart', { vorige: this.vanKaart });
+      this.scene.start('kaart', { vorige: this.vanKaart, nieuwHart: nieuw });
       return;
     }
     this.scene.restart();
