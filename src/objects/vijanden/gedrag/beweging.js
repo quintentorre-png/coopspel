@@ -606,15 +606,19 @@ export const kraanSlinger = ({ lengte = 58, hoek = 50, tijd = 2.8, haak = 56 } =
       v.anker = { x: v.thuis.x, y: v.thuis.y };
       v.touw = v.scene.add.graphics().setDepth(4);
       v.body.friction.x = 0;   // meerijden regelt Vijandbeheer (draagbaar), niet de physics: anders dubbel
+      // Q 30-11: de containers schudden. Daarom zetten we ze elke frame precies op hun slingerplek (de physics
+      // verplaatst ze niet zelf), en bewaren we de snelheid alleen om de held te laten meerijden.
+      v.body.moves = false;
       const p = plek(v);
-      v.body.reset(p.x, p.y + haak);
+      v.setPosition(p.x, p.y + haak);
     },
     bijwerken(v, dt) {
       if (dt <= 0) return;
       v.t += dt;
       const p = plek(v);
-      // Met snelheid bewegen (niet verzetten): dan rijdt de held mee en duwt de container hem echt.
-      v.body.setVelocity((p.x - v.x) / dt, (p.y + haak - v.y) / dt);
+      const nx = p.x; const ny = p.y + haak;
+      v.body.velocity.set((nx - v.x) / dt, (ny - v.y) / dt);
+      v.setPosition(nx, ny);
       v.richting = 1;
       const hx = v.x; const hy = v.y - haak;
       v.touw.clear();
