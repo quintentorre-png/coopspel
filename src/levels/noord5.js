@@ -1,0 +1,95 @@
+// Noord, deel 5: Het Groene Veld (Q 30-11: voedselwereld). Het laatste level van Noord: de eindbaas De Grote Grijper.
+// Gemaakt met project-map art/noord/stijlgids/level5.py (pas dat script aan en draai het opnieuw).
+//   0-43     Het Groene Veld: oogstkramen, de buren waarschuwen je.
+//   44-68    De arena (één scherm): stapels groentekisten. De Grote Grijper hangt aan zijn kabel boven het veld.
+//            Zie src/objects/baas/GroteGrijper.js. Na de baas: de Voedselpionier geeft je de Rankenhaak.
+//
+// Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
+import { NOORD1_DINGEN } from './noord1_dingen.js';
+import { NOORD2_DINGEN } from './noord2_dingen.js';
+import { NOORD5_DINGEN } from './noord5_dingen.js';
+
+export const noord5 = {
+  naam: 'Noord 5: Het Groene Veld',
+  art: 'noord5', // plaatjes in assets/noord5/ (erft noord4 -> noord3 -> noord2 -> noord1 -> ...)
+  vaardigheden: { zwaard: true, schildstoot: true, bliksem: true },
+  volgende: 'centraal1',
+  klaarTekst: 'De Grote Grijper verslagen! De oogst is weer van de buurt.',
+  baas: 'grotegrijper',
+  // De arena (in tegels): van x tot x (muren van kisten), vloer = rij van de grond, start = hier begint het gevecht.
+  arena: { van: 44, tot: 69, vloer: 34, start: 48 },
+  randjes: true,
+  eigenDingen: { ...NOORD1_DINGEN, ...NOORD2_DINGEN, ...NOORD5_DINGEN },
+  kamers: [{ naam: 'buiten', vanX: 0, totX: 69 }],
+  tegelsoorten: [],
+  dingen: [
+    { soort: 'boom', x: 4 },
+    { soort: 'kraam_a', x: 12 },
+    { soort: 'zuil', poster: 'oogstfeest', x: 22 },
+    { soort: 'boom', x: 28 },
+    { soort: 'kraam_c', x: 32 },
+    { soort: 'boom', x: 40 },
+    { soort: 'kisten_9', x: 47 },
+    { soort: 'kisten_5', x: 51 },
+    { soort: 'kisten_5', x: 61 },
+    { soort: 'kisten_9', x: 65 },
+  ],
+  ladders: [],
+  vijanden: [
+    { naam: 'Noorderling', x: 7, vloer: 34 }, { naam: 'Noorderling', x: 25, vloer: 34 },
+  ],
+  vanzelfPraten: [1],
+  uitroep: [1],
+  praters: ['nd_veld'],
+  knuffelZinnen: {
+    Noorderling: ['Zet hem op!', 'Haal onze oogst terug!', 'Samen!'],
+  },
+  kaart: [
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "        o   o             o   o                                       ",
+    "                                                                      ",
+    "                                                                      ",
+    "                                                                      ",
+    "  P               N                 C                                 ",
+    "######################################################################",
+    "######################################################################"
+  ],
+  bordjes: [
+    { x: 1, y: 29, tekst: 'Het Groene Veld' },
+  ],
+  gesprekken: [
+    [ // 1 boer op het veld (spreekt je zelf aan: de waarschuwing voor de baas)
+      { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'Daar ben je! Kijk, boven het veld. De Grote Grijper. Hij grijpt alles wat wij samen telen.' },
+      { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'Onze kolen, onze pompoenen. Hij verkoopt ze straks terug in de supermarkt, voor het dubbele.' },
+      { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'We hebben kisten opgestapeld op het veld. Klim erop als het moet. Wij staan achter je!' },
+    ],
+  ],
+};

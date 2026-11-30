@@ -13,6 +13,7 @@ import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
 import { Handschoenen } from '../objects/baas/Handschoenen.js';
 import { OlieMonster } from '../objects/baas/OlieMonster.js';
+import { GroteGrijper } from '../objects/baas/GroteGrijper.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
 import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
@@ -91,7 +92,8 @@ export class LevelScene extends Phaser.Scene {
     this.vijanden = new Vijandbeheer(this);
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
     // Eindbaas (Zuidoost deel 4): het Olie-Monster op het groene dak van De Groene Hub.
-    const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster };
+    // Eindbaas (Noord deel 5): De Grote Grijper boven Het Groene Veld.
+    const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster, grotegrijper: GroteGrijper };
     this.baas = BAZEN[this.levelData.baas] ? new BAZEN[this.levelData.baas](this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));
     // Eigen systemen van een level (bijv. de wolvenjacht of de rijdende metro in de eindwereld).
