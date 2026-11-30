@@ -1,6 +1,7 @@
 // Laadt de echte art van het level (als die er is) en maakt grijze blokjes
 // voor alles wat nog ontbreekt. Met ?grijs in de link is alles grijs.
 import { GRIJS, TEGEL, HELD, HOOGTE } from '../config.js';
+import { geluid } from '../geluid/Geluid.js';
 import { maakAchtergrondLagen } from '../systems/Parallax.js';
 import { laadArt, maakAnimaties } from '../systems/Art.js';
 import { kiesLevel } from '../levels/alle.js';
@@ -13,6 +14,7 @@ export class BootScene extends Phaser.Scene {
     this.keuze = kiesLevel();
     laadArt(this, this.keuze.art);
     laadKaartArt(this);
+    geluid.laadAlles();   // effecten alvast klaarzetten, zodat het eerste geluid niet stil blijft
   }
 
   create() {

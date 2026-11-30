@@ -3,6 +3,7 @@ import { BREEDTE, HOOGTE, HELD } from '../config.js';
 import { Dialoog } from '../ui/Dialoog.js';
 import { Aanraakknoppen } from '../ui/Aanraakknoppen.js';
 import { Uitleg } from '../ui/Uitleg.js';
+import { maakPauzeknop } from '../ui/Pauzeknop.js';
 
 export class HudScene extends Phaser.Scene {
   constructor() { super('hud'); }
@@ -11,7 +12,7 @@ export class HudScene extends Phaser.Scene {
 
   create() {
     this.harten = Array.from({ length: HELD.LEVENS }, (_, i) => this.add.image(8 + i * 9, 8, 'hart').setOrigin(0));
-    this.muntTekst = this.add.text(BREEDTE - 8, 6, '', { fontFamily: 'monospace', fontSize: '9px', color: '#ffffff' }).setOrigin(1, 0);
+    this.muntTekst = this.add.text(BREEDTE - 26, 6, '', { fontFamily: 'monospace', fontSize: '9px', color: '#ffffff' }).setOrigin(1, 0);
     this.knoppen = new Aanraakknoppen(this);
     this.uitleg = new Uitleg(this, this.knoppen);
     this.dialoog = new Dialoog(this);
@@ -22,6 +23,7 @@ export class HudScene extends Phaser.Scene {
     // Op een telefoon: tik ergens op het scherm om het gesprek verder te lezen.
     this.getikt = false;
     this.input.on('pointerdown', () => { if (this.dialoog.groep.visible) this.getikt = true; });
+    maakPauzeknop(this, 'level');
     this.werkBij();
   }
 

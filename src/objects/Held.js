@@ -3,6 +3,7 @@
 // even zweven bovenin, sneller vallen, slaan naar voren en stuiteren (omlaag in de lucht).
 // Extra's (aan/uit in config.js of de testomgeving): rennen, dubbelsprong, dash, muursprong.
 import { HELD, WERELD } from '../config.js';
+import { geluid } from '../geluid/Geluid.js';
 import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 import * as Beweging from './HeldBeweging.js';
 
@@ -239,6 +240,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (HELD.KAN_DASH && b.net('dash') && this.dashKlaar && this.dashTijd <= 0) {
       this.dashTijd = HELD.DASH_MS;
       this.dashKlaar = false;
+      geluid.effect('dash');
       if (richting !== 0) this.kijkt = richting;
     }
     // Springen tijdens een dash op de grond: de dash stopt en je neemt de vaart mee de lucht in.
@@ -310,6 +312,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.setVelocityY(-HELD.SPRONG);
         this.coyote = 0;
         this.buffer = 0;
+        geluid.effect('springen');
         const vx = Math.abs(this.body.velocity.x);
         const meeTe = Math.max(vx, this.naDash > 0 ? HELD.DASH_SNELHEID * 0.85 : 0);
         this.luchtVaart = meeTe > HELD.LOOP * 1.05 ? meeTe : 0;
@@ -319,6 +322,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         const kant = this.muurKant || this.muurLaatst;
         this.setVelocity(-kant * HELD.LOOP * 1.3, -HELD.SPRONG * 0.95);
         this.kijkt = -kant;
+        geluid.effect('springen', { toon: 1.08 });
         this.muurSlot = 160;
         this.muurTijd = 0;
         this.buffer = 0;
@@ -326,6 +330,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         // Altijd een echte nieuwe sprong omhoog, ook als je nog aan het stijgen was.
         this.setVelocityY(Math.min(this.body.velocity.y, -HELD.SPRONG * HELD.DUBBEL_KRACHT));
         this.dubbelBezig = true;
+        geluid.effect('dubbelsprong');
         this.luchtSprongen -= 1;
         this.buffer = 0;
         this.dubbelWolkje();
@@ -533,6 +538,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   // De aanval: met zwaard een slag, zonder zwaard een knuffel.
   probeerKnuffel() {
     if (this.knuffelPauze > 0 || this.knuffelt || !this.opGrond) return false;
+    geluid.effect('knuffel');
     if (this.magDashSlag()) {
       // Zonder zwaard is de dash-aanval een knuffelduik vooruit.
       this.beginDashSlag();
@@ -572,6 +578,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.slagPauze > 0 || this.pogo) return false;
     this.slagTijd = HELD.SLAG_MS;
     this.slagPauze = HELD.SLAG_PAUZE_MS;
+    geluid.effect('zwaard');
     this.slagKracht = 1;
     this.bukSlag = !!this.bukt;
     this.comboStap = 0;
@@ -610,6 +617,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   // kracht: sommige dingen geven een hogere stuiter (de stuiterbubbel), en dan mag je ook weer dubbelspringen.
   stuiter(kracht) {
     this.setVelocityY(-(kracht || HELD.POGO_STUIT));
+    geluid.effect('springen', { toon: 1.2 });
     if (kracht && HELD.KAN_DUBBELSPRONG && this.vaardig.dubbelsprong) this.luchtSprongen = 1;
     this.coyote = 0;
     this.dashKlaar = true; // na een stuiter mag je weer dashen
@@ -618,6 +626,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   raak(vanX) {
     if (this.onkwetsbaar > 0 || this.schildt) return false;
     this.levens -= 1;
+    geluid.effect('geraakt');
     this.omver(vanX, 120, -180);
     this.onkwetsbaar = HELD.ONKWETSBAAR_MS;
     return true;

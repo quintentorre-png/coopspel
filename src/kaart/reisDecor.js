@@ -8,8 +8,9 @@ const meng = (a, b, t) => {
   return Phaser.Display.Color.GetColor(c.r, c.g, c.b);
 };
 
-// opties: lucht (hex), voertuig 'metro' of 'pont', stil = metro rijdt voorbij in plaats van mee te gaan
-export function maakReisDecor(scene, { lucht, voertuig = 'metro', viaductY = 140, stil = false }) {
+// opties: lucht (hex), voertuig 'metro' of 'pont', stil = metro rijdt voorbij in plaats van mee te gaan,
+// binnen = je zit zelf in de metro: alleen de stad en het viaduct ernaast schieten voorbij
+export function maakReisDecor(scene, { lucht, voertuig = 'metro', viaductY = 140, stil = false, binnen = false }) {
   const s = scene;
   // Lucht als verloop: bovenaan donkerder, bij de horizon lichter.
   const g = s.add.graphics().setDepth(0);
@@ -42,6 +43,7 @@ export function maakReisDecor(scene, { lucht, voertuig = 'metro', viaductY = 140
   } else {
     baan = s.add.tileSprite(0, viaductY, BREEDTE, 60, 'kaart_viaduct').setOrigin(0).setDepth(4);
     voertuigBeeld = s.add.image(stil ? -240 : BREEDTE / 2 + 30, viaductY + 1, 'kaart_metro').setOrigin(0.5, 1).setDepth(5);
+    if (binnen) voertuigBeeld.setVisible(false);
   }
 
   let golf = 0;
@@ -49,7 +51,7 @@ export function maakReisDecor(scene, { lucht, voertuig = 'metro', viaductY = 140
   return {
     voertuig: voertuigBeeld,
     bijwerken(dt) {
-      const snel = stil ? 0.15 : 1;
+      const snel = stil ? 0.15 : binnen ? 3 : 1;
       wolken.forEach((w, i) => { w.x -= (4 + i) * dt * (stil ? 1 : 2); if (w.x < -30) w.x = BREEDTE + 30; });
       ver.tilePositionX += 12 * dt * snel;
       dichtbij.tilePositionX += 34 * dt * snel;
@@ -67,7 +69,7 @@ export function maakReisDecor(scene, { lucht, voertuig = 'metro', viaductY = 140
         voertuigBeeld.x += 150 * dt;
         if (voertuigBeeld.x > BREEDTE + 120) { voertuigBeeld.x = -120; wachten = 3; }
       } else {
-        baan.tilePositionX += 180 * dt;
+        baan.tilePositionX += (binnen ? 420 : 180) * dt;
         golf += dt;
         voertuigBeeld.y = viaductY + 1 + (Math.sin(golf * 18) > 0.85 ? -1 : 0);   // klein schokje over de rails
       }

@@ -1,5 +1,6 @@
 // Het speelbare level: held, grond, vijanden, munten, gesprekken.
 import { HOOGTE, TEGEL, WERELD, HELD } from '../config.js';
+import { geluid } from '../geluid/Geluid.js';
 
 // Zo hoog (in pixels boven rij 0) kan de held maximaal komen.
 const BOVEN_MAX = 600;
@@ -333,6 +334,7 @@ export class LevelScene extends Phaser.Scene {
 
   pakMunt(munt) {
     munt.destroy();
+    geluid.effect('munt');
     this.munten += 1;
     this.hud.werkBij();
   }

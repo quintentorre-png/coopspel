@@ -6,6 +6,7 @@ import { HudScene } from './scenes/HudScene.js';
 import { TitelScene } from './scenes/TitelScene.js';
 import { KaartScene } from './scenes/KaartScene.js';
 import { ReisScene } from './scenes/ReisScene.js';
+import { OptiesScene } from './scenes/OptiesScene.js';
 import { VerliesScene } from './scenes/VerliesScene.js';
 
 // Geluid testen zonder spel: dezelfde link met ?geluid erachter.
@@ -32,7 +33,7 @@ const spel = alleenGeluid ? null : new Phaser.Game({
     // hapert het op schermen van 90 of 120 Hz (veel telefoons en laptops).
     arcade: { gravity: { y: WERELD.ZWAARTEKRACHT }, debug: false, fixedStep: false },
   },
-  scene: [BootScene, LevelScene, HudScene, TitelScene, KaartScene, ReisScene, VerliesScene],
+  scene: [BootScene, LevelScene, HudScene, TitelScene, KaartScene, ReisScene, VerliesScene, OptiesScene],
 });
 
 // Handig om in de console te proberen.

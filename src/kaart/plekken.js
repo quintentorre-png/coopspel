@@ -54,6 +54,10 @@ const SLEUTEL = 'coopspel_gehaald';
 export function gehaald() {
   try { return JSON.parse(localStorage.getItem(SLEUTEL) || '[]'); } catch (e) { return []; }
 }
+export function wisVoortgang() {
+  try { localStorage.removeItem(SLEUTEL); } catch (e) { /* geen opslag */ }
+}
+
 export function markeerGehaald(level) {
   try {
     const lijst = gehaald();
