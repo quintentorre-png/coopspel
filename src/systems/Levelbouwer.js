@@ -5,10 +5,10 @@ import { Persoon } from '../objects/Persoon.js';
 // Letters in de kaart die een vijandsoort neerzetten.
 const VIJAND_LETTERS = {
   E: 'Loper', p: 'Maatpakje', j: 'Folderjongen', k: 'Opkoopbrief', r: 'Rat', z: 'Zakenman', m: 'Meeuw', b: 'Bewoner',
-  w: 'Winkelwagen', f: 'Fatbike',
+  w: 'Winkelwagen', f: 'Fatbike', a: 'Forens', q: 'Marktbezoeker', y: 'Parkganger',
 };
 
-const TEGELSOORTEN = { straat: 1, platform: 3, school: 5, vloer: 7 };
+const TEGELSOORTEN = { straat: 1, platform: 3, school: 5, vloer: 7, markt: 8, park: 10 };
 
 // Eerste regel in level.tegelsoorten die past, anders straat.
 // Regel: { soort, vanX, totX, vanY, totY } (in tegels, grenzen doen mee).
@@ -38,7 +38,7 @@ export function bouwLevel(scene, level) {
   const kaart = scene.make.tilemap({ data, tileWidth: TEGEL, tileHeight: TEGEL });
   const set = kaart.addTilesetImage('tegels_alle', 'tegels_alle', TEGEL, TEGEL, 0, 0, 0);
   const laag = kaart.createLayer(0, set, 0, 0);
-  laag.setCollision([1, 2, 3, 4, 5, 6, 7]);
+  laag.setCollision([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
 
   // Water in de gaten van de vloer (alleen als er art voor is).
   if (scene.textures.exists('water')) {

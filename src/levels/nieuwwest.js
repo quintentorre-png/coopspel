@@ -1,18 +1,19 @@
-// Level 1: Nieuw-West. Je loopt door je eigen wijk naar de buurtkamer (RuParé)
+// Level 1: Nieuw-West. Je loopt van station Lelylaan door je eigen wijk naar de buurtkamer (RuParé)
 // en leert onderweg de besturing. Binnen legt de coöperatieman uit waar het om gaat
 // en krijg je het coöperatiezwaard.
 //
-// Q, ronde 3: platformen zijn echte dingen uit de wijk (tramhalte, container, lantaarnpaal,
-// verhuiswagen, portiekflat met balkons, steiger, marktkramen, bootje). Je loopt erlangs of springt erop.
-// Nog geen wapen: je aanval is een knuffel (je pakt ze echt vast). Vijanden: ratten, zakenmensen
-// (vallen om na een knuffel) en meeuwen die af en toe duiken (bukken!). Bewoners knuffel je ook,
-// die zeggen iets aardigs terug.
-//
-// Ladders en lantaarnpalen kun je beklimmen (omhoog/omlaag), en je kunt boven het scherm uit: de camera gaat mee.
+// Q, 29-11 (na ronde 8): terug naar de basis van ronde 6, korter, vier delen die echt anders zijn:
+//   0-69     Station Lelylaan: tegels, forenzen, ratten, een meeuw. Tramhalte, container, lantaarnpaal.
+//   70-149   Osdorpplein, markt: klinkers, marktbezoekers met winkelwagens, zakenmensen. Van kraam naar kraam.
+//   150-239  Sloterpark en Sloterplas: gras, water met bootjes, parkgangers, fatbikes, meeuwen.
+//   240-289  RuParé en de buurtkamer.
+// Klimmen alleen op dingen op mensmaat (halte, lantaarnpaal, kraam, vrachtwagen, steiger, letters).
+// Grote gebouwen staan alleen op de achtergrond.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt, D deur,
 // M de coöperatieman (gesprek eindigt het level), r Rat, z Zakenman, m Meeuw, b Bewoner,
-// w Winkelwagen (van de bewoner ernaast; op hol als een zakenpersoon die bewoner opzij duwt), f Fatbike (verkeer, scheldt).
+// a Forens, q Marktbezoeker, y Parkganger,
+// w Winkelwagen (van de bewoner ernaast; op hol als een zakenpersoon die bewoner opzij duwt), f Fatbike (verkeer).
 
 export const nieuwwest = {
   naam: 'Nieuw-West',
@@ -20,121 +21,86 @@ export const nieuwwest = {
   vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
   // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen niet bij de deur van de buurtkamer.
-  veiligVanaf: 505,
+  veiligVanaf: 246,
   // Twee kamers: de straat en de buurtkamer. De camera blijft binnen de kamer waar je bent.
   kamers: [
-    { naam: 'straat', vanX: 0, totX: 513, boven: 320 }, // boven: zo ver mag de camera boven het scherm komen
-    { naam: 'buurtkamer', vanX: 514, totX: 548 },
+    { naam: 'straat', vanX: 0, totX: 254, boven: 96 }, // boven: zo ver mag de camera boven het scherm komen (laag, Q: geen gaten zien)
+    { naam: 'buurtkamer', vanX: 255, totX: 289 },
   ],
-  gevel: { vanX: 499, totX: 513, vanY: 4 },
+  gevel: { vanX: 240, totX: 254, vanY: 4 },
   tegelsoorten: [
-    { soort: 'vloer', vanX: 516, totX: 538, vanY: 12, totY: 12 },
-    { soort: 'school', vanX: 514 },
+    { soort: 'vloer', vanX: 257, totX: 279, vanY: 12, totY: 12 },
+    { soort: 'school', vanX: 255 },
     { soort: 'platform', totY: 11 },
+    { soort: 'markt', vanX: 70, totX: 149 },
+    { soort: 'park', vanX: 150, totX: 239 },
   ],
   // Dingen om op te klimmen (zie src/systems/Dingen.js): x = midden in tegels.
   dingen: [
+    // Station Lelylaan
     { soort: 'halte', x: 23 },
+    { soort: 'zuil', poster: 'cwb', x: 36 },
     { soort: 'container', x: 52 },
     { soort: 'lamp', x: 56 },
+    { soort: 'zuil', poster: 'devlugt', x: 66 },
+    // Osdorpplein, markt
     { soort: 'container', x: 74 },
     { soort: 'vrachtwagen', x: 83 },
-    { soort: 'flat', x: 99 },
-    { soort: 'boot', x: 109, y: 12.95 },
-    { soort: 'steiger', x: 122 },
-    { soort: 'kraam_rood', x: 130 },
-    { soort: 'kraam_blauw', x: 135 },
-    { soort: 'kraam_rood', x: 140 },
+    { soort: 'kraam_rood', x: 97 },
+    { soort: 'kraam_blauw', x: 102 },
+    { soort: 'kraam_rood', x: 107 },
+    { soort: 'kraam_blauw', x: 112 },
+    { soort: 'zuil', poster: 'meentcoop', x: 116 },
+    { soort: 'steiger', x: 123 },
+    { soort: 'kraam_rood', x: 131 },
+    { soort: 'kraam_blauw', x: 136 },
+    { soort: 'kraam_rood', x: 141 },
     { soort: 'lamp', x: 146 },
-    // Osdorpplein: tramhalte (lijn 1), winkelcentrum, markt
-    { soort: 'galerijflat', x: 176 },
-    { soort: 'galerijflat', x: 236 },
-    { soort: 'halte', x: 166 },
-    { soort: 'lamp', x: 194 },
-    { soort: 'winkelcentrum', x: 205 },
-    { soort: 'kraam_rood', x: 218 },
-    { soort: 'kraam_blauw', x: 223 },
-    { soort: 'kraam_rood', x: 228 },
-    { soort: 'container', x: 241 },
-    { soort: 'lamp', x: 254 },
-    // Ronde 8: Plein '40-'45 en Slotermeer: Glazen Huis, Westerlicht, Verfdoos-flat, BRET, Kaskantine
-    { soort: 'glazenhuis', x: 266 },
-    { soort: 'westerlicht', x: 280 },
-    { soort: 'verfdoos', x: 304 },
-    { soort: 'bret', x: 320 },
-    { soort: 'kaskantine', x: 340 },
-    // Wooncoöperatie Eureka! in aanbouw
-    { soort: 'bouwplaats', x: 362 },
-    // Sloterpark en de Sloterplas
-    { soort: 'ylamp', x: 387 },
-    { soort: 'landschap', x: 395 },                // Groot Landschap van Wessel Couzijn
-    { soort: 'iamsterdam', x: 424 },              // I amsterdam-letters aan de Sloterplas: klim erop
-    { soort: 'ylamp', x: 404 },
-    { soort: 'boot', x: 410.5, y: 12.95 },
-    { soort: 'ylamp', x: 417 },
-    { soort: 'boot', x: 442, y: 12.95 },
-    { soort: 'ylamp', x: 452 },
-    { soort: 'meervaart', x: 470 },
-    { soort: 'ylamp', x: 484 },
-    // Aanplakzuilen met posters (je kunt erop staan). Community Wealth Building en Meentcoop komen
-    // in elk stadsdeel vaker terug, de rest zijn echte organisaties uit Nieuw-West met hun eigen logo
-    // (Cinema De Vlugt, Ru Paré Community, Fruittuin van West, Tuinen van West). Niets verzonnen (Q).
-    { soort: 'zuil', poster: 'devlugt', x: 21 },
-    { soort: 'zuil', poster: 'cwb', x: 40 },
-    { soort: 'zuil', poster: 'rupare', x: 96 },
-    { soort: 'zuil', poster: 'renieuw', x: 158 },
-    { soort: 'zuil', poster: 'cwb', x: 185 },
-    { soort: 'zuil', poster: 'renieuw', x: 249 },
-    { soort: 'zuil', poster: 'meentcoop', x: 272 },
-    { soort: 'zuil', poster: 'cwb', x: 347 },
-    { soort: 'zuil', poster: 'fruittuin', x: 375 },
-    { soort: 'zuil', poster: 'tuinenvanwest', x: 437 },
-    { soort: 'zuil', poster: 'cwb', x: 457 },
-    { soort: 'zuil', poster: 'rupare', x: 492 },
+    // Sloterpark en Sloterplas
+    { soort: 'ylamp', x: 155 },
+    { soort: 'zuil', poster: 'cwb', x: 157.5 },
+    { soort: 'boot', x: 164.5, y: 12.95 },
+    { soort: 'iamsterdam', x: 184.5 },
+    { soort: 'ylamp', x: 200 },
+    { soort: 'boot', x: 207, y: 12.95 },
+    { soort: 'boot', x: 213.5, y: 12.95 },
+    { soort: 'ylamp', x: 222 },
+    { soort: 'zuil', poster: 'tuinenvanwest', x: 230 },
+    { soort: 'zuil', poster: 'rupare', x: 236 },
   ],
   // Losse ladders: x = midden in tegels, van = bovenkant, tot = onderkant (in tegels).
-  ladders: [
-    { x: 95, van: 4.15, tot: 12 },     // brandladder tegen de portiekflat, tot op het dak
-    { x: 477, van: 6.6, tot: 12 },     // onderhoudsladder tegen de Meervaart (zilveren dak)
-  ],
+  ladders: [],
   // Munten die hoger liggen dan de kaart (boven het scherm): x en y in tegels.
   extraMunten: [
     { x: 56, y: -1 },
-    { x: 120, y: -2 }, { x: 121, y: -2.5 }, { x: 122, y: -2.7 }, { x: 123, y: -2.5 }, { x: 124, y: -2 },
-    { x: 205, y: 1 }, { x: 206, y: 0.5 }, { x: 207, y: 1 },            // boven het winkelcentrum
-    { x: 366, y: -1 }, { x: 367, y: -1.5 }, { x: 368, y: -1 },          // boven de bouwkraan
-    { x: 466, y: -1.5 }, { x: 467, y: -2 }, { x: 468, y: -2.2 }, { x: 469, y: -2 }, { x: 470, y: -1.5 }, // Meervaart-toren
+    { x: 121, y: -2 }, { x: 122, y: -2.5 }, { x: 123, y: -2.7 }, { x: 124, y: -2.5 }, { x: 125, y: -2 },
   ],
   kaart: [
-    '#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ##                       ##########',
-    '#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ooooo                                       ##                       ##########',
-    '#                                                                                                                                                                                                                                                                                                           oooo                                                        ooooo                                                                                                                                                     ##                       ##########',
-    '#                                                                                                ooooo                  ooooo                                                                                 ooooo                                                                                                                                                                                                               ooooo                                                                                           ###################################',
-    '#                                                                                                                                                                                                                                                                                                                             oooo                                                                                                             oo                                                                                 ##                      ###########',
-    '#                                                       o                                          o                                              o                                                                                     ooo                                                                                                                                                                                                    ##                                                                                 ##                      ###########',
-    '#                                                                              oooooo                                                                                                                                                                                                             oooo                                                                                                                                                  ooooo                                                                     ##                      ###########',
-    '#                                                                                     o            o                                                                                                                                                                                                                                                                                                                     oooo              ##                                                                                     ##  #######             ###########',
-    '#                    ooooo                                                                                                        o    o    o                                   ooooo                                                                                                                                                                                                                                                                                                                                             ##                      ###########',
-    '#                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ##                                                           ##                      ###########',
-    '#                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ## ##                                                           ##                      ###########',
-    '#  P      N                         C    b     z           r      m                         b C     z        m      C                b m  z    r         C                  z     b                 b  w   z        m       b     N z               b  w  z       C         C      z         b             m                          r       b          z          r           N             C   N   f                         m         C       f            ## ## ##   z       b       m       f       C        C         D    ##  D             M     ###########',
-    '###############################   ######################################################################           #####################################################################################################################################################################################################################################################################################################      ##########################     ########################################################################################################',
-    '###############################   ######################################################################           #####################################################################################################################################################################################################################################################################################################      ##########################     ########################################################################################################',
+    "#                                                                                                                                                                                                                                                              ##                       ##########",
+    "#                                                                                                                                                                                                                                                              ##                       ##########",
+    "#                                                                                                                                                                                                                                                              ##                       ##########",
+    "#                                                                                                                                                                                                                                                              ###################################",
+    "#                                                                                                                                                                                                                                                              ##                      ###########",
+    "#                                                       o                                                                                                                                                                                                      ##                      ###########",
+    "#                                                                               oooooo                                                                                            ooooooooooooo                                                                ##                      ###########",
+    "#                                                                                                                                                                                                                                                              ##  #######             ###########",
+    "#                    ooooo                                                                      oooooooooooooooo                 ooooooooooooo                   ooooooo                                     ooooooooooo                                       ##                      ###########",
+    "#                                                                                                                                                                                                                                                              ##                      ###########",
+    "#                                                                                                                                                                                                                                                              ##                      ###########",
+    "#  P     N          a                C    a       a         r      m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             f       y                    C    y   N    y      C         D    ##  D             M     ###########",
+    "###############################   ##############################################################################################################################         ###################################             #########################################################################",
+    "###############################   ##############################################################################################################################         ###################################             #########################################################################"
   ],
   bordjes: [
-    { x: 6, y: 8, tekst: 'jouw wijk in Nieuw-West' },
+    { x: 6, y: 8, tekst: 'station Lelylaan' },
     { x: 18, y: 9, tekst: 'spring op het dak' },
-    { x: 38, y: 9, tekst: 'X = knuffelen' },
+    { x: 46, y: 8, tekst: 'X = knuffelen' },
     { x: 62, y: 9, tekst: 'omlaag = bukken' },
     { x: 70, y: 8, tekst: 'omlaag + springen: eraf' },
-    { x: 160, y: 9, tekst: 'Osdorpplein' },
-    { x: 352, y: 6, tekst: 'wooncoöperatie Eureka! in aanbouw' },
-    { x: 262, y: 7, tekst: "Plein '40-'45" },
-    { x: 322, y: 5, tekst: 'BRET' },
-    { x: 392, y: 4, tekst: 'Groot Landschap' },
-    { x: 383, y: 8, tekst: 'Sloterpark' },
-    { x: 388, y: 5, tekst: 'pas op: fatbikes!' },
-    { x: 526, y: 2.6, tekst: 'de buurtkamer' },
+    { x: 88, y: 9, tekst: 'markt Osdorpplein' },
+    { x: 151, y: 8, tekst: 'Sloterpark' },
+    { x: 172, y: 9, tekst: 'pas op: fatbikes!' },
+    { x: 267, y: 2.6, tekst: 'de buurtkamer' },
   ],
   // Gesprekken met buurtbewoners, in volgorde van de N's in de kaart.
   gesprekken: [
@@ -147,14 +113,6 @@ export const nieuwwest = {
       { spreker: 'Marktkoopvrouw', portret: 'portret_buurtbewoner_2', tekst: 'Hé jij! Proef eens: msemen, vers van de plaat.' },
       { spreker: 'Jij', tekst: 'Mmm! Wat lekker.' },
       { spreker: 'Marktkoopvrouw', portret: 'portret_buurtbewoner_2', tekst: 'Turks brood, roti, baklava, kibbeling. Op dit plein eet je de hele wereld rond.' },
-    ],
-    // Wooncoöperatie Eureka! (Slotermeer, Research ronde 8): 100 woningen, CO2-neutraal, betaald met obligettes van buurtgenoten.
-    [
-      { spreker: 'Eureka!', portret: 'portret_buurtbewoner_2', tekst: 'Hé! Leuk je hier te zien!' },
-      { spreker: 'Eureka!', portret: 'portret_buurtbewoner_2', tekst: 'Dit wordt Eureka!, ons huis. Honderd woningen, en we bouwen het samen als wooncoöperatie.' },
-      { spreker: 'Jij', tekst: 'Samen? Van wie is het dan?' },
-      { spreker: 'Eureka!', portret: 'portret_buurtbewoner_2', tekst: 'Van ons allemaal. De buurt heeft meebetaald met obligettes. Van baby tot opa van honderd woont hier straks.' },
-      { spreker: 'Eureka!', portret: 'portret_buurtbewoner_2', tekst: 'Coöperaties doen het zo goed in Nieuw-West! Groet ze in de buurtkamer van me.' },
     ],
     // Picknick aan de Sloterplas.
     [

@@ -160,7 +160,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
   geknuffeld(held) {
     if (!this.active || this.ko || this.knuffelBezig) return;
     const s = this.scene;
-    const zinnen = (s.levelData && s.levelData.knuffelZinnen && s.levelData.knuffelZinnen[this.soort.knuffelZinnen || this.naam]) || [];
+    const kz = (s.levelData && s.levelData.knuffelZinnen) || {};
+    const zinnen = kz[this.soort.knuffelZinnen || this.naam] || (this.soort.vriendelijk ? kz.Bewoner : null) || [];
     this.knuffelBezig = true;
     this.duikt = false;
     this.verdoofd = 99999;
@@ -235,7 +236,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
       if (!this.active) return;
       this.knuffelBezig = false;
       this.verdoofd = 0;
-      const zinnen = (s.levelData && s.levelData.duwZinnen && s.levelData.duwZinnen[this.naam]) || [];
+      const dz = (s.levelData && s.levelData.duwZinnen) || {};
+      const zinnen = dz[this.naam] || dz.Bewoner || [];
       if (zinnen.length) s.zegIets(this, Phaser.Utils.Array.GetRandom(zinnen));
     };
     if (neer && s.anims.exists(neer)) {

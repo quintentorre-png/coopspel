@@ -28,6 +28,17 @@ const LIJST = [
   { naam: 'Bewoner', level: 'Nieuw-West', b: 18, h: 41, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
     vriendelijk: true, pogoBaar: false, art: ['bewoner_1', 'bewoner_2', 'bewoner_3'],
     vervanger: ['persoon_1', 'persoon_2'], gedrag: [lopen({ snelheid: 16 })] },
+  // Per deel van Nieuw-West eigen mensen (Q): forenzen bij Lelylaan, marktbezoekers op het Osdorpplein,
+  // parkgangers in het Sloterpark. Zolang hun plaatjes er niet zijn: de gewone bewoners.
+  { naam: 'Forens', level: 'Nieuw-West', b: 18, h: 41, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
+    vriendelijk: true, pogoBaar: false, art: ['forens_1', 'forens_2'],
+    vervanger: ['bewoner_1', 'bewoner_3'], gedrag: [lopen({ snelheid: 26, bereik: 70 })] },
+  { naam: 'Marktbezoeker', level: 'Nieuw-West', b: 18, h: 41, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
+    vriendelijk: true, pogoBaar: false, art: ['markt_1', 'markt_2'],
+    vervanger: ['bewoner_2', 'bewoner_1'], gedrag: [lopen({ snelheid: 14, bereik: 60 })] },
+  { naam: 'Parkganger', level: 'Nieuw-West', b: 18, h: 41, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
+    vriendelijk: true, pogoBaar: false, art: ['park_1', 'park_2'],
+    vervanger: ['bewoner_3', 'bewoner_2'], gedrag: [lopen({ snelheid: 20, bereik: 90 })] },
   // Osdorpplein en Sloterpark (Q, ronde 7).
   { naam: 'Winkelwagen', level: 'Nieuw-West', b: 20, h: 18, kleur: 0xb0b0b0, levens: 1, knuffel: 'ko',
     gedrag: [winkelwagen()] }, // Q: van een bewoner, op hol als een zakenpersoon die opzij duwt
