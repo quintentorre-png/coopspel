@@ -275,7 +275,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     // De derde slag: een stapje vooruit.
     if (this.slag3Sprong > 0) {
       this.slag3Sprong -= ms;
-      if (grond && this.terugslag <= 0) this.setVelocityX(this.kijkt * 150);
+      if (grond && this.terugslag <= 0 && this.slag3Sprong < 220) this.setVelocityX(this.kijkt * 150);
     }
     this.naloop();
   }
@@ -502,7 +502,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.slagPauze = HELD.SLAG3_PAUZE_MS;
         this.slagKracht = HELD.SLAG3_KRACHT;
         this.comboTijd = 0;
-        this.slag3Sprong = 130; // een stapje vooruit
+        this.slag3Sprong = 320; // een sprongetje vooruit (tijdens de beelden 2 en 3)
       }
     }
     if (this.scene.anims.exists('slag')) this.slagBeeld.play('slag');
