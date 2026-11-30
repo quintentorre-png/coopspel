@@ -2,7 +2,7 @@
 // een herkenningspunt. Kies waar je heen gaat: het blok komt omhoog, rechts staat wat je daar doet.
 // Je begint altijd in Nieuw-West; een volgende plek gaat pas open als je de vorige gehaald hebt
 // (met ?alles in de link staat alles open, om te testen).
-// Bij instappen rijdt een metrootje (of de pont) over de kaart, dan volgt de reis en het level.
+// Bij instappen zoomt de kaart in op de plek en begint het level meteen (geen metrofilmpje).
 import { BREEDTE, HOOGTE, HELD } from '../config.js';
 import { LEVELS } from '../levels/alle.js';
 import { PLEKKEN, gehaald, naarKaart, extraHarten } from '../kaart/plekken.js';
@@ -233,53 +233,25 @@ export class KaartScene extends Phaser.Scene {
     this.onderweg = true;
     this.pijl.setVisible(false);
     this.tweens.add({ targets: this.kaartje, x: 110, duration: 300, ease: 'Quad.easeIn' });
-    this.rijden(k.p);
+    // Geen metrofilmpje meer: kort inzoomen op de plek en meteen het level in.
+    const { x, y } = this.naarKaart(k.p.punt);
+    this.cameras.main.zoomTo(2.5, 450, 'Sine.easeIn');
+    this.cameras.main.pan(x, y, 450, 'Sine.easeIn');
+    this.cameras.main.fadeOut(450, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.naarLevel(k.p));
   }
 
-  // Het metrootje (of het pontje) volgt de route, met een spoor van stipjes erachter.
-  rijden(p) {
-    const punten = p.route.map((q) => { const { x, y } = this.naarKaart(q); return new Phaser.Math.Vector2(x, y); });
-    const pad = new Phaser.Curves.Path(punten[0].x, punten[0].y);
-    punten.slice(1).forEach((pt) => pad.lineTo(pt.x, pt.y));
-    const lengte = pad.getLength();
-    let pontVanaf = 2;
-    if (p.pontVanaf !== undefined) {
-      let tot = 0;
-      for (let i = 1; i <= p.pontVanaf; i++) tot += punten[i - 1].distance(punten[i]);
-      pontVanaf = tot / lengte;
-    }
-    const ding = this.add.image(punten[0].x, punten[0].y, pontVanaf <= 0 ? 'kaart_mini_pont' : 'kaart_mini_metro').setDepth(65);
-    const spoor = this.add.graphics().setDepth(64);
-    const stand = { t: 0 };
-    this.tweens.add({
-      targets: stand, t: 1, duration: Phaser.Math.Clamp(lengte * 14, 1200, 2600), ease: 'Sine.easeInOut',
-      onUpdate: () => {
-        const q = pad.getPoint(stand.t);
-        ding.setPosition(Math.round(q.x), Math.round(q.y));
-        ding.setTexture(stand.t >= pontVanaf ? 'kaart_mini_pont' : 'kaart_mini_metro');
-        spoor.fillStyle(0xffffff).fillRect(Math.round(q.x), Math.round(q.y), 1, 1);
-      },
-      onComplete: () => {
-        const { x, y } = this.naarKaart(p.punt);
-        this.cameras.main.zoomTo(2.5, 450, 'Sine.easeIn');
-        this.cameras.main.pan(x, y, 450, 'Sine.easeIn');
-        this.cameras.main.fadeOut(450, 0, 0, 0);
-        this.cameras.main.once('camerafadeoutcomplete', () => this.naarReis(p));
-      },
-    });
-  }
-
-  naarReis(p) {
+  naarLevel(p) {
     // Heeft dit level andere art dan wat nu geladen is? Dan de pagina opnieuw laden met dat level.
     const geladen = (this.registry.get('art') || {}).map || null;
     const nodig = new URLSearchParams(location.search).has('grijs') ? null : (LEVELS[p.level].art || null);
     if (nodig !== geladen) {
       const zoek = new URLSearchParams(location.search);
-      ['test', 'kaart', 'art', 'menu', 'spel', 'wereld'].forEach((s) => zoek.delete(s));
-      zoek.set('level', p.level); zoek.set('reis', '');
-      location.search = zoek.toString().replace('reis=', 'reis');
+      ['test', 'kaart', 'art', 'menu', 'spel', 'reis'].forEach((s) => zoek.delete(s));
+      zoek.set('level', p.level); zoek.set('wereld', p.level);
+      location.search = zoek.toString().replace(/=(&|$)/g, '$1');
       return;
     }
-    this.scene.start('reis', { level: p.level });
+    this.scene.start('level', { level: p.level, vanKaart: p.level });
   }
 }
