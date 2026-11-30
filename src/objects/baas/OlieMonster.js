@@ -754,14 +754,15 @@ export class OlieMonster {
   bedankt() {
     const s = this.s;
     const portret = (k) => (s.textures.exists(k) ? k : null);
-    const B = (tekst) => ({ spreker: 'Buurvrouw', portret: portret('portret_zo_bewoonster'), tekst });
+    // De energiepionier (dezelfde als op het perron in deel 1) bedankt je.
+    const P = (tekst) => ({ spreker: 'Energiepionier', portret: portret('portret_zo_steward'), tekst });
     const V = (tekst) => ({ spreker: 'Vrijwilliger', portret: portret('portret_zo_vrijwilliger'), tekst });
     const gesprek = [
-      B('Hij is weg! Terug de grond in, waar hij hoort.'),
+      P('Je hebt het gedaan! Hij is weg. Terug de grond in, waar hij hoort.'),
       V('En op dat gat staat nu een boompje. Dat laten we mooi groeien.'),
-      B('De Groene Hub is weer van ons. Onze zonnepanelen, onze batterijen, onze stroom. Van en voor de buurt.'),
-      V('Fossiel & Co wilde dat we alles bij hen kochten. Maar samen wekken we zelf op, en de winst blijft hier.'),
-      B('Neem dit mee: de kracht van energiecoöperaties. Samen zijn we sterker dan olie. Je kunt nu een bliksemschot doen!'),
+      P('De Groene Hub is weer van ons. Onze zonnepanelen, onze batterijen, onze stroom. Van en voor de buurt.'),
+      P('Fossiel & Co wilde dat we alles bij hen kochten. Maar samen wekken we zelf op, en de winst blijft hier.'),
+      P('Dankjewel. Neem dit mee: de kracht van energiecoöperaties. Samen zijn we sterker dan olie. Je kunt nu een bliksemschot doen!'),
     ];
     s.inGesprek = true;
     s.physics.pause();
