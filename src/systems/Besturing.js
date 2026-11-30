@@ -6,7 +6,7 @@
 //   pijltjes           lopen, omlaag = bukken / stuiteren in de lucht
 //   spatie             springen
 //   pijl omhoog        omhoog kijken, omhoog slaan, praten, deur in
-//   X                  slaan (en praten als je bij iemand staat); 1,5 sec vasthouden = bliksemschot
+//   X                  slaan (en praten als je bij iemand staat); 1 sec vasthouden = bliksemschot
 //   shift              dash, vasthouden = rennen (als die aan staat)
 //   D                  rankenhaak: vasthouden = slingeren (als je hem hebt, na Noord)
 

@@ -1,5 +1,5 @@
 // De kracht van energiecoöperaties (beloning na het Olie-Monster, Zuidoost deel 4, Q 30-11):
-// het bliksemschot. Geen eigen knop meer (Q 30-11): houd de slaanknop (X; telefoon: X) 1 seconde
+// het bliksemschot. Geen eigen knop meer (Q 30-11): houd de slaanknop (X; telefoon: X) 1 seconde (Q 30-11, eerst 1,5)
 // vast, de held laadt zichtbaar op, en bij loslaten schiet hij. Geen wachttijd daarna.
 // Een flits schiet recht vooruit en raakt wat hij tegenkomt, ook wat te hoog of te ver is voor je zwaard.
 // Bij loslaten de Zeus-worp (heldz_werpen): bliksem slaat in je hand, dan gooi je hem. held.laadtBliksem (0 tot 1) tijdens opladen, scene.events 'bliksem-werp' bij het loslaten van de schicht.
