@@ -1,4 +1,4 @@
-// Gemaakt door project-map art/zuidoost3/stijlgids/maak.py: dingen van Zuidoost deel 3 met hun platforms.
+// Gemaakt door project-map art/zuidoost3/stijlgids/maak.py en maak2.py (ronde 2): dingen van Zuidoost deel 3 met platforms.
 export const ZUIDOOST3_DINGEN = {
   'steiger_6_10': {b: 96, h: 38, zak: 24, vlakken: [[0, 95, 34]]}, // steiger in de Gaasperplas, 10 px boven het water
   'steiger_5_40': {b: 80, h: 68, zak: 24, vlakken: [[0, 79, 64]]}, // steiger in de Gaasperplas, 40 px boven het water
@@ -7,9 +7,11 @@ export const ZUIDOOST3_DINGEN = {
   'steiger_5_36': {b: 80, h: 64, zak: 24, vlakken: [[0, 79, 60]]}, // steiger in de Gaasperplas, 36 px boven het water
   'steiger_5_28': {b: 80, h: 56, zak: 24, vlakken: [[0, 79, 52]]}, // steiger in de Gaasperplas, 28 px boven het water
   'uitkijktoren': {b: 48, h: 168, zak: 0, vlakken: [[0, 47, 132]], klim: [[24, 132, 0]]}, // uitkijktoren van de strandwacht: ladder op, bovenop staan
-  'winkelcentrum_rb': {b: 208, h: 123, zak: 5, vlakken: [[33, 200, 47], [8, 200, 90]]}, // winkelcentrum Reigersbos: luifel en dak
   'rijtjes': {b: 192, h: 128, zak: 9, vlakken: [[48, 63, 52], [112, 125, 52], [169, 183, 52], [0, 191, 100]]}, // rijtjeshuizen met zonnepanelen: luifels boven de deur, dak
   'rijtjes_b': {b: 192, h: 128, zak: 9, vlakken: [[128, 143, 52], [66, 79, 52], [8, 22, 52], [0, 191, 100]]}, // rijtjeshuizen met zonnepanelen: luifels boven de deur, dak
   'moestuin': {b: 160, h: 95, zak: 14, vlakken: [[15, 67, 75]]}, // buurtmoestuin: dak van het kasje
   'groenehub': {b: 224, h: 160, zak: 3, vlakken: [[35, 190, 72], [33, 190, 131]]}, // De Groene Hub (buitenkant): lijst tussen de verdiepingen, dak met zonnepanelen
+  'reigersbos': {b: 458, h: 232, zak: 5, vlakken: [[0, 90, 101], [92, 410, 75], [96, 410, 100], [52, 96, 124], [256, 290, 124], [348, 376, 124], [132, 172, 150], [292, 334, 150], [50, 457, 178]]}, // winkelcentrum en metro Reigersbos: metro-dak, luifel, galerij, balkons, trappenhuizen, dak
+  'holendrecht': {b: 458, h: 233, zak: 4, vlakken: [[0, 457, 87]], trappen: [[150, 2, 64, 60], [10, 141, 420, 179]]}, // station Holendrecht: trap, hoog perron, schuin dak
+  'tjasker': {b: 128, h: 128, zak: 6, randje: false, vlakken: []}, // tjasker (molentje) in het Gaasperpark
 };
