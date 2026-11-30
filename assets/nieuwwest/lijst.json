@@ -670,6 +670,18 @@
       "b": 128,
       "h": 64,
       "schaal": 0.9
+    },
+    "held_rennen": {
+      "bestand": "held/held_rennen.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "heldz_rennen": {
+      "bestand": "held/heldz_rennen.png",
+      "b": 96,
+      "h": 64,
+      "schaal": 0.9
     }
   },
   "anims": {
@@ -1797,6 +1809,24 @@
       ],
       "fps": 12,
       "herhaal": false
+    },
+    "held_rennen": {
+      "strook": "held_rennen",
+      "frames": [
+        0,
+        7
+      ],
+      "fps": 15,
+      "herhaal": true
+    },
+    "heldz_rennen": {
+      "strook": "heldz_rennen",
+      "frames": [
+        0,
+        7
+      ],
+      "fps": 15,
+      "herhaal": true
     }
   },
   "lagen": [
