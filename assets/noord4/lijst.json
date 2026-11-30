@@ -1,0 +1,199 @@
+{
+ "_uitleg": "Art van Noord deel 4: Tuindorp Oostzaan, Zonneplein, Zonnehuis, badhuis, NoordOogst (ochtend). erft: noord3. Script: project-map art/noord/stijlgids/maak4.py.",
+ "erft": "noord3",
+ "lucht": "#a6cfe8",
+ "plaatjes": {
+  "ding_badhuis": "dingen/badhuis.png",
+  "ding_noordoogst": "dingen/noordoogst.png",
+  "ding_tuindorp_0": "dingen/tuindorp_0.png",
+  "ding_tuindorp_0_b": "dingen/tuindorp_0_b.png",
+  "ding_tuindorp_1": "dingen/tuindorp_1.png",
+  "ding_tuindorp_1_b": "dingen/tuindorp_1_b.png",
+  "ding_zonnehuis": "dingen/zonnehuis.png",
+  "ding_zonneplein": "dingen/zonneplein.png",
+  "ding_zuil_moestuin": "dingen/zuil_moestuin.png",
+  "ding_zuil_oogstfeest": "dingen/zuil_oogstfeest.png",
+  "portret_nd_tuindorp": "portretten/portret_nd_tuindorp.png",
+  "portret_nd_plein": "portretten/portret_nd_plein.png",
+  "portret_nd_zonnehuis": "portretten/portret_nd_zonnehuis.png",
+  "portret_nd_badhuis": "portretten/portret_nd_badhuis.png",
+  "portret_nd_oogst": "portretten/portret_nd_oogst.png"
+ },
+ "stroken": {
+  "nd_tuindorp": {
+   "bestand": "personen/nd_tuindorp.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_plein": {
+   "bestand": "personen/nd_plein.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_zonnehuis": {
+   "bestand": "personen/nd_zonnehuis.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_badhuis": {
+   "bestand": "personen/nd_badhuis.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_oogst": {
+   "bestand": "personen/nd_oogst.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Opgeklopt": {
+   "bestand": "vijanden/vijand_Opgeklopt.png",
+   "b": 48,
+   "h": 24
+  },
+  "vijand_Spreeuw": {
+   "bestand": "vijanden/vijand_Spreeuw.png",
+   "b": 32,
+   "h": 32
+  },
+  "vijand_Graaimachine": {
+   "bestand": "vijanden/vijand_Graaimachine.png",
+   "b": 128,
+   "h": 128
+  }
+ },
+ "anims": {
+  "nd_tuindorp_stil": {
+   "strook": "nd_tuindorp",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_plein_stil": {
+   "strook": "nd_plein",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_zonnehuis_stil": {
+   "strook": "nd_zonnehuis",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_badhuis_stil": {
+   "strook": "nd_badhuis",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_oogst_stil": {
+   "strook": "nd_oogst",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "vijand_Opgeklopt_stil": {
+   "strook": "vijand_Opgeklopt",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "vijand_Opgeklopt_lopen": {
+   "strook": "vijand_Opgeklopt",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "vijand_Spreeuw_stil": {
+   "strook": "vijand_Spreeuw",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Spreeuw_lopen": {
+   "strook": "vijand_Spreeuw",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Graaimachine_stil": {
+   "strook": "vijand_Graaimachine",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "vijand_Graaimachine_lopen": {
+   "strook": "vijand_Graaimachine",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 3,
+   "herhaal": true
+  }
+ },
+ "raakvlakken": {
+  "vijand_Opgeklopt": {
+   "onder": 11
+  },
+  "vijand_Graaimachine": {
+   "onder": 2
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ]
+}

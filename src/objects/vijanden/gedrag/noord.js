@@ -405,3 +405,146 @@ export const slechtvalk = ({ zicht = 90, duik = 260, versuftMs = 2400 } = {}) =>
   bijAanraking(v) { return v.staat !== 'duikt'; },
   bijRaak(v) { return v.staat === 'versuft' || v.staat === 'kijkt' ? undefined : false; },
 });
+
+// Opgeklopt (deel 4): een wolkje slagroom dat in de lucht hangt. Sta je erop, dan zakt het langzaam in
+// (en krimpt). Zakt het te ver, dan valt het uit elkaar (plof). Stap je eraf, dan klopt het zich weer op.
+export const opgeklopt = ({ zak = 26, terug = 20, max = 56, wegMs = 2200 } = {}) => () => ({
+  start(v) { v.diep = 0; v.wegT = 0; v.t = Math.random() * 6; v.setDepth(6); v.richting = 1; },
+  bijwerken(v, dt) {
+    v.body.setAllowGravity(false); const ms = dt * 1000; v.t += dt;
+    if (v.wegT > 0) {
+      v.wegT -= ms;
+      if (v.wegT <= 0) { v.diep = 0; toon(v, v.thuis.x, v.thuis.y); v.setScale(0.3); v.scene.tweens.add({ targets: v, scaleX: 1, scaleY: 1, duration: 350, ease: 'Back.out' }); }
+      return;
+    }
+    if (heldStaatOp(v)) v.diep += zak * dt; else v.diep = Math.max(0, v.diep - terug * dt);
+    const y = v.thuis.y + v.diep + Math.sin(v.t * 1.6) * 1.5;
+    v.setVelocity(0, (y - v.y) * 12);
+    if (!v.scene.tweens.isTweening(v)) v.setScale(1 - v.diep / max * 0.3, 1 - v.diep / max * 0.15);
+    if (v.diep >= max) {
+      v.scene.zegIets(v, 'Plof!'); v.wegT = wegMs; verberg(v);
+      for (let i = 0; i < 8; i++) {
+        const d = v.scene.add.circle(v.x + Phaser.Math.Between(-14, 14), v.y - 6, 3, 0xfff8ec).setDepth(8);
+        v.scene.tweens.add({ targets: d, y: d.y + 30, alpha: 0, duration: 500, onComplete: () => d.destroy() });
+      }
+    }
+  },
+  bijRaak() { return false; },
+  bijAanraking() { return true; },
+});
+
+// Spreeuwenzwerm (deel 4): een wolk spreeuwen. Eerst vormen ze een brug in de lucht (daar kun je op staan),
+// dan trekken ze samen tot een pijl en schieten op je af (au). Daarna vormen ze weer een brug.
+// Eén bliksemschot en ze stuiven uit elkaar (een tijdje weg). Het zwaard zijn ze te snel af.
+export const spreeuwenzwerm = ({ aantal = 12, brugMs = 3400, pijlMs = 1300, snel = 150, wegMs = 4500 } = {}) => () => ({
+  start(v) {
+    v.staat = 'brug'; v.t = brugMs * (0.4 + (v.soort.fase || 0)); v.setAlpha(0); v.richting = 1;
+    v.vogels = Array.from({ length: aantal }, (_, i) => {
+      const img = v.scene.add.sprite(v.x, v.y, 'vijand_Spreeuw').setDepth(7).setScale(0.55); // spreeuwen zijn klein
+      if (v.scene.anims.exists('vijand_Spreeuw_stil')) img.play({ key: 'vijand_Spreeuw_stil', startFrame: i % 2 });
+      return { img, i, x: v.x, y: v.y };
+    });
+  },
+  bijwerken(v, dt) {
+    v.body.setAllowGravity(false); const ms = dt * 1000; v.t -= ms; const h = v.held;
+    if (v.staat === 'brug') {
+      v.setVelocity((v.thuis.x - v.x) * 4, (v.thuis.y - v.y) * 4);
+      if (v.t <= 0) { v.staat = 'pijl'; v.t = pijlMs; v.scene.zegIets(v, 'Tsjirp tsjirp!');
+        const hoek = Phaser.Math.Angle.Between(v.x, v.y, h.x, h.body.center.y); v.vx = Math.cos(hoek) * snel; v.vy = Math.sin(hoek) * snel; }
+    } else if (v.staat === 'pijl') {
+      v.setVelocity(v.vx, v.vy); v.richting = v.vx < 0 ? -1 : 1;
+      if (v.t <= 0) { v.staat = 'terug'; }
+    } else if (v.staat === 'terug') {
+      v.setVelocity((v.thuis.x - v.x) * 3, (v.thuis.y - v.y) * 3);
+      if (Phaser.Math.Distance.Between(v.x, v.y, v.thuis.x, v.thuis.y) < 6) { v.staat = 'brug'; v.t = brugMs; }
+    } else if (v.staat === 'weg') {
+      v.setVelocity(0, 0);
+      if (v.t <= 0) { v.staat = 'terug'; toon(v, v.x, v.y); v.setAlpha(0); }
+    }
+    // De vogels zelf: in een rij (brug) of in een punt (pijl), steeds een beetje fladderen.
+    const tijd = v.scene.time.now / 1000;
+    v.vogels.forEach((b) => {
+      let dx; let dy;
+      if (v.staat === 'pijl') { const rij = Math.floor((b.i + 1) / 2); dx = -v.richting * rij * 6; dy = (b.i % 2 ? -1 : 1) * rij * 4; }
+      else if (v.staat === 'weg') { dx = b.wegX; dy = b.wegY; }
+      else { dx = (b.i - (v.vogels.length - 1) / 2) * 5.5; dy = -4 + Math.sin(tijd * 6 + b.i) * 1.5; }
+      b.x += (v.x + dx - b.x) * Math.min(1, dt * 10); b.y += (v.y + dy - b.y) * Math.min(1, dt * 10);
+      b.img.setPosition(b.x, b.y).setFlipX(v.richting < 0).setAlpha(v.staat === 'weg' ? Math.max(0, v.t / wegMs) : 1);
+    });
+  },
+  bijRaak(v) { if (v.staat !== 'weg') v.scene.zegIets(v, 'Tsjilp!'); return false; },
+  bijBliksem(v) {
+    if (v.staat === 'weg') return false;
+    v.staat = 'weg'; v.t = wegMs; v.scene.zegIets(v, 'TSJIRRRP!');
+    v.vogels.forEach((b) => { const a = Math.random() * Math.PI * 2; b.wegX = Math.cos(a) * 140; b.wegY = Math.sin(a) * 90 - 40; });
+    v.body.enable = false;
+    return false;
+  },
+  // Als brug doen ze geen pijn, als pijl wel.
+  bijAanraking(v) { return v.staat !== 'pijl'; },
+});
+
+// Graaimachine (deel 4, groot): een levende grijpautomaat vol gestolen oogst. Zijn grijper zweeft boven het veld,
+// volgt je en zakt op je af. Pakt hij je, dan tilt hij je op en laat je boven op de kast vallen.
+// Daar zitten zijn knoppen: sla of stuiter er drie keer op en hij geeft alles terug (knock-out, munten).
+export const graaimachine = ({ volg = 70, zak = 170, hoog = 190, wachtMs = 1500 } = {}) => () => ({
+  start(v) {
+    v.richting = -1; v.klauw = { x: v.x - 90, y: v.thuis.y - hoog, staat: 'volg', t: wachtMs, held: false };
+    v.klauwBeeld = v.scene.add.graphics().setDepth(8);
+  },
+  bijwerken(v, dt) {
+    const k = v.klauw; const h = v.held; const ms = dt * 1000; const railY = v.thuis.y - hoog;
+    v.setVelocity(0, 0);
+    if (v.ko) return;
+    k.t -= ms;
+    if (k.staat === 'volg') {
+      const doel = Phaser.Math.Clamp(h.x, v.thuis.x - 220, v.thuis.x + 160);
+      k.x += Phaser.Math.Clamp(doel - k.x, -volg * dt, volg * dt);
+      k.y += (railY - k.y) * Math.min(1, dt * 4);
+      if (k.t <= 0 && Math.abs(h.x - k.x) < 10 && h.body.top > railY) { k.staat = 'zak'; v.scene.zegIets(v, 'GRIJP!'); }
+    } else if (k.staat === 'zak') {
+      k.y += zak * dt;
+      const raak = Math.abs(h.x - k.x) < 14 && k.y + 14 > h.body.top && k.y < h.body.bottom && !h.aanHaak;
+      if (raak) { k.staat = 'omhoog'; k.held = true; }
+      else if (k.y >= v.thuis.y - 16) { k.staat = 'omhoog'; k.held = false; }
+    } else if (k.staat === 'omhoog') {
+      k.y -= zak * 0.8 * dt;
+      if (k.y <= railY) { k.y = railY; k.staat = k.held ? 'naar' : 'volg'; k.t = wachtMs; }
+    } else if (k.staat === 'naar') {
+      k.x += Phaser.Math.Clamp(v.x - k.x, -volg * 1.4 * dt, volg * 1.4 * dt);
+      if (Math.abs(v.x - k.x) < 2) { k.staat = 'volg'; k.held = false; k.t = wachtMs * 2; v.scene.zegIets(v, 'Prijs! ...Hè?'); }
+    }
+    if (k.held) { h.setPosition(k.x, k.y + 12 + (h.body.height || 30)); h.setVelocity(0, 0); }
+    tekenKlauw(v, railY);
+  },
+  // Alleen van boven (op de kast, bij de knoppen) kun je hem raken.
+  bijRaak(v) {
+    const h = v.held;
+    if (h.body.bottom <= v.body.top + 10) { v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Au, mijn knoppen!', 'TILT!', 'Game over?!'])); return undefined; }
+    v.scene.zegIets(v, 'Klong.'); return false;
+  },
+  bijAanraking() { return true; },
+  bijDood(v) {
+    if (v.klauw.held) v.klauw.held = false;
+    v.klauwBeeld.clear();
+    for (let i = 0; i < 12; i++) v.scene.time.delayedCall(i * 60, () => v.scene.strooiMunt && v.scene.strooiMunt(v.x, v.body.top));
+  },
+});
+function tekenKlauw(v, railY) {
+  const g = v.klauwBeeld; const k = v.klauw; g.clear();
+  // twee palen dragen de rails (de rails zweeft niet zomaar)
+  const grond = v.thuis.y + v.body.height / 2;
+  [v.thuis.x - 240, v.thuis.x + 180].forEach((px) => {
+    g.fillStyle(0x1a1423).fillRect(px - 3, railY - 10, 6, grond - railY + 10);
+    g.fillStyle(0xd2122e).fillRect(px - 2, railY - 9, 4, grond - railY + 8);
+    g.fillStyle(0xf2c230); for (let y = railY; y < grond - 6; y += 16) g.fillRect(px - 2, y, 4, 6);
+  });
+  g.lineStyle(3, 0x1a1423).lineBetween(v.thuis.x - 240, railY - 8, v.thuis.x + 180, railY - 8);
+  g.lineStyle(1, 0x9a96a3).lineBetween(v.thuis.x - 240, railY - 8, v.thuis.x + 180, railY - 8);
+  g.lineStyle(2, 0x1a1423).lineBetween(k.x, railY - 8, k.x, k.y);
+  g.fillStyle(0x1a1423).fillRect(k.x - 8, k.y - 3, 16, 7);
+  g.fillStyle(0xc8c4cc).fillRect(k.x - 7, k.y - 2, 14, 5);
+  const open = k.held ? 3 : 8;
+  [-1, 1].forEach((z) => { g.lineStyle(3, 0x1a1423).lineBetween(k.x + z * 5, k.y + 3, k.x + z * open, k.y + 16);
+    g.lineStyle(1, 0xc8c4cc).lineBetween(k.x + z * 5, k.y + 3, k.x + z * open, k.y + 16); });
+}

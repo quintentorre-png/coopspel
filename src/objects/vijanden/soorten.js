@@ -9,7 +9,7 @@ import {
 import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft } from './gedrag/zuidoost.js';
 import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
-  prijsballon, noppenfolie, rommelkist, slechtvalk } from './gedrag/noord.js';
+  prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -236,6 +236,14 @@ const LIJST = [
     kreten: { ko: ['Klap. Dicht.', 'Alles moet weg...'] }, gedrag: [rommelkist()] },
   { naam: 'Slechtvalk', level: 'Noord', b: 22, h: 16, kleur: 0x5a6070, levens: 2, knuffel: false, pogoBaar: true, stuiterKracht: 420,
     zwaartekracht: false, botst: false, gedrag: [slechtvalk()] },
+  // Deel 4, Tuindorp Oostzaan en NoordOogst: opgeklopt (slagroomwolkjes die inzakken), spreeuwenzwerm (brug, dan pijl;
+  // bliksem = uiteenstuiven) en de graaimachine (groot; grijper tilt je op de kast, daar sla je zijn knoppen).
+  { naam: 'Opgeklopt', level: 'Noord', b: 40, h: 8, kleur: 0xfff8ec, onkwetsbaar: true, schade: 0, knuffel: false, pogoBaar: false,
+    draagbaar: true, vast: true, zwaartekracht: false, botst: false, gedrag: [opgeklopt()] },
+  { naam: 'Spreeuwenzwerm', level: 'Noord', b: 64, h: 6, kleur: 0x2a2438, levens: 99, knuffel: false, pogoBaar: false,
+    draagbaar: true, vast: true, zwaartekracht: false, botst: false, art: 'vijand_Spreeuw', gedrag: [spreeuwenzwerm()] },
+  { naam: 'Graaimachine', level: 'Noord', b: 72, h: 112, kleur: 0xd2122e, levens: 3, knuffel: false, pogoBaar: true, stuiterKracht: 360,
+    draagbaar: true, vast: true, zwaar: true, schade: 0, kreten: { ko: ['Alles... terug...', 'TILT!'] }, gedrag: [graaimachine()] },
   // Noorderlingen: buren op straat (vriendelijk, knuffel mag). Zelfde mensen als in de Poort, tot Noord eigen lopers heeft.
   { naam: 'Noorderling', level: 'Noord', b: 18, h: 40, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
     vriendelijk: true, pogoBaar: false, art: ['zo_mens3', 'zo_mens5', 'zo_mens1', 'zo_mens7', 'zo_mens2', 'zo_mens8', 'zo_mens4', 'zo_mens6'],
