@@ -54,9 +54,12 @@ export function startKnockout(scene) {
 
   const anims = scene.anims;
   let weg = () => {};
+  held.setFlipX(held.kijkt < 0);
   if (anims.exists('held_verlies')) {
+    // Eigen plaatjes (met sterretjes erin): wankelen, plat vallen, en dan blijven liggen.
+    held.setAngle(0);
     held.play('held_verlies');
-    scene.time.delayedCall(450, () => { weg = draaiendeSterren(scene, held); });
+    held.once('animationcomplete', () => anims.exists('held_verlies_lus') && held.play('held_verlies_lus'));
   } else {
     // Nog geen plaatje: wankelen, en dan plat achterover.
     if (anims.exists('held_geraakt')) held.play('held_geraakt');
@@ -97,7 +100,8 @@ export function naKnockout(scene) {
     scene.lvl.personen.forEach((p) => { if (p.x < k.checkpoint.x) p.alGesproken = true; });
   }
   // Overeind krabbelen.
-  held.opstaan = 900;
+  held.opstaan = 1000;
+  held.setFlipX(held.kijkt < 0);
   if (scene.anims.exists('held_opstaan')) held.play('held_opstaan');
   else {
     held.setAngle(held.kijkt * -90);

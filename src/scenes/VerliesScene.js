@@ -35,10 +35,10 @@ export class VerliesScene extends Phaser.Scene {
       fontFamily: 'monospace', fontSize: '26px', fontStyle: 'bold', color: '#ffe14a',
       stroke: '#3a0a1a', strokeThickness: 5,
     }).setOrigin(0.5).setAngle(-4);
-    this.tweens.add({ targets: titel, y: 40, duration: 650, ease: 'Bounce.easeOut' });
+    this.tweens.add({ targets: titel, y: 28, duration: 650, ease: 'Bounce.easeOut' });
     this.tweens.add({ targets: titel, angle: 4, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: 650 });
 
-    const zin = this.add.text(BREEDTE / 2, 66, Phaser.Utils.Array.GetRandom(ZINNEN), {
+    const zin = this.add.text(BREEDTE / 2, 50, Phaser.Utils.Array.GetRandom(ZINNEN), {
       fontFamily: 'monospace', fontSize: '9px', color: '#ffffff', stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5).setAlpha(0);
     this.tweens.add({ targets: zin, alpha: 1, duration: 400, delay: 500 });
@@ -47,8 +47,8 @@ export class VerliesScene extends Phaser.Scene {
 
     // De knoppen.
     this.knoppen = KEUZES.map((k, i) => {
-      const y = 100 + i * 26;
-      const vak = this.add.rectangle(BREEDTE / 2, y, 150, 20, 0x000000, 0.6).setStrokeStyle(1, 0xffffff, 0.8)
+      const y = HOOGTE - 46 + i * 22;
+      const vak = this.add.rectangle(BREEDTE / 2, y, 150, 18, 0x000000, 0.6).setStrokeStyle(1, 0xffffff, 0.8)
         .setInteractive({ useHandCursor: true }).setAlpha(0);
       const tekst = this.add.text(BREEDTE / 2, y, k.tekst, {
         fontFamily: 'monospace', fontSize: '11px', fontStyle: 'bold', color: '#ffffff',
@@ -57,7 +57,7 @@ export class VerliesScene extends Phaser.Scene {
       this.tweens.add({ targets: [vak, tekst], alpha: 1, duration: 300, delay: 900 + i * 150 });
       return { vak, tekst };
     });
-    this.uitleg = this.add.text(BREEDTE / 2, 100 + KEUZES.length * 26 - 4, '', {
+    this.uitleg = this.add.text(BREEDTE / 2, HOOGTE - 46 + KEUZES.length * 22 - 6, '', {
       fontFamily: 'monospace', fontSize: '8px', color: '#ccbbdd',
     }).setOrigin(0.5).setAlpha(0);
     this.tweens.add({ targets: this.uitleg, alpha: 1, duration: 300, delay: 1200 });
@@ -75,21 +75,32 @@ export class VerliesScene extends Phaser.Scene {
     });
   }
 
-  // Drie buren lopen van de zijkant naar binnen en zwaaien. Met eigen plaatjes (helper_N)
-  // als die er zijn, anders de buurtbewoners uit het level.
+  // Drie buren lopen van de zijkant naar de held toe en steken een hand uit.
+  // Met eigen plaatjes (helper_N) als die er zijn, anders de buurtbewoners uit het level.
   maakHelpers() {
     const welke = [1, 2, 3].map((n) => (this.textures.exists(`helper_${n}`) ? `helper_${n}`
       : this.textures.exists(`prater_${n}`) ? `prater_${n}` : null)).filter(Boolean);
-    const plekken = [[-40, 70, 1], [BREEDTE + 40, BREEDTE - 70, -1], [-40, 34, 1]];
-    welke.forEach((sleutel, i) => {
-      const [van, naar, kant] = plekken[i];
-      const fig = this.add.sprite(van, HOOGTE - 4, sleutel).setOrigin(0.5, 1).setFlipX(kant < 0);
-      const anim = this.anims.exists(`${sleutel}_stil`) ? `${sleutel}_stil` : null;
+    // Waar ligt de held op het scherm? (De camera van het level is ingezoomd.)
+    const cam = this.level.cameras.main;
+    const held = this.level.held;
+    const zoom = cam.zoom;
+    const hx = (held.x - cam.worldView.x) * zoom;
+    const hy = Math.min(HOOGTE - 30, (held.y - cam.worldView.y) * zoom);
+    const kop = held.flipX ? 1 : -1; // het hoofd ligt achter hem
+    const plekken = [[-60, hx + kop * 62], [BREEDTE + 60, hx - kop * 66], [-60, hx + kop * 124]];
+    this.helpers = welke.map((sleutel, i) => {
+      const [van, naar] = plekken[i];
+      const kant = naar > hx ? -1 : 1;
+      const fig = this.add.sprite(van, hy, sleutel, 0).setOrigin(0.5, 1).setFlipX(kant < 0)
+        .setScale(0.9 * zoom);
+      const hand = this.anims.exists(`${sleutel}_hand`) ? `${sleutel}_hand`
+        : this.anims.exists(`${sleutel}_stil`) ? `${sleutel}_stil` : null;
       this.tweens.add({
-        targets: fig, x: naar, duration: 700, delay: 400 + i * 250, ease: 'Sine.easeOut',
-        onUpdate: () => { fig.y = HOOGTE - 4 - Math.abs(Math.sin(fig.x / 6)) * 3; },
-        onComplete: () => { fig.y = HOOGTE - 4; if (anim) fig.play(anim); },
+        targets: fig, x: naar, duration: 750, delay: 300 + i * 260, ease: 'Sine.easeOut',
+        onUpdate: () => { fig.y = hy - Math.abs(Math.sin(fig.x / 7)) * 3; },
+        onComplete: () => { fig.y = hy; if (hand) fig.play(hand); },
       });
+      return fig;
     });
   }
 
@@ -108,7 +119,13 @@ export class VerliesScene extends Phaser.Scene {
     const k = this.knoppen[this.keuze];
     this.tweens.add({ targets: [k.vak, k.tekst], scale: 1.15, duration: 90, yoyo: true });
     bewaarKeuze(this.level, KEUZES[this.keuze].wat);
-    this.cameras.main.fadeOut(350, 0, 0, 0);
+    // Samen weer op: de buren trekken de held overeind.
+    const held = this.level.held;
+    if (KEUZES[this.keuze].wat === 'checkpoint') {
+      (this.helpers || []).forEach((h) => this.tweens.add({ targets: h, y: h.y - 4, duration: 160, yoyo: true, repeat: 1 }));
+      if (this.anims.exists('held_opstaan')) { held.setAngle(0); held.play('held_opstaan'); }
+    }
+    this.cameras.main.fadeOut(KEUZES[this.keuze].wat === 'checkpoint' ? 750 : 350, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       const level = this.level;
       if (level.koOpruimen) level.koOpruimen();
