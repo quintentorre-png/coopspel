@@ -36,9 +36,14 @@ export const einde = (o = {}) => (scene, level) => {
       scene.inGesprek = true; scene.physics.pause();
       scene.hud.dialoog.open(regels, () => { scene.inGesprek = false; scene.physics.resume(); klaar(); });
     });
+    // Wie aan de beurt is zwaait (als er een zwaai-animatie is), daarna weer stil.
+    const zwaai = (p, f) => ['_zwaai', '_zwaaien'].map((s) => f + s).find((k) => scene.anims.exists(k));
     for (let i = 0; i < wie.length; i++) {
       scene.hartjes(mensen[i].x, mensen[i].y - 50, 5);
+      const z = zwaai(mensen[i], wie[i].figuur);
+      if (z) mensen[i].play(z);
       await praten(wie[i].gesprek);
+      if (z) speel(mensen[i], wie[i].figuur, 'stil');
     }
     // Romée als laatste (Q): zij was ook de eerste die je sprak.
     if (romee) {

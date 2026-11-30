@@ -21,6 +21,11 @@
    "b": 64,
    "h": 64,
    "schaal": 0.9
+  },
+  "persoon_missie_zwaaien": {
+   "bestand": "personen/persoon_missie_zwaaien.png",
+   "b": 64,
+   "h": 64
   }
  },
  "anims": {
@@ -31,6 +36,15 @@
     0
    ],
    "fps": 1
+  },
+  "persoon_missie_zwaai": {
+   "strook": "persoon_missie_zwaaien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": true
   }
  },
  "lagen": [
