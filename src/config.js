@@ -26,7 +26,7 @@ export const HELD = {
   // Rennen staat uit: Q wil één vaste snelheid, geen versnelling als je lang dezelfde kant op loopt.
   KAN_RENNEN: false,
   RENNEN_NA_MS: 450, // zo lang in één richting lopen, dan ga je rennen
-  RENNEN_FACTOR: 1.25, // rennen is een kwart sneller dan lopen, niet meer
+  RENNEN_FACTOR: 1.44, // rennen: 1,25 x lopen, en daarna nog 1,15 x zo snel (Q, 30-11)
   KAN_DUBBELSPRONG: true,
   DUBBEL_KRACHT: 0.8,
   KAN_DASH: true,
