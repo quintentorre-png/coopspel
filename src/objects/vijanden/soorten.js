@@ -102,9 +102,10 @@ const LIJST = [
   { naam: 'Huisjeskoe', level: 'Oost', b: 34, h: 44, kleur: 0xa8543f, levens: 8, zwaar: true, vast: true,
     gedrag: [huisjeskoe()] },
   // De melker: een dikke zakelijke stier die van boven (daken, bij de makelaars) melkflessen in een boogje gooit.
+  // Melker: zijn melkflessen kun je kapot slaan (Q 30-11), maar niet terugslaan.
   { naam: 'Melker', level: 'Oost', b: 16, h: 38, kleur: 0x8c8c8c, levens: 4, knuffel: 'ko',
     vervanger: 'vijand_Zakenman', kreten: { gooien: ['Huuuur!', 'Servicekosten!', 'Indexatie!', 'Melken maar!'], ko: ['...mijn huisjes...'] },
-    gedrag: [afstandHouden({ thuis: 32 }), gooienBoog({ pauze: 2000, bereik: 210, kracht: 1.1, plaatje: 'vijand_melkfles', schaal: 1, slaanbaar: false })] },
+    gedrag: [afstandHouden({ thuis: 32 }), gooienBoog({ pauze: 2000, bereik: 210, kracht: 1.1, plaatje: 'vijand_melkfles', schaal: 1, spat: 0xffffff })] },
   // Oost deel 3, Oostelijk Havengebied (Q 30-11). Plaatjes van de art-thread in assets/oost3/vijanden/.
   // Baars: springt uit de grachtjes van het Java-eiland, twee om en om.
   { naam: 'Baars', level: 'Oost', b: 34, h: 20, kleur: 0x4e8a43, levens: 1, knuffel: 'ko',
