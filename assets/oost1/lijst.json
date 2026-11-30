@@ -1,0 +1,106 @@
+{
+ "_uitleg": "Art van Oost deel 1: Weesperplein en de Plantage (late middag, warm goud). erft: held, munten en mensen komen uit assets/nieuwwest/. Bronnen en script: project-map art/oost1 (stijlgids/maak.py). Lagen zijn 140 px langer naar onder (geen gaten als je hoog klimt); y = 112 x factor + 140.",
+ "erft": "nieuwwest",
+ "lucht": "#f2c9a0",
+ "plaatjes": {
+  "tegels": "tegels/tegels.png",
+  "tegels_platform": "tegels/tegels_platform.png",
+  "tegels_school": "tegels/tegels_school.png",
+  "geest": "objecten/geest.png",
+  "ding_lantaarn": "dingen/lantaarn.png",
+  "ding_tramhokje": "dingen/tramhokje.png",
+  "ding_woonboot_a": "dingen/woonboot_a.png",
+  "ding_woonboot_b": "dingen/woonboot_b.png",
+  "ding_woonboot_c": "dingen/woonboot_c.png",
+  "ding_roltrap": "dingen/roltrap.png",
+  "ding_zuil_1018": "dingen/zuil_1018.png"
+ },
+ "stroken": {
+  "water": {
+   "bestand": "tegels/water.png",
+   "b": 16,
+   "h": 32
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "herhaal": false,
+   "y": 151
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "herhaal": false,
+   "y": 174
+  },
+  {
+   "bestand": "achtergrond/laag_3.png",
+   "factor": 0.6,
+   "herhaal": false,
+   "y": 207
+  }
+ ],
+ "decor": [
+  {
+   "bestand": "achtergrond/metro_binnen.png",
+   "x": 0,
+   "y": 0,
+   "linksboven": true,
+   "diepte": -6,
+   "_waarom": "metrostation Weesperplein van binnen"
+  },
+  {
+   "bestand": "objecten/paviljoen.png",
+   "x": 45,
+   "y": 25.5,
+   "diepte": -3,
+   "_waarom": "ingang metro Weesperplein (je komt hier naar buiten)"
+  },
+  {
+   "bestand": "objecten/hortus.png",
+   "x": 114,
+   "y": 25,
+   "diepte": -5
+  },
+  {
+   "bestand": "objecten/schouwburg.png",
+   "x": 150,
+   "y": 25.0625,
+   "diepte": -5
+  },
+  {
+   "bestand": "objecten/artis.png",
+   "x": 174,
+   "y": 25.1875,
+   "diepte": -5
+  },
+  {
+   "bestand": "dingen/steigerdoek.png",
+   "x": 133,
+   "y": 16,
+   "linksboven": true,
+   "diepte": 1,
+   "_waarom": "pand in de verbouwing: hier moet je over de steiger"
+  }
+ ],
+ "verbergDeuren": [
+  0,
+  1
+ ],
+ "onzichtbaar": [
+  {
+   "vanX": 133,
+   "totX": 136,
+   "vanY": 16,
+   "totY": 24,
+   "_waarom": "steigerdoek staat ervoor"
+  }
+ ]
+}

@@ -130,6 +130,19 @@ export function bouwLevel(scene, level) {
   });
   uit.arenaX = (level.arenaX ?? breedte - 40) * TEGEL;
 
+  // Geesten: stille plekhouders waar later misschien een vijand komt (Q, 30-11: nog geen vijanden).
+  // Ze doen niks: geen klap, geen botsing. x in tegels, vloer = rij waar ze op staan.
+  uit.geesten = (level.geesten || []).map((g) => {
+    const x = g.x * TEGEL + TEGEL / 2;
+    const y = (g.vloer ?? hoogte - 2) * TEGEL;
+    const beeld = scene.textures.exists('geest')
+      ? scene.add.image(x, y - 2, 'geest').setOrigin(0.5, 1)
+      : scene.add.ellipse(x, y - 12, 18, 22, 0xffffff).setOrigin(0.5, 0.5);
+    beeld.setAlpha(0.6).setDepth(4);
+    scene.tweens.add({ targets: beeld, y: beeld.y - 4, yoyo: true, repeat: -1, duration: 900 + (g.x % 5) * 70, ease: 'Sine.easeInOut' });
+    return beeld;
+  });
+
   // Deuren koppelen: elke deur weet waar hij uitkomt.
   uit.deuren.forEach((d, i) => { d.naar = uit.deuren[i % 2 === 0 ? i + 1 : i - 1]; });
   // Deuren op slot tot je het zwaard hebt (level.slotDeuren: nummers; de tweeling gaat mee).

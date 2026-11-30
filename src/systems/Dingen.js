@@ -40,12 +40,14 @@ export const DINGEN = {
   galerijflat: { b: 191, h: 143, zak: 3, vlakken: [[24, 166, 31], [24, 166, 61], [24, 166, 91], [24, 166, 121], [0, 190, 139]], klim: [[11, 139, 3]] }, // Osdorp: galerijflat, trappenhuis = ladder
   landschap: { b: 128, h: 110, vlakken: [[65, 118, 58], [38, 90, 76], [40, 73, 88], [15, 50, 103]] }, // Groot Landschap (Couzijn)
 
-  // Wonen (Oost)
+  // Oost deel 1: Weesperplein en de Plantage
   lantaarn: { b: 26, h: 128, vlakken: [[2, 23, 120]], klim: [[13, 120, 0]] }, // Amsterdamse lantaarnpaal met kroon
-  blok: { b: 144, h: 208, vlakken: [[20, 123, 74], [20, 123, 134], [0, 143, 204]] }, // Amsterdamse School, balkons en dak
-  bouwsteiger: { b: 96, h: 192, vlakken: [[10, 86, 59], [10, 86, 97], [10, 86, 142], [20, 80, 167]], klim: [[50, 167, 0]] },
-  meent: { b: 256, h: 160, vlakken: [[0, 150, 33], [0, 150, 65], [0, 150, 94], [0, 255, 128]], klim: [[198, 128, 0]] },
-  kraan: { b: 128, h: 256, vlakken: [[18, 70, 19], [86, 122, 135], [30, 125, 214]], klim: [[44, 214, 0]] }, // bouwkraan
+  tramhokje: { b: 112, h: 72, zak: 5, vlakken: [[14, 98, 52]] },             // tramhalte Weesperplein
+  woonboot_a: { b: 128, h: 48, vlakken: [[10, 117, 29]] },                 // woonboten: het dak is plat
+  woonboot_b: { b: 128, h: 48, vlakken: [[10, 117, 30]] },
+  woonboot_c: { b: 128, h: 48, vlakken: [[10, 117, 30]] },
+  // Roltrap (staat stil): trap = [van x, hoogte, tot x, hoogte], treetjes van 2 pixels.
+  roltrap: { b: 256, h: 216, vlakken: [[0, 56, 16], [192, 254, 128]], trap: [56, 16, 192, 128] },
 };
 
 // Zet alle dingen neer. Geeft de groep met stavlakken terug.
@@ -74,7 +76,18 @@ export function bouwDingen(scene, level, vloerY) {
       // Grijs: een kader in de maat van het plaatje, en de vlakken iets lichter.
       scene.add.rectangle(links, onder, soort.b, soort.h, 0x4a4a4a, 0.6).setOrigin(0, 1).setDepth(-2);
     }
-    soort.vlakken.forEach(([van, tot, hoog]) => {
+    // Een trap wordt een rij smalle treetjes van 2 pixels hoog: zo loop je er gewoon op.
+    const vlakkenHier = [...soort.vlakken];
+    if (soort.trap) {
+      const [x0, h0, x1, h1] = soort.trap;
+      const stappen = Math.round(Math.abs(h1 - h0) / 2);
+      for (let i = 0; i < stappen; i++) {
+        const van = Math.round(x0 + (x1 - x0) * i / stappen);
+        const tot = Math.round(x0 + (x1 - x0) * (i + 1) / stappen);
+        vlakkenHier.push([van, tot, Math.round(h0 + (h1 - h0) * (i + 1) / stappen)]);
+      }
+    }
+    vlakkenHier.forEach(([van, tot, hoog]) => {
       const x = links + van;
       const y = onder - hoog;
       const b = tot - van + 1;
