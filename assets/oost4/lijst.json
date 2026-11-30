@@ -11,6 +11,7 @@
   "ding_eik": "dingen/eik.png",
   "ding_frankendael": "dingen/frankendael.png",
   "ding_middenweg": "dingen/middenweg.png",
+  "ding_nieuwemeent": "dingen/nieuwemeent.png",
   "ding_zuil_buurthuis": "dingen/zuil_buurthuis.png",
   "ding_zuil_stadsdorp": "dingen/zuil_stadsdorp.png",
   "portret_oost4_buurvrouw": "portretten/portret_oost4_buurvrouw.png",
@@ -284,6 +285,9 @@
    "herhaal": false,
    "y": 344
   }
+ ],
+ "verbergDeuren": [
+  0
  ],
  "raakvlakken": {
   "vijand_Schimmelwoning": {

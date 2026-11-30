@@ -4,7 +4,8 @@
 //   49-112   Park Frankendael: een sloot, oude eiken om in te klimmen, Huize Frankendael, de vijver (over de eik).
 //   113-200  Betondorp: betonnen huizen met platte daken, schimmelwoningen, De Brink met de klokkentoren.
 //            Na De Brink komt er een horde systeemverdedigers van links achter je aan: rennen!
-//   201-239  Langs de Ringdijk naar De Nieuwe Meent.
+//   201-239  Langs de Ringdijk.
+//   240-299  Science Park en de Jaap Edenbaan (achtergrond), dan De Nieuwe Meent: door de voordeur naar binnen (deel 5).
 // Vijanden (Q 30-11): schimmelwoningen (sporenwolken), wurgcontracten (wikkelen zich om je heen),
 // systeemverdedigers (zombies, massaal; een knuffel of klap maakt ze wakker).
 //
@@ -14,10 +15,12 @@ export const oost4 = {
   naam: 'Oost 4: Watergraafsmeer en Betondorp',
   art: 'oost4', // plaatjes in assets/oost4/ (erft van oost3 -> oost2 -> oost1 -> Nieuw-West)
   vaardigheden: { zwaard: true },
-  uitgangOpen: true,   // rechts het scherm uit = naar deel 5, De Nieuwe Meent (komt nog)
+  // Het level eindigt bij de voordeur van De Nieuwe Meent (Q 30-11): omhoog = naar binnen, naar deel 5.
+  deurNaarLevel: { 0: 'oost5' },
+  deurBreedte: { 0: [4518, 4554] },
   klaarTekst: 'Watergraafsmeer en Betondorp gehaald!',
   randjes: true,
-  kamers: [{ naam: 'straat', vanX: 0, totX: 239 }],
+  kamers: [{ naam: 'straat', vanX: 0, totX: 299 }],
   tegelsoorten: [],
   dingen: [
     // Middenweg
@@ -44,6 +47,12 @@ export const oost4 = {
     // Ringdijk
     { soort: 'lantaarn', x: 214 },
     { soort: 'eik', x: 224 },
+    // Science Park en de Jaap Edenbaan staan op de achtergrond
+    { soort: 'lantaarn', x: 246 },
+    { soort: 'lantaarn', x: 262 },
+    // De Nieuwe Meent: de wooncoöperatie van hout, met galerijen vol planten
+    { soort: 'nieuwemeent', x: 283 },
+    { soort: 'lantaarn', x: 295 },
   ],
   ladders: [],
   vijanden: [
@@ -74,48 +83,55 @@ export const oost4 = {
     { naam: 'Wurgcontract', x: 216, vloer: 25 },
     { naam: 'Systeemverdediger', x: 222, vloer: 34 },
     { naam: 'Systeemverdediger', x: 226, vloer: 34 },
+    // Science Park: de laatste systeemverdedigers en wurgcontracten voor De Nieuwe Meent
+    { naam: 'Wurgcontract', x: 250, vloer: 26 },
+    { naam: 'Systeemverdediger', x: 254, vloer: 34 },
+    { naam: 'Systeemverdediger', x: 257, vloer: 34 },
+    { naam: 'Systeemverdediger', x: 259, vloer: 34 },
+    { naam: 'Schimmelwoning', x: 266, vloer: 34 },
+    { naam: 'Wurgcontract', x: 270, vloer: 24 },
   ],
   // De buurvrouw spreekt je zelf aan (uitroepteken); bij de buurtwerker op De Brink praat je zelf (omhoog).
   vanzelfPraten: [1],
   uitroep: [1],
   praters: ['oost4_buurvrouw', 'oost4_buurtwerker'],
   kaart: [
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                  oooo                                                                                          ",
-    "                 o o o o        o o o                                                            oooo                                                                                                                                           ",
-    "                                                              oooo                                                                                                                                                                              ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                          o o o o                             o o o o o o                                                                       ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                  o o o                                                                                                                                                      ooo                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                                ",
-    "      P    N                                   C                                          C                           C                   N                                     C                                                               ",
-    "##################################################      ########################################      ######################################################################################################     ###############################",
-    "##################################################      ########################################      ######################################################################################################     ###############################"
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                  oooo                                                                                                                                                      ",
+    "                 o o o o        o o o                                                            oooo                                                                                                                                                                                                       ",
+    "                                                              oooo                                                                                                                                                                                                                  o o o o o o o o         ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                          o o o o                             o o o o o o                                                                                                                                   ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                  o o o                                                                                                                                                      ooo                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                                                            ",
+    "      P    N                                   C                                          C                           C                   N                                     C                                                               C                                          D                ",
+    "##################################################      ########################################      ######################################################################################################     ###########################################################################################",
+    "##################################################      ########################################      ######################################################################################################     ###########################################################################################"
   ],
   bordjes: [
     { x: 8, y: 29, tekst: 'Middenweg' },
@@ -123,7 +139,9 @@ export const oost4 = {
     { x: 115, y: 29, tekst: 'Betondorp' },
     { x: 143, y: 29, tekst: 'De Brink' },
     { x: 211, y: 29, tekst: 'Ringdijk' },
-    { x: 235, y: 29, tekst: 'naar De Nieuwe Meent  >>' },
+    { x: 243, y: 29, tekst: 'Science Park' },
+    { x: 253, y: 29, tekst: 'Jaap Edenbaan' },
+    { x: 274, y: 29, tekst: 'De Nieuwe Meent' },
   ],
   gesprekken: [
     [ // 1 buurvrouw van het Stadsdorp (praat zelf, uitroepteken)
