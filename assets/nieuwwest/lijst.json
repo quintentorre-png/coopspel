@@ -744,6 +744,12 @@
       "b": 64,
       "h": 64,
       "schaal": 0.9
+    },
+    "heldz_werpen": {
+      "bestand": "held/heldz_werpen.png",
+      "b": 96,
+      "h": 96,
+      "schaal": 0.9
     }
   },
   "anims": {
@@ -1979,6 +1985,15 @@
       ],
       "fps": 6,
       "herhaal": true
+    },
+    "heldz_werpen": {
+      "strook": "heldz_werpen",
+      "frames": [
+        0,
+        10
+      ],
+      "fps": 24,
+      "herhaal": false
     }
   },
   "lagen": [
