@@ -1,0 +1,122 @@
+{
+ "_uitleg": "Art van Zuidoost deel 2: Kraaiennest en Kleiburg (eind van de middag). erft: zuidoost1 (vijanden, buren, held). Script: project-map art/zuidoost2/stijlgids/maak.py.",
+ "erft": "zuidoost1",
+ "lucht": "#f5a878",
+ "plaatjes": {
+  "tegels": "tegels/tegels.png",
+  "tegels_platform": "tegels/tegels_platform.png",
+  "ding_buurthuis": "dingen/buurthuis.png",
+  "ding_kleiburg": "dingen/kleiburg.png",
+  "ding_kleiburg_voor": "dingen/kleiburg_voor.png",
+  "ding_kn_toren": "dingen/kn_toren.png",
+  "ding_kn_toren_b": "dingen/kn_toren_b.png",
+  "ding_kn_toren_b_voor": "dingen/kn_toren_b_voor.png",
+  "ding_kn_toren_voor": "dingen/kn_toren_voor.png",
+  "ding_trap_af": "dingen/trap_af.png",
+  "ding_trap_af_voor": "dingen/trap_af_voor.png",
+  "ding_winkelcentrum_kn": "dingen/winkelcentrum_kn.png",
+  "ding_zuil_bewoners": "dingen/zuil_bewoners.png",
+  "ding_zuil_buurtfeest": "dingen/zuil_buurtfeest.png",
+  "ding_zuil_zon": "dingen/zuil_zon.png",
+  "portret_zo_buurman2": "portretten/portret_zo_buurman2.png",
+  "portret_zo_buurvrouw": "portretten/portret_zo_buurvrouw.png",
+  "portret_zo_vrijwilliger": "portretten/portret_zo_vrijwilliger.png"
+ },
+ "stroken": {
+  "zo_buurman2": {
+   "bestand": "personen/zo_buurman2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_buurvrouw": {
+   "bestand": "personen/zo_buurvrouw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_vrijwilliger": {
+   "bestand": "personen/zo_vrijwilliger.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "zo_buurman2_stil": {
+   "strook": "zo_buurman2",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_buurvrouw_stil": {
+   "strook": "zo_buurvrouw",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_vrijwilliger_stil": {
+   "strook": "zo_vrijwilliger",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ],
+ "decor": [
+  {
+   "bestand": "dingen/station_kn.png",
+   "x": 0,
+   "y": 12,
+   "linksboven": true,
+   "diepte": 1,
+   "_waarom": "metrostation Kraaiennest: dak, blauwe kolommen, dek, hal"
+  },
+  {
+   "bestand": "dingen/regenboog.png",
+   "x": 48,
+   "y": 34,
+   "linksboven": true,
+   "diepte": 1,
+   "_waarom": "het regenboogpad bij de metro"
+  }
+ ],
+ "onzichtbaar": [
+  {
+   "vanX": 0,
+   "totX": 33,
+   "vanY": 22,
+   "totY": 23,
+   "_waarom": "het dek: station-plaatje staat ervoor"
+  }
+ ]
+}
