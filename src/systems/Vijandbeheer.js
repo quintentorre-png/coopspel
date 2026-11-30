@@ -79,7 +79,7 @@ export class Vijandbeheer {
 
     // Projectielen die de held raken.
     [...s.projectielen].forEach((p) => {
-      if (p.active && raakt(p.getBounds(), held.body) && held.raak(p.x)) {
+      if (p.active && !p.teruggeslagen && raakt(p.getBounds(), held.body) && held.raak(p.x)) {
         s.hud.werkBij();
         if (!p.opties.blijft) p.weg();
       }
@@ -104,7 +104,9 @@ export class Vijandbeheer {
       if (v.active && v.body.enable && !v.soort.vriendelijk && raakt(vlak, v.getBounds())) v.raak(vanX);
     });
     [...this.scene.projectielen].forEach((p) => {
-      if (p.active && p.slaanbaar && raakt(vlak, p.getBounds())) p.weg();
+      if (!p.active || !p.slaanbaar || p.teruggeslagen || !raakt(vlak, p.getBounds())) return;
+      // Sommige dingen sla je echt terug naar wie ze gooide (Q: het TE KOOP-bord); de rest sla je kapot.
+      if (p.opties.terugslaan) { p.teruggeslagen = true; p.opties.terugslaan(p); } else p.weg();
     });
   }
 

@@ -96,7 +96,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     this.gedrag.forEach((g) => g.bijwerken && g.bijwerken(this, dt));
     this.setFlipX(this.richting < 0);
     if (this.artSleutel && !this.knuffelBezig) {
-      let staat = (this.duwt && 'duwen') || (this.duikt && 'duik') || (this.gooitTot > this.scene.time.now && 'gooien')
+      let staat = this.staatExtra || (this.verdoofd > 0 && this.verdoofd <= 250 && this.soort.zwaar && 'geraakt') || (this.remt && 'remmen') || (this.draait && 'omdraaien') || (this.duwt && 'duwen') || (this.duikt && 'duik') || (this.gooitTot > this.scene.time.now && 'gooien')
         || (Math.abs(this.body.velocity.x) > 5 ? 'lopen' : 'stil');
       if (!this.scene.anims.exists(`${this.artSleutel}_${staat}`)) staat = Math.abs(this.body.velocity.x) > 5 ? 'lopen' : 'stil';
       speel(this, this.artSleutel, staat);
@@ -119,7 +119,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
       this.sterf();
       return true;
     }
-    if (this.body.allowGravity && !this.soort.vast) this.setVelocity(this.x < vanX ? -80 : 80, -100);
+    if (this.body.allowGravity && !this.soort.vast && !this.soort.zwaar) this.setVelocity(this.x < vanX ? -80 : 80, -100);
     return false;
   }
 

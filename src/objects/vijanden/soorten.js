@@ -5,7 +5,7 @@
 // gedrag (lijst bouwstenen).
 import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
-  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong } from './gedrag/beweging.js';
+  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen } from './gedrag/beweging.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -89,15 +89,19 @@ const LIJST = [
   { naam: 'Reiger', level: 'Oost', b: 26, h: 16, kleur: 0x9a9aa8, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, hoogte: 96, vervanger: 'vijand_Meeuw',
     gedrag: [meeuwDuik()] },
-  // Airbnb-toeristen: telefoon omhoog, rolkoffer, kijken niet waar ze lopen. Ze lopen je omver (art-thread: contactschade).
-  { naam: 'Toerist', level: 'Oost', b: 18, h: 40, kleur: 0xb8b8b8, levens: 1, knuffel: 'ko',
-    art: ['vijand_Toerist1', 'vijand_Toerist2', 'vijand_Toerist3'], vervanger: ['vijand_Forens', 'forens_1', 'bewoner_2'],
-    kreten: { ko: ['Sorry!', 'Oeps, mijn koffer!', 'Is this Amsterdam?'] },
-    gedrag: [lopen({ snelheid: 26, bereik: 70 })] },
-  // Huisjesmelker: melkt een huisje en gooit straaltjes munten naar je. Knock-out: het huisje huppelt vrij weg.
-  { naam: 'Huisjesmelker', level: 'Oost', b: 18, h: 40, kleur: 0x8c8c8c, levens: 2, knuffel: 'ko',
-    vervanger: 'vijand_Zakenman', kreten: { gooien: ['Huuuur!', 'Servicekosten!', 'Indexatie!'], ko: ['...mijn huisje...'] },
-    gedrag: [afstandHouden({ thuis: 32 }), gooienBoog({ pauze: 2000, bereik: 200, kracht: 1.1, plaatje: 'vijand_munten', schaal: 0.6 })] },
+  // Reiger op de markt (Q): zit eerst te lummelen, vliegt op als je dichtbij en in beeld bent, en duikt dan.
+  { naam: 'Marktreiger', level: 'Oost', b: 26, h: 16, kleur: 0x9a9aa8, levens: 1, knuffel: 'ko',
+    zwaartekracht: false, botst: false, hoogte: 10, art: 'vijand_Reiger', vervanger: 'vijand_Meeuw',
+    gedrag: [opvliegen()] },
+  // Huisjesmelkers (Q 30-11): twee vijanden die samenwerken.
+  // De huisjeskoe: een huis op koeienpoten, rent op je af met veel vaart. Niet weg te slaan (zwaar: geen terugslag),
+  // wel 6 klappen voor knock-out. Net als de fatbike spring je er vooral overheen.
+  { naam: 'Huisjeskoe', level: 'Oost', b: 52, h: 48, kleur: 0xa8543f, levens: 6, zwaar: true, vast: true,
+    gedrag: [huisjeskoe()] },
+  // De melker: een dikke zakelijke stier die van boven (daken, bij de makelaars) melkflessen in een boogje gooit.
+  { naam: 'Melker', level: 'Oost', b: 20, h: 42, kleur: 0x8c8c8c, levens: 3, knuffel: 'ko',
+    vervanger: 'vijand_Zakenman', kreten: { gooien: ['Huuuur!', 'Servicekosten!', 'Indexatie!', 'Melken maar!'], ko: ['...mijn huisjes...'] },
+    gedrag: [afstandHouden({ thuis: 32 }), gooienBoog({ pauze: 2000, bereik: 210, kracht: 1.1, plaatje: 'vijand_melkfles', schaal: 1, slaanbaar: false })] },
   { naam: 'Huurverhoger', level: 'Oost', b: 18, h: 34, kleur: 0x989898, levens: 2,
     gedrag: [afstandHouden({ dichtbij: 100, ver: 180, snelheid: 25 }),
       gooienBoog({ pauze: 2200, bereik: 220, kracht: 1.1, steedsSneller: true, kleur: 0xffffff })] },
