@@ -50,7 +50,8 @@
     "portret_prater_2": "portretten/portret_prater_2.png",
     "portret_prater_3": "portretten/portret_prater_3.png",
     "portret_prater_4": "portretten/portret_prater_4.png",
-    "portret_romee": "portretten/portret_romee.png"
+    "portret_romee": "portretten/portret_romee.png",
+    "ding_bbq": "dingen/bbq.png"
   },
   "stroken": {
     "held_stil": {
@@ -1695,7 +1696,7 @@
       "strook": "prater_2",
       "frames": [
         0,
-        0
+        5
       ],
       "fps": 6,
       "herhaal": true
