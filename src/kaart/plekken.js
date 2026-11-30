@@ -34,10 +34,11 @@ export const PLEKKEN = [
     tekst: ['Vandaag is de dag.', 'Met de pont naar Noord, waar buren samen eten verbouwen.'],
   },
   {
-    id: 'centraal', level: 'greep', stadsdeel: 'A', naam: 'Centrum', plek: 'Amsterdam Centraal', sector: 'De Greep',
-    punt: [4.900, 52.379], lucht: '#4a4458', voertuig: 'pont', halte: 'Pont naar Centraal Station', pontVanaf: 0,
+    // De eindwereld (Q 30-11): met de rankenhaak over het IJ, de val bij Centraal, de metro naar Zuid, Status Quo.
+    id: 'centraal', level: 'ij', stadsdeel: 'A', naam: 'Centrum tot Zuid', plek: 'Amsterdam Centraal', sector: 'Status Quo',
+    punt: [4.900, 52.379], lucht: '#4a4458', voertuig: 'pont', halte: 'Over het IJ, met de rankenhaak', pontVanaf: 0,
     route: [[4.935, 52.398], [4.902, 52.386], [4.900, 52.379]],
-    tekst: ['Dit is het moment.', 'De Greep zit bovenop Centraal.', 'Samen zijn we sterker.'],
+    tekst: ['Dit is het moment.', 'Status Quo wacht bij Centraal.', 'Samen zijn we sterker.'],
   },
 ];
 

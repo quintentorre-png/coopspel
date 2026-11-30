@@ -14,6 +14,7 @@ import { oost5 } from './oost5.js';
 import { centraal1 } from './centraal1.js';
 import { centraal2 } from './centraal2.js';
 import { centraal3 } from './centraal3.js';
+import { ij } from './ij.js';
 import { noord1 } from './noord1.js';
 import { noord2 } from './noord2.js';
 import { noord3 } from './noord3.js';
@@ -40,3 +41,4 @@ export function kiesLevel() {
   const art = zoek.has('grijs') ? null : (zoek.get('art') || LEVELS[naam].art || null);
   return { naam, art };
 }
+Object.assign(LEVELS, { ij }); // met de rankenhaak over het IJ terug naar Centraal (?level=ij), na Noord 5

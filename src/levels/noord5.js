@@ -13,7 +13,7 @@ export const noord5 = {
   naam: 'Noord 5: Het Groene Veld',
   art: 'noord5', // plaatjes in assets/noord5/ (erft noord4 -> noord3 -> noord2 -> noord1 -> ...)
   vaardigheden: { zwaard: true, schildstoot: true, bliksem: true },
-  volgende: 'centraal1',
+  volgende: 'ij',  // met de rankenhaak over het IJ terug naar Centraal (Q 30-11), daarna de eindwereld
   klaarTekst: 'De Grote Grijper verslagen! De oogst is weer van de buurt.',
   baas: 'grotegrijper',
   // De arena (in tegels): van x tot x (muren van kisten), vloer = rij van de grond, start = hier begint het gevecht.
