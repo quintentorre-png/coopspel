@@ -1,5 +1,5 @@
 {
- "_uitleg": "Art van Zuidoost deel 1, ronde 2: Amsterdamse Poort, station Bijlmer ArenA, ArenA Boulevard (helder middaglicht na de Ajaxwedstrijd). erft: oost1 -> nieuwwest (held, munten, geest, zuilen). Bronnen en script: project-map art/zuidoost1 (stijlgids/maak.py).",
+ "_uitleg": "Art van Zuidoost deel 1, ronde 3: perron station Bijlmer ArenA, Amsterdamse Poort, ArenA Boulevard, gebouwen naar foto's. erft: oost1 -> nieuwwest. Scripts: project-map art/zuidoost1/stijlgids (maak.py, dan maak3.py).",
  "erft": "oost1",
  "lucht": "#a9d0f0",
  "plaatjes": {
@@ -7,7 +7,10 @@
   "tegels_platform": "tegels/tegels_platform.png",
   "tegels_school": "tegels/tegels_school.png",
   "vijand_Voetbal": "vijanden/vijand_Voetbal.png",
+  "ding_afas": "dingen/afas.png",
+  "ding_arena": "dingen/arena.png",
   "ding_dj": "dingen/dj.png",
+  "ding_febo": "dingen/febo.png",
   "ding_fruit": "dingen/fruit.png",
   "ding_fruit_b": "dingen/fruit_b.png",
   "ding_kantoor_grijs": "dingen/kantoor_grijs.png",
@@ -18,12 +21,17 @@
   "ding_kantoor_kleur_b": "dingen/kantoor_kleur_b.png",
   "ding_kantoor_kleur_b_voor": "dingen/kantoor_kleur_b_voor.png",
   "ding_kantoor_kleur_voor": "dingen/kantoor_kleur_voor.png",
+  "ding_kleur": "dingen/kleur.png",
   "ding_kraam": "dingen/kraam.png",
   "ding_kraam_b": "dingen/kraam_b.png",
   "ding_ledbord": "dingen/ledbord.png",
+  "ding_markt": "dingen/markt.png",
   "ding_metro": "dingen/metro.png",
   "ding_mural": "dingen/mural.png",
   "ding_pathe": "dingen/pathe.png",
+  "ding_perron": "dingen/perron.png",
+  "ding_perron_b": "dingen/perron_b.png",
+  "ding_plein": "dingen/plein.png",
   "ding_podiumtrap": "dingen/podiumtrap.png",
   "ding_podiumtrap_voor": "dingen/podiumtrap_voor.png",
   "ding_poort_ah": "dingen/poort_ah.png",
@@ -36,12 +44,16 @@
   "ding_poort_winkels_voor": "dingen/poort_winkels_voor.png",
   "ding_snack": "dingen/snack.png",
   "ding_snack_b": "dingen/snack_b.png",
+  "ding_stadsdeel": "dingen/stadsdeel.png",
   "ding_stationsdak": "dingen/stationsdak.png",
   "ding_trap_af": "dingen/trap_af.png",
   "ding_trap_af_voor": "dingen/trap_af_voor.png",
+  "ding_trap_dek_af": "dingen/trap_dek_af.png",
+  "ding_trap_dek_af_voor": "dingen/trap_dek_af_voor.png",
   "ding_trap_op": "dingen/trap_op.png",
   "ding_trap_op_voor": "dingen/trap_op_voor.png",
   "ding_vlag": "dingen/vlag.png",
+  "ding_ziggo": "dingen/ziggo.png",
   "ding_zuil_groenehub": "dingen/zuil_groenehub.png",
   "portret_zo_steward": "portretten/portret_zo_steward.png",
   "portret_zo_bewoonster": "portretten/portret_zo_bewoonster.png",
@@ -50,7 +62,10 @@
   "portret_zo_markt": "portretten/portret_zo_markt.png",
   "portret_zo_dj": "portretten/portret_zo_dj.png",
   "tegels_markt": "tegels/tegels_markt.png",
-  "vijand_walnoot": "vijanden/walnoot.png"
+  "vijand_walnoot": "vijanden/walnoot.png",
+  "ding_hek": "dingen/hek.png",
+  "ding_podium": "dingen/podium.png",
+  "ding_station": "dingen/station.png"
  },
  "stroken": {
   "zo_steward": {
@@ -898,66 +913,12 @@
   },
   {
    "bestand": "achtergrond/laag_1.png",
-   "factor": 0.1,
+   "factor": 0.2,
    "factorY": 1,
    "herhaal": false,
-   "y": 330
-  },
-  {
-   "bestand": "achtergrond/laag_2.png",
-   "factor": 0.3,
-   "factorY": 1,
-   "herhaal": false,
-   "y": 344
+   "y": 346
   }
  ],
- "decor": [
-  {
-   "bestand": "dingen/station.png",
-   "x": 96,
-   "y": 22,
-   "linksboven": true,
-   "diepte": 1,
-   "_waarom": "station Bijlmer ArenA: het dek met de NS-band, de doorgang met V-kolommen"
-  },
-  {
-   "bestand": "dingen/hek.png",
-   "x": 97,
-   "y": 24,
-   "linksboven": true,
-   "diepte": 1,
-   "_waarom": "hekken over de boulevard"
-  },
-  {
-   "bestand": "dingen/podium.png",
-   "x": 242,
-   "y": 28,
-   "linksboven": true,
-   "diepte": 1,
-   "_waarom": "podium van de ArenA"
-  }
- ],
- "onzichtbaar": [
-  {
-   "vanX": 97,
-   "totX": 98,
-   "vanY": 24,
-   "totY": 33,
-   "_waarom": "hek-plaatje staat ervoor"
-  },
-  {
-   "vanX": 96,
-   "totX": 151,
-   "vanY": 22,
-   "totY": 23,
-   "_waarom": "het spoordek: station-plaatje staat ervoor"
-  },
-  {
-   "vanX": 242,
-   "totX": 261,
-   "vanY": 28,
-   "totY": 33,
-   "_waarom": "podium-plaatje staat ervoor"
-  }
- ]
+ "decor": [],
+ "onzichtbaar": []
 }

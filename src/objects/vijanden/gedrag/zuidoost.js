@@ -44,7 +44,7 @@ function uitBeeld(v) {
 // en je het overzicht kwijtraakt: ze lopen in de voorgrond (over de held heen) naar de metro.
 // Slaan doet niks ("Hé, rustig!"); een knuffel vinden ze prima.
 const LIEDJES = ['Wij zijn Ajax!', 'Olé olé olé!', 'Kampioenen!', 'Wat een goal!', 'Ajax, Ajax!', 'Op naar de metro!', 'Drie-nul!'];
-export const supporterStroom = ({ snelheid = 58, gebied = 520, wachtMin = 250, wachtMax = 1600 } = {}) => () => ({
+export const supporterStroom = ({ snelheid = 58, gebied = 520, wachtMin = 100, wachtMax = 900 } = {}) => () => ({
   start(v) {
     v.wacht = Math.random() * wachtMax;
     v.tempo = snelheid * (0.8 + Math.random() * 0.4);
@@ -87,7 +87,7 @@ export const supporterStroom = ({ snelheid = 58, gebied = 520, wachtMin = 250, w
 // Voetbal (Q 30-11, ronde 2): stuitert OP JE AF. Komt van rechts het beeld in, en bij elke stuit kiest hij
 // opnieuw jouw kant. Hoge en lage stuiters door elkaar: spring erover, ga eronderdoor, of schiet hem weg.
 // Raakt hij je, dan kost dat een hartje.
-export const voetbalStroom = ({ snelheid = 95, gebied = 520, laag = 190, hoog = 300 } = {}) => () => ({
+export const voetbalStroom = ({ snelheid = 95, gebied = 520, laag = 260, hoog = 380 } = {}) => () => ({
   start(v) {
     v.wacht = 500 + Math.random() * 2500;
     verstop(v, v.wacht);
@@ -111,6 +111,11 @@ export const voetbalStroom = ({ snelheid = 95, gebied = 520, laag = 190, hoog = 
     }
     if (b.blocked.down) {
       // Weer op de held af, met een nieuwe stuit: soms laag (springen), soms hoog (eronderdoor).
+      // Even platgedrukt bij elke stuit, zodat je het echt ziet stuiteren.
+      if (v.basis == null) v.basis = [v.scaleX, v.scaleY];
+      if (v.platTw) v.platTw.stop();
+      v.setScale(v.basis[0] * 1.25, v.basis[1] * 0.7);
+      v.platTw = v.scene.tweens.add({ targets: v, scaleX: v.basis[0], scaleY: v.basis[1], duration: 140, ease: 'Back.out' });
       v.richting = Math.sign(v.held.x - v.x) || -1;
       v.setVelocity(v.richting * v.tempo, -(Math.random() < 0.5 ? laag : hoog) * (0.9 + Math.random() * 0.2));
     } else if (b.blocked.left || b.blocked.right) {

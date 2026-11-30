@@ -11,13 +11,14 @@ import { zuidoost1 } from './zuidoost1.js';
 import { zuidoost2 } from './zuidoost2.js';
 import { zuidoost3 } from './zuidoost3.js';
 import { oost5 } from './oost5.js';
+import { zuidoost4 } from './zuidoost4.js';
 import { noord1 } from './noord1.js';
 import { noord2 } from './noord2.js';
 import { noord3 } from './noord3.js';
 import { haaktest } from './haaktest.js';
 
 // Oost deel 1 (Q, 30-11). 'wonen' blijft de sleutel die de kaart gebruikt voor Oost.
-export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, oost2, oost3, oost4, oost5, wonen: oost1, zuidoost1, zuidoost2, zuidoost3 };
+export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, oost2, oost3, oost4, oost5, wonen: oost1, zuidoost1, zuidoost2, zuidoost3, zuidoost4 };
 // Voedselwereld Noord (Q, 30-11): ?level=noord1 .. noord5. 'voedsel' is de sleutel die de kaart gebruikt voor Noord.
 // (Op een eigen regel, zodat Noord en Zuidoost elkaar niet in de weg zitten.)
 Object.assign(LEVELS, { noord1, noord2, noord3, voedsel: noord1 });

@@ -3,9 +3,9 @@
 // Je begint altijd in Nieuw-West; een volgende plek gaat pas open als je de vorige gehaald hebt
 // (met ?alles in de link staat alles open, om te testen).
 // Bij instappen rijdt een metrootje (of de pont) over de kaart, dan volgt de reis en het level.
-import { BREEDTE, HOOGTE } from '../config.js';
+import { BREEDTE, HOOGTE, HELD } from '../config.js';
 import { LEVELS } from '../levels/alle.js';
-import { PLEKKEN, gehaald, naarKaart } from '../kaart/plekken.js';
+import { PLEKKEN, gehaald, naarKaart, extraHarten } from '../kaart/plekken.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { geluid } from '../geluid/Geluid.js';
@@ -18,7 +18,7 @@ const OP = 3;          // zo ver komt het gekozen stadsdeel omhoog
 export class KaartScene extends Phaser.Scene {
   constructor() { super('kaart'); }
 
-  init(data) { this.vorige = data && data.vorige; }
+  init(data) { this.vorige = data && data.vorige; this.nieuwHart = !!(data && data.nieuwHart); }
 
   create() {
     this.cameras.main.fadeIn(350, 0, 0, 0);
@@ -106,8 +106,22 @@ export class KaartScene extends Phaser.Scene {
 
     // Begin bij de plek die nu aan de beurt is (of waar je net vandaan komt).
     let start = this.knoppen.findIndex((k) => k.open && !k.gedaan);
-    if (this.vorige) start = this.knoppen.findIndex((k) => k.p.level === this.vorige);
+    if (this.vorige && (start < 0 || !this.nieuwHart)) start = this.knoppen.findIndex((k) => k.p.level === this.vorige);
     this.kies(Math.max(0, start), true);
+    if (this.nieuwHart) this.toonNieuwHart();
+  }
+
+  // Net een wereld gehaald: er komt blijvend een hartje bij.
+  toonNieuwHart() {
+    const totaal = HELD.LEVENS + extraHarten();
+    const vak = this.add.container(KAART_X / 2, HOOGTE / 2).setDepth(80).setScale(0);
+    vak.add(this.add.rectangle(0, 0, 200, 52, 0x1a1423, 0.95).setStrokeStyle(2, 0xff5d8f));
+    vak.add(this.add.image(-78, 0, 'liefde').setScale(3));
+    vak.add(this.add.text(-62, -14, 'EXTRA HARTJE!', { ...TEKST, fontSize: '11px', fontStyle: 'bold', color: '#ff5d8f' }));
+    vak.add(this.add.text(-62, 4, `Je hebt nu ${totaal} hartjes.`, { ...TEKST, color: '#efeae0' }));
+    geluid.effect('munt', { toon: 1.3 });
+    this.tweens.add({ targets: vak, scale: 1, duration: 300, delay: 500, ease: 'Back.easeOut' });
+    this.tweens.add({ targets: vak, alpha: 0, duration: 400, delay: 3200, onComplete: () => vak.destroy() });
   }
 
   grijs(beelden) {
