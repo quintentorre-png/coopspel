@@ -769,7 +769,7 @@ export class OlieMonster {
       V('En op dat gat staat nu een boompje. Dat laten we mooi groeien.'),
       P('De Groene Hub is weer van ons. Onze zonnepanelen, onze batterijen, onze stroom. Van en voor de buurt.'),
       P('Fossiel & Co wilde dat we alles bij hen kochten. Maar samen wekken we zelf op, en de winst blijft hier.'),
-      P('Dankjewel. Neem dit mee: de kracht van energiecoöperaties. Samen zijn we sterker dan olie. Je kunt nu een bliksemschot doen!'),
+      P('Dankjewel. Neem dit mee: de kracht van energiecoöperaties. Samen zijn we sterker dan olie. Houd je slaanknop even vast tot je knettert, laat los, en BAM: een bliksemschot!'),
     ];
     s.inGesprek = true;
     s.physics.pause();

@@ -1,11 +1,15 @@
 // De kracht van energiecoöperaties (beloning na het Olie-Monster, Zuidoost deel 4, Q 30-11):
-// het bliksemschot. Eigen knop (C; telefoon: knop B). Een flits schiet recht vooruit en raakt
-// wat hij tegenkomt, ook wat te hoog of te ver is voor je zwaard. Daarna 3 seconden opladen.
+// het bliksemschot. Geen eigen knop meer (Q 30-11): houd de slaanknop (X; telefoon: X) 1,5 seconde
+// vast, de held laadt zichtbaar op, en bij loslaten schiet hij. Geen wachttijd daarna.
+// Een flits schiet recht vooruit en raakt wat hij tegenkomt, ook wat te hoog of te ver is voor je zwaard.
+// Bij loslaten de Zeus-worp (heldz_werpen): bliksem slaat in je hand, dan gooi je hem. held.laadtBliksem (0 tot 1) tijdens opladen, scene.events 'bliksem-werp' bij het loslaten van de schicht.
 // Aan: vaardigheden.bliksem (bewaard in de registry en in de browser). Testen: ?bliksem in de link.
 // Geven na de baas: geefBliksem(scene). Werkt hetzelfde als de schildstoot (Schildstoot.js).
 
+import { geluid } from '../geluid/Geluid.js';
+
 const SLEUTEL = 'coopspel_bliksem';
-export const BLIKSEM = { OPLADEN_MS: 3000, SNELHEID: 520, BEREIK: 300, KRACHT: 2 };
+export const BLIKSEM = { OPLADEN_MS: 1500, SNELHEID: 520, BEREIK: 300, KRACHT: 2 };
 
 export function heeftBliksem(scene) {
   if (scene.registry.get('bliksem')) return true;
@@ -20,22 +24,62 @@ export function geefBliksem(scene) {
   try { localStorage.setItem(SLEUTEL, '1'); } catch (e) { /* alleen deze sessie */ }
 }
 
-// Hoe ver is het opladen (0 = net geschoten, 1 = klaar)? Voor het knopje in beeld.
+// Hoe ver is het opladen (0 = niet aan het laden, 1 = vol)? Voor het icoontje in beeld.
 export function bliksemKlaar(scene) {
-  if (!scene.bliksemT) return 1;
-  return Math.min(1, (scene.time.now - scene.bliksemT) / BLIKSEM.OPLADEN_MS);
+  if (!scene.bliksemLaadT) return 0;
+  return Math.min(1, (scene.time.now - scene.bliksemLaadT) / BLIKSEM.OPLADEN_MS);
 }
 
 // Elke frame vanuit LevelScene.
 export function werkBliksemBij(scene, dt) {
   const held = scene.held;
   const b = scene.besturing;
-  if (scene.vaardigheden && scene.vaardigheden.bliksem && b.net('bliksem') && bliksemKlaar(scene) >= 1
-    && !held.knuffelt && !held.klimt && !(held.werpTijd > 0)) werp(scene);
+  const kan = scene.vaardigheden && scene.vaardigheden.bliksem && !held.knuffelt && !held.klimt && !scene.inGesprek;
+  if (kan && b.net('sla')) scene.bliksemLaadT = scene.time.now;
+  if (!kan || !b.vast('sla')) {
+    // Losgelaten: vol geladen? Dan schieten.
+    if (kan && scene.bliksemLaadT && bliksemKlaar(scene) >= 1) werp(scene);
+    scene.bliksemLaadT = 0;
+  }
+  const laad = bliksemKlaar(scene);
+  held.laadtBliksem = laad;
+  tekenLading(scene, laad);
   // Tijdens de worp op de grond even stilstaan (in de lucht mag je doorzweven).
   if (held.werpTijd > 0 && held.opGrond) held.setVelocityX(held.body.velocity.x * 0.6);
   (scene.flitsen || []).forEach((f) => beweeg(scene, f, dt));
   if (scene.flitsen) scene.flitsen = scene.flitsen.filter((f) => f.actief);
+}
+
+// Opladen laten zien: vonkjes die naar de held toe trekken, en vol = een knetterende gele gloed.
+function tekenLading(scene, laad) {
+  if (!scene.ladingBeeld) scene.ladingBeeld = scene.add.graphics().setDepth(13);
+  const g = scene.ladingBeeld; g.clear();
+  // Pas na een kort tikje laten zien, zodat gewoon slaan er niet onrustig uitziet.
+  if (laad < 0.12) { scene.ladingVol = false; return; }
+  const held = scene.held; const t = scene.time.now;
+  const x = held.x; const y = held.body.top + 14;
+  if (laad < 1) {
+    const n = 2 + Math.floor(laad * 6);
+    for (let i = 0; i < n; i++) {
+      const hoek = i * 2.4 + t / 140; const r = 22 - ((t / 6 + i * 37) % 18);
+      g.fillStyle(i % 2 ? 0xffffff : 0xf2d23d, 0.9).fillRect(Math.round(x + Math.cos(hoek) * r), Math.round(y + Math.sin(hoek) * r * 0.8), 2, 2);
+    }
+    g.lineStyle(1, 0xf2d23d, 0.5).strokeCircle(x, y, 6 + laad * 8);
+  } else {
+    if (!scene.ladingVol) {
+      scene.ladingVol = true;
+      geluid.effect('munt', { toon: 1.4, volume: 0.25 });
+      const ring = scene.add.circle(x, y, 8, 0xfff4b0, 0.7).setDepth(13);
+      scene.tweens.add({ targets: ring, scale: 2.5, alpha: 0, duration: 200, onComplete: () => ring.destroy() });
+    }
+    const flikker = Math.floor(t / 60) % 2;
+    g.fillStyle(0xf2d23d, flikker ? 0.35 : 0.2).fillCircle(x, y, 15);
+    for (let i = 0; i < 3; i++) {
+      const hoek = t / 90 + i * 2.1;
+      const ax = x + Math.cos(hoek) * 10; const ay = y + Math.sin(hoek) * 10;
+      g.lineStyle(1, 0xffffff, 1).lineBetween(ax, ay, ax + Math.cos(hoek + 1) * 5, ay + Math.sin(hoek + 1) * 5);
+    }
+  }
 }
 
 // Zeus-worp (Q 30-11): arm omhoog, de bliksem slaat uit de lucht in je hand, dan gooi je hem.
@@ -43,7 +87,6 @@ export function werkBliksemBij(scene, dt) {
 const WERP_MS = 470, LOS_MS = 370, INSLAG_MS = 130;
 function werp(scene) {
   const held = scene.held;
-  scene.bliksemT = scene.time.now;
   held.werpTijd = WERP_MS;
   held.herstartWerp = true;
   scene.time.delayedCall(INSLAG_MS, () => inslag(scene));
@@ -75,6 +118,8 @@ function inslag(scene) {
 
 function schiet(scene) {
   const held = scene.held;
+  scene.events.emit('bliksem-werp', held);
+  geluid.effect('dash', { toon: 1.3 });
   const kant = held.kijkt;
   const y = held.body.bottom - 39; // de hand bij het loslaten
   const f = { x: held.x + kant * 32, y, kant, weg: 0, actief: true, geraakt: new Set(),
