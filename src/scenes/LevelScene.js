@@ -145,7 +145,7 @@ export class LevelScene extends Phaser.Scene {
     const doe = b.net('omhoog') || b.net('spring') || b.net('sla');
 
     // Bij een deur: erdoor.
-    const deur = this.lvl.deuren.find((d) => d.naar && (!d.naZwaard || this.vaardigheden.zwaard) && Math.abs(held.x - d.x) < 12
+    const deur = this.lvl.deuren.find((d) => d.naar && (!d.naZwaard || this.vaardigheden.zwaard) && held.x > (d.van ?? d.x - 12) && held.x < (d.tot ?? d.x + 12)
       && Math.abs(held.body.bottom - d.y) < 4 && held.opGrond);
     this.lvl.deuren.forEach((d) => d.pijl.setVisible(d === deur));
     if (deur && doe) {

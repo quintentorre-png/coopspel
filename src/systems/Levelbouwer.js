@@ -156,6 +156,11 @@ export function bouwLevel(scene, level) {
 
   // Deuren koppelen: elke deur weet waar hij uitkomt.
   uit.deuren.forEach((d, i) => { d.naar = uit.deuren[i % 2 === 0 ? i + 1 : i - 1]; });
+  // Brede deuren (level.deurBreedte: { nr: [van x, tot x] } in pixels): overal in dat vlak kun je erdoor (Q).
+  Object.entries(level.deurBreedte || {}).forEach(([i, [van, tot]]) => {
+    const d = uit.deuren[i];
+    if (d) { d.van = van; d.tot = tot; d.pijl.x = (van + tot) / 2; }
+  });
   // Deuren op slot tot je het zwaard hebt (level.slotDeuren: nummers; de tweeling gaat mee).
   (level.slotDeuren || []).forEach((i) => {
     const d = uit.deuren[i];
