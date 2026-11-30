@@ -3,7 +3,7 @@ import { Projectiel } from '../Projectiel.js';
 
 // Gooit iets in een boog naar de held.
 // steedsSneller: de pauze tussen worpen wordt elke keer korter (tot minPauze).
-export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSneller = false, minPauze = 800, kleur = 0xdddddd, plaatje, reserveplaatje, schaal = 1, slaanbaar = true } = {}) => () => ({
+export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSneller = false, minPauze = 800, kleur = 0xdddddd, plaatje, reserveplaatje, schaal = 1, slaanbaar = true, loslaten = 0 } = {}) => () => ({
   start(v) { v.gooiWacht = pauze; v.gooiPauze = pauze; },
   bijwerken(v, dt) {
     // Pas gooien als hij goed in beeld is, en dan nog even wachten: nooit iets uit het niets.
@@ -12,17 +12,22 @@ export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSnell
     v.gooiWacht -= dt * 1000;
     if (v.gooiWacht > 0 || v.afstandTotHeld() > bereik || v.verdoofd > 0) return;
     // Een boog die precies bij de held uitkomt (in 'tijd' seconden).
-    const dx = v.held.x - v.x;
-    const dy = (v.held.body.top + 8) - (v.body.top + 4);
-    const tijd = 1.0 / kracht;
-    const g = v.scene.physics.world.gravity.y;
-    new Projectiel(v.scene, v.x, v.body.top + 4, {
-      b: 8, h: 8, kleur, schaal, slaanbaar, zwaartekracht: true,
-      plaatje: plaatje && !v.scene.textures.exists(plaatje) ? reserveplaatje : plaatje,
-      vx: dx / tijd,
-      vy: dy / tijd - 0.5 * g * tijd,
-    });
-    v.richting = Math.sign(dx) || v.richting;
+    // loslaten (ms): het ding vertrekt pas als de arm naar voren zwaait (bijv. de Technocraat, beeld 4-5).
+    const gooi = () => {
+      if (!v.active || v.ko) return;
+      const dx = v.held.x - v.x;
+      const dy = (v.held.body.top + 8) - (v.body.top + 4);
+      const tijd = 1.0 / kracht;
+      const g = v.scene.physics.world.gravity.y;
+      new Projectiel(v.scene, v.x, v.body.top + 4, {
+        b: 8, h: 8, kleur, schaal, slaanbaar, zwaartekracht: true,
+        plaatje: plaatje && !v.scene.textures.exists(plaatje) ? reserveplaatje : plaatje,
+        vx: dx / tijd,
+        vy: dy / tijd - 0.5 * g * tijd,
+      });
+    };
+    if (loslaten > 0) v.scene.time.delayedCall(loslaten, gooi); else gooi();
+    v.richting = Math.sign(v.held.x - v.x) || v.richting;
     v.gooitTot = v.scene.time.now + 650;  // gooi-animatie (als die er is)
     if (v.kreet && Math.random() < 0.5) v.kreet('gooien');
     if (steedsSneller) v.gooiPauze = Math.max(minPauze, v.gooiPauze * 0.8);

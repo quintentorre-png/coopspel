@@ -13,7 +13,8 @@ export const oost2 = {
   naam: 'Oost 2: de Dapperbuurt',
   art: 'oost2', // plaatjes in assets/oost2/ (erft alles van oost1, en die weer van Nieuw-West)
   vaardigheden: { zwaard: true },
-  uitgangOpen: true,   // rechts het scherm uit = naar deel 3 (komt nog)
+  uitgangOpen: true,   // rechts het scherm uit = naar deel 3
+  volgende: 'oost3',
   klaarTekst: 'De Dapperbuurt gehaald!',
   randjes: true,
   kamers: [{ naam: 'straat', vanX: 0, totX: 249 }],
@@ -51,8 +52,9 @@ export const oost2 = {
   ],
   ladders: [],
   vijanden: [
-    { naam: 'Makelaar', x: 26, vloer: 22.94 },     // dak, Mauritskade
-    { naam: 'Fatbike', x: 32, vloer: 34 },
+    // Meteen na de waarschuwing (Q 30-11): het duo huisjesmelkers samen, de melker op het dak en zijn koe eronder. Geen makelaar hier.
+    { naam: 'Melker', x: 26, vloer: 22.94 },       // dak, Mauritskade
+    { naam: 'Huisjeskoe', x: 31, vloer: 34 },
     { naam: 'Karper', x: 53, vloer: 35.5, fase: 0 },    // vijvers Oosterpark
     { naam: 'Karper', x: 64, vloer: 35.5, fase: 0.5 },
     { naam: 'Reiger', x: 62, vloer: 27 },

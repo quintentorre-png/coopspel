@@ -1,0 +1,391 @@
+{
+ "_uitleg": "Art van Oost deel 3: het Oostelijk Havengebied (late avond aan het IJ). erft: alles van oost2 (en verder oost1, nieuwwest). Bronnen en script: project-map art/oost3 (stijlgids/maak3.py).",
+ "erft": "oost2",
+ "lucht": "#8a5ab5",
+ "plaatjes": {
+  "tegels": "tegels/tegels_straat.png",
+  "tegels_platform": "tegels/tegels_platform.png",
+  "vijand_Kraanlast": "vijanden/kraanlast.png",
+  "aalscholver_paal": "vijanden/aalscholver_paal.png",
+  "ding_containermuur": "dingen/containermuur.png",
+  "ding_eester": "dingen/eester.png",
+  "ding_javabrug": "dingen/javabrug.png",
+  "ding_javahuis_a": "dingen/javahuis_a.png",
+  "ding_javahuis_a_b": "dingen/javahuis_a_b.png",
+  "ding_javahuis_b": "dingen/javahuis_b.png",
+  "ding_javahuis_b_b": "dingen/javahuis_b_b.png",
+  "ding_kraan_a": "dingen/kraan_a.png",
+  "ding_kraan_b": "dingen/kraan_b.png",
+  "ding_pythonbrug": "dingen/pythonbrug.png",
+  "ding_zuil_bubbel": "dingen/zuil_bubbel.png",
+  "ding_zuil_eester": "dingen/zuil_eester.png",
+  "portret_oost3_eester": "portretten/portret_oost3_eester.png",
+  "portret_oost3_kunst": "portretten/portret_oost3_kunst.png",
+  "portret_oost3_econ": "portretten/portret_oost3_econ.png",
+  "vijand_rapport": "vijanden/beleidsrapport.png"
+ },
+ "stroken": {
+  "water": {
+   "bestand": "tegels/water.png",
+   "b": 16,
+   "h": 32
+  },
+  "oost3_eester": {
+   "bestand": "personen/oost3_eester.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost3_kunst": {
+   "bestand": "personen/oost3_kunst.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost3_econ": {
+   "bestand": "personen/oost3_econ.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Aalscholver": {
+   "bestand": "vijanden/vijand_Aalscholver.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Aalscholver_idle": {
+   "bestand": "vijanden/vijand_Aalscholver_idle.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Aalscholver_opvliegen": {
+   "bestand": "vijanden/vijand_Aalscholver_opvliegen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Aalscholver_duik": {
+   "bestand": "vijanden/vijand_Aalscholver_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Aalscholver_ko": {
+   "bestand": "vijanden/vijand_Aalscholver_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Baars": {
+   "bestand": "vijanden/vijand_Baars.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.75
+  },
+  "vijand_Baars_ko": {
+   "bestand": "vijanden/vijand_Baars_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.75
+  },
+  "vijand_Baars_gemormel": {
+   "bestand": "vijanden/vijand_Baars_gemormel.png",
+   "b": 48,
+   "h": 32,
+   "schaal": 0.75
+  },
+  "vijand_Huizenbubbel": {
+   "bestand": "vijanden/vijand_Huizenbubbel.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Huizenbubbel_ko": {
+   "bestand": "vijanden/vijand_Huizenbubbel_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Leegstandspook": {
+   "bestand": "vijanden/vijand_Leegstandspook.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.85
+  },
+  "vijand_Leegstandspook_ko": {
+   "bestand": "vijanden/vijand_Leegstandspook_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.85
+  },
+  "vijand_Technocraat": {
+   "bestand": "vijanden/vijand_Technocraat.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Technocraat_gooien": {
+   "bestand": "vijanden/vijand_Technocraat_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Technocraat_ko": {
+   "bestand": "vijanden/vijand_Technocraat_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "oost3_eester_stil": {
+   "strook": "oost3_eester",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "oost3_kunst_stil": {
+   "strook": "oost3_kunst",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "oost3_econ_stil": {
+   "strook": "oost3_econ",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Aalscholver_lopen": {
+   "strook": "vijand_Aalscholver",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Aalscholver_stil": {
+   "strook": "vijand_Aalscholver",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Aalscholver_zitten": {
+   "strook": "vijand_Aalscholver_idle",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Aalscholver_opvliegen": {
+   "strook": "vijand_Aalscholver_opvliegen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Aalscholver_duik": {
+   "strook": "vijand_Aalscholver_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Aalscholver_ko": {
+   "strook": "vijand_Aalscholver_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Baars_stil": {
+   "strook": "vijand_Baars",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Baars_ko": {
+   "strook": "vijand_Baars_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Baars_gemormel_stil": {
+   "strook": "vijand_Baars_gemormel",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Huizenbubbel_stil": {
+   "strook": "vijand_Huizenbubbel",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Huizenbubbel_ko": {
+   "strook": "vijand_Huizenbubbel_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Leegstandspook_stil": {
+   "strook": "vijand_Leegstandspook",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Leegstandspook_ko": {
+   "strook": "vijand_Leegstandspook_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Technocraat_stil": {
+   "strook": "vijand_Technocraat",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Technocraat_lopen": {
+   "strook": "vijand_Technocraat",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Technocraat_gooien": {
+   "strook": "vijand_Technocraat_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Technocraat_ko": {
+   "strook": "vijand_Technocraat_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": false
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ],
+ "raakvlakken": {
+  "vijand_Aalscholver": {
+   "onder": 25
+  },
+  "vijand_Baars": {
+   "onder": 6
+  },
+  "vijand_Huizenbubbel": {
+   "onder": 18
+  },
+  "vijand_Leegstandspook": {
+   "onder": 14
+  },
+  "vijand_Kraanlast": {
+   "onder": 6
+  },
+  "vijand_Technocraat": {
+   "onder": 10
+  }
+ },
+ "decor": [
+  {
+   "x": 191.5,
+   "y": 23,
+   "linksboven": true,
+   "diepte": -1,
+   "_waarom": "leeg pakhuis KNSM",
+   "bestand": "dingen/tehuur.png"
+  },
+  {
+   "bestand": "dingen/containermuur.png",
+   "x": 199,
+   "y": 24,
+   "linksboven": true,
+   "diepte": 1
+  }
+ ],
+ "onzichtbaar": [
+  {
+   "vanX": 199,
+   "totX": 201,
+   "vanY": 24,
+   "totY": 33,
+   "_waarom": "containermuur-plaatje staat ervoor"
+  }
+ ]
+}
