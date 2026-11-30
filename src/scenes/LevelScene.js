@@ -269,7 +269,7 @@ export class LevelScene extends Phaser.Scene {
     this.lvl.personen.filter((p) => p.eindigtLevel).forEach((p) => {
       p.eindigtLevel = false;
       p.gesprek = this.levelData.naMissie || [
-        { spreker: 'Coöperatieman', portret: 'portret_cwb-man', tekst: 'Ga maar door de achterdeur. Oefen buiten even met je zwaard.' },
+        { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Ga maar door de achterdeur. Oefen buiten even met je zwaard.' },
       ];
     });
     const zwaard = this.add.image(held.x + 60, held.body.top - 40, 'zwaard').setDepth(30).setAngle(-45).setAlpha(0);

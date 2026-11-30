@@ -45,7 +45,11 @@
     "ding_zuil_rupare": "dingen/zuil_rupare.png",
     "ding_zuil_tuinenvanwest": "dingen/zuil_tuinenvanwest.png",
     "tegels_markt": "tegels/tegels_markt.png",
-    "tegels_park": "tegels/tegels_park.png"
+    "tegels_park": "tegels/tegels_park.png",
+    "portret_prater_1": "portretten/portret_prater_1.png",
+    "portret_prater_2": "portretten/portret_prater_2.png",
+    "portret_prater_3": "portretten/portret_prater_3.png",
+    "portret_prater_4": "portretten/portret_prater_4.png"
   },
   "stroken": {
     "held_stil": {
@@ -546,6 +550,30 @@
     "heldz_dubbelsprong": {
       "bestand": "held/heldz_dubbelsprong.png",
       "b": 96,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "prater_1": {
+      "bestand": "personen/prater_1.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "prater_2": {
+      "bestand": "personen/prater_2.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "prater_3": {
+      "bestand": "personen/prater_3.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "prater_4": {
+      "bestand": "personen/prater_4.png",
+      "b": 64,
       "h": 64,
       "schaal": 0.9
     }
@@ -1486,6 +1514,42 @@
       ],
       "fps": 19,
       "herhaal": false
+    },
+    "prater_1_stil": {
+      "strook": "prater_1",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 6,
+      "herhaal": true
+    },
+    "prater_2_stil": {
+      "strook": "prater_2",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 6,
+      "herhaal": true
+    },
+    "prater_3_stil": {
+      "strook": "prater_3",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 6,
+      "herhaal": true
+    },
+    "prater_4_stil": {
+      "strook": "prater_4",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 5,
+      "herhaal": true
     }
   },
   "lagen": [
