@@ -40,14 +40,22 @@ export const DINGEN = {
   galerijflat: { b: 191, h: 143, zak: 3, vlakken: [[24, 166, 31], [24, 166, 61], [24, 166, 91], [24, 166, 121], [0, 190, 139]], klim: [[11, 139, 3]] }, // Osdorp: galerijflat, trappenhuis = ladder
   landschap: { b: 128, h: 110, vlakken: [[65, 118, 58], [38, 90, 76], [40, 73, 88], [15, 50, 103]] }, // Groot Landschap (Couzijn)
 
-  // Oost deel 1: Weesperplein en de Plantage
+  // Oost deel 1: Weesperplein en de Plantage (ronde 2: gewone panden op de voorgrond om op te springen)
   lantaarn: { b: 26, h: 128, vlakken: [[2, 23, 120]], klim: [[13, 120, 0]] }, // Amsterdamse lantaarnpaal met kroon
-  tramhokje: { b: 112, h: 72, zak: 5, vlakken: [[14, 98, 52]] },             // tramhalte Weesperplein
+  tramhokje: { b: 112, h: 72, zak: 3, vlakken: [[14, 98, 52]] },             // tramhalte Weesperplein
   woonboot_a: { b: 128, h: 48, vlakken: [[10, 117, 29]] },                 // woonboten: het dak is plat
   woonboot_b: { b: 128, h: 48, vlakken: [[10, 117, 30]] },
   woonboot_c: { b: 128, h: 48, vlakken: [[10, 117, 30]] },
-  // Roltrap (staat stil): trap = [van x, hoogte, tot x, hoogte], treetjes van 2 pixels.
+  // Roltrap (staat stil): trap = [van x, hoogte, tot x, hoogte], treetjes van 2 pixels. Voorkant: ding_roltrap_voor.
   roltrap: { b: 256, h: 216, vlakken: [[0, 56, 16], [192, 254, 128]], trap: [56, 16, 192, 128] },
+  gevel_wit: { b: 128, h: 208, vlakken: [[6, 122, 62], [30, 98, 83], [30, 98, 126], [4, 124, 186]] },          // balkons en dak
+  gevel_wit_b: { b: 128, h: 208, vlakken: [[6, 122, 62], [30, 98, 83], [30, 98, 126], [4, 124, 186]] },
+  gevel_rood: { b: 128, h: 208, vlakken: [[4, 124, 60], [24, 56, 112], [4, 124, 142], [2, 126, 196]] }, // winkel, erker, richel, dak
+  gevel_cafe: { b: 128, h: 176, vlakken: [[0, 110, 49], [22, 45, 72], [74, 97, 72], [22, 45, 117], [74, 97, 117], [0, 118, 154]] },
+  gevel_gracht: { b: 112, h: 224, vlakken: [[8, 50, 50], [10, 104, 88], [10, 104, 119], [10, 104, 152], [8, 104, 177], [44, 68, 216]] },
+  gevel_flat: { b: 176, h: 192, vlakken: [[2, 174, 43], [2, 174, 74], [2, 174, 104], [2, 174, 136], [2, 174, 163]] }, // galerijen
+  pakhuis: { b: 128, h: 224, vlakken: [[6, 40, 64], [45, 80, 64], [6, 40, 88], [88, 122, 88], [45, 80, 112], [6, 40, 137], [88, 122, 137], [45, 80, 162], [2, 126, 210]] },
+  pakhuis_b: { b: 128, h: 224, vlakken: [[88, 122, 64], [48, 83, 64], [6, 40, 88], [88, 122, 88], [48, 83, 112], [6, 40, 137], [88, 122, 137], [48, 83, 162], [2, 126, 210]] },
 };
 
 // Zet alle dingen neer. Geeft de groep met stavlakken terug.
@@ -72,6 +80,8 @@ export function bouwDingen(scene, level, vloerY) {
     const sleutel = scene.textures.exists(naam) ? naam : null;
     if (sleutel) {
       scene.add.image(links, onder, sleutel).setOrigin(0, 1).setDepth(d.voor ? 25 : -2);
+      // Een voorkant (bijv. de leuning van de roltrap) komt vóór de held: dan loop je er echt in.
+      if (scene.textures.exists(`${sleutel}_voor`)) scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(26);
     } else {
       // Grijs: een kader in de maat van het plaatje, en de vlakken iets lichter.
       scene.add.rectangle(links, onder, soort.b, soort.h, 0x4a4a4a, 0.6).setOrigin(0, 1).setDepth(-2);
@@ -92,6 +102,7 @@ export function bouwDingen(scene, level, vloerY) {
       const y = onder - hoog;
       const b = tot - van + 1;
       if (!sleutel) scene.add.rectangle(x, y, b, 4, 0x9a9a9a).setOrigin(0).setDepth(-1);
+      else if (location.search.includes('vlakken')) scene.add.rectangle(x, y, b, 2, 0xff0000).setOrigin(0).setDepth(40);
       // Alleen de bovenkant telt: van onder of opzij ga je er gewoon langs.
       maakVlak(x, y, b);
     });
