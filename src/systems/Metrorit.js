@@ -104,13 +104,25 @@ export const metroRit = (o = {}) => (scene, level) => {
     scene.add.tileSprite(0, vloer + 3 * T, breed, scene.textures.get('metro_buiten').getSourceImage().height, 'metro_buiten').setOrigin(0, 1).setDepth(25);
   } else {
     scene.add.rectangle(0, plafond - 10, breed, 22, KLEUR.romp).setOrigin(0).setDepth(25).setStrokeStyle(1, KLEUR.rand);
-    scene.add.rectangle(0, vloer - 22, breed, 22 + 3 * T, KLEUR.romp).setOrigin(0).setDepth(25).setStrokeStyle(1, KLEUR.rand);
+    // Romp tot net onder de vloer, daaronder de draaistellen met wielen en het spoor in de tunnel (Q: geen lege onderkant).
+    scene.add.rectangle(0, vloer - 22, breed, 22 + T, KLEUR.romp).setOrigin(0).setDepth(25).setStrokeStyle(1, KLEUR.rand);
     scene.add.rectangle(0, vloer - 14, breed, 4, KLEUR.deur).setOrigin(0).setDepth(25);
+    scene.add.rectangle(0, vloer + T, breed, 4 * T, 0x1a1423).setOrigin(0).setDepth(24);
+    scene.add.rectangle(0, vloer + T + 22, breed, 3, 0x9a96a3).setOrigin(0).setDepth(26);
     for (let x = 0; x < breed; x += 112) {
       scene.add.rectangle(x, plafond + 10, 14, vloer - plafond - 32, KLEUR.romp).setOrigin(0).setDepth(25).setStrokeStyle(1, KLEUR.rand);
-      scene.add.circle(x + 30, vloer + 2 * T, 9, 0x2e2639).setDepth(25);
-      scene.add.circle(x + 82, vloer + 2 * T, 9, 0x2e2639).setDepth(25);
+      scene.add.rectangle(x + 18, vloer + T, 76, 8, 0x4a4458).setOrigin(0).setDepth(25);
+      [30, 82].forEach((dx) => {
+        scene.add.circle(x + dx, vloer + T + 13, 9, 0x2e2639).setDepth(25).setStrokeStyle(2, 0x6e6a7c);
+        scene.add.circle(x + dx, vloer + T + 13, 3, 0x9a96a3).setDepth(25);
+      });
     }
+    // Bielzen die voorbij razen.
+    const bielzen = [];
+    for (let x = 0; x < breed + 40; x += 20) bielzen.push(scene.add.rectangle(x, vloer + T + 25, 12, 5, 0x6b3f2a).setOrigin(0).setDepth(24.5));
+    const rijden = (_t, d) => bielzen.forEach((b) => { b.x -= d * 0.9; if (b.x < -20) b.x += breed + 40; });
+    scene.events.on('update', rijden);
+    scene.events.once('shutdown', () => scene.events.off('update', rijden));
   }
   // De voorste deur: daar stap je uit.
   const deur = scene.add.rectangle(voorX, vloer, 22, vloer - plafond - 8, KLEUR.deur, 0.9).setOrigin(0.5, 1).setDepth(26);
