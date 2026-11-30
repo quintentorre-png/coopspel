@@ -88,6 +88,8 @@ export class LevelScene extends Phaser.Scene {
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
     this.baas = this.levelData.baas === 'handschoenen' ? new Handschoenen(this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));
+    // Eigen systemen van een level (bijv. de wolvenjacht of de rijdende metro in de eindwereld).
+    this.systemen = (this.levelData.systemen || []).map((maak) => maak(this, this.levelData));
     this.physics.add.overlap(this.held, munten, (h, m) => this.pakMunt(m));
     if (vlag) this.physics.add.overlap(this.held, vlag, () => this.levelKlaar());
 
@@ -236,6 +238,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
     this.vijanden.bijwerken(dt);
     if (this.baas) this.baas.bijwerken(dt);
+    this.systemen.forEach((sys) => sys.bijwerken && sys.bijwerken(dt));
 
     if (held.zwaard) {
       if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
@@ -532,6 +535,7 @@ export class LevelScene extends Phaser.Scene {
     this.held.setVelocity(0, 0);
     this.zetKamer(this.checkpoint.x);
     this.held.onkwetsbaar = HELD.ONKWETSBAAR_MS;
+    (this.systemen || []).forEach((sys) => sys.zetTerug && sys.zetTerug());
     this.hud.werkBij();
   }
 

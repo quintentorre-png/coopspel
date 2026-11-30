@@ -1,0 +1,162 @@
+{
+ "_uitleg": "Art van de eindwereld deel 1: Centraal, Damrak, Dam, Rokin. erft: noord2. Script: project-map art/centraal/stijlgids/maak.py.",
+ "erft": "noord2",
+ "lucht": "#9cc3e0",
+ "plaatjes": {
+  "portret_romee": "portretten/portret_romee.png",
+  "portret_status_quo": "portretten/portret_status_quo.png"
+ },
+ "stroken": {
+  "vijand_Geldwolf": {
+   "bestand": "vijanden/vijand_Geldwolf.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Geldgraaier1": {
+   "bestand": "vijanden/vijand_Geldgraaier1.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier2": {
+   "bestand": "vijanden/vijand_Geldgraaier2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier3": {
+   "bestand": "vijanden/vijand_Geldgraaier3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "romee": {
+   "bestand": "personen/romee.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "romee_juich": {
+   "bestand": "personen/romee_juichen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "statusquo": {
+   "bestand": "baas/statusquo.png",
+   "b": 96,
+   "h": 96,
+   "schaal": 0.8
+  },
+  "statusquo_lopen": {
+   "bestand": "baas/statusquo_lopen.png",
+   "b": 96,
+   "h": 96,
+   "schaal": 0.8
+  },
+  "statusquo_slaan": {
+   "bestand": "baas/statusquo_slaan.png",
+   "b": 96,
+   "h": 96,
+   "schaal": 0.8
+  },
+  "baas_statusquo2": {
+   "bestand": "baas/statusquo2.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1.4
+  }
+ },
+ "anims": {
+  "vijand_Geldwolf_stil": {
+   "strook": "vijand_Geldwolf",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 8
+  },
+  "vijand_Geldgraaier1_stil": {
+   "strook": "vijand_Geldgraaier1",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 8
+  },
+  "vijand_Geldgraaier2_stil": {
+   "strook": "vijand_Geldgraaier2",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 8
+  },
+  "vijand_Geldgraaier3_stil": {
+   "strook": "vijand_Geldgraaier3",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 8
+  },
+  "Geldwolf_rennen": {
+   "strook": "vijand_Geldwolf",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 12
+  },
+  "statusquo_stil": {
+   "strook": "statusquo",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 5
+  },
+  "statusquo_lopen": {
+   "strook": "statusquo_lopen",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 9
+  },
+  "statusquo_slaan": {
+   "strook": "statusquo_slaan",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "baas_statusquo2_lopen": {
+   "strook": "baas_statusquo2",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 7
+  },
+  "romee_stil": {
+   "strook": "romee",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 5
+  },
+  "romee_juichen": {
+   "strook": "romee_juich",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7
+  }
+ }
+}

@@ -7,6 +7,7 @@ import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
+import { graaien } from './gedrag/zuid.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft } from './gedrag/zuidoost.js';
 import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk } from './gedrag/noord.js';
@@ -186,6 +187,10 @@ const LIJST = [
   // Wurgcontract: zweeft deinend op je af en wikkelt zich om je heen (even vast, een hartje kwijt).
   { naam: 'Wurgcontract', level: 'Oost', b: 34, h: 22, kleur: 0xefeae0, levens: 1, knuffel: false, koOnderaan: true,
     zwaartekracht: false, botst: false, gedrag: [wurgen()] },
+  // Eindwereld, Zuid (Q 30-11): zielloze geldgraaiers. Sissen en graaien; verslagen krijgen ze hun kleur terug.
+  { naam: 'Geldgraaier', level: 'Zuid', b: 18, h: 40, kleur: 0xe8eef4, levens: 2, knuffel: 'ko',
+    art: ['vijand_Geldgraaier1', 'vijand_Geldgraaier2', 'vijand_Geldgraaier3'], vervanger: 'vijand_Maatpakje', gedrag: [graaien()],
+    kreten: { ko: ['Oh... hallo. Wie ben jij?', 'Ik had al jaren niemand gesproken...', 'Wat is het hier mooi, eigenlijk.', 'Zin in koffie? Samen?'] } },
   // Systeemverdedigers: zombies met blinddoek en oordoppen. Knuffel of sla ze wakker (dan gaan ze verbaasd zitten).
   { naam: 'Systeemverdediger', level: 'Oost', b: 18, h: 40, kleur: 0x9a96a3, levens: 2, knuffel: 'ko',
     art: ['vijand_Systeemverdediger1', 'vijand_Systeemverdediger2', 'vijand_Systeemverdediger3'], gedrag: [schuifelen()],
