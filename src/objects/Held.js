@@ -130,7 +130,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     // Bukken: op de grond omlaag houden. Je wordt kleiner (een duikende meeuw mist je)
     // en blijft staan; je kunt wel nog omdraaien.
     // Gebukt slaan (Q, 30-11): een lage steek, je blijft gebukt.
-    if (!this.slaat) this.bukSlag = false;
+    if (!this.slaat && this.slagPauze <= 0) this.bukSlag = false;
     const bukt = grond && b.vast('omlaag') && (!this.slaat || this.bukSlag) && this.dashTijd <= 0;
     if (bukt !== this.bukt) { this.bukt = bukt; this.pasRaakvlakAan(); }
     if (this.bukt) {
@@ -257,7 +257,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.dashTijd > 0) return 'dash';
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
-      && this.anims.currentAnim.key === 'heldz_slaan' && this.slagPauze > 0)) return this.bukSlag ? 'bukslaan' : 'slaan';
+      && ['heldz_slaan', 'heldz_bukslaan'].includes(this.anims.currentAnim.key) && this.slagPauze > 0)) return this.bukSlag && this.bukt ? 'bukslaan' : 'slaan';
     if (this.knuffelt) return 'knuffelen';
     if (this.bukt) return 'bukken';
     if (this.pogo) return 'stuiteren';
@@ -278,7 +278,13 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     let staat = this.staat();
     const metZwaard = this.zwaard && anims.exists(`heldz_${staat}`);
     if (!metZwaard) while (TERUGVAL[staat] && !anims.exists(`held_${staat}`)) staat = TERUGVAL[staat];
+    const vorige = this.anims.currentAnim && this.anims.currentAnim.key;
     speel(this, metZwaard ? 'heldz' : 'held', staat);
+    // Na de gebukte steek meteen weer in de hurk (niet eerst opnieuw vanaf staan door de buk-animatie).
+    const nu = this.anims.currentAnim && this.anims.currentAnim.key;
+    if (vorige && nu !== vorige && vorige.endsWith('_bukslaan') && nu.endsWith('_bukken')) {
+      this.play({ key: nu, startFrame: this.anims.currentAnim.frames.length - 1 });
+    }
     // Nog geen plaatje van liggen: dan kantelt de held plat op de grond.
     const plat = this.neerTijd > 0 && !anims.exists(`${metZwaard ? 'heldz' : 'held'}_neer`);
     const hoek = plat ? this.neerKant * 90 * Math.min(1, (HELD.NEER_MS - this.neerTijd) / 120) : 0;
@@ -418,9 +424,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const body = this.body;
     if (this.slaat) {
       const x = this.kijkt > 0 ? body.right : body.left - this.slagVlak.width;
-      this.slagVlak.setPosition(x, this.bukSlag ? body.bottom - this.slagVlak.height - 2 : body.top + HELD.RAAK_H * 0.15);
+      this.slagVlak.setPosition(x, this.bukSlag ? body.bottom - 30 : body.top + HELD.RAAK_H * 0.15);
       this.slagBeeld.setPosition(this.slagVlak.centerX, this.slagVlak.centerY)
-        .setAngle(0).setScale(this.bukSlag ? 1.7 : 1.5, this.bukSlag ? 0.7 : 1.5).setFlipX(this.kijkt < 0).setVisible(true);
+        .setAngle(0).setScale(this.bukSlag ? 1.7 : 1.5, this.bukSlag ? 0.7 : 1.5).setFlipX(this.kijkt < 0)
+        .setVisible(!(this.bukSlag && this.zwaard && this.scene.anims.exists('heldz_bukslaan'))); // de steek tekent zelf
     } else if (this.pogo) {
       this.slagBeeld.setPosition(this.x, body.bottom + 6).setAngle(90).setScale(1, 2.2).setFlipX(false).setVisible(true);
     } else {
