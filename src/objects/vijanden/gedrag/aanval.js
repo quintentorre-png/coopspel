@@ -25,25 +25,37 @@ export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSnell
 });
 
 // Gooit een bord als boemerang: vliegt weg en komt terug.
-export const boemerang = ({ pauze = 2600, bereik = 200, afstand = 130, snelheid = 150 } = {}) => () => ({
+// achtRichtingen (Q, makelaar): gooit in een van 8 richtingen, ongeveer naar de held maar niet precies.
+export const boemerang = ({ pauze = 2600, bereik = 200, afstand = 130, snelheid = 150, achtRichtingen = false, plaatje = null, schaal = 1 } = {}) => () => ({
   start(v) { v.gooiWacht = 1000; },
   bijwerken(v, dt) {
     v.gooiWacht -= dt * 1000;
     if (v.gooiWacht > 0 || v.afstandTotHeld() > bereik || v.verdoofd > 0) return;
     v.gooiWacht = pauze;
     const richting = v.richtingNaarHeld();
-    const startX = v.x;
-    new Projectiel(v.scene, v.x, v.body.top + 6, {
-      b: 12, h: 8, kleur: 0xeeeeee, doorMuren: true, leeftijd: 5000,
-      vx: richting * snelheid,
+    v.richting = richting;
+    v.gooitTot = v.scene.time.now + 600;  // gooi-animatie
+    const start = { x: v.x, y: v.body.top + 6 };
+    let hoek = richting > 0 ? 0 : Math.PI;
+    if (achtRichtingen) {
+      const naar = Math.atan2(v.held.body.center.y - start.y, v.held.x - start.x);
+      const stap = Math.PI / 4;
+      hoek = (Math.round(naar / stap) + Phaser.Math.Between(-1, 1)) * stap;
+      // Niet de grond in gooien: dan vliegt hij schuin omhoog.
+      if (Math.sin(hoek) > 0.5) hoek = -hoek;
+    }
+    new Projectiel(v.scene, start.x, start.y, {
+      b: plaatje ? 18 : 12, h: plaatje ? 10 : 8, kleur: 0xeeeeee, doorMuren: true, leeftijd: 5000, plaatje, schaal,
+      vx: Math.cos(hoek) * snelheid, vy: Math.sin(hoek) * snelheid,
       bijwerken: (p) => {
-        const ver = Math.abs(p.x - startX);
+        const ver = Phaser.Math.Distance.Between(p.x, p.y, start.x, start.y);
         if (!p.keert && ver > afstand) p.keert = true;
         if (p.keert) {
-          if (!v.active) { p.weg(); return; }
-          const terug = Math.sign(v.x - p.x);
-          p.body.setVelocity(terug * snelheid, (v.body.top + 6 - p.y) * 2);
-          if (Math.abs(v.x - p.x) < 8) p.weg();
+          if (!v.active || v.ko) { p.weg(); return; }
+          const terug = new Phaser.Math.Vector2(v.x - p.x, v.body.top + 6 - p.y);
+          if (terug.length() < 8) { p.weg(); return; }
+          terug.normalize().scale(snelheid);
+          p.body.setVelocity(terug.x, terug.y);
         }
         p.angle += 12;
       },

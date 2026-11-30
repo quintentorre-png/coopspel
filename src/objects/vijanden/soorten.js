@@ -5,7 +5,7 @@
 // gedrag (lijst bouwstenen).
 import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
-  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen } from './gedrag/beweging.js';
+  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong } from './gedrag/beweging.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -66,8 +66,17 @@ const LIJST = [
     gedrag: [rails()] },
 
   // Wonen, Oost
-  { naam: 'Makelaar', level: 'Oost', b: 18, h: 36, kleur: 0xc0c0c0, levens: 2,
-    gedrag: [afstandHouden(), boemerang()] },
+  // Makelaar (Q 30-11): frisbeet TE KOOP-bordjes in 8 richtingen, niet precies gericht, die als boemerang terugkomen.
+  { naam: 'Makelaar', level: 'Oost', b: 18, h: 41, kleur: 0xc0c0c0, levens: 2, knuffel: 'ko',
+    art: ['vijand_Makelaar', 'vijand_Makelaar2'], vervanger: 'vijand_Zakenman',
+    gedrag: [afstandHouden(), boemerang({ achtRichtingen: true, plaatje: 'bordje_tekoop', schaal: 0.6, pauze: 2400, bereik: 190, afstand: 110, snelheid: 130 })] },
+  // Snoek (Q 30-11): springt in een vast ritme recht omhoog uit de gracht.
+  { naam: 'Snoek', level: 'Oost', b: 30, h: 24, kleur: 0x6f8f5a, levens: 1, knuffel: 'ko',
+    zwaartekracht: false, botst: false, vast: true, gedrag: [snoekSprong()] },
+  // Halsbandparkiet (Q 30-11): de wijkvogel van Oost, duikt op je af zoals de meeuw. Zolang er geen plaatje is: een groene meeuw.
+  { naam: 'Parkiet', level: 'Oost', b: 22, h: 13, kleur: 0x7ad04a, levens: 1, knuffel: 'ko',
+    zwaartekracht: false, botst: false, hoogte: 92, vervanger: 'vijand_Meeuw',
+    gedrag: [meeuwDuik(), () => ({ start(v) { if (v.artSleutel === 'vijand_Meeuw') v.setTint(0x8ee05a); } })] },
   { naam: 'Huurverhoger', level: 'Oost', b: 18, h: 34, kleur: 0x989898, levens: 2,
     gedrag: [afstandHouden({ dichtbij: 100, ver: 180, snelheid: 25 }),
       gooienBoog({ pauze: 2200, bereik: 220, kracht: 1.1, steedsSneller: true, kleur: 0xffffff })] },

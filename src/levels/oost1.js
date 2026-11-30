@@ -8,7 +8,7 @@
 //   175-195  Artis, de poort met de gouden adelaars.
 //   196-251  Entrepotdok: pakhuizen op de kade, met brede stukken water zonder boten. Over de pakhuizen MOET je.
 //   249-261  Kade, rechts het scherm uit: naar de Dapperbuurt (deel 2).
-// Nog geen vijanden (Q): alleen stille geesten waar later misschien een vijand komt.
+// Vijanden (Q 30-11): ratten in de metro, daarna makelaars, snoeken en parkieten.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt, D deur (twee aan twee).
 
@@ -65,15 +65,32 @@ export const oost1 = {
     { soort: 'pakhuis', x: 252.5 },  // laatste pakhuis: alleen via de daken te halen
   ],
   ladders: [],
-  geesten: [
-    { x: 20, vloer: 26 },        // metro, tussenverdieping
-    { x: 63, vloer: 34 },        // Weesperplein
-    { x: 74, vloer: 23.875 },    // dak van de galerijflat
-    { x: 109, vloer: 32.7 },     // woonboot
-    { x: 154, vloer: 22.44 },    // dak op de Plantage Middenlaan
-    { x: 189, vloer: 34 },       // bij Artis
-    { x: 231, vloer: 21.6 },     // dak van een pakhuis
+  // Vijanden (Q 30-11): ratten in de metro, daarna makelaars; snoeken in het water, halsbandparkieten in de lucht.
+  // Plaatjes komen van de art-thread; zolang ze er niet zijn een tijdelijk plaatje.
+  vijanden: [
+    { naam: 'Rat', x: 16, vloer: 34 },        // metro, perron
+    { naam: 'Rat', x: 27, vloer: 34 },
+    { naam: 'Rat', x: 20, vloer: 26 },        // metro, tussenverdieping
+    { naam: 'Makelaar', x: 70, vloer: 34 },   // Weesperplein
+    { naam: 'Snoek', x: 105, vloer: 35.5 },   // Nieuwe Herengracht
+    { naam: 'Parkiet', x: 150, vloer: 34 },   // Plantage Middenlaan
+    { naam: 'Makelaar', x: 172, vloer: 34 },  // Plantage, voor Artis
+    { naam: 'Makelaar', x: 189, vloer: 34 },  // bij Artis
+    { naam: 'Snoek', x: 219, vloer: 35.5 },   // Entrepotdok
+    { naam: 'Parkiet', x: 230, vloer: 30 },   // boven de pakhuizen
   ],
+  // De eerste keer dat je een nieuwe vijand ziet: korte uitleg. (Voorlopige teksten; de echte komen uit het vijandendoc.)
+  vijandUitleg: {
+    Rat: [{ spreker: 'Jij', portret: 'portret_jij', tekst: 'Ratten in de metro! Spring eroverheen of sla ze weg.' }],
+    Makelaar: [
+      { spreker: 'Jij', portret: 'portret_jij', tekst: 'Een makelaar. Hij zet de hele buurt te koop.' },
+      { spreker: 'Jij', portret: 'portret_jij', tekst: 'Pas op voor zijn TE KOOP-bordjes: hij gooit ze alle kanten op, en ze komen terug als een boemerang.' },
+    ],
+    Snoek: [{ spreker: 'Jij', portret: 'portret_jij', tekst: 'Snoeken! Ze springen uit de gracht. Wacht tot ze weer onder water zijn.' }],
+    Parkiet: [{ spreker: 'Jij', portret: 'portret_jij', tekst: 'Een halsbandparkiet. Die duikt zo op je af!' }],
+  },
+  // Deze mensen spreken je zelf aan als je langsloopt (Q): de reiziger in de metro en de bewoner net buiten.
+  vanzelfPraten: [1, 2],
   praters: ['oost_1', 'oost_2', 'oost_3', 'oost_4', 'oost_5'],
   kaart: [
     "########################################                                                                                                                                                                                                                              ",
@@ -109,7 +126,7 @@ export const oost1 = {
     "#                                      #                                                                                                                    ####                                                               #                        #             ",
     "#                                 ######                                                           ooo      ooo                                             ####                                                               #                        #             ",
     "#                                      #                                                                                                                    ####                                                               #                        #             ",
-    "#  P       N                           #   D          C      N                                                                     C    N                   ####                C               N  C   N                       #  C                     #             ",
+    "#  P   N                               #   D          C      N                                                                     C    N                   ####                C               N  C   N                       #  C                     #             ",
     "################################################################################################                   ####################################################################################################         ################         #############",
     "################################################################################################                   ####################################################################################################         ################         #############"
   ],

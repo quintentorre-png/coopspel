@@ -24,13 +24,14 @@ export class Projectiel extends Phaser.GameObjects.Rectangle {
     scene.projectielen.push(this);
     if (opties.plaatje && scene.textures.exists(opties.plaatje)) {
       this.setFillStyle(0, 0);
-      this.beeld = scene.add.image(x, y, opties.plaatje).setDepth(7);
+      this.beeld = scene.add.image(x, y, opties.plaatje).setDepth(7).setScale(opties.schaal || 1);
     }
   }
 
   bijwerken(dt) {
     this.t += dt * 1000;
     if (this.opties.bijwerken) this.opties.bijwerken(this, dt);
+    if (!this.active) return null; // net weggehaald (bijv. boemerang terug bij de gooier)
     const b = this.body;
     if (this.beeld) this.beeld.setPosition(this.x, this.y).setAngle(this.beeld.angle + dt * 360 * Math.sign(b.velocity.x || 1));
     const inMuur = !this.opties.doorMuren && this.scene.lvl.laag.getTileAtWorldXY(this.x, this.y);

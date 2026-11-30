@@ -104,7 +104,10 @@ export function bouwLevel(scene, level) {
           gesprekNr += 1;
           // level.praters: welk figuur er staat (bijv. 'markt_1'); anders persoon_1, persoon_2, ...
           const wie = (level.praters || [])[gesprekNr - 1];
-          uit.personen.push(new Persoon(scene, x, onder, gesprek, wie && scene.textures.exists(wie) ? wie : `persoon_${gesprekNr}`));
+          const persoon = new Persoon(scene, x, onder, gesprek, wie && scene.textures.exists(wie) ? wie : `persoon_${gesprekNr}`);
+          // level.vanzelfPraten: nummers (vanaf 1) van mensen die je zelf aanspreken als je langsloopt.
+          persoon.vanzelf = (level.vanzelfPraten || []).includes(gesprekNr);
+          uit.personen.push(persoon);
           break;
         }
         case 'F': {

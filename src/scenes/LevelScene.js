@@ -133,6 +133,36 @@ export class LevelScene extends Phaser.Scene {
       return;
     }
 
+    // Sommige mensen spreken je zelf aan als je langsloopt (Q, Oost): één keer per persoon.
+    if (this.gesprekPauze <= 0) {
+      const aanspreker = this.lvl.personen.find((p) => p.vanzelf && !p.alGesproken
+        && Math.abs(held.x - p.x) < 88 && Math.abs(held.body.bottom - p.y) < 24);
+      if (aanspreker) {
+        aanspreker.alGesproken = true;
+        this.checkpoint = { x: aanspreker.x, y: aanspreker.y };
+        this.startGesprek(aanspreker.gesprek, aanspreker.eindigtLevel);
+        return;
+      }
+    }
+
+    // De eerste keer dat je een nieuwe vijand ziet: korte uitleg (level.vijandUitleg, per soort).
+    const uitleg = this.levelData.vijandUitleg;
+    if (uitleg && this.gesprekPauze <= 0) {
+      this.gezien = this.gezien || new Set();
+      const zicht = this.cameras.main.worldView;
+      const nieuw = this.vijanden.lijst.find((v) => v.active && !v.ko && v.visible && uitleg[v.naam]
+        && !this.gezien.has(v.naam) && zicht.contains(v.x, v.y - 8) && Math.abs(v.x - held.x) < 180
+        && v.x > zicht.x + 24 && v.x < zicht.right - 24);
+      if (nieuw) {
+        this.gezien.add(nieuw.naam);
+        this.startGesprek(uitleg[nieuw.naam]);
+        return;
+      }
+    }
+
+    // Balkonhekjes: vóór je als je op dat balkon staat of erboven bent, anders achter je.
+    (this.hekjes || []).forEach((k) => k.beeld.setDepth(held.body.bottom <= k.vloerY + 2 ? 26 : -1.5));
+
     // Mensen kijken naar je (ook de coöperatieman).
     this.lvl.personen.forEach((p) => p.setFlipX(held.x < p.x));
 
