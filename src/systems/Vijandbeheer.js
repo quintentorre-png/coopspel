@@ -18,9 +18,10 @@ export class Vijandbeheer {
   }
 
   // Zet een vijand neer. x is het midden, y de vloer waar hij op staat.
-  zetNeer(naam, x, y) {
-    const soort = SOORTEN[naam];
+  zetNeer(naam, x, y, extra = null) {
+    let soort = SOORTEN[naam];
     if (!soort) return null;
+    if (extra) soort = { ...soort, ...extra };
     const s = this.scene;
     const v = new Vijand(s, x, y - (soort.hoogte || 0), soort);
     if (soort.botst !== false) {

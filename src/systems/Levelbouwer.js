@@ -136,7 +136,8 @@ export function bouwLevel(scene, level) {
 
   // Vijanden die los in het level staan (x in tegels, op de vloer van rij 12).
   (level.vijanden || []).forEach((v) => {
-    uit.vijandPlekken.push({ naam: v.naam, x: v.x * TEGEL + TEGEL / 2, y: (v.vloer ?? hoogte - 2) * TEGEL });
+    // fase (0-1): waar in zijn ritme hij begint, bijv. twee snoeken die om en om springen.
+    uit.vijandPlekken.push({ naam: v.naam, x: v.x * TEGEL + TEGEL / 2, y: (v.vloer ?? hoogte - 2) * TEGEL, extra: v.fase != null ? { fase: v.fase } : null });
   });
   uit.arenaX = (level.arenaX ?? breedte - 40) * TEGEL;
 
