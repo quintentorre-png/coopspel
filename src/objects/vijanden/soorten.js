@@ -8,7 +8,7 @@ import {
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft } from './gedrag/zuidoost.js';
-import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift } from './gedrag/noord.js';
+import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -217,6 +217,14 @@ const LIJST = [
     gedrag: [deelscooter()] },
   { naam: 'Gondel', level: 'Noord', b: 46, h: 6, kleur: 0x9a96a3, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift()] },
+  // Deel 2, Van der Pekbuurt en Mosplein: het winkelwagentje (rolt je achterna; spring erin en hij lanceert je tegen
+  // het Amsterdammertje omhoog) en de reuzenfles frisdrank met prikbubbels (trampolines die opstijgen, drie stuiters en knap).
+  { naam: 'Winkelwagentje', level: 'Noord', b: 28, h: 18, kleur: 0xb0b0b8, levens: 99, knuffel: false, pogoBaar: false,
+    draagbaar: true, vast: true, gedrag: [winkelwagentje()] },
+  { naam: 'Prikfles', level: 'Noord', b: 40, h: 118, kleur: 0x6ad04a, onkwetsbaar: false, levens: 99, vast: true, schade: 0,
+    knuffel: false, pogoBaar: false, draagbaar: true, zwaartekracht: false, botst: false, gedrag: [prikfles()] },
+  { naam: 'Prikbubbel', level: 'Noord', b: 26, h: 12, kleur: 0xc8f0a0, levens: 99, schade: 0, knuffel: false, pogoBaar: false,
+    zwaartekracht: false, botst: false, gedrag: [prikBubbel()] },
   // Noorderlingen: buren op straat (vriendelijk, knuffel mag). Zelfde mensen als in de Poort, tot Noord eigen lopers heeft.
   { naam: 'Noorderling', level: 'Noord', b: 18, h: 40, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
     vriendelijk: true, pogoBaar: false, art: ['zo_mens3', 'zo_mens5', 'zo_mens1', 'zo_mens7', 'zo_mens2', 'zo_mens8', 'zo_mens4', 'zo_mens6'],

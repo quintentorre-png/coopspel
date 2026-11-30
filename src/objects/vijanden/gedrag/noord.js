@@ -16,6 +16,7 @@ export const pontVaart = ({ snelheid = 60, wachtMs = 2600 } = {}) => () => ({
   start(v) {
     v.van = v.thuis.x; v.tot = v.thuis.x + (v.soort.afstand || 40) * TEGEL;
     v.richting = 1; v.wacht = wachtMs; v.setDepth(4);
+    v.body.friction.x = 0; // meerijden regelt Vijandbeheer
   },
   bijwerken(v, dt) {
     if (v.wacht > 0) {
@@ -160,3 +161,122 @@ export const gondelLift = ({ snelheid = 46, wachtMs = 1400 } = {}) => () => ({
   bijRaak() { return false; },
   bijAanraking() { return true; },
 });
+
+// Winkelwagentje (deel 2, Van der Pekstraat): rolt je achterna en ramt je (een hartje). Sla hem, dan staat hij
+// even stil te trillen. Spring erin (erop staan): dan scheurt hij naar het Amsterdammertje (soort.afstand tegels verderop),
+// knalt ertegen en lanceert je hoog de lucht in, tot op de daken. Daarna rolt hij terug naar huis.
+export const winkelwagentje = ({ volg = 46, bereik = 150, rij = 150, lancering = 610 } = {}) => () => ({
+  start(v) {
+    v.paal = v.thuis.x + (v.soort.afstand || 10) * TEGEL; v.rijRichting = Math.sign(v.paal - v.thuis.x) || 1;
+    v.staat = 'volg'; v.t = 0; v.setDepth(6);
+    v.body.friction.x = 0; // meerijden regelt Vijandbeheer (draagbaar), niet de physics: anders dubbel
+    const p = v.scene.add.graphics().setDepth(5); // het Amsterdammertje
+    p.fillStyle(0x1a1423).fillRect(v.paal - 3, v.thuis.y - 22, 6, 22).fillStyle(0x7a2430).fillRect(v.paal - 2, v.thuis.y - 21, 4, 20)
+      .fillStyle(0xe8e0d0).fillRect(v.paal - 2, v.thuis.y - 15, 4, 2).fillRect(v.paal - 2, v.thuis.y - 10, 4, 2).fillRect(v.paal - 2, v.thuis.y - 5, 4, 2);
+  },
+  bijwerken(v, dt) {
+    const h = v.held; const ms = dt * 1000;
+    const erin = Math.abs(h.body.bottom - v.body.top) < 4 && h.body.right > v.body.left + 2 && h.body.left < v.body.right - 2;
+    if (v.staat === 'rijden') {
+      v.setVelocityX(v.rijRichting * rij); v.richting = v.rijRichting;
+      if ((v.x - (v.paal - v.rijRichting * 16)) * v.rijRichting >= 0) {
+        // KLANG: tegen het paaltje. De held vliegt eruit, omhoog.
+        v.setVelocityX(-v.rijRichting * 60); v.staat = 'klaar'; v.t = 2600;
+        v.scene.cameras.main.shake(120, 0.006); v.scene.zegIets(v, 'KLANG!');
+        if (erin || Math.abs(h.x - v.x) < 30 && Math.abs(h.body.bottom - v.body.top) < 10) lanceer(h, lancering);
+      }
+      return;
+    }
+    if (v.staat === 'klaar') {
+      v.t -= ms; v.setVelocityX(v.body.velocity.x * 0.9);
+      if (v.t <= 0) v.staat = 'terug';
+      return;
+    }
+    if (v.staat === 'terug') {
+      const d = v.thuis.x - v.x;
+      v.setVelocityX(Math.sign(d) * 55); v.richting = Math.sign(d) || 1;
+      if (Math.abs(d) < 4) v.staat = 'volg';
+      return;
+    }
+    // volgen
+    if (erin) {
+      v.staat = 'rijden'; v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Wieee!', 'Rammelrammel!', 'Hou je vast!'])); return;
+    }
+    if (v.verdoofd > 0) { v.setVelocityX(0); v.x += Math.sin(v.scene.time.now / 20) * 0.4; return; }
+    const d = h.x - v.x;
+    const binnen = Math.abs(d) < bereik && Math.abs(v.x - v.thuis.x) < 9 * TEGEL;
+    v.setVelocityX(binnen && Math.abs(d) > 10 ? Math.sign(d) * volg : 0);
+    if (binnen) v.richting = Math.sign(d) || v.richting;
+    if (Math.abs(v.x - v.thuis.x) >= 9 * TEGEL) v.x = v.thuis.x + Math.sign(v.x - v.thuis.x) * (9 * TEGEL - 1);
+  },
+  bijRaak(v, vanX) {
+    if (v.staat !== 'volg') return false;
+    v.verdoofd = 2200; v.setVelocityX(v.x < vanX ? -90 : 90);
+    v.scene.zegIets(v, 'Rammel!');
+    return false;
+  },
+  // Erin staan of hem stil zien staan doet geen pijn. Alleen als hij je van opzij ramt.
+  bijAanraking(v, h) { return v.staat !== 'volg' || v.verdoofd > 0 || h.body.bottom <= v.body.top + 6; },
+});
+
+// Hoger dan een gewone sprong: even een hogere snelheidsgrens (normaal WERELD.MAX_VAL, zie Held.lanceerMax).
+function lanceer(h, kracht) {
+  h.lanceerMax = kracht; h.body.setMaxVelocityY(kracht); h.stuiter(kracht); // Held zet het terug zodra hij valt
+}
+
+// Reuzenfles frisdrank (deel 2, Mosplein): staat stil en blaast prikbubbels. Niet te raken (wel: 'Boer!').
+export const prikfles = () => () => ({
+  start(v) { v.setDepth(4); v.t = 0; v.richting = 1; }, // kijkt recht vooruit (niet spiegelen: de tekst)
+  bijwerken(v, dt) {
+    v.setVelocity(0, 0); v.t -= dt * 1000;
+    if (v.t <= 0) {
+      v.t = 600;
+      const b = v.scene.add.circle(v.x + Phaser.Math.Between(-4, 4), v.body.top - 2, 2, 0xd8ffb0).setDepth(5);
+      v.scene.tweens.add({ targets: b, y: b.y - 20, alpha: 0, duration: 700, onComplete: () => b.destroy() });
+    }
+  },
+  bijRaak(v) { v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Boer!', 'Psssjt!', 'Suiker!'])); return false; },
+  bijAanraking() { return true; },
+});
+
+// Prikbubbel (deel 2): komt uit de fles (thuis), stijgt langzaam op tot soort.lift pixels hoog en knapt daar.
+// Val je erop, dan stuiter je omhoog (trampoline). Na drie stuiters knapt hij. Slaan of bliksem: meteen knappen.
+// Met fase (0..1) zet je meerdere bubbels om en om in de rij: zo vormen ze samen een stijgende trap.
+export const prikBubbel = ({ stijg = 24, kracht = 330, wachtMs = 700 } = {}) => () => ({
+  start(v) {
+    v.body.setAllowGravity(false); v.setDepth(7);
+    v.top = v.soort.lift || 300; v.duur = v.top / stijg * 1000 + wachtMs;
+    v.t = ((1 - (v.soort.fase || 0)) % 1) * v.duur; v.stuiters = 0; verberg(v); v.weg = true; v.gestart = false; // meteen verspreid over de hoogte
+  },
+  bijwerken(v, dt) {
+    v.t += dt * 1000; v.setVelocity(0, 0);
+    if (v.t < 0) return;
+    if (v.t >= v.duur) { v.t -= v.duur; }
+    if (v.t < wachtMs) { if (!v.weg) knap(v); return; }
+    const hoog = (v.t - wachtMs) / 1000 * stijg;
+    const x = v.thuis.x + Math.sin(v.t / 500) * 6;
+    if (v.weg) { if (v.t - wachtMs < 120 || !v.gestart) { v.weg = false; v.gestart = true; v.stuiters = 0; v.setAlpha(1).setScale(0.4); toon(v, x, v.thuis.y - hoog);
+      v.scene.tweens.add({ targets: v, scaleX: 1, scaleY: 1, duration: 300, ease: 'Back.out' }); } else return; }
+    v.setPosition(x, v.thuis.y - hoog); v.body.reset(x, v.thuis.y - hoog);
+    if (hoog >= v.top - 2) { knap(v); return; }
+    const h = v.held;
+    if (h.body.velocity.y > 0 && h.body.bottom >= v.body.top - 2 && h.body.bottom <= v.body.top + 10
+      && h.body.right > v.body.left && h.body.left < v.body.right) {
+      h.stuiter(kracht); v.stuiters += 1;
+      v.scene.tweens.add({ targets: v, scaleY: 0.7, scaleX: 1.2, yoyo: true, duration: 90 });
+      if (v.stuiters >= 3) knap(v); else v.setTint(v.stuiters === 2 ? 0xffb0b0 : 0xffffd0);
+    }
+  },
+  bijRaak(v) { if (!v.weg) knap(v); return false; },
+  bijAanraking() { return true; },
+});
+function knap(v) {
+  v.weg = true; v.clearTint();
+  const s = v.scene;
+  for (let i = 0; i < 8; i++) {
+    const hoek = i / 8 * Math.PI * 2;
+    const d = s.add.rectangle(v.x, v.y - 8, 2, 2, 0xd8ffb0).setDepth(8);
+    s.tweens.add({ targets: d, x: v.x + Math.cos(hoek) * 16, y: v.y - 8 + Math.sin(hoek) * 16, alpha: 0, duration: 260, onComplete: () => d.destroy() });
+  }
+  verberg(v);
+}

@@ -90,7 +90,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   bijwerken(b, dt) {
     const ms = dt * 1000;
     const g = WERELD.ZWAARTEKRACHT;
-    this.body.setMaxVelocityY(WERELD.MAX_VAL);
+    // lanceerMax: tijdelijk sneller omhoog (bijv. het winkelwagentje in Noord lanceert je). Weg zodra je weer valt.
+    if (this.lanceerMax && this.body.velocity.y >= 0) this.lanceerMax = 0;
+    this.body.setMaxVelocityY(this.lanceerMax || WERELD.MAX_VAL);
     // Na een knock-out: even overeind krabbelen (zie Knockout.js).
     if (this.opstaan > 0) {
       this.opstaan -= ms;
