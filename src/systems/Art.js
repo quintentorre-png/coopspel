@@ -18,15 +18,16 @@
 export function laadArt(scene, map) {
   scene.registry.set('art', null);
   if (!map) return;
-  scene.load.json('artLijst', `assets/${map}/lijst.json`);
-  scene.load.once('filecomplete-json-artLijst', (sleutel, type, lijst) => {
-    // erft: "nieuwwest" = neem de held, munten, mensen enz. van dat level over (eigen plaatjes gaan voor).
-    if (!lijst.erft) { laadLijst(scene, map, lijst); return; }
-    scene.load.json('artErf', `assets/${lijst.erft}/lijst.json`);
-    scene.load.once('filecomplete-json-artErf', (s2, t2, erf) => {
-      laadLijst(scene, map, voegSamen(lijst, erf, `../${lijst.erft}/`));
+  // erft: "nieuwwest" = neem de held, munten, mensen enz. van dat level over (eigen plaatjes gaan voor).
+  // Dat kan in een keten: oost2 erft van oost1, en oost1 van nieuwwest.
+  const haal = (naam, klaar) => {
+    scene.load.json(`artLijst_${naam}`, `assets/${naam}/lijst.json`);
+    scene.load.once(`filecomplete-json-artLijst_${naam}`, (sleutel, type, lijst) => {
+      if (!lijst.erft) { klaar(lijst); return; }
+      haal(lijst.erft, (erf) => klaar(voegSamen(lijst, erf, `../${lijst.erft}/`)));
     });
-  });
+  };
+  haal(map, (lijst) => laadLijst(scene, map, lijst));
   // Een bestand dat (nog) niet bestaat is geen probleem: dan blijft het grijs.
   scene.load.on('loaderror', (bestand) => console.info('[art] nog niet aanwezig:', bestand.src));
 }

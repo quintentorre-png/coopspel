@@ -80,6 +80,24 @@ const LIJST = [
   { naam: 'Parkiet', level: 'Oost', b: 22, h: 13, kleur: 0x7ad04a, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, hoogte: 92, vervanger: 'vijand_Meeuw',
     gedrag: [meeuwDuik(), () => ({ start(v) { if (v.artSleutel === 'vijand_Meeuw') v.setTint(0x8ee05a); } })] },
+  // Oost deel 2, Dapperbuurt (vijandendoc). Plaatjes van de art-thread in assets/oost2/vijanden/.
+  // Karper (vijver Oosterpark): dik en traag, springt minder hoog maar blijft langer boven.
+  { naam: 'Karper', level: 'Oost', b: 30, h: 24, kleur: 0xc08a3a, levens: 1, knuffel: 'ko',
+    zwaartekracht: false, botst: false, vast: true, vervanger: 'vijand_Snoek',
+    gedrag: [snoekSprong({ pauze: 3000, kracht: 280, zwaarte: 520 })] },
+  // Reiger (Dappermarkt): jat vis bij de kramen, lange duik met de snavel vooruit.
+  { naam: 'Reiger', level: 'Oost', b: 26, h: 16, kleur: 0x9a9aa8, levens: 1, knuffel: 'ko',
+    zwaartekracht: false, botst: false, hoogte: 96, vervanger: 'vijand_Meeuw',
+    gedrag: [meeuwDuik()] },
+  // Airbnb-toeristen: telefoon omhoog, rolkoffer, kijken niet waar ze lopen. Ze lopen je omver (art-thread: contactschade).
+  { naam: 'Toerist', level: 'Oost', b: 18, h: 40, kleur: 0xb8b8b8, levens: 1, knuffel: 'ko',
+    art: ['vijand_Toerist1', 'vijand_Toerist2', 'vijand_Toerist3'], vervanger: ['vijand_Forens', 'forens_1', 'bewoner_2'],
+    kreten: { ko: ['Sorry!', 'Oeps, mijn koffer!', 'Is this Amsterdam?'] },
+    gedrag: [lopen({ snelheid: 26, bereik: 70 })] },
+  // Huisjesmelker: melkt een huisje en gooit straaltjes munten naar je. Knock-out: het huisje huppelt vrij weg.
+  { naam: 'Huisjesmelker', level: 'Oost', b: 18, h: 40, kleur: 0x8c8c8c, levens: 2, knuffel: 'ko',
+    vervanger: 'vijand_Zakenman', kreten: { gooien: ['Huuuur!', 'Servicekosten!', 'Indexatie!'], ko: ['...mijn huisje...'] },
+    gedrag: [afstandHouden({ thuis: 32 }), gooienBoog({ pauze: 2000, bereik: 200, kracht: 1.1, plaatje: 'vijand_munten', schaal: 0.6 })] },
   { naam: 'Huurverhoger', level: 'Oost', b: 18, h: 34, kleur: 0x989898, levens: 2,
     gedrag: [afstandHouden({ dichtbij: 100, ver: 180, snelheid: 25 }),
       gooienBoog({ pauze: 2200, bereik: 220, kracht: 1.1, steedsSneller: true, kleur: 0xffffff })] },

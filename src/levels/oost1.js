@@ -17,6 +17,7 @@ export const oost1 = {
   art: 'oost1', // plaatjes in assets/oost1/ (erft de held en de mensen van Nieuw-West)
   vaardigheden: { zwaard: true }, // het zwaard kreeg je in Nieuw-West
   uitgangOpen: true,   // rechts het scherm uit = naar deel 2
+  volgende: 'oost2',   // ...en daar begint deel 2 (de Dapperbuurt)
   klaarTekst: 'Weesperplein en de Plantage gehaald!',
   randjes: true,       // dun donker randje op alles waar je kunt staan (Q, ronde 3)
   kamers: [

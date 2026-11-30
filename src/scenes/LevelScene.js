@@ -119,6 +119,23 @@ export class LevelScene extends Phaser.Scene {
 
     // Rechts het scherm uit (als de uitgang open is): level gehaald.
     if (this.uitgangOpen && held.body.right >= this.lvl.breedte - 2) {
+      // Loopt het level door in een volgend deel (Oost 1 > Oost 2): meteen verder, met een korte overgang.
+      const volgende = this.levelData.volgende;
+      if (volgende && LEVELS[volgende] && (LEVELS[volgende].art || null) === (this.levelData.art || null) && !this.vanKaart) {
+        this.doorDeur = true;
+        this.physics.pause();
+        this.cameras.main.fadeOut(300, 0, 0, 0);
+        this.cameras.main.once('camerafadeoutcomplete', () => { this.scene.stop('hud'); this.scene.restart({ level: volgende }); });
+        return;
+      }
+      if (volgende && LEVELS[volgende] && !this.vanKaart) {
+        // Ander deel met eigen plaatjes: de pagina opnieuw laden met dat deel.
+        this.doorDeur = true;
+        this.physics.pause();
+        this.cameras.main.fadeOut(300, 0, 0, 0);
+        this.cameras.main.once('camerafadeoutcomplete', () => { location.search = `?level=${volgende}`; });
+        return;
+      }
       this.levelKlaar(this.levelData.klaarTekst || 'Nieuw-West gehaald!');
       return;
     }
