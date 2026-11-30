@@ -13,6 +13,7 @@ import { Held } from '../objects/Held.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
+import { onthoudVeiligePlek, valtInWater, startVerdrinken } from '../systems/Verdrinken.js';
 
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
@@ -43,6 +44,8 @@ export class LevelScene extends Phaser.Scene {
     this.munten = 0;
     this.klaar = false;
     this.ko = false;
+    this.verdrinkt = false;
+    this.veiligePlek = null;
     this.inGesprek = false;
     this.doorDeur = false;
     this.checkpoint = { ...this.lvl.start };
@@ -119,6 +122,7 @@ export class LevelScene extends Phaser.Scene {
       return;
     }
     if (this.ko) return; // knock-out: het verliesscherm regelt de rest
+    if (this.verdrinkt) { this.vijanden.bijwerken(dt); return; } // in het water (Verdrinken.js)
 
     const held = this.held;
 
@@ -255,7 +259,10 @@ export class LevelScene extends Phaser.Scene {
       }
     });
 
-    // In een put gevallen.
+    // In het water gevallen: plons, bloep bloep, en terug (Q, 30-11).
+    onthoudVeiligePlek(this);
+    if (valtInWater(this)) { startVerdrinken(this); return; }
+    // In een put gevallen (zonder water).
     if (held.y > this.lvl.hoogte + 40) {
       held.levens -= 1;
       this.naarCheckpoint();

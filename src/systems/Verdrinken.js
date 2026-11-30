@@ -1,0 +1,124 @@
+// In het water vallen (Q, 30-11): geen zwart gat meer. Plons, even drijven,
+// "bloep bloep", wegzakken, één hartje kwijt, en terug op de laatste veilige plek.
+import { TEGEL } from '../config.js';
+
+const DRIJVEN_MS = 900;
+const ZINKEN_MS = 650;
+
+// Elke frame: onthoud waar de held het laatst veilig stond (vaste grond onder beide voeten,
+// dus niet op een bootje en niet op het randje).
+export function onthoudVeiligePlek(scene) {
+  const held = scene.held;
+  if (!held.opGrond || scene.verdrinkt) return;
+  const laag = scene.lvl.laag;
+  const vast = (x) => {
+    const t = laag.getTileAtWorldXY(x, held.body.bottom + 2);
+    return t && t.collides;
+  };
+  if (vast(held.body.left - 6) && vast(held.body.right + 6)) {
+    scene.veiligePlek = { x: held.x, y: held.y };
+  }
+}
+
+// Ligt hier water, en zakt de held erin?
+export function valtInWater(scene) {
+  const { held, lvl } = scene;
+  if (scene.verdrinkt || !lvl.water || !lvl.water.size || held.opGrond) return false;
+  if (held.body.bottom < lvl.waterBoven + 4 || held.body.velocity.y < 0) return false;
+  return lvl.water.has(Math.floor(held.x / TEGEL));
+}
+
+function maakTexturen(scene) {
+  if (!scene.textures.exists('ko_bubbel')) {
+    const g = scene.make.graphics({ x: 0, y: 0, add: false });
+    g.lineStyle(1, 0xdff4ff, 1).strokeCircle(3, 3, 2.5);
+    g.fillStyle(0xffffff, 1).fillRect(2, 1, 1, 1);
+    g.generateTexture('ko_bubbel', 7, 7);
+    g.destroy();
+  }
+  if (!scene.textures.exists('ko_spat')) {
+    const g = scene.make.graphics({ x: 0, y: 0, add: false });
+    g.fillStyle(0xbfe8ff, 1).fillRect(0, 0, 2, 2);
+    g.generateTexture('ko_spat', 2, 2);
+    g.destroy();
+  }
+}
+
+// Plons: spetters die omhoog spatten en terugvallen.
+function plons(scene, x, y) {
+  if (scene.anims.exists('plons')) {
+    const p = scene.add.sprite(x, y + 4, 'plons').setOrigin(0.5, 1).setDepth(13);
+    p.play('plons');
+    p.once('animationcomplete', () => p.destroy());
+    return;
+  }
+  for (let i = 0; i < 12; i++) {
+    const s = scene.add.image(x + Phaser.Math.Between(-6, 6), y, 'ko_spat').setDepth(13);
+    const vx = Phaser.Math.Between(-28, 28);
+    const hoog = Phaser.Math.Between(14, 30);
+    scene.tweens.add({ targets: s, x: s.x + vx, duration: 520, onComplete: () => s.destroy() });
+    scene.tweens.add({ targets: s, y: y - hoog, duration: 240, ease: 'Quad.easeOut', yoyo: true, hold: 20 });
+  }
+}
+
+// Een bubbel en een klein "bloep" boven het water.
+function bloep(scene, x, y) {
+  const b = scene.add.image(x, y, 'ko_bubbel').setDepth(13);
+  scene.tweens.add({ targets: b, y: y - 12, alpha: 0, scale: 1.6, duration: 600, ease: 'Sine.easeOut', onComplete: () => b.destroy() });
+  const t = scene.add.text(x + 4, y - 10, 'bloep', {
+    fontFamily: 'monospace', fontSize: '7px', color: '#dff4ff', stroke: '#1a3a5a', strokeThickness: 2,
+  }).setOrigin(0.5).setDepth(13);
+  scene.tweens.add({ targets: t, y: t.y - 8, alpha: 0, duration: 700, delay: 150, onComplete: () => t.destroy() });
+}
+
+export function startVerdrinken(scene, naAfloop) {
+  scene.verdrinkt = true;
+  maakTexturen(scene);
+  const held = scene.held;
+  const opp = scene.lvl.waterBoven;
+  held.setVelocity(0, 0);
+  held.body.enable = false;
+  held.onkwetsbaar = 99999; // in het water raakt niemand je nog
+  held.setAngle(0);
+  held.slagBeeld && held.slagBeeld.setVisible(false);
+  held.y = opp + 18; // de held ligt half in het water (het water staat ervoor)
+  plons(scene, held.x, opp);
+  scene.cameras.main.shake(120, 0.004);
+
+  const eigen = scene.anims.exists('held_verdrinken');
+  if (eigen) held.play('held_verdrinken');
+  else if (scene.anims.exists('held_vallen')) held.play('held_vallen');
+
+  // Drijven: een beetje op en neer dobberen.
+  const dobber = scene.tweens.add({ targets: held, y: held.y - 2, duration: 220, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  scene.time.delayedCall(350, () => bloep(scene, held.x - 4, opp - 2));
+  scene.time.delayedCall(700, () => bloep(scene, held.x + 5, opp - 4));
+
+  // Zinken.
+  scene.time.delayedCall(DRIJVEN_MS, () => {
+    dobber.stop();
+    scene.tweens.add({ targets: held, y: opp + 60, duration: ZINKEN_MS, ease: 'Quad.easeIn' });
+    scene.time.delayedCall(ZINKEN_MS * 0.4, () => bloep(scene, held.x, opp - 2));
+  });
+
+  // Weer terug: fade, schade, en terug op de veilige plek.
+  scene.time.delayedCall(DRIJVEN_MS + ZINKEN_MS + 100, () => {
+    const cam = scene.cameras.main;
+    cam.fadeOut(160, 0, 0, 0);
+    cam.once('camerafadeoutcomplete', () => {
+      const plek = scene.veiligePlek || scene.checkpoint;
+      held.body.enable = true;
+      held.setPosition(plek.x, plek.y);
+      held.setVelocity(0, 0);
+      held.body.reset(plek.x, plek.y);
+      scene.zetKamer(plek.x);
+      held.levens -= 1;
+      held.onkwetsbaar = 1500;
+      held.setAlpha(1);
+      scene.verdrinkt = false;
+      scene.hud.werkBij();
+      cam.fadeIn(220, 0, 0, 0);
+      if (naAfloop) naAfloop();
+    });
+  });
+}

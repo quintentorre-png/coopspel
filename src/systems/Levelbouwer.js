@@ -41,9 +41,11 @@ export function bouwLevel(scene, level) {
   laag.setCollision([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
 
   // Water in de gaten van de vloer (alleen als er art voor is).
+  const waterKolommen = new Set(); // waar water ligt (voor verdrinken, zie Verdrinken.js)
   if (scene.textures.exists('water')) {
     for (let x = 0; x < breedte; x++) {
       if (rijen[hoogte - 2][x] === '#' || rijen[hoogte - 1][x] === '#') continue;
+      waterKolommen.add(x);
       const w = scene.add.sprite(x * TEGEL, (hoogte - 2) * TEGEL, 'water').setOrigin(0).setDepth(12);
       if (scene.anims.exists('water_golf')) w.play({ key: 'water_golf', startFrame: x % 2 });
     }
@@ -51,6 +53,8 @@ export function bouwLevel(scene, level) {
 
   const uit = {
     laag,
+    water: waterKolommen,
+    waterBoven: (hoogte - 2) * TEGEL,
     breedte: breedte * TEGEL,
     hoogte: hoogte * TEGEL,
     start: { x: 2 * TEGEL, y: (hoogte - 2) * TEGEL },
