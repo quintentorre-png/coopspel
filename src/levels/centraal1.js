@@ -83,13 +83,39 @@ export const centraal1 = {
       scene.add.rectangle(mx, my, mw, 10, 0x6e6a7c).setOrigin(0).setDepth(-4);
       scene.add.rectangle(mx, (46 - 5) * 16, mw, 10, 0x2d4f7c).setOrigin(0).setDepth(-4);
       for (let x = mx + 40; x < mx + mw; x += 160) scene.add.text(x, (46 - 5) * 16 + 1, 'Rokin', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' }).setDepth(-4);
-      return {};
+      // De kartonnen Status Quo (Q 30-11): na zijn praatje valt hij om, plat als karton.
+      let karton = null, camH = null;
+      return {
+        bijwerken() {
+          // Camera (Q: zoals Oost): op straat zie je maar een strookje grond; pas bij de trap mag hij mee naar beneden.
+          const cam = scene.cameras.main;
+          const doelH = scene.held.x < (300 + 2) * 16 ? (32 + 2) * 16 : 48 * 16;
+          camH = camH === null ? doelH : camH + Math.max(-8, Math.min(8, doelH - camH));
+          cam.setBounds(0, 0, (361 + 1) * 16, camH);
+          if (!karton) karton = scene.lvl.personen.find((p) => p.texture.key === 'ce_karton') || 'geen';
+          if (karton === 'geen' || karton.om) return;
+          if (!karton.alGesproken || scene.inGesprek) return;
+          karton.om = true;
+          scene.lvl.personen.splice(scene.lvl.personen.indexOf(karton), 1);
+          karton.toonWolkje(false);
+          karton.anims && karton.anims.stop();
+          const kant = scene.held.x < karton.x ? 1 : -1;  // valt van je af
+          scene.tweens.add({ targets: karton, angle: 90 * kant, y: karton.y - 14, duration: 520, ease: 'Quad.easeIn', onComplete: () => {
+            scene.cameras.main.shake(90, 0.003);
+            for (let i = 0; i < 10; i++) {
+              const c = scene.add.circle(karton.x + kant * Phaser.Math.Between(4, 60), karton.y - 3, Phaser.Math.Between(3, 6), 0xd8c8a8, 0.9).setDepth(6);
+              scene.tweens.add({ targets: c, y: c.y - Phaser.Math.Between(6, 18), x: c.x + Phaser.Math.Between(-10, 10), alpha: 0, scale: 1.6, duration: 600, onComplete: () => c.destroy() });
+            }
+            scene.tweens.add({ targets: karton, angle: 86 * kant, duration: 90, yoyo: true, repeat: 1 });   // wiebelt na, plat karton
+          } });
+        },
+      };
     },
-    wolvenjacht({ vanX: 36, totX: 300, snelheid: 80, maxAchter: 300, drempels: [[66, 81]] }),
+    wolvenjacht({ vanX: 36, totX: 300, snelheid: 110, maxAchter: 200, drempels: [[66, 81]] }),
     metroVertrek({ vanX: 322, totX: 356, vloer: 46 }),
   ],
   dingen: [
-    { soort: 'cs', x: 18, y: 32 },
+    { soort: 'cs', x: 18, y: 32, decor: true },
     { soort: 'lantaarn', x: 34, y: 32 },
     { soort: 'tramhokje', x: 50, y: 32, decor: true },
     { soort: 'damrak', x: 77, y: 32, decor: true },

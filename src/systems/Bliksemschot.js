@@ -31,9 +31,22 @@ export function werkBliksemBij(scene, dt) {
   const held = scene.held;
   const b = scene.besturing;
   if (scene.vaardigheden && scene.vaardigheden.bliksem && b.net('bliksem') && bliksemKlaar(scene) >= 1
-    && !held.knuffelt && !held.klimt) schiet(scene);
+    && !held.knuffelt && !held.klimt && !(held.werpTijd > 0)) werp(scene);
+  if (held.werpTijd > 0) held.werpTijd -= dt * 1000;
   (scene.flitsen || []).forEach((f) => beweeg(scene, f, dt));
   if (scene.flitsen) scene.flitsen = scene.flitsen.filter((f) => f.actief);
+}
+
+// Q 30-11: niet zomaar schieten, maar werpen als Zeus. De arm gaat omhoog, de bliksem verschijnt in je hand,
+// en bij de worp (beeld 5 van heldz_werpen) vliegt hij weg.
+function werp(scene) {
+  const held = scene.held;
+  scene.bliksemT = scene.time.now;
+  held.werpTijd = 440;
+  if (held.anims) held.play('heldz_werpen', true);
+  const gloed = scene.add.circle(held.x - held.kijkt * 6, held.body.top - 4, 5, 0xfff4b0, 0.9).setDepth(13);
+  scene.tweens.add({ targets: gloed, scale: 1.8, alpha: 0.3, yoyo: true, duration: 110, onComplete: () => gloed.destroy() });
+  scene.time.delayedCall(220, () => { if (held.active) schiet(scene); });
 }
 
 function schiet(scene) {

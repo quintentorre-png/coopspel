@@ -402,6 +402,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       if (this.omhoogSlag) return 'omhoogslaan';
       return this.comboStap ? `slag${this.comboStap}` : 'slaan';
     }
+    if (this.werpTijd > 0) return 'werpen';   // bliksem werpen als Zeus (Bliksemschot.js)
     if (this.knuffelt) return 'knuffelen';
     if (this.glijdt) return 'slide';
     if (this.bukt) return Math.abs(this.body.velocity.x) > 10 ? 'bukklopen' : 'bukken';
