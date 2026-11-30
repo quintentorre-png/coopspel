@@ -280,3 +280,127 @@ function knap(v) {
   }
   verberg(v);
 }
+
+// Prijsballon (deel 3, NDSM): zweeft deinend op zijn plek. Ga erop staan, dan stijgt hij op (een lift) tot
+// soort.lift pixels hoog. Daar knapt hij: zorg dat je dan op een dak of de kraan springt. Even later is er een nieuwe.
+// Het bliksemschot laat hem eerder knappen: dan regent het munten (de opgeblazen prijs loopt leeg).
+export const prijsballon = ({ stijg = 40, terugMs = 2600 } = {}) => () => ({
+  start(v) { v.top = v.soort.lift || 160; v.staat = 'wacht'; v.t = Math.random() * 6; v.setDepth(6); v.richting = 1; },
+  bijwerken(v, dt) {
+    v.body.setAllowGravity(false); const ms = dt * 1000;
+    if (v.staat === 'weg') {
+      v.t -= ms;
+      if (v.t <= 0) { v.staat = 'wacht'; toon(v, v.thuis.x, v.thuis.y); v.setScale(0.3);
+        v.scene.tweens.add({ targets: v, scaleX: 1, scaleY: 1, duration: 400, ease: 'Back.out' }); }
+      return;
+    }
+    v.t += dt;
+    if (v.staat === 'wacht') {
+      v.setVelocity(0, (v.thuis.y + Math.sin(v.t * 2) * 3 - v.y) * 4);
+      if (heldStaatOp(v)) { v.staat = 'stijgt'; v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Prijzen omhoog!', 'Alles wordt duurder!', 'Omhoog maar!'])); }
+      return;
+    }
+    // stijgt
+    v.setVelocity(0, -stijg);
+    if (v.thuis.y - v.y > v.top - 30) v.setTint(Math.floor(v.t * 10) % 2 ? 0xffa0a0 : 0xffffff); // hij gaat zo knappen
+    if (v.thuis.y - v.y >= v.top) ballonKnal(v, terugMs, false);
+  },
+  bijRaak(v) { if (v.staat !== 'weg') v.scene.zegIets(v, 'Prijs is prijs!'); return false; },
+  bijBliksem(v) { if (v.staat !== 'weg') ballonKnal(v, terugMs, true); return false; },
+  bijAanraking() { return true; },
+});
+function ballonKnal(v, terugMs, munten) {
+  const s = v.scene; v.clearTint();
+  s.cameras.main.shake(90, 0.004); s.zegIets(v, 'KNAL!');
+  for (let i = 0; i < 10; i++) {
+    const hoek = i / 10 * Math.PI * 2;
+    const d = s.add.rectangle(v.x, v.body.center.y, 3, 2, 0xd2122e).setDepth(8);
+    s.tweens.add({ targets: d, x: v.x + Math.cos(hoek) * 22, y: v.body.center.y + Math.sin(hoek) * 22 + 8, alpha: 0, duration: 380, onComplete: () => d.destroy() });
+  }
+  if (munten && s.strooiMunt) for (let i = 0; i < 4; i++) s.strooiMunt(v.x, v.body.center.y);
+  v.staat = 'weg'; v.t = terugMs; verberg(v);
+}
+
+// Noppenfolie (deel 3): een brug van noppenfolie. Sta je erop, dan knappen de noppen (plop plop) en na een
+// halve seconde zak je erdoor. Even later ligt hij er weer. Met de schildstoot (dash) ben je er zo overheen.
+export const noppenfolie = ({ houdtMs = 480, terugMs = 2800 } = {}) => () => ({
+  start(v) { v.t = 0; v.staat = 'heel'; v.setDepth(5); },
+  bijwerken(v, dt) {
+    v.body.setAllowGravity(false); v.setVelocity(0, 0); const ms = dt * 1000;
+    if (v.staat === 'heel') {
+      if (heldStaatOp(v)) { v.staat = 'knapt'; v.t = houdtMs; }
+    } else if (v.staat === 'knapt') {
+      v.t -= ms; v.x = v.thuis.x + (Math.random() - 0.5) * 2;
+      if (Math.random() < dt * 14) {
+        const p = v.scene.add.text(v.x + Phaser.Math.Between(-12, 12), v.body.top - 4, 'plop', { fontFamily: 'monospace', fontSize: '6px', color: '#ffffff' }).setDepth(9);
+        v.scene.tweens.add({ targets: p, y: p.y - 8, alpha: 0, duration: 300, onComplete: () => p.destroy() });
+      }
+      if (v.t <= 0) { v.staat = 'weg'; v.t = terugMs; verberg(v); }
+    } else if (v.t > 0) {
+      v.t -= ms;
+      if (v.t <= 0) { v.staat = 'heel'; toon(v, v.thuis.x, v.thuis.y); v.setAlpha(0); v.scene.tweens.add({ targets: v, alpha: 1, duration: 300 }); }
+    }
+  },
+  bijRaak() { return false; },
+  bijAanraking() { return true; },
+});
+
+// Rommelkist (deel 3, IJ-hallen): sjokt heen en weer over de vlooienmarkt. Opzij lopen doet pijn, maar
+// het deksel is een springplank: land erop en je vliegt omhoog. Drie klappen en hij valt dicht (knock-out).
+export const rommelkist = ({ snelheid = 26, bereik = 70, kracht = 520 } = {}) => () => ({
+  start(v) { v.richting = -1; },
+  bijwerken(v) {
+    if (v.verdoofd > 0) return;
+    const b = v.body;
+    if (b.blocked.left || v.x < v.thuis.x - bereik) v.richting = 1;
+    if (b.blocked.right || v.x > v.thuis.x + bereik) v.richting = -1;
+    v.setVelocityX(v.richting * snelheid);
+    const h = v.held;
+    if (h.body.velocity.y > 0 && h.body.bottom >= v.body.top - 3 && h.body.bottom <= v.body.top + 8
+      && h.body.right > v.body.left && h.body.left < v.body.right) {
+      lanceer(h, kracht); v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['BOING!', 'Krak!', 'Hee, mijn deksel!']));
+      v.scene.tweens.add({ targets: v, scaleY: 0.75, yoyo: true, duration: 90 });
+    }
+  },
+  bijAanraking(v, h) { return h.body.bottom <= v.body.top + 8; },
+});
+
+// Slechtvalk (deel 3): zit hoog op de kraan (thuis). Kom je eronder, dan duikt hij razendsnel op je af.
+// Mist hij, dan zit hij versuft op de grond: sla hem dan, of stuiter erop (je stuitert extra hoog). Daarna vliegt hij terug.
+export const slechtvalk = ({ zicht = 90, duik = 260, versuftMs = 2400 } = {}) => () => ({
+  start(v) { v.staat = 'zit'; v.t = 0; v.body.setAllowGravity(false); },
+  bijwerken(v, dt) {
+    const ms = dt * 1000; const h = v.held; v.body.setAllowGravity(false);
+    if (v.verdoofd > 0 && v.staat !== 'versuft') { v.setVelocity(0, 0); return; }
+    if (v.staat === 'zit') {
+      v.setVelocity(0, 0); v.richting = v.richtingNaarHeld();
+      if (Math.abs(h.x - v.x) < zicht && h.y > v.y + 30) {
+        v.staat = 'kijkt'; v.t = 450; v.scene.zegIets(v, 'Kiek-kiek!');
+      }
+    } else if (v.staat === 'kijkt') {
+      v.t -= ms; v.setVelocity(0, 0);
+      if (v.t <= 0) {
+        v.staat = 'duikt'; v.duikt = true;
+        const hoek = Phaser.Math.Angle.Between(v.x, v.y, h.x, h.body.bottom);
+        v.setVelocity(Math.cos(hoek) * duik, Math.sin(hoek) * duik); v.richting = Math.cos(hoek) < 0 ? -1 : 1;
+      }
+    } else if (v.staat === 'duikt') {
+      const grond = v.body.blocked.down || v.body.bottom >= v.zoekVloer() - 1;
+      if (grond || v.y > v.thuis.y + 600) {
+        v.staat = 'versuft'; v.duikt = false; v.t = versuftMs; v.setVelocity(0, 0);
+        v.scene.cameras.main.shake(60, 0.003);
+      }
+    } else if (v.staat === 'versuft') {
+      v.t -= ms; v.setVelocity(0, 0);
+      v.setAngle(Math.sin(v.scene.time.now / 90) * 8);
+      if (v.t <= 0) { v.staat = 'terug'; v.setAngle(0); }
+    } else if (v.staat === 'terug') {
+      const hoek = Phaser.Math.Angle.Between(v.x, v.y, v.thuis.x, v.thuis.y);
+      v.setVelocity(Math.cos(hoek) * 120, Math.sin(hoek) * 120); v.richting = Math.cos(hoek) < 0 ? -1 : 1;
+      if (Phaser.Math.Distance.Between(v.x, v.y, v.thuis.x, v.thuis.y) < 6) { v.setPosition(v.thuis.x, v.thuis.y); v.staat = 'zit'; }
+    }
+  },
+  // Alleen tijdens de duik doet hij pijn.
+  bijAanraking(v) { return v.staat !== 'duikt'; },
+  bijRaak(v) { return v.staat === 'versuft' || v.staat === 'kijkt' ? undefined : false; },
+});

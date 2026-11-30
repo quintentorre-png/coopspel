@@ -8,7 +8,8 @@ import {
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft } from './gedrag/zuidoost.js';
-import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel } from './gedrag/noord.js';
+import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
+  prijsballon, noppenfolie, rommelkist, slechtvalk } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -225,6 +226,16 @@ const LIJST = [
     knuffel: false, pogoBaar: false, draagbaar: true, zwaartekracht: false, botst: false, gedrag: [prikfles()] },
   { naam: 'Prikbubbel', level: 'Noord', b: 26, h: 12, kleur: 0xc8f0a0, levens: 99, schade: 0, knuffel: false, pogoBaar: false,
     zwaartekracht: false, botst: false, gedrag: [prikBubbel()] },
+  // Deel 3, NDSM-werf: prijsballon (lift die bovenin knapt; bliksem = eerder knappen en munten), noppenfolie
+  // (brug die onder je wegknapt; schildstoot eroverheen), rommelkist (deksel = springplank), slechtvalk (duikt, zit daarna versuft).
+  { naam: 'Prijsballon', level: 'Noord', b: 30, h: 8, kleur: 0xd2122e, levens: 99, schade: 0, knuffel: false, pogoBaar: false,
+    draagbaar: true, vast: true, zwaartekracht: false, botst: false, gedrag: [prijsballon()] },
+  { naam: 'Noppenfolie', level: 'Noord', b: 32, h: 8, kleur: 0xdfeef6, onkwetsbaar: true, schade: 0, knuffel: false, pogoBaar: false,
+    draagbaar: true, vast: true, zwaartekracht: false, botst: false, gedrag: [noppenfolie()] },
+  { naam: 'Rommelkist', level: 'Noord', b: 30, h: 22, kleur: 0x8c5a32, levens: 3, knuffel: false, pogoBaar: true, stuiterKracht: 420,
+    kreten: { ko: ['Klap. Dicht.', 'Alles moet weg...'] }, gedrag: [rommelkist()] },
+  { naam: 'Slechtvalk', level: 'Noord', b: 22, h: 16, kleur: 0x5a6070, levens: 2, knuffel: false, pogoBaar: true, stuiterKracht: 420,
+    zwaartekracht: false, gedrag: [slechtvalk()] },
   // Noorderlingen: buren op straat (vriendelijk, knuffel mag). Zelfde mensen als in de Poort, tot Noord eigen lopers heeft.
   { naam: 'Noorderling', level: 'Noord', b: 18, h: 40, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
     vriendelijk: true, pogoBaar: false, art: ['zo_mens3', 'zo_mens5', 'zo_mens1', 'zo_mens7', 'zo_mens2', 'zo_mens8', 'zo_mens4', 'zo_mens6'],

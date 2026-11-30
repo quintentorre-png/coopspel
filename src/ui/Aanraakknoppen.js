@@ -27,6 +27,8 @@ const KNOPPEN = [
   { naam: 'dash', x: 368, y: 96, r: 20, label: 'D', alleenAls: 'KAN_DASH' },
   // Bliksemschot (kracht van energiecoöperaties): alleen als je hem hebt.
   { naam: 'bliksem', x: 306, y: 120, r: 20, label: 'B', alleenVaardig: 'bliksem' },
+  // Rankenhaak (beloning na Noord): vasthouden = slingeren aan het dichtstbijzijnde haakpunt.
+  { naam: 'haak', x: 246, y: 178, r: 22, label: 'R', alleenVaardig: 'haak' },
 ];
 
 export class Aanraakknoppen {

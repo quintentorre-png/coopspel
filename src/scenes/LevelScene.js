@@ -14,6 +14,7 @@ import { Held } from '../objects/Held.js';
 import { Handschoenen } from '../objects/baas/Handschoenen.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
 import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
+import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
@@ -40,8 +41,11 @@ export class LevelScene extends Phaser.Scene {
     if (heeftSchildstoot(this)) this.vaardigheden.schildstoot = true;
     // De kracht van energiecoöperaties: het bliksemschot (beloning na Zuidoost deel 4; ?bliksem om te testen).
     if (heeftBliksem(this)) this.vaardigheden.bliksem = true;
+    // De kracht van voedselcoöperaties: de rankenhaak (beloning na Noord deel 5; ?haak om te testen).
+    if (heeftHaak(this)) this.vaardigheden.haak = true;
     this.lvl = bouwLevel(this, level);
     this.lvl.dingVlakken = bouwDingen(this, level, this.lvl.hoogte - 2 * TEGEL);
+    maakHaakpunten(this, level);
     (level.bordjes || []).forEach((b) => {
       // Donker randje erachter, zodat het ook op een drukke achtergrond leesbaar is.
       this.add.text(b.x * TEGEL, b.y * TEGEL, b.tekst, {
@@ -255,6 +259,7 @@ export class LevelScene extends Phaser.Scene {
     if (held.glijdt) this.vijanden.controleerSlag(held.slideVlak, held.x);
     werkSchildstootBij(this);
     werkBliksemBij(this, dt);
+    werkHaakBij(this, dt);
     this.vijanden.controleerAanraking();
 
     // Stuiteren op een doos: het brede vlak onder de voeten telt.

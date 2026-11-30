@@ -100,6 +100,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       if (this.opstaan <= 0) this.setAngle(0);
       return;
     }
+    // Aan de rankenhaak: Rankenhaak.js stuurt (slingeren), hier gebeurt dan niks.
+    if (this.aanHaak) return;
     const grond = this.opGrond;
     this.coyote = grond ? HELD.COYOTE_MS : Math.max(0, this.coyote - ms);
     this.dashVast = b.vast('dash');
