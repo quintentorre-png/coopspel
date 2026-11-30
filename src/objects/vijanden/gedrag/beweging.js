@@ -686,3 +686,36 @@ export const bubbel = ({ snelheid = 16, bereik = 260, groeiMs = 7500, max = 1.8,
   bijRaak(v) { if (v.knapt || v.wegT > 0) return false; },
   bijAanraking(v) { return v.knapt || v.wegT > 0; },
 });
+
+// Stuiterbubbel (Q 30-11): een huizenbubbel die stil boven het water dobbert. Je stuitert erop (omlaag in de lucht)
+// om verder en hoger te komen. Hij knapt dan, en na een poosje groeit er een nieuwe. Doet geen pijn.
+export const stuiterBubbel = ({ terugMs = 2200, deinen = 5 } = {}) => () => ({
+  start(v) { v.basisSchaal = v.scaleX; v.t = Math.random() * 6; v.wegT = 0; },
+  bijwerken(v, dt) {
+    const ms = dt * 1000;
+    if (v.wegT > 0) {
+      v.wegT -= ms;
+      if (v.wegT <= 0) {
+        v.knapt = false; v.staatExtra = null; v.body.reset(v.thuis.x, v.thuis.y);
+        v.setScale(v.basisSchaal * 0.3).setVisible(true); v.body.enable = true;
+        v.scene.tweens.add({ targets: v, scaleX: v.basisSchaal, scaleY: v.basisSchaal, duration: 450, ease: 'Back.out' });
+      }
+      return;
+    }
+    if (v.knapt) { v.setVelocity(0, 0); return; }
+    v.t += dt;
+    v.setVelocity(0, (v.thuis.y + Math.sin(v.t * 2) * deinen - v.y) * 4);
+  },
+  bijRaak(v) {
+    if (v.knapt || v.wegT > 0) return false;
+    v.knapt = true;
+    v.setVelocity(0, 0);
+    // Pas na deze frame uitzetten: de stuiter van de held moet nog gebeuren.
+    v.scene.time.delayedCall(0, () => { if (v.active) v.body.enable = false; });
+    const s = v.scene; const ko = v.artSleutel && `${v.artSleutel}_ko`;
+    const klaar = () => { if (!v.active) return; v.setVisible(false); v.wegT = terugMs; };
+    if (ko && s.anims.exists(ko)) { v.staatExtra = 'ko'; v.anims.stop(); v.play(ko); v.once('animationcomplete', klaar); } else klaar();
+    return false;
+  },
+  bijAanraking() { return true; },
+});

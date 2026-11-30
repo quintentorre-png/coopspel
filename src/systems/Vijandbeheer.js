@@ -127,7 +127,7 @@ export class Vijandbeheer {
       if (held.pogo && v.pogoBaar && held.body.velocity.y > -20 && held.body.bottom < v.body.bottom
         && raakt(held.pogoVlak, v.body)) {
         v.raak(held.x);
-        held.stuiter();
+        held.stuiter(v.soort.stuiterKracht);
         return;
       }
       if (!raakt(held.body, v.body)) return;
@@ -135,7 +135,7 @@ export class Vijandbeheer {
       // Van boven, in stuiterhouding: stuiteren (en raken als dat kan).
       if (held.pogo && v.pogoBaar && held.body.velocity.y > 0 && held.body.bottom < v.body.top + 8) {
         v.raak(held.x);
-        held.stuiter();
+        held.stuiter(v.soort.stuiterKracht);
       } else {
         v.aanraking(held);
       }
