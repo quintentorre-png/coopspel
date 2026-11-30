@@ -12,6 +12,7 @@ import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
 import { Handschoenen } from '../objects/baas/Handschoenen.js';
+import { OlieMonster } from '../objects/baas/OlieMonster.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten } from '../kaart/plekken.js';
@@ -82,7 +83,9 @@ export class LevelScene extends Phaser.Scene {
       (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + 10);
     this.vijanden = new Vijandbeheer(this);
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
-    this.baas = this.levelData.baas === 'handschoenen' ? new Handschoenen(this, this.levelData.arena) : null;
+    // Eindbaas (Zuidoost deel 4): het Olie-Monster op het groene dak van De Groene Hub.
+    const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster };
+    this.baas = BAZEN[this.levelData.baas] ? new BAZEN[this.levelData.baas](this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));
     this.physics.add.overlap(this.held, munten, (h, m) => this.pakMunt(m));
     if (vlag) this.physics.add.overlap(this.held, vlag, () => this.levelKlaar());
