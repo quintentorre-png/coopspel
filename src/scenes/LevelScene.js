@@ -12,6 +12,7 @@ import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald } from '../kaart/plekken.js';
+import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
 
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
@@ -41,6 +42,7 @@ export class LevelScene extends Phaser.Scene {
     });
     this.munten = 0;
     this.klaar = false;
+    this.ko = false;
     this.inGesprek = false;
     this.doorDeur = false;
     this.checkpoint = { ...this.lvl.start };
@@ -93,6 +95,10 @@ export class LevelScene extends Phaser.Scene {
     cam.setDeadzone(40, 60);
     cam.setRoundPixels(true);
 
+    // Los testen van het verliezen (?verlies): de eerste keer begin je met één hartje.
+    if (KO_AAN() && !LevelScene.koGetest) { LevelScene.koGetest = true; this.held.levens = 1; }
+    naKnockout(this);
+
     this.scene.launch('hud', { level: this });
     this.hud = this.scene.get('hud');
   }
@@ -112,6 +118,7 @@ export class LevelScene extends Phaser.Scene {
       if (b.net('spring')) this.herstart();
       return;
     }
+    if (this.ko) return; // knock-out: het verliesscherm regelt de rest
 
     const held = this.held;
 
@@ -254,7 +261,7 @@ export class LevelScene extends Phaser.Scene {
       this.naarCheckpoint();
     }
     if (this.lvl.oneindigLeven && held.levens < 1) { held.levens = HELD.LEVENS; this.hud.werkBij(); }
-    if (held.levens <= 0) this.herstart();
+    if (held.levens <= 0) { if (KO_AAN()) { this.hud.werkBij(); startKnockout(this); } else this.herstart(); }
 
     this.werkAchtergrondBij(this.cameras.main);
   }

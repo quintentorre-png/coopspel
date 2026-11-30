@@ -77,6 +77,13 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const ms = dt * 1000;
     const g = WERELD.ZWAARTEKRACHT;
     this.body.setMaxVelocityY(WERELD.MAX_VAL);
+    // Na een knock-out: even overeind krabbelen (zie Knockout.js).
+    if (this.opstaan > 0) {
+      this.opstaan -= ms;
+      this.setVelocityX(0);
+      if (this.opstaan <= 0) this.setAngle(0);
+      return;
+    }
     const grond = this.opGrond;
     this.coyote = grond ? HELD.COYOTE_MS : Math.max(0, this.coyote - ms);
     this.dashVast = b.vast('dash');
