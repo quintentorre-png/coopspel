@@ -8,6 +8,7 @@ import {
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft } from './gedrag/zuidoost.js';
+import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -203,7 +204,24 @@ const LIJST = [
   { naam: 'Leegstandsspook', level: 'Oost', b: 21, h: 29, kleur: 0xeeeeee, levens: 2,
     zwaartekracht: false, botst: false, hoogte: 20, gedrag: [spook()] },
 
-  // Voedsel, Noord
+  // Voedsel, Noord (Q 30-11, vijandendoc ronde 2). Gedrag in gedrag/noord.js.
+  // Deel 1, het IJ: de pont (vaart, je rijdt mee), futen (stapstenen die onderduiken), palingen uit de kademuur,
+  // weggelopen deelscooters, en de glazenwassersbak aan de A'DAM Toren (lift).
+  { naam: 'Pont', level: 'Noord', b: 320, h: 8, kleur: 0x2d5fa8, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+    zwaartekracht: false, botst: false, hoogte: -8, pogoBaar: false, knuffel: false, gedrag: [pontVaart()] },
+  { naam: 'Fuut', level: 'Noord', b: 24, h: 10, kleur: 0x8a5a3a, onkwetsbaar: false, vast: true, draagbaar: true, schade: 0, levens: 99,
+    zwaartekracht: false, botst: false, pogoBaar: true, knuffel: false, gedrag: [fuutDuik()] },
+  { naam: 'Paling', level: 'Noord', b: 30, h: 10, kleur: 0x5a6a2a, levens: 99, knuffel: false, pogoBaar: true,
+    zwaartekracht: false, botst: false, gedrag: [palingGlip()] },
+  { naam: 'Deelscooter', level: 'Noord', b: 30, h: 22, kleur: 0x4ea84e, levens: 1, knuffel: 'ko', pogoBaar: true,
+    gedrag: [deelscooter()] },
+  { naam: 'Gondel', level: 'Noord', b: 46, h: 6, kleur: 0x9a96a3, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+    zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift()] },
+  // Noorderlingen: buren op straat (vriendelijk, knuffel mag). Zelfde mensen als in de Poort, tot Noord eigen lopers heeft.
+  { naam: 'Noorderling', level: 'Noord', b: 18, h: 40, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
+    vriendelijk: true, pogoBaar: false, art: ['zo_mens3', 'zo_mens5', 'zo_mens1', 'zo_mens7', 'zo_mens2', 'zo_mens8', 'zo_mens4', 'zo_mens6'],
+    vervanger: ['bewoner_1', 'bewoner_2'], gedrag: [lopen({ snelheid: 18, bereik: 90 })] },
+  // Oude plekhouders (nog niet gebruikt):
   { naam: 'Graaimeeuw', level: 'Noord', b: 23, h: 13, kleur: 0xf0f0f0, levens: 1,
     zwaartekracht: false, botst: false, hoogte: 80, gedrag: [hangenBoven(), duiken(), muntenStelen()] },
   { naam: 'Winkelkar', level: 'Noord', b: 26, h: 21, kleur: 0xa0a0a0, levens: 1,

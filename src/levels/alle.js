@@ -9,9 +9,11 @@ import { oost3 } from './oost3.js';
 import { oost4 } from './oost4.js';
 import { zuidoost1 } from './zuidoost1.js';
 import { oost5 } from './oost5.js';
+import { noord1 } from './noord1.js';
 
 // Oost deel 1 (Q, 30-11). 'wonen' blijft de sleutel die de kaart gebruikt voor Oost.
-export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, oost2, oost3, oost4, oost5, wonen: oost1, zuidoost1 };
+export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, oost2, oost3, oost4, oost5, wonen: oost1, zuidoost1, noord1, voedsel: noord1 };
+// Noord deel 1, het IJ (Q, 30-11): ?level=noord1. 'voedsel' is de sleutel die de kaart gebruikt voor Noord.
 // Oost deel 3, het Oostelijk Havengebied (Q, 30-11): ?level=oost3
 // Oost deel 2, de Dapperbuurt (Q, 30-11): ?level=oost2
 

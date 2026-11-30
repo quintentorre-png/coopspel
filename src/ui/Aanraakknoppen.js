@@ -25,6 +25,8 @@ const KNOPPEN = [
   { naam: 'sla', x: 306, y: 192, r: 26, label: 'X' },
   { naam: 'spring', x: 368, y: 160, r: 28, label: 'A' },
   { naam: 'dash', x: 368, y: 96, r: 20, label: 'D', alleenAls: 'KAN_DASH' },
+  // Bliksemschot (kracht van energiecoöperaties): alleen als je hem hebt.
+  { naam: 'bliksem', x: 306, y: 120, r: 20, label: 'B', alleenVaardig: 'bliksem' },
 ];
 
 export class Aanraakknoppen {
@@ -56,7 +58,8 @@ export class Aanraakknoppen {
     // Knoppen voor extra bewegingen alleen tonen als die aan staan.
     // Tijdens een gesprek weg, zodat ze het paneel niet bedekken (tikken = verder).
     this.beelden.forEach((b) => {
-      b.zichtbaar = (!b.alleenAls || HELD[b.alleenAls]) && !gesprek;
+      b.zichtbaar = (!b.alleenAls || HELD[b.alleenAls]) && !gesprek
+        && (!b.alleenVaardig || !!(this.scene.level && this.scene.level.vaardigheden && this.scene.level.vaardigheden[b.alleenVaardig]));
       b.img.setVisible(b.zichtbaar); b.txt.setVisible(b.zichtbaar);
       b.ingedrukt = false;
     });
