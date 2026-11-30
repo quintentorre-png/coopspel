@@ -40,7 +40,8 @@ export const schimmelSporen = ({ elkeMs = 2600, blijftMs = 3200, straal = 12 } =
 
 // Wurgcontract: zweeft deinend naar je toe. Raakt hij je, dan wikkelt hij zich om je heen:
 // je zit even vast en verliest een hartje. Snel op springen drukken maakt je eerder los.
-export const wurgen = ({ snelheid = 40, bereik = 230, deinen = 7, wikkelMs = 1500, rustMs = 2600 } = {}) => () => ({
+// Een geslagen contract blijft niet liggen (Q 30-11): na herrijsMs trilt het, kleurt paars en zweeft weer op.
+export const wurgen = ({ snelheid = 40, bereik = 230, deinen = 7, wikkelMs = 1500, rustMs = 2600, herrijsMs = 3200 } = {}) => () => ({
   start(v) { v.t = Math.random() * 6; v.rust = 0; v.wikkelt = 0; },
   bijwerken(v, dt) {
     v.t += dt;
@@ -86,7 +87,38 @@ export const wurgen = ({ snelheid = 40, bereik = 230, deinen = 7, wikkelMs = 150
     // Slaan terwijl hij om je heen zit: dan laat hij los (en is hij geraakt).
     if (v.wikkelt > 0) { v.wikkelt = 1; v.held.gewikkeld = 0; }
   },
-  bijDood(v) { if (v.wikkelt > 0) v.held.gewikkeld = 0; },
+  bijDood(v) {
+    if (v.wikkelt > 0) v.held.gewikkeld = 0;
+    v.wikkelt = 0;
+    if (!herrijsMs) return;
+    // Onthouden hoe hij hing, dan na een tijdje weer opstaan.
+    const s = v.scene;
+    const oud = { ox: v.originX, oy: v.originY, y: v.y, sx: v.scaleX, sy: v.scaleY };
+    s.time.delayedCall(herrijsMs - 900, () => {
+      if (!v.active || !v.ko) return;
+      v.setTint(0xb58ad5);
+      s.tweens.add({ targets: v, x: v.x + 2, duration: 50, yoyo: true, repeat: 8 });
+    });
+    s.time.delayedCall(herrijsMs, () => {
+      if (!v.active || !v.ko) return;
+      const vloerY = v.y;
+      v.setOrigin(oud.ox, oud.oy).setAngle(0).setAlpha(1);
+      v.y = vloerY - v.displayHeight * (1 - oud.oy);
+      for (let i = 0; i < 9; i++) {   // een paarse wolk: hier komt hij weer tot leven
+        const c = s.add.circle(v.x, v.y, 3 + Math.random() * 4, 0x8a5ab5, 0.8).setDepth(7);
+        const hoek = Math.random() * Math.PI * 2;
+        s.tweens.add({ targets: c, x: v.x + Math.cos(hoek) * 22, y: v.y + Math.sin(hoek) * 14, alpha: 0, duration: 500, onComplete: () => c.destroy() });
+      }
+      if (s.zegIets) s.zegIets(v, Phaser.Utils.Array.GetRandom(['Stilzwijgend verlengd!', 'Lees de kleine lettertjes!', 'Opzegtermijn: nooit!']));
+      s.tweens.add({ targets: v, y: oud.y, duration: 450, ease: 'Sine.out', onComplete: () => {
+        if (!v.active) return;
+        v.clearTint();
+        v.ko = false; v.levens = v.soort.levens; v.verdoofd = 0; v.rust = 700;
+        v.body.enable = true;
+        v.body.reset(v.x, v.y);
+      } });
+    });
+  },
 });
 
 // Systeemverdediger: schuifelt als een zombie op je af, ziet en hoort niks (blinddoek en oordoppen).

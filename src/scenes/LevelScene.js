@@ -10,6 +10,8 @@ import { Vijandbeheer } from '../systems/Vijandbeheer.js';
 import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
+import { Handschoenen } from '../objects/baas/Handschoenen.js';
+import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
@@ -31,6 +33,8 @@ export class LevelScene extends Phaser.Scene {
     // Wat de held in dit level kan (bijv. nog geen zwaard). Wie het zwaard al kreeg, houdt het.
     this.vaardigheden = { ...(level.vaardigheden || {}) };
     if (this.registry.get('zwaard')) this.vaardigheden.zwaard = true;
+    // De kracht van wooncoöperaties: de dash wordt een schildstoot (beloning na Oost deel 5).
+    if (heeftSchildstoot(this)) this.vaardigheden.schildstoot = true;
     this.lvl = bouwLevel(this, level);
     this.lvl.dingVlakken = bouwDingen(this, level, this.lvl.hoogte - 2 * TEGEL);
     (level.bordjes || []).forEach((b) => {
@@ -72,6 +76,8 @@ export class LevelScene extends Phaser.Scene {
     this.physics.add.collider(this.held, this.lvl.dingVlakken, null,
       (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + 10);
     this.vijanden = new Vijandbeheer(this);
+    // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
+    this.baas = this.levelData.baas === 'handschoenen' ? new Handschoenen(this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));
     this.physics.add.overlap(this.held, munten, (h, m) => this.pakMunt(m));
     if (vlag) this.physics.add.overlap(this.held, vlag, () => this.levelKlaar());
@@ -220,6 +226,7 @@ export class LevelScene extends Phaser.Scene {
     cam.followOffset.y += (doel - cam.followOffset.y) * Math.min(1, dt * (kijkOp ? 4 : 2));
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
     this.vijanden.bijwerken(dt);
+    if (this.baas) this.baas.bijwerken(dt);
 
     if (held.zwaard) {
       if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
@@ -241,6 +248,7 @@ export class LevelScene extends Phaser.Scene {
 
     // Een slide raakt alles wat laag voor je staat (Q, 30-11).
     if (held.glijdt) this.vijanden.controleerSlag(held.slideVlak, held.x);
+    werkSchildstootBij(this);
     this.vijanden.controleerAanraking();
 
     // Stuiteren op een doos: het brede vlak onder de voeten telt.
@@ -278,6 +286,7 @@ export class LevelScene extends Phaser.Scene {
   controleerSlag() {
     const vlak = this.held.slagVlak;
     this.vijanden.controleerSlag(vlak, this.held.x, this.held.slagKracht || 1);
+    if (this.baas) this.baas.raakSlag(vlak);
     this.lvl.blokken.getChildren().forEach((blok) => {
       if (blok.active && Phaser.Geom.Intersects.RectangleToRectangle(vlak, blok.getBounds())) {
         this.breekBlok(blok);

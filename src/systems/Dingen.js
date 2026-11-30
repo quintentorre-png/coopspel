@@ -62,6 +62,12 @@ export const DINGEN = {
   middenweg: { b: 144, h: 208, zak: 0, vlakken: [[12, 108, 54], [44, 100, 84], [44, 100, 140], [0, 143, 198]] }, // winkelpand: luifel, twee balkons, dak
   frankendael: { b: 256, h: 160, zak: 6, vlakken: [] },                                                         // Huize Frankendael (achtergrond)
   nieuwemeent: { b: 256, h: 256, zak: 16, vlakken: [[0, 82, 52], [0, 254, 84], [0, 254, 116], [0, 254, 148], [0, 254, 180], [12, 250, 208]] }, // De Nieuwe Meent: galerijen en daktuin
+  // Oost deel 5: De Nieuwe Meent van binnen.
+  keuken: { b: 192, h: 112, zak: 8, vlakken: [[34, 164, 32], [116, 142, 75]] },  // gemeenschappelijke keuken: op tafel en op de plank
+  fietsen: { b: 176, h: 96, zak: 2, vlakken: [[2, 50, 74]] },                    // fietsenstalling: bovenop de kast
+  trap: { b: 192, h: 128, randje: false, vlakken: [[160, 191, 90]], trap: [12, 0, 160, 90] }, // houten trap met bordes
+  kas: { b: 192, h: 112, zak: 16, vlakken: [[6, 120, 99], [110, 190, 33]] },     // daktuin: kas en moestuinbakken
+  pergola: { b: 48, h: 84, vlakken: [[0, 47, 82]] },                              // daktuin: pergola met klimplanten
   pakhuis: { b: 128, h: 224, zak: 12, vlakken: [[45, 80, 45], [45, 80, 95], [45, 80, 142], [4, 124, 208]] }, // laaddeuren in het midden en het dak
   pakhuis_b: { b: 128, h: 224, zak: 12, vlakken: [[48, 83, 45], [48, 83, 95], [48, 83, 142], [4, 124, 208]] },
   // Oost deel 2: de Dapperbuurt. Panden met balkons (achter het hek), marktkramen, de visbus, de OBA, bomen.
