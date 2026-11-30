@@ -54,6 +54,12 @@ const SLEUTEL = 'coopspel_gehaald';
 export function gehaald() {
   try { return JSON.parse(localStorage.getItem(SLEUTEL) || '[]'); } catch (e) { return []; }
 }
+// Elke gehaalde wereld op de kaart geeft blijvend een hartje extra (Q, 30-11).
+export function extraHarten() {
+  const lijst = gehaald();
+  return PLEKKEN.filter((p) => lijst.includes(p.level)).length;
+}
+
 export function wisVoortgang() {
   try { localStorage.removeItem(SLEUTEL); } catch (e) { /* geen opslag */ }
 }
