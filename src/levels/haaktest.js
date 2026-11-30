@@ -1,5 +1,5 @@
 // Rankenhaak-test (Q 30-11): ?level=haaktest . Een brede sloot met haakpunten erboven, en een hoge muur.
-// Haak: F of K (telefoon R) vasthouden = slingeren, links/rechts = vaart maken, loslaten of springen = wegvliegen.
+// Haak: D (telefoon R) vasthouden = slingeren, links/rechts = vaart maken, loslaten of springen = wegvliegen.
 // Haakpunten: lijst haakpunten [{x, y}] in tegels, of het teken '@' in de kaart (zie src/systems/Rankenhaak.js).
 export const haaktest = {
   naam: 'Rankenhaak-test',
@@ -37,7 +37,7 @@ export const haaktest = {
     "###############                                                                                 ##################################"
   ],
   bordjes: [
-    { x: 1, y: 16, tekst: 'RANKENHAAK: F of K vasthouden' },
+    { x: 1, y: 16, tekst: 'RANKENHAAK: D vasthouden' },
     { x: 1, y: 17, tekst: 'links/rechts = vaart, loslaten = vliegen' },
     { x: 100, y: 16, tekst: 'over de muur!' },
   ],

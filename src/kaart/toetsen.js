@@ -1,7 +1,7 @@
 // Toetsen voor titelscherm, kaart en reis. Via 'keydown' zodat ook een heel kort tikje telt.
-const DOORGAAN = new Set(['Space', 'Enter', 'KeyX', 'KeyJ', 'KeyZ', 'KeyK']);
-const VOLGENDE = new Set(['ArrowRight', 'ArrowDown', 'KeyD', 'KeyS']);
-const VORIGE = new Set(['ArrowLeft', 'ArrowUp', 'KeyA', 'KeyW']);
+const DOORGAAN = new Set(['Space', 'Enter', 'KeyX']);
+const VOLGENDE = new Set(['ArrowRight', 'ArrowDown']);
+const VORIGE = new Set(['ArrowLeft', 'ArrowUp']);
 
 // acties: { doorgaan, volgende, vorige, terug } (alle optioneel)
 export function luisterNaarToetsen(scene, acties) {

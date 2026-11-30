@@ -7,7 +7,7 @@ import { SOORTEN_PER_LEVEL } from '../objects/vijanden/soorten.js';
 const SCHAKELAARS = [
   { sleutel: 'KAN_RENNEN', naam: 'Rennen (blijf even één kant op lopen)' },
   { sleutel: 'KAN_DUBBELSPRONG', naam: 'Dubbelsprong (spring nog eens in de lucht)' },
-  { sleutel: 'KAN_DASH', naam: 'Dash (C of shift, telefoon: D)' },
+  { sleutel: 'KAN_DASH', naam: 'Dash (shift, telefoon: D)' },
   { sleutel: 'KAN_MUURSPRONG', naam: 'Muursprong (tegen muur duwen en springen)' },
 ];
 

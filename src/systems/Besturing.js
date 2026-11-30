@@ -2,13 +2,14 @@
 // De rest van het spel vraagt alleen: "is links ingedrukt?", "is springen net ingedrukt?".
 //
 // Toetsenbord:
-//   pijltjes of WASD   lopen, omlaag = stuiteren in de lucht
-//   spatie of Z        springen (Q, 30-11: pijl omhoog springt niet meer)
-//   pijl omhoog of W   omhoog kijken, omhoog slaan, praten, deur in
-//   X of J             slaan (en praten als je bij iemand staat)
-//   C, L of shift      dash (als die aan staat)
-//   V of B             bliksemschot (als je die kracht hebt, Zuidoost)
-//   F of K             rankenhaak: vasthouden = slingeren (als je hem hebt, na Noord)
+// (Q 30-11: precies deze toetsen, Z en WASD doen niks meer)
+//   pijltjes           lopen, omlaag = bukken / stuiteren in de lucht
+//   spatie             springen
+//   pijl omhoog        omhoog kijken, omhoog slaan, praten, deur in
+//   X                  slaan (en praten als je bij iemand staat)
+//   shift              dash, vasthouden = rennen (als die aan staat)
+//   C                  bliksemschot (als je die kracht hebt, Zuidoost)
+//   D                  rankenhaak: vasthouden = slingeren (als je hem hebt, na Noord)
 
 const KNOPPEN = ['links', 'rechts', 'omhoog', 'omlaag', 'spring', 'sla', 'dash', 'bliksem', 'haak'];
 
@@ -21,15 +22,15 @@ export class Besturing {
     const kb = scene.input.keyboard;
     const maak = (...codes) => codes.map((c) => kb.addKey(c));
     this.toetsen = {
-      links: maak(K.LEFT, K.A),
-      rechts: maak(K.RIGHT, K.D),
-      omhoog: maak(K.UP, K.W),
-      omlaag: maak(K.DOWN, K.S),
-      spring: maak(K.SPACE, K.Z),
-      sla: maak(K.X, K.J),
-      dash: maak(K.C, K.L, K.SHIFT),
-      bliksem: maak(K.V, K.B),
-      haak: maak(K.F, K.K),
+      links: maak(K.LEFT),
+      rechts: maak(K.RIGHT),
+      omhoog: maak(K.UP),
+      omlaag: maak(K.DOWN),
+      spring: maak(K.SPACE),
+      sla: maak(K.X),
+      dash: maak(K.SHIFT),
+      bliksem: maak(K.C),
+      haak: maak(K.D),
     };
     this.nu = {};
     this.vorige = {};

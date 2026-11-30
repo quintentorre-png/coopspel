@@ -530,7 +530,7 @@ export class GroteGrijper {
       P('Het is je gelukt! De Grote Grijper ligt plat. En kijk: alle oogst rolt terug het veld op.'),
       B('Onze kolen, onze pompoenen, onze appels. Die gaan naar de buurtmaaltijd, de voedselbank en de markt.'),
       P('Eten is van ons allemaal. Als we samen telen, samen koken en samen delen, heeft niemand een grijper nodig.'),
-      P('Neem dit mee: een rank van onze bonen. De Rankenhaak. Houd F of K vast bij een knoop van bonenrank, en slinger!'),
+      P('Neem dit mee: een rank van onze bonen. De Rankenhaak. Houd D vast bij een knoop van bonenrank, en slinger!'),
       P('Bij Centraal wacht De Greep, de baas van alle grijpers. Met de haak kom je overal. Succes, held!'),
     ];
     s.inGesprek = true;
