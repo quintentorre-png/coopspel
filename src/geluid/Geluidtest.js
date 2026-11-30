@@ -46,7 +46,7 @@ export function maakGeluidtest() {
   const doos = document.createElement('div'); doos.id = 'geluidtest';
   doos.innerHTML = `
     <button id="uit"></button>
-    <h1>Co-op Fighter: geluid</h1>
+    <h1>Coop Fighter: geluid</h1>
     <p>Tik op een knop om te luisteren. Op een telefoon: zet het geluid van je telefoon aan (niet op stil).</p>
     <h2>Muziek</h2><div id="muziek"></div>
     <div class="rij"><button id="stop">Muziek stoppen</button></div>
