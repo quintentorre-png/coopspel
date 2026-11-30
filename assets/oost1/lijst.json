@@ -27,7 +27,13 @@
   "portret_oost_2": "portretten/portret_oost_2.png",
   "portret_oost_3": "portretten/portret_oost_3.png",
   "portret_oost_4": "portretten/portret_oost_4.png",
-  "portret_oost_5": "portretten/portret_oost_5.png"
+  "portret_oost_5": "portretten/portret_oost_5.png",
+  "ding_gevel_wit_voor": "dingen/gevel_wit_voor.png",
+  "ding_gevel_wit_b_voor": "dingen/gevel_wit_b_voor.png",
+  "ding_gevel_cafe_voor": "dingen/gevel_cafe_voor.png",
+  "ding_gevel_rood_voor": "dingen/gevel_rood_voor.png",
+  "ding_gevel_flat_voor": "dingen/gevel_flat_voor.png",
+  "ding_gevel_gracht_voor": "dingen/gevel_gracht_voor.png"
  },
  "stroken": {
   "water": {
@@ -98,7 +104,7 @@
   },
   {
    "bestand": "objecten/paviljoen.png",
-   "x": 44.5,
+   "x": 43.5,
    "y": 34.5,
    "diepte": -3,
    "_waarom": "ingang metro Weesperplein, helemaal links waar je uit de metro komt (Q)"

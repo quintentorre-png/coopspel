@@ -42,20 +42,20 @@ export const DINGEN = {
 
   // Oost deel 1: Weesperplein en de Plantage (ronde 2: gewone panden op de voorgrond om op te springen)
   lantaarn: { b: 26, h: 128, vlakken: [[2, 23, 120]], klim: [[13, 120, 0]] }, // Amsterdamse lantaarnpaal met kroon
-  tramhokje: { b: 112, h: 72, zak: 5, vlakken: [[14, 98, 52]] },             // tramhalte Weesperplein
-  woonboot_a: { b: 128, h: 48, vlakken: [[10, 117, 29]] },                 // woonboten: het dak is plat
-  woonboot_b: { b: 128, h: 48, vlakken: [[10, 117, 30]] },
+  tramhokje: { b: 112, h: 72, zak: 5, vlakken: [[22, 98, 51]] },             // tramhalte Weesperplein: het dak
+  woonboot_a: { b: 128, h: 48, vlakken: [[20, 97, 29]] },                 // woonboten: het platte dak
+  woonboot_b: { b: 128, h: 48, vlakken: [[22, 100, 29]] },
   woonboot_c: { b: 128, h: 48, vlakken: [[10, 117, 30]] },
   // Roltrap (staat stil): trap = [van x, hoogte, tot x, hoogte], treetjes van 2 pixels. Voorkant: ding_roltrap_voor.
   roltrap: { b: 256, h: 216, randje: false, vlakken: [[0, 56, 16], [192, 254, 128]], trap: [56, 16, 192, 128] },
-  gevel_wit: { b: 128, h: 208, zak: 16, vlakken: [[6, 122, 62], [30, 98, 126], [4, 124, 186]] },          // balkons en dak
-  gevel_wit_b: { b: 128, h: 208, zak: 16, vlakken: [[6, 122, 62], [30, 98, 126], [4, 124, 186]] },
-  gevel_rood: { b: 128, h: 208, zak: 11, vlakken: [[4, 124, 60], [24, 56, 112], [4, 124, 142], [2, 126, 196]] }, // winkel, erker, richel, dak
-  gevel_cafe: { b: 128, h: 176, zak: 2, vlakken: [[0, 110, 49], [22, 45, 72], [74, 97, 117], [0, 118, 154]] },
-  gevel_gracht: { b: 112, h: 224, zak: 6, vlakken: [[8, 50, 50], [10, 104, 88], [10, 104, 136], [8, 104, 177], [44, 68, 216]] },
-  gevel_flat: { b: 176, h: 192, zak: 1, vlakken: [[2, 174, 43], [2, 174, 74], [2, 174, 104], [2, 174, 136], [2, 174, 163]] }, // galerijen
-  pakhuis: { b: 128, h: 224, zak: 12, vlakken: [[6, 40, 64], [45, 80, 64], [88, 122, 88], [45, 80, 112], [6, 40, 137], [45, 80, 162], [2, 126, 210]] },
-  pakhuis_b: { b: 128, h: 224, zak: 12, vlakken: [[88, 122, 64], [48, 83, 64], [6, 40, 88], [48, 83, 112], [88, 122, 137], [48, 83, 162], [2, 126, 210]] },
+  gevel_wit: { b: 128, h: 208, zak: 16, vlakken: [[31, 97, 74], [31, 97, 117], [4, 124, 185]] },          // twee balkons (achter het hek) en het dak
+  gevel_wit_b: { b: 128, h: 208, zak: 16, vlakken: [[31, 97, 74], [31, 97, 117], [4, 124, 185]] },
+  gevel_rood: { b: 128, h: 208, zak: 11, vlakken: [[12, 116, 63], [25, 53, 112], [13, 115, 190]] }, // lijst boven de winkel, dak van de erker, dakterras achter de balustrade
+  gevel_cafe: { b: 128, h: 176, zak: 2, vlakken: [[9, 105, 48], [28, 50, 62], [79, 102, 62], [28, 50, 111], [79, 102, 111], [8, 116, 165]] }, // luifel, vier balkons, dakterras
+  gevel_gracht: { b: 112, h: 224, zak: 6, vlakken: [[9, 50, 35], [11, 44, 84], [9, 36, 177], [76, 104, 177], [46, 66, 216]] }, // stoep (achter het hek), kroonlijst boven de deur, schouders en top van de gevel
+  gevel_flat: { b: 176, h: 192, zak: 1, vlakken: [[1, 175, 40], [1, 175, 70], [1, 175, 100], [1, 175, 131], [1, 175, 162]] }, // galerijen en dak, achter de borstweringen
+  pakhuis: { b: 128, h: 224, zak: 12, vlakken: [[45, 80, 45], [45, 80, 95], [45, 80, 142], [4, 124, 208]] }, // laaddeuren in het midden en het dak
+  pakhuis_b: { b: 128, h: 224, zak: 12, vlakken: [[48, 83, 45], [48, 83, 95], [48, 83, 142], [4, 124, 208]] },
 };
 
 // Zet alle dingen neer. Geeft de groep met stavlakken terug.
@@ -103,12 +103,12 @@ export function bouwDingen(scene, level, vloerY) {
       const b = tot - van + 1;
       if (!sleutel) scene.add.rectangle(x, y, b, 4, 0x9a9a9a).setOrigin(0).setDepth(-1);
       else if (location.search.includes('vlakken')) scene.add.rectangle(x, y, b, 2, 0xff0000).setOrigin(0).setDepth(40);
-      // Een dun donker lijntje met korte randjes laat zien waar je kunt staan (Q, ronde 3: subtiel maar duidelijk).
+      // Een zwart lijntje met korte randjes laat zien waar je kunt staan (Q: zwart en duidelijk, nooit breder dan het gebouw).
       if (level.randjes && sleutel && soort.randje !== false) {
-        scene.add.rectangle(x, y, b, 1, 0x1a1423, 0.75).setOrigin(0).setDepth(-1);
-        scene.add.rectangle(x, y + 1, b, 1, 0xfff4d8, 0.35).setOrigin(0).setDepth(-1);
-        scene.add.rectangle(x, y, 1, 4, 0x1a1423, 0.75).setOrigin(0).setDepth(-1);
-        scene.add.rectangle(x + b - 1, y, 1, 4, 0x1a1423, 0.75).setOrigin(0).setDepth(-1);
+        scene.add.rectangle(x, y, b, 2, 0x000000, 1).setOrigin(0).setDepth(-1);
+        scene.add.rectangle(x, y + 2, b, 1, 0xfff4d8, 0.35).setOrigin(0).setDepth(-1);
+        scene.add.rectangle(x, y, 1, 5, 0x000000, 1).setOrigin(0).setDepth(-1);
+        scene.add.rectangle(x + b - 1, y, 1, 5, 0x000000, 1).setOrigin(0).setDepth(-1);
       }
       // Alleen de bovenkant telt: van onder of opzij ga je er gewoon langs.
       maakVlak(x, y, b);
