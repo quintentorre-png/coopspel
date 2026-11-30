@@ -790,7 +790,7 @@
       "strook": "heldz_bukken",
       "frames": [
         0,
-        4
+        3
       ],
       "fps": 24,
       "herhaal": false
@@ -1550,6 +1550,15 @@
       ],
       "fps": 5,
       "herhaal": true
+    },
+    "heldz_bukslaan": {
+      "strook": "heldz_bukken",
+      "frames": [
+        3,
+        3
+      ],
+      "fps": 1,
+      "herhaal": false
     }
   },
   "lagen": [
