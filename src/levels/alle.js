@@ -9,10 +9,11 @@ import { oost3 } from './oost3.js';
 import { oost4 } from './oost4.js';
 import { zuidoost1 } from './zuidoost1.js';
 import { zuidoost2 } from './zuidoost2.js';
+import { zuidoost3 } from './zuidoost3.js';
 import { oost5 } from './oost5.js';
 
 // Oost deel 1 (Q, 30-11). 'wonen' blijft de sleutel die de kaart gebruikt voor Oost.
-export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, oost2, oost3, oost4, oost5, wonen: oost1, zuidoost1, zuidoost2 };
+export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, oost2, oost3, oost4, oost5, wonen: oost1, zuidoost1, zuidoost2, zuidoost3 };
 // Oost deel 3, het Oostelijk Havengebied (Q, 30-11): ?level=oost3
 // Oost deel 2, de Dapperbuurt (Q, 30-11): ?level=oost2
 

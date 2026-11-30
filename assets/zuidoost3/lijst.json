@@ -1,0 +1,85 @@
+{
+ "_uitleg": "Art van Zuidoost deel 3: Reigersbos en de Gaasperplas (zonsondergang). erft: zuidoost2 -> zuidoost1. Script: project-map art/zuidoost3/stijlgids/maak.py.",
+ "erft": "zuidoost2",
+ "lucht": "#e8785a",
+ "plaatjes": {
+  "tegels": "tegels/tegels.png",
+  "tegels_park": "tegels/tegels_park.png",
+  "ding_groenehub": "dingen/groenehub.png",
+  "ding_moestuin": "dingen/moestuin.png",
+  "ding_rijtjes": "dingen/rijtjes.png",
+  "ding_rijtjes_b": "dingen/rijtjes_b.png",
+  "ding_steiger_5_28": "dingen/steiger_5_28.png",
+  "ding_steiger_5_36": "dingen/steiger_5_36.png",
+  "ding_steiger_5_40": "dingen/steiger_5_40.png",
+  "ding_steiger_6_10": "dingen/steiger_6_10.png",
+  "ding_steiger_8_64": "dingen/steiger_8_64.png",
+  "ding_steiger_9_10": "dingen/steiger_9_10.png",
+  "ding_uitkijktoren": "dingen/uitkijktoren.png",
+  "ding_winkelcentrum_rb": "dingen/winkelcentrum_rb.png",
+  "ding_zuil_energiecafe": "dingen/zuil_energiecafe.png",
+  "ding_zuil_moestuin": "dingen/zuil_moestuin.png",
+  "ding_zuil_samenEten": "dingen/zuil_samenEten.png",
+  "portret_zo_markt3": "portretten/portret_zo_markt3.png",
+  "portret_zo_tuinier": "portretten/portret_zo_tuinier.png"
+ },
+ "stroken": {
+  "zo_markt3": {
+   "bestand": "personen/zo_markt3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_tuinier": {
+   "bestand": "personen/zo_tuinier.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "zo_markt3_stil": {
+   "strook": "zo_markt3",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "zo_tuinier_stil": {
+   "strook": "zo_tuinier",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ],
+ "decor": [],
+ "verbergDeuren": [
+  0
+ ]
+}
