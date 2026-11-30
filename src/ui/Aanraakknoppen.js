@@ -11,6 +11,11 @@ const KRUIS = { x: 68, y: 156, afstand: 40, r: 26 };
 // Tikzone: zoveel pixels ruimer dan de knop die je ziet. Net ernaast tikken telt dus ook.
 // Valt een tik in twee zones, dan telt de dichtstbijzijnde knop.
 const EXTRA_TIKZONE = 14;
+// Op het kruis: binnen deze straal van het midden gebeurt niks, en vanaf zo schuin
+// (cosinus van de hoek met een pijl, 0,38 = ruim 67 graden) telt een pijl mee.
+const KRUIS_MIDDEN = 10;
+const SCHUIN = 0.38;
+const RICHTINGEN = { links: [-1, 0], rechts: [1, 0], omhoog: [0, -1], omlaag: [0, 1] };
 
 const KNOPPEN = [
   { naam: 'links', x: KRUIS.x - KRUIS.afstand, y: KRUIS.y, r: KRUIS.r, label: '<' },
@@ -56,10 +61,24 @@ export class Aanraakknoppen {
       b.ingedrukt = false;
     });
     // Elke vinger drukt de dichtstbijzijnde knop in waarvan hij binnen de tikzone zit.
+    // Op het kruis telt de richting vanaf het midden, net als een echt pijltjeskruis:
+    // schuin rechtsonder = omlaag én rechts tegelijk (zo kun je gebukt lopen).
+    const kruis = this.beelden.filter((b) => RICHTINGEN[b.naam] && b.zichtbaar);
     vingers.forEach((p) => {
+      const dx = p.x - KRUIS.x;
+      const dy = p.y - KRUIS.y;
+      const d = Math.hypot(dx, dy);
+      if (d <= KRUIS.afstand + KRUIS.r + EXTRA_TIKZONE) {
+        if (d < KRUIS_MIDDEN) return; // precies op het midden: niks
+        kruis.forEach((b) => {
+          const [rx, ry] = RICHTINGEN[b.naam];
+          if ((dx * rx + dy * ry) / d > SCHUIN) b.ingedrukt = true;
+        });
+        return;
+      }
       let beste = null; let besteAfstand = Infinity;
       this.beelden.forEach((b) => {
-        if (!b.zichtbaar) return;
+        if (!b.zichtbaar || RICHTINGEN[b.naam]) return;
         const d = Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y);
         if (d <= b.r + EXTRA_TIKZONE && d < besteAfstand) { beste = b; besteAfstand = d; }
       });
