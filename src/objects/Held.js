@@ -70,6 +70,16 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   get zwaard() { return !!this.vaardig.zwaard; }
   // Schildstoot (kracht van wooncoöperaties): tijdens de dash onkwetsbaar (zie systems/Schildstoot.js).
   get schildt() { return !!this.vaardig.schildstoot && this.dashTijd > 0; }
+  // Waar vijanden en projectielen je kunnen raken: iets kleiner dan je lichaam (Q, 30-11),
+  // rond het midden ervan. Je lichaam zelf (muren, vloer) blijft even groot.
+  get raakVak() {
+    const b = this.body;
+    const w = b.width * HELD.RAAK_SCHAAL;
+    const h = b.height * HELD.RAAK_SCHAAL;
+    if (!this._raakVak) this._raakVak = new Phaser.Geom.Rectangle();
+    return this._raakVak.setTo(b.center.x - w / 2, b.center.y - h / 2, w, h);
+  }
+
   get raakH() { return this.bukt || this.glijdt ? HELD.RAAK_BUK : HELD.RAAK_H; }
   get glijdt() { return this.slideTijd > 0; }
 

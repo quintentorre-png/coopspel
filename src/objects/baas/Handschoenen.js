@@ -341,7 +341,7 @@ export class Handschoenen {
     this.handen.forEach((h) => {
       if (!h.gevaar || h.verdoofd > 0 || h.houdt > 0) return;
       const v = h.klap ? this.klapVlak(h) : this.vlakVan(h);
-      if (!raakt(v, held.body)) return;
+      if (!raakt(v, held.raakVak)) return;
       if (h.jaag > 0 && held.onkwetsbaar <= 0 && held.raak(h.beeld.x)) {
         // Gegrepen: even vast, snel op springen drukken om los te komen.
         this.s.hud.werkBij();
