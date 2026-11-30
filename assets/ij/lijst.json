@@ -1,0 +1,29 @@
+{
+ "_uitleg": "Art van Over het IJ (met de rankenhaak naar Centraal). erft: noord1. Script: project-map art/centraal/stijlgids/maak.py.",
+ "erft": "noord1",
+ "lucht": "#b8cfe6",
+ "plaatjes": {},
+ "stroken": {},
+ "anims": {},
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ]
+}
