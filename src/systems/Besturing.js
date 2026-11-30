@@ -3,7 +3,8 @@
 //
 // Toetsenbord:
 //   pijltjes of WASD   lopen, omlaag = stuiteren in de lucht
-//   spatie, pijl omhoog, W, Z of K   springen (bij iemand met een wolkje: praten)
+//   spatie of Z        springen (Q, 30-11: pijl omhoog springt niet meer)
+//   pijl omhoog of W   omhoog kijken, omhoog slaan, praten, deur in
 //   X of J             slaan (en praten als je bij iemand staat)
 //   C, L of shift      dash (als die aan staat)
 
@@ -22,7 +23,7 @@ export class Besturing {
       rechts: maak(K.RIGHT, K.D),
       omhoog: maak(K.UP, K.W),
       omlaag: maak(K.DOWN, K.S),
-      spring: maak(K.SPACE, K.UP, K.W, K.Z, K.K),
+      spring: maak(K.SPACE, K.Z),
       sla: maak(K.X, K.J),
       dash: maak(K.C, K.L, K.SHIFT),
     };
