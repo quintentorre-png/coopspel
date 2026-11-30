@@ -108,8 +108,22 @@ export class Vijandbeheer {
     [...this.scene.projectielen].forEach((p) => {
       if (!p.active || !p.slaanbaar || p.teruggeslagen || !raakt(vlak, p.getBounds())) return;
       // Sommige dingen sla je echt terug naar wie ze gooide (Q: het TE KOOP-bord); de rest sla je kapot.
-      if (p.opties.terugslaan) { p.teruggeslagen = true; p.opties.terugslaan(p); } else p.weg();
+      if (p.opties.terugslaan) { p.teruggeslagen = true; p.opties.terugslaan(p); return; }
+      // Kapotgeslagen: een kleine spat (bijv. melk uit de fles van de huisjesmelker, Q 30-11).
+      if (p.opties.spat) this.spat(p.x, p.y, p.opties.spat);
+      p.weg();
     });
+  }
+
+  spat(x, y, kleur) {
+    const s = this.scene;
+    for (let i = 0; i < 8; i++) {
+      const d = s.add.rectangle(x, y, 2, 2, kleur).setDepth(7);
+      const hoek = -Math.PI * (0.1 + 0.8 * Math.random());
+      const v = 30 + Math.random() * 45;
+      s.tweens.add({ targets: d, x: x + Math.cos(hoek) * v * 0.5, y: y + Math.sin(hoek) * v * 0.3 + 14, alpha: 0,
+        duration: 380 + Math.random() * 200, ease: 'Quad.in', onComplete: () => d.destroy() });
+    }
   }
 
   // Knuffel: de eerste vijand of bewoner binnen het knuffelvlak. Geeft hem terug (of null).

@@ -32,11 +32,11 @@ export const oost4 = {
     { soort: 'eik', x: 92 },
     { soort: 'eik', x: 105 },
     { soort: 'lantaarn', x: 111 },
-    // Betondorp
+    // Betondorp (Q 30-11: de schimmelposter staat vóór de eerste schimmelwoning)
+    { soort: 'zuil', poster: 'buurthuis', x: 114 },
     { soort: 'betonhuis', x: 121 },
     { soort: 'betonhuis_b', x: 132 },
     { soort: 'brink', x: 149 },
-    { soort: 'zuil', poster: 'buurthuis', x: 141 },
     { soort: 'betonhuis', x: 164 },
     { soort: 'lantaarn', x: 173 },
     { soort: 'betonhuis_b', x: 184 },
