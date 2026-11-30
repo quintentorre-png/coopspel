@@ -14,6 +14,8 @@ import { Held } from '../objects/Held.js';
 import { Handschoenen } from '../objects/baas/Handschoenen.js';
 import { OlieMonster } from '../objects/baas/OlieMonster.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
+import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
+import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
@@ -38,8 +40,13 @@ export class LevelScene extends Phaser.Scene {
     if (this.registry.get('zwaard')) this.vaardigheden.zwaard = true;
     // De kracht van wooncoöperaties: de dash wordt een schildstoot (beloning na Oost deel 5).
     if (heeftSchildstoot(this)) this.vaardigheden.schildstoot = true;
+    // De kracht van energiecoöperaties: het bliksemschot (beloning na Zuidoost deel 4; ?bliksem om te testen).
+    if (heeftBliksem(this)) this.vaardigheden.bliksem = true;
+    // De kracht van voedselcoöperaties: de rankenhaak (beloning na Noord deel 5; ?haak om te testen).
+    if (heeftHaak(this)) this.vaardigheden.haak = true;
     this.lvl = bouwLevel(this, level);
     this.lvl.dingVlakken = bouwDingen(this, level, this.lvl.hoogte - 2 * TEGEL);
+    maakHaakpunten(this, level);
     (level.bordjes || []).forEach((b) => {
       // Donker randje erachter, zodat het ook op een drukke achtergrond leesbaar is.
       this.add.text(b.x * TEGEL, b.y * TEGEL, b.tekst, {
@@ -87,6 +94,8 @@ export class LevelScene extends Phaser.Scene {
     const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster };
     this.baas = BAZEN[this.levelData.baas] ? new BAZEN[this.levelData.baas](this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));
+    // Eigen systemen van een level (bijv. de wolvenjacht of de rijdende metro in de eindwereld).
+    this.systemen = (this.levelData.systemen || []).map((maak) => maak(this, this.levelData));
     this.physics.add.overlap(this.held, munten, (h, m) => this.pakMunt(m));
     if (vlag) this.physics.add.overlap(this.held, vlag, () => this.levelKlaar());
 
@@ -235,6 +244,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
     this.vijanden.bijwerken(dt);
     if (this.baas) this.baas.bijwerken(dt);
+    this.systemen.forEach((sys) => sys.bijwerken && sys.bijwerken(dt));
 
     if (held.zwaard) {
       if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
@@ -257,6 +267,8 @@ export class LevelScene extends Phaser.Scene {
     // Een slide raakt alles wat laag voor je staat (Q, 30-11).
     if (held.glijdt) this.vijanden.controleerSlag(held.slideVlak, held.x);
     werkSchildstootBij(this);
+    werkBliksemBij(this, dt);
+    werkHaakBij(this, dt);
     this.vijanden.controleerAanraking();
 
     // Stuiteren op een doos: het brede vlak onder de voeten telt.
@@ -537,6 +549,7 @@ export class LevelScene extends Phaser.Scene {
     this.held.setVelocity(0, 0);
     this.zetKamer(this.checkpoint.x);
     this.held.onkwetsbaar = HELD.ONKWETSBAAR_MS;
+    (this.systemen || []).forEach((sys) => sys.zetTerug && sys.zetTerug());
     this.hud.werkBij();
   }
 

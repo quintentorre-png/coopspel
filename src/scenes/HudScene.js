@@ -4,6 +4,7 @@ import { Dialoog } from '../ui/Dialoog.js';
 import { Aanraakknoppen } from '../ui/Aanraakknoppen.js';
 import { Uitleg } from '../ui/Uitleg.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
+import { bliksemKlaar } from '../systems/Bliksemschot.js';
 
 export class HudScene extends Phaser.Scene {
   constructor() { super('hud'); }
@@ -37,7 +38,22 @@ export class HudScene extends Phaser.Scene {
     this.klaarTekst.setText(`${titel}\n${munten} munten\n\nspringen = ${this.level.vanKaart ? 'naar de kaart' : 'opnieuw'}`).setVisible(true);
   }
 
+  // Bliksemschot: een klein bliksemicoontje naast de hartjes, dat vol loopt tijdens het opladen.
+  tekenBliksem() {
+    const lv = this.level;
+    if (!lv.vaardigheden || !lv.vaardigheden.bliksem) return;
+    if (!this.bliksemIcoon) this.bliksemIcoon = this.add.graphics().setDepth(95);
+    const g = this.bliksemIcoon; const k = bliksemKlaar(lv); const x = 8 + this.harten.length * 9 + 6; const y = 5;
+    const vorm = [[x + 5, y], [x + 1, y + 7], [x + 4, y + 7], [x + 2, y + 13], [x + 8, y + 5], [x + 5, y + 5], [x + 7, y]];
+    const pts = vorm.map(([a, b]) => ({ x: a, y: b }));
+    g.clear();
+    g.fillStyle(k >= 1 ? 0xf2d23d : 0x4a4458, 1).fillPoints(pts, true);
+    g.lineStyle(1, 0x1a1423, 1).strokePoints(pts, true);
+    if (k < 1) { g.fillStyle(0x1a1423, 1).fillRect(x - 1, y + 15, 11, 3); g.fillStyle(0xf2d23d, 1).fillRect(x, y + 16, Math.round(9 * k), 1); }
+  }
+
   update(tijd, deltaMs) {
+    this.tekenBliksem();
     this.knoppen.bijwerken();
     this.dialoog.bijwerken(deltaMs / 1000);
   }

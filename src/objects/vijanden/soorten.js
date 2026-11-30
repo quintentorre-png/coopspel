@@ -7,7 +7,10 @@ import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
+import { graaien } from './gedrag/zuid.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft } from './gedrag/zuidoost.js';
+import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
+  prijsballon, noppenfolie, rommelkist, slechtvalk } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -185,6 +188,10 @@ const LIJST = [
   // Wurgcontract: zweeft deinend op je af en wikkelt zich om je heen (even vast, een hartje kwijt).
   { naam: 'Wurgcontract', level: 'Oost', b: 34, h: 22, kleur: 0xefeae0, levens: 1, knuffel: false, koOnderaan: true,
     zwaartekracht: false, botst: false, gedrag: [wurgen()] },
+  // Eindwereld, Zuid (Q 30-11): zielloze geldgraaiers. Sissen en graaien; verslagen krijgen ze hun kleur terug.
+  { naam: 'Geldgraaier', level: 'Zuid', b: 18, h: 40, kleur: 0xe8eef4, levens: 2, knuffel: 'ko',
+    art: ['vijand_Geldgraaier1', 'vijand_Geldgraaier2', 'vijand_Geldgraaier3'], vervanger: 'vijand_Maatpakje', gedrag: [graaien()],
+    kreten: { ko: ['Oh... hallo. Wie ben jij?', 'Ik had al jaren niemand gesproken...', 'Wat is het hier mooi, eigenlijk.', 'Zin in koffie? Samen?'] } },
   // Systeemverdedigers: zombies met blinddoek en oordoppen. Knuffel of sla ze wakker (dan gaan ze verbaasd zitten).
   { naam: 'Systeemverdediger', level: 'Oost', b: 18, h: 40, kleur: 0x9a96a3, levens: 2, knuffel: 'ko',
     art: ['vijand_Systeemverdediger1', 'vijand_Systeemverdediger2', 'vijand_Systeemverdediger3'], gedrag: [schuifelen()],
@@ -204,7 +211,42 @@ const LIJST = [
   { naam: 'Leegstandsspook', level: 'Oost', b: 21, h: 29, kleur: 0xeeeeee, levens: 2,
     zwaartekracht: false, botst: false, hoogte: 20, gedrag: [spook()] },
 
-  // Voedsel, Noord
+  // Voedsel, Noord (Q 30-11, vijandendoc ronde 2). Gedrag in gedrag/noord.js.
+  // Deel 1, het IJ: de pont (vaart, je rijdt mee), futen (stapstenen die onderduiken), palingen uit de kademuur,
+  // weggelopen deelscooters, en de glazenwassersbak aan de A'DAM Toren (lift).
+  { naam: 'Pont', level: 'Noord', b: 320, h: 8, kleur: 0x2d5fa8, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+    zwaartekracht: false, botst: false, hoogte: -8, pogoBaar: false, knuffel: false, gedrag: [pontVaart()] },
+  { naam: 'Fuut', level: 'Noord', b: 24, h: 10, kleur: 0x8a5a3a, onkwetsbaar: false, vast: true, draagbaar: true, schade: 0, levens: 99,
+    zwaartekracht: false, botst: false, pogoBaar: true, knuffel: false, gedrag: [fuutDuik()] },
+  { naam: 'Paling', level: 'Noord', b: 30, h: 10, kleur: 0x5a6a2a, levens: 99, knuffel: false, pogoBaar: true,
+    zwaartekracht: false, botst: false, gedrag: [palingGlip()] },
+  { naam: 'Deelscooter', level: 'Noord', b: 30, h: 22, kleur: 0x4ea84e, levens: 1, knuffel: 'ko', pogoBaar: true,
+    gedrag: [deelscooter()] },
+  { naam: 'Gondel', level: 'Noord', b: 46, h: 6, kleur: 0x9a96a3, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+    zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift()] },
+  // Deel 2, Van der Pekbuurt en Mosplein: het winkelwagentje (rolt je achterna; spring erin en hij lanceert je tegen
+  // het Amsterdammertje omhoog) en de reuzenfles frisdrank met prikbubbels (trampolines die opstijgen, drie stuiters en knap).
+  { naam: 'Winkelwagentje', level: 'Noord', b: 28, h: 18, kleur: 0xb0b0b8, levens: 99, knuffel: false, pogoBaar: false,
+    draagbaar: true, vast: true, gedrag: [winkelwagentje()] },
+  { naam: 'Prikfles', level: 'Noord', b: 40, h: 118, kleur: 0x6ad04a, onkwetsbaar: false, levens: 99, vast: true, schade: 0,
+    knuffel: false, pogoBaar: false, draagbaar: true, zwaartekracht: false, botst: false, gedrag: [prikfles()] },
+  { naam: 'Prikbubbel', level: 'Noord', b: 26, h: 12, kleur: 0xc8f0a0, levens: 99, schade: 0, knuffel: false, pogoBaar: false,
+    zwaartekracht: false, botst: false, gedrag: [prikBubbel()] },
+  // Deel 3, NDSM-werf: prijsballon (lift die bovenin knapt; bliksem = eerder knappen en munten), noppenfolie
+  // (brug die onder je wegknapt; schildstoot eroverheen), rommelkist (deksel = springplank), slechtvalk (duikt, zit daarna versuft).
+  { naam: 'Prijsballon', level: 'Noord', b: 30, h: 8, kleur: 0xd2122e, levens: 99, schade: 0, knuffel: false, pogoBaar: false,
+    draagbaar: true, vast: true, zwaartekracht: false, botst: false, gedrag: [prijsballon()] },
+  { naam: 'Noppenfolie', level: 'Noord', b: 32, h: 8, kleur: 0xdfeef6, onkwetsbaar: true, schade: 0, knuffel: false, pogoBaar: false,
+    draagbaar: true, vast: true, zwaartekracht: false, botst: false, gedrag: [noppenfolie()] },
+  { naam: 'Rommelkist', level: 'Noord', b: 30, h: 22, kleur: 0x8c5a32, levens: 3, knuffel: false, pogoBaar: true, stuiterKracht: 420,
+    kreten: { ko: ['Klap. Dicht.', 'Alles moet weg...'] }, gedrag: [rommelkist()] },
+  { naam: 'Slechtvalk', level: 'Noord', b: 22, h: 16, kleur: 0x5a6070, levens: 2, knuffel: false, pogoBaar: true, stuiterKracht: 420,
+    zwaartekracht: false, gedrag: [slechtvalk()] },
+  // Noorderlingen: buren op straat (vriendelijk, knuffel mag). Zelfde mensen als in de Poort, tot Noord eigen lopers heeft.
+  { naam: 'Noorderling', level: 'Noord', b: 18, h: 40, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
+    vriendelijk: true, pogoBaar: false, art: ['zo_mens3', 'zo_mens5', 'zo_mens1', 'zo_mens7', 'zo_mens2', 'zo_mens8', 'zo_mens4', 'zo_mens6'],
+    vervanger: ['bewoner_1', 'bewoner_2'], gedrag: [lopen({ snelheid: 18, bereik: 90 })] },
+  // Oude plekhouders (nog niet gebruikt):
   { naam: 'Graaimeeuw', level: 'Noord', b: 23, h: 13, kleur: 0xf0f0f0, levens: 1,
     zwaartekracht: false, botst: false, hoogte: 80, gedrag: [hangenBoven(), duiken(), muntenStelen()] },
   { naam: 'Winkelkar', level: 'Noord', b: 26, h: 21, kleur: 0xa0a0a0, levens: 1,

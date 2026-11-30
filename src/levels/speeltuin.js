@@ -42,6 +42,7 @@ export const speeltuin = {
     { x: 50.5, y: 11.5, tekst: '5' },
     { x: 59.0, y: 11.5, tekst: '6' },
     { x: 44, y: 4, tekst: 'gaten in tegels' },
+    { x: 33, y: 2.5, tekst: 'rankenhaak (?test&haak): F/K vasthouden' },
     { x: 73.5, y: 7, tekst: 'vijanden' },
     { x: 84, y: 8.5, tekst: 'slaan' },
     { x: 92.5, y: 6, tekst: 'stuiteren (omlaag)' },
@@ -49,6 +50,8 @@ export const speeltuin = {
     { x: 127, y: 4, tekst: 'arena: kies een vijand bij "waarden"' },
     { x: 155, y: 4, tekst: 'vijandenstraat: elke soort in een eigen hokje' },
   ],
+  // Rankenhaak (Noord): haakpunten boven de gaten. Aan met ?test&haak (zie src/systems/Rankenhaak.js).
+  haakpunten: [{ x: 34, y: 6 }, { x: 41, y: 5 }, { x: 48, y: 6 }, { x: 56, y: 5 }],
   arenaX: 123,
   vijanden: [
     { naam: 'Folderjongen', x: 148 },

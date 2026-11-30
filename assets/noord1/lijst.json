@@ -1,0 +1,255 @@
+{
+ "_uitleg": "Art van Noord deel 1: het IJ, de pont, EYE, A'DAM Toren, Overhoeks, Tolhuistuin, Buiksloterweg (ochtend). erft: zuidoost1 -> oost1 -> nieuwwest. Script: project-map art/noord/stijlgids/maak1.py.",
+ "erft": "zuidoost1",
+ "lucht": "#b8cfe6",
+ "plaatjes": {
+  "tegels": "tegels/tegels.png",
+  "tegels_platform": "tegels/tegels_platform.png",
+  "tegels_school": "tegels/tegels_school.png",
+  "vijand_Gondel": "vijanden/vijand_Gondel.png",
+  "vijand_Pont": "vijanden/vijand_Pont.png",
+  "ding_adam": "dingen/adam.png",
+  "ding_boom": "dingen/boom.png",
+  "ding_cs_steiger": "dingen/cs_steiger.png",
+  "ding_dijkhuis_a": "dingen/dijkhuis_a.png",
+  "ding_dijkhuis_a_b": "dingen/dijkhuis_a_b.png",
+  "ding_dijkhuis_b": "dingen/dijkhuis_b.png",
+  "ding_dijkhuis_b_b": "dingen/dijkhuis_b_b.png",
+  "ding_eye": "dingen/eye.png",
+  "ding_kademuur": "dingen/kademuur.png",
+  "ding_moestuin": "dingen/moestuin.png",
+  "ding_moestuin_b": "dingen/moestuin_b.png",
+  "ding_overhoeks": "dingen/overhoeks.png",
+  "ding_tolhuis": "dingen/tolhuis.png",
+  "ding_villa_a": "dingen/villa_a.png",
+  "ding_villa_a_b": "dingen/villa_a_b.png",
+  "ding_villa_b": "dingen/villa_b.png",
+  "ding_villa_b_b": "dingen/villa_b_b.png",
+  "ding_zuil_buurtmaaltijd": "dingen/zuil_buurtmaaltijd.png",
+  "ding_zuil_noordoogst": "dingen/zuil_noordoogst.png",
+  "portret_nd_pont": "portretten/portret_nd_pont.png",
+  "portret_nd_eye": "portretten/portret_nd_eye.png",
+  "portret_nd_scooter": "portretten/portret_nd_scooter.png",
+  "portret_nd_tuin": "portretten/portret_nd_tuin.png",
+  "portret_nd_visser": "portretten/portret_nd_visser.png"
+ },
+ "stroken": {
+  "water": {
+   "bestand": "tegels/water.png",
+   "b": 16,
+   "h": 32
+  },
+  "nd_pont": {
+   "bestand": "personen/nd_pont.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_eye": {
+   "bestand": "personen/nd_eye.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_scooter": {
+   "bestand": "personen/nd_scooter.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_tuin": {
+   "bestand": "personen/nd_tuin.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_visser": {
+   "bestand": "personen/nd_visser.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Fuut": {
+   "bestand": "vijanden/vijand_Fuut.png",
+   "b": 48,
+   "h": 48
+  },
+  "vijand_Paling": {
+   "bestand": "vijanden/vijand_Paling.png",
+   "b": 48,
+   "h": 48
+  },
+  "vijand_Deelscooter": {
+   "bestand": "vijanden/vijand_Deelscooter.png",
+   "b": 48,
+   "h": 48
+  }
+ },
+ "anims": {
+  "water_golf": {
+   "strook": "water",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2.5,
+   "herhaal": true
+  },
+  "nd_pont_stil": {
+   "strook": "nd_pont",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_eye_stil": {
+   "strook": "nd_eye",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_scooter_stil": {
+   "strook": "nd_scooter",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_tuin_stil": {
+   "strook": "nd_tuin",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_visser_stil": {
+   "strook": "nd_visser",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "vijand_Fuut_stil": {
+   "strook": "vijand_Fuut",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "vijand_Fuut_lopen": {
+   "strook": "vijand_Fuut",
+   "frames": [
+    0,
+    2
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "vijand_Paling_stil": {
+   "strook": "vijand_Paling",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Paling_lopen": {
+   "strook": "vijand_Paling",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Deelscooter_stil": {
+   "strook": "vijand_Deelscooter",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Deelscooter_lopen": {
+   "strook": "vijand_Deelscooter",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 6,
+   "herhaal": true
+  }
+ },
+ "raakvlakken": {
+  "vijand_Pont": {
+   "onder": 40
+  },
+  "vijand_Fuut": {
+   "onder": 7
+  },
+  "vijand_Paling": {
+   "onder": 4
+  },
+  "vijand_Deelscooter": {
+   "onder": 3
+  },
+  "vijand_Gondel": {
+   "onder": 2
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ],
+ "decor": [
+  {
+   "bestand": "dingen/bouwhek.png",
+   "x": 138,
+   "y": 25,
+   "linksboven": true,
+   "diepte": 1,
+   "_waarom": "bouwhek van Overhoeks"
+  }
+ ],
+ "onzichtbaar": [
+  {
+   "vanX": 138,
+   "totX": 139,
+   "vanY": 25,
+   "totY": 33,
+   "_waarom": "bouwhek-plaatje staat ervoor"
+  }
+ ]
+}

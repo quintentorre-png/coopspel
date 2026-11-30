@@ -1,0 +1,32 @@
+{
+ "_uitleg": "Art van de eindwereld deel 3: Zuid en Status Quo. erft: centraal1. Script: project-map art/centraal/stijlgids/maak.py.",
+ "erft": "centraal1",
+ "lucht": "#bfe0f0",
+ "plaatjes": {
+  "portret_oost5_bewoonster": "../oost5/portretten/portret_oost5_bewoonster.png"
+ },
+ "stroken": {
+  "oost5_bewoonster": {
+   "bestand": "../oost5/personen/oost5_bewoonster.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_steward": {
+   "bestand": "../zuidoost1/personen/zo_steward.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "oost5_bewoonster_stil": {
+   "strook": "oost5_bewoonster",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1
+  }
+ }
+}

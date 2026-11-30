@@ -1,0 +1,65 @@
+// Het einde van het spel (Q 30-11): na Status Quo komen de vier hoofdpersonen die je hielp je bedanken
+// (de Community Wealth Building man, de bewoonster van De Nieuwe Meent, de Energiepionier en de voedselman uit Noord).
+// Als laatste feliciteert Romée je, en dan rolt de aftiteling (AftitelingScene).
+//
+// In het level: systemen: [einde({ x, vloer })]  (tegels). Wacht op scene.events 'statusQuoVerslagen'.
+import { TEGEL } from '../config.js';
+import { Persoon } from '../objects/Persoon.js';
+import { speel } from './Art.js';
+
+export const einde = (o = {}) => (scene, level) => {
+  const vloer = (o.vloer ?? 34) * TEGEL;
+  const midden = (o.x ?? 0) * TEGEL;
+  const wie = level.eindPersonen || [];
+  const romee = level.eindRomee;
+  let bezig = false;
+
+  const loopBinnen = (p, doelX, ms) => new Promise((klaar) => {
+    scene.tweens.add({ targets: p, x: doelX, duration: ms, ease: 'Sine.out', onUpdate: () => p.wolkje.setX(p.x), onComplete: klaar });
+  });
+
+  scene.events.once('statusQuoVerslagen', async () => {
+    if (bezig) return; bezig = true;
+    const held = scene.held;
+    held.setVelocity(0, 0);
+    // Iedereen komt van links en rechts het plein op.
+    const plekken = [-90, -50, 50, 90];
+    const mensen = wie.map((w, i) => {
+      const start = midden + (plekken[i] < 0 ? -260 : 260);
+      const p = new Persoon(scene, start, vloer, [], w.figuur);
+      p.setFlipX(plekken[i] > 0);
+      return p;
+    });
+    await Promise.all(mensen.map((p, i) => loopBinnen(p, midden + plekken[i], 1400 + i * 200)));
+    held.setPosition(midden, held.y);
+    const praten = (regels) => new Promise((klaar) => {
+      scene.inGesprek = true; scene.physics.pause();
+      scene.hud.dialoog.open(regels, () => { scene.inGesprek = false; scene.physics.resume(); klaar(); });
+    });
+    for (let i = 0; i < wie.length; i++) {
+      scene.hartjes(mensen[i].x, mensen[i].y - 50, 5);
+      await praten(wie[i].gesprek);
+    }
+    // Romée als laatste (Q): zij was ook de eerste die je sprak.
+    if (romee) {
+      const r = new Persoon(scene, midden, vloer - 260, [], romee.figuur);
+      r.setAlpha(0);
+      scene.tweens.add({ targets: r, alpha: 1, y: vloer, duration: 700, ease: 'Bounce.out' });
+      await new Promise((k) => scene.time.delayedCall(800, k));
+      if (scene.anims.exists(`${romee.figuur}_juichen`)) r.play(`${romee.figuur}_juichen`);
+      else speel(r, romee.figuur, 'stil');
+      scene.hartjes(r.x, r.y - 50, 10);
+      await praten(romee.gesprek);
+    }
+    // Feest! Dan de aftiteling.
+    for (let i = 0; i < 30; i++) scene.time.delayedCall(i * 60, () => scene.hartjes(midden + Phaser.Math.Between(-180, 180), vloer - Phaser.Math.Between(40, 140), 1));
+    scene.time.delayedCall(2200, () => {
+      scene.cameras.main.fadeOut(1200, 0, 0, 0);
+      scene.cameras.main.once('camerafadeoutcomplete', () => {
+        scene.scene.stop('hud');
+        scene.scene.start('aftiteling', { munten: scene.munten });
+      });
+    });
+  });
+  return {};
+};

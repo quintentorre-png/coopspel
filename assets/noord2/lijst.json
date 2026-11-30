@@ -1,0 +1,209 @@
+{
+ "_uitleg": "Art van Noord deel 2: metro Noorderpark, Noorderparkbad, Van der Pekbuurt, Mosveld, Mosplein (middag). erft: noord1. Script: project-map art/noord/stijlgids/maak2.py.",
+ "erft": "noord1",
+ "lucht": "#a6cfec",
+ "plaatjes": {
+  "ding_bad": "dingen/bad.png",
+  "ding_kraam_a": "dingen/kraam_a.png",
+  "ding_kraam_b": "dingen/kraam_b.png",
+  "ding_kraam_c": "dingen/kraam_c.png",
+  "ding_metro": "dingen/metro.png",
+  "ding_mos": "dingen/mos.png",
+  "ding_pek_a": "dingen/pek_a.png",
+  "ding_pek_a_b": "dingen/pek_a_b.png",
+  "ding_pek_b": "dingen/pek_b.png",
+  "ding_pek_b_b": "dingen/pek_b_b.png",
+  "ding_pek_c": "dingen/pek_c.png",
+  "ding_pek_c_b": "dingen/pek_c_b.png",
+  "ding_pek_d": "dingen/pek_d.png",
+  "ding_pek_d_b": "dingen/pek_d_b.png",
+  "ding_winkels": "dingen/winkels.png",
+  "ding_zuil_marktmaaltijd": "dingen/zuil_marktmaaltijd.png",
+  "ding_zuil_voedselbank": "dingen/zuil_voedselbank.png",
+  "portret_nd_metro": "portretten/portret_nd_metro.png",
+  "portret_nd_bad": "portretten/portret_nd_bad.png",
+  "portret_nd_pek": "portretten/portret_nd_pek.png",
+  "portret_nd_markt": "portretten/portret_nd_markt.png",
+  "portret_nd_mos": "portretten/portret_nd_mos.png"
+ },
+ "stroken": {
+  "nd_metro": {
+   "bestand": "personen/nd_metro.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_bad": {
+   "bestand": "personen/nd_bad.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_pek": {
+   "bestand": "personen/nd_pek.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_markt": {
+   "bestand": "personen/nd_markt.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_mos": {
+   "bestand": "personen/nd_mos.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Winkelwagentje": {
+   "bestand": "vijanden/vijand_Winkelwagentje.png",
+   "b": 48,
+   "h": 48
+  },
+  "vijand_Prikfles": {
+   "bestand": "vijanden/vijand_Prikfles.png",
+   "b": 128,
+   "h": 128
+  },
+  "vijand_Prikbubbel": {
+   "bestand": "vijanden/vijand_Prikbubbel.png",
+   "b": 32,
+   "h": 32
+  }
+ },
+ "anims": {
+  "nd_metro_stil": {
+   "strook": "nd_metro",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_bad_stil": {
+   "strook": "nd_bad",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_pek_stil": {
+   "strook": "nd_pek",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_markt_stil": {
+   "strook": "nd_markt",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_mos_stil": {
+   "strook": "nd_mos",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "vijand_Winkelwagentje_stil": {
+   "strook": "vijand_Winkelwagentje",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Winkelwagentje_lopen": {
+   "strook": "vijand_Winkelwagentje",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Prikfles_stil": {
+   "strook": "vijand_Prikfles",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Prikfles_lopen": {
+   "strook": "vijand_Prikfles",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Prikbubbel_stil": {
+   "strook": "vijand_Prikbubbel",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "vijand_Prikbubbel_lopen": {
+   "strook": "vijand_Prikbubbel",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 3,
+   "herhaal": true
+  }
+ },
+ "raakvlakken": {
+  "vijand_Winkelwagentje": {
+   "onder": 4
+  },
+  "vijand_Prikfles": {
+   "onder": 0
+  },
+  "vijand_Prikbubbel": {
+   "onder": 17
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ]
+}
