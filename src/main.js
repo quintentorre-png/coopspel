@@ -7,7 +7,11 @@ import { TitelScene } from './scenes/TitelScene.js';
 import { KaartScene } from './scenes/KaartScene.js';
 import { ReisScene } from './scenes/ReisScene.js';
 
-const spel = new Phaser.Game({
+// Geluid testen zonder spel: dezelfde link met ?geluid erachter.
+const alleenGeluid = new URLSearchParams(location.search).has('geluid');
+if (alleenGeluid) import('./geluid/Geluidtest.js').then(({ maakGeluidtest }) => maakGeluidtest());
+
+const spel = alleenGeluid ? null : new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'spel',
   width: BREEDTE,
