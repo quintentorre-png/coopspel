@@ -755,7 +755,14 @@ export class OlieMonster {
     const s = this.s;
     const portret = (k) => (s.textures.exists(k) ? k : null);
     // De energiepionier (dezelfde als op het perron in deel 1) bedankt je.
-    const P = (tekst) => ({ spreker: 'Energiepionier', portret: portret('portret_zo_steward'), tekst });
+    const P = (tekst) => ({ spreker: 'Energiepionier', portret: portret('portret_zo_pionier') || portret('portret_zo_steward'), tekst });
+    // Ze komt zelf het dak op en zwaait naar je.
+    if (s.textures.exists('zo_pionier_zwaaien')) {
+      const kant = s.held.x < this.midden ? 1 : -1;
+      const pi = s.add.sprite(s.held.x + kant * 44, s.held.body.bottom, 'zo_pionier_zwaaien', 0).setOrigin(0.5, 1).setDepth(5);
+      pi.setScale(0.9).setFlipX(kant > 0);
+      if (s.anims.exists('zo_pionier_zwaai')) pi.play('zo_pionier_zwaai');
+    }
     const V = (tekst) => ({ spreker: 'Vrijwilliger', portret: portret('portret_zo_vrijwilliger'), tekst });
     const gesprek = [
       P('Je hebt het gedaan! Hij is weg. Terug de grond in, waar hij hoort.'),

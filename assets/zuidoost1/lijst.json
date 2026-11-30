@@ -65,7 +65,8 @@
   "vijand_walnoot": "vijanden/walnoot.png",
   "ding_hek": "dingen/hek.png",
   "ding_podium": "dingen/podium.png",
-  "ding_station": "dingen/station.png"
+  "ding_station": "dingen/station.png",
+  "portret_zo_pionier": "portretten/portret_zo_pionier.png"
  },
  "stroken": {
   "zo_steward": {
@@ -325,6 +326,18 @@
    "b": 64,
    "h": 64,
    "schaal": 0.8
+  },
+  "zo_pionier": {
+   "bestand": "personen/zo_pionier.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_pionier_zwaaien": {
+   "bestand": "personen/zo_pionier_zwaaien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -903,6 +916,24 @@
    ],
    "fps": 12,
    "herhaal": false
+  },
+  "zo_pionier_stil": {
+   "strook": "zo_pionier",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "zo_pionier_zwaai": {
+   "strook": "zo_pionier_zwaaien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
   }
  },
  "lagen": [
