@@ -63,7 +63,9 @@ function plons(scene, x, y) {
 
 // Een bubbel en een klein "bloep" boven het water.
 function bloep(scene, x, y) {
-  const b = scene.add.image(x, y, 'ko_bubbel').setDepth(13);
+  const eigen = scene.anims.exists('bubbel');
+  const b = scene.add.sprite(x, y, eigen ? 'bubbel' : 'ko_bubbel').setDepth(13);
+  if (eigen) b.play('bubbel');
   scene.tweens.add({ targets: b, y: y - 12, alpha: 0, scale: 1.6, duration: 600, ease: 'Sine.easeOut', onComplete: () => b.destroy() });
   const t = scene.add.text(x + 4, y - 10, 'bloep', {
     fontFamily: 'monospace', fontSize: '7px', color: '#dff4ff', stroke: '#1a3a5a', strokeThickness: 2,
@@ -97,7 +99,8 @@ export function startVerdrinken(scene, naAfloop) {
   // Zinken.
   scene.time.delayedCall(DRIJVEN_MS, () => {
     dobber.stop();
-    scene.tweens.add({ targets: held, y: opp + 60, duration: ZINKEN_MS, ease: 'Quad.easeIn' });
+    // Met eigen plaatjes zakt hij in de tekening zelf al weg; dan hoeft hij maar een stukje omlaag.
+    scene.tweens.add({ targets: held, y: opp + (eigen ? 34 : 60), duration: ZINKEN_MS, ease: 'Quad.easeIn' });
     scene.time.delayedCall(ZINKEN_MS * 0.4, () => bloep(scene, held.x, opp - 2));
   });
 
