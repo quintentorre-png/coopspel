@@ -22,13 +22,48 @@
   "ding_gevel_flat": "dingen/gevel_flat.png",
   "ding_pakhuis": "dingen/pakhuis.png",
   "ding_pakhuis_b": "dingen/pakhuis_b.png",
-  "ding_roltrap_voor": "dingen/roltrap_voor.png"
+  "ding_roltrap_voor": "dingen/roltrap_voor.png",
+  "portret_oost_1": "portretten/portret_oost_1.png",
+  "portret_oost_2": "portretten/portret_oost_2.png",
+  "portret_oost_3": "portretten/portret_oost_3.png",
+  "portret_oost_4": "portretten/portret_oost_4.png",
+  "portret_oost_5": "portretten/portret_oost_5.png"
  },
  "stroken": {
   "water": {
    "bestand": "tegels/water.png",
    "b": 16,
    "h": 32
+  },
+  "oost_1": {
+   "bestand": "personen/oost_1.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_2": {
+   "bestand": "personen/oost_2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_3": {
+   "bestand": "personen/oost_3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_4": {
+   "bestand": "personen/oost_4.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_5": {
+   "bestand": "personen/oost_5.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "lagen": [
@@ -63,21 +98,21 @@
   },
   {
    "bestand": "objecten/paviljoen.png",
-   "x": 45,
+   "x": 51,
    "y": 34.5,
    "diepte": -3,
    "_waarom": "ingang metro Weesperplein (je komt hier naar buiten)"
   },
   {
    "bestand": "objecten/artis.png",
-   "x": 176.5,
-   "y": 34.1875,
+   "x": 183.5,
+   "y": 34.75,
    "diepte": -5,
    "_waarom": "Artis-poort, op de plek waar eerst de Schouwburg stond (Q)"
   },
   {
    "bestand": "dingen/steigerdoek.png",
-   "x": 150,
+   "x": 156,
    "y": 25,
    "linksboven": true,
    "diepte": 1,
@@ -90,11 +125,77 @@
  ],
  "onzichtbaar": [
   {
-   "vanX": 150,
-   "totX": 153,
+   "vanX": 156,
+   "totX": 159,
    "vanY": 25,
    "totY": 33,
    "_waarom": "steigerdoek staat ervoor"
+  },
+  {
+   "vanX": 223,
+   "totX": 223,
+   "vanY": 25,
+   "totY": 33,
+   "_waarom": "zijmuur pakhuis (staat achter het plaatje)"
+  },
+  {
+   "vanX": 248,
+   "totX": 248,
+   "vanY": 25,
+   "totY": 33,
+   "_waarom": "zijmuur laatste pakhuis"
   }
- ]
+ ],
+ "anims": {
+  "oost_1_stil": {
+   "strook": "oost_1",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zwaait naar je en wacht even"
+  },
+  "oost_2_stil": {
+   "strook": "oost_2",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zwaait naar je en wacht even"
+  },
+  "oost_3_stil": {
+   "strook": "oost_3",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zwaait naar je en wacht even"
+  },
+  "oost_4_stil": {
+   "strook": "oost_4",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zwaait naar je en wacht even"
+  },
+  "oost_5_stil": {
+   "strook": "oost_5",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zwaait naar je en wacht even"
+  }
+ }
 }
