@@ -12,7 +12,7 @@
 //                  'stekker'  trekt een stekker eruit (lampjes gaan uit)
 //                  'meten'    loopt rond met een rekenmachine, alles wordt grijs
 //     slachtoffers lijst { x, tekst }: bewoners die iets roepen (tekstwolkje) als hij bezig is
-//     van          zo dichtbij (pixels) moet je komen voor hij begint (standaard 230)
+//     van          zo dichtbij (pixels) moet je komen voor hij begint (standaard 170, dan staat hij in beeld)
 import { TEGEL } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
 
@@ -20,20 +20,44 @@ const PORTRET = 'portret_status_quo';
 
 export const statusQuoScene = (o = {}) => (scene) => new Verschijning(scene, o);
 
+// Zijn plaatjes staan bij de eindwereld (assets/centraal1). Een level van een andere wereld hoeft ze niet zelf
+// in zijn lijst te zetten: ontbreken ze, dan laden we ze hier even bij.
+const MAP = 'assets/centraal1/';
+function laadArt(scene, klaar) {
+  const L = scene.load; let nodig = false;
+  if (!scene.textures.exists('statusquo')) { L.spritesheet('statusquo', MAP + 'baas/statusquo.png', { frameWidth: 96, frameHeight: 96 }); nodig = true; }
+  if (!scene.textures.exists(PORTRET)) { L.image(PORTRET, MAP + 'portretten/portret_status_quo.png'); nodig = true; }
+  const maakAnim = () => {
+    if (scene.textures.exists('statusquo') && !scene.anims.exists('statusquo_stil')) {
+      scene.anims.create({ key: 'statusquo_stil', frames: scene.anims.generateFrameNumbers('statusquo', { start: 0, end: 4 }), frameRate: 5, repeat: -1 });
+    }
+    klaar();
+  };
+  if (!nodig) { maakAnim(); return; }
+  L.once('complete', maakAnim);
+  L.start();
+}
+
 class Verschijning {
   constructor(scene, o) {
     this.scene = scene;
     this.o = o;
     this.x = o.x * TEGEL + TEGEL / 2;
     this.vloer = (o.vloer ?? scene.lvl.hoogte / TEGEL - 2) * TEGEL;
-    this.van = o.van ?? 230;
-    this.fase = 'wacht';
+    this.van = o.van ?? 170;
+    this.fase = 'laden';
+    laadArt(scene, () => this.maakBeeld());
+  }
+
+  maakBeeld() {
+    const scene = this.scene;
     const sleutel = scene.textures.exists('statusquo') ? 'statusquo' : null;
     this.beeld = sleutel
-      ? scene.add.sprite(this.x, this.vloer, sleutel).setOrigin(0.5, 1)
+      ? scene.add.sprite(this.x, this.vloer, sleutel).setOrigin(0.5, 1).setScale(0.8)
       : scene.add.rectangle(this.x, this.vloer, 22, 50, 0x6e6a7c).setOrigin(0.5, 1);
     this.beeld.setDepth(6).setVisible(false);
     if (sleutel && scene.anims.exists('statusquo_stil')) this.beeld.play('statusquo_stil');
+    this.fase = 'wacht';
   }
 
   rook(x, y, n = 14) {

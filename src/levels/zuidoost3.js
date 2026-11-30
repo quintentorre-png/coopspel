@@ -8,6 +8,7 @@
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt, D deur.
 import { ZUIDOOST3_DINGEN } from './zuidoost3_dingen.js';
+import { statusQuoScene } from '../systems/StatusQuoScene.js';
 
 export const zuidoost3 = {
   naam: 'Zuidoost 3: Gaasperplas',
@@ -18,6 +19,17 @@ export const zuidoost3 = {
   deurNaarLevel: { 0: 'zuidoost4' },
   deurBreedte: { 0: [3944, 4008] },
   randjes: true,
+  // Status Quo daagt je uit (Q 30-11): hij trekt de stekker uit de zonnepanelen van de rijtjeshuizen.
+  systemen: [statusQuoScene({
+    x: 66, vloer: 34, doet: 'stekker',
+    slachtoffers: [{ x: 60, tekst: 'Onze panelen! Die hebben we samen gekocht!' }, { x: 70, tekst: 'Het licht is uit...' }],
+    regels: [
+      { tekst: 'Zonnepanelen. Op een rijtjeshuis. Van de bewoners zelf. Wat een gedoe.' },
+      { tekst: 'Stroom komt uit het stopcontact. En het stopcontact is van ons.' },
+      { tekst: 'O, jij weer. Je hebt in Oost één huis gered. Er zijn er nog een miljoen.' },
+      { tekst: 'Ik heb geen haast. Ik heb nooit haast. Ik ben er altijd al.' },
+    ],
+  })],
   eigenDingen: ZUIDOOST3_DINGEN,
   kamers: [{ naam: 'straat', vanX: 0, totX: 261 }],
   tegelsoorten: [
