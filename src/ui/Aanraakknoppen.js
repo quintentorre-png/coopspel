@@ -14,6 +14,8 @@ const RUIT = { x: 334, y: 156, afstand: 38, r: 24 };
 // Tikzone: zoveel pixels ruimer dan de knop die je ziet. Net ernaast tikken telt dus ook.
 // Valt een tik in twee zones, dan telt de dichtstbijzijnde knop.
 const EXTRA_TIKZONE = 14;
+// Binnen de knop plus dit randje telt hij altijd; tussen twee knoppen in druk je er dan twee.
+const TWEE_TEGELIJK = 5;
 // Op het kruis: binnen deze straal van het midden gebeurt niks, en vanaf zo schuin
 // (cosinus van de hoek met een pijl, 0,38 = ruim 67 graden) telt een pijl mee.
 const KRUIS_MIDDEN = 10;
@@ -87,6 +89,9 @@ export class Aanraakknoppen {
         if (!b.zichtbaar || RICHTINGEN[b.naam]) return;
         const d = Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y);
         if (d <= b.r + EXTRA_TIKZONE && d < besteAfstand) { beste = b; besteAfstand = d; }
+        // Duim precies tussen twee knoppen: allebei tegelijk, zoals op een echte spelcomputer.
+        // Zo kun je met één duim rennen (D) en springen (A), of springen en slaan.
+        if (d <= b.r + TWEE_TEGELIJK) b.ingedrukt = true;
       });
       if (beste) beste.ingedrukt = true;
     });
