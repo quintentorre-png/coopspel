@@ -61,7 +61,6 @@ export const wurgen = ({ snelheid = 40, bereik = 230, deinen = 7, wikkelMs = 150
     if (v.rust > 0) {
       v.rust -= dt * 1000;
       v.body.velocity.scale(0.97);
-      v.setAlpha(0.6);
       return;
     }
     v.setAlpha(1);

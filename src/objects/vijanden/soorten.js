@@ -137,7 +137,7 @@ const LIJST = [
   { naam: 'Schimmelwoning', level: 'Oost', b: 30, h: 40, kleur: 0x4e8a43, levens: 3, knuffel: 'ko', zwaar: true,
     gedrag: [lopen({ snelheid: 20, bereik: 70 }), schimmelSporen()] },
   // Wurgcontract: zweeft deinend op je af en wikkelt zich om je heen (even vast, een hartje kwijt).
-  { naam: 'Wurgcontract', level: 'Oost', b: 34, h: 22, kleur: 0xefeae0, levens: 2, knuffel: false, koOnderaan: true,
+  { naam: 'Wurgcontract', level: 'Oost', b: 34, h: 22, kleur: 0xefeae0, levens: 1, knuffel: false, koOnderaan: true,
     zwaartekracht: false, botst: false, gedrag: [wurgen()] },
   // Systeemverdedigers: zombies met blinddoek en oordoppen. Knuffel of sla ze wakker (dan gaan ze verbaasd zitten).
   { naam: 'Systeemverdediger', level: 'Oost', b: 18, h: 40, kleur: 0x9a96a3, levens: 2, knuffel: 'ko',
