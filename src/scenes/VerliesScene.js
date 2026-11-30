@@ -69,9 +69,9 @@ export class VerliesScene extends Phaser.Scene {
     kb.on('keydown', (e) => {
       if (!this.kanKiezen || this.klaar) return;
       const k = e.code;
-      if (['ArrowUp', 'KeyW', 'ArrowLeft', 'KeyA'].includes(k)) { this.keuze = (this.keuze + KEUZES.length - 1) % KEUZES.length; this.toonKeuze(); }
-      else if (['ArrowDown', 'KeyS', 'ArrowRight', 'KeyD'].includes(k)) { this.keuze = (this.keuze + 1) % KEUZES.length; this.toonKeuze(); }
-      else if (['Space', 'Enter', 'KeyZ', 'KeyK', 'KeyX', 'KeyJ'].includes(k)) this.kies();
+      if (['ArrowUp', 'ArrowLeft'].includes(k)) { this.keuze = (this.keuze + KEUZES.length - 1) % KEUZES.length; this.toonKeuze(); }
+      else if (['ArrowDown', 'ArrowRight'].includes(k)) { this.keuze = (this.keuze + 1) % KEUZES.length; this.toonKeuze(); }
+      else if (['Space', 'Enter', 'KeyX'].includes(k)) this.kies();
     });
   }
 
