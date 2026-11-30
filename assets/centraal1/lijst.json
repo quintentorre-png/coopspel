@@ -3,6 +3,13 @@
  "erft": "noord2",
  "lucht": "#9cc3e0",
  "plaatjes": {
+  "ding_cs": "dingen/cs.png",
+  "ding_damrak": "dingen/damrak.png",
+  "ding_beurs": "dingen/beurs.png",
+  "ding_bijenkorf": "dingen/bijenkorf.png",
+  "ding_monument": "dingen/monument.png",
+  "ding_rokin": "dingen/rokin.png",
+  "ding_rokinpaviljoen": "dingen/rokinpaviljoen.png",
   "portret_romee": "portretten/portret_romee.png",
   "portret_status_quo": "portretten/portret_status_quo.png"
  },
@@ -30,6 +37,12 @@
    "b": 64,
    "h": 64,
    "schaal": 0.9
+  },
+  "ce_karton": {
+   "bestand": "personen/ce_karton.png",
+   "b": 96,
+   "h": 96,
+   "schaal": 0.8
   },
   "romee": {
    "bestand": "personen/romee.png",
@@ -142,6 +155,14 @@
    ],
    "fps": 7
   },
+  "ce_karton_stil": {
+   "strook": "ce_karton",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1
+  },
   "romee_stil": {
    "strook": "romee",
    "frames": [
@@ -158,5 +179,26 @@
    ],
    "fps": 7
   }
- }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 198
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 288
+  }
+ ]
 }
