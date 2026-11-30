@@ -1,5 +1,5 @@
 // De kracht van energiecoöperaties (beloning na het Olie-Monster, Zuidoost deel 4, Q 30-11):
-// het bliksemschot. Eigen knop (V of B; telefoon: knop B). Een flits schiet recht vooruit en raakt
+// het bliksemschot. Eigen knop (C; telefoon: knop B). Een flits schiet recht vooruit en raakt
 // wat hij tegenkomt, ook wat te hoog of te ver is voor je zwaard. Daarna 3 seconden opladen.
 // Aan: vaardigheden.bliksem (bewaard in de registry en in de browser). Testen: ?bliksem in de link.
 // Geven na de baas: geefBliksem(scene). Werkt hetzelfde als de schildstoot (Schildstoot.js).

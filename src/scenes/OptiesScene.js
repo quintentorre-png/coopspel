@@ -54,9 +54,9 @@ export class OptiesScene extends Phaser.Scene {
 
     this.input.keyboard.on('keydown', (e) => {
       if (e.repeat) return;
-      if (['ArrowDown', 'KeyS'].includes(e.code)) this.kies((this.keuze + 1) % opties.length);
-      else if (['ArrowUp', 'KeyW'].includes(e.code)) this.kies((this.keuze + opties.length - 1) % opties.length);
-      else if (['Space', 'Enter', 'KeyX', 'KeyJ'].includes(e.code)) this.doe();
+      if (['ArrowDown'].includes(e.code)) this.kies((this.keuze + 1) % opties.length);
+      else if (['ArrowUp'].includes(e.code)) this.kies((this.keuze + opties.length - 1) % opties.length);
+      else if (['Space', 'Enter', 'KeyX'].includes(e.code)) this.doe();
       else if (['Escape', 'KeyP'].includes(e.code)) this.sluit();
     });
     this.keuze = 0;

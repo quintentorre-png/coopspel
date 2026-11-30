@@ -5,15 +5,17 @@ import { HELD } from '../config.js';
 // Elke rij: [toets, wat het doet, alleen als (vaardigheid)]. 'aanval' wordt slaan of knuffelen.
 const TOETSEN = [
   ['pijltjes', 'lopen'],
-  ['spatie of Z', 'springen (langer = hoger)'],
+  ['spatie', 'springen (langer = hoger)'],
   ['pijl omhoog', 'omhoog kijken (+ X: omhoog slaan)'],
   ['X', 'aanval'],
   ['pijl omlaag', 'bukken'],
   ['omlaag + spatie', 'door een dak naar beneden'],
-  ['C of shift', 'dash'],
+  ['shift', 'dash (vasthouden = rennen)'],
   ['in de lucht pijl omlaag', 'stuiteren op vijand of blok', 'stuiteren'],
   ['pijl omhoog bij een wolkje', 'praten'],
   ['X, spatie of omhoog bij een deur', 'naar binnen'],
+  ['C', 'bliksemschot', 'bliksem'],
+  ['D vasthouden', 'rankenhaak', 'haak'],
   ['nog eens springen in de lucht', 'dubbelsprong', 'dubbelsprong'],
   ['tegen muur + springen', 'muursprong'],
   ['H', 'uitleg aan of uit'],
@@ -30,6 +32,8 @@ const AANRAAK = [
   ['^ bij een wolkje', 'praten'],
   ['X, A of ^ bij een deur', 'naar binnen'],
   ['nog eens A in de lucht', 'dubbelsprong', 'dubbelsprong'],
+  ['B', 'bliksemschot', 'bliksem'],
+  ['R vasthouden', 'rankenhaak', 'haak'],
   ['?', 'uitleg aan of uit'],
 ];
 
@@ -59,7 +63,11 @@ export class Uitleg {
     const kan = (held && held.vaardig) || {};
     const zwaard = !held || held.zwaard;
     const rijen = (this.aanraak ? AANRAAK : TOETSEN)
-      .filter((r) => !r[2] || (kan[r[2]] !== false && (r[2] !== 'stuiteren' || zwaard)))
+      .filter((r) => {
+        if (!r[2]) return true;
+        if (r[2] === 'bliksem' || r[2] === 'haak') return kan[r[2]] === true;   // krachten: alleen als je ze hebt
+        return kan[r[2]] !== false && (r[2] !== 'stuiteren' || zwaard);
+      })
       .map(([k, w]) => [k, w === 'aanval' ? (zwaard ? 'slaan met het zwaard' : 'knuffelen') : w]);
     const breed = Math.max(...rijen.map((r) => r[0].length));
     this.tekst.setText(['BESTURING', ...rijen.map(([k, w]) => `${k.padEnd(breed)}  ${w}`)].join('\n'));

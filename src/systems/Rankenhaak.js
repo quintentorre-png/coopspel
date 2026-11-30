@@ -1,5 +1,5 @@
 // De Rankenhaak (beloning na De Grote Grijper, Noord deel 5, Q 30-11): een bonenrank als grijphaak.
-// Eigen knop (F of K; telefoon: knop R). Niet priegelig mikken: hij pakt vanzelf het dichtstbijzijnde
+// Eigen knop (D; telefoon: knop R). Niet priegelig mikken: hij pakt vanzelf het dichtstbijzijnde
 // haakpunt binnen bereik (het punt dat oplicht). Knop vasthouden = slingeren, links/rechts = vaart maken,
 // loslaten of springen = wegvliegen met je vaart (en je mag daarna nog een dubbelsprong).
 //
