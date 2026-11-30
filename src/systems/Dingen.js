@@ -56,6 +56,18 @@ export const DINGEN = {
   gevel_flat: { b: 176, h: 192, zak: 1, vlakken: [[1, 175, 40], [1, 175, 70], [1, 175, 100], [1, 175, 131], [1, 175, 162]], hekjes: [[0, 176, 48, 41], [0, 176, 78, 71], [0, 176, 108, 101], [0, 176, 140, 132], [0, 176, 177, 163]] }, // galerijen en dak, achter de borstweringen
   pakhuis: { b: 128, h: 224, zak: 12, vlakken: [[45, 80, 45], [45, 80, 95], [45, 80, 142], [4, 124, 208]] }, // laaddeuren in het midden en het dak
   pakhuis_b: { b: 128, h: 224, zak: 12, vlakken: [[48, 83, 45], [48, 83, 95], [48, 83, 142], [4, 124, 208]] },
+  // Oost deel 2: de Dapperbuurt. Panden met balkons (achter het hek), marktkramen, de visbus, de OBA, bomen.
+  pand_a: { b: 128, h: 208, zak: 9, vlakken: [[17, 90, 48], [10, 115, 65], [51, 74, 104], [54, 72, 142], [3, 122, 186]], hekjes: [[51, 75, 73, 64], [51, 75, 113, 104], [54, 73, 151, 142], [8, 103, 197, 187]] }, // luifel groenteboer, lijst, drie balkons, dak
+  pand_a_b: { b: 128, h: 208, zak: 9, vlakken: [[37, 110, 48], [12, 117, 65], [53, 76, 104], [55, 73, 142], [5, 124, 186]], hekjes: [[53, 77, 73, 64], [53, 77, 113, 104], [55, 74, 151, 142], [25, 120, 197, 187]] },
+  pand_b: { b: 128, h: 192, zak: 2, vlakken: [[9, 102, 40], [29, 95, 82], [29, 51, 120], [78, 101, 120], [10, 122, 167]], hekjes: [[50, 79, 92, 83], [29, 52, 129, 120], [78, 102, 129, 120], [12, 116, 177, 168]] }, // luifel bakker, erker, balkons, dakterras
+  pand_b_b: { b: 128, h: 192, zak: 2, vlakken: [[25, 118, 40], [32, 98, 82], [76, 98, 120], [26, 49, 120], [5, 117, 167]], hekjes: [[49, 78, 92, 83], [76, 99, 129, 120], [26, 50, 129, 120], [12, 116, 177, 168]] },
+  kraam_0: { b: 96, h: 64, zak: 5, vlakken: [[13, 82, 56]] },
+  kraam_1: { b: 96, h: 64, zak: 5, vlakken: [[13, 82, 56]] },
+  kraam_2: { b: 96, h: 64, zak: 5, vlakken: [[13, 82, 56]] },
+  kraam_3: { b: 96, h: 64, zak: 5, vlakken: [[13, 82, 56]] },
+  visbus: { b: 112, h: 56, zak: 7, vlakken: [[27, 81, 46]] },
+  oba: { b: 176, h: 176, zak: 14, vlakken: [[0, 175, 73], [11, 175, 105], [11, 175, 130], [0, 175, 163]] }, // OBA Linnaeusstraat: luifel, vensterbanken, dak
+  boom: { b: 112, h: 176, zak: 3, vlakken: [[0, 30, 58], [66, 110, 78], [30, 85, 158]] }, // twee takken en de kruin
 };
 
 // Zet alle dingen neer. Geeft de groep met stavlakken terug.

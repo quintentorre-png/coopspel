@@ -1,0 +1,419 @@
+{
+ "_uitleg": "Art van Oost deel 2: de Dapperbuurt (vroege avond, paars en oranje). erft: alles van oost1 (en via oost1 van nieuwwest). Bronnen en script: project-map art/oost2 (stijlgids/maak2.py).",
+ "erft": "oost1",
+ "lucht": "#e8a87c",
+ "plaatjes": {
+  "tegels_markt": "tegels/tegels_markt.png",
+  "tegels_park": "tegels/tegels_park.png",
+  "tegels_platform": "tegels/tegels_platform.png",
+  "tegels_school": "tegels/tegels_school.png",
+  "vijand_munten": "vijanden/munten.png",
+  "ding_boom": "dingen/boom.png",
+  "ding_kraam_0": "dingen/kraam_0.png",
+  "ding_kraam_1": "dingen/kraam_1.png",
+  "ding_kraam_2": "dingen/kraam_2.png",
+  "ding_kraam_3": "dingen/kraam_3.png",
+  "ding_oba": "dingen/oba.png",
+  "ding_pand_a": "dingen/pand_a.png",
+  "ding_pand_a_b": "dingen/pand_a_b.png",
+  "ding_pand_a_b_voor": "dingen/pand_a_b_voor.png",
+  "ding_pand_a_voor": "dingen/pand_a_voor.png",
+  "ding_pand_b": "dingen/pand_b.png",
+  "ding_pand_b_b": "dingen/pand_b_b.png",
+  "ding_pand_b_b_voor": "dingen/pand_b_b_voor.png",
+  "ding_pand_b_voor": "dingen/pand_b_voor.png",
+  "ding_visbus": "dingen/visbus.png",
+  "ding_zuil_buurtkrant": "dingen/zuil_buurtkrant.png",
+  "ding_zuil_dynamo": "dingen/zuil_dynamo.png",
+  "portret_oost_koopvrouw": "portretten/portret_oost_koopvrouw.png",
+  "portret_oost_dynamo": "portretten/portret_oost_dynamo.png",
+  "portret_oost_visboer": "portretten/portret_oost_visboer.png"
+ },
+ "stroken": {
+  "water": {
+   "bestand": "tegels/water.png",
+   "b": 16,
+   "h": 32
+  },
+  "oost_koopvrouw": {
+   "bestand": "personen/oost_koopvrouw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_dynamo": {
+   "bestand": "personen/oost_dynamo.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_visboer": {
+   "bestand": "personen/oost_visboer.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Reiger": {
+   "bestand": "vijanden/vijand_Reiger.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Reiger_duik": {
+   "bestand": "vijanden/vijand_Reiger_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Reiger_ko": {
+   "bestand": "vijanden/vijand_Reiger_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Karper": {
+   "bestand": "vijanden/vijand_Karper.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Karper_ko": {
+   "bestand": "vijanden/vijand_Karper_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Karper_gemormel": {
+   "bestand": "vijanden/vijand_Karper_gemormel.png",
+   "b": 48,
+   "h": 32,
+   "schaal": 0.8
+  },
+  "vijand_Toerist1": {
+   "bestand": "vijanden/vijand_Toerist1.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Toerist1_ko": {
+   "bestand": "vijanden/vijand_Toerist1_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Toerist2": {
+   "bestand": "vijanden/vijand_Toerist2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Toerist2_ko": {
+   "bestand": "vijanden/vijand_Toerist2_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Toerist3": {
+   "bestand": "vijanden/vijand_Toerist3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Toerist3_ko": {
+   "bestand": "vijanden/vijand_Toerist3_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Huisjesmelker": {
+   "bestand": "vijanden/vijand_Huisjesmelker.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Huisjesmelker_gooien": {
+   "bestand": "vijanden/vijand_Huisjesmelker_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Huisjesmelker_ko": {
+   "bestand": "vijanden/vijand_Huisjesmelker_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "oost_koopvrouw_stil": {
+   "strook": "oost_koopvrouw",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "oost_dynamo_stil": {
+   "strook": "oost_dynamo",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "oost_visboer_stil": {
+   "strook": "oost_visboer",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Reiger_lopen": {
+   "strook": "vijand_Reiger",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Reiger_stil": {
+   "strook": "vijand_Reiger",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Reiger_duik": {
+   "strook": "vijand_Reiger_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Reiger_ko": {
+   "strook": "vijand_Reiger_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Karper_stil": {
+   "strook": "vijand_Karper",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Karper_ko": {
+   "strook": "vijand_Karper_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Karper_gemormel_stil": {
+   "strook": "vijand_Karper_gemormel",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Toerist1_lopen": {
+   "strook": "vijand_Toerist1",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Toerist1_ko": {
+   "strook": "vijand_Toerist1_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Toerist1_stil": {
+   "strook": "vijand_Toerist1",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Toerist2_lopen": {
+   "strook": "vijand_Toerist2",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Toerist2_ko": {
+   "strook": "vijand_Toerist2_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Toerist2_stil": {
+   "strook": "vijand_Toerist2",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Toerist3_lopen": {
+   "strook": "vijand_Toerist3",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Toerist3_ko": {
+   "strook": "vijand_Toerist3_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Toerist3_stil": {
+   "strook": "vijand_Toerist3",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Huisjesmelker_lopen": {
+   "strook": "vijand_Huisjesmelker",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Huisjesmelker_gooien": {
+   "strook": "vijand_Huisjesmelker_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Huisjesmelker_ko": {
+   "strook": "vijand_Huisjesmelker_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Huisjesmelker_stil": {
+   "strook": "vijand_Huisjesmelker",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ],
+ "raakvlakken": {
+  "vijand_Karper": {
+   "onder": 6
+  },
+  "vijand_Reiger": {
+   "onder": 14
+  }
+ },
+ "decor": [
+  {
+   "bestand": "dingen/steigerdoek.png",
+   "x": 190,
+   "y": 24,
+   "linksboven": true,
+   "diepte": 1,
+   "_waarom": "Linnaeusstraat: stoep dicht naast de OBA, over de bibliotheek"
+  },
+  {
+   "bestand": "dingen/viaduct.png",
+   "x": 220,
+   "y": 22,
+   "linksboven": true,
+   "diepte": 1,
+   "_waarom": "spoorviaduct Muiderpoort met bogen"
+  }
+ ],
+ "onzichtbaar": [
+  {
+   "vanX": 190,
+   "totX": 193,
+   "vanY": 24,
+   "totY": 33,
+   "_waarom": "steigerdoek staat ervoor"
+  },
+  {
+   "vanX": 220,
+   "totX": 241,
+   "vanY": 22,
+   "totY": 33,
+   "_waarom": "viaduct-plaatje staat ervoor"
+  }
+ ]
+}

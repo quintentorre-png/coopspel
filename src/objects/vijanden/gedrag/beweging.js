@@ -409,10 +409,12 @@ export const snoekSprong = ({ pauze = 2400, kracht = 330, zwaarte = 700, waarsch
     v.body.enable = false;
     const sc = v.scene;
     const water = sc.lvl.hoogte - 32;  // het water ligt op de onderste twee rijen
-    if (sc.textures.exists('vijand_Snoek_gemormel')) {
-      v.gemormel = sc.add.sprite(v.thuis.x, water + 4, 'vijand_Snoek_gemormel').setOrigin(0.5, 1).setDepth(4)
+    // Eigen gemormel (bijv. de karper) als dat er is, anders dat van de snoek.
+    const borrel = [`${v.artSleutel}_gemormel`, 'vijand_Snoek_gemormel'].find((k) => sc.textures.exists(k));
+    if (borrel) {
+      v.gemormel = sc.add.sprite(v.thuis.x, water + 4, borrel).setOrigin(0.5, 1).setDepth(4)
         .setScale(0.8).setVisible(false);
-      if (sc.anims.exists('vijand_Snoek_gemormel_stil')) v.gemormel.play('vijand_Snoek_gemormel_stil');
+      if (sc.anims.exists(`${borrel}_stil`)) v.gemormel.play(`${borrel}_stil`);
     }
   },
   bijwerken(v, dt) {
