@@ -7,7 +7,7 @@ import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', bukslaan: 'bukken', slide: 'bukken', dubbelsprong: 'springen', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
+  landen: 'stil', bukken: 'stil', bukslaan: 'bukken', slide: 'bukken', dashslag: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -55,6 +55,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.saltoBeeld = scene.add.sprite(0, 0, this.texture.key).setVisible(false).setDepth(10);
     this.saltoTijd = 0;
     this.slideTijd = 0;
+    this.dashSlagTijd = 0;  // bezig met een dash-aanval
+    this.naDash = 0;        // net klaar met dashen: slaan wordt dan een dash-aanval
     this.slideVlak = new Phaser.Geom.Rectangle(0, 0, 40, 20); // waarmee de slide raakt
     this.slagVlak = new Phaser.Geom.Rectangle(0, 0, 42, 24);   // 1,5x zo groot als eerst (Q)
     // Stuitervlak onder de voeten: 2x zo breed als de held en flink diep (Q: makkelijker raken).
@@ -81,6 +83,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.buffer = b.net('spring') ? HELD.BUFFER_MS : Math.max(0, this.buffer - ms);
     this.slagTijd = Math.max(0, this.slagTijd - ms);
     this.slagPauze = Math.max(0, this.slagPauze - ms);
+    this.naDash = Math.max(0, this.naDash - ms);
     this.onkwetsbaar = Math.max(0, this.onkwetsbaar - ms);
     this.terugslag = Math.max(0, this.terugslag - ms);
     this.muurSlot = Math.max(0, this.muurSlot - ms);
@@ -148,6 +151,16 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       return;
     }
 
+    // Dash-aanval (Q, 30-11): kort na een dash of tijdens het rennen slaan = een stoot vooruit.
+    if (this.dashSlagTijd > 0) {
+      this.dashSlagTijd -= ms;
+      const rest = Math.max(0, this.dashSlagTijd / HELD.DASHSLAG_MS);
+      this.setVelocityX(this.dashSlagKant * HELD.DASHSLAG_SNELHEID * (0.3 + 0.7 * rest));
+      if (this.dashSlagTijd <= 0) this.dashSlagTijd = 0;
+      this.naloop();
+      return;
+    }
+
     // Bukken: op de grond omlaag houden. Je wordt kleiner (een duikende meeuw mist je)
     // en blijft staan; je kunt wel nog omdraaien.
     // Gebukt slaan (Q, 30-11): een lage steek, je blijft gebukt.
@@ -177,7 +190,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       this.dashTijd -= ms;
       this.body.setAllowGravity(false);
       this.setVelocity(this.kijkt * HELD.DASH_SNELHEID, 0);
-      if (this.dashTijd <= 0) this.body.setAllowGravity(true);
+      if (this.dashTijd <= 0) { this.body.setAllowGravity(true); this.naDash = HELD.DASHSLAG_VENSTER; }
       this.naloop();
       return;
     }
@@ -275,10 +288,14 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.terugslag > 0 || this.valtNeer) return 'geraakt';
     if (this.omhoogHouden) return 'omhoog';
     if (this.klimt) return 'klimmen';
+    if (this.dashSlagTijd > 0) return 'dashslag';
     if (this.dashTijd > 0) return 'dash';
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
-      && ['heldz_slaan', 'heldz_bukslaan'].includes(this.anims.currentAnim.key) && this.slagPauze > 0)) return this.bukSlag && this.bukt ? 'bukslaan' : 'slaan';
+      && ['heldz_slaan', 'heldz_bukslaan', 'heldz_dashslag'].includes(this.anims.currentAnim.key) && this.slagPauze > 0)) {
+      if (this.anims.currentAnim.key === 'heldz_dashslag') return 'dashslag'; // de stoot laten uitspelen
+      return this.bukSlag && this.bukt ? 'bukslaan' : 'slaan';
+    }
     if (this.knuffelt) return 'knuffelen';
     if (this.glijdt) return 'slide';
     if (this.bukt) return 'bukken';
@@ -298,8 +315,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     // Met zwaard: de heldz_-animaties (held met zwaard in de hand), als die er zijn.
     const anims = this.scene.anims;
     let staat = this.staat();
+    const heeft = (st) => anims.exists(`held_${st}`) || (this.zwaard && anims.exists(`heldz_${st}`));
+    while (TERUGVAL[staat] && !heeft(staat)) staat = TERUGVAL[staat];
     const metZwaard = this.zwaard && anims.exists(`heldz_${staat}`);
-    if (!metZwaard) while (TERUGVAL[staat] && !anims.exists(`held_${staat}`)) staat = TERUGVAL[staat];
     const vorige = this.anims.currentAnim && this.anims.currentAnim.key;
     speel(this, metZwaard ? 'heldz' : 'held', staat);
     // Na de gebukte steek of de slide meteen weer in de hurk (niet eerst opnieuw vanaf staan door de buk-animatie).
@@ -324,7 +342,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.texture.key !== this.vorigPlaatje) this.pasRaakvlakAan();
     this.setAlpha(this.onkwetsbaar > 0 && Math.floor(this.onkwetsbaar / 80) % 2 ? 0.3 : 1);
     // Rennen en dashen zie je aan een lichte veeg achter de held.
-    if ((this.rent && this.opGrond && Math.abs(this.body.velocity.x) > HELD.LOOP) || this.dashTijd > 0) {
+    if ((this.rent && this.opGrond && Math.abs(this.body.velocity.x) > HELD.LOOP) || this.dashTijd > 0 || this.dashSlagTijd > 0) {
       const veeg = this.scene.add.rectangle(this.x - this.kijkt * 8, this.body.bottom - 14, 6, 20, 0xffffff, 0.3).setDepth(9);
       this.scene.tweens.add({ targets: veeg, alpha: 0, duration: 160, onComplete: () => veeg.destroy() });
     }
@@ -403,10 +421,39 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   // De aanval: met zwaard een slag, zonder zwaard een knuffel.
   probeerKnuffel() {
     if (this.knuffelPauze > 0 || this.knuffelt || !this.opGrond) return false;
+    if (this.magDashSlag()) {
+      // Zonder zwaard is de dash-aanval een knuffelduik vooruit.
+      this.beginDashSlag();
+      this.knuffelPauze = HELD.DASHSLAG_MS + 150;
+      return true;
+    }
     this.knuffelTijd = HELD.KNUFFEL_MS;
     this.knuffelPauze = HELD.KNUFFEL_MS + 150;
     this.setVelocityX(0);
     return true;
+  }
+
+  // Net gedasht of aan het rennen? Dan wordt je aanval een dash-aanval (Q, 30-11).
+  magDashSlag() {
+    const rentHard = this.rent && this.opGrond && Math.abs(this.body.velocity.x) > HELD.LOOP * 1.05;
+    return !this.bukt && !this.glijdt && !this.klimt && (this.dashTijd > 0 || this.naDash > 0 || rentHard);
+  }
+
+  beginDashSlag() {
+    this.dashSlagTijd = HELD.DASHSLAG_MS;
+    this.dashSlagKant = this.kijkt;
+    this.dashTijd = 0;
+    this.naDash = 0;
+    this.body.setAllowGravity(true);
+    this.stofWolkje();
+  }
+
+  // De knuffelduik heeft iemand te pakken: stoppen en vasthouden.
+  duikGepakt() {
+    this.dashSlagTijd = 0;
+    this.setVelocityX(0);
+    this.knuffelTijd = HELD.KNUFFEL_MS;
+    this.knuffelPauze = HELD.KNUFFEL_MS + 150;
   }
 
   probeerSlag() {
@@ -414,6 +461,12 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.slagTijd = HELD.SLAG_MS;
     this.slagPauze = HELD.SLAG_PAUZE_MS;
     this.bukSlag = !!this.bukt;
+    // Net gedasht of aan het rennen: een dash-aanval (verder, harder, je schiet door).
+    if (this.magDashSlag()) {
+      this.beginDashSlag();
+      this.slagTijd = HELD.DASHSLAG_MS;
+      this.slagPauze = HELD.DASHSLAG_MS + 120;
+    }
     if (this.scene.anims.exists('slag')) this.slagBeeld.play('slag');
     return true;
   }
@@ -445,6 +498,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.knuffelTijd = 0;
     if (this.klimt) this.stopKlimmen();
     this.dashTijd = 0;
+    this.dashSlagTijd = 0;
     this.body.setAllowGravity(true);
     this.terugslag = 250;
     const weg = this.x < vanX ? -1 : 1;
@@ -457,11 +511,13 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   werkVlakkenBij() {
     const body = this.body;
     if (this.slaat) {
+      this.slagVlak.width = this.dashSlagTijd > 0 ? 56 : 42; // de dash-aanval reikt verder
       const x = this.kijkt > 0 ? body.right : body.left - this.slagVlak.width;
       this.slagVlak.setPosition(x, this.bukSlag ? body.bottom - 30 : body.top + HELD.RAAK_H * 0.15);
       this.slagBeeld.setPosition(this.slagVlak.centerX, this.slagVlak.centerY)
-        .setAngle(0).setScale(this.bukSlag ? 1.7 : 1.5, this.bukSlag ? 0.7 : 1.5).setFlipX(this.kijkt < 0)
-        .setVisible(!(this.bukSlag && this.zwaard && this.scene.anims.exists('heldz_bukslaan'))); // de steek tekent zelf
+        .setAngle(0).setScale(this.dashSlagTijd > 0 ? 2.1 : this.bukSlag ? 1.7 : 1.5, this.bukSlag || this.dashSlagTijd > 0 ? 0.8 : 1.5).setFlipX(this.kijkt < 0)
+        .setVisible(!(this.zwaard && ((this.bukSlag && this.scene.anims.exists('heldz_bukslaan'))
+          || (this.dashSlagTijd > 0 && this.scene.anims.exists('heldz_dashslag'))))); // de steek tekent zelf
     } else if (this.pogo) {
       this.slagBeeld.setPosition(this.x, body.bottom + 6).setAngle(90).setScale(1, 2.2).setFlipX(false).setVisible(true);
     } else {

@@ -594,6 +594,18 @@
       "b": 96,
       "h": 64,
       "schaal": 0.9
+    },
+    "held_dashslag": {
+      "bestand": "held/held_dashslag.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "heldz_dashslag": {
+      "bestand": "held/heldz_dashslag.png",
+      "b": 96,
+      "h": 64,
+      "schaal": 0.9
     }
   },
   "anims": {
@@ -1594,6 +1606,24 @@
         4
       ],
       "fps": 11,
+      "herhaal": false
+    },
+    "held_dashslag": {
+      "strook": "held_dashslag",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 14,
+      "herhaal": false
+    },
+    "heldz_dashslag": {
+      "strook": "heldz_dashslag",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 14,
       "herhaal": false
     }
   },

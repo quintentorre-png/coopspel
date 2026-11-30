@@ -211,7 +211,7 @@ export class LevelScene extends Phaser.Scene {
     if (held.zwaard) {
       if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
       if (held.slaat) this.controleerSlag();
-    } else if (b.net('sla') && held.probeerKnuffel()) {
+    } else if (b.net('sla') && held.probeerKnuffel() && held.dashSlagTijd <= 0) {
       // Geen zwaard: je aanval is een knuffel.
       const wie = this.vijanden.zoekKnuffel(held.knuffelVlak);
       if (wie) {
@@ -219,6 +219,11 @@ export class LevelScene extends Phaser.Scene {
         wie.geknuffeld(held);
       }
       else this.hartjes(held.x + held.kijkt * 12, held.body.top + 6, 1);
+    }
+    // Knuffelduik (dash-aanval zonder zwaard): wie je onderweg raakt, knuffel je.
+    if (!held.zwaard && held.dashSlagTijd > 0) {
+      const wie = this.vijanden.zoekKnuffel(held.knuffelVlak);
+      if (wie) { held.duikGepakt(); wie.geknuffeld(held); }
     }
 
     // Een slide raakt alles wat laag voor je staat (Q, 30-11).

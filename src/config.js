@@ -43,6 +43,9 @@ export const HELD = {
   SLIDE_SNELHEID: 260,
   SALTO_MS: 420, // zo lang duurt de salto bij de dubbelsprong
   SLAG_PAUZE_MS: 320,
+  DASHSLAG_VENSTER: 250, // zo lang na een dash telt slaan nog als dash-aanval
+  DASHSLAG_MS: 320,      // zo lang duurt de dash-aanval
+  DASHSLAG_SNELHEID: 330,
   LEVENS: 6,
   NEER_MS: 750,     // zo lang lig je op de grond na een klap
   ONKWETSBAAR_MS: 1000,
