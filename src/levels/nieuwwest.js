@@ -15,6 +15,10 @@
 // a Forens, q Marktbezoeker, y Parkganger,
 // w Winkelwagen (van de bewoner ernaast; op hol als een zakenpersoon die bewoner opzij duwt), f Fatbike (verkeer).
 
+// Romée Smithuis (Meentcoop). Tot haar eigen plaatjes er zijn: de eerste buurtbewoner.
+const FIGUUR_ROMEE = 'prater_1';
+const PORTRET_ROMEE = 'portret_prater_1';
+
 export const nieuwwest = {
   naam: 'Nieuw-West',
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
@@ -80,7 +84,8 @@ export const nieuwwest = {
   // Losse ladders: x = midden in tegels, van = bovenkant, tot = onderkant (in tegels).
   ladders: [],
   // Wie er staat bij de N's (in volgorde): echte figuren in plaats van grijze blokjes (Q, 30-11).
-  praters: ['prater_1', 'prater_2', 'prater_3', 'prater_4'],
+  vanzelfPraten: [1], // Romée bij de metro spreekt je zelf aan
+  praters: [FIGUUR_ROMEE, 'prater_2', 'prater_3', 'prater_4'],
   // Munten die hoger liggen dan de kaart (boven het scherm): x en y in tegels.
   extraMunten: [
     { x: 56, y: -1 },
@@ -117,9 +122,15 @@ export const nieuwwest = {
   ],
   // Gesprekken met buurtbewoners, in volgorde van de N's in de kaart.
   gesprekken: [
+    // Romée Smithuis van Meentcoop wacht je op bij de metro (Q, 30-11). Ze spreekt je zelf aan.
     [
-      { spreker: 'Buurtbewoner', portret: 'portret_prater_1', tekst: 'Ga je naar de buurtkamer? Ze zochten je al.' },
-      { spreker: 'Buurtbewoner', portret: 'portret_prater_1', tekst: 'Pas op voor die types in pak. En voor de meeuwen: bukken als ze duiken!' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Hé, daar ben je! Welkom in Nieuw-West.' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Ik ben Romée, van Meentcoop. Dat is een vereniging van Amsterdamse coöperaties.' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Wij hebben een opdracht voor je, van Community Wealth Building in RuParé.' },
+      { spreker: 'Jij', tekst: 'RuParé? Waar is dat?' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Gewoon rechtdoor, door de wijk. Ga daarheen en kijk wat er speelt.' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Pas op voor die types in pak. En voor de meeuwen: bukken als ze duiken!' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Succes!' },
     ],
     // Markt op het Osdorpplein: eten uit de hele wereld.
     [
