@@ -80,7 +80,7 @@ export const nieuwwest = {
   // Losse ladders: x = midden in tegels, van = bovenkant, tot = onderkant (in tegels).
   ladders: [],
   // Wie er staat bij de N's (in volgorde): echte figuren in plaats van grijze blokjes (Q, 30-11).
-  praters: ['bewoner_1', 'markt_1', 'bewoner_2', 'park_1'],
+  praters: ['prater_1', 'prater_2', 'prater_3', 'prater_4'],
   // Munten die hoger liggen dan de kaart (boven het scherm): x en y in tegels.
   extraMunten: [
     { x: 56, y: -1 },
@@ -118,27 +118,27 @@ export const nieuwwest = {
   // Gesprekken met buurtbewoners, in volgorde van de N's in de kaart.
   gesprekken: [
     [
-      { spreker: 'Buurtbewoner', portret: 'portret_buurtbewoner_1', tekst: 'Ga je naar de buurtkamer? Ze zochten je al.' },
-      { spreker: 'Buurtbewoner', portret: 'portret_buurtbewoner_1', tekst: 'Pas op voor die types in pak. En voor de meeuwen: bukken als ze duiken!' },
+      { spreker: 'Buurtbewoner', portret: 'portret_prater_1', tekst: 'Ga je naar de buurtkamer? Ze zochten je al.' },
+      { spreker: 'Buurtbewoner', portret: 'portret_prater_1', tekst: 'Pas op voor die types in pak. En voor de meeuwen: bukken als ze duiken!' },
     ],
     // Markt op het Osdorpplein: eten uit de hele wereld.
     [
-      { spreker: 'Marktkoopvrouw', portret: 'portret_buurtbewoner_2', tekst: 'Hé jij! Proef eens: msemen, vers van de plaat.' },
+      { spreker: 'Marktkoopvrouw', portret: 'portret_prater_2', tekst: 'Hé jij! Proef eens: msemen, vers van de plaat.' },
       { spreker: 'Jij', tekst: 'Mmm! Wat lekker.' },
-      { spreker: 'Marktkoopvrouw', portret: 'portret_buurtbewoner_2', tekst: 'Turks brood, roti, baklava, kibbeling. Op dit plein eet je de hele wereld rond.' },
+      { spreker: 'Marktkoopvrouw', portret: 'portret_prater_2', tekst: 'Turks brood, roti, baklava, kibbeling. Op dit plein eet je de hele wereld rond.' },
     ],
     // Wooncoöperatie Eureka! (Slotermeer, Research ronde 8): 100 woningen, CO2-neutraal, betaald met obligettes van buurtgenoten.
     [
-      { spreker: 'Eureka!', portret: 'portret_buurtbewoner_2', tekst: 'Hé! Leuk je hier te zien!' },
-      { spreker: 'Eureka!', portret: 'portret_buurtbewoner_2', tekst: 'Dit wordt Eureka!, ons huis. Honderd woningen, en we bouwen het samen als wooncoöperatie.' },
+      { spreker: 'Eureka!', portret: 'portret_prater_3', tekst: 'Hé! Leuk je hier te zien!' },
+      { spreker: 'Eureka!', portret: 'portret_prater_3', tekst: 'Dit wordt Eureka!, ons huis. Honderd woningen, en we bouwen het samen als wooncoöperatie.' },
       { spreker: 'Jij', tekst: 'Samen? Van wie is het dan?' },
-      { spreker: 'Eureka!', portret: 'portret_buurtbewoner_2', tekst: 'Van ons allemaal. De buurt heeft meebetaald met obligettes. Van baby tot opa van honderd woont hier straks.' },
-      { spreker: 'Eureka!', portret: 'portret_buurtbewoner_2', tekst: 'Groet ze in de buurtkamer van me.' },
+      { spreker: 'Eureka!', portret: 'portret_prater_3', tekst: 'Van ons allemaal. De buurt heeft meebetaald met obligettes. Van baby tot opa van honderd woont hier straks.' },
+      { spreker: 'Eureka!', portret: 'portret_prater_3', tekst: 'Groet ze in de buurtkamer van me.' },
     ],
     // Picknick aan de Sloterplas.
     [
-      { spreker: 'Buurman', portret: 'portret_buurtbewoner_1', tekst: 'Zondag barbecueën we hier met de hele flat. Kom je ook?' },
-      { spreker: 'Buurman', portret: 'portret_buurtbewoner_1', tekst: 'Iedereen neemt iets mee. Zo eet niemand alleen.' },
+      { spreker: 'Buurman', portret: 'portret_prater_4', tekst: 'Zondag barbecueën we hier met de hele flat. Kom je ook?' },
+      { spreker: 'Buurman', portret: 'portret_prater_4', tekst: 'Iedereen neemt iets mee. Zo eet niemand alleen.' },
     ],
   ],
   // Wat iemand zegt na een knuffel (teksten van het Verhaal-spoor).
