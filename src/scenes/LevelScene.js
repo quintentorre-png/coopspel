@@ -193,8 +193,7 @@ export class LevelScene extends Phaser.Scene {
       }
     }
 
-    // Balkonhekjes: vóór je als je op dat balkon staat of erboven bent, anders achter je.
-    (this.hekjes || []).forEach((k) => k.beeld.setDepth(held.body.bottom <= k.vloerY + 2 ? 26 : -1.5));
+    this.zetHekjes(held);
 
     // Mensen kijken naar je (ook de coöperatieman).
     this.lvl.personen.forEach((p) => p.setFlipX(held.x < p.x));
@@ -483,5 +482,27 @@ export class LevelScene extends Phaser.Scene {
       return;
     }
     this.scene.restart();
+  }
+
+  // Balkonhekjes (Q): een hekje komt alleen vóór wie op dát balkon staat (held of vijand).
+  // Wie eronder of ervoor langs loopt (bijv. een makelaar op de stoep) komt er juist vóór, nooit erachter.
+  zetHekjes(held) {
+    const hekjes = this.hekjes || [];
+    if (!hekjes.length) return;
+    const figuren = [held, ...this.vijanden.lijst.filter((v) => v.active && v.visible && v.body)];
+    const overlapt = (a, k) => a.body.right > k.links && a.body.left < k.rechts && a.body.bottom > k.boven - 2 && a.body.top < k.onder;
+    const erop = (a, k) => a.body.bottom <= k.vloerY + 2;
+    const omhoog = new Set();
+    hekjes.forEach((k) => {
+      const hier = figuren.filter((a) => overlapt(a, k));
+      const voor = hier.some((a) => erop(a, k));
+      k.beeld.setDepth(voor ? 26 : -1.5);
+      // Iemand die niet op dit balkon staat maar er wel achter zou vallen: die tekenen we boven het hekje.
+      if (voor) hier.filter((a) => !erop(a, k)).forEach((a) => omhoog.add(a));
+    });
+    figuren.forEach((a) => {
+      if (omhoog.has(a)) { if (a.hekDiepte == null) { a.hekDiepte = a.depth; a.setDepth(27); } }
+      else if (a.hekDiepte != null) { a.setDepth(a.hekDiepte); a.hekDiepte = null; }
+    });
   }
 }

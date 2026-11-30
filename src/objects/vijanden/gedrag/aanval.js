@@ -30,8 +30,8 @@ export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSnell
 });
 
 // Gooit een bord als boemerang: vliegt weg en komt terug.
-// achtRichtingen (Q, makelaar): gooit in een van 8 richtingen, ongeveer naar de held maar niet precies.
-export const boemerang = ({ pauze = 2600, bereik = 200, afstand = 130, snelheid = 150, achtRichtingen = false, plaatje = null, reserveplaatje = null, schaal = 1, loslaten = 280 } = {}) => () => ({
+// achtRichtingen: gooit in een van 8 richtingen, ongeveer naar de held. mikken (Q, makelaar): recht op de held.
+export const boemerang = ({ pauze = 2600, bereik = 200, afstand = 130, snelheid = 150, achtRichtingen = false, mikken = false, plaatje = null, reserveplaatje = null, schaal = 1, loslaten = 280 } = {}) => () => ({
   start(v) { v.gooiWacht = 1000; },
   bijwerken(v, dt) {
     // Zolang zijn bord weg is heeft hij niets in zijn hand (Q): hij blijft staan in zijn gooihouding tot het terug is.
@@ -55,7 +55,10 @@ export const boemerang = ({ pauze = 2600, bereik = 200, afstand = 130, snelheid 
       if (sleutel && !v.scene.textures.exists(sleutel)) sleutel = reserveplaatje;
       const start = { x: v.x + v.richting * 8, y: v.body.top + 6 };
       let hoek = v.richting > 0 ? 0 : Math.PI;
-      if (achtRichtingen) {
+      if (mikken) {
+        // Mikt gewoon recht op de held (Q).
+        hoek = Math.atan2(v.held.body.center.y - start.y, v.held.x - start.x);
+      } else if (achtRichtingen) {
         const naar = Math.atan2(v.held.body.center.y - start.y, v.held.x - start.x);
         const stap = Math.PI / 4;
         hoek = (Math.round(naar / stap) + Phaser.Math.Between(-1, 1)) * stap;
