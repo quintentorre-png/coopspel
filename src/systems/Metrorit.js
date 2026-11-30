@@ -87,6 +87,8 @@ export const metroRit = (o = {}) => (scene, level) => {
     g.generateTexture('metro_tunnel_grijs', 128, HOOGTE);
     tunnel = scene.add.tileSprite(0, 0, BREEDTE, HOOGTE, 'metro_tunnel_grijs').setOrigin(0).setScrollFactor(0).setDepth(-95);
   }
+  // Boven het dak van de metro zie je de tunnel, niet de tegels van het dak (die houden je wel tegen).
+  scene.lvl.laag.forEachTile((t) => { if (t.y * T < plafond - 10) t.setAlpha(0); });
   // Daglicht aan het eind: Zuid ligt boven de grond.
   const dag = scene.add.rectangle(0, 0, BREEDTE, HOOGTE, 0xbfe0f0, 1).setOrigin(0).setScrollFactor(0).setDepth(-94).setAlpha(0);
 
