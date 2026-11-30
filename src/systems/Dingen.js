@@ -54,6 +54,13 @@ export const DINGEN = {
   gevel_cafe: { b: 128, h: 176, zak: 2, vlakken: [[9, 105, 48], [28, 50, 62], [79, 102, 62], [28, 50, 111], [79, 102, 111], [8, 116, 165]], hekjes: [[26, 52, 72, 63], [77, 104, 72, 63], [26, 52, 120, 112], [77, 104, 120, 112], [6, 118, 176, 166]] }, // luifel, vier balkons, dakterras
   gevel_gracht: { b: 112, h: 224, zak: 6, vlakken: [[9, 50, 35], [11, 44, 84], [9, 36, 177], [76, 104, 177], [46, 66, 216]], hekjes: [[8, 51, 50, 36]] }, // stoep (achter het hek), kroonlijst boven de deur, schouders en top van de gevel
   gevel_flat: { b: 176, h: 192, zak: 1, vlakken: [[1, 175, 40], [1, 175, 70], [1, 175, 100], [1, 175, 131], [1, 175, 162]], hekjes: [[0, 176, 48, 41], [0, 176, 78, 71], [0, 176, 108, 101], [0, 176, 140, 132], [0, 176, 177, 163]] }, // galerijen en dak, achter de borstweringen
+  // Oost deel 4: Watergraafsmeer en Betondorp bij nacht (Q 30-11).
+  betonhuis: { b: 176, h: 144, zak: 17, vlakken: [[44, 84, 54], [112, 150, 54], [5, 170, 100]] },   // Betondorp: luifels boven de deuren en het platte dak
+  betonhuis_b: { b: 176, h: 144, zak: 17, vlakken: [[92, 132, 54], [26, 64, 54], [6, 171, 100]] },
+  brink: { b: 192, h: 256, zak: 31, vlakken: [[2, 68, 84], [22, 50, 112], [50, 80, 116], [80, 124, 124], [156, 186, 118], [112, 156, 196], [114, 156, 228]] }, // De Brink: daken trapsgewijs omhoog, dan de klokkentoren
+  eik: { b: 176, h: 224, zak: 30, vlakken: [[18, 80, 88], [100, 160, 116], [24, 88, 150], [84, 122, 196]] },   // Park Frankendael: oude eik, op de takken staan
+  middenweg: { b: 144, h: 208, zak: 0, vlakken: [[12, 108, 54], [44, 100, 84], [44, 100, 140], [0, 143, 198]] }, // winkelpand: luifel, twee balkons, dak
+  frankendael: { b: 256, h: 160, zak: 6, vlakken: [] },                                                         // Huize Frankendael (achtergrond)
   pakhuis: { b: 128, h: 224, zak: 12, vlakken: [[45, 80, 45], [45, 80, 95], [45, 80, 142], [4, 124, 208]] }, // laaddeuren in het midden en het dak
   pakhuis_b: { b: 128, h: 224, zak: 12, vlakken: [[48, 83, 45], [48, 83, 95], [48, 83, 142], [4, 124, 208]] },
   // Oost deel 2: de Dapperbuurt. Panden met balkons (achter het hek), marktkramen, de visbus, de OBA, bomen.

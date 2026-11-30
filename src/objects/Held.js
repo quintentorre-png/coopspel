@@ -123,6 +123,18 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       return;
     }
 
+    // Vastgewikkeld door een wurgcontract (Oost deel 4): je kunt even niks. Snel springen drukken = eerder los.
+    if (this.gewikkeld > 0) {
+      this.gewikkeld -= ms;
+      if (b.net('spring') || b.net('sla')) this.gewikkeld -= 220;
+      this.buffer = 0;
+      this.pogo = false;
+      this.setVelocityX(0);
+      if (this.body.velocity.y < 0) this.setVelocityY(0);
+      this.naloop();
+      return;
+    }
+
     // Klimmen op een ladder of paal: omhoog of omlaag houden als je ervoor staat.
     const ladder = this.zoekLadder();
     if (!this.klimt && ladder && this.dashTijd <= 0 && !this.knuffelt && this.terugslag <= 0) {
@@ -299,6 +311,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   // Welke animatie hoort bij wat de held nu doet? (Alleen als er art is.)
   staat() {
     if (this.neerTijd > 0) return 'neer';
+    if (this.gewikkeld > 0) return 'geraakt';
     if (this.terugslag > 0 || this.valtNeer) return 'geraakt';
     if (this.omhoogHouden) return 'omhoog';
     if (this.klimt) return 'klimmen';
@@ -531,6 +544,15 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.omver(vanX, 120, -180);
     this.onkwetsbaar = HELD.ONKWETSBAAR_MS;
     return true;
+  }
+
+  // Wurgcontract: vastgewikkeld (geen terugslag; het hartje haalt het contract er zelf af).
+  wikkel(ms) {
+    if (this.klimt) this.stopKlimmen();
+    this.dashTijd = 0;
+    this.knuffelTijd = 0;
+    this.body.setAllowGravity(true);
+    this.gewikkeld = ms;
   }
 
   // Omvergeduwd (door een zakenman): je valt op de grond, maar het kost geen leven.

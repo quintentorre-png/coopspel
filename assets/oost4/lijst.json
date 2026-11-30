@@ -1,0 +1,305 @@
+{
+ "_uitleg": "Art van Oost deel 4: Watergraafsmeer en Betondorp bij nacht. erft: alles van oost3 (en verder oost2, oost1, nieuwwest). Bronnen en script: project-map art/oost4 (stijlgids/maak4.py).",
+ "erft": "oost3",
+ "lucht": "#1a1423",
+ "plaatjes": {
+  "tegels": "tegels/tegels_straat.png",
+  "tegels_platform": "tegels/tegels_platform.png",
+  "ding_betonhuis": "dingen/betonhuis.png",
+  "ding_betonhuis_b": "dingen/betonhuis_b.png",
+  "ding_brink": "dingen/brink.png",
+  "ding_eik": "dingen/eik.png",
+  "ding_frankendael": "dingen/frankendael.png",
+  "ding_middenweg": "dingen/middenweg.png",
+  "ding_zuil_buurthuis": "dingen/zuil_buurthuis.png",
+  "ding_zuil_stadsdorp": "dingen/zuil_stadsdorp.png",
+  "portret_oost4_buurvrouw": "portretten/portret_oost4_buurvrouw.png",
+  "portret_oost4_buurtwerker": "portretten/portret_oost4_buurtwerker.png"
+ },
+ "stroken": {
+  "water": {
+   "bestand": "tegels/water.png",
+   "b": 16,
+   "h": 32
+  },
+  "sporenwolk": {
+   "bestand": "vijanden/sporenwolk.png",
+   "b": 32,
+   "h": 32
+  },
+  "oost4_buurvrouw": {
+   "bestand": "personen/oost4_buurvrouw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost4_buurtwerker": {
+   "bestand": "personen/oost4_buurtwerker.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Schimmelwoning": {
+   "bestand": "vijanden/vijand_Schimmelwoning.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.85
+  },
+  "vijand_Schimmelwoning_ko": {
+   "bestand": "vijanden/vijand_Schimmelwoning_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.85
+  },
+  "vijand_Wurgcontract": {
+   "bestand": "vijanden/vijand_Wurgcontract.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Wurgcontract_ko": {
+   "bestand": "vijanden/vijand_Wurgcontract_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Systeemverdediger1": {
+   "bestand": "vijanden/vijand_Systeemverdediger1.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Systeemverdediger1_ko": {
+   "bestand": "vijanden/vijand_Systeemverdediger1_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Systeemverdediger2": {
+   "bestand": "vijanden/vijand_Systeemverdediger2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Systeemverdediger2_ko": {
+   "bestand": "vijanden/vijand_Systeemverdediger2_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Systeemverdediger3": {
+   "bestand": "vijanden/vijand_Systeemverdediger3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Systeemverdediger3_ko": {
+   "bestand": "vijanden/vijand_Systeemverdediger3_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "sporenwolk_stil": {
+   "strook": "sporenwolk",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "oost4_buurvrouw_stil": {
+   "strook": "oost4_buurvrouw",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "oost4_buurtwerker_stil": {
+   "strook": "oost4_buurtwerker",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Schimmelwoning_lopen": {
+   "strook": "vijand_Schimmelwoning",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Schimmelwoning_stil": {
+   "strook": "vijand_Schimmelwoning",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Schimmelwoning_ko": {
+   "strook": "vijand_Schimmelwoning_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Wurgcontract_lopen": {
+   "strook": "vijand_Wurgcontract",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Wurgcontract_stil": {
+   "strook": "vijand_Wurgcontract",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Wurgcontract_ko": {
+   "strook": "vijand_Wurgcontract_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Systeemverdediger1_lopen": {
+   "strook": "vijand_Systeemverdediger1",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger1_stil": {
+   "strook": "vijand_Systeemverdediger1",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger1_ko": {
+   "strook": "vijand_Systeemverdediger1_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Systeemverdediger2_lopen": {
+   "strook": "vijand_Systeemverdediger2",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger2_stil": {
+   "strook": "vijand_Systeemverdediger2",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger2_ko": {
+   "strook": "vijand_Systeemverdediger2_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Systeemverdediger3_lopen": {
+   "strook": "vijand_Systeemverdediger3",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger3_stil": {
+   "strook": "vijand_Systeemverdediger3",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger3_ko": {
+   "strook": "vijand_Systeemverdediger3_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": false
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ],
+ "raakvlakken": {
+  "vijand_Schimmelwoning": {
+   "onder": 1
+  },
+  "vijand_Wurgcontract": {
+   "onder": 20
+  },
+  "vijand_Systeemverdediger1": {
+   "onder": 0
+  },
+  "vijand_Systeemverdediger2": {
+   "onder": 0
+  },
+  "vijand_Systeemverdediger3": {
+   "onder": 0
+  }
+ }
+}
