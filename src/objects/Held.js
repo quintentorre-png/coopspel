@@ -68,6 +68,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   get slaat() { return this.slagTijd > 0; }
   get knuffelt() { return this.knuffelTijd > 0; }
   get zwaard() { return !!this.vaardig.zwaard; }
+  // Schildstoot (kracht van wooncoöperaties): tijdens de dash onkwetsbaar (zie systems/Schildstoot.js).
+  get schildt() { return !!this.vaardig.schildstoot && this.dashTijd > 0; }
   get raakH() { return this.bukt || this.glijdt ? HELD.RAAK_BUK : HELD.RAAK_H; }
   get glijdt() { return this.slideTijd > 0; }
 
@@ -604,7 +606,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   }
 
   raak(vanX) {
-    if (this.onkwetsbaar > 0) return false;
+    if (this.onkwetsbaar > 0 || this.schildt) return false;
     this.levens -= 1;
     this.omver(vanX, 120, -180);
     this.onkwetsbaar = HELD.ONKWETSBAAR_MS;
@@ -622,7 +624,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   // Omvergeduwd (door een zakenman): je valt op de grond, maar het kost geen leven.
   duwOm(vanX, kracht = 170) {
-    if (this.onkwetsbaar > 0 || this.neerTijd > 0) return false;
+    if (this.onkwetsbaar > 0 || this.neerTijd > 0 || this.schildt) return false;
     this.omver(vanX, kracht, -150);
     this.onkwetsbaar = 600;
     return true;

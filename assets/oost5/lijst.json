@@ -1,0 +1,86 @@
+{
+ "_uitleg": "Art van Oost deel 5: De Nieuwe Meent van binnen. erft: alles van oost4 (en verder). Bronnen en script: project-map art/oost5 (stijlgids/maak5.py).",
+ "erft": "oost4",
+ "lucht": "#1a1423",
+ "plaatjes": {
+  "tegels": "tegels/tegels_straat.png",
+  "tegels_platform": "tegels/tegels_platform.png",
+  "tegels_school": "tegels/tegels_school.png",
+  "tegels_park": "tegels/tegels_park.png",
+  "ding_fietsen": "dingen/fietsen.png",
+  "ding_kas": "dingen/kas.png",
+  "ding_keuken": "dingen/keuken.png",
+  "ding_pergola": "dingen/pergola.png",
+  "ding_trap": "dingen/trap.png",
+  "portret_oost5_bewoonster": "portretten/portret_oost5_bewoonster.png",
+  "portret_oost5_bewoner": "portretten/portret_oost5_bewoner.png",
+  "baas_hand_grijp": "vijanden/baas_hand_grijp.png",
+  "baas_hand_knip": "vijanden/baas_hand_knip.png",
+  "baas_hand_links_bron": "vijanden/baas_hand_links_bron.png",
+  "baas_hand_plat": "vijanden/baas_hand_plat.png",
+  "baas_hand_rechts_bron": "vijanden/baas_hand_rechts_bron.png",
+  "baas_hand_verdoofd": "vijanden/baas_hand_verdoofd.png",
+  "baas_hand_vuist": "vijanden/baas_hand_vuist.png",
+  "baas_hand_wijs": "vijanden/baas_hand_wijs.png",
+  "baas_hoed_bron": "vijanden/baas_hoed_bron.png",
+  "baas_hoed_geraakt": "vijanden/baas_hoed_geraakt.png",
+  "baas_hoed_verslagen": "vijanden/baas_hoed_verslagen.png",
+  "baas_munt": "vijanden/baas_munt.png",
+  "baas_stoel": "vijanden/baas_stoel.png"
+ },
+ "stroken": {
+  "oost5_bewoonster": {
+   "bestand": "personen/oost5_bewoonster.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost5_bewoner": {
+   "bestand": "personen/oost5_bewoner.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "oost5_bewoonster_stil": {
+   "strook": "oost5_bewoonster",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "oost5_bewoner_stil": {
+   "strook": "oost5_bewoner",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": -32
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 624
+  }
+ ]
+}
