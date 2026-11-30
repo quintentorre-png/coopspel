@@ -606,6 +606,36 @@
       "b": 96,
       "h": 64,
       "schaal": 0.9
+    },
+    "held_verlies": {
+      "bestand": "held/held_verlies.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "held_opstaan": {
+      "bestand": "held/held_opstaan.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "helper_1": {
+      "bestand": "personen/helper_1.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "helper_2": {
+      "bestand": "personen/helper_2.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "helper_3": {
+      "bestand": "personen/helper_3.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
     }
   },
   "anims": {
@@ -1624,6 +1654,60 @@
         4
       ],
       "fps": 14,
+      "herhaal": false
+    },
+    "helper_1_hand": {
+      "strook": "helper_1",
+      "frames": [
+        0,
+        3
+      ],
+      "fps": 6,
+      "herhaal": false
+    },
+    "helper_2_hand": {
+      "strook": "helper_2",
+      "frames": [
+        0,
+        3
+      ],
+      "fps": 6,
+      "herhaal": false
+    },
+    "helper_3_hand": {
+      "strook": "helper_3",
+      "frames": [
+        0,
+        3
+      ],
+      "fps": 6,
+      "herhaal": false
+    },
+    "held_verlies": {
+      "strook": "held_verlies",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 9,
+      "herhaal": false
+    },
+    "held_verlies_lus": {
+      "strook": "held_verlies",
+      "frames": [
+        6,
+        7
+      ],
+      "fps": 3,
+      "herhaal": true
+    },
+    "held_opstaan": {
+      "strook": "held_opstaan",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 7,
       "herhaal": false
     }
   },
