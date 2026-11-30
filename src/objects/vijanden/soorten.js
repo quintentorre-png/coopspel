@@ -7,6 +7,7 @@ import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
+import { supporterStroom, voetbalStroom } from './gedrag/zuidoost.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -54,6 +55,13 @@ const LIJST = [
     zwaartekracht: false, botst: false, hoogte: 58, gedrag: [golven()] },
 
   // Energie, Zuidoost
+  // Zuidoost deel 1, Bijlmer ArenA (Q 30-11): na de Ajaxwedstrijd. Supporters lopen tegen je in naar de metro
+  // (duwen je opzij, geen schade; een knuffel mag), en overal stuiteren voetballen (spring erover of sla ze weg).
+  { naam: 'Supporter', level: 'Zuidoost', b: 18, h: 40, kleur: 0xd64045, levens: 1, schade: 0, knuffel: 'blij', pogoBaar: false,
+    art: ['vijand_Supporter1', 'vijand_Supporter2', 'vijand_Supporter3', 'vijand_Supporter4', 'vijand_Supporter5'],
+    gedrag: [supporterStroom()] },
+  { naam: 'Voetbal', level: 'Zuidoost', b: 11, h: 11, kleur: 0xffffff, vorm: 'rond', levens: 1, knuffel: false, pogoBaar: false,
+    gedrag: [voetbalStroom()] },
   { naam: 'Olievat', level: 'Zuidoost', b: 21, h: 21, kleur: 0x707070, vorm: 'rond', levens: 3,
     gedrag: [rollen()] },
   { naam: 'Roetwolk', level: 'Zuidoost', b: 29, h: 21, kleur: 0x505050, vorm: 'rond', levens: 1,

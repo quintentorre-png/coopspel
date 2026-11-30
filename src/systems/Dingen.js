@@ -111,7 +111,8 @@ export function bouwDingen(scene, level, vloerY) {
     vlak.body.checkCollision.right = false;
   };
   (level.dingen || []).forEach((d) => {
-    const soort = DINGEN[d.soort];
+    // Een level mag eigen soorten meenemen (level.eigenDingen), dan blijft deze lijst kort.
+    const soort = (level.eigenDingen && level.eigenDingen[d.soort]) || DINGEN[d.soort];
     if (!soort) return;
     const midden = d.x * TEGEL + TEGEL / 2;
     const onder = (d.y !== undefined ? d.y * TEGEL : vloerY) + (soort.zak || 0);
