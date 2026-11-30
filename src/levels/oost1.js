@@ -11,6 +11,7 @@
 // Vijanden (Q 30-11): ratten in de metro, daarna makelaars, snoeken en parkieten.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt, D deur (twee aan twee).
+import { statusQuoScene } from '../systems/StatusQuoScene.js';
 
 export const oost1 = {
   naam: 'Oost 1: Weesperplein en de Plantage',
@@ -21,6 +22,17 @@ export const oost1 = {
   volgende: 'oost2',   // ...en daar begint deel 2 (de Dapperbuurt)
   klaarTekst: 'Weesperplein en de Plantage gehaald!',
   randjes: true,       // dun donker randje op alles waar je kunt staan (Q, ronde 3)
+  // Status Quo verschijnt hier voor het eerst (Q 30-11): hij stempelt de aanvraag van de buurt af.
+  systemen: [statusQuoScene({
+    x: 78, vloer: 34, doet: 'stempel',
+    slachtoffers: [{ x: 65, tekst: 'Hé! Daar wachten we al acht jaar op!' }, { x: 92, tekst: 'Niet weer...' }],
+    regels: [
+      { tekst: 'Een aanvraag voor een wooncoöperatie. Van de buurt zelf. Hoe schattig.' },
+      { tekst: 'AFGEWEZEN. Wonen is een product, en producten hebben een prijs.' },
+      { tekst: 'Ik ben Status Quo. Alles blijft zoals het is. Dat is altijd zo geweest.' },
+      { tekst: 'Jij bent die held met het zwaard? Ga je gang. Het maakt toch niets uit.' },
+    ],
+  })],
   kamers: [
     { naam: 'metro', vanX: 0, totX: 39, top: 10 },
     { naam: 'straat', vanX: 40, totX: 264 },
