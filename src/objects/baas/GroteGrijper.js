@@ -1,0 +1,546 @@
+// Eindbaas van de voedselwereld Noord (deel 5, Het Groene Veld): De Grote Grijper.
+// Een reuzengrijper uit een grijpautomaat, van een grote keten. Hij grijpt de oogst van de buurt weg.
+// Hij hangt aan een staalkabel boven het veld (de kraan zelf zit hoog boven het scherm).
+//
+// Regels (12 treffers, 4 per fase):
+// - Fase 1, Grijpen: hij volgt je boven het veld, trilt en knippert (waarschuwing), en klapt omlaag.
+//   Raak je zijn vingers, dan doet dat pijn. Mist hij, dan zit hij even vast in de grond: sla zijn kop (of stuiter erop).
+// - Fase 2, Hoog en droog: hij hangt hoog en gooit groentekisten (een schaduw laat zien waar). Klim op de stapels kisten
+//   en raak zijn kabel (bliksem, of je zwaard): dan valt hij neer en kun je zijn kop slaan (twee keer per val).
+// - Fase 3, Slingeren: hij balt zijn vingers en slingert als een sloopkogel over het veld (spring over hem heen,
+//   of wacht op een stapel). Zijn kassa-hart zit op de kabel erboven: spring op zijn kop, rijd mee en sla het hart.
+//   Ook de schildstoot telt.
+// - Verslagen: hij valt open en de oogst rolt eruit. De buren komen kijken. De Voedselpionier bedankt je en
+//   geeft je de Rankenhaak (systems/Rankenhaak.js). Daarna op naar de eindwereld.
+import { geefHaak } from '../../systems/Rankenhaak.js';
+
+const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
+const Rect = Phaser.Geom.Rectangle;
+
+const SCHAAL = 0.75;          // het plaatje is 128x128: zo is hij 96 groot
+const PER_FASE = 4;
+const WAARSCHUW = [800, 650, 500];
+const KRETEN = {
+  intro: 'Wat een mooie oogst! Die neem ik mee. Voor de schappen. Voor de winst!',
+  fase2: 'Je krijgt me niet te pakken! Ik hang hier boven alles.',
+  fase3: 'Genoeg! Dan sloop ik het hele veld!',
+  geraakt: ['Au! Mijn marge!', 'Kraak!', 'Dat staat niet in het contract!', 'Hé! Afblijven!'],
+  grijp: ['GRIJP!', 'Hebbes!', 'Alles is van mij!'],
+  gooi: ['Vang!', 'Aanbieding!', 'Op is op!'],
+  verslagen: 'Mijn... oogst... mijn... winst...',
+};
+
+export class GroteGrijper {
+  constructor(scene, arena) {
+    this.s = scene;
+    const T = 16;
+    this.a = arena;
+    this.vloer = arena.vloer * T;
+    this.links = arena.van * T;
+    this.rechts = arena.tot * T;
+    this.midden = (this.links + this.rechts) / 2;
+    this.boven = this.vloer - 200;          // bovenkant van het scherm in de arena (de kabel komt daarvandaan)
+    this.gestart = false;
+    this.over = false;
+    this.fase = 0;
+    this.treffers = 0;
+    this.tijd = 0;
+    this.token = 0;
+    // De grijper: kx = midden, ky = bovenkant (waar de kabel vastzit).
+    this.kx = this.midden; this.ky = this.vloer - 190;
+    this.staat = 'weg';
+    this.raakbaar = false;
+    this.gevaar = false;
+    this.onkw = 0;
+    this.kisten = [];
+    this.bewoners = [];
+    this.kabelHeel = true;
+    this.lijf = scene.add.image(this.kx, this.ky, this.bestaat('baas_grijper') ? 'baas_grijper' : '__WHITE')
+      .setOrigin(0.5, 0).setScale(SCHAAL).setDepth(8).setVisible(false);
+    this.kabel = scene.add.graphics().setDepth(7);
+    this.hart = scene.add.image(0, 0, this.bestaat('baas_grijper_hart') ? 'baas_grijper_hart' : '__WHITE').setDepth(9).setVisible(false);
+    // Plank op zijn kop (fase 3): daar kun je op meerijden.
+    this.plank = scene.add.rectangle(this.kx, this.ky, 52, 6, 0xffffff, 0);
+    scene.physics.add.existing(this.plank);
+    this.plank.body.setAllowGravity(false).setImmovable(true);
+    this.plank.body.enable = false;
+    scene.physics.add.collider(scene.held, this.plank, null,
+      (h, p) => h.body.velocity.y >= p.body.velocity.y - 1 && h.body.bottom <= p.body.top + 10);
+  }
+
+  // ---------- Hulpjes
+  get held() { return this.s.held; }
+  bestaat(sleutel) { return this.s.textures.exists(sleutel); }
+  get w() { return WAARSCHUW[this.fase]; }
+
+  later(ms, fn) {
+    const tok = this.token;
+    this.s.time.delayedCall(ms, () => { if (!this.over && tok === this.token) fn(); });
+  }
+
+  // Het kop-deel (de naaf met het gezicht) en de vingers.
+  get kopVlak() { return new Rect(this.kx - 30, this.ky + 6, 60, 40); }
+  get vingerVlak() { return new Rect(this.kx - 34, this.ky + 46, 68, 46); }
+  get kabelVlak() { return new Rect(this.kx - 7, this.boven - 20, 14, Math.max(0, this.ky - this.boven + 20)); }
+  get hartVlak() { return this.hart.visible ? new Rect(this.hart.x - 16, this.hart.y - 14, 32, 28) : null; }
+
+  praat(wie, tekst, ms = 2200) {
+    if (!wie || !wie.visible) return;
+    if (wie.ballon) wie.ballon.destroy();
+    const t = this.s.add.text(wie.x, 0, tekst, {
+      fontFamily: 'monospace', fontSize: '8px', color: '#111111', backgroundColor: '#ffffff',
+      padding: { x: 3, y: 2 }, wordWrap: { width: 150 }, align: 'center',
+    }).setOrigin(0.5, 1).setDepth(41);
+    wie.ballon = t;
+    const volg = () => {
+      if (!t.active) return;
+      const zicht = this.s.cameras.main.worldView;
+      const boven = wie === this.lijf ? this.ky + 8 : wie.y - wie.displayHeight;
+      t.x = Phaser.Math.Clamp(wie.x, zicht.x + t.width / 2 + 2, zicht.right - t.width / 2 - 2);
+      t.y = Phaser.Math.Clamp(boven - 4, zicht.y + t.height + 2, zicht.bottom - 30);
+    };
+    volg();
+    this.s.events.on('update', volg);
+    this.s.time.delayedCall(ms, () => { this.s.events.off('update', volg); t.destroy(); });
+  }
+
+  // Een buurvrouw aan de kant roept een tip (Q: een bewoner waarschuwt, geen uitlegtekst).
+  tip(tekst, wie = 0) {
+    const b = this.bewoners[wie % Math.max(1, this.bewoners.length)];
+    if (b) this.praat(b, tekst, 3000);
+  }
+
+  groente(x, y, n = 8) {
+    const kl = [0x77b35a, 0xd64045, 0xf2c230, 0xe0752e, 0x5fa04a, 0xb05cc8];
+    for (let i = 0; i < n; i++) {
+      const d = this.s.add.circle(x, y, 2 + Math.random() * 2, Phaser.Utils.Array.GetRandom(kl)).setDepth(9);
+      d.setStrokeStyle(1, 0x1a1423);
+      const vx = (Math.random() - 0.5) * 140;
+      this.s.tweens.add({ targets: d, x: x + vx, duration: 700, ease: 'Sine.out' });
+      this.s.tweens.add({ targets: d, y: this.vloer - 2, duration: 700, ease: 'Bounce.out', onComplete: () => {
+        this.s.tweens.add({ targets: d, alpha: 0, delay: 1500, duration: 400, onComplete: () => d.destroy() });
+      } });
+    }
+  }
+
+  stof(x, y, n = 8) {
+    for (let i = 0; i < n; i++) {
+      const d = this.s.add.circle(x + (Math.random() - 0.5) * 50, y, 2 + Math.random() * 3, 0xc8b48a, 0.9).setDepth(9);
+      this.s.tweens.add({ targets: d, y: y - 10 - Math.random() * 14, alpha: 0, scale: 1.8, duration: 500, onComplete: () => d.destroy() });
+    }
+  }
+
+  // ---------- Begin van het gevecht
+  start() {
+    this.gestart = true;
+    const s = this.s; const a = this.a;
+    s.vijanden.allesWeg();
+    s.cameras.main.setBounds(a.van * 16, this.vloer + 32 - 224, 400, 224);
+    s.cameras.main.shake(300, 0.006);
+    // Links schuift een muur van kisten dicht (zichtbaar, geen onzichtbare muur). Rechts staat er al een.
+    this.muur(a.van * 16 + 8, true);
+    this.muur(a.tot * 16 - 8, false);
+    this.maakBewoners();
+    // Hij zakt aan zijn kabel het beeld in.
+    this.lijf.setVisible(true);
+    this.kx = this.midden; this.ky = this.boven - 110;
+    s.tweens.add({ targets: this, ky: this.vloer - 190, duration: 1200, ease: 'Back.out' });
+    this.later(900, () => this.praat(this.lijf, KRETEN.intro, 3000));
+    this.maakBalk();
+    this.later(3400, () => this.tip('Kijk uit! Als hij trilt, klapt hij omlaag. Mist hij, sla dan op zijn kop!'));
+    this.later(3600, () => this.volg());
+  }
+
+  muur(x, schuift) {
+    const s = this.s; const h = 240;
+    const sleutel = this.bestaat('ding_kistmuur') ? 'ding_kistmuur' : '__WHITE';
+    const beeld = s.add.image(x, schuift ? this.vloer - h : this.vloer, sleutel).setOrigin(0.5, 1).setDepth(3);
+    if (sleutel === '__WHITE') beeld.setDisplaySize(16, h).setTint(0x8c5a32);
+    const blok = s.add.rectangle(x, this.vloer, 16, h, 0, 0).setOrigin(0.5, 1);
+    s.physics.add.existing(blok, true);
+    s.physics.add.collider(s.held, blok);
+    if (schuift) s.tweens.add({ targets: beeld, y: this.vloer, duration: 500, ease: 'Bounce.out' });
+  }
+
+  maakBewoners() {
+    const wie = ['nd_oogst', 'nd_tuindorp'].filter((k) => this.bestaat(k));
+    wie.forEach((sleutel, i) => {
+      const x = this.links + 26 + i * 16;
+      const b = this.s.add.sprite(x, this.vloer + 40, sleutel).setOrigin(0.5, 1).setScale(0.9).setDepth(2);
+      if (this.s.anims.exists(`${sleutel}_stil`)) b.play(`${sleutel}_stil`);
+      b.setFlipX(true);
+      this.s.tweens.add({ targets: b, y: this.vloer, duration: 450, delay: 300 + i * 250, ease: 'Back.out' });
+      this.bewoners.push(b);
+    });
+  }
+
+  maakBalk() {
+    const s = this.s;
+    this.balkNaam = s.add.text(200, 200, 'DE GROTE GRIJPER', {
+      fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 2,
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(45);
+    this.balk = s.add.graphics().setScrollFactor(0).setDepth(45);
+    this.tekenBalk();
+  }
+
+  tekenBalk() {
+    if (!this.balk) return;
+    const g = this.balk; g.clear();
+    const n = PER_FASE * 3;
+    const over = n - (this.fase * PER_FASE + this.treffers);
+    const x0 = 200 - n * 9 / 2;
+    for (let i = 0; i < n; i++) {
+      g.fillStyle(0x1a1423, 1).fillRect(x0 + i * 9, 211, 8, 6);
+      if (i < over) g.fillStyle(i < PER_FASE ? 0xd2122e : (i < PER_FASE * 2 ? 0xf2c230 : 0x3f8a2e), 1).fillRect(x0 + i * 9 + 1, 212, 6, 4);
+    }
+  }
+
+  // ---------- Fase 1: volgen, waarschuwen, omlaag klappen
+  volg() {
+    if (this.over) return;
+    this.staat = 'volg'; this.raakbaar = false; this.gevaar = false;
+    this.zetBeeld('open');
+    this.later(1400 / (1 + this.fase * 0.2), () => this.mik());
+  }
+
+  mik() {
+    this.staat = 'mik';
+    this.lijf.setTint(0xffe066);
+    this.later(this.w, () => {
+      this.lijf.clearTint();
+      this.staat = 'zak'; this.gevaar = true;
+      this.praat(this.lijf, Phaser.Utils.Array.GetRandom(KRETEN.grijp), 900);
+    });
+  }
+
+  klapNeer() {
+    this.staat = 'vast'; this.gevaar = false; this.raakbaar = true;
+    this.ky = this.vloer - 96 * 0.98;
+    this.zetBeeld('dicht');
+    this.s.cameras.main.shake(160, 0.008);
+    this.stof(this.kx, this.vloer - 4, 10);
+    this.later(1900, () => this.omhoog(() => this.volg()));
+  }
+
+  omhoog(daarna, tot = this.vloer - 190) {
+    this.staat = 'omhoog'; this.raakbaar = false; this.gevaar = false;
+    this.zetBeeld('open');
+    this.s.tweens.add({ targets: this, ky: tot, duration: 700, ease: 'Sine.inOut', onComplete: () => { if (!this.over && daarna) daarna(); } });
+  }
+
+  // ---------- Fase 2: hoog hangen en kisten gooien; de kabel is zijn zwakke plek
+  fase2Lus() {
+    if (this.over) return;
+    this.staat = 'hoog'; this.raakbaar = false; this.gevaar = false;
+    this.zetBeeld('open');
+    this.later(1700, () => { this.gooiKist(); this.fase2Lus(); });
+  }
+
+  gooiKist() {
+    if (this.staat !== 'hoog') return;
+    const s = this.s; const doelX = Phaser.Math.Clamp(this.held.x, this.links + 30, this.rechts - 30);
+    this.praat(this.lijf, Phaser.Utils.Array.GetRandom(KRETEN.gooi), 800);
+    const schaduw = s.add.ellipse(doelX, this.vloer - 1, 8, 3, 0x1a1423, 0.5).setDepth(3);
+    s.tweens.add({ targets: schaduw, scaleX: 2.4, scaleY: 1.6, duration: this.w });
+    const sleutel = this.bestaat('ding_kist') ? 'ding_kist' : '__WHITE';
+    const kist = s.add.image(this.kx, this.ky + 70, sleutel).setDepth(9);
+    if (sleutel === '__WHITE') kist.setDisplaySize(16, 16).setTint(0x8c5a32);
+    s.tweens.add({ targets: kist, x: doelX, y: this.boven - 10, duration: 350, ease: 'Sine.out', onComplete: () => {
+      s.time.delayedCall(this.w - 350, () => {
+        if (this.over) { kist.destroy(); schaduw.destroy(); return; }
+        this.kisten.push({ beeld: kist, vy: 0, schaduw });
+      });
+    } });
+  }
+
+  knapKabel() {
+    if (!this.kabelHeel || this.staat !== 'hoog') return;
+    this.kabelHeel = false; this.token += 1;
+    this.staat = 'valt'; this.gevaar = false;
+    this.s.cameras.main.shake(120, 0.006);
+    this.praat(this.lijf, 'Mijn kabel!', 900);
+    this.zetBeeld('dicht');
+    this.s.tweens.add({ targets: this, ky: this.vloer - 96 * 0.98, duration: 420, ease: 'Quad.in', onComplete: () => {
+      if (this.over) return;
+      this.staat = 'vast'; this.raakbaar = true; this.valTreffers = 0;
+      this.stof(this.kx, this.vloer - 4, 12);
+      this.s.cameras.main.shake(200, 0.01);
+      this.later(2400, () => this.herstel());
+    } });
+  }
+
+  herstel() {
+    this.kabelHeel = true; this.raakbaar = false;
+    this.omhoog(() => this.fase2Lus(), this.vloer - 150);
+  }
+
+  // ---------- Fase 3: slingeren als een sloopkogel
+  slinger() {
+    if (this.over) return;
+    this.staat = 'slinger'; this.gevaar = true; this.raakbaar = false;
+    this.zetBeeld('dicht');
+    this.draai = { as: { x: this.midden, y: this.boven - 40 }, L: 186, th: 0, w: 0, max: 0.75 };
+    this.plank.body.enable = true;
+    this.hart.setVisible(true);
+    this.slingerTijd = 0;
+  }
+
+  // ---------- Elke frame
+  bijwerken(dt) {
+    const held = this.held;
+    if (!this.gestart) {
+      if (held.x > this.a.start * 16 && held.body.bottom <= this.vloer + 2) this.start();
+      return;
+    }
+    if (this.over) { this.tekenKabel(); return; }
+    const ms = dt * 1000; this.tijd += dt;
+    this.onkw = Math.max(0, this.onkw - ms);
+    const k = 1 + this.fase * 0.25;
+
+    if (this.staat === 'volg') {
+      const doel = Phaser.Math.Clamp(held.x, this.links + 40, this.rechts - 40);
+      this.kx += Phaser.Math.Clamp(doel - this.kx, -110 * k * dt, 110 * k * dt);
+      this.ky = this.vloer - 190 + Math.sin(this.tijd * 3) * 3;
+    } else if (this.staat === 'mik') {
+      this.lijf.x = this.kx + Math.sin(this.tijd * 60) * 2;
+    } else if (this.staat === 'zak') {
+      this.ky += 430 * dt;
+      if (this.ky + 96 >= this.vloer) this.klapNeer();
+    } else if (this.staat === 'hoog') {
+      const doel = Phaser.Math.Clamp(held.x, this.links + 70, this.rechts - 70);
+      this.kx += Phaser.Math.Clamp(doel - this.kx, -40 * dt, 40 * dt);
+      this.ky = this.vloer - 150 + Math.sin(this.tijd * 2) * 4;
+    } else if (this.staat === 'slinger') {
+      const d = this.draai;
+      this.slingerTijd += dt;
+      // Een aangedreven slinger: hij geeft zelf steeds een zetje, tot zijn grootste uitslag.
+      const g = 480;   // een rustige slinger: je moet kunnen meerijden
+      d.w += (-(g / d.L) * Math.sin(d.th)) * dt;
+      const doelMax = d.max * Math.min(1, 0.4 + this.slingerTijd * 0.25);
+      if (Math.abs(d.th) < 0.05 && Math.abs(d.w) < Math.sqrt(2 * g / d.L * (1 - Math.cos(doelMax)))) d.w += Math.sign(d.w || 1) * 0.8 * dt * 10;
+      d.th += d.w * dt;
+      if (Math.abs(d.th) > d.max) { d.th = Math.sign(d.th) * d.max; d.w = 0; }
+      this.kx = d.as.x + Math.sin(d.th) * d.L;
+      this.ky = d.as.y + Math.cos(d.th) * d.L - 48;
+    }
+
+    // De plank op zijn kop: meerijden in fase 3.
+    // De plank op zijn kop (fase 3): sta je erop, dan schuif je mee (zelf, want de held zet zijn eigen vaart).
+    if (this.plank.body.enable) {
+      const px = this.kx; const py = this.ky + 10;
+      const pb = this.plank.body; const hb = held.body;
+      const staatErop = hb.velocity.y >= -1 && Math.abs(hb.bottom - pb.top) < 5 && hb.right > pb.left && hb.left < pb.right;
+      const dx = px - this.plank.x; const dy = py - this.plank.y;
+      this.plank.setPosition(px, py); pb.reset(px, py);
+      if (staatErop && Math.abs(dx) < 40 && Math.abs(dy) < 40) held.setPosition(held.x + dx, held.y + dy);
+    }
+    if (this.hart.visible) {
+      const th = this.draai ? this.draai.th : 0;   // het hart zit op de kabel, een stukje boven zijn kop
+      this.hart.setPosition(this.kx - Math.sin(th) * 48, this.ky + 6 - Math.cos(th) * 48);
+      this.hart.setScale(1 + Math.sin(this.tijd * 8) * 0.08);
+    }
+
+    // Vallende kisten
+    this.kisten = this.kisten.filter((c) => {
+      c.vy += 900 * dt; c.beeld.y += c.vy * dt; c.beeld.angle += 120 * dt;
+      const vak = new Rect(c.beeld.x - 7, c.beeld.y - 7, 14, 14);
+      if (raakt(vak, held.raakVak)) { if (held.raak(c.beeld.x)) this.s.hud.werkBij(); }
+      if (c.beeld.y >= this.vloer - 8) {
+        this.groente(c.beeld.x, this.vloer - 8, 4);
+        this.stof(c.beeld.x, this.vloer - 2, 4);
+        c.beeld.destroy(); c.schaduw.destroy();
+        return false;
+      }
+      return true;
+    });
+
+    if (this.staat !== 'mik') this.lijf.setPosition(this.kx, this.ky);
+    if (this.draai && this.staat === 'slinger') this.lijf.setAngle(-this.draai.th * 57.3 * 0.6); else this.lijf.setAngle(0);
+    this.tekenKabel();
+    this.aanraking();
+    if (location.search.includes('vlakken')) this.tekenVlakken();
+  }
+
+  zetBeeld(stand) {
+    const sleutel = { open: 'baas_grijper', dicht: 'baas_grijper_dicht', ko: 'baas_grijper_ko' }[stand];
+    if (this.bestaat(sleutel)) this.lijf.setTexture(sleutel);
+  }
+
+  tekenKabel() {
+    const g = this.kabel; g.clear();
+    if (!this.lijf.visible) return;
+    const van = this.draai && this.staat === 'slinger' ? this.draai.as : { x: this.kx, y: this.boven - 40 };
+    if (!this.kabelHeel) {
+      // Een geknapte kabel bungelt.
+      g.lineStyle(3, 0x1a1423).lineBetween(van.x, van.y, van.x + Math.sin(this.tijd * 4) * 6, this.boven + 30);
+      g.lineStyle(1, 0xc8c4cc).lineBetween(van.x, van.y, van.x + Math.sin(this.tijd * 4) * 6, this.boven + 30);
+      return;
+    }
+    g.lineStyle(4, 0x1a1423).lineBetween(van.x, van.y, this.kx, this.ky + 4);
+    g.lineStyle(2, 0xc8c4cc).lineBetween(van.x, van.y, this.kx, this.ky + 4);
+    if (this.fase === 1 && this.staat === 'hoog') {
+      // In fase 2 gloeit de kabel een beetje: daar moet je zijn.
+      g.lineStyle(1, 0xfff4b0, 0.5 + Math.sin(this.tijd * 8) * 0.4).lineBetween(this.kx + 3, this.boven - 20, this.kx + 3, this.ky);
+    }
+  }
+
+  tekenVlakken() {
+    if (!this.debug) this.debug = this.s.add.graphics().setDepth(60);
+    const g = this.debug; g.clear();
+    const r = (v, kl) => v && g.lineStyle(1, kl, 1).strokeRect(v.x, v.y, v.width, v.height);
+    r(this.kopVlak, this.raakbaar ? 0x00ff00 : 0xffff00);
+    r(this.vingerVlak, this.gevaar ? 0xff0000 : 0x888888);
+    if (this.fase === 1) r(this.kabelVlak, 0x00ffff);
+    r(this.hartVlak, 0xff00ff);
+  }
+
+  // ---------- Raken en geraakt worden
+  raakSlag(vlak) {
+    if (!this.gestart || this.over) return;
+    if (this.fase === 1 && this.staat === 'hoog' && raakt(vlak, this.kabelVlak)) { this.knapKabel(); return; }
+    if (this.fase === 2) { const h = this.hartVlak; if (h && raakt(vlak, h)) this.raakHart(); return; }
+    if (raakt(vlak, this.kopVlak)) this.raakKop();
+  }
+
+  // Het bliksemschot: in fase 2 knapt het de kabel. Verder telt het als een klap.
+  raakBliksem(vlak) {
+    if (!this.gestart || this.over) return false;
+    if (this.fase === 1 && this.staat === 'hoog' && raakt(vlak, this.kabelVlak)) { this.knapKabel(); return true; }
+    if (this.fase === 2) { const h = this.hartVlak; if (h && raakt(vlak, h)) { this.raakHart(); return true; } return false; }
+    if (raakt(vlak, this.kopVlak) && this.raakbaar) { this.raakKop(); return true; }
+    return false;
+  }
+
+  aanraking() {
+    const held = this.held;
+    const pijn = (x) => { if (held.raak(x)) this.s.hud.werkBij(); };
+    if (held.pogo && held.body.velocity.y > -20 && this.raakbaar && raakt(held.pogoVlak, this.kopVlak) && held.body.bottom < this.kopVlak.centerY) {
+      this.raakKop(); held.stuiter(); return;
+    }
+    if (this.gevaar && raakt(this.vingerVlak, held.raakVak)) pijn(this.kx);
+  }
+
+  raakKop() {
+    if (!this.raakbaar || this.onkw > 0) return;
+    this.onkw = 450;
+    if (this.fase === 1) {
+      this.valTreffers = (this.valTreffers || 0) + 1;
+      if (this.valTreffers >= 2) this.raakbaar = false;
+    } else {
+      this.raakbaar = false;
+    }
+    this.treffer();
+    if (this.over || this.fase !== this.faseBijTreffer) return;
+    if (this.fase === 0) { this.token += 1; this.later(350, () => this.omhoog(() => this.volg())); }
+    else if (this.fase === 1 && !this.raakbaar) { this.token += 1; this.later(350, () => this.herstel()); }
+  }
+
+  raakHart() {
+    if (this.onkw > 0) return;
+    this.onkw = 700;
+    this.hart.setTintFill(0xffffff);
+    this.s.time.delayedCall(90, () => this.hart.clearTint());
+    this.treffer();
+  }
+
+  treffer() {
+    const s = this.s;
+    this.faseBijTreffer = this.fase;
+    this.treffers += 1;
+    this.tekenBalk();
+    s.cameras.main.shake(120, 0.006);
+    this.groente(this.kx, this.ky + 60, 5);
+    this.lijf.setTintFill(0xffffff);
+    s.time.delayedCall(90, () => this.lijf.clearTint());
+    if (this.treffers >= PER_FASE) {
+      if (this.fase === 2) { this.verslagen(); return; }
+      this.volgendeFase();
+      return;
+    }
+    this.praat(this.lijf, Phaser.Utils.Array.GetRandom(KRETEN.geraakt), 1000);
+  }
+
+  volgendeFase() {
+    this.token += 1;
+    this.fase += 1; this.treffers = 0; this.faseBijTreffer = -1;
+    this.raakbaar = false; this.gevaar = false;
+    this.tekenBalk();
+    this.s.cameras.main.shake(300, 0.008);
+    if (this.fase === 1) {
+      this.praat(this.lijf, KRETEN.fase2, 2600);
+      this.kabelHeel = true;
+      this.omhoog(() => {}, this.vloer - 150);
+      this.later(1600, () => this.tip('Hij hangt te hoog! Klim op de kisten en raak zijn kabel. Met je bliksem gaat het makkelijkst!', 1));
+      this.later(2400, () => this.fase2Lus());
+    } else {
+      this.kisten.forEach((c) => { c.beeld.destroy(); c.schaduw.destroy(); }); this.kisten = [];
+      this.kabelHeel = true;
+      this.praat(this.lijf, KRETEN.fase3, 2600);
+      this.omhoog(() => {}, this.vloer - 160);
+      this.later(1500, () => this.tip('Zijn hart zit op de kabel! Spring op zijn kop, rijd mee en sla het hart!', 0));
+      this.later(1900, () => this.slinger());
+    }
+  }
+
+  // ---------- Verslagen
+  verslagen() {
+    const s = this.s;
+    this.over = true; this.token += 1;
+    this.raakbaar = false; this.gevaar = false;
+    this.plank.body.enable = false;
+    this.kisten.forEach((c) => { c.beeld.destroy(); c.schaduw.destroy(); }); this.kisten = [];
+    this.hart.setVisible(false);
+    this.tekenBalk();
+    s.cameras.main.shake(500, 0.012);
+    this.praat(this.lijf, KRETEN.verslagen, 2400);
+    this.draai = null; this.staat = 'weg';
+    this.lijf.setAngle(0);
+    // Hij valt neer en klapt open: de oogst rolt eruit.
+    s.tweens.add({ targets: this, kx: Phaser.Math.Clamp(this.kx, this.links + 80, this.rechts - 80), ky: this.vloer - 96 * 0.98, duration: 600, ease: 'Bounce.out', onUpdate: () => this.lijf.setPosition(this.kx, this.ky), onComplete: () => {
+      this.zetBeeld('ko');
+      this.kabelHeel = false;
+      for (let i = 0; i < 4; i++) s.time.delayedCall(i * 250, () => this.groente(this.kx, this.ky + 70, 10));
+      for (let i = 0; i < 14; i++) s.time.delayedCall(i * 70, () => s.strooiMunt && s.strooiMunt(this.kx, this.ky + 60));
+    } });
+    s.time.delayedCall(1700, () => { if (this.balk) { this.balk.destroy(); this.balkNaam.destroy(); } });
+    s.time.delayedCall(2600, () => {
+      this.tip('Kijk! Al onze oogst. Terug naar de buurt!', 0);
+      this.bewoners.forEach((b, i) => s.tweens.add({ targets: b, x: this.kx - 50 - i * 18, duration: 1100 }));
+      s.time.delayedCall(1400, () => this.pionier());
+    });
+  }
+
+  // De Voedselpionier (dezelfde als bij de pont in deel 1) komt erbij en bedankt je.
+  pionier() {
+    const s = this.s;
+    const sleutel = this.bestaat('nd_menno') ? 'nd_menno' : null;
+    if (sleutel) {
+      const p = s.add.sprite(this.links + 20, this.vloer, sleutel).setOrigin(0.5, 1).setScale(0.9).setDepth(2).setFlipX(true);
+      if (s.anims.exists(`${sleutel}_stil`)) p.play(`${sleutel}_stil`);
+      s.tweens.add({ targets: p, x: s.held.x - 26, duration: 1300, onComplete: () => this.bedankt() });
+    } else this.bedankt();
+  }
+
+  bedankt() {
+    const s = this.s;
+    const portret = (k) => (s.textures.exists(k) ? k : null);
+    const P = (tekst) => ({ spreker: 'Voedselpionier', portret: portret('portret_nd_menno'), tekst });
+    const B = (tekst) => ({ spreker: 'Boerin', portret: portret('portret_nd_oogst'), tekst });
+    const gesprek = [
+      P('Het is je gelukt! De Grote Grijper ligt plat. En kijk: alle oogst rolt terug het veld op.'),
+      B('Onze kolen, onze pompoenen, onze appels. Die gaan naar de buurtmaaltijd, de voedselbank en de markt.'),
+      P('Eten is van ons allemaal. Als we samen telen, samen koken en samen delen, heeft niemand een grijper nodig.'),
+      P('Neem dit mee: een rank van onze bonen. De Rankenhaak. Houd F of K vast bij een knoop van bonenrank, en slinger!'),
+      P('Bij Centraal wacht De Greep, de baas van alle grijpers. Met de haak kom je overal. Succes, held!'),
+    ];
+    s.inGesprek = true;
+    s.physics.pause();
+    s.held.setVelocity(0, 0);
+    s.hud.dialoog.open(gesprek, () => {
+      s.inGesprek = false;
+      s.physics.resume();
+      geefHaak(s);
+      s.levelKlaar(s.levelData.klaarTekst || 'Gehaald!');
+    });
+  }
+}

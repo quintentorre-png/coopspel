@@ -35,8 +35,13 @@ export const nieuwwest = {
   ],
   gevel: { vanX: 236, totX: 250, vanY: 4 },
   // Q (30-11): met het zwaard ga je door de achterdeur naar buiten, oefent daar, en loopt rechts het scherm uit.
+  deurPlaatje: 'deur_groot', // houten deuren op de maat van de held (Q 30-11)
   slotDeuren: [2],     // deze deur (en zijn tweeling) gaat pas open als je het zwaard hebt
   uitgangRechts: true, // rechts het scherm uit = level gehaald
+  naMissie: [
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Nu ga! Door de achterdeur naar buiten.' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Oefen daar even met je zwaard, en dan op naar Zuidoost. Succes!' },
+  ],
   zwaardKlaarTekst: 'Je hebt het coöperatiezwaard! Ga door de achterdeur naar buiten.',
   tegelsoorten: [
     { soort: 'vloer', vanX: 253, totX: 275, vanY: 12, totY: 12 },
@@ -70,7 +75,7 @@ export const nieuwwest = {
     { soort: 'ylamp', x: 155 },
     { soort: 'zuil', poster: 'cwb', x: 157.5 },
     { soort: 'boot', x: 164.5, y: 12.95 },
-    { soort: 'bouwplaats', x: 181, randjes: true }, // zwarte randjes: hier kun je op staan               // wooncoöperatie Eureka! in aanbouw
+    { soort: 'bouwplaats', x: 181 },               // wooncoöperatie Eureka! in aanbouw (alleen decor)
     { soort: 'ylamp', x: 196 },
     { soort: 'boot', x: 203, y: 12.95 },
     { soort: 'boot', x: 209.5, y: 12.95 },

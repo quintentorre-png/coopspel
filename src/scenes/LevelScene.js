@@ -13,6 +13,7 @@ import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
 import { Handschoenen } from '../objects/baas/Handschoenen.js';
 import { OlieMonster } from '../objects/baas/OlieMonster.js';
+import { GroteGrijper } from '../objects/baas/GroteGrijper.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
 import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
@@ -91,9 +92,12 @@ export class LevelScene extends Phaser.Scene {
     this.vijanden = new Vijandbeheer(this);
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
     // Eindbaas (Zuidoost deel 4): het Olie-Monster op het groene dak van De Groene Hub.
-    const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster };
+    // Eindbaas (Noord deel 5): De Grote Grijper boven Het Groene Veld.
+    const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster, grotegrijper: GroteGrijper };
     this.baas = BAZEN[this.levelData.baas] ? new BAZEN[this.levelData.baas](this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));
+    // Eigen systemen van een level (bijv. de wolvenjacht of de rijdende metro in de eindwereld).
+    this.systemen = (this.levelData.systemen || []).map((maak) => maak(this, this.levelData));
     this.physics.add.overlap(this.held, munten, (h, m) => this.pakMunt(m));
     if (vlag) this.physics.add.overlap(this.held, vlag, () => this.levelKlaar());
 
@@ -242,6 +246,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
     this.vijanden.bijwerken(dt);
     if (this.baas) this.baas.bijwerken(dt);
+    this.systemen.forEach((sys) => sys.bijwerken && sys.bijwerken(dt));
 
     if (held.zwaard) {
       if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
@@ -367,7 +372,7 @@ export class LevelScene extends Phaser.Scene {
     });
   }
 
-  startGesprek(gesprek, eindigtLevel = false) {
+  startGesprek(gesprek, eindigtLevel = false, naAfloop = null) {
     this.inGesprek = true;
     this.physics.pause();
     this.held.setVelocity(0, 0);
@@ -378,6 +383,7 @@ export class LevelScene extends Phaser.Scene {
       this.physics.resume();
       if (eindigtLevel && this.levelData.zwaardNaGesprek) this.krijgZwaard();
       else if (eindigtLevel) this.levelKlaar('Missie gekregen!');
+      if (naAfloop) naAfloop();
     });
   }
 
@@ -393,11 +399,12 @@ export class LevelScene extends Phaser.Scene {
     held.omhoogHouden = true;
     held.naloop();
     // Daarna zegt de coöperatieman alleen nog waar je heen moet (en geeft hij niet opnieuw een zwaard).
+    const naMissie = this.levelData.naMissie || [
+      { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Ga maar door de achterdeur. Oefen buiten even met je zwaard.' },
+    ];
     this.lvl.personen.filter((p) => p.eindigtLevel).forEach((p) => {
       p.eindigtLevel = false;
-      p.gesprek = this.levelData.naMissie || [
-        { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Ga maar door de achterdeur. Oefen buiten even met je zwaard.' },
-      ];
+      p.gesprek = naMissie;
     });
     const zwaard = this.add.image(held.x + 60, held.body.top - 40, 'zwaard').setDepth(30).setAngle(-45).setAlpha(0);
     const glans = this.add.circle(held.x, held.body.top - 14, 4, 0xfff4b0, 0.7).setDepth(29).setAlpha(0);
@@ -411,13 +418,19 @@ export class LevelScene extends Phaser.Scene {
           fontFamily: 'monospace', fontSize: '9px', color: '#fff4b0', backgroundColor: 'rgba(0,0,0,0.6)', padding: { x: 4, y: 2 },
         }).setOrigin(0.5, 1).setDepth(31);
         this.tweens.add({ targets: tekst, y: tekst.y - 6, duration: 600 });
-        this.time.delayedCall(2200, () => {
+        // Q (30-11): meteen door, de coöperatieman vertelt direct waar je nu heen moet.
+        this.time.delayedCall(1500, () => {
           zwaard.destroy(); glans.destroy(); tekst.destroy();
           held.omhoogHouden = false;
           held.naloop();
           this.inGesprek = false;
-          if (this.levelData.uitgangRechts) this.toonUitgang();
-          else this.levelKlaar('Je hebt het coöperatiezwaard!');
+          const verder = () => {
+            this.gesprekPauze = 0;
+            if (this.levelData.uitgangRechts) this.toonUitgang();
+            else this.levelKlaar('Je hebt het coöperatiezwaard!');
+          };
+          if (this.levelData.uitgangRechts) this.startGesprek(naMissie, false, verder);
+          else verder();
         });
       },
     });
@@ -538,6 +551,7 @@ export class LevelScene extends Phaser.Scene {
     this.held.setVelocity(0, 0);
     this.zetKamer(this.checkpoint.x);
     this.held.onkwetsbaar = HELD.ONKWETSBAAR_MS;
+    (this.systemen || []).forEach((sys) => sys.zetTerug && sys.zetTerug());
     this.hud.werkBij();
   }
 

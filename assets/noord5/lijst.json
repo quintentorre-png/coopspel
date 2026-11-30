@@ -1,0 +1,42 @@
+{
+ "_uitleg": "Art van Noord deel 5: Het Groene Veld en De Grote Grijper. erft: noord4. Script: project-map art/noord/stijlgids/maak5.py.",
+ "erft": "noord4",
+ "lucht": "#f2b87a",
+ "plaatjes": {
+  "ding_kist": "dingen/kist.png",
+  "ding_kisten_5": "dingen/kisten_5.png",
+  "ding_kisten_9": "dingen/kisten_9.png",
+  "ding_kistmuur": "dingen/kistmuur.png",
+  "portret_nd_veld": "portretten/portret_nd_veld.png",
+  "baas_grijper": "baas/grijper.png",
+  "baas_grijper_dicht": "baas/grijper_dicht.png",
+  "baas_grijper_ko": "baas/grijper_ko.png",
+  "baas_grijper_hart": "baas/hart.png"
+ },
+ "stroken": {
+  "nd_veld": {
+   "bestand": "personen/nd_veld.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "nd_veld_stil": {
+   "strook": "nd_veld",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  }
+ ]
+}

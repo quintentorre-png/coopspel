@@ -17,7 +17,8 @@
   "portret_nd_plein": "portretten/portret_nd_plein.png",
   "portret_nd_zonnehuis": "portretten/portret_nd_zonnehuis.png",
   "portret_nd_badhuis": "portretten/portret_nd_badhuis.png",
-  "portret_nd_oogst": "portretten/portret_nd_oogst.png"
+  "portret_nd_oogst": "portretten/portret_nd_oogst.png",
+  "portret_status_quo": "../centraal1/portretten/portret_status_quo.png"
  },
  "stroken": {
   "nd_tuindorp": {
@@ -64,6 +65,24 @@
    "bestand": "vijanden/vijand_Graaimachine.png",
    "b": 128,
    "h": 128
+  },
+  "statusquo": {
+   "bestand": "../centraal1/baas/statusquo.png",
+   "b": 96,
+   "h": 96,
+   "schaal": 0.8
+  },
+  "statusquo_lopen": {
+   "bestand": "../centraal1/baas/statusquo_lopen.png",
+   "b": 96,
+   "h": 96,
+   "schaal": 0.8
+  },
+  "statusquo_slaan": {
+   "bestand": "../centraal1/baas/statusquo_slaan.png",
+   "b": 96,
+   "h": 96,
+   "schaal": 0.8
   }
  },
  "anims": {
@@ -165,6 +184,31 @@
    ],
    "fps": 3,
    "herhaal": true
+  },
+  "statusquo_stil": {
+   "strook": "statusquo",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 5
+  },
+  "statusquo_lopen": {
+   "strook": "statusquo_lopen",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 9
+  },
+  "statusquo_slaan": {
+   "strook": "statusquo_slaan",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
   }
  },
  "raakvlakken": {

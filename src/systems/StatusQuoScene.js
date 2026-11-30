@@ -1,0 +1,103 @@
+// Status Quo verschijnt (Q 30-11): de eindbaas komt je onderweg tegen. Eerst in Oost, waar hij bewoners
+// dwarszit; daarna één keer per wereld om je uit te dagen. Je kunt hem dan nog niet raken: hij lost op in grijze rook.
+//
+// In een level:
+//   import { statusQuoScene } from '../systems/StatusQuoScene.js';
+//   systemen: [statusQuoScene({ x: 120, vloer: 34, regels: [...], doet: 'stempel' })]
+//     x, vloer     waar hij staat (tegels; vloer = rij waar hij op staat)
+//     regels       wat hij zegt (dialoogregels; zonder portret krijgt hij het zijne)
+//     doet         wat je hem ziet doen voor hij praat:
+//                  'stempel'  stempelt een rood AFGEWEZEN op iets (een aanvraag, een poster)
+//                  'slot'     doet een hangslot op een deur of hek
+//                  'stekker'  trekt een stekker eruit (lampjes gaan uit)
+//                  'meten'    loopt rond met een rekenmachine, alles wordt grijs
+//     slachtoffers lijst { x, tekst }: bewoners die iets roepen (tekstwolkje) als hij bezig is
+//     van          zo dichtbij (pixels) moet je komen voor hij begint (standaard 230)
+import { TEGEL } from '../config.js';
+import { geluid } from '../geluid/Geluid.js';
+
+const PORTRET = 'portret_status_quo';
+
+export const statusQuoScene = (o = {}) => (scene) => new Verschijning(scene, o);
+
+class Verschijning {
+  constructor(scene, o) {
+    this.scene = scene;
+    this.o = o;
+    this.x = o.x * TEGEL + TEGEL / 2;
+    this.vloer = (o.vloer ?? scene.lvl.hoogte / TEGEL - 2) * TEGEL;
+    this.van = o.van ?? 230;
+    this.fase = 'wacht';
+    const sleutel = scene.textures.exists('statusquo') ? 'statusquo' : null;
+    this.beeld = sleutel
+      ? scene.add.sprite(this.x, this.vloer, sleutel).setOrigin(0.5, 1)
+      : scene.add.rectangle(this.x, this.vloer, 22, 50, 0x6e6a7c).setOrigin(0.5, 1);
+    this.beeld.setDepth(6).setVisible(false);
+    if (sleutel && scene.anims.exists('statusquo_stil')) this.beeld.play('statusquo_stil');
+  }
+
+  rook(x, y, n = 14) {
+    const s = this.scene;
+    for (let i = 0; i < n; i++) {
+      const c = s.add.circle(x + Phaser.Math.Between(-10, 10), y - Phaser.Math.Between(0, 50), Phaser.Math.Between(4, 9), 0x4a4458, 0.85).setDepth(7);
+      s.tweens.add({ targets: c, y: c.y - Phaser.Math.Between(10, 30), x: c.x + Phaser.Math.Between(-20, 20), alpha: 0, scale: 1.8, duration: Phaser.Math.Between(500, 900), onComplete: () => c.destroy() });
+    }
+  }
+
+  bijwerken() {
+    const s = this.scene; const held = s.held;
+    if (this.fase !== 'wacht') return;
+    if (Math.abs(held.x - this.x) > this.van || s.inGesprek) return;
+    this.fase = 'bezig';
+    // Verschijnen uit grijze rook.
+    this.rook(this.x, this.vloer);
+    geluid.effect('geraakt', { toon: 0.45 });
+    this.beeld.setVisible(true).setAlpha(0);
+    s.tweens.add({ targets: this.beeld, alpha: 1, duration: 400 });
+    this.beeld.setFlipX && this.beeld.setFlipX(held.x < this.x);
+    (this.o.slachtoffers || []).forEach((sl, i) => {
+      s.time.delayedCall(500 + i * 700, () => {
+        const nep = { x: sl.x * TEGEL + TEGEL / 2, active: true, visible: true, body: { bottom: this.vloer, top: this.vloer - 50 } };
+        s.zegIets && s.zegIets(nep, sl.tekst);
+      });
+    });
+    s.time.delayedCall(600, () => this.doe(() => this.praat()));
+  }
+
+  // Wat hij doet voor hij praat.
+  doe(klaar) {
+    const s = this.scene; const d = this.o.doet;
+    const x = this.x + (this.beeld.flipX ? -18 : 18);
+    if (d === 'stempel') {
+      const t = s.add.text(x, this.vloer - 40, 'AFGEWEZEN', { fontFamily: 'monospace', fontSize: '10px', fontStyle: 'bold', color: '#d64045', stroke: '#ffffff', strokeThickness: 2 })
+        .setOrigin(0.5).setDepth(8).setScale(2.4).setAlpha(0).setAngle(-12);
+      s.tweens.add({ targets: t, scale: 1, alpha: 1, duration: 180, ease: 'Back.out', onComplete: () => { s.cameras.main.shake(100, 0.004); s.time.delayedCall(900, klaar); } });
+      s.tweens.add({ targets: t, alpha: 0, delay: 4000, duration: 600, onComplete: () => t.destroy() });
+    } else if (d === 'slot') {
+      const slot = s.add.container(x, this.vloer - 30).setDepth(8).setAlpha(0);
+      slot.add(s.add.circle(0, -5, 5).setStrokeStyle(2, 0x9a96a3));
+      slot.add(s.add.rectangle(0, 2, 12, 10, 0xf2b33d).setStrokeStyle(1, 0x7a3b33));
+      s.tweens.add({ targets: slot, alpha: 1, y: slot.y + 4, duration: 300, onComplete: () => s.time.delayedCall(700, klaar) });
+    } else if (d === 'stekker') {
+      const flits = s.add.rectangle(s.cameras.main.worldView.centerX, s.cameras.main.worldView.centerY, 400, 224, 0x1a1423, 0).setDepth(30);
+      s.tweens.add({ targets: flits, fillAlpha: 0.45, duration: 200, yoyo: true, hold: 900, onComplete: () => { flits.destroy(); klaar(); } });
+    } else if (d === 'meten') {
+      s.tweens.add({ targets: this.beeld, x: this.x + 30, duration: 700, yoyo: true, onComplete: klaar });
+    } else klaar();
+  }
+
+  praat() {
+    const s = this.scene;
+    const regels = (this.o.regels || [{ tekst: 'Alles blijft zoals het is.' }])
+      .map((r) => ({ spreker: 'Status Quo', portret: PORTRET, ...r }));
+    s.startGesprek(regels);
+    // Na het gesprek: weg in de rook.
+    const kijk = () => {
+      if (s.inGesprek) { s.time.delayedCall(100, kijk); return; }
+      this.rook(this.beeld.x, this.vloer, 18);
+      s.tweens.add({ targets: this.beeld, alpha: 0, scaleY: 0.2, duration: 350, onComplete: () => this.beeld.destroy() });
+      this.fase = 'weg';
+    };
+    s.time.delayedCall(200, kijk);
+  }
+}

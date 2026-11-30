@@ -11,6 +11,7 @@
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
 import { NOORD1_DINGEN } from './noord1_dingen.js';
 import { NOORD4_DINGEN } from './noord4_dingen.js';
+import { statusQuoScene } from '../systems/StatusQuoScene.js';
 
 export const noord4 = {
   naam: 'Noord 4: Tuindorp Oostzaan en NoordOogst',
@@ -64,6 +65,16 @@ export const noord4 = {
     { naam: 'Noorderling', x: 86, vloer: 34 }, { naam: 'Noorderling', x: 102, vloer: 34 }, { naam: 'Noorderling', x: 132, vloer: 34 },
     { naam: 'Noorderling', x: 147, vloer: 34 },
   ],
+  // Status Quo daagt je uit (één keer per wereld, Q 30-11): hij meet de moestuin van NoordOogst op. Art uit assets/centraal1.
+  systemen: [statusQuoScene({
+    x: 150, vloer: 34, doet: 'meten',
+    regels: [
+      { spreker: 'Status Quo', tekst: 'Hmm. Appels, bonen, bijen. Alles door vrijwilligers. Geen winst.' },
+      { spreker: 'Status Quo', tekst: 'Niet rendabel. Dit veld wordt een parkeerplaats. Zo gaat dat nu eenmaal.' },
+      { spreker: 'Status Quo', tekst: 'De Grote Grijper haalt de oogst wel op. Alles blijft zoals het is.' },
+    ],
+    slachtoffers: [{ x: 147, tekst: 'Hé! Dat is onze moestuin!' }],
+  })],
   vanzelfPraten: [],
   uitroep: [2, 4, 5],
   praters: ['nd_tuindorp', 'nd_plein', 'nd_zonnehuis', 'nd_badhuis', 'nd_oogst'],

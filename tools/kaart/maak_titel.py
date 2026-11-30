@@ -1,4 +1,4 @@
-# Tekent het titelscherm van Co-op Fighter: zonsondergang, De Greep boven Centraal, de stad, het logo.
+# Tekent het titelscherm van Coop Fighter: zonsondergang, De Greep boven Centraal, de stad, het logo.
 # Draaien: python3 tools/kaart/maak_titel.py  ->  assets/kaart/titel_*.png
 import math, random
 from PIL import Image, ImageDraw
@@ -103,7 +103,7 @@ while x < B:
     x += b + 1
 stad.save(UIT + 'titel_stad.png')
 
-# ---------- Logo: CO-OP boven, FIGHTER eronder, schuin, goud met rode gloed ----------
+# ---------- Logo: COOP boven (Q 30-11: zonder streepje), FIGHTER eronder, schuin, goud met rode gloed ----------
 L = {
     'C': ["01111", "11000", "11000", "11000", "11000", "11000", "01111"],
     'O': ["01110", "11011", "11011", "11011", "11011", "11011", "01110"],
@@ -121,7 +121,7 @@ BREED = {
     'C': ["011111", "110000", "110000", "110000", "110000", "110000", "011111"],
     'O': ["011110", "110011", "110011", "110011", "110011", "110011", "011110"],
     'P': ["111110", "110011", "110011", "111110", "110000", "110000", "110000"],
-    # Het streepje (Q 30-11: "er zit geen - tussen co-op"): dikker en met ruimte eromheen, zodat je het echt ziet.
+    # Streepje wordt niet meer gebruikt: Q wil COOP FIGHTER zonder streepje.
     '-': ["0000000", "0000000", "0111110", "0111110", "0000000", "0000000", "0000000"],
 }
 def woordmasker(woord, S, gat):
@@ -182,7 +182,7 @@ def logo_regel(woord, S, gat, verloop):
 
 GOUD = [CREME, GEEL, GEEL, GEEL, C('#e8a87c'), C('#cf7c56'), C('#a8543f')]
 STAAL = [CREME, C('#c8c4c8'), C('#c8c4c8'), C('#9a96a3'), C('#9a96a3'), C('#6e6a7c'), C('#4a4458')]
-boven_ = logo_regel('CO-OP', 6, 9, GOUD)
+boven_ = logo_regel('COOP', 6, 9, GOUD)
 onder_ = logo_regel('FIGHTER', 4, 6, STAAL)
 logo = Image.new('RGBA', (max(boven_.width, onder_.width) + 4, boven_.height + onder_.height - 4), (0, 0, 0, 0))
 logo.alpha_composite(boven_, ((logo.width - boven_.width) // 2, 0))
