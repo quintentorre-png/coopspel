@@ -127,6 +127,7 @@ export class Vijandbeheer {
         return;
       }
       if (!raakt(held.body, v.body)) return;
+      if (held.glijdt) return; // tijdens een slide raak jij hen, niet zij jou
       // Van boven, in stuiterhouding: stuiteren (en raken als dat kan).
       if (held.pogo && v.pogoBaar && held.body.velocity.y > 0 && held.body.bottom < v.body.top + 8) {
         v.raak(held.x);
