@@ -16,6 +16,9 @@ import { centraal2 } from './centraal2.js';
 import { centraal3 } from './centraal3.js';
 import { noord1 } from './noord1.js';
 import { noord2 } from './noord2.js';
+import { noord3 } from './noord3.js';
+import { noord4 } from './noord4.js';
+import { noord5 } from './noord5.js';
 import { haaktest } from './haaktest.js';
 import { zuidoost4 } from './zuidoost4.js';
 
@@ -23,7 +26,7 @@ import { zuidoost4 } from './zuidoost4.js';
 export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, oost2, oost3, oost4, oost5, wonen: oost1, zuidoost1, zuidoost2, zuidoost3, zuidoost4, centraal1, centraal2, centraal3 };
 // Voedselwereld Noord (Q, 30-11): ?level=noord1 .. noord5. 'voedsel' is de sleutel die de kaart gebruikt voor Noord.
 // (Op een eigen regel, zodat Noord en Zuidoost elkaar niet in de weg zitten.)
-Object.assign(LEVELS, { noord1, noord2, voedsel: noord1 });
+Object.assign(LEVELS, { noord1, noord2, noord3, noord4, noord5, voedsel: noord1 });
 Object.assign(LEVELS, { haaktest }); // de rankenhaak uitproberen (?level=haaktest)
 // Oost deel 3, het Oostelijk Havengebied (Q, 30-11): ?level=oost3
 // Oost deel 2, de Dapperbuurt (Q, 30-11): ?level=oost2
