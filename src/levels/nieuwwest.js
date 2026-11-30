@@ -70,12 +70,13 @@ export const nieuwwest = {
     { soort: 'ylamp', x: 155 },
     { soort: 'zuil', poster: 'cwb', x: 157.5 },
     { soort: 'boot', x: 164.5, y: 12.95 },
-    { soort: 'bouwplaats', x: 181 },               // wooncoöperatie Eureka! in aanbouw
+    { soort: 'bouwplaats', x: 181, randjes: true }, // zwarte randjes: hier kun je op staan               // wooncoöperatie Eureka! in aanbouw
     { soort: 'ylamp', x: 196 },
     { soort: 'boot', x: 203, y: 12.95 },
     { soort: 'boot', x: 209.5, y: 12.95 },
     { soort: 'ylamp', x: 218 },
     { soort: 'zuil', poster: 'tuinenvanwest', x: 226 },
+    { soort: 'bbq', x: 226 },                       // de barbecue van de buurman (Q 30-11)
     { soort: 'zuil', poster: 'rupare', x: 232 },
     // Buiten achter de buurtkamer: oefenen met het zwaard
     { soort: 'zuil', poster: 'cwb', x: 301 },
