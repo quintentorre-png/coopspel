@@ -15,22 +15,23 @@ export const PLEKKEN = [
     route: [[4.900, 52.379], [4.837, 52.389], [4.834, 52.358], [4.826, 52.356]],
     tekst: ['Vandaag is de dag.', 'Bij RuParé in Slotervaart wacht iemand op je.', 'De buurt rekent op je!'],
   },
-  {
-    id: 'zuidoost', level: 'zuidoost1', stadsdeel: 'T', naam: 'Zuidoost', plek: 'De Groene Hub', sector: 'Energie',
-    punt: [4.958, 52.298], lucht: '#f2c9a0', voertuig: 'metro', halte: 'Volgende halte: Holendrecht',
-    route: [[4.826, 52.356], [4.834, 52.358], [4.873, 52.339], [4.917, 52.331], [4.944, 52.312], [4.958, 52.298]],
-    tekst: ['Vandaag is de dag.', 'Fossiel & Co pakt de energiecoöps in Zuidoost af.', 'Op naar De Groene Hub!'],
-  },
+  // Volgorde (Q 30-11): Nieuw-West, Oost (wonen, schildstoot), Zuidoost (energie, bliksem), Noord (voedsel, haak), eindwereld.
   {
     id: 'oost', level: 'wonen', stadsdeel: 'M', naam: 'Oost', plek: 'De Nieuwe Meent', sector: 'Wonen',
     punt: [4.938, 52.352], lucht: '#c8a0d0', voertuig: 'metro', halte: 'Richting Watergraafsmeer',
-    route: [[4.958, 52.298], [4.944, 52.312], [4.917, 52.331], [4.915, 52.346], [4.938, 52.352]],
+    route: [[4.826, 52.356], [4.834, 52.358], [4.873, 52.339], [4.917, 52.331], [4.915, 52.346], [4.938, 52.352]],
     tekst: ['Vandaag is de dag.', 'In Oost bouwen buren samen hun eigen huis.', 'Niet iedereen vindt dat leuk...'],
   },
   {
+    id: 'zuidoost', level: 'zuidoost1', stadsdeel: 'T', naam: 'Zuidoost', plek: 'De Groene Hub', sector: 'Energie',
+    punt: [4.958, 52.298], lucht: '#f2c9a0', voertuig: 'metro', halte: 'Volgende halte: Holendrecht',
+    route: [[4.938, 52.352], [4.915, 52.346], [4.917, 52.331], [4.944, 52.312], [4.958, 52.298]],
+    tekst: ['Vandaag is de dag.', 'Fossiel & Co pakt de energiecoöps in Zuidoost af.', 'Op naar De Groene Hub!'],
+  },
+  {
     id: 'noord', level: 'voedsel', stadsdeel: 'N', naam: 'Noord', plek: 'NoordOogst', sector: 'Voedsel',
-    punt: [4.935, 52.398], lucht: '#bfe0f0', voertuig: 'pont', halte: 'Pont naar Buiksloterweg', pontVanaf: 2,
-    route: [[4.938, 52.352], [4.917, 52.358], [4.900, 52.379], [4.902, 52.386], [4.935, 52.398]],
+    punt: [4.935, 52.398], lucht: '#bfe0f0', voertuig: 'pont', halte: 'Pont naar Buiksloterweg', pontVanaf: 5,
+    route: [[4.958, 52.298], [4.944, 52.312], [4.917, 52.331], [4.915, 52.346], [4.917, 52.358], [4.900, 52.379], [4.902, 52.386], [4.935, 52.398]],
     tekst: ['Vandaag is de dag.', 'Met de pont naar Noord, waar buren samen eten verbouwen.'],
   },
   {

@@ -5,7 +5,7 @@
 import { gehaald } from '../kaart/plekken.js';
 
 // Levels uit werelden ná Wonen: met een losse link heb je de kracht daar al (Q 30-11).
-const LATER = ['voedsel', 'noord', 'greep', 'centraal', 'eind'];
+const LATER = ['zuidoost', 'voedsel', 'noord', 'greep', 'centraal', 'eind', 'ij'];   // na Oost (volgorde Q 30-11)
 const GOUD = 0xf2b33d;
 
 // Heeft de speler de kracht? (Q 30-11) Pas als je de woonwereld via de kaart gewonnen hebt,
