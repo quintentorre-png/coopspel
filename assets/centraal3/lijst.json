@@ -3,7 +3,11 @@
  "erft": "centraal1",
  "lucht": "#bfe0f0",
  "plaatjes": {
-  "portret_oost5_bewoonster": "../oost5/portretten/portret_oost5_bewoonster.png"
+  "portret_oost5_bewoonster": "../oost5/portretten/portret_oost5_bewoonster.png",
+  "ding_zuid_perron": "dingen/zuid_perron.png",
+  "ding_ito": "dingen/ito.png",
+  "ding_mahler4": "dingen/mahler4.png",
+  "ding_terras": "dingen/terras.png"
  },
  "stroken": {
   "oost5_bewoonster": {
@@ -28,5 +32,19 @@
    ],
    "fps": 1
   }
- }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.25,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 320
+  }
+ ]
 }
