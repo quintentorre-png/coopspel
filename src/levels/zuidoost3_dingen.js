@@ -1,4 +1,4 @@
-// Gemaakt door project-map art/zuidoost3/stijlgids/maak.py en maak2.py (ronde 2): dingen van Zuidoost deel 3 met platforms.
+// Gemaakt door project-map art/zuidoost3/stijlgids/maak.py, maak2.py en maak3.py: dingen van Zuidoost deel 3 met platforms.
 export const ZUIDOOST3_DINGEN = {
   'steiger_6_10': {b: 96, h: 38, zak: 24, vlakken: [[0, 95, 34]]}, // steiger in de Gaasperplas, 10 px boven het water
   'steiger_5_40': {b: 80, h: 68, zak: 24, vlakken: [[0, 79, 64]]}, // steiger in de Gaasperplas, 40 px boven het water
@@ -14,4 +14,9 @@ export const ZUIDOOST3_DINGEN = {
   'reigersbos': {b: 458, h: 232, zak: 5, vlakken: [[0, 90, 101], [92, 410, 75], [96, 410, 100], [52, 96, 124], [256, 290, 124], [348, 376, 124], [132, 172, 150], [292, 334, 150], [50, 457, 178]]}, // winkelcentrum en metro Reigersbos: metro-dak, luifel, galerij, balkons, trappenhuizen, dak
   'holendrecht': {b: 458, h: 233, zak: 4, vlakken: [[0, 457, 87]], trappen: [[150, 2, 64, 60], [10, 141, 420, 179]]}, // station Holendrecht: trap, hoog perron, schuin dak
   'tjasker': {b: 128, h: 128, zak: 6, randje: false, vlakken: []}, // tjasker (molentje) in het Gaasperpark
+  'watersport': {b: 260, h: 98, zak: 20, vlakken: [[16, 186, 83], [172, 246, 59]]}, // watersportcentrum Gaasperplas: dakterras, kanorek
+  'wilg_eiland': {b: 140, h: 138, zak: 10, vlakken: [[0, 105, 24], [2, 30, 82], [110, 138, 67], [25, 110, 124]]}, // eilandje met knotwilg in de plas: oever, takken, kruin
+  'wilg_oever': {b: 140, h: 138, zak: 10, vlakken: [[10, 40, 90], [100, 135, 74], [50, 120, 130]]}, // knotwilg aan de oever: takken en kruin
+  'riet0': {b: 115, h: 63, zak: 22, randje: false, vlakken: []}, // rietkraag in de plas (alleen decor)
+  'riet2': {b: 116, h: 62, zak: 22, randje: false, vlakken: []}, // rietkraag in de plas (alleen decor)
 };
