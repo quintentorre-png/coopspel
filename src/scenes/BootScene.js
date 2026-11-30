@@ -87,6 +87,30 @@ export class BootScene extends Phaser.Scene {
       t.fillStyle(0x6a6a6a).fillRect(4, 5, 8, 10);
       t.fillStyle(0xdddddd).fillRect(11, 22, 2, 2);
     });
+    // Grote houten binnendeur op de maat van de held (Q 30-11: de oude deurtjes waren te klein en lelijk).
+    // Kozijn, twee panelen, een glazen ruitje bovenin en een koperen klink.
+    maak('deur_groot', 30, 62, (t) => {
+      t.fillStyle(0x2a1a14).fillRect(0, 0, 30, 62);                 // donkere rand
+      t.fillStyle(0xe8dcc4).fillRect(1, 1, 28, 61);                 // licht kozijn
+      t.fillStyle(0xc9b896).fillRect(1, 1, 28, 2).fillRect(1, 1, 2, 61).fillRect(27, 1, 2, 61);
+      t.fillStyle(0x2a1a14).fillRect(4, 4, 22, 58);                 // deurblad: rand
+      t.fillStyle(0x8a4a2c).fillRect(5, 5, 20, 57);                 // hout
+      t.fillStyle(0x9c5a36).fillRect(5, 5, 20, 2).fillRect(5, 5, 2, 57);   // licht
+      // Ruitje bovenin
+      t.fillStyle(0x2a1a14).fillRect(8, 8, 14, 16);
+      t.fillStyle(0x9fd0e8).fillRect(9, 9, 12, 14);
+      t.fillStyle(0xd8f0ff).fillRect(10, 10, 3, 5).fillRect(14, 10, 1, 3);
+      t.fillStyle(0x2a1a14).fillRect(15, 9, 1, 14).fillRect(9, 15, 12, 1);
+      // Paneel onderin
+      t.fillStyle(0x6e3a22).fillRect(8, 30, 14, 26);
+      t.fillStyle(0x7a4428).fillRect(9, 31, 12, 24);
+      t.fillStyle(0x9c5a36).fillRect(9, 31, 12, 1);
+      // Klink
+      t.fillStyle(0x2a1a14).fillRect(20, 28, 5, 3);
+      t.fillStyle(0xf2b33d).fillRect(20, 28, 4, 2);
+      // Drempel
+      t.fillStyle(0x5a4a3a).fillRect(2, 60, 26, 2);
+    });
     maak('pijlOmhoog', 11, 11, (t) => {
       t.fillStyle(0xffffff).fillRect(0, 0, 11, 11);
       t.fillStyle(0x000000).fillTriangle(5.5, 2, 1.5, 7, 9.5, 7).fillRect(4, 7, 3, 3);

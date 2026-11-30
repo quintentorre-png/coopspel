@@ -91,9 +91,12 @@ export function bouwLevel(scene, level) {
           break;
         }
         case 'D': {
-          const beeld = scene.add.image(x, onder, 'deur').setOrigin(0.5, 1).setDepth(-3);
-          const pijl = scene.add.image(x, onder - 50, 'pijlOmhoog').setVisible(false).setDepth(20);
-          scene.tweens.add({ targets: pijl, y: onder - 54, yoyo: true, repeat: -1, duration: 400 });
+          // level.deurPlaatje: een eigen deur (bijv. 'deur_groot', op de maat van de held).
+          const deurSleutel = level.deurPlaatje && scene.textures.exists(level.deurPlaatje) ? level.deurPlaatje : 'deur';
+          const beeld = scene.add.image(x, onder, deurSleutel).setOrigin(0.5, 1).setDepth(-3);
+          const pijlY = onder - Math.max(50, beeld.height + 8);
+          const pijl = scene.add.image(x, pijlY, 'pijlOmhoog').setVisible(false).setDepth(20);
+          scene.tweens.add({ targets: pijl, y: pijlY - 4, yoyo: true, repeat: -1, duration: 400 });
           uit.deuren.push({ x, y: onder, beeld, pijl });
           break;
         }
