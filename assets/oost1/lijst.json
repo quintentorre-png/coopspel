@@ -35,7 +35,17 @@
   "ding_gevel_flat_voor": "dingen/gevel_flat_voor.png",
   "ding_gevel_gracht_voor": "dingen/gevel_gracht_voor.png",
   "bord_tekoop": "objecten/bord_tekoop.png",
-  "bordje_tekoop": "vijanden/bordje_tekoop.png"
+  "bordje_tekoop": "vijanden/bordje_tekoop.png",
+  "bordje_vijand_Makelaar": "vijanden/bordje_vijand_Makelaar.png",
+  "bordje_vijand_Makelaar2": "vijanden/bordje_vijand_Makelaar2.png",
+  "bordje_vijand_Makelaar3": "vijanden/bordje_vijand_Makelaar3.png",
+  "bordje_vijand_Makelaar4": "vijanden/bordje_vijand_Makelaar4.png",
+  "bordje_vijand_Makelaar5": "vijanden/bordje_vijand_Makelaar5.png",
+  "portret_oost_schoonmaker": "portretten/portret_oost_schoonmaker.png",
+  "portret_oost_student": "portretten/portret_oost_student.png",
+  "portret_oost_buurvrouw": "portretten/portret_oost_buurvrouw.png",
+  "portret_oost_fietser": "portretten/portret_oost_fietser.png",
+  "portret_oost_badjas": "portretten/portret_oost_badjas.png"
  },
  "stroken": {
   "water": {
@@ -162,6 +172,90 @@
    "b": 64,
    "h": 64,
    "schaal": 0.6
+  },
+  "vijand_Makelaar3": {
+   "bestand": "vijanden/vijand_Makelaar3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar3_gooien": {
+   "bestand": "vijanden/vijand_Makelaar3_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar3_ko": {
+   "bestand": "vijanden/vijand_Makelaar3_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar4": {
+   "bestand": "vijanden/vijand_Makelaar4.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar4_gooien": {
+   "bestand": "vijanden/vijand_Makelaar4_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar4_ko": {
+   "bestand": "vijanden/vijand_Makelaar4_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar5": {
+   "bestand": "vijanden/vijand_Makelaar5.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar5_gooien": {
+   "bestand": "vijanden/vijand_Makelaar5_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar5_ko": {
+   "bestand": "vijanden/vijand_Makelaar5_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_schoonmaker": {
+   "bestand": "personen/oost_schoonmaker.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_student": {
+   "bestand": "personen/oost_student.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_buurvrouw": {
+   "bestand": "personen/oost_buurvrouw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_fietser": {
+   "bestand": "personen/oost_fietser.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_badjas": {
+   "bestand": "personen/oost_badjas.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "lagen": [
@@ -228,20 +322,6 @@
    "vanY": 25,
    "totY": 33,
    "_waarom": "steigerdoek staat ervoor"
-  },
-  {
-   "vanX": 223,
-   "totX": 223,
-   "vanY": 25,
-   "totY": 33,
-   "_waarom": "zijmuur pakhuis (staat achter het plaatje)"
-  },
-  {
-   "vanX": 248,
-   "totX": 248,
-   "vanY": 25,
-   "totY": 33,
-   "_waarom": "zijmuur laatste pakhuis"
   }
  ],
  "anims": {
@@ -456,6 +536,164 @@
    ],
    "fps": 12,
    "herhaal": false
+  },
+  "vijand_Makelaar3_lopen": {
+   "strook": "vijand_Makelaar3",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Makelaar3_stil": {
+   "strook": "vijand_Makelaar3",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Makelaar3_gooien": {
+   "strook": "vijand_Makelaar3_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Makelaar3_ko": {
+   "strook": "vijand_Makelaar3_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Makelaar4_lopen": {
+   "strook": "vijand_Makelaar4",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Makelaar4_stil": {
+   "strook": "vijand_Makelaar4",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Makelaar4_gooien": {
+   "strook": "vijand_Makelaar4_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Makelaar4_ko": {
+   "strook": "vijand_Makelaar4_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Makelaar5_lopen": {
+   "strook": "vijand_Makelaar5",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Makelaar5_stil": {
+   "strook": "vijand_Makelaar5",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Makelaar5_gooien": {
+   "strook": "vijand_Makelaar5_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Makelaar5_ko": {
+   "strook": "vijand_Makelaar5_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "oost_schoonmaker_stil": {
+   "strook": "oost_schoonmaker",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zwaait naar je en wacht even"
+  },
+  "oost_student_stil": {
+   "strook": "oost_student",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zwaait naar je en wacht even"
+  },
+  "oost_buurvrouw_stil": {
+   "strook": "oost_buurvrouw",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zwaait naar je en wacht even"
+  },
+  "oost_fietser_stil": {
+   "strook": "oost_fietser",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zwaait naar je en wacht even"
+  },
+  "oost_badjas_stil": {
+   "strook": "oost_badjas",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zwaait naar je en wacht even"
   }
  },
  "raakvlakken": {

@@ -42,7 +42,8 @@ const LIJST = [
   // Osdorpplein en Sloterpark (Q, ronde 7).
   { naam: 'Winkelwagen', level: 'Nieuw-West', b: 20, h: 18, kleur: 0xb0b0b0, levens: 1, knuffel: 'ko',
     gedrag: [winkelwagen()] }, // Q: van een bewoner, op hol als een zakenpersoon die opzij duwt
-  { naam: 'Fatbike', level: 'Nieuw-West', b: 32, h: 22, kleur: 0x606060, levens: 1, knuffel: 'ko',
+  // Fatbike (Q 30-11): niet te verslaan, je moet hem ontwijken. Slaan of erop stuiteren doet niets.
+  { naam: 'Fatbike', level: 'Nieuw-West', b: 32, h: 22, kleur: 0x606060, levens: 1, onkwetsbaar: true,
     gedrag: [verkeer()] },
   { naam: 'Folderjongen', level: 'Nieuw-West', b: 18, h: 38, kleur: 0xa8a8a8, levens: 1,
     gedrag: [lopen({ snelheid: 22 }), gooienBoog({ pauze: 2800, kracht: 0.85, plaatje: 'folder' })] },
@@ -68,8 +69,10 @@ const LIJST = [
   // Wonen, Oost
   // Makelaar (Q 30-11): frisbeet TE KOOP-bordjes in 8 richtingen, niet precies gericht, die als boemerang terugkomen.
   { naam: 'Makelaar', level: 'Oost', b: 18, h: 41, kleur: 0xc0c0c0, levens: 2, knuffel: 'ko',
-    art: ['vijand_Makelaar', 'vijand_Makelaar2'], vervanger: 'vijand_Zakenman',
-    gedrag: [afstandHouden(), boemerang({ achtRichtingen: true, plaatje: 'bordje_tekoop', schaal: 0.6, pauze: 2400, bereik: 190, afstand: 110, snelheid: 130 })] },
+    art: ['vijand_Makelaar', 'vijand_Makelaar2', 'vijand_Makelaar3', 'vijand_Makelaar4', 'vijand_Makelaar5'], vervanger: 'vijand_Zakenman',
+    // Kreten uit het vijandendoc (Teksten): bij elke worp een willekeurige, en één als hij knock-out gaat.
+    kreten: { gooien: ['Boven vraag!', 'Charmant opknappertje!', 'Bieden vanaf een ton!', 'Bezichtiging 5 minuten!'], ko: ['...onder voorbehoud...'] },
+    gedrag: [afstandHouden(), boemerang({ achtRichtingen: true, plaatje: (v) => `bordje_${v.artSleutel}`, reserveplaatje: 'bordje_tekoop', schaal: 0.9, pauze: 2400, bereik: 230, afstand: 170, snelheid: 160 })] },
   // Snoek (Q 30-11): springt in een vast ritme recht omhoog uit de gracht.
   { naam: 'Snoek', level: 'Oost', b: 30, h: 24, kleur: 0x6f8f5a, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, vast: true, gedrag: [snoekSprong()] },

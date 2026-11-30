@@ -6,7 +6,11 @@ import { TEGEL } from '../../../config.js';
 function grondVoor(v) {
   const b = v.body;
   const voorX = v.richting > 0 ? b.right + 1 : b.left - 1;
-  return !!v.laag.getTileAtWorldXY(voorX, b.bottom + TEGEL / 2);
+  if (v.laag.getTileAtWorldXY(voorX, b.bottom + TEGEL / 2)) return true;
+  // Of een dak of balkon (dingen) waar hij op staat.
+  const vlakken = v.scene.lvl.dingVlakken;
+  return !!(vlakken && vlakken.getChildren().some((d) => voorX >= d.body.left && voorX <= d.body.right
+    && Math.abs(d.body.top - b.bottom) < 6));
 }
 
 // Heen en weer lopen, omdraaien bij muur of rand.
@@ -48,7 +52,7 @@ export const afstandHouden = ({ dichtbij = 80, ver = 150, snelheid = 40 } = {}) 
     if (vx !== 0) {
       const oud = v.richting;
       v.richting = Math.sign(vx);
-      if (v.body.blocked.down && !grondVoor(v)) vx = 0;
+      if ((v.body.blocked.down || v.body.touching.down) && !grondVoor(v)) vx = 0;
       v.richting = oud;
     }
     v.setVelocityX(vx);
