@@ -33,7 +33,7 @@ const SCHUIFJES = [
 ];
 
 // Nieuwe naam als de standaardwaarden veranderen, zodat oude bewaarde waarden niet blijven hangen.
-const OPSLAG = 'coopspel-testwaarden-v8';
+const OPSLAG = 'coopspel-testwaarden-v9';
 
 function laad() {
   try {
