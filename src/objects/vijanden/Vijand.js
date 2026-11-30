@@ -105,21 +105,28 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
   }
 
   // Geeft true terug als de vijand hierdoor verslagen is.
-  raak(vanX) {
+  // kracht: 1 = gewone slag, 2,5 = derde slag van de combo of de dash-aanval
+  // (meer terugslag en langer verdoofd, Q 30-11).
+  raak(vanX, kracht = 1) {
     if (!this.active || !this.body.enable) return false;
     for (const g of this.gedrag) {
       if (g.bijRaak && g.bijRaak(this, vanX) === false) return false;
     }
-    if (this.onkwetsbaar || this.verdoofd > 0) return false;
+    const nu = this.scene.time.now;
+    if (this.onkwetsbaar || this.knuffelBezig || nu < (this.raakSlot || 0)) return false;
+    this.raakSlot = nu + 210; // één slag raakt maar één keer
     this.levens -= 1;
-    this.verdoofd = 250;
+    this.verdoofd = Math.max(this.verdoofd, 250 * kracht);
+    if (kracht >= 2) this.scene.cameras.main.shake(90, 0.004);
     this.setTintFill(0xffffff);
     this.scene.time.delayedCall(90, () => this.active && this.clearTint());
     if (this.levens <= 0) {
       this.sterf();
       return true;
     }
-    if (this.body.allowGravity && !this.soort.vast && !this.soort.zwaar) this.setVelocity(this.x < vanX ? -80 : 80, -100);
+    const weg = this.x < vanX ? -1 : 1;
+    if (this.body.allowGravity && !this.soort.vast && !this.soort.zwaar) this.setVelocity(weg * 80 * kracht, -100 - 40 * (kracht - 1));
+    else if (kracht >= 2 && !this.soort.vast) this.setVelocityX(weg * 60 * kracht); // ook zware types wankelen even
     return false;
   }
 

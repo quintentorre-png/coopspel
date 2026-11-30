@@ -26,13 +26,13 @@ export const HELD = {
   // Rennen staat uit: Q wil één vaste snelheid, geen versnelling als je lang dezelfde kant op loopt.
   KAN_RENNEN: false,
   RENNEN_NA_MS: 450, // zo lang in één richting lopen, dan ga je rennen
-  RENNEN_FACTOR: 1.25, // rennen is een kwart sneller dan lopen, niet meer
+  RENNEN_FACTOR: 1.44, // rennen: 1,25 x lopen, en daarna nog 1,15 x zo snel (Q, 30-11)
   KAN_DUBBELSPRONG: true,
   DUBBEL_KRACHT: 0.8,
   KAN_DASH: true,
   DASH_RENNEN: true, // dashknop vasthouden = rennen (RENNEN_FACTOR), ook als KAN_RENNEN uit staat
   DASH_SNELHEID: 320,
-  DASH_MS: 150,
+  DASH_MS: 195, // 1,3 x zo ver als eerst (Q, 30-11)
   KAN_MUURSPRONG: true,
   MUUR_GLIJ: 70,     // zo snel glij je langs een muur naar beneden
   COYOTE_MS: 90,     // nog springen net na de rand
@@ -43,6 +43,12 @@ export const HELD = {
   SLIDE_SNELHEID: 260,
   SALTO_MS: 420, // zo lang duurt de salto bij de dubbelsprong
   SLAG_PAUZE_MS: 320,
+  COMBO_PAUZE_MS: 230,  // slag 1 en 2 van de combo: sneller door naar de volgende
+  COMBO_VENSTER_MS: 380, // zo lang na een slag telt de volgende druk als volgende slag
+  SLAG3_MS: 240,         // de derde slag: groter en harder
+  SLAG3_PAUZE_MS: 460,
+  SLAG3_KRACHT: 2.5,
+  DASHSLAG_KRACHT: 2.5,
   DASHSLAG_VENSTER: 250, // zo lang na een dash telt slaan nog als dash-aanval
   DASHSLAG_MS: 320,      // zo lang duurt de dash-aanval
   DASHSLAG_SNELHEID: 330,
