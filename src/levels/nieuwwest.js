@@ -15,9 +15,9 @@
 // a Forens, q Marktbezoeker, y Parkganger,
 // w Winkelwagen (van de bewoner ernaast; op hol als een zakenpersoon die bewoner opzij duwt), f Fatbike (verkeer).
 
-// Romée Smithuis (Meentcoop). Tot haar eigen plaatjes er zijn: de eerste buurtbewoner.
-const FIGUUR_ROMEE = 'prater_1';
-const PORTRET_ROMEE = 'portret_prater_1';
+// Romée Smithuis (Meentcoop), getekend naar een foto (Q, 30-11).
+const FIGUUR_ROMEE = 'romee';
+const PORTRET_ROMEE = 'portret_romee';
 
 export const nieuwwest = {
   naam: 'Nieuw-West',
