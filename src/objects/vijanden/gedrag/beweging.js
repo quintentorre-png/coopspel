@@ -430,7 +430,7 @@ export const steekDuik = ({ wachtMs = 1500, mikMs = 520, snelheid = 250, steekMs
 // Fatbike: gewoon verkeer. Hij is er pas als hij in beeld rijdt: hij komt rustig van rechts het
 // scherm in, belt, roept iets nonchalants en rijdt door naar links. Bij water of een gat draait
 // hij om (niet erin). Uit beeld verdwijnt hij, en na een poosje komt er weer een van rechts.
-export const verkeer = ({ snelheid = 115, gebied = 420, scheldZinnen = ['Opzij!', 'Kijk uit, man!', 'Uit de weg!', 'Fietspad, hallo!', 'Rustig, rustig...'] } = {}) => () => ({
+export const verkeer = ({ snelheid = 115, gebied = 420, bel = 'Ring ring!', scheldZinnen = ['Opzij!', 'Kijk uit, man!', 'Uit de weg!', 'Fietspad, hallo!', 'Rustig, rustig...'] } = {}) => () => ({
   start(v) {
     v.rijdt = false; v.geroepen = false; v.richting = -1; v.wacht = 600;
     v.setVisible(false); v.body.enable = false;
@@ -460,7 +460,7 @@ export const verkeer = ({ snelheid = 115, gebied = 420, scheldZinnen = ['Opzij!'
     if (b.blocked.left) v.richting = 1;
     if (b.blocked.right) v.richting = -1;
     const inBeeld = v.x > cam.x && v.x < cam.right;
-    if (!v.gebeld && inBeeld) { v.gebeld = true; v.scene.zegIets(v, 'Ring ring!'); }
+    if (!v.gebeld && inBeeld) { v.gebeld = true; if (bel) v.scene.zegIets(v, bel); }
     const voor = (h.x - v.x) * v.richting;
     if (!v.geroepen && inBeeld && voor > 0 && voor < 90) {
       v.geroepen = true;

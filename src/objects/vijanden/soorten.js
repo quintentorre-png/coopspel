@@ -7,7 +7,7 @@ import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
-import { supporterStroom, voetbalStroom } from './gedrag/zuidoost.js';
+import { supporterStroom, voetbalStroom, olievat, kreeft } from './gedrag/zuidoost.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -62,8 +62,44 @@ const LIJST = [
     gedrag: [supporterStroom()] },
   { naam: 'Voetbal', level: 'Zuidoost', b: 11, h: 11, kleur: 0xffffff, vorm: 'rond', levens: 1, knuffel: false, pogoBaar: false,
     gedrag: [voetbalStroom()] },
-  { naam: 'Olievat', level: 'Zuidoost', b: 21, h: 21, kleur: 0x707070, vorm: 'rond', levens: 3,
-    gedrag: [rollen()] },
+  // Buurtbewoners in de Amsterdamse Poort (Q 30-11: levendig, mensen uit allerlei culturen). Lopen heen en weer, knuffel mag.
+  { naam: 'Poortganger', level: 'Zuidoost', b: 18, h: 40, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
+    vriendelijk: true, pogoBaar: false, art: ['zo_mens1', 'zo_mens2', 'zo_mens3', 'zo_mens4', 'zo_mens5', 'zo_mens6', 'zo_mens7', 'zo_mens8'],
+    vervanger: ['bewoner_1', 'bewoner_2'], gedrag: [lopen({ snelheid: 20, bereik: 110 })] },
+  // Olievat (idee van Q, vijandendoc): hupt rechtop rond, valt soms om en rolt dan hard op je af.
+  // Raak hem als hij rechtop staat; tijdens het rollen spring je eroverheen.
+  { naam: 'Olievat', level: 'Zuidoost', b: 18, h: 27, kleur: 0x7a4a2a, levens: 3, knuffel: 'ko', pogoBaar: true,
+    gedrag: [olievat()] },
+  // Stadsdieren van Zuidoost (vijandendoc, Q 30-11). Tot de art-thread ze tekent: een oud plaatje met een kleurtje.
+  // Kauwen (deel 1): met z'n drieën op de patat, ze duiken vlak na elkaar (fase 0, 1, 2).
+  { naam: 'Kauw', level: 'Zuidoost', b: 17, h: 11, kleur: 0x2a2a30, levens: 1, knuffel: 'ko',
+    zwaartekracht: false, botst: false, hoogte: 84, vervanger: 'vijand_Meeuw',
+    gedrag: [meeuwDuik({ wachtMs: 3000, bereik: 170, snelheid: 46 }), () => ({ start(v) {
+      v.duikWacht = 900 + (v.soort.fase || 0) * 320;
+      if (v.artSleutel === 'vijand_Meeuw') v.setTint(0x4a4a58);
+    } })] },
+  // Zwarte kraai (deel 2): zit op een flatrand of lantaarnpaal, krast KRA! en duikt dan.
+  { naam: 'Kraai', level: 'Zuidoost', b: 19, h: 14, kleur: 0x1c1c22, levens: 1, knuffel: 'ko',
+    zwaartekracht: false, botst: false, hoogte: 10, vervanger: 'vijand_Meeuw',
+    gedrag: [opvliegen({ dichtbij: 140, hoogte: 60 }), () => ({ start(v) { if (v.artSleutel === 'vijand_Meeuw') v.setTint(0x30303a); } })] },
+  // Visdief (deel 3): hangt boven het water, mikt en stort zich pijlsnel omlaag.
+  { naam: 'Visdief', level: 'Zuidoost', b: 23, h: 10, kleur: 0xf4f4f4, levens: 1, knuffel: 'ko', koOnderaan: true,
+    zwaartekracht: false, botst: false, hoogte: 80, vervanger: 'vijand_Meeuw',
+    gedrag: [steekDuik({ snelheid: 300, mikMs: 600, wachtMs: 1800 })] },
+  // Brasem (deel 2, vijvers in de Bijlmer): plat en zilver, springt laag.
+  { naam: 'Brasem', level: 'Zuidoost', b: 20, h: 20, kleur: 0xc8ccd0, levens: 1, knuffel: 'ko',
+    zwaartekracht: false, botst: false, vast: true, vervanger: 'vijand_Snoek',
+    gedrag: [snoekSprong({ pauze: 2200, kracht: 260, zwaarte: 640 }), () => ({ start(v) { if (v.artSleutel === 'vijand_Snoek') v.setTint(0xd8dde2); } })] },
+  // Snoekbaars (deel 3, Gaasperplas): familie van de snoek, zelfde ritme maar sneller en hoger.
+  { naam: 'Snoekbaars', level: 'Zuidoost', b: 34, h: 14, kleur: 0x8a9a7a, levens: 1, knuffel: 'ko',
+    zwaartekracht: false, botst: false, vast: true, vervanger: 'vijand_Snoek',
+    gedrag: [snoekSprong({ pauze: 1900, kracht: 400, zwaarte: 760, waarschuw: 650 }), () => ({ start(v) { if (v.artSleutel === 'vijand_Snoek') v.setTint(0xb8c8a0); } })] },
+  // Rivierkreeft (deel 3, oevers): van voren knipt hij terug, er bovenop springen werkt wel.
+  { naam: 'Rivierkreeft', level: 'Zuidoost', b: 23, h: 15, kleur: 0xb83a2a, levens: 1, knuffel: false, pogoBaar: true,
+    vervanger: 'vijand_Rat', gedrag: [kreeft(), () => ({ start(v) { if (v.artSleutel === 'vijand_Rat') v.setTint(0xe0503a); } })] },
+  // Veegwagen (deel 1): na afloop veegt hij de straat. Niet te verslaan; spring erover of rij mee op zijn dak.
+  { naam: 'Veegwagen', level: 'Zuidoost', b: 76, h: 40, kleur: 0xe8e8e0, levens: 1, onkwetsbaar: true, vast: true, draagbaar: true,
+    gedrag: [verkeer({ snelheid: 70, gebied: 480, bel: 'Piep piep!', scheldZinnen: ['Even vegen!', 'Opzij, schoonmaak!', 'Al die patatbakjes...', 'Wij vegen, jullie feesten!'] })] },
   { naam: 'Roetwolk', level: 'Zuidoost', b: 29, h: 21, kleur: 0x505050, vorm: 'rond', levens: 1,
     zwaartekracht: false, botst: false, hoogte: 30, gedrag: [zwevenNaarHeld(), donkerMaken()] },
   { naam: 'Pijpleidingworm', level: 'Zuidoost', b: 16, h: 34, kleur: 0x7c7c7c, levens: 2,
