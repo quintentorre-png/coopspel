@@ -15,6 +15,10 @@
 // a Forens, q Marktbezoeker, y Parkganger,
 // w Winkelwagen (van de bewoner ernaast; op hol als een zakenpersoon die bewoner opzij duwt), f Fatbike (verkeer).
 
+// Romée Smithuis (Meentcoop), getekend naar een foto (Q, 30-11).
+const FIGUUR_ROMEE = 'romee';
+const PORTRET_ROMEE = 'portret_romee';
+
 export const nieuwwest = {
   naam: 'Nieuw-West',
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
@@ -66,12 +70,13 @@ export const nieuwwest = {
     { soort: 'ylamp', x: 155 },
     { soort: 'zuil', poster: 'cwb', x: 157.5 },
     { soort: 'boot', x: 164.5, y: 12.95 },
-    { soort: 'bouwplaats', x: 181 },               // wooncoöperatie Eureka! in aanbouw
+    { soort: 'bouwplaats', x: 181, randjes: true }, // zwarte randjes: hier kun je op staan               // wooncoöperatie Eureka! in aanbouw
     { soort: 'ylamp', x: 196 },
     { soort: 'boot', x: 203, y: 12.95 },
     { soort: 'boot', x: 209.5, y: 12.95 },
     { soort: 'ylamp', x: 218 },
     { soort: 'zuil', poster: 'tuinenvanwest', x: 226 },
+    { soort: 'bbq', x: 226 },                       // de barbecue van de buurman (Q 30-11)
     { soort: 'zuil', poster: 'rupare', x: 232 },
     // Buiten achter de buurtkamer: oefenen met het zwaard
     { soort: 'zuil', poster: 'cwb', x: 301 },
@@ -80,7 +85,8 @@ export const nieuwwest = {
   // Losse ladders: x = midden in tegels, van = bovenkant, tot = onderkant (in tegels).
   ladders: [],
   // Wie er staat bij de N's (in volgorde): echte figuren in plaats van grijze blokjes (Q, 30-11).
-  praters: ['prater_1', 'prater_2', 'prater_3', 'prater_4'],
+  vanzelfPraten: [1], // Romée bij de metro spreekt je zelf aan
+  praters: [FIGUUR_ROMEE, 'prater_2', 'prater_3', 'prater_4'],
   // Munten die hoger liggen dan de kaart (boven het scherm): x en y in tegels.
   extraMunten: [
     { x: 56, y: -1 },
@@ -117,9 +123,15 @@ export const nieuwwest = {
   ],
   // Gesprekken met buurtbewoners, in volgorde van de N's in de kaart.
   gesprekken: [
+    // Romée Smithuis van Meentcoop wacht je op bij de metro (Q, 30-11). Ze spreekt je zelf aan.
     [
-      { spreker: 'Buurtbewoner', portret: 'portret_prater_1', tekst: 'Ga je naar de buurtkamer? Ze zochten je al.' },
-      { spreker: 'Buurtbewoner', portret: 'portret_prater_1', tekst: 'Pas op voor die types in pak. En voor de meeuwen: bukken als ze duiken!' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Hé, daar ben je! Welkom in Nieuw-West.' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Ik ben Romée, van Meentcoop. Dat is een vereniging van Amsterdamse coöperaties.' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Wij hebben een opdracht voor je, van Community Wealth Building in RuParé.' },
+      { spreker: 'Jij', tekst: 'RuParé? Waar is dat?' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Gewoon rechtdoor, door de wijk. Ga daarheen en kijk wat er speelt.' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Pas op voor die types in pak. En voor de meeuwen: bukken als ze duiken!' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Succes!' },
     ],
     // Markt op het Osdorpplein: eten uit de hele wereld.
     [

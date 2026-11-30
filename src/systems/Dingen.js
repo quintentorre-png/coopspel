@@ -24,8 +24,11 @@ export const DINGEN = {
   // Ronde 7: Osdorpplein, de bouwcoöperatie en het Sloterpark. zak = zoveel pixels stoep onderaan het plaatje
   // (die zakt in de straat weg).
   winkelcentrum: { b: 256, h: 139, zak: 10, vlakken: [[9, 35, 79], [36, 70, 108], [71, 104, 116], [105, 138, 124], [139, 172, 132], [173, 226, 137], [227, 249, 130]] },
+  // Eureka! in aanbouw (Q 30-11: je moet er echt op kunnen klimmen): keet, steigers, kraan, en ook de
+  // betonnen randen van de verdiepingen in de bakstenen gevels.
   bouwplaats: { b: 256, h: 137, zak: 9, vlakken: [[29, 70, 38], [107, 129, 35], [107, 129, 54], [107, 129, 74], [70, 131, 104],
-    [187, 230, 36], [187, 230, 55], [187, 230, 74], [187, 230, 94], [132, 182, 105], [132, 255, 130]], klim: [[124, 74, 9], [212, 130, 36]] },
+    [187, 230, 36], [187, 230, 55], [187, 230, 74], [187, 230, 94], [132, 182, 105], [132, 255, 130],
+    [132, 182, 49], [132, 182, 75], [232, 255, 49], [232, 255, 75], [232, 255, 105]], klim: [[124, 74, 9], [212, 130, 36]] },
   meervaart: { b: 256, h: 151, zak: 9, vlakken: [[10, 38, 52], [39, 72, 136], [73, 111, 147], [112, 125, 141], [126, 156, 93], [157, 212, 99], [213, 230, 95]] },
   ylamp: { b: 31, h: 104, vlakken: [[0, 30, 101]], klim: [[15, 101, 0]] },
   // Ronde 8: bekende plekken en gemeenschapsplekken in Nieuw-West.
@@ -36,6 +39,8 @@ export const DINGEN = {
   kaskantine: { b: 122, h: 91, zak: 12, vlakken: [[40, 80, 90], [82, 110, 66], [60, 96, 56]], klim: [[112, 66, 12]] },
   // Aanplakzuil met een poster (in het level: { soort: 'zuil', poster: 'cwb', x }). Bovenop kun je staan.
   zuil: { b: 60, h: 62, vlakken: [[1, 58, 61]] },
+  // Kogelbarbecue van de buurman aan de Sloterplas (Q 30-11). Zonder plaatje tekent de code hem zelf (tekenBbq).
+  bbq: { b: 28, h: 30, vlakken: [], teken: tekenBbq, rook: [14, 6] },
   iamsterdam: { b: 330, h: 57, vlakken: [[0, 23, 55], [44, 66, 36], [71, 113, 37], [124, 141, 37], [148, 160, 47], [161, 191, 38], [198, 234, 37], [240, 252, 55], [257, 276, 38], [284, 308, 37], [312, 325, 37]] },
   galerijflat: { b: 191, h: 143, zak: 3, vlakken: [[24, 166, 31], [24, 166, 61], [24, 166, 91], [24, 166, 121], [0, 190, 139]], klim: [[11, 139, 3]] }, // Osdorp: galerijflat, trappenhuis = ladder
   landschap: { b: 128, h: 110, vlakken: [[65, 118, 58], [38, 90, 76], [40, 73, 88], [15, 50, 103]] }, // Groot Landschap (Couzijn)
@@ -111,6 +116,8 @@ export function bouwDingen(scene, level, vloerY) {
     vlak.body.checkCollision.right = false;
   };
   (level.dingen || []).forEach((d) => {
+    const eigen = (level.eigenDingen && level.eigenDingen[d.soort]) || DINGEN[d.soort];
+    if (eigen && eigen.teken && !scene.textures.exists(`ding_${d.soort}`)) eigen.teken(scene, `ding_${d.soort}`);
     // Een level mag eigen soorten meenemen (level.eigenDingen), dan blijft deze lijst kort.
     const soort = (level.eigenDingen && level.eigenDingen[d.soort]) || DINGEN[d.soort];
     if (!soort) return;
@@ -155,7 +162,7 @@ export function bouwDingen(scene, level, vloerY) {
       if (!sleutel) scene.add.rectangle(x, y, b, 4, 0x9a9a9a).setOrigin(0).setDepth(-1);
       else if (location.search.includes('vlakken')) scene.add.rectangle(x, y, b, 2, 0xff0000).setOrigin(0).setDepth(40);
       // Een zwart lijntje met korte randjes laat zien waar je kunt staan (Q: zwart en duidelijk, nooit breder dan het gebouw).
-      if (level.randjes && sleutel && soort.randje !== false) {
+      if ((level.randjes || d.randjes) && sleutel && soort.randje !== false) {
         scene.add.rectangle(x, y, b, 2, 0x000000, 1).setOrigin(0).setDepth(-1);
         scene.add.rectangle(x, y + 2, b, 1, 0xfff4d8, 0.35).setOrigin(0).setDepth(-1);
         scene.add.rectangle(x, y, 1, 5, 0x000000, 1).setOrigin(0).setDepth(-1);
@@ -164,6 +171,8 @@ export function bouwDingen(scene, level, vloerY) {
       // Alleen de bovenkant telt: van onder of opzij ga je er gewoon langs.
       maakVlak(x, y, b);
     });
+    // Rook die opstijgt (soort.rook = [x, hoogte] in het plaatje), bijv. boven de barbecue.
+    if (soort.rook) rookPluim(scene, links + soort.rook[0], onder - soort.h + soort.rook[1]);
     (soort.klim || []).forEach(([kx, boven, onderkant]) => {
       ladders.push({ x: links + kx, top: onder - boven, bottom: onder - onderkant });
     });
@@ -180,4 +189,37 @@ export function bouwDingen(scene, level, vloerY) {
   scene.ladders = ladders;
   scene.hekjes = hekjes;
   return vlakken;
+}
+
+// Een simpele kogelbarbecue op drie pootjes met gloeiende kolen en worstjes (tot Art een plaatje levert).
+function tekenBbq(scene, sleutel) {
+  const g = scene.make.graphics({ x: 0, y: 0, add: false });
+  const zwart = 0x1a1423;
+  // Pootjes en wieltje
+  g.fillStyle(zwart).fillRect(6, 17, 2, 13).fillRect(20, 17, 2, 13).fillRect(13, 18, 2, 10);
+  g.fillStyle(0x3a3440).fillRect(4, 27, 4, 3).fillRect(20, 27, 4, 3);
+  // Ketel (halve bol)
+  g.fillStyle(zwart).fillEllipse(14, 11, 26, 16);
+  g.fillStyle(0x2e2a38).fillEllipse(14, 11, 24, 14);
+  g.fillStyle(0x4a4458).fillRect(5, 11, 3, 3).fillRect(4, 14, 3, 2);           // glans
+  // Bovenkant: rooster met kolen
+  g.fillStyle(zwart).fillRect(1, 7, 26, 4);
+  g.fillStyle(0xd64045).fillRect(3, 8, 22, 2);
+  g.fillStyle(0xf2b33d).fillRect(5, 8, 3, 1).fillRect(12, 9, 4, 1).fillRect(19, 8, 3, 1);
+  g.fillStyle(0x9a96a3).fillRect(2, 7, 24, 1);                                   // rooster
+  // Worstjes en een burger
+  g.fillStyle(0x7a3a26).fillRect(4, 5, 7, 2).fillRect(16, 5, 7, 2);
+  g.fillStyle(0xa8543f).fillRect(5, 5, 5, 1).fillRect(17, 5, 5, 1);
+  g.fillStyle(0x5a3020).fillRect(11, 4, 5, 3);
+  g.generateTexture(sleutel, 28, 30);
+  g.destroy();
+}
+
+// Rookwolkjes die langzaam opstijgen en vervagen.
+function rookPluim(scene, x, y) {
+  scene.time.addEvent({ delay: 420, loop: true, callback: () => {
+    const r = scene.add.circle(x + Phaser.Math.Between(-3, 3), y, Phaser.Math.Between(2, 4), 0xe8e4dc, 0.55).setDepth(-1);
+    scene.tweens.add({ targets: r, y: y - 26, x: r.x + Phaser.Math.Between(-6, 6), scale: 2.2, alpha: 0, duration: 1800,
+      ease: 'Sine.easeOut', onComplete: () => r.destroy() });
+  } });
 }

@@ -26,7 +26,8 @@ const LIJST = [
   { naam: 'Rat', level: 'Nieuw-West', b: 17, h: 8, kleur: 0x6a6a6a, levens: 1,
     gedrag: [lopen({ snelheid: 48 })] },
   { naam: 'Zakenman', level: 'Nieuw-West', b: 18, h: 41, kleur: 0x8c8c8c, levens: 2, schade: 0, knuffel: 'ko',
-    art: ['vijand_Zakenman', 'vijand_Zakenman2', 'vijand_Zakenman3', 'vijand_Zakenman4', 'vijand_Zakenman5'],
+    // Alleen zakenmannen met een duw-animatie (Q 30-11: de eerste had er geen).
+    art: ['vijand_Zakenman2', 'vijand_Zakenman3', 'vijand_Zakenman4', 'vijand_Zakenman5'],
     vervanger: 'vijand_Maatpakje', gedrag: [lopen({ snelheid: 32, bereik: 96 }), duwAanval()] }, // Q: lopen hun eigen pad, duwen wie in de weg staat
   { naam: 'Meeuw', level: 'Nieuw-West', b: 22, h: 13, kleur: 0xf0f0f0, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, hoogte: 92, gedrag: [meeuwDuik()] },

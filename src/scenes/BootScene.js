@@ -157,9 +157,9 @@ export class BootScene extends Phaser.Scene {
     maakKaartTexturen(this);
     // Gewone speellink: meteen Nieuw-West, zoals altijd. Met ?test de speeltuin, met ?level=naam dat level.
     // Titelscherm en kaart staan (nog) los om te testen: ?menu = titelscherm, ?kaart = meteen de kaart.
-    // ?level=naam&reis komt van de kaart (als een level andere art nodig had): eerst de reis.
+    // ?level=naam&wereld=naam komt van de kaart (als een level andere art nodig had). Oude ?reis-links ook.
     const zoek = new URLSearchParams(location.search);
-    if (zoek.has('reis')) this.scene.start('reis', { level: this.keuze.naam });
+    if (zoek.has('reis')) this.scene.start('level', { level: this.keuze.naam, vanKaart: this.keuze.naam });
     else if (zoek.get('wereld')) this.scene.start('level', { level: this.keuze.naam, vanKaart: zoek.get('wereld') });
     else if (zoek.has('menu') || zoek.has('spel')) this.scene.start('titel');
     else if (zoek.has('kaart')) this.scene.start('kaart');

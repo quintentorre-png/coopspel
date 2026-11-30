@@ -1,0 +1,45 @@
+{
+ "_uitleg": "Art van Zuidoost deel 4: De Groene Hub van binnen en het groene dak (eindbaas Olie-Monster). erft: zuidoost3 -> zuidoost2 -> zuidoost1. Script: project-map art/zuidoost4/stijlgids/maak.py.",
+ "erft": "zuidoost3",
+ "lucht": "#e8785a",
+ "plaatjes": {
+  "tegels": "tegels/tegels.png",
+  "tegels_platform": "tegels/tegels_platform.png",
+  "tegels_school": "tegels/tegels_school.png",
+  "tegels_park": "tegels/tegels_park.png",
+  "ding_watertank": "dingen/watertank.png",
+  "ding_zonnepaneel": "dingen/zonnepaneel.png",
+  "baas_kop": "vijanden/baas_kop.png",
+  "baas_kop_ko": "vijanden/baas_kop_ko.png",
+  "baas_kop_spuug": "vijanden/baas_kop_spuug.png",
+  "baas_oliemonster_bron": "vijanden/baas_oliemonster_bron.png",
+  "baas_oliemonster_geraakt": "vijanden/baas_oliemonster_geraakt.png",
+  "baas_oliemonster_verslagen": "vijanden/baas_oliemonster_verslagen.png",
+  "baas_oliemonster_woest": "vijanden/baas_oliemonster_woest.png",
+  "baas_olievlek": "vijanden/baas_olievlek.png",
+  "baas_opduiken": "vijanden/baas_opduiken.png"
+ },
+ "stroken": {},
+ "anims": {},
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": -24
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 624
+  }
+ ]
+}

@@ -12,11 +12,12 @@ import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
 import { Held } from '../objects/Held.js';
 import { Handschoenen } from '../objects/baas/Handschoenen.js';
+import { OlieMonster } from '../objects/baas/OlieMonster.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
 import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
 import { bouwDingen } from '../systems/Dingen.js';
-import { markeerGehaald } from '../kaart/plekken.js';
+import { markeerGehaald, gehaald, plekVanLevel, extraHarten } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken } from '../systems/Verdrinken.js';
 
@@ -70,7 +71,10 @@ export class LevelScene extends Phaser.Scene {
     const grondY = this.lvl.hoogte - 2 * TEGEL;
     this.werkAchtergrondBij = plaatsAchtergrond(this, grondY);
 
+    // Hoeveel harten: het gewone aantal, plus één per wereld die je al gehaald hebt (alleen in het hele spel, via de kaart).
+    this.maxLevens = HELD.LEVENS + (this.vanKaart ? extraHarten() : 0);
     this.held = new Held(this, this.lvl.start.x, this.lvl.start.y);
+    this.held.levens = this.maxLevens;
 
     const { laag, blokken, munten, vlag } = this.lvl;
     // Je mag boven het scherm uit (Q): de wereld loopt tot ver boven rij 0, de camera gaat mee.
@@ -86,7 +90,9 @@ export class LevelScene extends Phaser.Scene {
       (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + 10);
     this.vijanden = new Vijandbeheer(this);
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
-    this.baas = this.levelData.baas === 'handschoenen' ? new Handschoenen(this, this.levelData.arena) : null;
+    // Eindbaas (Zuidoost deel 4): het Olie-Monster op het groene dak van De Groene Hub.
+    const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster };
+    this.baas = BAZEN[this.levelData.baas] ? new BAZEN[this.levelData.baas](this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));
     // Eigen systemen van een level (bijv. de wolvenjacht of de rijdende metro in de eindwereld).
     this.systemen = (this.levelData.systemen || []).map((maak) => maak(this, this.levelData));
@@ -291,7 +297,7 @@ export class LevelScene extends Phaser.Scene {
       held.levens -= 1;
       this.naarCheckpoint();
     }
-    if (this.lvl.oneindigLeven && held.levens < 1) { held.levens = HELD.LEVENS; this.hud.werkBij(); }
+    if (this.lvl.oneindigLeven && held.levens < 1) { held.levens = this.maxLevens; this.hud.werkBij(); }
     if (held.levens <= 0) { if (KO_AAN()) { this.hud.werkBij(); startKnockout(this); } else this.herstart(); }
 
     this.werkAchtergrondBij(this.cameras.main);
@@ -556,9 +562,10 @@ export class LevelScene extends Phaser.Scene {
   herstart() {
     this.scene.stop('hud');
     if (this.klaar && this.vanKaart) {
+      const nieuw = !gehaald().includes(this.vanKaart) && !!plekVanLevel(this.vanKaart);
       markeerGehaald(this.vanKaart);
       markeerGehaald(this.levelNaam);
-      this.scene.start('kaart', { vorige: this.vanKaart });
+      this.scene.start('kaart', { vorige: this.vanKaart, nieuwHart: nieuw });
       return;
     }
     this.scene.restart();

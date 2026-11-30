@@ -43,7 +43,7 @@ export class Uitleg {
       backgroundColor: 'rgba(0,0,0,0.75)', padding: { x: 8, y: 6 },
     }).setOrigin(0.5, 0).setDepth(80);
 
-    this.vraag = scene.add.text(12 + HELD.LEVENS * 9, 6, '?', {
+    this.vraag = scene.add.text(12 + ((scene.level && scene.level.maxLevens) || HELD.LEVENS) * 9, 6, '?', {
       fontFamily: 'monospace', fontSize: '10px', color: '#ffffff',
       backgroundColor: '#444444', padding: { x: 3, y: 0 },
     }).setDepth(80).setInteractive();

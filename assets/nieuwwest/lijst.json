@@ -49,7 +49,8 @@
     "portret_prater_1": "portretten/portret_prater_1.png",
     "portret_prater_2": "portretten/portret_prater_2.png",
     "portret_prater_3": "portretten/portret_prater_3.png",
-    "portret_prater_4": "portretten/portret_prater_4.png"
+    "portret_prater_4": "portretten/portret_prater_4.png",
+    "portret_romee": "portretten/portret_romee.png"
   },
   "stroken": {
     "held_stil": {
@@ -735,6 +736,12 @@
       "bestand": "held/heldz_optrekken.png",
       "b": 96,
       "h": 136,
+      "schaal": 0.9
+    },
+    "romee": {
+      "bestand": "personen/romee.png",
+      "b": 64,
+      "h": 64,
       "schaal": 0.9
     }
   },
@@ -1688,7 +1695,7 @@
       "strook": "prater_2",
       "frames": [
         0,
-        5
+        0
       ],
       "fps": 6,
       "herhaal": true
@@ -1962,6 +1969,15 @@
       ],
       "fps": 14,
       "herhaal": false
+    },
+    "romee_stil": {
+      "strook": "romee",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 6,
+      "herhaal": true
     }
   },
   "lagen": [
