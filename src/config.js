@@ -31,8 +31,8 @@ export const HELD = {
   DUBBEL_KRACHT: 0.8,
   KAN_DASH: true,
   DASH_RENNEN: true, // dashknop vasthouden = rennen (RENNEN_FACTOR), ook als KAN_RENNEN uit staat
-  DASH_SNELHEID: 320,
-  DASH_MS: 195, // 1,3 x zo ver als eerst (Q, 30-11)
+  DASH_SNELHEID: 380, // iets sneller (Q, 30-11)
+  DASH_MS: 219, // 380 x 0,219 = 83 px: 1,3 x en daarna nog 1,33 x zo ver als eerst (Q, 30-11)
   KAN_MUURSPRONG: true,
   MUUR_GLIJ: 70,     // zo snel glij je langs een muur naar beneden
   COYOTE_MS: 90,     // nog springen net na de rand
