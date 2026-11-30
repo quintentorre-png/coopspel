@@ -3,6 +3,7 @@
  "erft": "noord2",
  "lucht": "#d8a8a8",
  "plaatjes": {
+  "tegels": "tegels/tegels.png",
   "ding_faralda": "dingen/faralda.png",
   "ding_ijhallen": "dingen/ijhallen.png",
   "ding_kraanspoor": "dingen/kraanspoor.png",

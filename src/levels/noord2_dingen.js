@@ -1,7 +1,7 @@
 // Gemaakt door project-map art/noord/stijlgids/maak2.py: gebouwen van Noord met hun platforms.
 // Zelfde velden als DINGEN in src/systems/Dingen.js (b, h, zak, vlakken, hekjes, klim, trap). Gebruikt via level.eigenDingen.
 export const NOORD2_DINGEN = {
-  metro: {b: 344, h: 176, zak: 4, vlakken: [[74, 296, 50], [72, 290, 126]], trappen: [[24, 6, 76, 54], [296, 50, 338, 2]]}, // metro Noorderpark: perron op de dijk, het dak, trap links en de dijk rechts af
+  metro: {b: 344, h: 192, zak: 20, vlakken: [[30, 276, 74], [276, 343, 70], [16, 328, 140]], trappen: [[26, 22, 110, 74]]}, // metro Noorderpark (opnieuw, naar foto): trap links omhoog, het perron met de metro, het ovale dak
   bad: {b: 344, h: 157, zak: 11, vlakken: [[36, 168, 47], [72, 296, 77], [236, 314, 55]]}, // Noorderparkbad: lage dak, hoge dak, schuine dak rechts
   winkels: {b: 344, h: 191, zak: 6, vlakken: [[30, 315, 165], [35, 128, 55], [252, 310, 55], [135, 190, 47], [197, 250, 47], [40, 72, 62], [92, 124, 62], [33, 122, 98], [40, 72, 124], [92, 124, 124], [126, 142, 61], [220, 239, 61], [288, 305, 61], [170, 189, 96], [266, 285, 96], [126, 142, 131], [220, 239, 131]]}, // Van der Pekstraat: dak, reclameborden, luifels, vensterbanken
   mos: {b: 192, h: 335, zak: 4, vlakken: [[8, 135, 163], [25, 48, 53], [83, 106, 53], [25, 48, 87], [83, 106, 85], [25, 48, 121], [83, 106, 121], [10, 60, 31], [123, 175, 31], [126, 176, 309]]}, // Mosplein: dak, balkons, luifels, boven op de toren
