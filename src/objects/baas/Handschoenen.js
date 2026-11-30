@@ -33,6 +33,8 @@ const STANDEN = {
 };
 const WAARSCHUW = [700, 500, 350];   // ms aankondiging per fase
 const TEMPO = [1, 1.25, 1.5];
+// Klappen per handschoen voor hij neergaat (Q 30-11: 1,6 keer de oude 4).
+const HAND_KLAPPEN = Math.round(4 * 1.6);
 const VENSTER = 4500;   // ms dat de hoed kwetsbaar is als allebei de handen neer zijn
 const SNELLER = 0.1;   // per ronde zoveel sneller
 const KRETEN = {
@@ -379,7 +381,7 @@ export class Handschoenen {
     h.slagen += 1;
     h.beeld.setTintFill(0xffffff);
     this.s.time.delayedCall(70, () => h.beeld.active && h.beeld.clearTint());
-    if (h.slagen >= 4) this.verdoof(h);
+    if (h.slagen >= HAND_KLAPPEN) this.verdoof(h);
   }
 
   verdoof(h) {
