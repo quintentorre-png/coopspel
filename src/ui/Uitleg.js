@@ -1,5 +1,6 @@
-// Uitleg van de besturing. Staat bij de start in beeld en verdwijnt als je
-// een stukje gelopen hebt. Met H of het vraagteken haal je hem terug.
+// Uitleg van de besturing (Q 30-11): bij de start alleen de simpelste uitleg en alleen op de computer.
+// Op de telefoon geen uitleg bij de start. Hij verdwijnt als je een stukje gelopen hebt.
+// Met H of het vraagteken krijg je de hele lijst.
 import { HELD } from '../config.js';
 
 // Elke rij: [toets, wat het doet, alleen als (vaardigheid)]. 'aanval' wordt slaan of knuffelen.
@@ -19,6 +20,14 @@ const TOETSEN = [
   ['nog eens springen in de lucht', 'dubbelsprong', 'dubbelsprong'],
   ['tegen muur + springen', 'muursprong'],
   ['H', 'uitleg aan of uit'],
+];
+
+// De simpelste uitleg, voor bij de start (alleen op de computer).
+const KORT = [
+  ['pijltjes', 'lopen'],
+  ['spatie', 'springen'],
+  ['X', 'aanval'],
+  ['shift', 'dash'],
 ];
 
 const AANRAAK = [
@@ -42,6 +51,7 @@ export class Uitleg {
     this.scene = scene;
     this.knoppen = knoppen;
     this.zelfDicht = false;   // al eens vanzelf verdwenen
+    this.kort = true;         // bij de start: alleen de simpelste uitleg
     this.tekst = scene.add.text(200, 22, '', {
       fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', lineSpacing: 3,
       backgroundColor: 'rgba(0,0,0,0.75)', padding: { x: 8, y: 6 },
@@ -55,14 +65,17 @@ export class Uitleg {
     scene.input.keyboard.on('keydown-H', () => this.wissel());
 
     this.vulTekst();
+    if (this.aanraak) this.verberg();   // telefoon: geen uitleg bij de start
   }
+
+  verberg() { this.zelfDicht = true; this.kort = false; this.tekst.setVisible(false); }
 
   vulTekst() {
     this.aanraak = this.knoppen.aan;
     const held = this.scene.level && this.scene.level.held;
     const kan = (held && held.vaardig) || {};
     const zwaard = !held || held.zwaard;
-    const rijen = (this.aanraak ? AANRAAK : TOETSEN)
+    const rijen = (this.aanraak ? AANRAAK : this.kort ? KORT : TOETSEN)
       .filter((r) => {
         if (!r[2]) return true;
         if (r[2] === 'bliksem' || r[2] === 'haak') return kan[r[2]] === true;   // krachten: alleen als je ze hebt
@@ -73,14 +86,18 @@ export class Uitleg {
     this.tekst.setText(['BESTURING', ...rijen.map(([k, w]) => `${k.padEnd(breed)}  ${w}`)].join('\n'));
   }
 
-  wissel() { this.tekst.setVisible(!this.tekst.visible); }
+  wissel() {
+    if (this.tekst.visible) { this.tekst.setVisible(false); this.kort = false; return; }
+    this.kort = false; this.zelfDicht = true;
+    this.vulTekst(); this.tekst.setVisible(true);
+  }
 
   // Elke frame: hoe ver de held al van de start is.
   bijwerken(afstand) {
-    if (this.aanraak !== this.knoppen.aan) this.vulTekst();
-    if (!this.zelfDicht && afstand > 220) {
-      this.zelfDicht = true;
-      this.tekst.setVisible(false);
+    if (this.aanraak !== this.knoppen.aan) {
+      this.vulTekst();
+      if (this.aanraak && !this.zelfDicht) this.verberg();
     }
+    if (!this.zelfDicht && afstand > 220) this.verberg();
   }
 }

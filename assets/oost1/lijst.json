@@ -45,7 +45,8 @@
   "portret_oost_student": "portretten/portret_oost_student.png",
   "portret_oost_buurvrouw": "portretten/portret_oost_buurvrouw.png",
   "portret_oost_fietser": "portretten/portret_oost_fietser.png",
-  "portret_oost_badjas": "portretten/portret_oost_badjas.png"
+  "portret_oost_badjas": "portretten/portret_oost_badjas.png",
+  "portret_oost_louisa": "portretten/portret_oost_louisa.png"
  },
  "stroken": {
   "water": {
@@ -253,6 +254,12 @@
   },
   "oost_badjas": {
    "bestand": "personen/oost_badjas.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_louisa": {
+   "bestand": "personen/oost_louisa.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -694,6 +701,16 @@
    "fps": 6,
    "herhaal": true,
    "_waarom": "zwaait naar je en wacht even"
+  },
+  "oost_louisa_stil": {
+   "strook": "oost_louisa",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true,
+   "_waarom": "zelfde bewoonster als in deel 5, geeft je de missie"
   }
  },
  "raakvlakken": {

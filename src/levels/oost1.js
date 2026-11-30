@@ -84,8 +84,7 @@ export const oost1 = {
   // Vijanden (Q 30-11): ratten in de metro, daarna makelaars; snoeken in het water, halsbandparkieten in de lucht.
   // Plaatjes komen van de art-thread; zolang ze er niet zijn een tijdelijk plaatje.
   vijanden: [
-    { naam: 'Rat', x: 16, vloer: 34 },        // metro, perron
-    { naam: 'Rat', x: 27, vloer: 34 },
+    // Q 30-11: geen ratten op de onderste laag (het perron); daar geeft de bewoonster je de missie.
     { naam: 'Rat', x: 20, vloer: 26 },        // metro, tussenverdieping
     // Makelaars (Q): de oma bij het tramhokje waarschuwt, één pand later de eerste. Daarna vooral op de daken.
     { naam: 'Makelaar', x: 80, vloer: 34 },     // Weesperplein, voor het café
@@ -110,11 +109,11 @@ export const oost1 = {
     { naam: 'Parkiet', x: 230, vloer: 30 },   // boven de pakhuizen
     { naam: 'Parkiet', x: 246, vloer: 24 },   // boven het laatste water
   ],
-  // Geen pop-up-uitleg (Q): bewoners waarschuwen je. De schoonmaker voor de ratten, de oma bij het tramhokje voor de makelaars.
+  // Geen pop-up-uitleg (Q): bewoners waarschuwen je. De bewoonster op het perron (missie en ratten), de oma bij het tramhokje voor de makelaars.
   // Alleen die twee spreken je zelf aan, en pas als je vlak naast ze staat. De oma heeft een uitroepteken.
   vanzelfPraten: [2, 4],
   uitroep: [4],
-  praters: ['oost_student', 'oost_schoonmaker', 'oost_fietser', 'oost_buurvrouw', 'oost_2', 'oost_3', 'oost_4', 'oost_5'],
+  praters: ['oost_student', 'oost_louisa', 'oost_fietser', 'oost_buurvrouw', 'oost_2', 'oost_3', 'oost_4', 'oost_5'],
   kaart: [
     "########################################                                                                                                                                                                                                                                 ",
     "########################################                                                                                                                                                                                                                                 ",
@@ -170,9 +169,13 @@ export const oost1 = {
       { spreker: 'Student', portret: 'portret_oost_student', tekst: 'Ben jij ook op weg naar boven? Ik woon al drie jaar bij mijn moeder.' },
       { spreker: 'Student', portret: 'portret_oost_student', tekst: 'Niet erg hoor. Maar ik sta op twaalf wachtlijsten.' },
     ],
-    [ // 2 metro, bij de roltrap, vlak voor de ratten (praat zelf)
-      { spreker: 'Schoonmaker', portret: 'portret_oost_schoonmaker', tekst: 'Hee grote! Kijk uit waar je loopt.' },
-      { spreker: 'Schoonmaker', portret: 'portret_oost_schoonmaker', tekst: 'Die ratten hier zijn brutaler dan de huurprijzen. Spring erop, dan zijn ze even van de kaart.' },
+    [ // 2 metro, perron: de bewoonster geeft de missie (praat zelf)
+      // Q 30-11: de bewoonster van deel 5 (gebaseerd op de voorzitter van het platform wooncoöperaties) geeft je de missie.
+      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Hé, daar ben je! De CWB-man zei al dat je zou komen. Welkom in Oost.' },
+      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Huizen hier worden opgekocht door beleggers. Makelaars drijven de prijzen op en buren moeten weg.' },
+      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Maar bij De Nieuwe Meent bouwen bewoners samen een huis dat nooit te koop komt: een wooncoöperatie.' },
+      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'De Oude Economie wil dat huis inpikken. Loop door Oost naar De Nieuwe Meent en help ons. Ik zie je daar!' },
+      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'O, en boven zitten ratten. Spring erop, dan zijn ze even van de kaart.' },
     ],
     [ // 3 net buiten de metro
       { spreker: 'Fietser', portret: 'portret_oost_fietser', tekst: 'Sorry, sorry! Moet door, heb een bezichtiging met 80 andere mensen.' },
