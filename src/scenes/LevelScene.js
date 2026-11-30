@@ -128,6 +128,7 @@ export class LevelScene extends Phaser.Scene {
       : this.lvl.personen.find((p) => p.dichtbij(held) && held.opGrond);
     this.lvl.personen.forEach((p) => p.toonWolkje(p === persoon));
     if (persoon && doe) {
+      persoon.alGesproken = true; if (persoon.uitroep) persoon.uitroep.destroy();
       this.checkpoint = { x: persoon.x, y: persoon.y };
       this.startGesprek(persoon.gesprek, persoon.eindigtLevel);
       return;
@@ -136,9 +137,9 @@ export class LevelScene extends Phaser.Scene {
     // Sommige mensen spreken je zelf aan als je langsloopt (Q, Oost): één keer per persoon.
     if (this.gesprekPauze <= 0) {
       const aanspreker = this.lvl.personen.find((p) => p.vanzelf && !p.alGesproken
-        && Math.abs(held.x - p.x) < 88 && Math.abs(held.body.bottom - p.y) < 24);
+        && Math.abs(held.x - p.x) < 26 && Math.abs(held.body.bottom - p.y) < 12);
       if (aanspreker) {
-        aanspreker.alGesproken = true;
+        aanspreker.alGesproken = true; if (aanspreker.uitroep) aanspreker.uitroep.destroy();
         this.checkpoint = { x: aanspreker.x, y: aanspreker.y };
         this.startGesprek(aanspreker.gesprek, aanspreker.eindigtLevel);
         return;

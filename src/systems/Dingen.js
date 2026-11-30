@@ -41,7 +41,7 @@ export const DINGEN = {
   landschap: { b: 128, h: 110, vlakken: [[65, 118, 58], [38, 90, 76], [40, 73, 88], [15, 50, 103]] }, // Groot Landschap (Couzijn)
 
   // Oost deel 1: Weesperplein en de Plantage (ronde 2: gewone panden op de voorgrond om op te springen)
-  lantaarn: { b: 26, h: 128, vlakken: [[2, 23, 120]], klim: [[13, 120, 0]] }, // Amsterdamse lantaarnpaal met kroon
+  lantaarn: { b: 26, h: 128, vlakken: [[3, 22, 95]], klim: [[13, 95, 0]] }, // Amsterdamse lantaarnpaal met kroon; staan op de onderrand van de lamp (Q)
   tramhokje: { b: 112, h: 72, zak: 5, vlakken: [[22, 98, 51]] },             // tramhalte Weesperplein: het dak
   woonboot_a: { b: 128, h: 48, vlakken: [[20, 97, 29]] },                 // woonboten: het platte dak
   woonboot_b: { b: 128, h: 48, vlakken: [[22, 100, 29]] },

@@ -6,6 +6,11 @@ import { Projectiel } from '../Projectiel.js';
 export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSneller = false, minPauze = 800, kleur = 0xdddddd, plaatje } = {}) => () => ({
   start(v) { v.gooiWacht = pauze; v.gooiPauze = pauze; },
   bijwerken(v, dt) {
+    // Zolang zijn bord weg is heeft hij niets in zijn hand (Q): hij blijft staan in zijn gooihouding tot het terug is.
+    if (v.bordWeg) { v.setVelocityX(0); return; }
+    // Pas gooien als hij goed in beeld is, en dan nog even wachten: nooit een bord uit het niets.
+    const zicht = v.scene.cameras.main.worldView;
+    if (v.x < zicht.x + 16 || v.x > zicht.right - 16 || v.y < zicht.y || v.y - 30 > zicht.bottom) { v.gooiWacht = Math.max(v.gooiWacht, 900); return; }
     v.gooiWacht -= dt * 1000;
     if (v.gooiWacht > 0 || v.afstandTotHeld() > bereik || v.verdoofd > 0) return;
     // Een boog die precies bij de held uitkomt (in 'tijd' seconden).
@@ -26,39 +31,55 @@ export const gooienBoog = ({ pauze = 2500, bereik = 170, kracht = 1, steedsSnell
 
 // Gooit een bord als boemerang: vliegt weg en komt terug.
 // achtRichtingen (Q, makelaar): gooit in een van 8 richtingen, ongeveer naar de held maar niet precies.
-export const boemerang = ({ pauze = 2600, bereik = 200, afstand = 130, snelheid = 150, achtRichtingen = false, plaatje = null, schaal = 1 } = {}) => () => ({
+export const boemerang = ({ pauze = 2600, bereik = 200, afstand = 130, snelheid = 150, achtRichtingen = false, plaatje = null, reserveplaatje = null, schaal = 1, loslaten = 280 } = {}) => () => ({
   start(v) { v.gooiWacht = 1000; },
   bijwerken(v, dt) {
+    // Zolang zijn bord weg is heeft hij niets in zijn hand (Q): hij blijft staan in zijn gooihouding tot het terug is.
+    if (v.bordWeg) { v.setVelocityX(0); return; }
+    // Pas gooien als hij goed in beeld is, en dan nog even wachten: nooit een bord uit het niets.
+    const zicht = v.scene.cameras.main.worldView;
+    if (v.x < zicht.x + 16 || v.x > zicht.right - 16 || v.y < zicht.y || v.y - 30 > zicht.bottom) { v.gooiWacht = Math.max(v.gooiWacht, 900); return; }
     v.gooiWacht -= dt * 1000;
     if (v.gooiWacht > 0 || v.afstandTotHeld() > bereik || v.verdoofd > 0) return;
     v.gooiWacht = pauze;
-    const richting = v.richtingNaarHeld();
-    v.richting = richting;
-    v.gooitTot = v.scene.time.now + 600;  // gooi-animatie
-    const start = { x: v.x, y: v.body.top + 6 };
-    let hoek = richting > 0 ? 0 : Math.PI;
-    if (achtRichtingen) {
-      const naar = Math.atan2(v.held.body.center.y - start.y, v.held.x - start.x);
-      const stap = Math.PI / 4;
-      hoek = (Math.round(naar / stap) + Phaser.Math.Between(-1, 1)) * stap;
-      // Niet de grond in gooien: dan vliegt hij schuin omhoog.
-      if (Math.sin(hoek) > 0.5) hoek = -hoek;
-    }
-    new Projectiel(v.scene, start.x, start.y, {
-      b: plaatje ? 18 : 12, h: plaatje ? 10 : 8, kleur: 0xeeeeee, doorMuren: true, leeftijd: 5000, plaatje, schaal,
-      vx: Math.cos(hoek) * snelheid, vy: Math.sin(hoek) * snelheid,
-      bijwerken: (p) => {
-        const ver = Phaser.Math.Distance.Between(p.x, p.y, start.x, start.y);
-        if (!p.keert && ver > afstand) p.keert = true;
-        if (p.keert) {
-          if (!v.active || v.ko) { p.weg(); return; }
-          const terug = new Phaser.Math.Vector2(v.x - p.x, v.body.top + 6 - p.y);
-          if (terug.length() < 8) { p.weg(); return; }
-          terug.normalize().scale(snelheid);
-          p.body.setVelocity(terug.x, terug.y);
-        }
-        p.angle += 12;
-      },
+    v.richting = v.richtingNaarHeld();
+    v.gooitTot = Infinity;  // gooi-animatie, en daarna lege handen tot het bord terug is
+    v.bordWeg = true;
+    if (v.kreet) v.kreet('gooien');
+    const klaar = () => { v.bordWeg = false; v.gooitTot = 0; v.gooiWacht = Math.max(v.gooiWacht, 700); };
+    // Het bord vertrekt pas als zijn arm naar voren zwaait (rond beeld 4 van de gooi-animatie).
+    v.scene.time.delayedCall(loslaten, () => {
+      if (!v.active || v.ko) { klaar(); return; }
+      // Het bord is hetzelfde bord als in zijn hand, even groot (Q).
+      let sleutel = typeof plaatje === 'function' ? plaatje(v) : plaatje;
+      if (sleutel && !v.scene.textures.exists(sleutel)) sleutel = reserveplaatje;
+      const start = { x: v.x + v.richting * 8, y: v.body.top + 6 };
+      let hoek = v.richting > 0 ? 0 : Math.PI;
+      if (achtRichtingen) {
+        const naar = Math.atan2(v.held.body.center.y - start.y, v.held.x - start.x);
+        const stap = Math.PI / 4;
+        hoek = (Math.round(naar / stap) + Phaser.Math.Between(-1, 1)) * stap;
+        // Niet de grond in gooien: dan vliegt hij schuin omhoog.
+        if (Math.sin(hoek) > 0.5) hoek = -hoek;
+      }
+      const bord = new Projectiel(v.scene, start.x, start.y, {
+        b: sleutel ? 18 : 12, h: sleutel ? 16 : 8, kleur: 0xeeeeee, doorMuren: true, leeftijd: 6000, plaatje: sleutel, schaal,
+        vx: Math.cos(hoek) * snelheid, vy: Math.sin(hoek) * snelheid,
+        bijwerken: (p) => {
+          const ver = Phaser.Math.Distance.Between(p.x, p.y, start.x, start.y);
+          if (!p.keert && ver > afstand) p.keert = true;
+          if (p.keert) {
+            if (!v.active || v.ko) { p.weg(); return; }
+            const terug = new Phaser.Math.Vector2(v.x - p.x, v.body.top + 6 - p.y);
+            if (terug.length() < 8) { p.weg(); return; }
+            terug.normalize().scale(snelheid);
+            p.body.setVelocity(terug.x, terug.y);
+          }
+          p.angle += 12;
+        },
+      });
+      // Bord terug (of kapotgeslagen): weer iets in zijn hand.
+      bord.once('destroy', klaar);
     });
   },
 });

@@ -30,7 +30,10 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     // Welk plaatje: vijand_<naam>, of uit soort.art (een lijstje, bijv. drie verschillende bewoners),
     // of zolang dat er niet is soort.vervanger (een ouder plaatje).
     const keuzes = soort.art ? [].concat(soort.art) : [`vijand_${soort.naam}`];
-    Vijand.teller = (Vijand.teller || 0) + 1;
+    // Per soort om de beurt een ander plaatje (bijv. vijf verschillende makelaars na elkaar).
+    Vijand.tellers = Vijand.tellers || {};
+    Vijand.tellers[soort.naam] = (Vijand.tellers[soort.naam] ?? -1) + 1;
+    Vijand.teller = Vijand.tellers[soort.naam];
     let artSleutel = keuzes[Vijand.teller % keuzes.length];
     if (!scene.textures.exists(artSleutel)) artSleutel = keuzes.find((k) => scene.textures.exists(k));
     if (!artSleutel && soort.vervanger) {
@@ -120,12 +123,19 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     return false;
   }
 
+  // Een kreet in een tekstballonnetje (soort.kreten: { gooien: [...], ko: [...] }), willekeurig gekozen.
+  kreet(moment) {
+    const lijst = this.soort.kreten && this.soort.kreten[moment];
+    if (lijst && lijst.length && this.active) this.scene.zegIets(this, Phaser.Utils.Array.GetRandom(lijst));
+  }
+
   // Verslagen: niet weg en niet dood, maar knock-out. Hij valt om (of speelt zijn ko-animatie),
   // zakt naar de grond als hij zweefde, en blijft liggen. Daarna telt hij niet meer mee.
   sterf() {
     this.gedrag.forEach((g) => g.bijDood && g.bijDood(this));
     this.ko = true;
     this.body.enable = false;
+    this.scene.time.delayedCall(300, () => this.kreet('ko'));
     if (this.label) this.label.destroy();
     this.setDepth(3);
     const kant = this.x < this.held.x ? -1 : 1; // valt van de held af
@@ -213,6 +223,9 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
           this.vloerX = this.x + dx;
           return Math.floor(y / 16) * 16;
         }
+        const vlak = (this.scene.lvl.dingVlakken ? this.scene.lvl.dingVlakken.getChildren() : [])
+          .find((d) => this.x + dx >= d.body.left && this.x + dx <= d.body.right && y >= d.body.top && y < d.body.top + 4);
+        if (vlak) { this.vloerX = this.x + dx; return vlak.body.top; }
       }
     }
     return this.body.bottom;

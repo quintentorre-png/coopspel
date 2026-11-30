@@ -26,6 +26,8 @@ export class Vijandbeheer {
     if (soort.botst !== false) {
       s.physics.add.collider(v, s.lvl.laag);
       s.physics.add.collider(v, s.lvl.blokken);
+      // Daken en balkons: een makelaar kan ook op een dak staan (Q). Alleen van boven.
+      if (s.lvl.dingVlakken) s.physics.add.collider(v, s.lvl.dingVlakken, null, (vv, vlak) => vv.body.velocity.y >= 0 && vv.body.bottom <= vlak.body.top + 10);
     }
     if (soort.draagbaar) {
       // Erop staan kan: alleen van boven, als de held naar beneden beweegt.
