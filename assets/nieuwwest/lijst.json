@@ -652,6 +652,24 @@
       "bestand": "fx/bubbel.png",
       "b": 8,
       "h": 8
+    },
+    "heldz_slag1": {
+      "bestand": "held/heldz_slag1.png",
+      "b": 96,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "heldz_slag2": {
+      "bestand": "held/heldz_slag2.png",
+      "b": 96,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "heldz_slag3": {
+      "bestand": "held/heldz_slag3.png",
+      "b": 128,
+      "h": 64,
+      "schaal": 0.9
     }
   },
   "anims": {
@@ -1751,6 +1769,33 @@
         2
       ],
       "fps": 6,
+      "herhaal": false
+    },
+    "heldz_slag1": {
+      "strook": "heldz_slag1",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 22,
+      "herhaal": false
+    },
+    "heldz_slag2": {
+      "strook": "heldz_slag2",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 22,
+      "herhaal": false
+    },
+    "heldz_slag3": {
+      "strook": "heldz_slag3",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 12,
       "herhaal": false
     }
   },

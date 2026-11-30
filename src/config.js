@@ -45,7 +45,7 @@ export const HELD = {
   SLAG_PAUZE_MS: 320,
   COMBO_PAUZE_MS: 230,  // slag 1 en 2 van de combo: sneller door naar de volgende
   COMBO_VENSTER_MS: 380, // zo lang na een slag telt de volgende druk als volgende slag
-  SLAG3_MS: 240,         // de derde slag: groter en harder
+  SLAG3_MS: 380,         // de derde slag: groter en harder (raakt tot en met de klap op de grond)
   SLAG3_PAUZE_MS: 460,
   SLAG3_KRACHT: 2.5,
   DASHSLAG_KRACHT: 2.5,
