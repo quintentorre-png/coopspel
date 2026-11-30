@@ -33,7 +33,7 @@ export const schimmelSporen = ({ elkeMs = 2600, blijftMs = 3200, straal = 12 } =
     s.sporenFrame = s.game.loop.frame;
     s.sporen.forEach((w) => {
       w.vlak.setPosition(w.x - straal, w.y - straal);
-      if (w.alpha > 0.4 && raakt(w.vlak, v.held.body) && v.held.raak(w.x)) s.hud.werkBij();
+      if (w.alpha > 0.4 && raakt(w.vlak, v.held.raakVak) && v.held.raak(w.x)) s.hud.werkBij();
     });
   },
 });

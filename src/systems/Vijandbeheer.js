@@ -81,7 +81,7 @@ export class Vijandbeheer {
 
     // Projectielen die de held raken.
     [...s.projectielen].forEach((p) => {
-      if (p.active && !p.teruggeslagen && raakt(p.getBounds(), held.body) && held.raak(p.x)) {
+      if (p.active && !p.teruggeslagen && raakt(p.getBounds(), held.raakVak) && held.raak(p.x)) {
         s.hud.werkBij();
         if (!p.opties.blijft) p.weg();
       }
@@ -144,7 +144,7 @@ export class Vijandbeheer {
         held.stuiter(v.soort.stuiterKracht);
         return;
       }
-      if (!raakt(held.body, v.body)) return;
+      if (!raakt(held.raakVak, v.body)) return;
       if (held.glijdt || held.schildt) return; // tijdens een slide of schildstoot raak jij hen, niet zij jou
       // Van boven, in stuiterhouding: stuiteren (en raken als dat kan).
       if (held.pogo && v.pogoBaar && held.body.velocity.y > 0 && held.body.bottom < v.body.top + 8) {
