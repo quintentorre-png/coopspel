@@ -7,7 +7,7 @@ import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
+  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -190,7 +190,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (bukt !== this.bukt) { this.bukt = bukt; this.pasRaakvlakAan(); }
     if (this.bukt) {
       if (richting !== 0) this.kijkt = richting;
-      richting = 0;
+      // Gebukt lopen (Q, 30-11): langzaam schuifelen. Tijdens de gebukte steek sta je stil.
+      if (this.slaat) richting = 0;
       // Omlaag + springen: door een dun vlak (dak, balkon) naar beneden vallen.
       if (b.net('spring')) {
         this.doorvallen = 220;
@@ -227,7 +228,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       const stuur = grond ? 1 : HELD.LUCHT_STUUR;
       if (richting !== 0) {
         if (!this.slaat) this.kijkt = richting;
-        const snel = this.rent ? HELD.RENNEN_FACTOR : 1;
+        const snel = this.bukt ? HELD.BUK_LOOP_FACTOR : this.rent ? HELD.RENNEN_FACTOR : 1;
         const doel = richting * HELD.LOOP * snel * this.snelheidsFactor;
         const stap = HELD.VERSNELLING * stuur * dt * (Math.sign(doel) !== Math.sign(vx) ? 2 : 1);
         this.setVelocityX(Phaser.Math.Clamp(doel, vx - stap, vx + stap));
@@ -327,7 +328,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     }
     if (this.knuffelt) return 'knuffelen';
     if (this.glijdt) return 'slide';
-    if (this.bukt) return 'bukken';
+    if (this.bukt) return Math.abs(this.body.velocity.x) > 10 ? 'bukklopen' : 'bukken';
     if (this.pogo) return 'stuiteren';
     if (!this.opGrond) {
       if (this.muurKant !== 0) return 'muurglijden';
