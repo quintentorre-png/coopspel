@@ -111,6 +111,42 @@
    "b": 64,
    "h": 64,
    "schaal": 0.9
+  },
+  "vijand_Systeemverdediger1": {
+   "bestand": "vijanden/vijand_Systeemverdediger1.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Systeemverdediger1_ko": {
+   "bestand": "vijanden/vijand_Systeemverdediger1_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Systeemverdediger2": {
+   "bestand": "vijanden/vijand_Systeemverdediger2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Systeemverdediger2_ko": {
+   "bestand": "vijanden/vijand_Systeemverdediger2_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Systeemverdediger3": {
+   "bestand": "vijanden/vijand_Systeemverdediger3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Systeemverdediger3_ko": {
+   "bestand": "vijanden/vijand_Systeemverdediger3_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -264,6 +300,95 @@
    ],
    "fps": 12,
    "herhaal": false
+  },
+  "vijand_Systeemverdediger1_lopen": {
+   "strook": "vijand_Systeemverdediger1",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger1_stil": {
+   "strook": "vijand_Systeemverdediger1",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger1_ko": {
+   "strook": "vijand_Systeemverdediger1_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Systeemverdediger2_lopen": {
+   "strook": "vijand_Systeemverdediger2",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger2_stil": {
+   "strook": "vijand_Systeemverdediger2",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger2_ko": {
+   "strook": "vijand_Systeemverdediger2_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Systeemverdediger3_lopen": {
+   "strook": "vijand_Systeemverdediger3",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger3_stil": {
+   "strook": "vijand_Systeemverdediger3",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Systeemverdediger3_ko": {
+   "strook": "vijand_Systeemverdediger3_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Geldwolf_lopen": {
+   "strook": "vijand_Geldwolf",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 12
   }
  },
  "raakvlakken": {
