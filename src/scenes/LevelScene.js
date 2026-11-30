@@ -463,6 +463,17 @@ export class LevelScene extends Phaser.Scene {
   gaDoorDeur(deur) {
     const naar = deur.naar;
     const cam = this.cameras.main;
+    // Een deur naar een volgend level (bijv. naar binnen bij De Nieuwe Meent). Bestaat dat level nog niet: level gehaald.
+    if (deur.naarLevel) {
+      deur.pijl.setVisible(false);
+      if (LEVELS[deur.naarLevel] && !this.vanKaart) {
+        this.doorDeur = true;
+        this.physics.pause();
+        cam.fadeOut(300, 0, 0, 0);
+        cam.once('camerafadeoutcomplete', () => { location.search = `?level=${deur.naarLevel}`; });
+      } else this.levelKlaar(this.levelData.klaarTekst || 'Gehaald!');
+      return;
+    }
     this.doorDeur = true;
     this.physics.pause();
     deur.pijl.setVisible(false);

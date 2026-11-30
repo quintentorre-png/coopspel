@@ -165,6 +165,11 @@ export function bouwLevel(scene, level) {
     const d = uit.deuren[i];
     if (d) { d.van = van; d.tot = tot; d.pijl.x = (van + tot) / 2; }
   });
+  // Deuren naar een ander level (level.deurNaarLevel: { nr: 'oost5' }), bijv. naar binnen bij De Nieuwe Meent (Q 30-11).
+  Object.entries(level.deurNaarLevel || {}).forEach(([i, naam]) => {
+    const d = uit.deuren[i];
+    if (d) { d.naarLevel = naam; d.naar = d; }
+  });
   // Deuren op slot tot je het zwaard hebt (level.slotDeuren: nummers; de tweeling gaat mee).
   (level.slotDeuren || []).forEach((i) => {
     const d = uit.deuren[i];
