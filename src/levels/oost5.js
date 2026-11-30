@@ -77,6 +77,9 @@ export const oost5 = {
     { naam: 'Systeemverdediger', x: 30, vloer: 21 },
     { naam: 'Systeemverdediger', x: 26, vloer: 21 },
     { naam: 'Melker', x: 14, vloer: 21 },
+    // Q 30-11: bovenaan de trap naar De Oude Economie twee huisjeskoeien.
+    { naam: 'Huisjeskoe', x: 70, vloer: 21 },
+    { naam: 'Huisjeskoe', x: 38, vloer: 21 },
   ],
   vanzelfPraten: [1],
   uitroep: [1],

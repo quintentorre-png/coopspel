@@ -59,26 +59,22 @@ export const oost2 = {
     { naam: 'Karper', x: 64, vloer: 35.5, fase: 0.5 },
     { naam: 'Reiger', x: 62, vloer: 27 },
     { naam: 'Reiger', x: 80, vloer: 29 },
-    // Dappermarkt: huisjeskoeien op straat, melkers en makelaars boven, reigers die op de markt lummelen.
+    // Dappermarkt: huisjeskoeien op straat, melkers boven (Q 30-11: geen makelaars meer in deel 2), reigers die op de markt lummelen.
     { naam: 'Huisjeskoe', x: 108, vloer: 34 },
     { naam: 'Marktreiger', x: 106, vloer: 30.81 },  // op een kraam
     { naam: 'Marktreiger', x: 118, vloer: 31.56 },    // op de visbus
     { naam: 'Melker', x: 126, vloer: 23.69 },
     { naam: 'Marktreiger', x: 129, vloer: 34 },          // op straat
     { naam: 'Huisjeskoe', x: 131, vloer: 34 },
-    { naam: 'Makelaar', x: 136, vloer: 22.94 },
     { naam: 'Melker', x: 146, vloer: 23.69 },
     { naam: 'Huisjeskoe', x: 150, vloer: 34 },
     { naam: 'Marktreiger', x: 153, vloer: 30.81 },
-    { naam: 'Makelaar', x: 160, vloer: 22.94 },
     { naam: 'Huisjeskoe', x: 163, vloer: 34 },
     // Linnaeusstraat
-    { naam: 'Makelaar', x: 186, vloer: 24.69 },  // dak van de OBA
     { naam: 'Fatbike', x: 199, vloer: 34 },
     { naam: 'Huisjeskoe', x: 206, vloer: 34 },
     // Muiderpoort, op het perron
     { naam: 'Melker', x: 226, vloer: 22 },
-    { naam: 'Makelaar', x: 237, vloer: 22 },
     { naam: 'Reiger', x: 245, vloer: 26 },
   ],
   // Alleen de buurtbewoner aan het begin spreekt je zelf aan (uitroepteken): hij waarschuwt voor de huisjesmelkers (Q).
