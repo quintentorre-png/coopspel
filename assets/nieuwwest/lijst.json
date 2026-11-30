@@ -536,6 +536,18 @@
       "b": 64,
       "h": 64,
       "schaal": 0.9
+    },
+    "held_dubbelsprong": {
+      "bestand": "held/held_dubbelsprong.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "heldz_dubbelsprong": {
+      "bestand": "held/heldz_dubbelsprong.png",
+      "b": 96,
+      "h": 64,
+      "schaal": 0.9
     }
   },
   "anims": {
@@ -1456,6 +1468,24 @@
       ],
       "fps": 8,
       "herhaal": false
+    },
+    "held_dubbelsprong": {
+      "strook": "held_dubbelsprong",
+      "frames": [
+        1,
+        8
+      ],
+      "fps": 19,
+      "herhaal": false
+    },
+    "heldz_dubbelsprong": {
+      "strook": "heldz_dubbelsprong",
+      "frames": [
+        1,
+        8
+      ],
+      "fps": 19,
+      "herhaal": false
     }
   },
   "lagen": [
@@ -1483,7 +1513,7 @@
   "decor": [
     {
       "bestand": "achtergrond/buurtkamer_binnen.png",
-      "x": 257,
+      "x": 253,
       "y": 4,
       "linksboven": true,
       "diepte": -6
@@ -1525,18 +1555,33 @@
     },
     {
       "bestand": "objecten/bank.png",
-      "x": 226,
+      "x": 222,
       "y": 12
     },
     {
       "bestand": "objecten/prullenbak.png",
-      "x": 233,
+      "x": 229,
       "y": 12
     },
     {
       "bestand": "objecten/gevel_rupare.png",
-      "x": 250.31,
+      "x": 246.31,
       "y": 12.06
+    },
+    {
+      "bestand": "objecten/fietsenrek.png",
+      "x": 294,
+      "y": 12
+    },
+    {
+      "bestand": "objecten/bank.png",
+      "x": 307,
+      "y": 12
+    },
+    {
+      "bestand": "objecten/prullenbak.png",
+      "x": 310,
+      "y": 12
     }
   ],
   "raakvlakken": {

@@ -67,6 +67,7 @@ export function bouwLevel(scene, level) {
     vlag: null,
     oneindigLeven: !!level.oneindigLeven,
     veiligX: level.veiligVanaf ? level.veiligVanaf * TEGEL : Infinity, // vijanden komen hier niet voorbij
+    veiligTotX: level.veiligTot ? level.veiligTot * TEGEL : Infinity,  // ...tot hier (daarna weer wel)
   };
 
   let gesprekNr = 0;
@@ -101,7 +102,9 @@ export function bouwLevel(scene, level) {
         case 'N': {
           const gesprek = level.gesprekken[gesprekNr % level.gesprekken.length];
           gesprekNr += 1;
-          uit.personen.push(new Persoon(scene, x, onder, gesprek, `persoon_${gesprekNr}`));
+          // level.praters: welk figuur er staat (bijv. 'markt_1'); anders persoon_1, persoon_2, ...
+          const wie = (level.praters || [])[gesprekNr - 1];
+          uit.personen.push(new Persoon(scene, x, onder, gesprek, wie && scene.textures.exists(wie) ? wie : `persoon_${gesprekNr}`));
           break;
         }
         case 'F': {
@@ -129,6 +132,11 @@ export function bouwLevel(scene, level) {
 
   // Deuren koppelen: elke deur weet waar hij uitkomt.
   uit.deuren.forEach((d, i) => { d.naar = uit.deuren[i % 2 === 0 ? i + 1 : i - 1]; });
+  // Deuren op slot tot je het zwaard hebt (level.slotDeuren: nummers; de tweeling gaat mee).
+  (level.slotDeuren || []).forEach((i) => {
+    const d = uit.deuren[i];
+    if (d) { d.naZwaard = true; if (d.naar) d.naar.naZwaard = true; }
+  });
 
   const art = scene.registry.get('art');
   // Een deur die al in een getekende gevel zit, hoeft niet nog eens getekend.

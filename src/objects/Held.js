@@ -7,7 +7,7 @@ import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
+  landen: 'stil', bukken: 'stil', bukslaan: 'bukken', dubbelsprong: 'springen', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -51,6 +51,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
     // Zichtbare slag en het vlak waarmee je raakt.
     this.slagBeeld = scene.add.sprite(0, 0, 'slag').setVisible(false).setDepth(11);
+    // Salto bij de dubbelsprong (Q, 30-11): zolang er geen eigen plaatjes zijn, draait een kopie om zijn midden.
+    this.saltoBeeld = scene.add.sprite(0, 0, this.texture.key).setVisible(false).setDepth(10);
+    this.saltoTijd = 0;
     this.slagVlak = new Phaser.Geom.Rectangle(0, 0, 42, 24);   // 1,5x zo groot als eerst (Q)
     // Stuitervlak onder de voeten: 2x zo breed als de held en flink diep (Q: makkelijker raken).
     this.pogoVlak = new Phaser.Geom.Rectangle(0, 0, HELD.RAAK_B * 2, 20);
@@ -79,6 +82,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.terugslag = Math.max(0, this.terugslag - ms);
     this.muurSlot = Math.max(0, this.muurSlot - ms);
     this.knuffelTijd = Math.max(0, this.knuffelTijd - ms);
+    this.saltoTijd = grond ? 0 : Math.max(0, this.saltoTijd - ms);
     this.knuffelPauze = Math.max(0, this.knuffelPauze - ms);
     this.doorvallen = Math.max(0, this.doorvallen - ms);
     if (grond) {
@@ -125,7 +129,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
     // Bukken: op de grond omlaag houden. Je wordt kleiner (een duikende meeuw mist je)
     // en blijft staan; je kunt wel nog omdraaien.
-    const bukt = grond && b.vast('omlaag') && !this.slaat && this.dashTijd <= 0;
+    // Gebukt slaan (Q, 30-11): een lage steek, je blijft gebukt.
+    if (!this.slaat) this.bukSlag = false;
+    const bukt = grond && b.vast('omlaag') && (!this.slaat || this.bukSlag) && this.dashTijd <= 0;
     if (bukt !== this.bukt) { this.bukt = bukt; this.pasRaakvlakAan(); }
     if (this.bukt) {
       if (richting !== 0) this.kijkt = richting;
@@ -203,8 +209,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.luchtSprongen -= 1;
         this.buffer = 0;
         this.dubbelWolkje();
-        // De sprong-animatie opnieuw vanaf het begin, zodat je ziet dat je nog eens afzet.
-        if (this.scene.anims.exists('held_springen')) this.play('held_springen');
+        // Een salto: eigen animatie als die er is, anders draait de held in code één keer rond.
+        this.saltoTijd = HELD.SALTO_MS;
+        if (!this.scene.anims.exists('held_dubbelsprong') && this.scene.anims.exists('held_springen')) this.play('held_springen');
       }
     }
     // Knop los = korter springen. Niet bij de dubbelsprong: die gaat altijd helemaal door,
@@ -250,12 +257,13 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.dashTijd > 0) return 'dash';
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
-      && this.anims.currentAnim.key === 'heldz_slaan' && this.slagPauze > 0)) return 'slaan';
+      && this.anims.currentAnim.key === 'heldz_slaan' && this.slagPauze > 0)) return this.bukSlag ? 'bukslaan' : 'slaan';
     if (this.knuffelt) return 'knuffelen';
     if (this.bukt) return 'bukken';
     if (this.pogo) return 'stuiteren';
     if (!this.opGrond) {
       if (this.muurKant !== 0) return 'muurglijden';
+      if (this.saltoTijd > 0) return 'dubbelsprong';
       return this.body.velocity.y < 0 ? 'springen' : 'vallen';
     }
     if (Math.abs(this.body.velocity.x) > 10) return this.rent ? 'rennen' : 'lopen';
@@ -287,6 +295,16 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       const veeg = this.scene.add.rectangle(this.x - this.kijkt * 8, this.body.bottom - 14, 6, 20, 0xffffff, 0.3).setDepth(9);
       this.scene.tweens.add({ targets: veeg, alpha: 0, duration: 160, onComplete: () => veeg.destroy() });
     }
+    // Salto zonder eigen plaatjes: kopie draait om het midden, de held zelf even onzichtbaar.
+    const codeSalto = this.saltoTijd > 0 && !anims.exists(`${metZwaard ? 'heldz' : 'held'}_dubbelsprong`);
+    if (codeSalto) {
+      const t = 1 - this.saltoTijd / HELD.SALTO_MS;
+      this.saltoBeeld.setTexture(this.texture.key, this.frame.name).setScale(this.scaleX, this.scaleY)
+        .setFlipX(this.flipX).setAlpha(this.alpha)
+        .setPosition(this.x, this.body.center.y).setAngle(this.kijkt * 360 * Phaser.Math.Easing.Sine.InOut(t));
+    }
+    this.saltoBeeld.setVisible(codeSalto);
+    this.setVisible(!codeSalto);
     this.werkVlakkenBij();
   }
 
@@ -355,6 +373,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.slagPauze > 0 || this.pogo) return false;
     this.slagTijd = HELD.SLAG_MS;
     this.slagPauze = HELD.SLAG_PAUZE_MS;
+    this.bukSlag = !!this.bukt;
     if (this.scene.anims.exists('slag')) this.slagBeeld.play('slag');
     return true;
   }
@@ -399,9 +418,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const body = this.body;
     if (this.slaat) {
       const x = this.kijkt > 0 ? body.right : body.left - this.slagVlak.width;
-      this.slagVlak.setPosition(x, body.top + HELD.RAAK_H * 0.15);
+      this.slagVlak.setPosition(x, this.bukSlag ? body.bottom - this.slagVlak.height - 2 : body.top + HELD.RAAK_H * 0.15);
       this.slagBeeld.setPosition(this.slagVlak.centerX, this.slagVlak.centerY)
-        .setAngle(0).setScale(1.5).setFlipX(this.kijkt < 0).setVisible(true);
+        .setAngle(0).setScale(this.bukSlag ? 1.7 : 1.5, this.bukSlag ? 0.7 : 1.5).setFlipX(this.kijkt < 0).setVisible(true);
     } else if (this.pogo) {
       this.slagBeeld.setPosition(this.x, body.bottom + 6).setAngle(90).setScale(1, 2.2).setFlipX(false).setVisible(true);
     } else {

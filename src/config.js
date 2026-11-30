@@ -39,6 +39,7 @@ export const HELD = {
   BUFFER_MS: 110,    // sprongknop iets te vroeg mag
   POGO_STUIT: 270,   // terugstuiteren op vijand of blok
   SLAG_MS: 180,
+  SALTO_MS: 420, // zo lang duurt de salto bij de dubbelsprong
   SLAG_PAUZE_MS: 320,
   LEVENS: 6,
   NEER_MS: 750,     // zo lang lig je op de grond na een klap
