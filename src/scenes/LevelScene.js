@@ -135,6 +135,8 @@ export class LevelScene extends Phaser.Scene {
   update(tijd, deltaMs) {
     const dt = Math.min(deltaMs / 1000, 1 / 30);
     const b = this.besturing;
+    // Aanraakknoppen eerst uitlezen, anders reageert de telefoon een beeldje later dan het toetsenbord.
+    if (this.hud && this.hud.knoppen) this.hud.knoppen.bijwerken();
     b.bijwerken();
     this.physics.world.gravity.y = WERELD.ZWAARTEKRACHT;
 

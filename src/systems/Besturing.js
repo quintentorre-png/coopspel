@@ -6,12 +6,11 @@
 //   pijltjes           lopen, omlaag = bukken / stuiteren in de lucht
 //   spatie             springen
 //   pijl omhoog        omhoog kijken, omhoog slaan, praten, deur in
-//   X                  slaan (en praten als je bij iemand staat)
+//   X                  slaan (en praten als je bij iemand staat); 1 sec vasthouden = bliksemschot
 //   shift              dash, vasthouden = rennen (als die aan staat)
-//   C                  bliksemschot (als je die kracht hebt, Zuidoost)
 //   D                  rankenhaak: vasthouden = slingeren (als je hem hebt, na Noord)
 
-const KNOPPEN = ['links', 'rechts', 'omhoog', 'omlaag', 'spring', 'sla', 'dash', 'bliksem', 'haak'];
+const KNOPPEN = ['links', 'rechts', 'omhoog', 'omlaag', 'spring', 'sla', 'dash', 'haak'];
 
 // De aanraakknoppen (HudScene) schrijven hierin.
 export const aanraak = Object.fromEntries(KNOPPEN.map((k) => [k, false]));
@@ -29,7 +28,6 @@ export class Besturing {
       spring: maak(K.SPACE),
       sla: maak(K.X),
       dash: maak(K.SHIFT),
-      bliksem: maak(K.C),
       haak: maak(K.D),
     };
     this.nu = {};

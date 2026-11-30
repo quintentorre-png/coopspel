@@ -748,7 +748,7 @@
     "heldz_werpen": {
       "bestand": "held/heldz_werpen.png",
       "b": 96,
-      "h": 64,
+      "h": 96,
       "schaal": 0.9
     }
   },
@@ -1990,9 +1990,9 @@
       "strook": "heldz_werpen",
       "frames": [
         0,
-        7
+        10
       ],
-      "fps": 18,
+      "fps": 24,
       "herhaal": false
     }
   },

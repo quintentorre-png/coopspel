@@ -5,12 +5,17 @@ import { aanraak } from '../systems/Besturing.js';
 import { HELD } from '../config.js';
 
 // Grote knoppen (Q: "veel groter"). Links een kruis om te lopen, omhoog (deur, praten)
-// en omlaag (stuiteren). Rechts springen (A), slaan (X) en dash (D).
+// en omlaag (stuiteren). Rechts maximaal vier knoppen in een ruit, zoals op een spelcomputer (Q 30-11):
+// onder springen (A), links slaan (X, vasthouden = bliksem), rechts dash (D), boven rankenhaak (R).
 // De vier richtingen zijn even groot (Q, ronde 4) en staan in een kruis rond (68, 156).
 const KRUIS = { x: 68, y: 156, afstand: 40, r: 26 };
+// De ruit rechts: vier even grote knoppen rond (334, 156), net zo groot als het kruis.
+const RUIT = { x: 334, y: 156, afstand: 38, r: 24 };
 // Tikzone: zoveel pixels ruimer dan de knop die je ziet. Net ernaast tikken telt dus ook.
 // Valt een tik in twee zones, dan telt de dichtstbijzijnde knop.
 const EXTRA_TIKZONE = 14;
+// Binnen de knop plus dit randje telt hij altijd; tussen twee knoppen in druk je er dan twee.
+const TWEE_TEGELIJK = 5;
 // Op het kruis: binnen deze straal van het midden gebeurt niks, en vanaf zo schuin
 // (cosinus van de hoek met een pijl, 0,38 = ruim 67 graden) telt een pijl mee.
 const KRUIS_MIDDEN = 10;
@@ -22,13 +27,11 @@ const KNOPPEN = [
   { naam: 'rechts', x: KRUIS.x + KRUIS.afstand, y: KRUIS.y, r: KRUIS.r, label: '>' },
   { naam: 'omhoog', x: KRUIS.x, y: KRUIS.y - KRUIS.afstand, r: KRUIS.r, label: '^' },
   { naam: 'omlaag', x: KRUIS.x, y: KRUIS.y + KRUIS.afstand, r: KRUIS.r, label: 'v' },
-  { naam: 'sla', x: 306, y: 192, r: 26, label: 'X' },
-  { naam: 'spring', x: 368, y: 160, r: 28, label: 'A' },
-  { naam: 'dash', x: 368, y: 96, r: 20, label: 'D', alleenAls: 'KAN_DASH' },
-  // Bliksemschot (kracht van energiecoöperaties): alleen als je hem hebt.
-  { naam: 'bliksem', x: 306, y: 120, r: 20, label: 'B', alleenVaardig: 'bliksem' },
+  { naam: 'spring', x: RUIT.x, y: RUIT.y + RUIT.afstand, r: RUIT.r, label: 'A' },
+  { naam: 'sla', x: RUIT.x - RUIT.afstand, y: RUIT.y, r: RUIT.r, label: 'X' },
+  { naam: 'dash', x: RUIT.x + RUIT.afstand, y: RUIT.y, r: RUIT.r, label: 'D', alleenAls: 'KAN_DASH' },
   // Rankenhaak (beloning na Noord): vasthouden = slingeren aan het dichtstbijzijnde haakpunt.
-  { naam: 'haak', x: 246, y: 178, r: 22, label: 'R', alleenVaardig: 'haak' },
+  { naam: 'haak', x: RUIT.x, y: RUIT.y - RUIT.afstand, r: RUIT.r, label: 'R', alleenVaardig: 'haak' },
 ];
 
 export class Aanraakknoppen {
@@ -86,6 +89,9 @@ export class Aanraakknoppen {
         if (!b.zichtbaar || RICHTINGEN[b.naam]) return;
         const d = Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y);
         if (d <= b.r + EXTRA_TIKZONE && d < besteAfstand) { beste = b; besteAfstand = d; }
+        // Duim precies tussen twee knoppen: allebei tegelijk, zoals op een echte spelcomputer.
+        // Zo kun je met één duim rennen (D) en springen (A), of springen en slaan.
+        if (d <= b.r + TWEE_TEGELIJK) b.ingedrukt = true;
       });
       if (beste) beste.ingedrukt = true;
     });

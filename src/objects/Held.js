@@ -9,7 +9,7 @@ import * as Beweging from './HeldBeweging.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
+  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -115,6 +115,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.terugslag = Math.max(0, this.terugslag - ms);
     this.muurSlot = Math.max(0, this.muurSlot - ms);
     this.knuffelTijd = Math.max(0, this.knuffelTijd - ms);
+    this.werpTijd = Math.max(0, (this.werpTijd || 0) - ms);
     this.saltoTijd = grond ? 0 : Math.max(0, this.saltoTijd - ms);
     this.knuffelPauze = Math.max(0, this.knuffelPauze - ms);
     this.doorvallen = Math.max(0, this.doorvallen - ms);
@@ -394,6 +395,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.hangt) return this.optrekTijd > 0 ? 'optrekken' : 'hangen';
     if (this.dashSlagTijd > 0) return 'dashslag';
     if (this.dashTijd > 0) return 'dash';
+    if (this.werpTijd > 0) return 'werpen'; // bliksem gooien als Zeus
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
       && /^heldz_(slaan|bukslaan|omhoogslaan|dashslag|slag\d)$/.test(this.anims.currentAnim.key) && this.slagPauze > 0)) {
@@ -402,7 +404,6 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       if (this.omhoogSlag) return 'omhoogslaan';
       return this.comboStap ? `slag${this.comboStap}` : 'slaan';
     }
-    if (this.werpTijd > 0) return 'werpen';   // bliksem werpen als Zeus (Bliksemschot.js)
     if (this.knuffelt) return 'knuffelen';
     if (this.glijdt) return 'slide';
     if (this.bukt) return Math.abs(this.body.velocity.x) > 10 ? 'bukklopen' : 'bukken';
@@ -428,6 +429,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const metZwaard = this.zwaard && anims.exists(`heldz_${staat}`);
     const vorige = this.anims.currentAnim && this.anims.currentAnim.key;
     speel(this, metZwaard ? 'heldz' : 'held', staat);
+    if (this.herstartWerp && staat === 'werpen') {
+      this.herstartWerp = false;
+      if (this.anims.currentAnim) this.play(this.anims.currentAnim.key);
+    }
     // Nieuwe slag (ook in een combo met dezelfde animatie): de animatie opnieuw beginnen.
     if (this.herstartSlag && /slaan|slag/.test(staat)) {
       this.herstartSlag = false;
