@@ -43,6 +43,12 @@ export const HELD = {
   SLIDE_SNELHEID: 260,
   SALTO_MS: 420, // zo lang duurt de salto bij de dubbelsprong
   SLAG_PAUZE_MS: 320,
+  COMBO_PAUZE_MS: 230,  // slag 1 en 2 van de combo: sneller door naar de volgende
+  COMBO_VENSTER_MS: 380, // zo lang na een slag telt de volgende druk als volgende slag
+  SLAG3_MS: 240,         // de derde slag: groter en harder
+  SLAG3_PAUZE_MS: 460,
+  SLAG3_KRACHT: 2.5,
+  DASHSLAG_KRACHT: 2.5,
   DASHSLAG_VENSTER: 250, // zo lang na een dash telt slaan nog als dash-aanval
   DASHSLAG_MS: 320,      // zo lang duurt de dash-aanval
   DASHSLAG_SNELHEID: 330,

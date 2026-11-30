@@ -99,9 +99,9 @@ export class Vijandbeheer {
   }
 
   // De slag van de held raakt vijanden en projectielen.
-  controleerSlag(vlak, vanX) {
+  controleerSlag(vlak, vanX, kracht = 1) {
     this.lijst.forEach((v) => {
-      if (v.active && v.body.enable && !v.soort.vriendelijk && raakt(vlak, v.getBounds())) v.raak(vanX);
+      if (v.active && v.body.enable && !v.soort.vriendelijk && raakt(vlak, v.getBounds())) v.raak(vanX, kracht);
     });
     [...this.scene.projectielen].forEach((p) => {
       if (!p.active || !p.slaanbaar || p.teruggeslagen || !raakt(vlak, p.getBounds())) return;

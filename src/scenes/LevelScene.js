@@ -276,7 +276,7 @@ export class LevelScene extends Phaser.Scene {
 
   controleerSlag() {
     const vlak = this.held.slagVlak;
-    this.vijanden.controleerSlag(vlak, this.held.x);
+    this.vijanden.controleerSlag(vlak, this.held.x, this.held.slagKracht || 1);
     this.lvl.blokken.getChildren().forEach((blok) => {
       if (blok.active && Phaser.Geom.Intersects.RectangleToRectangle(vlak, blok.getBounds())) {
         this.breekBlok(blok);
