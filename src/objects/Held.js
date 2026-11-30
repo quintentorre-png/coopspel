@@ -7,7 +7,7 @@ import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', bukslaan: 'bukken', slide: 'bukken', dashslag: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
+  landen: 'stil', bukken: 'stil', bukslaan: 'bukken', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', omhoog: 'stil', klimmen: 'springen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -91,6 +91,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.slagTijd = Math.max(0, this.slagTijd - ms);
     this.slagPauze = Math.max(0, this.slagPauze - ms);
     this.naDash = Math.max(0, this.naDash - ms);
+    this.comboTijd = Math.max(0, (this.comboTijd || 0) - ms);
     this.onkwetsbaar = Math.max(0, this.onkwetsbaar - ms);
     this.terugslag = Math.max(0, this.terugslag - ms);
     this.muurSlot = Math.max(0, this.muurSlot - ms);
@@ -271,6 +272,11 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
     // In de lucht omlaag houden = stuiterhouding.
     this.pogo = this.vaardig.stuiteren && this.zwaard && !grond && b.vast('omlaag') && !this.slaat;
+    // De derde slag: een stapje vooruit.
+    if (this.slag3Sprong > 0) {
+      this.slag3Sprong -= ms;
+      if (grond && this.terugslag <= 0) this.setVelocityX(this.kijkt * 150);
+    }
     this.naloop();
   }
 
@@ -299,9 +305,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.dashTijd > 0) return 'dash';
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
-      && ['heldz_slaan', 'heldz_bukslaan', 'heldz_dashslag'].includes(this.anims.currentAnim.key) && this.slagPauze > 0)) {
+      && /^heldz_(slaan|bukslaan|dashslag|slag\d)$/.test(this.anims.currentAnim.key) && this.slagPauze > 0)) {
       if (this.anims.currentAnim.key === 'heldz_dashslag') return 'dashslag'; // de stoot laten uitspelen
-      return this.bukSlag && this.bukt ? 'bukslaan' : 'slaan';
+      if (this.bukSlag && this.bukt) return 'bukslaan';
+      return this.comboStap ? `slag${this.comboStap}` : 'slaan';
     }
     if (this.knuffelt) return 'knuffelen';
     if (this.glijdt) return 'slide';
@@ -327,6 +334,11 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const metZwaard = this.zwaard && anims.exists(`heldz_${staat}`);
     const vorige = this.anims.currentAnim && this.anims.currentAnim.key;
     speel(this, metZwaard ? 'heldz' : 'held', staat);
+    // Nieuwe slag (ook in een combo met dezelfde animatie): de animatie opnieuw beginnen.
+    if (this.herstartSlag && /slaan|slag/.test(staat)) {
+      this.herstartSlag = false;
+      if (this.anims.currentAnim) this.play(this.anims.currentAnim.key);
+    }
     // Na de gebukte steek of de slide meteen weer in de hurk (niet eerst opnieuw vanaf staan door de buk-animatie).
     const nu = this.anims.currentAnim && this.anims.currentAnim.key;
     // Slide zonder eigen plaatjes: meteen de laagste bukpose.
@@ -467,12 +479,31 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.slagPauze > 0 || this.pogo) return false;
     this.slagTijd = HELD.SLAG_MS;
     this.slagPauze = HELD.SLAG_PAUZE_MS;
+    this.slagKracht = 1;
     this.bukSlag = !!this.bukt;
+    this.comboStap = 0;
+    this.herstartSlag = true;
     // Net gedasht of aan het rennen: een dash-aanval (verder, harder, je schiet door).
     if (this.magDashSlag()) {
       this.beginDashSlag();
       this.slagTijd = HELD.DASHSLAG_MS;
       this.slagPauze = HELD.DASHSLAG_MS + 120;
+      this.slagKracht = HELD.DASHSLAG_KRACHT;
+    } else if (!this.bukSlag) {
+      // Drieslag (Q, 30-11): snel achter elkaar slaan = slag 1, 2 en een grote derde.
+      const stap = this.comboTijd > 0 && this.vorigeStap < 3 ? this.vorigeStap + 1 : 1;
+      this.comboStap = stap;
+      this.vorigeStap = stap;
+      if (stap < 3) {
+        this.slagPauze = HELD.COMBO_PAUZE_MS;
+        this.comboTijd = HELD.COMBO_PAUZE_MS + HELD.COMBO_VENSTER_MS;
+      } else {
+        this.slagTijd = HELD.SLAG3_MS;
+        this.slagPauze = HELD.SLAG3_PAUZE_MS;
+        this.slagKracht = HELD.SLAG3_KRACHT;
+        this.comboTijd = 0;
+        this.slag3Sprong = 130; // een stapje vooruit
+      }
     }
     if (this.scene.anims.exists('slag')) this.slagBeeld.play('slag');
     return true;
@@ -518,15 +549,19 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   werkVlakkenBij() {
     const body = this.body;
     if (this.slaat) {
-      this.slagVlak.width = this.dashSlagTijd > 0 ? 56 : 42; // de dash-aanval reikt verder
+      const groot = this.dashSlagTijd > 0 || this.comboStap === 3;
+      this.slagVlak.width = groot ? 56 : 42; // de dash-aanval en de derde slag reiken verder
+      this.slagVlak.height = this.comboStap === 3 ? 34 : 24;
       const x = this.kijkt > 0 ? body.right : body.left - this.slagVlak.width;
       this.slagVlak.setPosition(x, this.bukSlag ? body.bottom - 30 : body.top + HELD.RAAK_H * 0.15);
       this.slagBeeld.setPosition(this.slagVlak.centerX, this.slagVlak.centerY)
-        .setAngle(0).setScale(this.dashSlagTijd > 0 ? 2.1 : this.bukSlag ? 1.7 : 1.5, this.bukSlag || this.dashSlagTijd > 0 ? 0.8 : 1.5).setFlipX(this.kijkt < 0)
+        .setAngle(0).setScale(groot ? 2.1 : this.bukSlag ? 1.7 : 1.5, this.bukSlag || this.dashSlagTijd > 0 ? 0.8 : this.comboStap === 3 ? 2 : 1.5)
+        .setFlipX(this.kijkt < 0).setFlipY(this.comboStap === 2)
         .setVisible(!(this.zwaard && ((this.bukSlag && this.scene.anims.exists('heldz_bukslaan'))
-          || (this.dashSlagTijd > 0 && this.scene.anims.exists('heldz_dashslag'))))); // de steek tekent zelf
+          || (this.dashSlagTijd > 0 && this.scene.anims.exists('heldz_dashslag'))
+          || (this.comboStap && this.scene.anims.exists(`heldz_slag${this.comboStap}`))))); // de steek tekent zelf
     } else if (this.pogo) {
-      this.slagBeeld.setPosition(this.x, body.bottom + 6).setAngle(90).setScale(1, 2.2).setFlipX(false).setVisible(true);
+      this.slagBeeld.setPosition(this.x, body.bottom + 6).setAngle(90).setScale(1, 2.2).setFlipX(false).setFlipY(false).setVisible(true);
     } else {
       this.slagBeeld.setVisible(false);
     }
