@@ -60,7 +60,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.slideVlak = new Phaser.Geom.Rectangle(0, 0, 40, 20); // waarmee de slide raakt
     this.slagVlak = new Phaser.Geom.Rectangle(0, 0, 42, 24);   // 1,5x zo groot als eerst (Q)
     // Stuitervlak onder de voeten: 2x zo breed als de held en flink diep (Q: makkelijker raken).
-    this.pogoVlak = new Phaser.Geom.Rectangle(0, 0, HELD.RAAK_B * 2, 20);
+    this.pogoVlak = new Phaser.Geom.Rectangle(0, 0, HELD.RAAK_B * 3, 24);   // breder (Q 30-11)
   }
 
   get opGrond() { return this.body.blocked.down || this.body.touching.down; }
@@ -510,8 +510,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   }
 
   // Na een geslaagde stuiter op een vijand of blok.
-  stuiter() {
-    this.setVelocityY(-HELD.POGO_STUIT);
+  // kracht: sommige dingen geven een hogere stuiter (de stuiterbubbel), en dan mag je ook weer dubbelspringen.
+  stuiter(kracht) {
+    this.setVelocityY(-(kracht || HELD.POGO_STUIT));
+    if (kracht && HELD.KAN_DUBBELSPRONG && this.vaardig.dubbelsprong) this.luchtSprongen = 1;
     this.coyote = 0;
     this.dashKlaar = true; // na een stuiter mag je weer dashen
   }

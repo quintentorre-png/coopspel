@@ -5,7 +5,7 @@
 // gedrag (lijst bouwstenen).
 import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
-  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik } from './gedrag/beweging.js';
+  zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
   muntenStelen, schild, splitsen, donkerMaken, spook, duwen, duwAanval, asfaltSpoor, wegslaanbaar,
@@ -117,6 +117,9 @@ const LIJST = [
   // Huizenbubbel (Q: veel in dit verticale level): zweeft naar je toe, groeit, knalt vanzelf als je hem niet doorprikt.
   { naam: 'Huizenbubbel', level: 'Oost', b: 30, h: 30, kleur: 0x7fb4d9, vorm: 'rond', levens: 1, knuffel: false, koOnderaan: true,
     zwaartekracht: false, botst: false, pogoBaar: true, gedrag: [bubbel()] },
+  // Stuiterbubbel (Q 30-11): dobbert stil boven het water; erop stuiteren brengt je hoger (en geeft je dubbelsprong terug).
+  { naam: 'Stuiterbubbel', level: 'Oost', b: 30, h: 30, kleur: 0x7fb4d9, vorm: 'rond', levens: 1, knuffel: false, schade: 0,
+    zwaartekracht: false, botst: false, pogoBaar: true, stuiterKracht: 420, art: 'vijand_Huizenbubbel', gedrag: [stuiterBubbel()] },
   // Leegstandspook (KNSM, leeg pakhuis): kijk je ernaar dan verdwijnt hij, draai je je om dan komt hij.
   { naam: 'Leegstandspook', level: 'Oost', b: 22, h: 30, kleur: 0xeeeeee, levens: 2, knuffel: 'ko', koOnderaan: true,
     zwaartekracht: false, botst: false, gedrag: [spook()] },

@@ -7,7 +7,6 @@
   "tegels_platform": "tegels/tegels_platform.png",
   "vijand_Kraanlast": "vijanden/kraanlast.png",
   "aalscholver_paal": "vijanden/aalscholver_paal.png",
-  "ding_containermuur": "dingen/containermuur.png",
   "ding_eester": "dingen/eester.png",
   "ding_javabrug": "dingen/javabrug.png",
   "ding_javahuis_a": "dingen/javahuis_a.png",
@@ -16,6 +15,7 @@
   "ding_javahuis_b_b": "dingen/javahuis_b_b.png",
   "ding_kraan_a": "dingen/kraan_a.png",
   "ding_kraan_b": "dingen/kraan_b.png",
+  "ding_kraan_c": "dingen/kraan_c.png",
   "ding_pythonbrug": "dingen/pythonbrug.png",
   "ding_zuil_bubbel": "dingen/zuil_bubbel.png",
   "ding_zuil_eester": "dingen/zuil_eester.png",
@@ -370,22 +370,6 @@
    "diepte": -1,
    "_waarom": "leeg pakhuis KNSM",
    "bestand": "dingen/tehuur.png"
-  },
-  {
-   "bestand": "dingen/containermuur.png",
-   "x": 179,
-   "y": 24,
-   "linksboven": true,
-   "diepte": 1
-  }
- ],
- "onzichtbaar": [
-  {
-   "vanX": 179,
-   "totX": 181,
-   "vanY": 24,
-   "totY": 33,
-   "_waarom": "containermuur-plaatje staat ervoor"
   }
  ]
 }

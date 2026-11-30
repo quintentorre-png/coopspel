@@ -77,6 +77,7 @@ export const DINGEN = {
   // Havenkraan: machinehuis, de giek als loopbrug, ladder langs de poot (Q: hier MOET je de hoogte in).
   kraan_a: { b: 288, h: 368, randje: false, vlakken: [[20, 130, 160], [0, 287, 192]], klim: [[60, 192, 0]] },
   kraan_b: { b: 288, h: 368, randje: false, vlakken: [[157, 267, 160], [0, 287, 192]], klim: [[227, 192, 0]] },
+  kraan_c: { b: 288, h: 448, randje: false, vlakken: [[157, 267, 160], [0, 287, 272]], klim: [[227, 272, 0]] }, // de hoge kraan (Q 30-11)
   javabrug: { b: 112, h: 40, randje: false, vlakken: [[32, 80, 16]], trappen: [[0, 0, 32, 16], [80, 16, 111, 0]] },
   pythonbrug: { b: 320, h: 144, randje: false, vlakken: [[150, 170, 100]], trappen: [[0, 0, 150, 100], [170, 100, 319, 0]] }, // Sporenburg: de rode bult
 };

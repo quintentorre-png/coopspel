@@ -6,9 +6,10 @@
 //   80-104   De Eester: de buurtcoöperatie (echt pand), met iemand ervoor die uitlegt wat het is. Aalscholvers in het haventje.
 //   105-148  De kranen: het havenbekken is te breed. Klim de kraan op, over de giek, spring naar de andere kraan.
 //            Op elke giek slingert een container: hij duwt je weg; bukken, eroverheen springen of erop meerijden.
-//   149-202  KNSM-eiland: het lege pakhuis (TE HUUR, leegstandspook) en een containermuur waar je overheen MOET.
+//            Daarna stuiter je over huizenbubbels boven het water naar de hoge kraan C (Q 30-11), en daal je af.
+//   149-202  KNSM-eiland: het lege pakhuis (TE HUUR) met de kunstenaar.
 //   203-269  Sporenburg: de rode Pythonbrug, trap op en af, en verder naar Watergraafsmeer.
-// Vijanden (Q 30-11): veel huizenbubbels (verticaal level), aalscholvers, baarzen, leegstandspoken, slingerende containers.
+// Vijanden (Q 30-11): veel huizenbubbels (verticaal level), aalscholvers, baarzen, slingerende containers.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
 
@@ -20,9 +21,7 @@ export const oost3 = {
   klaarTekst: 'Het Oostelijk Havengebied gehaald!',
   randjes: true,
   kamers: [{ naam: 'straat', vanX: 0, totX: 269 }],
-  tegelsoorten: [
-    { soort: 'platform', vanX: 179, totX: 181, vanY: 24, totY: 33 },   // containermuur
-  ],
+  tegelsoorten: [],
   dingen: [
     // Oostelijke Handelskade
     { soort: 'pakhuis', x: 8 },
@@ -38,9 +37,9 @@ export const oost3 = {
     { soort: 'eester', x: 90 },
     // De kranen
     { soort: 'kraan_a', x: 113 },
-    { soort: 'kraan_b', x: 139 },
+    { soort: 'kraan_c', x: 147.5 },   // de hoge kraan (Q 30-11: hoger gaan)
     // KNSM-eiland
-    { soort: 'pakhuis', x: 162 },
+    { soort: 'pakhuis', x: 166 },
     { soort: 'pakhuis_b', x: 174 },
     { soort: 'lantaarn', x: 190 },
     // Sporenburg
@@ -56,8 +55,13 @@ export const oost3 = {
     { naam: 'Huizenbubbel', x: 42, vloer: 22 },
     { naam: 'Huizenbubbel', x: 48, vloer: 25 },
     { naam: 'Huizenbubbel', x: 83, vloer: 23 },
-    { naam: 'Huizenbubbel', x: 126, vloer: 18 },      // tussen de kranen, hoog boven het water
-    { naam: 'Huizenbubbel', x: 131, vloer: 16 },
+    { naam: 'Huizenbubbel', x: 141, vloer: 13 },      // bij de hoge kraan
+    { naam: 'Huizenbubbel', x: 155, vloer: 14 },
+    // Stuiterbubbels boven het water (Q 30-11): hier MOET je over stuiteren (omlaag in de lucht). Ze knappen en komen terug.
+    { naam: 'Stuiterbubbel', x: 125, vloer: 25.1 },
+    { naam: 'Stuiterbubbel', x: 129, vloer: 22.5 },
+    { naam: 'Stuiterbubbel', x: 133, vloer: 20 },
+    { naam: 'Stuiterbubbel', x: 137, vloer: 17.5 },
     { naam: 'Huizenbubbel', x: 168, vloer: 24 },
     { naam: 'Huizenbubbel', x: 185, vloer: 22 },
     { naam: 'Huizenbubbel', x: 230, vloer: 25 },
@@ -75,14 +79,12 @@ export const oost3 = {
     { naam: 'Aalscholver', x: 251, vloer: 32.688 },
     // Slingerende containers aan de ligger van de kranen (niet te verslaan; bovenop kun je staan)
     { naam: 'Kraanlast', x: 116.5, vloer: 13.0, fase: 0 },
-    { naam: 'Kraanlast', x: 135.438, vloer: 13.0, fase: 0.5 },
-    // KNSM: het lege pakhuis
-    { naam: 'Leegstandspook', x: 172, vloer: 30 },
-    { naam: 'Leegstandspook', x: 187, vloer: 28 },
+    { naam: 'Kraanlast', x: 143.938, vloer: 8.0, fase: 0.5 },
+    { naam: 'Kraanlast', x: 151, vloer: 8.0, fase: 0 },
   ],
-  // De econoom en de kunstenaar spreken je zelf aan (uitroepteken); bij De Eester praat je zelf (omhoog).
-  vanzelfPraten: [1, 3],
-  uitroep: [1, 3],
+  // De econoom spreekt je zelf aan (uitroepteken); bij De Eester en de kunstenaar praat je zelf (omhoog).
+  vanzelfPraten: [1],
+  uitroep: [1],
   praters: ['oost3_econ', 'oost3_eester', 'oost3_kunst'],
   kaart: [
     "                                                                                                                                                                                                                                                                              ",
@@ -99,34 +101,34 @@ export const oost3 = {
     "                                                                                                                                                                                                                                                                              ",
     "                                                                                                                                                                                                                                                                              ",
     "                                                                                                                                                                                                                                                                              ",
+    "                                                                                                                                         o                                                                                                                                    ",
+    "                                                                                                                                            o o o o o o o o                                                                                                                   ",
+    "                                                                                                                                     o                                                                                                                                        ",
     "                                                                                                                                                                                                                                                                              ",
     "                                                                                                                                                                                                                                                                              ",
-    "                                                                                                                                                                                                                                                                              ",
-    "                                                                                                                                                                                                                                                                              ",
-    "                                                                                                                                                                                                                                                                              ",
-    "                                                                                                                             o o o o                                                                                                                                          ",
-    "                                                                                                            o o o o o o o             o o o o o o                           o o o                                                                                             ",
-    "                                                                                                                                                                                                                                                                              ",
+    "                                                                                                                                 o                                                                                                                                            ",
+    "                                                                                                            o o o o o o o                                                   o o o                                                                                             ",
+    "                                                                                                                             o                                                                                                                                                ",
     "o o o                              o  o  o  o  o            o  o  o  o  o                                                                                                                                                                                                     ",
     "                                                                                                                                                                                                                                                                              ",
-    "                                                                                                                                                                                   ###                                                                                        ",
-    "                                                                                      o o o o o                                                                                    ###                                                                                        ",
-    "                                                                                                                                                                                   ###                        o  o  o  o  o                                                   ",
-    "                                                                                                                                                                                   ###                                                                                        ",
-    "                                                                                                                                                                                   ###                                                                                        ",
-    "                                                    o o o o                                                                                                                        ###                                                                                        ",
-    "                           o  o  o                                                                                                                                                 ###                                                                                        ",
-    "                                                                                                                                                                                   ###                                                                                        ",
-    "                                                                                                                                                                                   ###                                                                                        ",
-    "   P                    C                                                   N   C       N                 C                                           C   N                        ###            C                               C                                           ",
-    "############################     ##################        ########################################      ############                   #####################################################################               ###########################      #################",
-    "############################     ##################        ########################################      ############                   #####################################################################               ###########################      #################"
+    "                                                                                                                                                                                                                                                                              ",
+    "                                                                                      o o o o o                                                                                                                                                                               ",
+    "                                                                                                                                                                                                              o  o  o  o  o                                                   ",
+    "                                                                                                                                                                                                                                                                              ",
+    "                                                                                                                                                                                                                                                                              ",
+    "                                                    o o o o                                                                                                                                                                                                                   ",
+    "                           o  o  o                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                                                              ",
+    "                                                                                                                                                                                                                                                                              ",
+    "   P     N              C                                                       C       N                 C                                                    CN                                 C                               C                                           ",
+    "############################     ##################        ########################################      ############                                ########################################################               ###########################      #################",
+    "############################     ##################        ########################################      ############                                ########################################################               ###########################      #################"
   ],
   bordjes: [
     { x: 4, y: 29, tekst: 'Oostelijke Handelskade' },
     { x: 34, y: 29, tekst: 'Java-eiland' },
     { x: 78, y: 29, tekst: 'De Eester' },
-    { x: 156, y: 29, tekst: 'KNSM-eiland' },
+    { x: 161, y: 29, tekst: 'KNSM-eiland' },
     { x: 196, y: 29, tekst: 'Sporenburg' },
     { x: 265, y: 29, tekst: 'naar Watergraafsmeer  >>' },
   ],
@@ -142,9 +144,9 @@ export const oost3 = {
       { spreker: 'Vrijwilliger', portret: 'portret_oost3_eester', tekst: 'Er gebeurt van alles: samen eten, upcycle-workshops, en een buurtbusje voor wie slecht ter been is.' },
       { spreker: 'Vrijwilliger', portret: 'portret_oost3_eester', tekst: 'Alles door buren, voor buren. Kom gerust eens binnen! Maar eerst: die kranen over, jongen.' },
     ],
-    [ // 3 kunstenaar bij het lege pakhuis (praat zelf, uitroepteken)
-      { spreker: 'Kunstenaar', portret: 'portret_oost3_kunst', tekst: 'Dat pakhuis staat al tien jaar leeg. Wij zoeken een atelier, maar er woont alleen een spook.' },
-      { spreker: 'Kunstenaar', portret: 'portret_oost3_kunst', tekst: 'Kijk je ernaar, dan verdwijnt het. Draai je om, dan komt het. Jaag het weg!' },
+    [ // 3 kunstenaar bij het lege pakhuis (Q 30-11: geen spoken meer)
+      { spreker: 'Kunstenaar', portret: 'portret_oost3_kunst', tekst: 'Dat pakhuis staat al tien jaar leeg. Alleen maar wachten tot de prijs nog hoger wordt.' },
+      { spreker: 'Kunstenaar', portret: 'portret_oost3_kunst', tekst: 'Wij willen er samen ateliers en betaalbare woningen in maken. Met de buren, niet voor een belegger.' },
     ],
   ],
 };
