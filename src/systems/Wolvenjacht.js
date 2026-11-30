@@ -8,6 +8,8 @@
 //   snelheid   pixels per seconde (lopen is 150, dus even stilstaan mag, treuzelen niet)
 //   maxAchter  verder dan dit blijft de roedel nooit achter (pixels), zodat de druk blijft
 //   wacht      zo lang (ms) blijft de roedel staan na een treffer of een checkpoint
+//   drempels   [[stopX, totX], ...]: geldwolven kunnen niet klimmen. De roedel komt niet voorbij stopX
+//              zolang jij nog niet voorbij totX bent (bijv. onderaan een klimschacht). In tegels.
 import { TEGEL, HOOGTE } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
 
@@ -21,6 +23,7 @@ class Wolvenjacht {
     this.snelheid = o.snelheid ?? 112;
     this.maxAchter = o.maxAchter ?? 250;
     this.wachtMs = o.wacht ?? 1400;
+    this.drempels = (o.drempels || []).map(([a, b]) => [a * TEGEL, b * TEGEL]);
     this.voorkant = -400;   // waar de voorste wolf is (pixels)
     this.bezig = false;
     this.wacht = 0;
@@ -72,6 +75,8 @@ class Wolvenjacht {
     if (held.x > this.totX) this.gestopt = true;
     if (this.wacht > 0) this.wacht -= dt * 1000;
     else if (!this.gestopt) this.voorkant += this.snelheid * dt;
+    // Onderaan een klimstuk blijft de roedel staan tot je erboven en voorbij bent.
+    this.drempels.forEach(([stop, tot]) => { if (held.x < tot && this.voorkant > stop && this.voorkant - this.snelheid * dt <= stop + 1) this.voorkant = stop; });
     // Nooit te ver achter.
     if (!this.gestopt && held.x - this.voorkant > this.maxAchter) this.voorkant = held.x - this.maxAchter;
     // Na een val (naar het checkpoint) staat de held ineens ver terug: dan de roedel ook.

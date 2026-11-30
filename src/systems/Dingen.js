@@ -143,8 +143,9 @@ export function bouwDingen(scene, level, vloerY) {
       scene.add.rectangle(links, onder, soort.b, soort.h, 0x4a4a4a, 0.6).setOrigin(0, 1).setDepth(-2);
     }
     // Een trap wordt een rij smalle treetjes van 2 pixels hoog: zo loop je er gewoon op.
-    const vlakkenHier = [...soort.vlakken];
-    [...(soort.trap ? [soort.trap] : []), ...(soort.trappen || [])].forEach(([x0, h0, x1, h1]) => {
+    // d.decor: alleen het plaatje, geen vlakken (bijv. als het level zelf de tegels legt).
+    const vlakkenHier = d.decor ? [] : [...soort.vlakken];
+    [...(soort.trap && !d.decor ? [soort.trap] : []), ...(d.decor ? [] : soort.trappen || [])].forEach(([x0, h0, x1, h1]) => {
       const stappen = Math.round(Math.abs(h1 - h0) / 2);
       for (let i = 0; i < stappen; i++) {
         const van = Math.round(x0 + (x1 - x0) * i / stappen);
@@ -170,7 +171,7 @@ export function bouwDingen(scene, level, vloerY) {
     });
     // Rook die opstijgt (soort.rook = [x, hoogte] in het plaatje), bijv. boven de barbecue.
     if (soort.rook) rookPluim(scene, links + soort.rook[0], onder - soort.h + soort.rook[1]);
-    (soort.klim || []).forEach(([kx, boven, onderkant]) => {
+    (d.decor ? [] : soort.klim || []).forEach(([kx, boven, onderkant]) => {
       ladders.push({ x: links + kx, top: onder - boven, bottom: onder - onderkant });
     });
   });

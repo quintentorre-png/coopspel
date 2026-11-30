@@ -11,7 +11,9 @@
   "ding_rokin": "dingen/rokin.png",
   "ding_rokinpaviljoen": "dingen/rokinpaviljoen.png",
   "portret_romee": "portretten/portret_romee.png",
-  "portret_status_quo": "portretten/portret_status_quo.png"
+  "portret_status_quo": "portretten/portret_status_quo.png",
+  "vijand_Kraanlast": "vijanden/kraanlast.png",
+  "vijand_Sloopkogel": "vijanden/sloopkogel.png"
  },
  "stroken": {
   "vijand_Geldwolf": {
@@ -79,6 +81,36 @@
    "b": 128,
    "h": 128,
    "schaal": 1.4
+  },
+  "vijand_Rat": {
+   "bestand": "vijanden/vijand_Rat.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.54
+  },
+  "vijand_Rat_ko": {
+   "bestand": "vijanden/vijand_Rat_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.54
+  },
+  "vijand_Meeuw": {
+   "bestand": "vijanden/vijand_Meeuw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Meeuw_duik": {
+   "bestand": "vijanden/vijand_Meeuw_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Meeuw_ko": {
+   "bestand": "vijanden/vijand_Meeuw_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -178,6 +210,68 @@
     8
    ],
    "fps": 7
+  },
+  "vijand_Rat_lopen": {
+   "strook": "vijand_Rat",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": true
+  },
+  "vijand_Rat_stil": {
+   "strook": "vijand_Rat",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Rat_ko": {
+   "strook": "vijand_Rat_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Meeuw_lopen": {
+   "strook": "vijand_Meeuw",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 11,
+   "herhaal": true
+  },
+  "vijand_Meeuw_duik": {
+   "strook": "vijand_Meeuw_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Meeuw_ko": {
+   "strook": "vijand_Meeuw_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  }
+ },
+ "raakvlakken": {
+  "vijand_Meeuw": {
+   "onder": 15
+  },
+  "vijand_Kraanlast": {
+   "onder": 6
   }
  },
  "lagen": [
