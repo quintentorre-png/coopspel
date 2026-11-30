@@ -381,12 +381,13 @@ export const slechtvalk = ({ zicht = 90, duik = 260, versuftMs = 2400 } = {}) =>
       v.t -= ms; v.setVelocity(0, 0);
       if (v.t <= 0) {
         v.staat = 'duikt'; v.duikt = true;
+        v.duikTot = Math.min(h.body.bottom, v.thuis.y + (v.soort.hoogte || 0)); // tot waar de held stond (dak of straat)
         const hoek = Phaser.Math.Angle.Between(v.x, v.y, h.x, h.body.bottom);
         v.setVelocity(Math.cos(hoek) * duik, Math.sin(hoek) * duik); v.richting = Math.cos(hoek) < 0 ? -1 : 1;
       }
     } else if (v.staat === 'duikt') {
-      const grond = v.body.blocked.down || v.body.bottom >= v.zoekVloer() - 1;
-      if (grond || v.y > v.thuis.y + 600) {
+      if (v.y >= v.duikTot || v.y > v.thuis.y + 600) {
+        v.y = Math.min(v.y, v.duikTot); v.body.reset(v.x, v.y);
         v.staat = 'versuft'; v.duikt = false; v.t = versuftMs; v.setVelocity(0, 0);
         v.scene.cameras.main.shake(60, 0.003);
       }

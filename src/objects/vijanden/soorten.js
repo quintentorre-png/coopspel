@@ -235,7 +235,7 @@ const LIJST = [
   { naam: 'Rommelkist', level: 'Noord', b: 30, h: 22, kleur: 0x8c5a32, levens: 3, knuffel: false, pogoBaar: true, stuiterKracht: 420,
     kreten: { ko: ['Klap. Dicht.', 'Alles moet weg...'] }, gedrag: [rommelkist()] },
   { naam: 'Slechtvalk', level: 'Noord', b: 22, h: 16, kleur: 0x5a6070, levens: 2, knuffel: false, pogoBaar: true, stuiterKracht: 420,
-    zwaartekracht: false, gedrag: [slechtvalk()] },
+    zwaartekracht: false, botst: false, gedrag: [slechtvalk()] },
   // Noorderlingen: buren op straat (vriendelijk, knuffel mag). Zelfde mensen als in de Poort, tot Noord eigen lopers heeft.
   { naam: 'Noorderling', level: 'Noord', b: 18, h: 40, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
     vriendelijk: true, pogoBaar: false, art: ['zo_mens3', 'zo_mens5', 'zo_mens1', 'zo_mens7', 'zo_mens2', 'zo_mens8', 'zo_mens4', 'zo_mens6'],

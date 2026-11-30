@@ -1,0 +1,245 @@
+{
+ "_uitleg": "Art van Noord deel 3: NDSM-werf, Pllek, Kraanspoor, Faralda, NDSM-loods, IJ-hallen (late middag). erft: noord2. Script: project-map art/noord/stijlgids/maak3.py.",
+ "erft": "noord2",
+ "lucht": "#d8a8a8",
+ "plaatjes": {
+  "ding_faralda": "dingen/faralda.png",
+  "ding_ijhallen": "dingen/ijhallen.png",
+  "ding_kraanspoor": "dingen/kraanspoor.png",
+  "ding_loods": "dingen/loods.png",
+  "ding_muur_a": "dingen/muur_a.png",
+  "ding_muur_b": "dingen/muur_b.png",
+  "ding_muur_c": "dingen/muur_c.png",
+  "ding_ndsm_steiger": "dingen/ndsm_steiger.png",
+  "ding_pllek": "dingen/pllek.png",
+  "ding_zuil_langetafel": "dingen/zuil_langetafel.png",
+  "ding_zuil_werfoogst": "dingen/zuil_werfoogst.png",
+  "portret_nd_veer": "portretten/portret_nd_veer.png",
+  "portret_nd_pllek": "portretten/portret_nd_pllek.png",
+  "portret_nd_kraan": "portretten/portret_nd_kraan.png",
+  "portret_nd_graffiti": "portretten/portret_nd_graffiti.png",
+  "portret_nd_vlooien": "portretten/portret_nd_vlooien.png"
+ },
+ "stroken": {
+  "nd_veer": {
+   "bestand": "personen/nd_veer.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_pllek": {
+   "bestand": "personen/nd_pllek.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_kraan": {
+   "bestand": "personen/nd_kraan.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_graffiti": {
+   "bestand": "personen/nd_graffiti.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_vlooien": {
+   "bestand": "personen/nd_vlooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Noppenfolie": {
+   "bestand": "vijanden/vijand_Noppenfolie.png",
+   "b": 32,
+   "h": 16
+  },
+  "vijand_Prijsballon": {
+   "bestand": "vijanden/vijand_Prijsballon.png",
+   "b": 64,
+   "h": 64
+  },
+  "vijand_Rommelkist": {
+   "bestand": "vijanden/vijand_Rommelkist.png",
+   "b": 48,
+   "h": 48
+  },
+  "vijand_Slechtvalk": {
+   "bestand": "vijanden/vijand_Slechtvalk.png",
+   "b": 48,
+   "h": 48
+  }
+ },
+ "anims": {
+  "nd_veer_stil": {
+   "strook": "nd_veer",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_pllek_stil": {
+   "strook": "nd_pllek",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_kraan_stil": {
+   "strook": "nd_kraan",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_graffiti_stil": {
+   "strook": "nd_graffiti",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_vlooien_stil": {
+   "strook": "nd_vlooien",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "vijand_Noppenfolie_stil": {
+   "strook": "vijand_Noppenfolie",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Noppenfolie_lopen": {
+   "strook": "vijand_Noppenfolie",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Prijsballon_stil": {
+   "strook": "vijand_Prijsballon",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Prijsballon_lopen": {
+   "strook": "vijand_Prijsballon",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Rommelkist_stil": {
+   "strook": "vijand_Rommelkist",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 5,
+   "herhaal": true
+  },
+  "vijand_Rommelkist_lopen": {
+   "strook": "vijand_Rommelkist",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 5,
+   "herhaal": true
+  },
+  "vijand_Slechtvalk_stil": {
+   "strook": "vijand_Slechtvalk",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Slechtvalk_lopen": {
+   "strook": "vijand_Slechtvalk",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Rommelkist_ko": {
+   "strook": "vijand_Rommelkist",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Slechtvalk_duik": {
+   "strook": "vijand_Slechtvalk",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "herhaal": true
+  }
+ },
+ "raakvlakken": {
+  "vijand_Noppenfolie": {
+   "onder": 3
+  },
+  "vijand_Prijsballon": {
+   "onder": 52
+  },
+  "vijand_Rommelkist": {
+   "onder": 7
+  },
+  "vijand_Slechtvalk": {
+   "onder": 10
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/laag_1.png",
+   "factor": 0.1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 330
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 344
+  }
+ ]
+}
