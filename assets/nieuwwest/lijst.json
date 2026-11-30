@@ -636,6 +636,22 @@
       "b": 64,
       "h": 64,
       "schaal": 0.9
+    },
+    "held_verdrinken": {
+      "bestand": "held/held_verdrinken.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "plons": {
+      "bestand": "fx/plons.png",
+      "b": 48,
+      "h": 32
+    },
+    "bubbel": {
+      "bestand": "fx/bubbel.png",
+      "b": 8,
+      "h": 8
     }
   },
   "anims": {
@@ -1708,6 +1724,33 @@
         4
       ],
       "fps": 7,
+      "herhaal": false
+    },
+    "held_verdrinken": {
+      "strook": "held_verdrinken",
+      "frames": [
+        0,
+        7
+      ],
+      "fps": 5,
+      "herhaal": false
+    },
+    "plons": {
+      "strook": "plons",
+      "frames": [
+        0,
+        4
+      ],
+      "fps": 12,
+      "herhaal": false
+    },
+    "bubbel": {
+      "strook": "bubbel",
+      "frames": [
+        0,
+        2
+      ],
+      "fps": 6,
       "herhaal": false
     }
   },
