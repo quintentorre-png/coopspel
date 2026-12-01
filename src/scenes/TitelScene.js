@@ -2,6 +2,7 @@
 // het logo knalt in beeld en de held staat klaar. Tik of druk op een knop.
 import { BREEDTE, HOOGTE } from '../config.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
+import { vraagNaam } from '../systems/Naam.js';
 
 export class TitelScene extends Phaser.Scene {
   constructor() { super('titel'); }
@@ -72,6 +73,11 @@ export class TitelScene extends Phaser.Scene {
   verder() {
     if (this.weg) return;
     this.weg = true;
+    // Eerst je naam (Q, 1-12), dan naar de kaart.
+    vraagNaam(this, () => this.naarKaart());
+  }
+
+  naarKaart() {
     this.cameras.main.fadeOut(350, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('kaart'));
   }

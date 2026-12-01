@@ -561,6 +561,16 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     return true;
   }
 
+  // Een gewone knuffel (ook met het zwaard): omlaag bij een vriendelijk iemand (Q, 1-12).
+  knuffelNu() {
+    if (this.knuffelPauze > 0 || this.knuffelt || !this.opGrond) return false;
+    geluid.effect('knuffel');
+    this.knuffelTijd = HELD.KNUFFEL_MS;
+    this.knuffelPauze = HELD.KNUFFEL_MS + 150;
+    this.setVelocityX(0);
+    return true;
+  }
+
   // Net gedasht of aan het rennen? Dan wordt je aanval een dash-aanval (Q, 30-11).
   magDashSlag() {
     const rentHard = this.rent && this.opGrond && Math.abs(this.body.velocity.x) > HELD.LOOP * 1.05;

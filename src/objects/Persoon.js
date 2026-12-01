@@ -20,4 +20,19 @@ export class Persoon extends Phaser.GameObjects.Sprite {
   }
 
   toonWolkje(aan) { this.wolkje.setVisible(aan); }
+
+  // Een knuffel (Q, 1-12): even fijngeknepen, hartjes, en een blij zinnetje.
+  geknuffeld(held) {
+    if (this.knuffelBezig) return;
+    const s = this.scene;
+    this.knuffelBezig = true;
+    const sx = this.scaleX; const sy = this.scaleY;
+    s.tweens.add({ targets: this, scaleX: sx * 0.88, scaleY: sy * 1.05, duration: 130, delay: 80, yoyo: true, repeat: 1,
+      onComplete: () => this.setScale(sx, sy) });
+    s.time.delayedCall(120, () => s.hartjes(this.x, this.getBounds().top + 6, 5));
+    const kz = (s.levelData && s.levelData.knuffelZinnen) || {};
+    const zinnen = this.knuffelZinnen || kz.Persoon || ['Aah, dankjewel {naam}!', 'Wat lief!', 'Die had ik nodig.', 'Samen sterk, hè?'];
+    s.time.delayedCall(250, () => s.zegIets(this, Phaser.Utils.Array.GetRandom(zinnen)));
+    s.time.delayedCall(900, () => { this.knuffelBezig = false; });
+  }
 }
