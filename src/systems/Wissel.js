@@ -46,7 +46,10 @@ export function meldNieuweVersie() { herladenBeter = true; }
 
 // Naar een ander deel (of het titelscherm, de kaart ...) zonder de pagina te herladen.
 export function gaNaar(spel, zoek) {
-  const link = zoek.startsWith('?') ? zoek : `?${zoek}`;
+  let link = zoek.startsWith('?') ? zoek : `?${zoek}`;
+  // Samen spelen: de kamercode gaat mee naar het volgende deel (ook als de pagina toch herladen moet).
+  const samen = new URLSearchParams(location.search).get('samen');
+  if (samen && !/[?&]samen(=|&|$)/.test(link)) link += `&samen=${samen}`;
   const herlaad = () => { location.search = link; };
   if (!spel || herladenBeter || bezig) { herlaad(); return; }
   bezig = true;

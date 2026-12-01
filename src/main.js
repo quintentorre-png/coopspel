@@ -54,6 +54,11 @@ maakScherp(spel);
 // Handig om in de console te proberen.
 window.spel = spel;
 
+// Samen spelen (online, Q 1-12): dezelfde link met ?samen erachter (of ?samen=CODE van een vriend).
+if (spel && new URLSearchParams(location.search).has('samen')) {
+  import('./samen/SamenMenu.js').then(({ startSamen }) => startSamen());
+}
+
 // Testomgeving: dezelfde link met ?test erachter.
 if (new URLSearchParams(location.search).has('test')) {
   import('./ui/Testpaneel.js').then(({ maakTestpaneel }) => maakTestpaneel(spel));

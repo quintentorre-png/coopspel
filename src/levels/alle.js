@@ -35,10 +35,12 @@ Object.assign(LEVELS, { haaktest }); // de rankenhaak uitproberen (?level=haakte
 // Welk level start er, en met welke art?
 export function kiesLevel() {
   const zoek = new URLSearchParams(location.search);
-  let naam = zoek.has('test') ? 'speeltuin' : (zoek.get('level') || 'nieuwwest');
+  // Samen spelen (?samen) zonder level: de speeltuin, met de plaatjes van Nieuw-West.
+  const samenTuin = zoek.has('samen') && !zoek.get('level') && !zoek.has('spel');
+  let naam = zoek.has('test') || samenTuin ? 'speeltuin' : (zoek.get('level') || 'nieuwwest');
   if (!LEVELS[naam]) naam = 'nieuwwest';
   // In de speeltuin kun je met ?test&art=nieuwwest de art van een level uitproberen.
-  const art = zoek.has('grijs') ? null : (zoek.get('art') || LEVELS[naam].art || null);
+  const art = zoek.has('grijs') ? null : (zoek.get('art') || LEVELS[naam].art || (samenTuin ? 'nieuwwest' : null));
   return { naam, art };
 }
 Object.assign(LEVELS, { ij }); // met de rankenhaak over het IJ terug naar Centraal (?level=ij), na Noord 5

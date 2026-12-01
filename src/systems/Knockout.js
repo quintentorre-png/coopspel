@@ -81,7 +81,10 @@ export function startKnockout(scene) {
   scene.time.delayedCall(2300, () => {
     const vogels = scene.koVogels || (() => {});
     scene.koOpruimen = () => { weg(); vogels(); };
-    scene.scene.launch('verlies', { level: scene });
+    const naarVerlies = () => scene.scene.launch('verlies', { level: scene });
+    // Samen spelen: is er een vriend in de buurt, dan eerst wachten op een knuffel (src/samen/SamenVechten.js).
+    if (scene.samenWacht && scene.samenWacht(naarVerlies)) return;
+    naarVerlies();
   });
 }
 
