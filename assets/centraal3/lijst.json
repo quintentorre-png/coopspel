@@ -7,7 +7,9 @@
   "ding_zuid_perron": "dingen/zuid_perron.png",
   "ding_ito": "dingen/ito.png",
   "ding_mahler4": "dingen/mahler4.png",
-  "ding_terras": "dingen/terras.png"
+  "ding_terras": "dingen/terras.png",
+  "ding_zuidboom": "dingen/zuidboom.png",
+  "ding_station_zuid": "dingen/station_zuid.png"
  },
  "stroken": {
   "oost5_bewoonster": {
@@ -65,7 +67,7 @@
    "factor": 0.5,
    "factorY": 1,
    "herhaal": false,
-   "y": 296
+   "y": 320
   }
  ]
 }

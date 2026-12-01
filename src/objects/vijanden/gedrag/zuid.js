@@ -3,7 +3,7 @@
 // Ze sloffen op je af, sissen, en graaien dan ineens naar je. Verslagen = ze krijgen hun kleur terug
 // en worden weer een beetje mens.
 
-export const graaien = ({ snelheid = 22, bereik = 260, dichtbij = 78, sprongX = 230, pauzeMs = 1800 } = {}) => () => ({
+export const graaien = ({ snelheid = 22, bereik = 260, dichtbij = 78, sprongX = 190, pauzeMs = 1800 } = {}) => () => ({
   start(v) { v.graaiT = Math.random() * pauzeMs; v.sist = 0; v.setTint(0xe8eef4); },
   bijwerken(v, dt) {
     if (v.verdoofd > 0) return;
@@ -12,18 +12,20 @@ export const graaien = ({ snelheid = 22, bereik = 260, dichtbij = 78, sprongX = 
     if (v.sist > 0) {
       v.sist -= dt * 1000;
       v.setVelocityX(0);
-      v.x += Math.sin(v.sist * 0.08) * 0.6;   // trillen van hebzucht
       if (v.sist <= 0) {
-        v.richting = v.richtingNaarHeld();
+        // De graai (Q 1-12: een echte aanval, geen sprongetje): over de grond naar voren schieten, handen vooruit.
         v.setVelocityX(v.richting * sprongX);
-        if (v.body.blocked.down) v.setVelocityY(-160);
         v.graaiT = pauzeMs;
+        v.scene.time.delayedCall(320, () => { if (v.active) v.staatExtra = null; });
       }
       return;
     }
     if (afstand > bereik) { v.setVelocityX(0); return; }
     if (afstand < dichtbij && v.graaiT <= 0 && v.body.blocked.down) {
-      v.sist = 450;
+      v.sist = 380;
+      v.richting = v.richtingNaarHeld();
+      v.staatExtra = 'graai';   // aanloop: naar achter leunen, dan grijpen (eigen animatie)
+      if (v.artSleutel && v.scene.anims.exists(`${v.artSleutel}_graai`)) v.play(`${v.artSleutel}_graai`);
       const s = v.scene;
       if (s.zegIets) s.zegIets(v, Phaser.Utils.Array.GetRandom(['Ssssss!', 'Mijn geld! Sssss!', 'Sssss... rendement!', 'Kssss!']));
       return;

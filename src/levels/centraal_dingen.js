@@ -18,15 +18,19 @@ export const CENTRAAL_DINGEN = {
   rokinpaviljoen: { b: 95, h: 101, vlakken: [[20, 94, 50]] },
   // Deel 3, getekend naar het fotovel. Perron van station Zuid: het blauwe dak (de vloer valt samen met het perron).
   zuid_perron: { b: 256, h: 120, zak: 28, vlakken: [[4, 252, 113]] },
-  // ITO-toren: verspringende witte blokken. Glazen voet, de blokranden links en rechts, het dak.
-  ito: { b: 124, h: 236, vlakken: [[0, 123, 80], [90, 123, 116], [0, 40, 141], [96, 123, 170], [8, 110, 216]] },
-  // Mahler 4: glazen toren met richels aan de rechterkant, de luifel, het schuine dak.
-  mahler4: { b: 88, h: 248, vlakken: [[0, 87, 80], [56, 87, 101], [56, 87, 128], [56, 87, 156], [56, 87, 183], [56, 87, 213]] },
-  // Kantoor met terrassen: de luifel, het platte dak links, de schuine trap met terrassen naar rechts omlaag.
-  terras: { b: 143, h: 199, vlakken: [[0, 142, 40], [0, 56, 142]], trap: [56, 139, 136, 69] },
+  // ITO-toren: verspringende witte blokken. Alleen waar een blok echt uitsteekt (rechts) en het dak (Q 1-12: niet te veel, precies op het gebouw).
+  ito: { b: 124, h: 236, vlakken: [[102, 118, 81], [97, 113, 170], [3, 96, 216]] },
+  // Mahler 4: de luifel boven de ingang, en om en om een richel rechts en links (precies op de getekende richels).
+  mahler4: { b: 88, h: 248, vlakken: [[4, 76, 30], [63, 84, 94], [7, 24, 143], [63, 84, 201]] },
+  // Kantoor met terrassen: de bovenkant van de glazen pui, het platte dak links, de terrassen schuin naar rechts omlaag.
+  terras: { b: 143, h: 199, vlakken: [[2, 131, 35], [2, 55, 141]], trap: [56, 131, 138, 62] },
   // Zuidas: kantoortorens met dakranden en balkons (verticaal klimmen).
   kantoortoren: { b: 160, h: 320, vlakken: [[0, 159, 64], [16, 144, 120], [0, 159, 176], [16, 144, 232], [8, 152, 312]] },
   glastoren: { b: 128, h: 384, vlakken: [[0, 127, 80], [0, 63, 160], [64, 127, 240], [8, 120, 376]] },
+  // Slanke straatboom op de Zuidas (alleen decor).
+  zuidboom: { b: 31, h: 124, vlakken: [] },
+  // Station Zuid: de hal met de grote overkapping, achter het plein van het baasgevecht (alleen decor).
+  station_zuid: { b: 248, h: 157, vlakken: [] },
   // Bankje in de metro: bovenop staan.
   bank: { b: 40, h: 24, randje: false, vlakken: [[0, 39, 22]] },
 };
