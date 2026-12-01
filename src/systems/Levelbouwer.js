@@ -110,7 +110,7 @@ export function bouwLevel(scene, level) {
           break;
         }
         case 'M': {
-          const p = new Persoon(scene, x, onder, level.missie, 'persoon_missie');
+          const p = new Persoon(scene, x, onder, level.missie, level.missieFiguur || 'persoon_missie');
           p.eindigtLevel = true;
           uit.personen.push(p);
           // Iemand die naast de coöperatieman staat en meepraat (Nieuw-West: de Ru Paré-vrouw, Q 1-12).

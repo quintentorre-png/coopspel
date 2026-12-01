@@ -12,6 +12,8 @@ export const KRACHTEN = {
   schild: { naam: 'SCHILDSTOOT!', kracht: 'de kracht van wooncoöperaties', uitleg: 'dashen = erdoorheen beuken', kleur: 0xf2b33d },
   bliksem: { naam: 'BLIKSEMSCHOT!', kracht: 'de kracht van energiecoöperaties', uitleg: 'slaan vasthouden, loslaten = bliksem', kleur: 0xf2d23d },
   haak: { naam: 'RANKENHAAK!', kracht: 'de kracht van voedselcoöperaties', uitleg: 'D vasthouden bij een bonenknoop', kleur: 0x6fbf4a },
+  // Na de ceremonie in Ruigoord (Q 1-12): je zwaard komt terug, zwart-wit. Nu kun je Status Quo raken.
+  hoop: { naam: 'RADICALE HOOP!', kracht: 'de kracht van radicale hoop', uitleg: 'nu kun je Status Quo raken', kleur: 0xffffff },
 };
 
 // De plaatjes van de krachten (getekend, 16x16).
@@ -34,6 +36,12 @@ function maakPlaatjes(scene) {
     g.fillStyle(0x1a1423).fillPoints(vorm.map(([x, y]) => ({ x, y })), true);
     g.fillStyle(0xf2d23d).fillPoints([[9, 1], [4, 7], [8, 7], [7, 12], [12, 7], [8, 7], [11, 1]].map(([x, y]) => ({ x, y })), true);
     g.fillStyle(0xffffff).fillRect(9, 2, 1, 3);
+  });
+  teken('kracht_hoop', (g) => {
+    // Een zwart-wit zwaard: zwarte kling met witte rand, wit gevest.
+    g.fillStyle(0x1a1423).fillRect(7, 0, 3, 11).fillRect(4, 10, 9, 2).fillRect(7, 12, 3, 4);
+    g.fillStyle(0xffffff).fillRect(8, 1, 1, 9).fillRect(5, 10, 7, 1).fillRect(8, 13, 1, 2);
+    g.fillStyle(0x6e6a7c).fillRect(9, 2, 1, 7);
   });
   teken('kracht_haak', (g) => {
     // Een krul van bonenrank met blaadjes, onderaan een haak.
