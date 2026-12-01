@@ -5,18 +5,82 @@
 // - Ga je knock-out terwijl er een vriend in hetzelfde deel is, dan blijf je liggen met "Knuffel mij!".
 //   Je vriend loopt naar je toe en drukt omlaag (knuffel): je staat weer op met 3 hartjes.
 //   Komt er na 20 seconden niemand, of ligt iedereen, dan gewoon het knock-out-scherm.
+// - Met meer spelers is het moeilijker (Q 1-12, anders te makkelijk): vijanden kunnen meer hebben,
+//   klappen van iedereen tellen samen op dezelfde vijand, en er komen extra vijanden bij.
 import { kamer } from './Kamer.js';
+import { SOORTEN } from '../objects/vijanden/soorten.js';
 
 const VIJAND_MS = 250;      // de baas stuurt 4x per seconde waar de vijanden zijn
 const TE_VER = 24;          // pas bijschuiven als een vijand verder dan dit afwijkt
 const KNUFFEL_AFSTAND = 30;
 const WACHT_MS = 20000;     // zo lang wachten op een knuffel
 const OP_LEVENS = 3;
+// Per extra speler: zoveel keer meer levens voor een vijand (2 spelers 1,6x, 3 spelers 2,2x).
+const EXTRA_LEVENS = 0.6;
+
+// Extra vijanden bij 2 of 3 spelers: bij 2 spelers één extra voor elke tweede vijand,
+// bij 3 spelers ook voor de rest. Vriendelijke mensen, vaste dingen en bazen niet.
+// Elke extra krijgt een vast nummer (1000 + plek in het level), zo heet hij bij iedereen hetzelfde.
+// Komt er midden in een deel iemand bij, dan komen de extra's er ook dan bij.
+function zetExtraNeer(scene, aantal, nieuw) {
+  scene.lvl.vijandPlekken.forEach((p, i) => {
+    const soort = SOORTEN[p.naam];
+    if (!soort || soort.vriendelijk || soort.blokkeert || soort.draagbaar || soort.vast || soort.knuffel === 'blij') return;
+    const nodig = aantal >= 3 || (aantal === 2 && i % 2 === 0);
+    const nr = 1000 + i;
+    if (!nodig || scene.vijanden.lijst.some((v) => v.samenNr === nr) || scene.samenExtraGehad.has(nr)) return;
+    scene.samenExtraGehad.add(nr);
+    const kant = i % 2 ? -1 : 1;
+    const v = scene.vijanden.zetNeer(p.naam, p.x + kant * 22, p.y, p.extra);
+    if (v) { v.samenNr = nr; nieuw(v); }
+  });
+}
 
 export function koppelVechten(scene) {
   const lijst = scene.vijanden.lijst;
+  scene.samenExtraGehad = new Set();
+  // Hoeveel spelers zitten er nu in de kamer? (Hoogstens 3.)
+  const telSpelers = () => Math.min(3, kamer.volgorde.length);
+  const factor = (n) => 1 + EXTRA_LEVENS * (n - 1);
+
+  // Een vijand klaarmaken voor samen spelen: meer levens, en klappen delen met de anderen.
+  const maakKlaar = (v) => {
+    if (v.samenKlaar) return;
+    v.samenKlaar = true;
+    v.samenBasis = v.levens;   // levens als je alleen speelt
+    v.samenAf = 0;             // wat er al af is (door iedereen samen)
+    v.levens = v.samenBasis * factor(aantal);
+    const raak = v.raak.bind(v);
+    v.raak = (...arg) => {
+      const voor = v.levens;
+      const uit = raak(...arg);
+      const af = voor - v.levens;
+      if (af > 0) {
+        v.samenAf += af;
+        if (!v.ko) kamer.stuur('raak', { id: kamer.ik.id, l: scene.levelNaam, n: v.samenNr, s: Math.round(af * 100) / 100 });
+      }
+      return uit;
+    };
+  };
+
   // Elke vijand krijgt een nummer: bij iedereen in dezelfde volgorde neergezet, dus dezelfde nummers.
-  lijst.forEach((v, i) => { v.samenNr = i; });
+  let aantal = telSpelers();
+  lijst.forEach((v, i) => { if (v.samenNr === undefined) v.samenNr = i; });
+  lijst.filter((v) => !v.soort.vriendelijk && !v.ko).forEach(maakKlaar);
+  zetExtraNeer(scene, aantal, maakKlaar);
+
+  // Meer (of minder) spelers: levens bijstellen, en extra vijanden erbij als er iemand bijkomt.
+  const opAantal = () => {
+    const n = telSpelers();
+    if (n === aantal) return;
+    aantal = n;
+    lijst.forEach((v) => {
+      if (!v.samenKlaar || !v.active || v.ko) return;
+      v.levens = Math.max(0.5, v.samenBasis * factor(n) - v.samenAf);
+    });
+    zetExtraNeer(scene, n, maakKlaar);
+  };
+  const uitAantal = kamer.opWijziging(opAantal);
   const vijandMet = (nr) => lijst.find((v) => v.samenNr === nr);
   let vorigeVijandTijd = 0;
   const doel = new Map();    // nr -> { x, y } van de baas
@@ -33,6 +97,14 @@ export function koppelVechten(scene) {
     if (soort === 'ko') {
       const v = vijandMet(m.n);
       if (v && v.active && !v.ko) { v.samenVanAnder = true; v.sterf(); }
+    } else if (soort === 'raak') {
+      const v = vijandMet(m.n);
+      if (!v || !v.active || v.ko) return;
+      v.levens -= m.s;
+      v.samenAf = (v.samenAf || 0) + m.s;
+      v.setTintFill(0xffffff);
+      scene.time.delayedCall(90, () => v.active && !v.ko && v.clearTint());
+      if (v.levens < 0.01) { v.samenVanAnder = true; v.sterf(); }
     } else if (soort === 'v' && !kamer.ikBenBaas) {
       m.e.forEach(([nr, x, y]) => doel.set(nr, { x, y }));
     } else if (soort === 'op' && m.wie === kamer.ik.id) {
@@ -138,6 +210,7 @@ export function koppelVechten(scene) {
     scene.events.off('postupdate', elkBeeld);
     scene.events.off('vijandKO', opKO);
     uit();
+    uitAantal();
     scene.samenWacht = null;
   });
 }
