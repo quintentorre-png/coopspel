@@ -2,6 +2,7 @@
 // rechts de naam en de tekst, die letter voor letter verschijnt.
 import { BREEDTE, HOOGTE, GRIJS } from '../config.js';
 import { metNaam, sprekerNaam } from '../systems/Naam.js';
+import { markeer, KLEUR } from '../systems/Markeer.js';
 
 const PANEEL_H = 76;
 const RAND = 4;
@@ -18,10 +19,17 @@ export class Dialoog {
     this.portret = scene.add.image(RAND + 6, y + 6, 'portret').setOrigin(0);
     const tekstX = RAND + 6 + 64 + 8;
     this.naam = scene.add.text(tekstX, y + 6, '', { fontFamily: 'monospace', fontSize: '9px', color: '#ffffff', fontStyle: 'bold' });
-    this.tekst = scene.add.text(tekstX, y + 20, '', {
-      fontFamily: 'monospace', fontSize: '8px', color: '#dddddd', lineSpacing: 2,
-      wordWrap: { width: BREEDTE - tekstX - RAND - 8 },
-    });
+    // De tekst breken we zelf af (letters zijn allemaal even breed), zodat namen een eigen kleur kunnen krijgen.
+    this.stijl = { fontFamily: 'monospace', fontSize: '8px', color: '#dddddd', lineSpacing: 2 };
+    this.tekst = scene.add.text(tekstX, y + 20, '', this.stijl);
+    const maat = scene.add.text(0, 0, 'M a'.repeat(20) + '\nM', this.stijl);
+    const een = scene.add.text(0, 0, 'M', this.stijl);
+    this.letterB = (maat.width - een.width) / 59 ;  // 60 tekens, ook spaties
+    this.regelH = maat.height - een.height;
+    maat.destroy(); een.destroy();
+    this.perRegel = Math.floor((BREEDTE - tekstX - RAND - 8) / this.letterB);
+    this.tekstX = tekstX; this.tekstY = y + 20;
+    this.kleurStukjes = [];
     this.pijltje = scene.add.text(BREEDTE - RAND - 12, y + PANEEL_H - 13, 'v', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' });
     scene.tweens.add({ targets: this.pijltje, alpha: 0.2, yoyo: true, repeat: -1, duration: 350 });
 
@@ -50,8 +58,12 @@ export class Dialoog {
     const opNaam = `portret_${regel.spreker.toLowerCase().replace(/\s+/g, '-')}`;
     const sleutel = [regel.portret, opNaam].find((k) => k && t.exists(k)) || 'portret';
     this.portret.setTexture(sleutel);
-    this.volledig = metNaam(regel.tekst);
+    const { tekst, stukken } = markeer(metNaam(regel.tekst));
+    this.volledig = tekst;
+    this.stukken = stukken;
+    this.breekAf();
     this.getoond = 0;
+    this.vorigeGetoond = -1;
     this.tekst.setText('');
     this.pijltje.setVisible(false);
   }
@@ -78,7 +90,60 @@ export class Dialoog {
     if (this.getoond < this.volledig.length) {
       this.getoond = Math.min(this.volledig.length, this.getoond + LETTERS_PER_SEC * dt);
     }
-    this.tekst.setText(this.volledig.slice(0, Math.floor(this.getoond)));
+    const n = Math.floor(this.getoond);
+    if (n !== this.vorigeGetoond) { this.vorigeGetoond = n; this.teken(n); }
     this.pijltje.setVisible(this.getoond >= this.volledig.length);
+  }
+
+  // Woorden over regels verdelen: elke regel = [begin, eind] in de tekst.
+  breekAf() {
+    const t = this.volledig; const max = this.perRegel;
+    this.regelsTekst = [];
+    let begin = 0;
+    while (begin < t.length) {
+      let eind = Math.min(t.length, begin + max);
+      const nl = t.indexOf('\n', begin);
+      if (nl !== -1 && nl < eind) eind = nl;
+      else if (eind < t.length) {
+        const spatie = t.lastIndexOf(' ', eind);
+        if (spatie > begin) eind = spatie;
+      }
+      this.regelsTekst.push([begin, eind]);
+      begin = eind;
+      while (t[begin] === ' ' || t[begin] === '\n') begin += 1;
+    }
+  }
+
+  // De eerste n letters tonen: gewone tekst in grijs, gemarkeerde namen in hun eigen kleur erover.
+  teken(n) {
+    const t = this.volledig;
+    const gekleurd = new Array(t.length).fill(null);
+    this.stukken.forEach((s) => { for (let i = s.van; i < s.tot; i++) gekleurd[i] = s.soort; });
+    const regels = [];
+    const stukjes = [];
+    this.regelsTekst.forEach(([b, e], r) => {
+      let regel = '';
+      for (let i = b; i < Math.min(e, n); i++) regel += gekleurd[i] ? ' ' : t[i];
+      regels.push(regel);
+      // aaneengesloten gekleurde stukjes op deze regel
+      let i = b;
+      while (i < Math.min(e, n)) {
+        if (!gekleurd[i]) { i += 1; continue; }
+        const soort = gekleurd[i]; const van = i;
+        while (i < Math.min(e, n) && gekleurd[i] === soort) i += 1;
+        stukjes.push({ x: van - b, r, tekst: t.slice(van, i), soort });
+      }
+    });
+    this.tekst.setText(regels.join('\n'));
+    while (this.kleurStukjes.length < stukjes.length) {
+      const k = this.scene.add.text(0, 0, '', this.stijl);
+      this.groep.add(k); this.kleurStukjes.push(k);
+    }
+    this.kleurStukjes.forEach((k, i) => {
+      const s = stukjes[i];
+      if (!s) { k.setVisible(false); return; }
+      k.setVisible(true).setText(s.tekst).setColor(KLEUR[s.soort])
+        .setPosition(this.tekstX + s.x * this.letterB, this.tekstY + s.r * this.regelH);
+    });
   }
 }

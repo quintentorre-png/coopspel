@@ -11,6 +11,7 @@ import { bouwLevel } from '../systems/Levelbouwer.js';
 import { Vijandbeheer } from '../systems/Vijandbeheer.js';
 import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
+import { kaal } from '../systems/Markeer.js';
 import { Held } from '../objects/Held.js';
 import { Handschoenen } from '../objects/baas/Handschoenen.js';
 import { OlieMonster } from '../objects/baas/OlieMonster.js';
@@ -532,7 +533,7 @@ export class LevelScene extends Phaser.Scene {
     const vak = () => wie.body || wie.getBounds();
     if (wie.x < zicht.x + 4 || wie.x > zicht.right - 4 || vak().bottom < zicht.y || vak().top > zicht.bottom) return;
     if (wie.zegt) wie.zegt.destroy();
-    tekst = metNaam(tekst);
+    tekst = kaal(metNaam(tekst));
     const t = this.add.text(wie.x, vak().top - 6, tekst, {
       fontFamily: 'monospace', fontSize: '8px', color: '#111111', backgroundColor: '#ffffff',
       padding: { x: 3, y: 2 }, wordWrap: { width: 130 }, align: 'center',
