@@ -18,6 +18,7 @@
     "ding_container": "dingen/container.png",
     "ding_lamp": "dingen/lamp.png",
     "ding_steiger": "dingen/steiger.png",
+    "ding_rupare": "dingen/rupare.png",
     "ding_vrachtwagen": "dingen/vrachtwagen.png",
     "ding_flat": "dingen/flat.png",
     "ding_boot": "dingen/boot.png",
@@ -2070,11 +2071,6 @@
       "bestand": "objecten/prullenbak.png",
       "x": 229,
       "y": 12
-    },
-    {
-      "bestand": "objecten/gevel_rupare.png",
-      "x": 246.31,
-      "y": 12.06
     },
     {
       "bestand": "objecten/fietsenrek.png",
