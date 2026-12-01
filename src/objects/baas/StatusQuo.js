@@ -17,6 +17,7 @@
 import { TEGEL } from '../../config.js';
 import { geluid } from '../../geluid/Geluid.js';
 import { toonBaasNaam } from '../../ui/BaasNaam.js';
+import { startVoorfase, voorfaseNodig } from '../../systems/StatusQuoVoid.js';
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const MAP = 'assets/centraal3/statusquo/';
@@ -145,10 +146,17 @@ class StatusQuo {
   }
   filmUit() { const s = this.scene; s.inGesprek = false; s.filmBezig = false; s.physics.resume(); }
 
-  start() {
+  start(opties = {}) {
     const s = this.scene;
     this.gestart = true;
     this.filmAan();
+    if (opties.zonderPraten) {
+      // Na de voorfase (systems/StatusQuoVoid.js): hij staat er al en het praten is gedaan. Hek dicht en opladen.
+      s.tweens.add({ targets: this.hek, height: 7 * TEGEL, duration: 500, onUpdate: () => { this.hek.setSize(10, this.hek.height); this.hek.setOrigin(0.5, 1); this.hek.body.enable = true; this.hek.body.updateFromGameObject(); } });
+      s.cameras.main.setBounds(this.van - 8, -400, this.tot - this.van + 8, s.lvl.hoogte + 400);
+      this.powerUp();
+      return;
+    }
     s.tweens.add({ targets: this.hek, height: 7 * TEGEL, duration: 500, onUpdate: () => { this.hek.setSize(10, this.hek.height); this.hek.setOrigin(0.5, 1); this.hek.body.enable = true; this.hek.body.updateFromGameObject(); } });
     s.cameras.main.setBounds(this.van - 8, -400, this.tot - this.van + 8, s.lvl.hoogte + 400);
     this.beeld.setVisible(true).setAlpha(0);
@@ -199,7 +207,13 @@ class StatusQuo {
   bijwerken(dt) {
     const s = this.scene; const held = this.held;
     if (this.over) { this.werkDingenBij(dt); return; }
-    if (!this.gestart) { if (held.x > this.van + 3 * TEGEL && held.opGrond && !s.inGesprek) this.start(); return; }
+    // Q 1-12: de eerste keer is hij onverslaanbaar en trekt hij je de void in (Westpoort en Ruigoord), de tweede keer
+    // (met Radicale Hoop) is hij geschokt dat je hem raakt. Zie systems/StatusQuoVoid.js.
+    if (!this.gestart) {
+      if (this.voorfase) { this.voorfase.bijwerken(dt); return; }
+      if (held.x > this.van + 3 * TEGEL && held.opGrond && !s.inGesprek) { if (voorfaseNodig(this)) startVoorfase(this); else this.start(); }
+      return;
+    }
     if (s.inGesprek || !this.vecht) return;
     this.knipper = Math.max(0, this.knipper - dt);
     this.beeld.setAlpha(this.knipper > 0 && Math.floor(this.knipper * 20) % 2 ? 0.45 : 1);
@@ -427,8 +441,8 @@ class StatusQuo {
   }
 
   // ---------------------------------------------------------------- geraakt worden
-  raakSlag(vlak) { if (this.vecht && !this.over && raakt(vlak, this.vlak)) this.raak(); }
-  raakBliksem(vlak) { if (this.vecht && !this.over && raakt(vlak, this.vlak)) { this.raak(); return true; } return false; }
+  raakSlag(vlak) { if (this.voorfase) { this.voorfase.raak(vlak); return; } if (this.vecht && !this.over && raakt(vlak, this.vlak)) this.raak(); }
+  raakBliksem(vlak) { if (this.voorfase) return this.voorfase.raak(vlak); if (this.vecht && !this.over && raakt(vlak, this.vlak)) { this.raak(); return true; } return false; }
 
   raak() {
     if (this.knipper > 0 || this.over || !this.vecht) return;

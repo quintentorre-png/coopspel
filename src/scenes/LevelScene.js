@@ -64,13 +64,16 @@ export class LevelScene extends Phaser.Scene {
     this.toonNamen = !!level.toonNamen;
     // Wat de held in dit level kan (bijv. nog geen zwaard). Wie het zwaard al kreeg, houdt het.
     this.vaardigheden = { ...(level.vaardigheden || {}) };
-    if (this.registry.get('zwaard')) this.vaardigheden.zwaard = true;
-    // De kracht van wooncoöperaties: de dash wordt een schildstoot (beloning na Oost deel 5).
-    if (heeftSchildstoot(this)) this.vaardigheden.schildstoot = true;
-    // De kracht van energiecoöperaties: het bliksemschot (beloning na Zuidoost deel 4; ?bliksem om te testen).
-    if (heeftBliksem(this)) this.vaardigheden.bliksem = true;
-    // De kracht van voedselcoöperaties: de rankenhaak (beloning na Noord deel 5; ?haak om te testen).
-    if (heeftHaak(this)) this.vaardigheden.haak = true;
+    // Na de void (Westpoort en Ruigoord, Q 1-12) ben je alles kwijt: level.zonderKrachten.
+    if (!level.zonderKrachten) {
+      if (this.registry.get('zwaard')) this.vaardigheden.zwaard = true;
+      // De kracht van wooncoöperaties: de dash wordt een schildstoot (beloning na Oost deel 5).
+      if (heeftSchildstoot(this)) this.vaardigheden.schildstoot = true;
+      // De kracht van energiecoöperaties: het bliksemschot (beloning na Zuidoost deel 4; ?bliksem om te testen).
+      if (heeftBliksem(this)) this.vaardigheden.bliksem = true;
+      // De kracht van voedselcoöperaties: de rankenhaak (beloning na Noord deel 5; ?haak om te testen).
+      if (heeftHaak(this)) this.vaardigheden.haak = true;
+    }
     this.lvl = bouwLevel(this, level);
     this.lvl.dingVlakken = bouwDingen(this, level, this.lvl.hoogte - 2 * TEGEL);
     maakHaakpunten(this, level);
@@ -481,6 +484,7 @@ export class LevelScene extends Phaser.Scene {
       this.gesprekPauze = 3000;
       this.physics.resume();
       if (eindigtLevel && this.levelData.zwaardNaGesprek) this.krijgZwaard();
+      else if (eindigtLevel && this.levelData.naMissieDoe) this.levelData.naMissieDoe(this);   // bijv. de ceremonie in Ruigoord
       else if (eindigtLevel) this.levelKlaar('Missie gekregen!');
       if (naAfloop) naAfloop();
     });
