@@ -21,7 +21,7 @@ const NAMEN = {
 const VIJANDWOORDEN = ['makelaars?', 'ratten', 'rat', 'meeuwen', 'meeuw', 'zakenmensen', 'zakenman', 'zakenmannen',
   'huisjeskoe(?:ien)?', 'huisjesmelkers?', 'geldwolven', 'geldwolf', 'wolven', 'geldgraaiers?', 'systeemverdedigers?',
   'wurgcontracten', 'wurgcontract', 'beleggers?', 'speculanten', 'speculant', 'ja-knikkers?', 'olievreters?', 'opkoopbrieven', 'huurverhogers?',
-  'lobbypakken', 'leegstandsspoken', 'fatbikes?'];
+  'lobbypakken', 'leegstandsspoken', 'fatbikes?', 'kiloknallers?', 'grondgrijpers?', 'snoepmechs?', 'gifspuiten', 'gifspuit'];
 
 const ontsnap = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const LETTER = 'A-Za-zÀ-ÿ';

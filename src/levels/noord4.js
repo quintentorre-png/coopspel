@@ -48,6 +48,10 @@ export const noord4 = {
   ],
   ladders: [],
   vijanden: [
+    // De Grondgrijper (Q 1-12): komt achter je aan door het hele dorp, tot hij vastloopt aan de sloot.
+    { naam: 'Grondgrijper', x: 3, vloer: 34, eind: 111, vastTekst: 'Een sloot?! Ik kan niet zwemmen!' },
+    // Levende gifspuiten in de boomgaard en op het veld van NoordOogst.
+    { naam: 'Gifspuit', x: 131, vloer: 34 }, { naam: 'Gifspuit', x: 182, vloer: 34 }, { naam: 'Gifspuit', x: 201, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 8, vloer: 34 }, { naam: 'Noorderling', x: 27, vloer: 34 }, { naam: 'Noorderling', x: 62, vloer: 34 },
     { naam: 'Noorderling', x: 86, vloer: 34 }, { naam: 'Noorderling', x: 102, vloer: 34 }, { naam: 'Noorderling', x: 132, vloer: 34 },
