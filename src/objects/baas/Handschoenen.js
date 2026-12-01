@@ -16,6 +16,7 @@
 import { Projectiel } from '../vijanden/Projectiel.js';
 import { geefSchildstoot } from '../../systems/Schildstoot.js';
 import { toonBaasNaam } from '../../ui/BaasNaam.js';
+import { krijgKracht } from '../../systems/Krachtkrijgen.js';
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const Rect = Phaser.Geom.Rectangle;
@@ -776,8 +777,11 @@ export class Handschoenen {
       s.inGesprek = false;
       s.physics.resume();
       // De beloning: de kracht van wooncoöperaties (de dash wordt een schildstoot, zie Held.js).
-      geefSchildstoot(s);
-      s.levelKlaar(s.levelData.klaarTekst || 'Gehaald!');
+      // Q (1-12): de kracht komt aanvliegen, je houdt hem omhoog, de naam groot in beeld. Dan pas klaar.
+      krijgKracht(s, 'schild', () => {
+        geefSchildstoot(s);
+        s.levelKlaar(s.levelData.klaarTekst || 'Gehaald!');
+      });
     });
   }
 }

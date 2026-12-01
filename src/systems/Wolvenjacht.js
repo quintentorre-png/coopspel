@@ -84,11 +84,17 @@ class Wolvenjacht {
 
     // Ingehaald?
     if (!this.gestopt && this.wacht <= 0 && held.body.left < this.voorkant - 6 && !s.inGesprek) {
-      if (held.raak(this.voorkant - 40)) {
+      // Precies één hartje (Q 1-12). Geen terugslag: die gooide je soms een bouwput in, en dat kostte er nog één.
+      if (held.onkwetsbaar <= 0 && !held.schildt) {
+        held.levens -= 1;
+        held.onkwetsbaar = 1500;
+        held.setVelocity(0, 0);
+        geluid.effect('geraakt');
         s.cameras.main.shake(160, 0.006);
         s.hud.werkBij();
         if (held.levens > 0) {
           // Terug naar het checkpoint, net als bij een val.
+          this.wacht = 99999;
           s.time.delayedCall(250, () => { if (held.levens > 0) { s.naarCheckpoint(); this.zetTerug(); } });
         }
       }

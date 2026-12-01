@@ -16,6 +16,7 @@
 //   Beloning: de kracht van energiecoöperaties, het bliksemschot.
 import { Projectiel } from '../vijanden/Projectiel.js';
 import { toonBaasNaam } from '../../ui/BaasNaam.js';
+import { krijgKracht } from '../../systems/Krachtkrijgen.js';
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const Rect = Phaser.Geom.Rectangle;
@@ -800,8 +801,11 @@ export class OlieMonster {
     s.hud.dialoog.open(gesprek, () => {
       s.inGesprek = false;
       s.physics.resume();
-      geefBliksem(s);
-      s.levelKlaar(s.levelData.klaarTekst || 'Gehaald!');
+      // Q (1-12): de kracht komt aanvliegen, je houdt hem omhoog, de naam groot in beeld. Dan pas klaar.
+      krijgKracht(s, 'bliksem', () => {
+        geefBliksem(s);
+        s.levelKlaar(s.levelData.klaarTekst || 'Gehaald!');
+      });
     });
   }
 }
