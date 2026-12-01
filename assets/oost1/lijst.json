@@ -240,6 +240,12 @@
    "h": 64,
    "schaal": 0.9
   },
+  "oost_buurvrouw_val": {
+   "bestand": "personen/oost_buurvrouw_val.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
   "oost_buurvrouw": {
    "bestand": "personen/oost_buurvrouw.png",
    "b": 64,
