@@ -27,4 +27,6 @@ export const NOORD1_DINGEN = {
   sluisdeur: {b: 48, h: 112, zak: 56, vlakken: [[0, 47, 106]]}, // sluisdeur van de Willem I-sluis: de balanceerbalk
   boom: {b: 160, h: 160, zak: 10, vlakken: [[22, 48, 62], [112, 134, 62], [14, 38, 96], [118, 146, 89], [62, 86, 100], [22, 60, 130], [72, 135, 143]]}, // iep: takken en kruin
   boom_b: {b: 160, h: 160, zak: 10, vlakken: [[96, 140, 56], [32, 60, 72], [94, 112, 92], [26, 52, 97], [36, 76, 134]]}, // iep: takken en kruin
+  bonenrank_a: {b: 72, h: 256, randje: false, klim: [[36, 238, 18]], vlakken: [[24, 48, 240], [4, 22, 122], [54, 68, 152], [8, 24, 192], [14, 58, 20]]}, // bonenrank: klim omhoog, sta op de bladeren
+  bonenrank_b: {b: 72, h: 256, randje: false, klim: [[36, 236, 18]], vlakken: [[24, 48, 236], [4, 22, 104], [52, 68, 140], [6, 22, 176], [14, 58, 20]]}, // bonenrank: klim omhoog, sta op de bladeren
 };

@@ -10,7 +10,7 @@ import { schimmelSporen, wurgen, horde, jaKnikken } from './gedrag/nacht.js';
 import { graaien } from './gedrag/zuid.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
-import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
+import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, pompoen, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
@@ -269,6 +269,9 @@ const LIJST = [
     gedrag: [kraanSlinger({ lengte: 72, hoek: 62, tijd: 3.6, haak: 14 })] },
   { naam: 'Sluisboot', level: 'Noord', b: 60, h: 8, kleur: 0x2f7a3a, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift({ snelheid: 40, wachtMs: 1600, kabels: false })] },
+  // Reuzenpompoen (design-pass 1-12): stuiterkussen uit de moestuin. Land erop en je springt hoog.
+  { naam: 'Pompoen', level: 'Noord', b: 32, h: 30, kleur: 0xe07a1a, onkwetsbaar: true, schade: 0, knuffel: false, pogoBaar: false,
+    zwaartekracht: false, botst: false, vast: true, kracht: 620, gedrag: [pompoen()] },
   // Gekozen vijanden van Noord (Q 1-12, vijandenthread ronde 3).
   // Kiloknallers A, B en C: stuiteren op je af met een brandend lontje en ontploffen (een hartje als je dichtbij bent).
   { naam: 'Kiloknaller', level: 'Noord', b: 22, h: 30, kleur: 0xd2122e, levens: 1, knuffel: 'ko', schade: 1,

@@ -42,9 +42,9 @@ export const noord1 = {
     { soort: 'adam', x: 132 },
     { soort: 'overhoeks', x: 157 },
     { soort: 'tolhuis', x: 181 },
+    { soort: 'zuil', poster: 'buurtmaaltijd', x: 168.5 },
     { soort: 'moestuin', x: 193 },
-    { soort: 'moestuin_b', x: 197 },
-    { soort: 'zuil', poster: 'buurtmaaltijd', x: 201.5 },
+    { soort: 'bonenrank_a', x: 200.5 },
     { soort: 'talud', x: 205.5 },
     { soort: 'boom', x: 214, y: 31 },
     { soort: 'beschoeiing', x: 219.56 },
@@ -64,7 +64,10 @@ export const noord1 = {
     // Gekozen vijanden (Q 1-12), deel 1 = kennismaking: kiloknallers in de Tolhuistuin en op de dijk (stuiteren je
     // achterna tussen dijk en dijkhuisjes), een rijdende container in het laagland. Verder draait dit deel om de pont,
     // de toren en de schommel.
-    { naam: 'Kiloknaller', x: 186, vloer: 34 }, { naam: 'Kiloknaller', x: 200, vloer: 34 },
+    { naam: 'Kiloknaller', x: 185, vloer: 29 }, { naam: 'Kiloknaller', x: 191, vloer: 34 },
+    // Tolhuistuin (design-pass 1-12): de reuzenpompoen in de moestuin stuitert je op de luifel; de bonenrank groeit tot boven
+    // de bomen (geheim muntenpad over de kruin van de iep). Zo leer je de twee voedselmechanieken van Noord.
+    { naam: 'Pompoen', x: 196.5, vloer: 34 },
     { naam: 'Kiloknaller', x: 214, vloer: 31 }, { naam: 'Kiloknaller', x: 241, vloer: 31 }, { naam: 'Kiloknaller', x: 265, vloer: 31 },
     { naam: 'Container', x: 249, vloer: 34 },
     // De pont (Q 1-12: groot, twee verdiepingen, zonder getekende mensen): vaart van de steiger achter Centraal naar de
@@ -110,14 +113,14 @@ export const noord1 = {
     "                                                                                                                                                                                                                                                                                                    ",
     "                                                                                                                                                                                                                                                                                                    ",
     "                                                                                                                                 o o o o                                                                                                                                                            ",
-    "                                                                                                                                                                                                                                                                                                    ",
+    "                                                                                                                                                                                                    o o o o o o o o                                                                                 ",
     "                                                                                                                                                                                                                                                                                                    ",
     "                                                                                                                                           o o o o                                                                                                                                                  ",
     "                                                                                                                                                                                                                                                                                                    ",
     "                                                                                                                                   o                                                                                                                                                        o o     ",
     "                                                                                                                                                                                                                      o o                                                                           ",
     "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                         o         o      ##          o  o  o  o                                                                                                                                    ",
+    "                                                                                                                         o         o      ##          o  o  o  o             o o o                                                                                                                  ",
     "                                                                                                                      o                   ##                                                                                                                                                        ",
     "                                                o    o    o    o    o    o    o    o                               o                      ##                                                                                                                                    o o o               ",
     "                                                                                                                o                  o      ##                                                                                 o   o   o         o          o   o                         ############",

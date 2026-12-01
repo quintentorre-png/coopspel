@@ -886,3 +886,20 @@ export const opschaler = ({ zicht = 220, snelheid = 46, struikel = 0.0016, ligMs
   },
   bijDood(v) { v.setAngle(0); },
 });
+
+// Reuzenpompoen (design-pass 1-12): een stuiterkussen uit de moestuin. Land erop en je springt hoog (soort.kracht).
+// Hij deukt in en veert terug. Niet te verslaan; slaan doet niks (hij bonkt alleen even).
+export const pompoen = () => () => ({
+  start(v) { v.basisX = v.scaleX; v.basisY = v.scaleY; v.wacht = 0; v.setDepth(5); },
+  bijwerken(v, dt) { v.setVelocity(0, 0); if (v.wacht > 0) v.wacht -= dt * 1000; },
+  bijRaak(v) { if (!v.tween) v.scene.tweens.add({ targets: v, scaleX: v.basisX * 1.12, scaleY: v.basisY * 0.9, duration: 70, yoyo: true }); return false; },
+  bijAanraking(v, held) {
+    if (v.wacht <= 0 && held.body.velocity.y > 20 && held.body.bottom < v.body.top + 12) {
+      held.y -= Math.max(0, held.body.bottom - v.body.top); held.stuiter(v.soort.kracht || 560);
+      v.wacht = 250;
+      v.scene.tweens.killTweensOf(v); v.setScale(v.basisX, v.basisY);
+      v.scene.tweens.add({ targets: v, scaleX: v.basisX * 1.25, scaleY: v.basisY * 0.7, duration: 90, yoyo: true, ease: 'Quad.out' });
+    }
+    return true;
+  },
+});
