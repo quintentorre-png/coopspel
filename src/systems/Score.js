@@ -124,6 +124,15 @@ function bewaarDeel(scene, u) {
   schrijfDelen(w.id, lijst);
 }
 
+// Beste score van een hele wereld (voor de kaart). Nieuw-West is één deel: dan telt ook de beste score van dat deel.
+export function wereldRecord(id) {
+  let n = 0;
+  try { n = parseInt(localStorage.getItem(`${SLEUTEL}wereld_${id}`), 10) || 0; } catch (e) { /* geen opslag */ }
+  const w = WERELDEN.find((x) => x.id === id);
+  if (!n && w && w.delen(w.eerste) && w.eerste === id) n = lees(id);
+  return n;
+}
+
 // Het rapport van de hele wereld (na de baas): alle delen, het totaal en de beste score van die wereld.
 export function wereldRapport(scene) {
   const w = wereldVan(scene.levelNaam); if (!w) return null;
