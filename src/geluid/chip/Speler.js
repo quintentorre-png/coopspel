@@ -77,43 +77,76 @@ export class ChipSpeler {
     while (this.tijd < ctx.currentTime + VOORUIT) {
       const deel = n.deelBijStap[this.stap];
       if (deel && this.opDeel) { const t = this.tijd, naam = deel; setTimeout(() => this.opDeel && this.opDeel(naam), Math.max(0, (t - ctx.currentTime) * 1000)); }
-      for (const e of n.stappen[this.stap] || []) this.noot(e, this.tijd);
+      // Swing: de tweede achtste van elke tel komt iets later (huppelend ritme).
+      const t = this.tijd + (n.swing && this.stap % 4 === 2 ? n.swing * n.stapTijd : 0);
+      for (const e of n.stappen[this.stap] || []) this.noot(e, t);
       this.tijd += n.stapTijd;
       this.stap++;
       if (this.stap >= n.lengte) this.stap = n.lusStap;
     }
   }
 
+  // Eén noot spelen in de gekozen klank.
   noot(e, t) {
     const ctx = this.ctx, duur = e.duur * this.nummer.stapTijd;
     if (e.kanaal === 'ruis') return this.drum(e.soort, t, e.volume);
-    const osc = ctx.createOscillator();
+    const klank = e.klank || (e.kanaal === 'bas' ? 'driehoek' : 'zacht');
+    const v = e.volume;
+    const eind = t + Math.max(0.02, duur - 0.012);
     const g = ctx.createGain();
-    if (e.kanaal === 'bas') osc.type = 'triangle';
-    else osc.setPeriodicWave(this.golven[e.duty || 0.5]);
-    osc.frequency.value = e.freq;
-    // Vibrato op lange noten, pas na een tel: geeft de melodie leven.
-    if (e.vibrato && duur > 0.3) {
-      const lfo = ctx.createOscillator(), diepte = ctx.createGain();
-      lfo.frequency.value = 5.5; diepte.gain.setValueAtTime(0, t);
-      diepte.gain.setValueAtTime(0, t + 0.18); diepte.gain.linearRampToValueAtTime(e.freq * (e.zacht ? 0.008 : 0.012), t + 0.4);
-      lfo.connect(diepte).connect(osc.frequency); lfo.start(t); lfo.stop(t + duur + 0.05);
-    }
-    const v = e.volume, los = e.zacht ? 0.06 : 0.03;
     let doel = this.hoofd;
     if (e.filter) {
-      // Eigen filter per noot: hoge noten worden niet scherp.
       const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = e.filter; f.Q.value = 0.5;
       f.connect(this.hoofd); doel = f;
     }
-    const eind = t + Math.max(0.02, duur - (e.legato ? 0 : 0.012));
+    g.connect(doel);
+    const bronnen = [];
+    const osc = (vorm, mult = 1, gain = 1) => {
+      const o = ctx.createOscillator();
+      if (typeof vorm === 'string') o.type = vorm; else o.setPeriodicWave(vorm);
+      o.frequency.value = e.freq * mult;
+      if (gain === 1) o.connect(g); else { const gg = ctx.createGain(); gg.gain.value = gain; o.connect(gg).connect(g); }
+      bronnen.push(o); return o;
+    };
+    // Envelop: aanzet, uitsterven of aanhouden, loslaten.
+    let aanzet = 0.004, houd = 0.65, los = 0.03, sterf = 0;
+    switch (klank) {
+      case 'tokkel': osc(this.golven.zacht); aanzet = 0.003; sterf = 0.13; los = 0.05; break;      // als marimba/steeldrum
+      case 'fluit':  osc('triangle'); osc('sine', 2, 0.15); aanzet = 0.025; houd = 0.85; los = 0.06; break;
+      case 'orgel':  osc(this.golven.zacht); osc('triangle', 2, 0.35); aanzet = 0.012; houd = 0.9; los = 0.07; break;
+      case 'koper': {                                                                            // gefilterd: stoer, niet snerpend
+        const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 2;
+        f.frequency.setValueAtTime(600, t); f.frequency.linearRampToValueAtTime(2200, t + 0.05); f.frequency.setTargetAtTime(1300, t + 0.06, 0.15);
+        g.disconnect(); g.connect(f).connect(doel);
+        osc(this.golven[0.25]); aanzet = 0.015; houd = 0.75; los = 0.05; break;
+      }
+      case 'bel':    osc('sine'); osc('sine', 2.76, 0.25); osc('sine', 5.4, 0.08); aanzet = 0.002; sterf = 0.25; los = 0.1; break;
+      case 'pluk':   osc('triangle'); aanzet = 0.003; sterf = 0.16; los = 0.04; break;            // bas: getokkeld
+      case 'zwaar': {                                                                            // bas: dik en laag
+        const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 480;
+        g.disconnect(); g.connect(f).connect(doel);
+        osc(this.golven[0.5]); osc('triangle', 1, 0.6); houd = 1; los = 0.03; break;
+      }
+      case 'driehoek': osc('triangle'); houd = 1; break;
+      default:       osc(this.golven.zacht); aanzet = 0.018; los = 0.06; break;                   // 'zacht' (Nieuw-West)
+    }
+    // Vibrato op lange noten (niet bij getokkeld of bel).
+    if (e.vibrato && duur > 0.3 && !sterf && e.kanaal !== 'bas') {
+      const lfo = ctx.createOscillator(), diepte = ctx.createGain();
+      lfo.frequency.value = klank === 'fluit' ? 5 : 5.5;
+      diepte.gain.setValueAtTime(0, t + 0.18); diepte.gain.linearRampToValueAtTime(e.freq * (klank === 'fluit' ? 0.012 : 0.008), t + 0.4);
+      lfo.connect(diepte); bronnen.forEach((o) => diepte.connect(o.frequency));
+      lfo.start(t); lfo.stop(eind + los + 0.05);
+    }
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(v, t + (e.zacht ? 0.018 : 0.004));
-    if (e.kanaal !== 'bas') g.gain.setTargetAtTime(v * (e.sustain ?? 0.65), t + 0.02, 0.12);
-    g.gain.setValueAtTime(e.kanaal !== 'bas' ? v * (e.sustain ?? 0.65) * 0.9 : v, Math.max(t + 0.01, eind - 0.001));
-    g.gain.linearRampToValueAtTime(0, eind + los);
-    osc.connect(g).connect(doel);
-    osc.start(t); osc.stop(eind + los + 0.01);
+    g.gain.linearRampToValueAtTime(v, t + aanzet);
+    const tEind = Math.max(t + aanzet + 0.005, eind);
+    let opEind = v;
+    if (sterf) { g.gain.setTargetAtTime(0, t + aanzet, sterf); opEind = v * Math.exp(-(tEind - t - aanzet) / sterf); }
+    else if (houd < 1) { g.gain.setTargetAtTime(v * houd, t + aanzet + 0.01, 0.12); opEind = v * (houd + (1 - houd) * Math.exp(-(tEind - t - aanzet - 0.01) / 0.12)); }
+    g.gain.setValueAtTime(opEind, tEind);   // hier precies verder, zodat het loslaten niet klikt
+    g.gain.linearRampToValueAtTime(0, tEind + los);
+    bronnen.forEach((o) => { o.start(t); o.stop(tEind + los + 0.02); });
   }
 
   drum(soort, t, volume) {
@@ -127,12 +160,24 @@ export class ChipSpeler {
       o.connect(g).connect(this.hoofd); o.start(t); o.stop(t + 0.15);
       return;
     }
+    if (soort === 'tom') {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.18);
+      g.gain.setValueAtTime(volume, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.connect(g).connect(this.hoofd); o.start(t); o.stop(t + 0.25);
+      return;
+    }
+    if (soort === 'klap') {   // handklap: twee snelle ruisjes
+      [0, 0.012].forEach((d) => this.drum('klapje', t + d, volume * (d ? 1 : 0.7)));
+      return;
+    }
     const bron = ctx.createBufferSource(); bron.buffer = this.ruis;
     const f = ctx.createBiquadFilter(), g = ctx.createGain();
-    const lang = soort === 'snare' ? 0.11 : 0.035;
-    f.type = soort === 'snare' ? 'bandpass' : 'highpass';
-    f.frequency.value = soort === 'snare' ? 1800 : 7000;
-    if (soort === 'snare') f.Q.value = 0.7;
+    const lang = { snare: 0.11, klapje: 0.07 }[soort] || 0.035;
+    f.type = soort === 'hihat' ? 'highpass' : 'bandpass';
+    f.frequency.value = { snare: 1800, klapje: 1200 }[soort] || 7000;
+    if (soort !== 'hihat') f.Q.value = soort === 'klapje' ? 1.5 : 0.7;
     g.gain.setValueAtTime(volume, t); g.gain.exponentialRampToValueAtTime(0.001, t + lang);
     bron.connect(f).connect(g).connect(this.hoofd);
     bron.start(t, Math.random() * 0.5); bron.stop(t + lang + 0.01);

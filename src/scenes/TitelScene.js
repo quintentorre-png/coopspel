@@ -3,11 +3,13 @@
 import { BREEDTE, HOOGTE } from '../config.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { vraagNaam } from '../systems/Naam.js';
+import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 
 export class TitelScene extends Phaser.Scene {
   constructor() { super('titel'); }
 
   create() {
+    muziekVoorScherm('titel');   // spoor Geluid
     const cam = this.cameras.main;
     cam.fadeIn(500, 0, 0, 0);
     this.add.image(0, 0, 'kaart_titel_lucht').setOrigin(0);

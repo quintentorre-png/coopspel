@@ -3,13 +3,11 @@
 import { geluid } from './Geluid.js';
 import { MUZIEK, EFFECTEN } from './lijst.js';
 
-// Zelf gecomponeerde nummers (noten, geen bestanden).
-const NUMMERS = [
-  { naam: 'nieuwwest', titel: 'Nieuw-West (proef 1)' },
-];
+// Zelf gecomponeerde nummers (noten, geen bestanden): alles uit lijst.js, met de naam die erbij staat.
+const NUMMERS = Object.keys(MUZIEK).filter((k) => MUZIEK[k].chip).map((k) => ({ naam: k, titel: MUZIEK[k].chip.naam }));
 const DEEL_UITLEG = {
   intro: 'intro', A: 'deel A (hoofdmelodie)', A2: 'deel A, tweede keer (sluit af)',
-  B: 'deel B (rustiger)', C: 'deel C (heldhaftig, hoog)',
+  B: 'deel B', C: 'deel C (heldhaftig, hoog)',
 };
 const EFFECT_NAMEN = {
   springen: 'Springen', dubbelsprong: 'Dubbelsprong (salto)', dash: 'Dash', zwaard: 'Zwaardslag',
@@ -34,7 +32,8 @@ const css = `
     background:#3a2f63;color:#f3ead7;cursor:pointer;min-height:44px}
   #geluidtest button.aan{background:#ffcf5a;color:#1b1530;border-color:#ffcf5a}
   #geluidtest .effecten{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-  #geluidtest #uit{position:sticky;top:0;float:right}
+  #geluidtest #knoppen{position:sticky;top:0;float:right;display:flex;gap:6px}
+  #geluidtest .rij span{min-width:300px}
 `;
 
 export function maakGeluidtest() {
@@ -42,7 +41,7 @@ export function maakGeluidtest() {
   const stijl = document.createElement('style'); stijl.textContent = css; document.head.appendChild(stijl);
   const doos = document.createElement('div'); doos.id = 'geluidtest';
   doos.innerHTML = `
-    <button id="uit"></button>
+    <div id="knoppen"><button id="muziekuit"></button> <button id="uit"></button></div>
     <h1>Coop Fighter: geluid</h1>
     <p>Tik op een knop om te luisteren. Op een telefoon: zet het geluid van je telefoon aan (niet op stil).</p>
     <h2>Muziek (zelf gecomponeerd)</h2><div id="muziek"></div>
@@ -83,7 +82,11 @@ export function maakGeluidtest() {
   geluid.laadAlles(Object.keys(EFFECTEN));
 
   const uit = doos.querySelector('#uit');
-  const toonUit = () => { uit.textContent = geluid.uit ? '🔇 Geluid is uit' : '🔊 Geluid is aan'; };
+  const toonUit = () => { uit.textContent = geluid.uit ? '🔇 Effecten uit' : '🔊 Effecten aan'; };
   uit.onclick = () => { geluid.wissel(); toonUit(); };
+  const mUit = doos.querySelector('#muziekuit');
+  const toonMUit = () => { mUit.textContent = geluid.muziekUit ? '🔇 Muziek uit' : '🎵 Muziek aan'; };
+  mUit.onclick = () => { geluid.wisselMuziek(); toonMUit(); };
+  toonMUit();
   toonUit();
 }

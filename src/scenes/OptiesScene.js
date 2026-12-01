@@ -22,6 +22,7 @@ export class OptiesScene extends Phaser.Scene {
     const opties = this.van === 'level' ? [
       ['Verder spelen', () => this.sluit()],
       [() => `Geluidseffecten: ${geluid.uit ? 'UIT' : 'AAN'}`, () => { geluid.wissel(); this.vul(); }],
+      [() => `Muziek: ${geluid.muziekUit ? 'UIT' : 'AAN'}`, () => { geluid.wisselMuziek(); this.vul(); }],
       ['Besturing tonen', () => { this.sluit(); const h = this.scene.get('hud'); if (h && h.uitleg) h.uitleg.wissel(); }],
       ['Dit deel opnieuw', () => { this.sluit(); this.scene.get('level').herstart(); }],
       ['Terug naar de kaart', () => this.naar('kaart')],
@@ -29,6 +30,7 @@ export class OptiesScene extends Phaser.Scene {
     ] : [
       ['Verder', () => this.sluit()],
       [() => `Geluidseffecten: ${geluid.uit ? 'UIT' : 'AAN'}`, () => { geluid.wissel(); this.vul(); }],
+      [() => `Muziek: ${geluid.muziekUit ? 'UIT' : 'AAN'}`, () => { geluid.wisselMuziek(); this.vul(); }],
       ['Opnieuw beginnen', () => { wisVoortgang(); this.naar('kaart'); }],
       ['Naar het titelscherm', () => this.naar('titel')],
     ];

@@ -2,6 +2,7 @@
 // Springen/slaan/tikken = sneller; aan het eind terug naar het titelscherm.
 // Echte namen van de opdrachtgevers staan hier niet in (afspraak: geen echte namen in de openbare code).
 import { BREEDTE, HOOGTE } from '../config.js';
+import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 
 const REGELS = [
   ['groot', 'CO-OP FIGHTER'],
@@ -46,6 +47,7 @@ export class AftitelingScene extends Phaser.Scene {
   init(data) { this.muntenTotaal = (data && data.munten) || 0; }
 
   create() {
+    muziekVoorScherm('einde');   // spoor Geluid
     this.cameras.main.setBackgroundColor('#1c2c4c');
     // Sterretjes en grachtenpanden in silhouet.
     for (let i = 0; i < 60; i++) this.add.rectangle(Phaser.Math.Between(0, BREEDTE), Phaser.Math.Between(0, HOOGTE - 60), 1, 1, 0xffffff, Math.random() * 0.8 + 0.2);

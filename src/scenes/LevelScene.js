@@ -23,6 +23,7 @@ import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken } from '../systems/Verdrinken.js';
+import { muziekVoorLevel } from '../geluid/Muziekregie.js';
 
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
@@ -132,6 +133,7 @@ export class LevelScene extends Phaser.Scene {
     naKnockout(this);
 
     this.scene.launch('hud', { level: this });
+    muziekVoorLevel(this);   // muziek van dit level (spoor Geluid)
     this.hud = this.scene.get('hud');
   }
 
@@ -266,6 +268,7 @@ export class LevelScene extends Phaser.Scene {
     this.vijanden.bijwerken(dt);
     if (this.baas) this.baas.bijwerken(dt);
     this.systemen.forEach((sys) => sys.bijwerken && sys.bijwerken(dt));
+    muziekVoorLevel(this);   // wisselt naar baas- of jachtmuziek en terug
     this.herstelLevens(held, dt);
 
     if (held.zwaard) {

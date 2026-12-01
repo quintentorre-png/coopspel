@@ -1,0 +1,33 @@
+// Welke muziek speelt er waar (spoor Geluid)? Eén plek voor alle keuzes, zodat de spelcode
+// alleen maar muziekVoorLevel(scene) hoeft aan te roepen (in create en elke update).
+// Per level een eigen nummer; tijdens een baas, de wolvenjacht of Status Quo de muziek van dat gevecht.
+import { geluid } from './Geluid.js';
+import { MUZIEK } from './lijst.js';
+
+// Levels zonder eigen nummer (test-levels) spelen het hoofdthema.
+const LEVEL_NUMMER = { testlevel: 'nieuwwest', speeltuin: 'nieuwwest', haaktest: 'nieuwwest', wonen: 'oost1', voedsel: 'noord1' };
+
+function gevechtsMuziek(scene) {
+  const b = scene.baas;
+  if (b && b.gestart && !b.over) {
+    if (b.constructor && b.constructor.name === 'StatusQuo') return 'eindbaas';   // de eindbaas bij Zuid
+    return 'baas_' + scene.levelData.baas;
+  }
+  for (const sys of scene.systemen || []) {
+    if (!sys) continue;
+    const soort = sys.constructor && sys.constructor.name;
+    // In de metro (Centraal 2) jagen de wolven al vanaf het begin: daar speelt het metronummer.
+    if (soort === 'Wolvenjacht' && sys.bezig && !sys.gestopt && scene.levelNaam !== 'centraal2') return 'jacht';
+    if (soort === 'MisterMoneyGevecht' && (sys.fase === 'gevecht' || sys.fase === 'opnieuw')) return 'baas_mistermoney';
+  }
+  return null;
+}
+
+export function muziekVoorLevel(scene) {
+  const naam = scene.levelNaam;
+  let nummer = gevechtsMuziek(scene) || LEVEL_NUMMER[naam] || naam;
+  if (!MUZIEK[nummer]) nummer = 'nieuwwest';
+  geluid.muziek(nummer);   // zelfde nummer = gewoon doorspelen
+}
+
+export const muziekVoorScherm = (nummer) => geluid.muziek(nummer);

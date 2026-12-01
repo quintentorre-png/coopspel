@@ -8,6 +8,7 @@ import { MUZIEK, EFFECTEN } from './lijst.js';
 import { ChipSpeler } from './chip/Speler.js';
 
 const OPSLAG = 'coopspel-geluid-uit';
+const OPSLAG_MUZIEK = 'coopspel-muziek-uit';
 
 class Geluid {
   constructor() {
@@ -17,7 +18,11 @@ class Geluid {
     this.gewenst = null;          // muziek die moet spelen zodra het mag
     this.vrij = false;            // na de eerste tik/toets
     this.uit = false;
-    try { this.uit = localStorage.getItem(OPSLAG) === '1'; } catch (e) { /* privévenster */ }
+    this.muziekUit = false;
+    try {
+      this.uit = localStorage.getItem(OPSLAG) === '1';
+      this.muziekUit = localStorage.getItem(OPSLAG_MUZIEK) === '1';
+    } catch (e) { /* privévenster */ }
     this.luisteraars = new Set();
 
     const ontgrendel = () => this.ontgrendel();
@@ -31,9 +36,10 @@ class Geluid {
     if (!AC) return null;
     this.ctx = new AC();
     this.hoofd = this.ctx.createGain();
-    this.hoofd.gain.value = this.uit ? 0 : 1;
+    this.hoofd.gain.value = 1;
     this.hoofd.connect(this.ctx.destination);
     this.muziekGain = this.ctx.createGain();
+    this.muziekGain.gain.value = this.muziekUit ? 0 : 1;
     this.muziekGain.connect(this.hoofd);
     // Wie terugkomt naar het tabblad: weer door laten spelen.
     document.addEventListener('visibilitychange', () => {
@@ -92,6 +98,7 @@ class Geluid {
   // Muziek voor een wereld. Zelfde naam = doorspelen. null = stil.
   muziek(naam) {
     if (this.huidig && this.huidig.naam === naam) return;
+    if (!this.huidig && this.gewenst === naam) return;   // wacht nog op de eerste tik
     this.stopMuziek();
     if (!naam || !MUZIEK[naam]) return;
     if (!this.vrij) { this.gewenst = naam; this.maakCtx(); if (MUZIEK[naam].bestand) this.laad(MUZIEK[naam].bestand); return; }
@@ -141,10 +148,17 @@ class Geluid {
   zetUit(uit) {
     this.uit = !!uit;
     try { localStorage.setItem(OPSLAG, this.uit ? '1' : '0'); } catch (e) { /* geen opslag */ }
-    if (this.hoofd) this.hoofd.gain.setTargetAtTime(this.uit ? 0 : 1, this.ctx.currentTime, 0.05);
     this.luisteraars.forEach((f) => f(this.uit));
   }
   wissel() { this.zetUit(!this.uit); return this.uit; }
+
+  // Alleen de muziek uit/aan (effecten blijven).
+  zetMuziekUit(uit) {
+    this.muziekUit = !!uit;
+    try { localStorage.setItem(OPSLAG_MUZIEK, this.muziekUit ? '1' : '0'); } catch (e) { /* geen opslag */ }
+    if (this.muziekGain) this.muziekGain.gain.setTargetAtTime(this.muziekUit ? 0 : 1, this.ctx.currentTime, 0.05);
+  }
+  wisselMuziek() { this.zetMuziekUit(!this.muziekUit); return this.muziekUit; }
   bijWissel(f) { this.luisteraars.add(f); return () => this.luisteraars.delete(f); }
 }
 
