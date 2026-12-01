@@ -57,7 +57,7 @@ for bx, by, ex, ey in ((216, 94, 200, 120), (229, 96, 229, 126), (242, 94, 258, 
 for x in (222, 236):
     gd.rectangle([x - 2, 82, x + 2, 85], fill=GLOED)
 g2 = Image.new('RGBA', (B, H), (0, 0, 0, 0)); g2.alpha_composite(greep.crop((0, 0, B - 76, H - 14)), (76, 14)); greep = g2
-greep.save(UIT + 'titel_greep.png')
+# titel_greep.png maakt nu tools/kaart/maak_titel_verte.py (A'DAM Toren en ArenA, Q 1-12).
 
 # ---------- De stad: silhouet met Centraal, grachtenpanden, Westertoren, A'DAM-toren ----------
 stad = Image.new('RGBA', (B, H), (0, 0, 0, 0))

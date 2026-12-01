@@ -1,4 +1,4 @@
-// Titelscherm van Coop Fighter: zonsondergang boven Amsterdam, De Greep reikt naar Centraal,
+// Titelscherm van Coop Fighter: zonsondergang boven Amsterdam, in de verte de A'DAM Toren en de ArenA,
 // het logo knalt in beeld en de held staat klaar. Tik of druk op een knop.
 import { BREEDTE, HOOGTE } from '../config.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
@@ -14,14 +14,10 @@ export class TitelScene extends Phaser.Scene {
     cam.fadeIn(500, 0, 0, 0);
     this.add.image(0, 0, 'kaart_titel_lucht').setOrigin(0);
 
-    // De Greep schuift dreigend het beeld in en deint daarna langzaam.
-    const greep = this.add.container(140, 0);
-    greep.add(this.add.image(0, 0, 'kaart_titel_greep').setOrigin(0));
-    const ogen = [298, 312].map((x) => this.add.rectangle(x, 97, 5, 4, 0xff3b3b).setOrigin(0.5));
-    greep.add(ogen);
-    this.tweens.add({ targets: greep, x: 0, duration: 1100, ease: 'Back.easeOut', delay: 150,
-      onComplete: () => this.tweens.add({ targets: greep, y: 4, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }) });
-    this.tweens.add({ targets: ogen, alpha: 0.25, duration: 500, yoyo: true, repeat: -1 });
+    // In de verte (Q 1-12, in plaats van De Greep): plekken uit het spel als silhouet, de A'DAM Toren
+    // en de ArenA. Ze rijzen rustig op achter de stad. Beeld: tools/kaart/maak_titel_verte.py.
+    const verte = this.add.image(0, 24, 'kaart_titel_greep').setOrigin(0).setAlpha(0);
+    this.tweens.add({ targets: verte, y: 0, alpha: 1, duration: 1400, ease: 'Sine.easeOut', delay: 150 });
 
     this.add.image(0, 0, 'kaart_titel_stad').setOrigin(0);
 
