@@ -7,7 +7,10 @@
   "portret_pakmens": "portretten/portret_pakmens.png",
   "portret_manager": "portretten/portret_manager.png",
   "portret_receptie": "portretten/portret_receptie.png",
-  "portret_chauffeur": "portretten/portret_chauffeur.png"
+  "portret_chauffeur": "portretten/portret_chauffeur.png",
+  "ding_containers": "dingen/containers.png",
+  "ding_tank": "dingen/tank.png",
+  "ding_kast": "dingen/kast.png"
  },
  "stroken": {
   "wp_collega": {
@@ -134,18 +137,19 @@
  ],
  "decor": [
   {
-   "bestand": "achtergrond/kantoor.png",
-   "x": 1,
-   "y": 7,
+   "bestand": "achtergrond/kantoorgebouw.png",
+   "x": 0,
+   "y": 0,
    "linksboven": true,
    "diepte": -6
-  },
+  }
+ ],
+ "onzichtbaar": [
   {
-   "bestand": "achtergrond/kantoor.png",
-   "x": 1,
-   "y": 14,
-   "linksboven": true,
-   "diepte": -6
+   "vanX": 0,
+   "totX": 40,
+   "vanY": 0,
+   "totY": 19
   }
  ]
 }

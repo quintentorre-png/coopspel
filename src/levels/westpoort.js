@@ -24,7 +24,17 @@ export const westpoort = {
     duwers: [2, 3, 5, 6],
     lopers: { 2: [12, 28], 5: [20, 37] },
   })],
-  ladders: [{ x: 63, van: 11, tot: 20 }],
+  // Q 1-12 avond: geen losse blokken, alles om op te staan is getekend (vlakken in pixels van het plaatje).
+  eigenDingen: {
+    kast: { b: 62, h: 57, vlakken: [[0, 24, 56], [28, 60, 49]] },        // archiefkast + kopieerapparaat
+    containers: { b: 99, h: 74, vlakken: [[1, 97, 72]] },                // twee containers op elkaar
+    tank: { b: 108, h: 88, vlakken: [[2, 105, 84]], klim: [[24, 84, 0]] }, // olietank met ladder
+  },
+  dingen: [
+    { soort: 'kast', x: 17, y: 13 }, { soort: 'kast', x: 27, y: 13 },
+    { soort: 'containers', x: 51 }, { soort: 'container', x: 57 },
+    { soort: 'tank', x: 67 },
+  ],
   // Wie er staat (art komt na het fotovel; tot dan grijze plekhouders).
   praters: ['wp_collega', 'wp_pak_a', 'wp_manager', 'wp_receptie', 'wp_pak_d', 'wp_pak_e', 'wp_chauffeur'],
   vanzelfPraten: [1],
@@ -44,16 +54,16 @@ export const westpoort = {
     "#                                       #                                                           ",
     "#                                       #                                                           ",
     "#                                       #                                                           ",
-    "#                                       #                         o  o                              ",
-    "#                                       #                       ########                            ",
-    "#  P     N    o ### N   o ###  N        #                       ########                            ",
-    "##################################    ###                       ########                            ",
-    "#                                       #         o             ########                            ",
-    "#                                       #       ######          ########                            ",
-    "#                                       #       ######  o       ########                            ",
-    "#                                               ############    ########                            ",
-    "#                   o       o                   ############    ########                            ",
-    "#         N                   N                 ############C   ########    N         N             ",
+    "#                                       #                                                           ",
+    "#                                       #                                                           ",
+    "#  P     N    o     N   o      N        #                                                           ",
+    "##################################    ###                         o  o                              ",
+    "#                                       #          o                                                ",
+    "#                                       #                                                           ",
+    "#                                       #                o                                          ",
+    "#                                                                                                   ",
+    "#                                                                                                   ",
+    "#         N                   N                             C               N         N             ",
     "####################################################################################################",
     "####################################################################################################"
   ],

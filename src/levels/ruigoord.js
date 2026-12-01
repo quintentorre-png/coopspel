@@ -1,10 +1,9 @@
 // Ruigoord (Q 1-12): het zwart-witte hoofdstuk, deel 2. Van de haven naar het kunstenaarsdorp.
 // Gemaakt met project-map art/westpoort/stijlgids/level_ruigoord.py (pas dat script aan en draai het opnieuw).
-//   0-40     Zand uit de haven, duinen. Nog grijs, maar de kleur glitcht steeds vaker terug.
-//   41-100   Het dorp: bomen, de poppenboom, een houten uitkijktoren, de moestuin. De mensen hier zien je.
+//   0-40     Zand uit de haven, containers en strobalen. Nog grijs, maar de kleur glitcht steeds vaker terug.
+//   41-100   Het dorp: een hippiebus, een toren van sloophout, het kampvuur, de moestuin. De mensen hier zien je.
 //            Hoe verder je komt, hoe meer kleur.
 //   101-131  De kerk: na de ceremoniemeester ga je naar binnen, naar de ceremonie (levels/ceremonie.js).
-// Fase 1: grijze blokjes. Art komt na het fotovel.
 // Testen: ?level=ruigoord   (met &hoopnu krijg je bij de kerk meteen Radicale Hoop); de ceremonie zelf: ?level=ceremonie
 import { grijzeWereld } from '../systems/Grijs.js';
 import { startCeremonie } from '../systems/Ceremonie.js';
@@ -17,11 +16,25 @@ export const ruigoord = {
   klaarTekst: 'Radicale hoop!',
   kamers: [{ naam: 'ruigoord', vanX: 0, totX: 131 }],
   tegelsoorten: [{ soort: 'park', vanX: 41 }],
-  systemen: [grijzeWereld({ depri: true, glitchVanaf: 0, kleurVan: 38, kleurTot: 104 })],
+  systemen: [grijzeWereld({ depri: true, glitchVanaf: 0, kleurVan: 50, kleurTot: 112 })],
   naMissieDoe: (scene) => startCeremonie(scene),   // na het praten met de ceremoniemeester
   praters: ['rg_kunstenaar', 'rg_poppenmaker', 'rg_muzikant', 'rg_tuinvrouw'],
   missieFiguur: 'rg_ceremoniemeester',   // niet de CWB-man (persoon_missie)
   vanzelfPraten: [1],
+  // Q 1-12 avond: geen losse blokken, alles om op te staan is getekend (vlakken in pixels van het plaatje).
+  eigenDingen: {
+    containers: { b: 99, h: 74, vlakken: [[1, 97, 72]] },                          // uit de haven (plaatje: westpoort)
+    stro: { b: 62, h: 56, vlakken: [[14, 44, 50], [2, 14, 35], [44, 60, 35]] },      // strobalen (zitplek feest)
+    bus: { b: 100, h: 70, vlakken: [[6, 94, 54]] },                                  // beschilderde hippiebus
+    toren: { b: 106, h: 121, zak: 4, vlakken: [[11, 95, 47], [40, 75, 88]], klim: [[44, 88, 47]] }, // toren van sloophout
+    kampvuur: { b: 78, h: 75, zak: 6, vlakken: [] },                                 // vuurschaal op het gras (foto Q)
+  },
+  dingen: [
+    { soort: 'containers', x: 14 }, { soort: 'stro', x: 31 },
+    { soort: 'bus', x: 54 }, { soort: 'toren', x: 65 },
+    { soort: 'stro', x: 78 }, { soort: 'kampvuur', x: 89 },
+    { soort: 'stro', x: 104 },
+  ],
   bordjes: [
     { x: 40, y: 14, tekst: 'Vrijstaat Ruigoord' },
   ],
@@ -32,18 +45,18 @@ export const ruigoord = {
     "                                                                                                                                    ",
     "                                                                                                                                    ",
     "                                                                                                                                    ",
-    "                                                               oO               o                                                   ",
-    "                                                              ####            ####                                                  ",
     "                                                                                                                                    ",
-    "                                                          o                                                                         ",
-    "                                                         ####                                                                       ",
     "                                                                                                                                    ",
-    "                                                     o                      ######                                                  ",
-    "               o               oo                   ####                                                                            ",
-    "                              ####                                                                  o  o  o                         ",
-    "              ##              ####                                                                                                  ",
-    "            ######          ########                                                                                                ",
-    "  P       ##########      ############    N   C                     N                 N     N   C       ##          M               ",
+    "                                                                                                                                    ",
+    "                                                                                                                                    ",
+    "                                                                o O                                                                 ",
+    "                                                                                                                                    ",
+    "              o                o                                                                                                    ",
+    "                                                    o  o                      o                                                     ",
+    "                                                                                                    o  o  o                         ",
+    "                                                                                                                                    ",
+    "                                                                                                                                    ",
+    "  P                                       N   C                     N                 N     N   C                   M               ",
     "####################################################################################################################################",
     "####################################################################################################################################"
   ],
