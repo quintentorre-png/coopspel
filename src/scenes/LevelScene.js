@@ -23,6 +23,7 @@ import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js'
 import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
 import { maakBoemerang, werkBoemerangBij } from '../systems/Boemerang.js';
+import { maakMaatjes } from '../systems/Maatjes.js';
 import { FIGUREN, VUIST, huidigeFiguur } from '../systems/Figuren.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
@@ -122,6 +123,7 @@ export class LevelScene extends Phaser.Scene {
       (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + 10);
     this.vijanden = new Vijandbeheer(this);
     maakBoemerang(this);   // de zonneschijven van De Verre
+    maakMaatjes(this);     // de twee andere figuren wachten aan het begin van elk deel
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
     // Eindbaas (Zuidoost deel 4): Fossiel (was het Olie-Monster) op het groene dak van De Groene Hub.
     // Eindbaas (Noord deel 5): De Grote Grijpers boven Het Groene Veld.
@@ -259,6 +261,10 @@ export class LevelScene extends Phaser.Scene {
       this.gaDoorDeur(deur);
       return;
     }
+
+    // Bij een maatje omhoog: inwisselen (Q 1-12, Maatjes.js).
+    this.maatjes.bijwerken(dt);
+    if (this.maatjes.tikIn(b.net('omhoog'))) return;
 
     // Praten gaat voor springen en slaan: bij iemand met een wolkje praat je.
     // Na een gesprek eerst 3 seconden niet opnieuw beginnen (anders start de laatste klik hem weer).

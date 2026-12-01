@@ -1,7 +1,7 @@
 // Kies je figuur (Q 1-12): na je naam, vóór de kaart. Drie figuren naast elkaar, met hun wapen, balkjes voor
 // schade, levens en beweging, en hoe moeilijk ze zijn. Wie gekozen is loopt; de anderen staan stil.
 // Pijltjes links/rechts kiezen, spatie (of X, Enter) = deze. Telefoon: tik op een figuur, en nog een keer om te kiezen.
-// Later wisselen kan aan het begin van elk deel, met het knopje linksboven (Wisselknop.js). Los testen: ?kies in de link.
+// Later wisselen: de twee anderen wachten aan het begin van elk deel, omhoog bij hen = inwisselen (Maatjes.js). Los testen: ?kies.
 import { BREEDTE, HOOGTE } from '../config.js';
 import { FIGUREN, VOLGORDE, huidigeFiguur, bewaarFiguur, kiesAnim, zetFiguurAnims } from '../systems/Figuren.js';
 import { voeten } from '../systems/Drietal.js';
@@ -26,8 +26,8 @@ export class KiesScene extends Phaser.Scene {
       fontFamily: 'monospace', fontSize: '12px', color: '#ffe14a', stroke: '#1a1423', strokeThickness: 3,
     }).setOrigin(0.5, 0);
     const opTelefoon = this.sys.game.device.input.touch;
-    this.add.text(BREEDTE / 2, HOOGTE - 3, opTelefoon ? 'tik op een figuur, nog een keer = kiezen  ·  wisselen: aan het begin van elk deel'
-      : '< >  kiezen   ·   SPATIE = deze   ·   wisselen (C): aan het begin van elk deel', {
+    this.add.text(BREEDTE / 2, HOOGTE - 3, opTelefoon ? 'tik = kiezen, nog een keer = deze  ·  de andere twee gaan mee'
+      : '< >  kiezen  ·  SPATIE = deze  ·  de andere twee gaan mee', {
       fontFamily: 'monospace', fontSize: '6px', color: '#b9b0c8',
     }).setOrigin(0.5, 1);
 
@@ -53,8 +53,8 @@ export class KiesScene extends Phaser.Scene {
     // De figuur met wapen, iets groter dan in het spel.
     const sp = this.add.sprite(x, VAK.top + 70, kiesAnim(this, id, 'stil', true) || 'held').setScale(1.15);
     voeten(sp);
-    const naam = this.add.text(x, VAK.top + 74, f.naam, { fontFamily: 'monospace', fontSize: '9px', color: f.kleur }).setOrigin(0.5, 0);
-    const wapen = this.add.text(x, VAK.top + 88, f.wapen, { fontFamily: 'monospace', fontSize: '6px', color: '#efeae0' }).setOrigin(0.5, 0);
+    const naam = this.add.text(x, VAK.top + 74, f.roep, { fontFamily: 'monospace', fontSize: '9px', color: f.kleur }).setOrigin(0.5, 0);
+    const wapen = this.add.text(x, VAK.top + 88, `${f.naam} · ${f.kort || f.wapen}`, { fontFamily: 'monospace', fontSize: '6px', color: '#efeae0' }).setOrigin(0.5, 0);
     // Balkjes: 5 blokjes per eigenschap.
     const g = this.add.graphics();
     BALKEN.forEach(([sleutel, label, kleur], r) => {

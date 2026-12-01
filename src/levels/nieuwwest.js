@@ -27,10 +27,9 @@ export const nieuwwest = {
   vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
   // Met z'n vijven in Ru Paré (Q 1-12): de twee andere speelbare figuren komen na jou binnen en krijgen tegelijk
-  // hun spullen. Daarna kun je wisselen met het knopje linksboven (systems/Drietal.js, systems/Figuren.js).
+  // hun spullen. Daarna blijven de twee anderen als maatjes staan (systems/Drietal.js, systems/Maatjes.js).
   systemen: [maakDrietal],
   drietal: { kamer: 'buurtkamer' },
-  wisselZone: { vanX: 251, totX: 325 },   // hier mag je wisselen (Wisselknop.js)
   // Naast de coöperatieman (M) staat de Ru Paré-vrouw; zij praat mee (zelfde gesprek). dx in tegels.
   missieNaast: { figuur: 'ruparevrouw', dx: -2.5 },
   // Na de eerste zakenman die je met het zwaard neerhaalt (Q 1-12).
@@ -53,10 +52,12 @@ export const nieuwwest = {
   slotDeuren: [2],     // deze deur (en zijn tweeling) gaat pas open als je het zwaard hebt
   uitgangRechts: true, // rechts het scherm uit = level gehaald
   naMissie: [
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Jullie gaan om de beurt. De andere twee wachten bij het begin van elk stuk.' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Wisselen? Loop naar elkaar toe en druk omhoog. Een high five, en jullie ruilen.' },
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Ga maar door de achterdeur naar buiten.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Oefen daar even met jullie spullen, en dan op naar Oost. Succes!' },
   ],
-  zwaardKlaarTekst: 'Jullie zijn met z\'n drieën! Wisselen: knopje linksboven. Ga door de achterdeur naar buiten.',
+  zwaardKlaarTekst: 'Jullie zijn met z\'n drieën! Ga door de achterdeur naar buiten.',
   tegelsoorten: [
     { soort: 'vloer', vanX: 253, totX: 275, vanY: 12, totY: 12 },
     { soort: 'school', vanX: 251, totX: 285 },

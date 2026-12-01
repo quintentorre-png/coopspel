@@ -1,6 +1,7 @@
 // Drie speelbare figuren (Q 1-12): De Sterke (de held met het zwaard), De Snelle (kickbokser met
 // regenboog-bokshandschoenen) en De Verre (energie-installateur met twee zonneschijf-boemerangs).
-// Alle drie krijgen hun spullen in Ru Paré. Daarna wissel je met het knopje linksboven (laptop: C).
+// Alle drie krijgen hun spullen in Ru Paré. Daarna wachten de twee anderen aan het begin van elk deel (Maatjes.js):
+// loop naar ze toe en druk omhoog om in te tikken (Q 1-12, keuze A: drie buren, samen op pad).
 //
 // Hoe het werkt: de beelden van elke figuur hebben dezelfde namen als die van de held (held_lopen, heldz_slag1, ...).
 // Kies je een andere figuur, dan worden die animaties opnieuw gemaakt met de beelden van die figuur. De rest van
@@ -11,25 +12,29 @@ import DATA from './figurenData.js';
 
 export const FIGUREN = {
   sterk: {
-    id: 'sterk', naam: 'De Sterke', wapen: 'coöperatiezwaard', levens: 6, loop: 0.94, schade: 1, bereik: 1,
+    id: 'sterk', roep: 'Bram', naam: 'De Sterke', wapen: 'coöperatiezwaard', levens: 6, loop: 0.94, schade: 1, bereik: 1,
     luchtDash: 1, schildWacht: 1, moeilijk: 1, kleur: '#f2b33d',
     balk: { schade: 3, levens: 5, beweging: 2 },
-    uitleg: 'Groot zwaard en veel hartjes.',
+    // Wie is het? (Q kan dit vrij aanpassen.)
+    uitleg: 'Bram, klusser. Groot zwaard, veel hartjes.', kort: 'zwaard',
+    zinnen: ['Zullen we samen?', 'Ik draag wel de zware dingen.', 'Klaar voor het echte werk?'],
     bliksem: { laad: 1, bereik: 1, kracht: 1, door: 3, schade: 1 },
   },
   snel: {
-    id: 'snel', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.5, combo: 4, opstoot: 230,
+    id: 'snel', roep: 'Yasmina', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.5, combo: 4, opstoot: 230,
     luchtDash: 2, schildWacht: 0.67, moeilijk: 3, kleur: '#c77dff',
     balk: { schade: 5, levens: 2, beweging: 5 },
-    uitleg: 'Supersnel en slaat hard, maar kort bereik.',
+    uitleg: 'Yasmina, kickbokser. Snel, hard, kort bereik.', kort: 'handschoenen',
+    zinnen: ['Tik me in, ik ben er klaar voor!', 'Snel erin, snel eruit!', 'Mijn handschoenen jeuken.'],
     // Bliksemvuist: twee keer zo snel opgeladen, kort maar heel hard.
     bliksem: { laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
   },
   ver: {
-    id: 'ver', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 5, loop: 1, schade: 0.75, bereik: 1,
+    id: 'ver', roep: 'Jay', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 5, loop: 1, schade: 0.75, bereik: 1,
     luchtDash: 1, schildWacht: 1, moeilijk: 2, kleur: '#7ed957', werpt: true,
     balk: { schade: 2, levens: 4, beweging: 3 },
-    uitleg: 'Gooit schijven die terugkomen. Raakt van ver.',
+    uitleg: 'Jay (hen), zonnepanelen. Schijven komen terug.', kort: 'zonneschijven',
+    zinnen: ['Ik zie het van ver aankomen.', 'Zon erop, schijven klaar!', 'Samen staan we sterker.'],
     // Bliksempijl: twee keer zo ver, harder, en door alle vijanden heen.
     bliksem: { laad: 1, bereik: 2, kracht: 1.5, door: 99, pijl: true, schade: 1.5 },
   },

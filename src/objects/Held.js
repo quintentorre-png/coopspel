@@ -804,7 +804,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.bukt) { this.bukt = false; this.pasRaakvlakAan(); }
   }
 
-  // Wisselen van figuur (knopje linksboven, systems/Wisselknop.js): andere beelden, snelheid en kracht.
+  // Wisselen van figuur (bij een maatje omhoog, systems/Maatjes.js): andere beelden, snelheid en kracht.
   zetFiguur(id) {
     this.fig = FIGUREN[id];
     zetFiguurAnims(this.scene, id);
