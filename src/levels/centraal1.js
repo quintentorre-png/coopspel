@@ -103,9 +103,22 @@ export const centraal1 = {
       scene.add.rectangle(dx, my + 26, dw, 6, 0x2e2639).setOrigin(0).setDepth(-1);
       scene.add.rectangle(dx, my, 3, 32, 0x1a1423).setOrigin(0).setDepth(-1);
       for (let x = dx + 6; x < dx + dw; x += 32) scene.add.rectangle(x, my + 10, 20, 2, 0x4a4458).setOrigin(0).setDepth(-1);
-      scene.add.rectangle(mx, my + 32, mw, hal - my - 32, 0x4a4458).setOrigin(0).setDepth(-5);
-      for (let x = mx + 8; x < mx + mw; x += 48) scene.add.rectangle(x, my + 34, 28, 3, 0xefeae0).setOrigin(0).setDepth(-5);
-      for (let x = mx; x < mx + mw; x += 16) scene.add.rectangle(x, my + 40, 1, hal - my - 40, 0x3b3547).setOrigin(0).setDepth(-5);
+      // Tegelwand van de hal tot op het perron (Q 1-12: geen zwart gat onder de roltrap en de hal).
+      const per0 = 46 * 16;
+      scene.add.rectangle(mx, my + 32, mw, per0 - my - 32, 0x4a4458).setOrigin(0).setDepth(-5);
+      for (let x = mx + 8; x < mx + mw; x += 48) {   // lichtbakken in het plafond (geen streepjes als op een weg)
+        scene.add.rectangle(x, my + 32, 28, 6, 0x3b3547).setOrigin(0).setDepth(-5);
+        scene.add.rectangle(x + 2, my + 33, 24, 4, 0xf2e6b0).setOrigin(0).setDepth(-5);
+      }
+      for (let x = mx; x < mx + mw; x += 16) scene.add.rectangle(x, my + 40, 1, per0 - my - 40, 0x3b3547).setOrigin(0).setDepth(-5);
+      for (let y = hal + 40; y < per0; y += 16) scene.add.rectangle(mx, y, (300 + 12) * 16 - mx, 1, 0x3b3547).setOrigin(0).setDepth(-5);
+      scene.add.rectangle(mx, per0 - 10, (300 + 12) * 16 - mx, 10, 0x2e2639).setOrigin(0).setDepth(-5);   // plint
+      scene.add.rectangle(mx, per0, (300 + 23) * 16 - mx, 48 * 16 - per0, 0x6e6a7c).setOrigin(0).setDepth(-5);
+      scene.add.rectangle(mx, per0, (300 + 23) * 16 - mx, 2, 0x9a96a3).setOrigin(0).setDepth(-5);
+      // Betonnen rand van de stationsbak tegen de straat (geen kale snede door de bakstenen).
+      scene.add.rectangle(mx - 5, my, 7, 48 * 16 - my, 0x6e6a7c).setOrigin(0).setDepth(0.5);
+      scene.add.rectangle(mx - 5, my, 2, 48 * 16 - my, 0x9a96a3).setOrigin(0).setDepth(0.5);
+      scene.add.rectangle(mx + 1, my, 1, 48 * 16 - my, 0x1a1423).setOrigin(0).setDepth(0.5);
       const pz = (300 + 10) * 16;
       for (let i = 0; i < 3; i++) {
         const px = pz + i * 20;
@@ -116,7 +129,13 @@ export const centraal1 = {
       scene.add.rectangle(pz - 4, hal - 52, 76, 12, 0x1c2c4c).setOrigin(0).setDepth(-5).setStrokeStyle(1, 0xefeae0);
       scene.add.text(pz + 2, hal - 51, 'M52  Noord / Zuid', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' }).setDepth(-5);
       // Mezzanine-vloer (de hal) boven het perron.
-      scene.add.rectangle((300 + 9) * 16, hal, 6 * 16, 24, 0x6e6a7c).setOrigin(0).setDepth(-2).setStrokeStyle(1, 0x1a1423);
+      // De hal staat op een dikke betonnen wand die tot de vloer doorloopt, met lampjes en een plint.
+      const hx = (300 + 9) * 16, hb = 6 * 16;
+      scene.add.rectangle(hx, hal + 8, hb, 48 * 16 - hal - 8, 0x5a5468).setOrigin(0).setDepth(-2);
+      for (let y = hal + 24; y < 48 * 16; y += 16) scene.add.rectangle(hx, y, hb, 1, 0x4a4458).setOrigin(0).setDepth(-2);
+      scene.add.rectangle(hx, hal, hb, 8, 0x9a96a3).setOrigin(0).setDepth(-2);
+      scene.add.rectangle(hx, hal, hb, 2, 0xc8c4c8).setOrigin(0).setDepth(-2);
+      scene.add.rectangle(hx, hal + 8, 2, 48 * 16 - hal - 8, 0x3b3547).setOrigin(0).setDepth(-2);
       // Perronwand: de kunstwerken om en om, onderkant op het perron.
       const per = 46 * 16;
       ['ce_wand_snoek', 'ce_wand_klavier'].forEach((k, i) => {
