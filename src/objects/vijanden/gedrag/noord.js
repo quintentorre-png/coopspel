@@ -37,6 +37,23 @@ export const pontVaart = ({ snelheid = 60, wachtMs = 2600 } = {}) => () => ({
   bijAanraking() { return true; },
 });
 
+// Een extra dek van de pont (bovendek, stuurhuisdaken, trapbordessen): onzichtbaar, vaart mee met de pont.
+// soort.dx = pixels naast het midden van de pont, soort.dy = pixels boven het onderdek. Je staat erop en vaart mee.
+export const pontDek = () => () => ({
+  start(v) { v.setAlpha(0); v.body.moves = false; v.ouder = null; },
+  bijwerken(v) {
+    if (!v.ouder || !v.ouder.active) {
+      v.ouder = (v.scene.vijanden.lijst || []).filter((o) => o.naam === 'Pont' && o.active)
+        .sort((a, b) => Math.abs(a.x - v.x) - Math.abs(b.x - v.x))[0];
+      if (!v.ouder) return;
+    }
+    const o = v.ouder; const x = o.x + (v.soort.dx || 0); const y = o.body.top - (v.soort.dy || 0) + v.body.height;
+    v.setPosition(x, y); v.body.reset(x, y); v.body.velocity.x = o.body.velocity.x;
+  },
+  bijRaak() { return false; },
+  bijAanraking() { return true; },
+});
+
 // Fuut (deel 1): duikt onder en komt op een andere plek boven. Op zijn rug kun je even staan,
 // dan duikt hij weer. Vlak voordat hij boven komt zie je een kringetje in het water.
 // Slaan of erop stuiteren: hij schrikt en duikt meteen (stuiteren geeft je wel een zetje omhoog).
@@ -615,7 +632,7 @@ export const rijdendeContainer = ({ snelheid = 38, elkeMs = 2600, max = 10 } = {
     v.tot -= dt * 1000;
     if (v.tot <= 0 && v.gevallen < max && v.body.blocked.down) {
       v.tot = elkeMs * (0.7 + Math.random() * 0.6); v.gevallen += 1;
-      const n = 1 + Math.floor(Math.random() * 12); const sleutel = `eten_${n}`;
+      const n = 1 + Math.floor(Math.random() * 9); const sleutel = `eten_${n}`;
       if (!v.scene.textures.exists(sleutel)) return;
       const e = v.scene.add.image(v.x - v.richting * v.body.width / 2, v.body.top + 6, sleutel).setOrigin(0.5, 1).setScale(0.55).setDepth(3);
       const vloer = v.body.bottom;
@@ -698,7 +715,7 @@ export const snoepmech = ({ zicht = 190, warmMs = 650, salvo = 9, tussenMs = 130
       if (v.x < v.loopVan) v.richting = 1; else if (v.x > v.loopTot) v.richting = -1;
       v.setVelocityX(v.richting * snelheid);
       if (Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 60 && v.verdoofd <= 0) {
-        v.mfase = 'warm'; v.mT = warmMs; v.richting = Math.sign(dx) || 1; v.setVelocityX(0);
+        v.mfase = 'warm'; v.mT = warmMs; v.richting = Math.sign(dx) || 1; v.setVelocityX(0); v.gooitTot = Infinity;
         v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Dorst?', 'Suiker!', 'Nog eentje!', 'Gratis refill!']));
       }
       return;
@@ -720,7 +737,7 @@ export const snoepmech = ({ zicht = 190, warmMs = 650, salvo = 9, tussenMs = 130
         b: 8, h: 6, kleur: 0xd2122e, plaatje: 'blikje', vx: v.richting * 230, vy: Phaser.Math.Between(-8, 8), leeftijd: 2200, slaanbaar: true,
       });
       if (v.schoten <= 0) {
-        v.mfase = 'koel'; v.mT = koelMs; v.setTint(0xffb0a0);
+        v.mfase = 'koel'; v.mT = koelMs; v.setTint(0xffb0a0); v.gooitTot = 0;
         v.scene.zegIets(v, 'Oververhit...');
         v.stoom = v.scene.time.addEvent({ delay: 180, repeat: Math.floor(koelMs / 180) - 1, callback: () => {
           if (!v.active) return;
@@ -739,7 +756,7 @@ export const snoepmech = ({ zicht = 190, warmMs = 650, salvo = 9, tussenMs = 130
     s.tweens.add({ targets: k, alpha: 0, scale: 2, duration: 160, onComplete: () => k.destroy() });
     return false;
   },
-  bijDood(v) { if (v.stoom) v.stoom.remove(); v.clearTint(); },
+  bijDood(v) { if (v.stoom) v.stoom.remove(); v.clearTint(); v.gooitTot = 0; },
 });
 
 // Levende gifspuit (deel 4, moestuinen): een witte drukspuit op pootjes. Hij scharrelt rond, en ziet hij je, dan
@@ -762,7 +779,7 @@ export const gifspuit = ({ zicht = 150, pompMs = 900, pauze = 2600, snelheid = 2
     }
     v.richting = Math.sign(dx) || 1; v.setVelocityX(0);
     if (v.gWacht > 0 || v.verdoofd > 0) return;
-    v.gWacht = pauze; v.pompt = true;
+    v.gWacht = pauze; v.pompt = true; v.gooitTot = v.scene.time.now + pompMs + 500;
     const sy = v.scaleY;
     v.scene.tweens.add({ targets: v, scaleY: sy * 1.12, duration: pompMs / 6, yoyo: true, repeat: 2 });
     v.scene.time.delayedCall(pompMs, () => {
@@ -790,4 +807,82 @@ export const gifspuit = ({ zicht = 150, pompMs = 900, pauze = 2600, snelheid = 2
       s.zegIets(v, Phaser.Utils.Array.GetRandom(['Psssht!', 'Onkruid weg!', 'Gifje erover!', 'Nog een laagje!']));
     });
   },
+});
+
+// Mini-supermarkt (voedselverspiller): een supermarktje op pootjes. Hij scharrelt rond; ziet hij je, dan schuiven
+// zijn deuren open en smijt hij tassen en vers eten in een boog naar buiten (alles nog goed: zo zonde!).
+// Met de deuren dicht ketst je klap af; open (tijdens en net na het gooien) kun je hem raken.
+const VERS = ['vers_appel', 'vers_wortel', 'vers_brood', 'vers_tas', 'vers_banaan'];
+function zorgVoorVers(s) {
+  zorgVoorTextuur(s, 'vers_appel', (g) => { g.fillStyle(0x1a1423).fillCircle(5, 6, 5); g.fillStyle(0xd2122e).fillCircle(5, 6, 4); g.fillStyle(0xff8a7a).fillRect(3, 4, 2, 2); g.fillStyle(0x3f7a36).fillRect(5, 0, 3, 2); return [10, 11]; });
+  zorgVoorTextuur(s, 'vers_wortel', (g) => { g.fillStyle(0x1a1423).fillTriangle(0, 3, 12, 0, 12, 7); g.fillStyle(0xf08a24).fillTriangle(2, 3, 11, 1, 11, 6); g.fillStyle(0x5fa04a).fillRect(12, 1, 3, 5); return [15, 8]; });
+  zorgVoorTextuur(s, 'vers_brood', (g) => { g.fillStyle(0x1a1423).fillRoundedRect(0, 0, 14, 8, 3); g.fillStyle(0xd89a4a).fillRoundedRect(1, 1, 12, 6, 2); g.fillStyle(0xf2c27a).fillRect(3, 2, 2, 1).fillRect(7, 2, 2, 1); return [14, 8]; });
+  zorgVoorTextuur(s, 'vers_tas', (g) => { g.fillStyle(0x1a1423).fillRect(0, 3, 12, 11); g.fillStyle(0xd8c49a).fillRect(1, 4, 10, 9); g.fillStyle(0x5fa04a).fillRect(2, 1, 3, 4); g.fillStyle(0xd2122e).fillCircle(8, 3, 2); return [12, 14]; });
+  zorgVoorTextuur(s, 'vers_banaan', (g) => { g.lineStyle(4, 0x1a1423).beginPath().arc(7, 0, 7, 0.3, 2.8).strokePath(); g.lineStyle(2, 0xf2d230).beginPath().arc(7, 0, 7, 0.3, 2.8).strokePath(); return [14, 8]; });
+}
+export const miniSupermarkt = ({ zicht = 180, pauze = 2600, openMs = 1500, worpen = 3, snelheid = 18 } = {}) => () => ({
+  start(v) { v.sWacht = 900; v.open = false; v.richting = -1; zorgVoorVers(v.scene); },
+  bijwerken(v, dt) {
+    const h = v.held; const dx = h.x - v.x;
+    const ziet = Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 110;
+    if (v.open) { v.setVelocityX(0); return; }
+    if (!ziet) {
+      if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
+      else if (Math.abs(v.x - v.thuis.x) > 32) v.richting = Math.sign(v.thuis.x - v.x);
+      v.setVelocityX(v.richting * snelheid); return;
+    }
+    v.richting = Math.sign(dx) || 1; v.setVelocityX(0);
+    v.sWacht -= dt * 1000;
+    if (v.sWacht > 0 || v.verdoofd > 0) return;
+    v.sWacht = pauze; v.open = true; v.gooitTot = v.scene.time.now + openMs;
+    v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Alles moet weg!', 'Over de datum? Weg ermee!', 'Te krom? Weg!', 'Nieuwe voorraad!', 'Uitverkoop!']));
+    const s = v.scene; const sy = v.scaleY;
+    s.tweens.add({ targets: v, scaleY: sy * 1.06, duration: 120, yoyo: true, repeat: worpen - 1 });
+    for (let i = 0; i < worpen; i++) {
+      s.time.delayedCall(250 + i * 300, () => {
+        if (!v.active || v.ko) return;
+        const tijd = 0.9; const g = s.physics.world.gravity.y;
+        const doelX = h.x + Phaser.Math.Between(-30, 30);
+        const dy = (h.body.top + 8) - (v.body.top + 10);
+        new Projectiel(s, v.x + v.richting * 8, v.body.top + 10, {
+          b: 10, h: 10, kleur: 0xd2122e, plaatje: s.textures.exists('vers_1') ? `vers_${1 + Math.floor(Math.random() * 9)}` : Phaser.Utils.Array.GetRandom(VERS), schaal: 0.5, zwaartekracht: true, slaanbaar: true,
+          vx: (doelX - v.x) / tijd, vy: dy / tijd - 0.5 * g * tijd,
+        });
+      });
+    }
+    s.time.delayedCall(openMs, () => { v.open = false; });
+  },
+  bijRaak(v) {
+    if (v.open) return true;
+    const s = v.scene; const k = s.add.circle(v.x, v.body.top + 12, 5, 0xffffff).setDepth(20);
+    s.tweens.add({ targets: k, alpha: 0, scale: 2, duration: 160, onComplete: () => k.destroy() });
+    if (!v.dichtZei) { v.dichtZei = true; s.zegIets(v, 'Gesloten!'); }
+    return false;
+  },
+});
+
+// Eindeloze opschaler: een klein, onhandig pakje met een glazen kom als hoofd. Ze waggelen in groepjes op je af,
+// zwalkend als een dronken tekenfilmfiguur, en struikelen soms (dan liggen ze even). Eén klap en ze gaan knock-out.
+export const opschaler = ({ zicht = 220, snelheid = 46, struikel = 0.0016, ligMs = 1100 } = {}) => () => ({
+  start(v) { v.fase0 = Math.random() * 6; v.ligt = 0; v.richting = -1; },
+  bijwerken(v, dt) {
+    const h = v.held; const dx = h.x - v.x; const t = v.scene.time.now / 1000;
+    if (v.ligt > 0) {
+      v.ligt -= dt * 1000; v.setVelocityX(0);
+      if (v.ligt <= 0) { v.scene.tweens.add({ targets: v, angle: 0, duration: 200 }); }
+      return;
+    }
+    if (Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 90) v.richting = Math.sign(dx) || 1;
+    else if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
+    // waggelen: snelheid en scheefstand golven
+    const golf = Math.sin(t * 5 + v.fase0);
+    v.setVelocityX(v.richting * snelheid * (0.55 + 0.45 * Math.abs(golf)));
+    v.setAngle(golf * 9);
+    if (v.body.blocked.down && Math.random() < struikel * dt * 60) {
+      v.ligt = ligMs; v.setVelocityX(0);
+      v.scene.tweens.add({ targets: v, angle: v.richting * 80, duration: 160 });
+      if (Math.random() < 0.4) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Hupsakee...', 'Meer! Groter!', 'Oeps.', 'Opschalen!']));
+    }
+  },
+  bijDood(v) { v.setAngle(0); },
 });

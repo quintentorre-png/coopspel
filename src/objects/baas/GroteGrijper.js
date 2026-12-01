@@ -8,15 +8,17 @@
 // - Fase 2, Hoog en droog: hij hangt hoog en gooit groentekisten (een schaduw laat zien waar). Klim op de stapels kisten
 //   en raak zijn kabel (bliksem, of je zwaard): dan valt hij neer en kun je zijn kop slaan (twee keer per val).
 //   Q 1-12: in deze fase komt er een TWEEDE grijper bij (Hulpgrijper hieronder): kleiner, hij volgt je en klapt omlaag
-//   zoals de grote in fase 1. Een klap op zijn kop als hij vastzit duwt hem even weg. De twee staan nooit over elkaar:
-//   ze houden altijd minstens AFSTAND pixels tussen zich (zie houdUitElkaar). In fase 3 vliegt de tweede weg.
+//   zoals de grote in fase 1. Een klap op zijn kop als hij vastzit duwt hem even weg. Ze mogen over elkaar hangen,
+//   maar klappen nooit op dezelfde plek omlaag (zie houdUitElkaar). Q 1-12: in fase 3 blijft de tweede erbij.
 // - Fase 3, Slingeren: hij balt zijn vingers en slingert als een sloopkogel over het veld (spring over hem heen,
 //   of wacht op een stapel). Zijn kassa-hart zit op de kabel erboven: spring op zijn kop, rijd mee en sla het hart.
-//   Ook de schildstoot telt.
+//   Ook de schildstoot telt. Q 1-12: onderweg spuwt hij vers eten (nog goed!) in bogen over het veld: ontwijken of
+//   wegslaan. De tweede grijper blijft meedoen.
 // - Verslagen: hij valt open en de oogst rolt eruit. De buren komen kijken. De Voedselpionier bedankt je en
 //   geeft je de Rankenhaak (systems/Rankenhaak.js). Daarna op naar de eindwereld.
 import { geefHaak } from '../../systems/Rankenhaak.js';
 import { toonBaasNaam } from '../../ui/BaasNaam.js';
+import { Projectiel } from '../vijanden/Projectiel.js';
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const Rect = Phaser.Geom.Rectangle;
@@ -24,12 +26,13 @@ const Rect = Phaser.Geom.Rectangle;
 const SCHAAL = 0.75;          // het plaatje is 128x128: zo is hij 96 groot
 const PER_FASE = 4;
 const WAARSCHUW = [800, 650, 500];
-const AFSTAND = 112;          // Q 1-12: de twee grijpers overlappen nooit (de grote is 96 breed, de kleine 72)
+const AFSTAND = 112;          // Q 1-12: zoveel ruimte tussen de plekken waar de twee omlaag klappen
 const KRETEN = {
   intro: 'Wat een mooie oogst! Die neem ik mee. Voor de schappen. Voor de winst!',
   fase2: 'Je krijgt me niet te pakken! Ik hang hier boven alles. En ik heb een collega!',
   tweede: 'Grijpen? Daar ben ik ook goed in!',
-  fase3: 'Genoeg! Dan sloop ik het hele veld!',
+  fase3: 'Genoeg! Dan sloop ik het hele veld! En dit eten? Weg ermee!',
+  spuw: ['Weg ermee!', 'Over de datum!', 'Te krom!', 'Niet mooi genoeg!'],
   geraakt: ['Au! Mijn marge!', 'Kraak!', 'Dat staat niet in het contract!', 'Hé! Afblijven!'],
   grijp: ['GRIJP!', 'Hebbes!', 'Alles is van mij!'],
   gooi: ['Vang!', 'Aanbieding!', 'Op is op!'],
@@ -87,7 +90,8 @@ export class GroteGrijper {
 
   // Het kop-deel (de naaf met het gezicht) en de vingers.
   get kopVlak() { return new Rect(this.kx - 30, this.ky + 6, 60, 40); }
-  get vingerVlak() { return new Rect(this.kx - 34, this.ky + 46, 68, 46); }
+  // Q 1-12: de neerklap moet echt raken: het gevaarvlak is 1,6x zo breed (vingers plus de klap ernaast).
+  get vingerVlak() { return new Rect(this.kx - 55, this.ky + 40, 110, 54); }
   get kabelVlak() { return new Rect(this.kx - 7, this.boven - 20, 14, Math.max(0, this.ky - this.boven + 20)); }
   get hartVlak() { return this.hart.visible ? new Rect(this.hart.x - 16, this.hart.y - 14, 32, 28) : null; }
 
@@ -291,6 +295,24 @@ export class GroteGrijper {
     this.slingerTijd = 0;
   }
 
+  spuw() {
+    const s = this.s; const x0 = this.kx; const y0 = this.ky + 70;
+    this.praat(this.lijf, Phaser.Utils.Array.GetRandom(KRETEN.spuw), 800);
+    const g = s.physics.world.gravity.y;
+    [-40, 0, 40].forEach((afw, i) => {
+      s.time.delayedCall(i * 140, () => {
+        if (this.over) return;
+        const doelX = Phaser.Math.Clamp(this.held.x + afw, this.links + 10, this.rechts - 10);
+        const tijd = 1.0; const dy = (this.vloer - 8) - y0;
+        const n = 1 + Math.floor(Math.random() * 9);
+        new Projectiel(s, x0, y0, {
+          b: 10, h: 10, kleur: 0xd2122e, plaatje: s.textures.exists(`vers_${n}`) ? `vers_${n}` : null, schaal: 0.5,
+          zwaartekracht: true, slaanbaar: true, vx: (doelX - x0) / tijd, vy: dy / tijd - 0.5 * g * tijd,
+        });
+      });
+    });
+  }
+
   // ---------- Elke frame
   bijwerken(dt) {
     const held = this.held;
@@ -328,6 +350,9 @@ export class GroteGrijper {
       if (Math.abs(d.th) > d.max) { d.th = Math.sign(d.th) * d.max; d.w = 0; }
       this.kx = d.as.x + Math.sin(d.th) * d.L;
       this.ky = d.as.y + Math.cos(d.th) * d.L - 48;
+      // Q 1-12: hij spuwt vers eten over het veld, op de hoogste punten van zijn zwaai.
+      this.spuwWacht = (this.spuwWacht ?? 1800) - ms;
+      if (this.spuwWacht <= 0 && Math.abs(d.th) > d.max * 0.8) { this.spuwWacht = 2200; this.spuw(); }
     }
 
     if (this.hulp) {
@@ -404,25 +429,25 @@ export class GroteGrijper {
     r(this.hartVlak, 0xff00ff);
   }
 
-  // Q 1-12: de twee grijpers staan nooit over elkaar. Wie vrij kan bewegen (volgen / hoog hangen) schuift opzij;
-  // kunnen ze allebei, dan schuiven ze allebei de helft. Zit er een tegen de rand, dan schuift de ander.
+  // Q 1-12: de twee grijpers mogen over elkaar hangen, maar ze klappen nooit op dezelfde plek omlaag.
+  // Is de een aan het grijpen (mikken, zakken, vastzitten) en wil de ander vlakbij ook grijpen, dan wacht die ander
+  // (blijft volgen) of schuift tijdens het mikken opzij, tot er minstens AFSTAND pixels tussen zitten.
   houdUitElkaar() {
     const h = this.hulp; if (!h || h.weggaan) return;
     const dx = h.x - this.kx; const tekort = AFSTAND - Math.abs(dx);
     if (tekort <= 0) return;
+    const grijpt = (st) => st === 'mik' || st === 'zak' || st === 'vast';
+    const grootGrijpt = grijpt(this.staat); const kleinGrijpt = grijpt(h.staat);
+    if (!grootGrijpt || !kleinGrijpt) return;
     const kant = dx === 0 ? (h.x < this.midden ? -1 : 1) : Math.sign(dx);
-    const grootVrij = this.staat === 'hoog' || this.staat === 'volg';
-    const kleinVrij = h.vrij;
     const lo = this.links + 40; const hi = this.rechts - 40;
-    let deelKlein = kleinVrij ? (grootVrij ? 0.5 : 1) : 0;
-    // de kleine kan niet verder dan de rand: de rest moet de grote doen
-    const kleinDoel = Phaser.Math.Clamp(h.x + kant * tekort * deelKlein, lo, hi);
-    const gedaan = Math.abs(kleinDoel - h.x);
-    h.x = kleinDoel;
-    const rest = tekort - gedaan;
-    if (rest > 0) this.kx = Phaser.Math.Clamp(this.kx - kant * rest, lo, hi);
-    // Lukt het nog steeds niet (de grote zit vast en de kleine zit klem), dan wacht de kleine met zakken.
-    if (Math.abs(h.x - this.kx) < AFSTAND - 1) h.blokkeer();
+    if (h.staat === 'mik') {
+      // de kleine mikt nog: schuif hem opzij, en lukt dat niet (rand), dan wacht hij
+      const nx = Phaser.Math.Clamp(h.x + kant * tekort, lo, hi); h.x = nx;
+      if (Math.abs(h.x - this.kx) < AFSTAND - 1) h.blokkeer();
+    } else if (this.staat === 'mik') {
+      this.kx = Phaser.Math.Clamp(this.kx - kant * tekort, lo, hi);
+    }
   }
 
   // ---------- Raken en geraakt worden
@@ -509,7 +534,7 @@ export class GroteGrijper {
       this.s.time.delayedCall(2600, () => { if (!this.over && this.fase === 1 && !this.hulp) this.hulp = new Hulpgrijper(this); });
     } else {
       this.kisten.forEach((c) => { c.beeld.destroy(); c.schaduw.destroy(); }); this.kisten = [];
-      if (this.hulp) { this.hulp.weg(); }
+      // Q 1-12: de tweede grijper blijft in fase 3 (was: wegvliegen).
       this.kabelHeel = true;
       this.praat(this.lijf, KRETEN.fase3, 2600);
       this.omhoog(() => {}, this.vloer - 160);
@@ -606,11 +631,11 @@ class Hulpgrijper {
   get vrij() { return this.staat === 'volg' || this.staat === 'binnen'; }
   get H() { return 72; }
   get kopVlak() { return new Rect(this.x - 22, this.y + 4, 44, 30); }
-  get vingerVlak() { return new Rect(this.x - 25, this.y + 34, 50, 36); }
+  get vingerVlak() { return new Rect(this.x - 40, this.y + 30, 80, 42); }
   later(ms, fn) { this.b.s.time.delayedCall(ms, () => { if (!this.weggaan && !this.b.over) fn(); }); }
   zet(stand) { const k = { open: 'baas_grijper', dicht: 'baas_grijper_dicht', ko: 'baas_grijper_ko' }[stand]; if (this.b.bestaat(k)) this.lijf.setTexture(k); }
   volg() { this.staat = 'volg'; this.gevaar = false; this.raakbaar = false; this.zet('open'); this.later(1500, () => this.mik()); }
-  mik() { if (this.staat !== 'volg') return; this.staat = 'mik'; this.lijf.setTint(0xffe066); this.later(850, () => { this.lijf.setTint(0xb8d0ff); this.staat = 'zak'; this.gevaar = true; }); }
+  mik() { if (this.staat !== 'volg') return; this.staat = 'mik'; this.lijf.setTint(0xffe066); this.later(850, () => { if (this.staat !== 'mik') return; this.lijf.setTint(0xb8d0ff); this.staat = 'zak'; this.gevaar = true; }); }
   blokkeer() { if (this.staat === 'mik') { this.staat = 'volg'; this.lijf.setTint(0xb8d0ff); this.later(500, () => this.mik()); } }
   klapNeer() {
     this.staat = 'vast'; this.gevaar = false; this.raakbaar = true; this.zet('dicht');
@@ -657,7 +682,7 @@ class Hulpgrijper {
     if (this.gevaar && raakt(this.vingerVlak, held.raakVak)) { if (held.raak(this.x)) b.s.hud.werkBij(); }
     if (location.search.includes('vlakken') && b.debug) {
       b.debug.lineStyle(1, this.raakbaar ? 0x00ff00 : 0xffff00, 1).strokeRect(this.kopVlak.x, this.kopVlak.y, 44, 30);
-      b.debug.lineStyle(1, this.gevaar ? 0xff0000 : 0x888888, 1).strokeRect(this.vingerVlak.x, this.vingerVlak.y, 50, 36);
+      b.debug.lineStyle(1, this.gevaar ? 0xff0000 : 0x888888, 1).strokeRect(this.vingerVlak.x, this.vingerVlak.y, 80, 42);
     }
   }
 }

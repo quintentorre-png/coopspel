@@ -1,7 +1,7 @@
 // Noord, deel 1: het IJ, de pont en het EYE. Zo kom je in Noord (Q 30-11: voedselwereld, laatste wereld).
 // Gemaakt met project-map art/noord/stijlgids/level1.py (pas dat script aan en draai het opnieuw).
 //   0-25     De steiger achter Centraal: de pontwachter, Noorderlingen op weg naar de pont.
-//   26-91    Het IJ. De pont vaart heen en weer: stap op het dek en vaar mee. Het laatste stuk over de futen.
+//   26-91    Het IJ. De grote pont vaart heen en weer: stap op het dek, klim naar het bovendek en vaar mee.
 //   92-99    De pontsteiger aan de Buiksloterweg.
 //   100-108  Water voor het EYE: spring op de neus en ren het schuine witte dak op.
 //   109-137  Het EYE en de A'DAM Toren: met de bak van de glazenwassers langs de gevel omhoog, het uitkijkdek op.
@@ -55,16 +55,19 @@ export const noord1 = {
   ],
   ladders: [],
   vijanden: [
-    // Gekozen vijanden (Q 1-12): kiloknallers in de Tolhuistuin en op de dijk, een rijdende container tussen de dijkhuisjes.
-    { naam: 'Kiloknaller', x: 173, vloer: 34 }, { naam: 'Kiloknaller', x: 199, vloer: 34 },
-    { naam: 'Kiloknaller', x: 213, vloer: 31 }, { naam: 'Kiloknaller', x: 238, vloer: 31 },
+    // Gekozen vijanden (Q 1-12), deel 1 = kennismaking: kiloknallers in de Tolhuistuin en op de dijk (stuiteren je
+    // achterna tussen dijk en dijkhuisjes), een rijdende container in het laagland. Verder draait dit deel om de pont,
+    // de toren en de schommel.
+    { naam: 'Kiloknaller', x: 186, vloer: 34 }, { naam: 'Kiloknaller', x: 200, vloer: 34 },
+    { naam: 'Kiloknaller', x: 214, vloer: 31 }, { naam: 'Kiloknaller', x: 241, vloer: 31 }, { naam: 'Kiloknaller', x: 265, vloer: 31 },
     { naam: 'Container', x: 249, vloer: 34 },
-    // De pont: vaart tussen de steiger achter Centraal en het IJ voor het EYE. Op het dek vaar je mee.
-    { naam: 'Pont', x: 35, vloer: 34, afstand: 38 },
-    // Futen: het laatste stuk naar de Buiksloterweg. Ze duiken op en weer onder (stapstenen die verdwijnen).
-    { naam: 'Fuut', x: 88, vloer: 34, plekken: [-2, 0, 2], fase: 0 },
-    { naam: 'Fuut', x: 88, vloer: 34, plekken: [2, -2, 0], fase: 1.2 },
-    { naam: 'Fuut', x: 60, vloer: 34, plekken: [-6, 2, 8], fase: 0.5 },
+    // De pont (Q 1-12: groot, twee verdiepingen, zonder getekende mensen): vaart van de steiger achter Centraal naar de
+    // pontsteiger aan de Buiksloterweg. Onderdek, trapbordessen, bovendek en de daken van de twee stuurhuizen: overal
+    // kun je op staan en meevaren.
+    { naam: 'Pont', x: 50, vloer: 34, afstand: 17 },
+    { naam: 'Pontdek', x: 50, vloer: 34, dx: -149, dy: 48, b: 30 }, { naam: 'Pontdek', x: 50, vloer: 34, dx: 150, dy: 48, b: 30 },
+    { naam: 'Pontdek', x: 50, vloer: 34, dx: 0, dy: 67, b: 290 },
+    { naam: 'Pontdek', x: 50, vloer: 34, dx: -101, dy: 103, b: 76 }, { naam: 'Pontdek', x: 50, vloer: 34, dx: 109, dy: 103, b: 76 },
     // De glazenwassersbak aan de A'DAM Toren: gaat op en neer langs de gevel.
     { naam: 'Gondel', x: 131, vloer: 34, lift: 228 },
     // De schommel bovenop de A'DAM Toren ("over de rand"): slingert over de bouwput. Spring erop vanaf het uitkijkdek
@@ -110,11 +113,11 @@ export const noord1 = {
     "                                                                                                                                                                                                                                                                                                    ",
     "                                                                                                                         o         o                  o  o  o  o                                                                                                                                    ",
     "                                                                                                                      o                   ##                                                                                                                                                        ",
-    "                                                                                                                   o                      ##                                                                                                                                    o o o               ",
+    "                                                o    o    o    o    o    o    o    o                               o                      ##                                                                                                                                    o o o               ",
     "                                                                                                                o                  o      ##                                                                                 o   o   o         o          o   o                         ############",
     "                                                                                                             o                            ##                                  o  o  o  o  o  o                                                                                          ############",
     "                                                                                                     o o oo                               ##                                                                                                                                            ############",
-    "                                        o     o     o     o     o     o     o                                                      o      ##                                                                     C                          N                         C                 ############",
+    "                                                                                                                                   o      ##                                                                     C                          N                         C                 ############",
     "                                                                                      o o o                                               ##                                                                    ############            ##############            ############          ############",
     "                                                                                                                                          ##                                                                    ############            ##############            ############          ############",
     "    P N    N        C                                                                           CN                            C           ##                              C  N                    N             ############            ##############            ############          ############",
@@ -142,7 +145,7 @@ export const noord1 = {
     ],
     [ // 2 pontwachter (uitroepteken)
       { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Goeiemorgen! Jij moet naar Noord? De pont is gratis. Stap maar op het dek.' },
-      { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Let op de futen in het IJ. Ze duiken onder en komen ergens anders weer boven. Op hun rug kun je even staan, maar niet te lang!' },
+      { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Neem de trap naar het bovendek, daar heb je het mooiste uitzicht. Vanaf het dak van het stuurhuis zie je heel Noord!' },
       { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Aan de overkant begint Noord. Daar telen, koken en delen ze al jaren samen. Groeten aan de buren!' },
     ],
     [ // 3 bezoekster bij het EYE

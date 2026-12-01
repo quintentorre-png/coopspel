@@ -13,7 +13,7 @@ export const NOORD1_DINGEN = {
   villa_a_b: {b: 128, h: 128, zak: 0, vlakken: [[38, 93, 28], [9, 103, 78], [33, 48, 116]], hekjes: [[37, 94, 38, 28]]}, // baksteenhuis aan de dijk: balkon, dakgoot, schoorsteen
   villa_b: {b: 128, h: 128, zak: 0, vlakken: [[35, 90, 28], [25, 118, 78]], hekjes: [[34, 91, 38, 28]]}, // baksteenhuis aan de dijk: balkon, dakgoot
   villa_b_b: {b: 128, h: 128, zak: 0, vlakken: [[37, 92, 28], [9, 102, 78]], hekjes: [[36, 93, 38, 28]]}, // baksteenhuis aan de dijk: balkon, dakgoot
-  cs_steiger: {b: 192, h: 88, vlakken: [[0, 191, 79]]}, // pontsteiger achter Centraal: het blauwe dak
+  cs_steiger: {b: 400, h: 230, zak: 26, vlakken: [[15, 390, 142]]}, // pontsteiger achter Centraal: het lange stalen dak
   moestuin: {b: 64, h: 30, vlakken: [[2, 61, 20]]}, // moestuinbak van de buurt
   moestuin_b: {b: 64, h: 30, vlakken: [[2, 61, 20]]}, // moestuinbak van de buurt
   kademuur: {b: 112, h: 22, vlakken: []}, // kademuurtje

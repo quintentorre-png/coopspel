@@ -46,7 +46,7 @@ def masker(woord, S, gat):
     for y in range(h): uit.paste(m.crop((0, y, m.width, y + 1)), (int((h - y) * 0.14), y))
     return uit.crop(uit.getbbox())
 
-def naam(woord, verloop, S=2, gat=3, rand=3):
+def naam(woord, verloop, S=2, gat=3, rand=3, gloed=None):
     m = masker(woord, S, gat)
     b, h = m.width + 2 * rand + 4, m.height + 2 * rand + 4
     im = Image.new('RGBA', (b, h), (0, 0, 0, 0))
@@ -56,7 +56,7 @@ def naam(woord, verloop, S=2, gat=3, rand=3):
             for oy in range(-groei, groei + 1): mk.paste(255, (rand + dx + ox, rand + dy + oy), m)
         im.paste(Image.new('RGBA', (b, h), kleur + (255,)), (0, 0), mk)
     stempel(NACHT, 2, 3, 2)   # schaduw
-    stempel(ROOD, 0, 0, 2)    # rode gloedrand
+    stempel(gloed or ROOD, 0, 0, 2)    # gloedrand (rood, of de kleur van de wereld)
     stempel(NACHT, 0, 0, 1)   # donkere rand
     vul = Image.new('RGBA', (b, h)); vd = ImageDraw.Draw(vul)
     for y in range(h):
@@ -72,5 +72,6 @@ def naam(woord, verloop, S=2, gat=3, rand=3):
 GOUD = [CREME, GEEL, GEEL, GEEL, C('#e8a87c'), C('#cf7c56'), C('#a8543f')]
 for sleutel, tekst in [('oude_economie', 'DE OUDE ECONOMIE'), ('olie_monster', 'HET OLIE-MONSTER'),
                        ('grote_grijpers', 'DE GROTE GRIJPERS'), ('status_quo', 'STATUS QUO')]:
-    im = naam(tekst, GOUD)
+    # Q 1-12: de voedselwereld krijgt een groene rand.
+    im = naam(tekst, GOUD, gloed=C('#4fa03a') if sleutel == 'grote_grijpers' else None)
     im.save(UIT + f'naam_{sleutel}.png'); print(sleutel, im.size)
