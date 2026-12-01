@@ -4,6 +4,15 @@ import { TEGEL } from '../config.js';
 
 const DRIJVEN_MS = 900;
 const ZINKEN_MS = 650;
+// Q 1-12: "je blijft verdrinken". Je kwam terug vlak naast het water, en een vijand (fatbike, blikje, meeuw)
+// sloeg je er meteen weer in. Een veilige plek ligt daarom minstens zoveel tegels van het water.
+const AFSTAND_WATER = 3;
+function bijWater(scene, x, d = AFSTAND_WATER) {
+  const water = scene.lvl.water; if (!water || !water.size) return false;
+  const tx = Math.floor(x / TEGEL);
+  for (let k = -d; k <= d; k++) if (water.has(tx + k)) return true;
+  return false;
+}
 
 // Elke frame: onthoud waar de held het laatst veilig stond (vaste grond onder beide voeten,
 // dus niet op een bootje en niet op het randje).
@@ -15,7 +24,7 @@ export function onthoudVeiligePlek(scene) {
     const t = laag.getTileAtWorldXY(x, held.body.bottom + 2);
     return t && t.collides;
   };
-  if (vast(held.body.left - 6) && vast(held.body.right + 6)) {
+  if (vast(held.body.left - 6) && vast(held.body.right + 6) && !bijWater(scene, held.x)) {
     scene.veiligePlek = { x: held.x, y: held.y };
   }
 }
@@ -42,6 +51,7 @@ export function veiligBij(scene, plek) {
   const kolom = (tx) => {
     const r = grondIn(tx);
     if (r === null || grondIn(tx - 1) !== r || grondIn(tx + 1) !== r) return null;
+    if (bijWater(scene, tx * TEGEL + TEGEL / 2)) return null;
     return r;
   };
   const tx0 = Math.floor(plek.x / TEGEL);
@@ -146,7 +156,8 @@ export function startVerdrinken(scene, naAfloop) {
       // Voorbij een checkpoint gekomen zonder daarna nog op vaste tegels te staan (over het IJ, van boot naar boot)?
       // Dan terug bij dat checkpoint in plaats van helemaal terug naar de kade (Q 1-12).
       const cp = scene.checkpoint; const vp = scene.veiligePlek;
-      const plek = vp && !(cp && cp.x > vp.x + 32) ? vp : (vp ? { x: cp.x, y: cp.y } : veiligBij(scene, cp));
+      // Altijd nog langs veiligBij: nooit vlak naast het water terugkomen (Q 1-12).
+      const plek = veiligBij(scene, vp && !(cp && cp.x > vp.x + 32) ? vp : cp);
       held.body.enable = true;
       held.setPosition(plek.x, plek.y);
       held.setVelocity(0, 0);
