@@ -30,7 +30,8 @@ export function muziekVoorLevel(scene) {
   const naam = scene.levelNaam;
   // Binnen in RuParé (de buurtkamer in Nieuw-West) een eigen nummer.
   const binnen = naam === 'nieuwwest' && scene.kamer && scene.kamer.naam === 'buurtkamer' ? 'rupare' : null;
-  let nummer = gevechtsMuziek(scene) || binnen || LEVEL_NUMMER[naam] || naam;
+  // Een level of cutscene kan zelf een nummer kiezen: scene.muziek = 'void' / 'ceremonie' (null = gewoon).
+  let nummer = scene.muziek || gevechtsMuziek(scene) || binnen || LEVEL_NUMMER[naam] || naam;
   if (!MUZIEK[nummer]) nummer = 'nieuwwest';
   geluid.muziek(nummer);   // zelfde nummer = gewoon doorspelen
 }
