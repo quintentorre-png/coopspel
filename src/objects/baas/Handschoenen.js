@@ -423,8 +423,10 @@ export class Handschoenen {
     this.naarHuis(h, 500);
   }
 
-  // Fase 3: twee bewoners komen door het luik en houden de verdoofde hand vast.
+  // Fase 3: twee bewoners komen door het luik en houden samen één verdoofde hand vast.
+  // Q 1-12: samen houden ze één van de twee handschoenen vast, nooit allebei (anders staan er te veel bewoners).
   bewonersHelpen(h) {
+    if (this.handen.some((x) => (x.helpers || []).length)) return;
     h.helpers = [];
     ['oost5_bewoonster', 'oost5_bewoner'].forEach((sleutel, i) => {
       if (!this.s.textures.exists(sleutel)) return;
