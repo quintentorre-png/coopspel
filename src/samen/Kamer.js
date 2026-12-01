@@ -64,7 +64,13 @@ class KamerStaat {
       },
     });
     clearInterval(this.klok);
-    this.klok = setInterval(() => this.ruimOp(), 1000);
+    // Elke seconde opruimen, en elke 2 seconden 'ik ben er nog' (ook op de kaart of bij figuur kiezen,
+    // waar je verder niets stuurt; anders denken de anderen na 6 seconden dat je weg bent).
+    let tik = 0;
+    this.klok = setInterval(() => {
+      this.ruimOp();
+      if (++tik % 2 === 0 && this.status === 'binnen') this.stuur('hallo', { ...this.ikKort(), antwoord: true });
+    }, 1000);
     this.bijWeggaan = () => this.lijn && this.lijn.stuur('dag', { id: this.ik.id });
     window.addEventListener('pagehide', this.bijWeggaan);
     this.meld();
@@ -105,7 +111,11 @@ class KamerStaat {
       if (!m.antwoord) this.stuur('hallo', { ...this.ikKort(), antwoord: true });
       this.kijkOfVol();
       this.meld();
-    } else if (soort === 's') {
+    } else {
+      if (m.naam) s.naam = m.naam;
+      if (m.sinds) s.sinds = m.sinds;
+    }
+    if (soort === 's') {
       if (nieuw) this.stuur('hallo', { ...this.ikKort(), antwoord: false });
       s.snaps.push({ ...m, ontvangen: performance.now() });
       if (s.snaps.length > 30) s.snaps.splice(0, s.snaps.length - 30);

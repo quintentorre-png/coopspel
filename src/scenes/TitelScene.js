@@ -6,6 +6,7 @@ import { vraagNaam } from '../systems/Naam.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 import { maakBekerknop, openRanglijst } from './RanglijstScene.js';
 import { maakVolschermKnop } from '../ui/Volschermknop.js';
+import { kamer } from '../samen/Kamer.js';
 
 export class TitelScene extends Phaser.Scene {
   constructor() { super('titel'); }
@@ -73,6 +74,17 @@ export class TitelScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-UP', () => openRanglijst(this));
     if (new URLSearchParams(location.search).has('ranglijst')) this.time.delayedCall(1800, () => openRanglijst(this));
 
+    // Samen spelen (Q 1-12): online met vrienden, gewoon vanaf het titelscherm. Knop of de S.
+    const samenTekst = () => (kamer.aan ? `SAMEN: KAMER ${kamer.code}` : (opTelefoon ? 'SAMEN SPELEN' : 'SAMEN SPELEN (S)'));
+    this.samenKnop = this.add.text(BREEDTE - 92, HOOGTE - 62, samenTekst(), {
+      fontFamily: 'monospace', fontSize: '9px', color: '#7fd4ff', fontStyle: 'bold',
+      backgroundColor: 'rgba(26,20,35,0.85)', padding: { x: 6, y: 3 },
+    }).setOrigin(0.5).setDepth(90).setInteractive({ useHandCursor: true });
+    this.samenKnop.on('pointerdown', () => this.samen());
+    this.input.keyboard.on('keydown-S', () => this.samen());
+    const uitKamer = kamer.opWijziging(() => this.samenKnop.active && this.samenKnop.setText(samenTekst()));
+    this.events.once('shutdown', uitKamer);
+
     luisterNaarToetsen(this, { doorgaan: () => this.verder() });
     this.input.on('pointerdown', (p, dingen) => { if (!dingen || !dingen.length) this.verder(); });
     this.weg = false;
@@ -82,7 +94,21 @@ export class TitelScene extends Phaser.Scene {
     if (this.weg) return;
     this.weg = true;
     // Eerst je naam (Q, 1-12), dan kies je je figuur (Q 1-12), dan naar de kaart.
+    // Zit je al in een kamer (link van een vriend), dan weten we je naam al.
+    if (kamer.aan) { this.naarKeuze(); return; }
     vraagNaam(this, () => this.naarKeuze());
+  }
+
+  // Samen spelen: kamer maken of een code invullen, en dan gewoon het spel (figuur kiezen, kaart, ...).
+  samen() {
+    if (this.weg) return;
+    if (kamer.aan) { this.verder(); return; }
+    this.weg = true;
+    this.input.keyboard.enabled = false;
+    import('../samen/SamenMenu.js').then(({ openSamen }) => openSamen({
+      opKlaar: () => { this.input.keyboard.enabled = true; this.naarKeuze(); },
+      opTerug: () => { this.input.keyboard.enabled = true; this.weg = false; },
+    }));
   }
 
   naarKeuze() {

@@ -6,7 +6,7 @@ export function haalNaam() {
   try { return (localStorage.getItem(SLEUTEL) || '').trim(); } catch (e) { return ''; }
 }
 
-function bewaarNaam(naam) {
+export function bewaarNaam(naam) {
   try { localStorage.setItem(SLEUTEL, naam); } catch (e) { /* geen opslag: alleen deze keer */ }
 }
 
