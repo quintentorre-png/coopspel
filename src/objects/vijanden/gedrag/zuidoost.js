@@ -177,7 +177,9 @@ export const olievat = ({ sprong = 150, stap = 46, hupMs = 750, rolSnelheid = 16
     if (v.rolt) {
       v.rolT -= ms;
       if (b.blocked.left || b.blocked.right) v.rolT = Math.min(v.rolT, 0);
-      v.setVelocityX(v.richting * rolSnelheid);
+      // Bij een rand of water: stoppen (Q 1-12: niet meer zelf het water in rollen).
+      if (b.blocked.down && !grondOpAfstand(v, v.richting, 6)) { v.rolT = Math.min(v.rolT, 0); v.setVelocityX(0); }
+      else v.setVelocityX(v.richting * rolSnelheid);
       // Eerst omvallen en kantelen (rollen), dan rolt het vat als een wiel over de vloer (rolt).
       if (v.staatExtra === 'rollen' && rolMs - v.rolT > 560) v.staatExtra = 'rolt';
       // Een spoortje olie (alleen om te zien).
@@ -201,13 +203,16 @@ export const olievat = ({ sprong = 150, stap = 46, hupMs = 750, rolSnelheid = 16
     v.richting = Math.sign(dx) || 1;
     const inBeeld = v.x > v.scene.cameras.main.worldView.x && v.x < v.scene.cameras.main.worldView.right;
     // Na een paar hupjes, als je dichtbij bent: omvallen en rollen.
-    if (inBeeld && Math.abs(dx) < zicht && v.hupjes >= 2 && Math.random() < 0.5) {
+    if (inBeeld && Math.abs(dx) < zicht && v.hupjes >= 2 && Math.random() < 0.5 && grondOpAfstand(v, v.richting, 24)) {
       v.hupjes = 0; v.rolt = true; v.rolT = rolMs; v.staatExtra = 'rollen';
       v.scene.roep(v, '!');
       return;
     }
     v.hupjes += 1;
-    v.setVelocity(v.richting * stap, -sprong);
+    // Geen grond waar hij zou landen (rand of water)? Dan de andere kant op, of op de plek blijven hupsen.
+    let mee = 1;
+    if (!grondOpAfstand(v, v.richting, 18)) { if (grondOpAfstand(v, -v.richting, 18)) v.richting *= -1; else mee = 0; }
+    v.setVelocity(v.richting * stap * mee, -sprong);
     v.hupWacht = hupMs;
   },
   bijRaak(v) {
@@ -387,6 +392,14 @@ function grondVoorKant(v, r) {
   if (v.laag.getTileAtWorldXY(x, b.bottom + 8)) return true;
   const vlakken = v.scene.lvl.dingVlakken;
   return !!(vlakken && vlakken.getChildren().some((d) => x >= d.body.left && x <= d.body.right && Math.abs(d.body.top - b.bottom) < 6));
+}
+// Staat er grond (of een balkon) op afstand d vóór hem in de richting r? (Olievat: niet het water in, Q 1-12.)
+function grondOpAfstand(v, r, d) {
+  const b = v.body;
+  const x = (r > 0 ? b.right : b.left) + r * d;
+  if (v.laag.getTileAtWorldXY(x, b.bottom + 8)) return true;
+  const vlakken = v.scene.lvl.dingVlakken;
+  return !!(vlakken && vlakken.getChildren().some((dd) => x >= dd.body.left && x <= dd.body.right && Math.abs(dd.body.top - b.bottom) < 6));
 }
 // Een klein plaatje maken als het er nog niet is.
 function textuur(s, sleutel, b, h, teken) {
