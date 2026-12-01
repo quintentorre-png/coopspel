@@ -44,20 +44,39 @@ export const centraal3 = {
         c.context.drawImage(src, 96, src.height - 30, 64, 30, 0, 0, 64, 30); c.refresh();
       }
       if (scene.textures.exists('zuid_perronrand')) scene.add.tileSprite(0, P * T - 2, rechts, 30, 'zuid_perronrand').setOrigin(0).setDepth(-2.5);
-      // De trap: treden van beton, met een stalen leuning.
-      for (let k = 0; k < S - P; k++) {
+      // De trap (Q 1-12 avond: niet meer een kaal grijs blok): betonnen treden met lichte neus en schaduw eronder,
+      // een trapwang van betonplaten met voegen, een glazen balustrade met stalen leuning, en lampjes in de wang.
+      const tw = scene.add.graphics().setDepth(-2.6);
+      const voet = S * T, top = (P + 1) * T, n = S - P;
+      for (let k = 0; k < n; k++) {
         const x = (35 + k) * T, y = (P + 1 + k) * T;
-        g.fillStyle(0x6e6a7c).fillRect(x, y, T, (S - P - k) * T);
-        g.fillStyle(0xc8c4c8).fillRect(x, y, T, 4); g.fillStyle(0x1a1423).fillRect(x, y + 4, T, 1);
+        // de wang onder deze trede: betonplaten
+        tw.fillStyle(0x7d7a8a).fillRect(x, y + 8, T, voet - y - 8);
+        tw.fillStyle(0x6e6a7c).fillRect(x, y + 8, 2, voet - y - 8);
+        for (let py = y + 8 + 24; py < voet; py += 24) tw.fillStyle(0x5e5a6c).fillRect(x, py, T, 1);
+        if (k % 3 === 1 && voet - y > 48) { tw.fillStyle(0x1a1423).fillRect(x + 5, y + 22, 6, 4); tw.fillStyle(0xfff4b0).fillRect(x + 6, y + 23, 4, 2); }
+        // de trede: neus, aantrede, stootbord, schaduw
+        tw.fillStyle(0x1a1423).fillRect(x, y - 1, T, 10);
+        tw.fillStyle(0xe8e6ee).fillRect(x, y, T, 2);
+        tw.fillStyle(0xb8b4c2).fillRect(x, y + 2, T, 3);
+        tw.fillStyle(0x8a8696).fillRect(x, y + 5, T, 3);
+        tw.fillStyle(0x4a4458).fillRect(x, y + 8, T, 2);
       }
-      g.fillStyle(0x4a4458).fillRect(35 * T, (P + 1) * T, 2, (S - P - 1) * T);
-      g.lineStyle(2, 0x1a1423).lineBetween(35 * T, (P + 1) * T - 14, (35 + S - P) * T, S * T - 14);
-      g.lineStyle(1, 0x9a96a3).lineBetween(35 * T, (P + 1) * T - 15, (35 + S - P) * T, S * T - 15);
-      for (let k = 0; k <= S - P; k += 3) g.fillStyle(0x1a1423).fillRect((35 + k) * T, (P + 1 + k) * T - 14, 2, 14);
+      // onderkant: een plantenbak waar de trap op het plein komt
+      tw.fillStyle(0x1a1423).fillRect(35 * T - 2, voet - 14, 3 * T + 4, 14);
+      tw.fillStyle(0x6e6a7c).fillRect(35 * T, voet - 12, 3 * T, 12); tw.fillStyle(0x9a96a3).fillRect(35 * T, voet - 12, 3 * T, 2);
+      for (let i = 0; i < 6; i++) { tw.fillStyle(i % 2 ? 0x3f8a2e : 0x5fa04a).fillCircle(35 * T + 6 + i * 7, voet - 14, 5); }
+      // glazen balustrade en stalen leuning, evenwijdig aan de treden
+      const lx0 = 35 * T, ly0 = top - 2, lx1 = (35 + n) * T, ly1 = voet - 2, H = 20;
+      tw.fillStyle(0xa8d4e6, 0.28).fillTriangle(lx0, ly0, lx1, ly1, lx1, ly1 - H).fillTriangle(lx0, ly0, lx0, ly0 - H, lx1, ly1 - H);
+      tw.lineStyle(1, 0xd8f0fa, 0.7).lineBetween(lx0 + 4, ly0 - H + 6, lx1 - 30, ly1 - H - 24);
+      for (let k = 0; k <= n; k += 2) { const px = lx0 + k * T, py = ly0 + k * T; tw.fillStyle(0x1a1423).fillRect(px - 1, py - H, 3, H); tw.fillStyle(0x9a96a3).fillRect(px, py - H, 1, H); }
+      tw.lineStyle(4, 0x1a1423).lineBetween(lx0 - 2, ly0 - H - 1, lx1 + 2, ly1 - H - 1);
+      tw.lineStyle(2, 0xd8dde6).lineBetween(lx0 - 2, ly0 - H - 1, lx1 + 2, ly1 - H - 1);
       // De rechterrand van het plein: geen kale muur, die tegels zijn onzichtbaar (de camera stopt daar toch).
       scene.lvl.laag.forEachTile((t) => { t.alpha = 0; }, scene, 183, 0, 1, S);
       // De platforms in de arena: alleen van boven (erdoor springen kan), getekend als glazen luifel en een koersbord.
-      [[156, 160, 30, 'luifel'], [176, 180, 30, 'luifel'], [166, 170, 27, 'koersbord']].forEach(([x0, x1, y, soort]) => {
+      [[151, 155, 30, 'luifel'], [176, 180, 30, 'luifel'], [163, 167, 27, 'koersbord']].forEach(([x0, x1, y, soort]) => {
         scene.lvl.laag.forEachTile((t) => { t.alpha = 0; t.setCollision(false, false, true, false); }, scene, x0, y, x1 - x0 + 1, 1);
         const L = x0 * T, R = (x1 + 1) * T, Y = y * T, w = R - L, pg = scene.add.graphics().setDepth(-1);
         // palen tot de grond
@@ -78,8 +97,8 @@ export const centraal3 = {
       return { bijwerken() {} };
     },
     metroAankomst({ vanX: 1, totX: 33, vloer: 22 }),
-    statusQuo({ vanX: 153, totX: 183, vloer: 34, midden: 168.5, middenY: 27 }),
-    einde({ x: 168, vloer: 34 }),
+    statusQuo({ vanX: 148, totX: 183, vloer: 34, midden: 165.5, middenY: 27 }),
+    einde({ x: 165, vloer: 34 }),
   ],
   dingen: [
     { soort: 'zuid_perron', x: 17, y: 22 },
@@ -105,7 +124,8 @@ export const centraal3 = {
     { soort: 'zuidboom', x: 125, y: 34, decor: true },
     { soort: 'zuidboom', x: 135, y: 34, decor: true },
   ],
-  haakpunten: [{ x: 162, y: 25 }, { x: 174, y: 25 }, { x: 168, y: 22 }],
+  haakpunten: [{ x: 155, y: 24 }, { x: 162, y: 24 }, { x: 169, y: 24 }, { x: 176, y: 24 }],
+  haakStijl: 'lamp',   // Q 1-12: hanglampen aan kabels boven het plein, geen groene bollen
   ladders: [],
   vijanden: [
     { naam: 'Geldgraaier', x: 66, vloer: 34 },
@@ -146,10 +166,10 @@ export const centraal3 = {
     "#####################################                                                                                                                                                  #",
     "######################################                                                                                                                                                 #",
     "#######################################                                                                                                                                                #",
-    "########################################                                                                                                                              #####            #",
+    "########################################                                                                                                                           #####               #",
     "#########################################                             o  o  o  o  o  o  o                                                                                              #",
     "##########################################                                                                                                                                             #",
-    "###########################################                                                                                                                 #####               #####  #",
+    "###########################################                                                                                                            #####                    #####  #",
     "############################################                                                                                                                                           #",
     "#############################################                                                                                                                                          #",
     "##############################################      C       N                                       C                   N                            C                                 #",
