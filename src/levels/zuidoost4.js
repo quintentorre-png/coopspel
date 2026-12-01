@@ -85,7 +85,7 @@ export const zuidoost4 = {
   ],
   vanzelfPraten: [2],
   uitroep: [2],
-  praters: ['zo_vrijwilliger', 'zo_buurvrouw'],
+  praters: ['zo_vrijwilliger', 'zo_initiatiefnemer'],
   kaart: [
     "                                                                      ",
     "                                                                      ",
@@ -153,10 +153,10 @@ export const zuidoost4 = {
       { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Als olievlek kun je hem niet raken. Let op als hij stilstaat en gaat borrelen: dan schiet hij omhoog. Spring opzij, en sla dan zijn kop.' },
       { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Op het dak staat ook onze regenwatertank. Als het echt heet wordt, helpen wij je. Samen krijgen we hem eronder.' },
     ],
-    [ // 2 buurvrouw in het energiecafé (praat zelf, uitroepteken)
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Welkom in De Groene Hub! Hier komen alle energiecoöperaties van Zuidoost samen. Normaal drinken we hier koffie en regelen we zonnepanelen voor de hele buurt.' },
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Maar Fossiel & Co heeft overal olievaten neergezet. En hun monster zit op ons dak, tussen onze eigen panelen.' },
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Klim naar boven, verdieping voor verdieping. De ladders staan steeds aan de andere kant.' },
+    [ // 2 initiatiefnemer van De Groene Hub in het energiecafé (praat zelf, uitroepteken)
+      { spreker: 'Initiatiefnemer', portret: 'portret_zo_initiatiefnemer', tekst: 'Welkom in De Groene Hub! Hier komen alle energiecoöperaties van Zuidoost samen. Normaal drinken we hier koffie en regelen we zonnepanelen voor de hele buurt.' },
+      { spreker: 'Initiatiefnemer', portret: 'portret_zo_initiatiefnemer', tekst: 'Maar Fossiel & Co heeft overal olievaten neergezet. En hun monster zit op ons dak, tussen onze eigen panelen.' },
+      { spreker: 'Initiatiefnemer', portret: 'portret_zo_initiatiefnemer', tekst: 'Klim naar boven, verdieping voor verdieping. De ladders staan steeds aan de andere kant.' },
     ],
   ],
 };
