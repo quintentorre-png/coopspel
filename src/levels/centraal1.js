@@ -212,7 +212,8 @@ export const centraal1 = {
     { soort: 'gevel_cafe', x: 354, y: 32 },
     { soort: 'rokinpaviljoen', x: 366, y: 32, decor: true },
   ],
-  haakpunten: [{ x: 106, y: 14 }, { x: 115, y: 14 }, { x: 281, y: 18 }, { x: 293, y: 19 }],
+  haakpunten: [{ x: 106, y: 14, kabelTot: 10 }, { x: 115, y: 14, kabelTot: 10 }, { x: 281, y: 18, kabelTot: 12 }, { x: 293, y: 19, kabelTot: 12 }],
+  haakStijl: 'kraanhaak',
   ladders: [],
   // Q 30-11 19:19: meer uitdaging. Een sloopkogel tussen de haakpunten (wachten en dan gaan), meeuwen boven de steigers,
   // ratten op het dak van de Beurs en in de steigertunnel, een slingerende container in de bouwput van het Rokin.

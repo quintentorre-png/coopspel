@@ -65,6 +65,7 @@ export const ij = {
   vijanden: [],
   vanzelfPraten: [1],
   praters: ['nd_pont', 'nd_visser', 'nd_scooter'],
+  haakStijl: 'gondel',   // Q 1-12: geen groene bollen; cabines van de kabelbaan over het IJ
   kaart: [
     "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ",
     "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ",

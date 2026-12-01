@@ -55,6 +55,7 @@ export const centraal2 = {
     { soort: 'bank', x: 236, y: 11 },
   ],
   haakpunten: [{ x: 4, y: 5 }, { x: 10, y: 5 }, { x: 17, y: 5 }, { x: 23, y: 5 }, { x: 29, y: 5 }, { x: 34, y: 5 }, { x: 40, y: 5 }, { x: 47, y: 5 }, { x: 53, y: 5 }, { x: 59, y: 5 }, { x: 64, y: 5 }, { x: 70, y: 5 }, { x: 77, y: 5 }, { x: 83, y: 5 }, { x: 89, y: 5 }, { x: 94, y: 5 }, { x: 100, y: 5 }, { x: 107, y: 5 }, { x: 113, y: 5 }, { x: 119, y: 5 }, { x: 124, y: 5 }, { x: 130, y: 5 }, { x: 137, y: 5 }, { x: 143, y: 5 }, { x: 149, y: 5 }, { x: 154, y: 5 }, { x: 160, y: 5 }, { x: 167, y: 5 }, { x: 173, y: 5 }, { x: 179, y: 5 }, { x: 184, y: 5 }, { x: 190, y: 5 }, { x: 197, y: 5 }, { x: 203, y: 5 }, { x: 209, y: 5 }, { x: 214, y: 5 }, { x: 220, y: 5 }, { x: 227, y: 5 }, { x: 233, y: 5 }, { x: 239, y: 5 }],
+  haakStijl: 'lus',   // Q 1-12: handgrepen aan de stang in de metro
   ladders: [],
   vijanden: [
     { naam: 'Systeemverdediger', x: 12, vloer: 11 },
