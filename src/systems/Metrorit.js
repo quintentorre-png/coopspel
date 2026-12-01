@@ -55,9 +55,7 @@ export const metroVertrek = (o = {}) => (scene) => {
         scene.time.delayedCall(1300, () => {
           scene.cameras.main.fadeOut(500, 0, 0, 0);
           scene.cameras.main.once('camerafadeoutcomplete', () => {
-            // Via de kaart (Q 1-12): de jacht in Centrum is hier af, terug naar de kaart; daar ga je door naar Zuid.
-            // Los gespeeld (?level=centraal1) rijd je meteen door naar deel 2.
-            if (scene.vanKaart) { scene.doorDeur = false; scene.levelKlaar(scene.levelData.klaarTekst || 'Gehaald!'); return; }
+            // Q 1-12: altijd eerst het gevecht in de rijdende metro (deel 2). Pas daarna is Centrum af (zie metroRit).
             scene.metUitslag(() => { gaNaar(scene.game, scene.linkNaar(scene.levelData.volgende)); });
           });
         });
@@ -194,7 +192,12 @@ export const metroRit = (o = {}) => (scene, level) => {
           scene.tweens.add({ targets: held, x: held.x + 40, y: held.y - 10, alpha: 0, duration: 400 });
           scene.time.delayedCall(450, () => {
             cam.fadeOut(400, 255, 255, 255);
-            cam.once('camerafadeoutcomplete', () => scene.metUitslag(() => { gaNaar(scene.game, scene.linkNaar(scene.levelData.volgende)); }));
+            cam.once('camerafadeoutcomplete', () => {
+              // Via de kaart vanuit Centrum (Q 1-12): na het metrogevecht is Centrum af, terug naar de kaart.
+              // Op de kaart begint Zuid daarna bij het uitstappen (centraal3).
+              if (scene.vanKaart === 'ij') { cam.fadeIn(500, 255, 255, 255); scene.doorDeur = false; scene.levelKlaar(scene.levelData.klaarTekst || 'Gehaald!'); return; }
+              scene.metUitslag(() => { gaNaar(scene.game, scene.linkNaar(scene.levelData.volgende)); });
+            });
           });
         });
       }

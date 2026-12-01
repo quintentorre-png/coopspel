@@ -8,6 +8,7 @@
 //   snelheid   pixels per seconde (lopen is 150, dus even stilstaan mag, treuzelen niet)
 //   maxAchter  verder dan dit blijft de roedel nooit achter (pixels), zodat de druk blijft
 //   wacht      zo lang (ms) blijft de roedel staan na een treffer of een checkpoint
+//   naKarton   true: de jacht begint zodra het kartonnen bord van Status Quo omvalt (Centraal, Q 1-12)
 //   drempels   [[stopX, totX], ...]: geldwolven kunnen niet klimmen. De roedel komt niet voorbij stopX
 //              zolang jij nog niet voorbij totX bent (bijv. onderaan een klimschacht). In tegels.
 import { TEGEL, HOOGTE } from '../config.js';
@@ -44,6 +45,7 @@ class Wolvenjacht {
     // Donkere gloed achter de roedel: daar wil je niet zijn.
     this.schaduw = scene.add.rectangle(0, 0, 400, HOOGTE * 3, 0x1a1423, 0.55).setOrigin(1, 0.5).setDepth(23).setVisible(false);
     if (o.direct) this.start();
+    if (o.naKarton) scene.events.once('kartonOm', () => this.start());
   }
 
   start(x) {
