@@ -99,6 +99,7 @@ DRUMS.stil = DRUMS.geen;
 export function maakNummer(lied) {
   TR = lied.transponeer || 0;
   const M = lied.maat || 16;
+  const LO = (lied.leadOctaaf || 0) * 12;   // melodie een octaaf lager of hoger (Q 1-12: niets schels)
   const stapTijd = 60 / lied.tempo / 4;
   const stappen = [];
   const deelBijStap = {};
@@ -117,7 +118,7 @@ export function maakNummer(lied) {
     const tw = { ...mix.tweede, ...(deel.tweedeMix || {}) };
     const lk = deel.klank || klank.lead, tk = deel.tweedeKlank || klank.tweede;
     const noot = (kanaal, k, n, duur, o, kl, extra = {}) => zet(begin + k, {
-      kanaal, freq: freq(midi(n)), duur, volume: o.volume * (extra.keer || 1), filter: o.filter, klank: kl, vibrato: duur >= 6 });
+      kanaal, freq: freq(midi(n) + (kanaal === 'lead' ? LO : 0)), duur, volume: o.volume * (extra.keer || 1), filter: o.filter, klank: kl, vibrato: duur >= 6 });
     const toon = (kanaal, k, m, duur, o, kl, keer = 1) => zet(begin + k, { kanaal, freq: freq(m), duur, volume: o.volume * keer, filter: o.filter, klank: kl });
 
     // Melodie

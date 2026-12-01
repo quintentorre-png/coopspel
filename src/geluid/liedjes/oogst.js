@@ -3,9 +3,10 @@
 export const oogst = {
   naam: "Noord 4: Tuindorp Oostzaan en NoordOogst",
   tempo: 136,
+  leadOctaaf: -1,   // Q 1-12: melodie een octaaf lager, zodat hij niet schel wordt
   swing: 0.15,
   klank: {'lead': 'tokkel', 'tweede': 'zacht', 'bas': 'pluk'},
-  mix: {'lead': {'volume': 0.2, 'filter': 3500}},
+  mix: {'lead': {'volume': 0.2, 'filter': 2000}},
   delen: {
     intro: {
       akkoorden: ['C', 'G'],

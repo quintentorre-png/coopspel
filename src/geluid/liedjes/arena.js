@@ -3,8 +3,9 @@
 export const arena = {
   naam: "Zuidoost 1: Bijlmer ArenA",
   tempo: 150,
+  leadOctaaf: -1,   // Q 1-12: melodie een octaaf lager, zodat hij niet schel wordt
   klank: {'lead': 'koper', 'tweede': 'tokkel', 'bas': 'pluk'},
-  mix: {'lead': {'volume': 0.14, 'filter': null}, 'tweede': {'volume': 0.05, 'filter': 2400}},
+  mix: {'snare': 0.08, 'klap': 0.07, 'hihat': 0.025, 'lead': {'volume': 0.14, 'filter': 1500}, 'tweede': {'volume': 0.05, 'filter': 1800}},
   delen: {
     intro: {
       akkoorden: ['F', 'C'],

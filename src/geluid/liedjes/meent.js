@@ -3,9 +3,10 @@
 export const meent = {
   naam: "Oost 5: De Nieuwe Meent",
   tempo: 84,
+  leadOctaaf: -1,   // Q 1-12: melodie een octaaf lager, zodat hij niet schel wordt
   swing: 0.2,
   klank: {'lead': 'bel', 'tweede': 'zacht', 'bas': 'pluk'},
-  mix: {'lead': {'volume': 0.2, 'filter': 4000}, 'tweede': {'volume': 0.07, 'filter': 1600}},
+  mix: {'lead': {'volume': 0.2, 'filter': 2000}, 'tweede': {'volume': 0.07, 'filter': 1600}},
   delen: {
     intro: {
       akkoorden: ['Eb', 'Bb'],

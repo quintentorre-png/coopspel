@@ -36,7 +36,7 @@ export class ChipSpeler {
     this.ctx = ctx;
     // Lichte filter en compressor: minder scherp, alles even hard.
     this.uit = ctx.createGain();
-    const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 5200;
+    const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 4200;   // was 5200; Q 1-12: niets mag schel klinken
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
     this.uit.connect(filter).connect(comp).connect(uitgang);
     this.golven = { 0.125: blokgolf(ctx, 0.125), 0.25: blokgolf(ctx, 0.25), 0.5: blokgolf(ctx, 0.5), zacht: blokgolf(ctx, 0.5, true) };
@@ -116,7 +116,7 @@ export class ChipSpeler {
       case 'orgel':  osc(this.golven.zacht); osc('triangle', 2, 0.35); aanzet = 0.012; houd = 0.9; los = 0.07; break;
       case 'koper': {                                                                            // gefilterd: stoer, niet snerpend
         const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 2;
-        f.frequency.setValueAtTime(600, t); f.frequency.linearRampToValueAtTime(2200, t + 0.05); f.frequency.setTargetAtTime(1300, t + 0.06, 0.15);
+        f.frequency.setValueAtTime(500, t); f.frequency.linearRampToValueAtTime(1700, t + 0.05); f.frequency.setTargetAtTime(1000, t + 0.06, 0.15);   // Q 1-12: zachter (was 2200 en 1300)
         g.disconnect(); g.connect(f).connect(doel);
         osc(this.golven[0.25]); aanzet = 0.015; houd = 0.75; los = 0.05; break;
       }

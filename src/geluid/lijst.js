@@ -29,6 +29,7 @@ import { eindbaas } from './liedjes/eindbaas.js';
 import { einde } from './liedjes/einde.js';
 import { statusquo } from './liedjes/statusquo.js';
 import { rupare } from './liedjes/rupare.js';
+import { grijperjacht } from './liedjes/grijperjacht.js';
 
 const MAP = 'assets/geluid/';
 
@@ -49,11 +50,11 @@ export const MUZIEK = {
   zuidoost3:  { chip: gaasperplas, volume: 0.75 },
   zuidoost4:  { chip: groenehub, volume: 0.5 },
   noord1:     { chip: pont, volume: 0.7 },
-  noord2:     { chip: noorderpark, volume: 1.2 },
+  noord2:     { chip: noorderpark, volume: 1.1 },
   noord3:     { chip: ndsm, volume: 0.62 },
   noord4:     { chip: oogst, volume: 1.1 },
   noord5:     { chip: groeneveld, volume: 0.75 },
-  ij:         { chip: { ...pont, naam: 'Over het IJ (de pont, maar sneller)', tempo: 128, transponeer: 2 }, volume: 0.7 },
+  ij:         { chip: { ...pont, naam: 'Over het IJ (de pont, maar sneller)', tempo: 128, transponeer: 2, leadOctaaf: -1 }, volume: 0.7 },
   centraal1:  { chip: { ...centraal, naam: 'Centraal 1: de val' }, volume: 0.7 },
   jacht:      { chip: jacht, volume: 0.65 },
   centraal2:  { chip: metro, volume: 0.53 },
@@ -65,6 +66,7 @@ export const MUZIEK = {
   eindbaas:   { chip: eindbaas, volume: 0.65 },
   einde:      { chip: einde, volume: 0.7 },
   statusquo:  { chip: statusquo, volume: 0.54 },   // als hij verschijnt (cutscene)
+  noord4_jacht: { chip: grijperjacht, volume: 0.57 },   // Noord 4: zolang de Grondgrijper achter je aan zit
   rupare:     { chip: rupare, volume: 1.1 },      // binnen in RuParé (Nieuw-West)
 };
 

@@ -5,7 +5,7 @@ export const dappermarkt = {
   tempo: 168,
   maat: 12,
   klank: {'lead': 'orgel', 'tweede': 'orgel'},
-  mix: {'lead': {'volume': 0.12, 'filter': 2800}},
+  mix: {'lead': {'volume': 0.12, 'filter': 2000}},
   delen: {
     intro: {
       akkoorden: ['D', 'A'],

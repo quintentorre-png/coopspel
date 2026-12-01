@@ -3,6 +3,7 @@
 export const gaasperplas = {
   naam: "Zuidoost 3: Gaasperplas",
   tempo: 100,
+  leadOctaaf: -1,   // Q 1-12: melodie een octaaf lager, zodat hij niet schel wordt
   klank: {'lead': 'fluit', 'tweede': 'bel'},
   mix: {'lead': {'volume': 0.18, 'filter': 3200}, 'tweede': {'volume': 0.06, 'filter': 3000}},
   delen: {
