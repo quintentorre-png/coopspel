@@ -91,6 +91,7 @@ const DRUMS = {
   // Swingjazz: ride-bekken op de tellen en net ervoor, zachte snare op 2 en 4.
   jazz: () => [[0, 'kick', 0.6], [8, 'kick', 0.5], [4, 'snare', 0.5], [12, 'snare', 0.5],
     [0, 'hihat', 1], [4, 'hihat', 1], [6, 'hihat', 0.7], [8, 'hihat', 1], [12, 'hihat', 1], [14, 'hihat', 0.7]],
+  klok: () => [[0, 'kick', 0.7], [4, 'hihat', 1], [8, 'hihat', 0.5], [12, 'hihat', 1]],   // tik ... tak: een kantoorklok (Status Quo)
   geen: () => [],
 };
 DRUMS.stil = DRUMS.geen;
