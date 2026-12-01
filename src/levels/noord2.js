@@ -3,10 +3,9 @@
 //   0-24     Metrostation Noorderpark: de trap op, het perron met de metro, het ovale dak als een vliegende schotel.
 //   25-32    Het Noorderparkkanaal: over de futen.
 //   33-72    Het Noorderpark: bomen, het Noorderparkbad (over de daken), deelscooters.
-//   73-147   De Van der Pekbuurt: rode baksteen, steile oranje daken. In de Van der Pekstraat rollen winkelwagentjes:
-//            spring erin, ze knallen tegen het Amsterdammertje en lanceren je naar de daken.
+//   73-147   De Van der Pekbuurt: rode baksteen, steile oranje daken. De winkels van de Van der Pekstraat: via luifels het dak op.
 //   148-181  Het Mosveld: de markt, kramen met groente, fruit en kruiden. Een muur van groentekratten: over de kraam erover.
-//   182-235  Het Mosplein: de bakstenen toren, een reuzenfles frisdrank met prikbubbels (op en neer stuiteren). Rechts eruit.
+//   182-235  Het Mosplein: de bakstenen toren, balkons en luifels. Rechts eruit.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
 import { NOORD1_DINGEN } from './noord1_dingen.js';
@@ -56,25 +55,14 @@ export const noord2 = {
     { naam: 'Fuut', x: 29, vloer: 34, plekken: [2, -1], fase: 1.1 },
     // Deelscooters in het park.
     { naam: 'Deelscooter', x: 45, vloer: 34 }, { naam: 'Deelscooter', x: 64, vloer: 34 },
-    // Winkelwagentjes in de Van der Pekstraat. afstand = waar het Amsterdammertje staat (tegels).
-    { naam: 'Winkelwagentje', x: 94, vloer: 34, afstand: 11 },
-    { naam: 'Winkelwagentje', x: 132, vloer: 34, afstand: 9 },
     { naam: 'Deelscooter', x: 158, vloer: 34 },
-    // De reuzenfles op het Mosplein en zes prikbubbels die om en om opstijgen (een trap van bubbels langs de toren).
-    { naam: 'Prikfles', x: 196, vloer: 34 },
-    { naam: 'Prikbubbel', x: 199, vloer: 34, hoogte: 116, lift: 230, fase: 0 },
-    { naam: 'Prikbubbel', x: 199, vloer: 34, hoogte: 116, lift: 230, fase: 0.166 },
-    { naam: 'Prikbubbel', x: 199, vloer: 34, hoogte: 116, lift: 230, fase: 0.333 },
-    { naam: 'Prikbubbel', x: 199, vloer: 34, hoogte: 116, lift: 230, fase: 0.5 },
-    { naam: 'Prikbubbel', x: 199, vloer: 34, hoogte: 116, lift: 230, fase: 0.666 },
-    { naam: 'Prikbubbel', x: 199, vloer: 34, hoogte: 116, lift: 230, fase: 0.833 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 4, vloer: 34 }, { naam: 'Noorderling', x: 40, vloer: 34 }, { naam: 'Noorderling', x: 70, vloer: 34 },
     { naam: 'Noorderling', x: 84, vloer: 34 }, { naam: 'Noorderling', x: 115, vloer: 34 }, { naam: 'Noorderling', x: 153, vloer: 34 },
     { naam: 'Noorderling', x: 172, vloer: 34 }, { naam: 'Noorderling', x: 176, vloer: 34 }, { naam: 'Noorderling', x: 218, vloer: 34 },
   ],
   vanzelfPraten: [],
-  uitroep: [3, 5],
+  uitroep: [],
   praters: ['nd_metro', 'nd_bad', 'nd_pek', 'nd_markt', 'nd_mos'],
   knuffelZinnen: {
     Noorderling: ['Hoi buur!', 'Kom je ook naar de markt?', 'Lekker weertje!', 'Wat een held!', 'Doei!'],
@@ -92,23 +80,23 @@ export const noord2 = {
     "                                                                                                                                                                                                                                            ",
     "                                                                                                                                                                                                                                            ",
     "                                                                                                                                                                                                                                            ",
-    "                                                                                                                                                                                                       o                                    ",
-    "                                                                                                                                                                                                           ooo                              ",
-    "                                                                                                                                                                                                                                            ",
-    "                                                                                                                                                                                                                                            ",
-    "                                                                                                                                                                                                       o                                    ",
     "                                                                                                                                                                                                                                            ",
     "                                                                                                                                                                                                                                            ",
     "                                                                                                                                                                                                                                            ",
-    "                                                                                                                                                                                                       o                                    ",
+    "                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                            ",
     "                                                                                                                                                                                                                                            ",
     "                                                                                             o  o  o  o  o  o  o                                                                                                                            ",
     "                                                                                                                                             o    o                                                                                         ",
-    "      o   o   o   o                                                                                                                                                                                    o                                    ",
+    "      o   o   o   o                                                                                                                                                                                                                         ",
     "                                                                                                                                                                       o   o                                                                ",
     "                                                                              o       o                               o       o    o                       o   o   o    ##     o                                                            ",
     "                                              o  o  o  o  o                                                                                                             ##                                                                  ",
-    "         o o o o o                                                                                                                                                      ##                             o                                    ",
+    "         o o o o o                                                                                                                                                      ##                                                                  ",
     "                                                                                                                                                                        ##                                                                  ",
     "                                                                                                                                                                        ##                                                                  ",
     "                           o o o                                                                                                                                        ##                                                                  ",
@@ -135,9 +123,9 @@ export const noord2 = {
       { spreker: 'Zwemjuf', portret: 'portret_nd_bad', tekst: 'Het Noorderparkbad is van iedereen hier. Kinderen uit de hele buurt leren hier zwemmen.' },
       { spreker: 'Zwemjuf', portret: 'portret_nd_bad', tekst: 'Klim maar over het dak, dan zie je de Van der Pekbuurt al liggen.' },
     ],
-    [ // 3 winkelier in de Van der Pekstraat (uitroep: winkelwagentjes)
-      { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Pas op! Die winkelwagentjes van de grote supermarkt rollen hier zomaar rond. Ze rammen je.' },
-      { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Maar spring erin! Dan scheuren ze naar het paaltje en vlieg je zo de daken op.' },
+    [ // 3 winkelier in de Van der Pekstraat
+      { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Welkom in de Van der Pekstraat! Bakker, groenteboer, fietsenmaker: allemaal uit de buurt.' },
+      { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Klim maar via de luifels naar het dak. Daarboven zie je hoe mooi de buurt is.' },
       { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Wij kleine winkels in de straat doen het samen: we delen een bakfiets en gooien geen eten weg.' },
     ],
     [ // 4 marktkoopvrouw op het Mosveld
@@ -145,9 +133,9 @@ export const noord2 = {
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Wat we niet verkopen, gaat vanavond naar de buurtmaaltijd. Niks weg!' },
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Maar die Grote Grijper koopt de boeren leeg voor de ketens. Daarna liggen onze kramen half leeg.' },
     ],
-    [ // 5 buurvrouw op het Mosplein (uitroep: prikbubbels)
-      { spreker: 'Buurvrouw', portret: 'portret_nd_mos', tekst: 'Kijk, die reuzenfles frisdrank! Hij blaast de hele dag bubbels, vol suiker.' },
-      { spreker: 'Buurvrouw', portret: 'portret_nd_mos', tekst: 'Op een bubbel kun je stuiteren. Drie keer, dan knapt hij! Zo kom je boven op de toren.' },
+    [ // 5 buurvrouw op het Mosplein
+      { spreker: 'Buurvrouw', portret: 'portret_nd_mos', tekst: 'Dit is het Mosplein. Die bakstenen toren staat hier al zestig jaar.' },
+      { spreker: 'Buurvrouw', portret: 'portret_nd_mos', tekst: 'Verderop ligt de NDSM-werf. Daar koken ze met groente die de supermarkt niet wil.' },
     ],
   ],
 };
