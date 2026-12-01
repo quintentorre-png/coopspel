@@ -107,8 +107,9 @@ export function bouwDingen(scene, level, vloerY) {
   const ladders = [];
   const hekjes = [];  // balkonhekjes die voor of achter de held komen (zie scene.hekjes)
   // Een stavlak (alleen de bovenkant botst).
-  const maakVlak = (x, y, b) => {
+  const maakVlak = (x, y, b, alleenHeld = false) => {
     const vlak = scene.add.zone(x + b / 2, y + 4, b, 8);
+    vlak.alleenHeld = alleenHeld; // bijv. de trap van RuParé: bewoners en vijanden lopen er gewoon langs
     vlakken.add(vlak);
     vlak.body.checkCollision.down = false;
     vlak.body.checkCollision.left = false;
@@ -157,7 +158,7 @@ export function bouwDingen(scene, level, vloerY) {
       for (let i = 0; i < stappen; i++) {
         const van = Math.round(x0 + (x1 - x0) * i / stappen);
         const tot = Math.round(x0 + (x1 - x0) * (i + 1) / stappen);
-        vlakkenHier.push([van, tot, Math.round(h0 + (h1 - h0) * (i + 1) / stappen)]);
+        vlakkenHier.push([van, tot, Math.round(h0 + (h1 - h0) * (i + 1) / stappen), !!soort.trapAlleenHeld]);
       }
     });
     // Vlakken nooit breder dan wat er getekend is (Q 1-12): bij de randen alleen zover als het plaatje daar niet leeg is.
@@ -169,7 +170,7 @@ export function bouwDingen(scene, level, vloerY) {
       }
       return false;
     };
-    vlakkenHier.forEach(([van0, tot0, hoog]) => {
+    vlakkenHier.forEach(([van0, tot0, hoog, alleenHeld]) => {
       let van = van0; let tot = tot0;
       if (sleutel && soort.bijsnijden !== false) {
         while (van < tot && !vol(van, hoog)) van++;
@@ -190,7 +191,7 @@ export function bouwDingen(scene, level, vloerY) {
         scene.add.rectangle(x + b - 1, y, 1, 3, 0x000000, 1).setOrigin(0).setDepth(-1);
       }
       // Alleen de bovenkant telt: van onder of opzij ga je er gewoon langs.
-      maakVlak(x, y, b);
+      maakVlak(x, y, b, alleenHeld);
     });
     // Rook die opstijgt (soort.rook = [x, hoogte] in het plaatje), bijv. boven de barbecue.
     if (soort.rook) rookPluim(scene, links + soort.rook[0], onder - soort.h + soort.rook[1]);
