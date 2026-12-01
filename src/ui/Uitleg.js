@@ -19,6 +19,7 @@ const TOETSEN = [
   ['X 1 sec vasthouden', 'bliksemschot', 'bliksem'],
   ['D vasthouden', 'rankenhaak', 'haak'],
   ['nog eens springen in de lucht', 'dubbelsprong', 'dubbelsprong'],
+  ['3x springen op de landing', 'drie-sprong: hoger, derde = salto'],
   ['tegen muur + springen', 'muursprong'],
   ['H', 'uitleg aan of uit'],
 ];
@@ -26,7 +27,7 @@ const TOETSEN = [
 // De simpelste uitleg, voor bij de start (alleen op de computer).
 const KORT = [
   ['pijltjes', 'lopen'],
-  ['spatie', 'springen'],
+  ['spatie', 'springen (3x snel = salto)'],
   ['X', 'aanval'],
   ['shift', 'dash'],
   ['omlaag bij bewoner', 'knuffel'],
@@ -47,6 +48,7 @@ const AANRAAK = [
   ['^ bij een wolkje', 'praten'],
   ['X, A of ^ bij een deur', 'naar binnen'],
   ['nog eens A in de lucht', 'dubbelsprong', 'dubbelsprong'],
+  ['3x A op de landing', 'drie-sprong (derde = salto)'],
   ['X 1 sec vasthouden', 'bliksemschot', 'bliksem'],
   ['R vasthouden', 'rankenhaak', 'haak'],
   ['?', 'uitleg aan of uit'],

@@ -31,6 +31,8 @@ export const HELD = {
   RENNEN_FACTOR: 1.691, // rennen = dash-snelheid (Q 1-12: rennen en dash even snel, x 1,1): 279 / 165
   KAN_DUBBELSPRONG: true,
   DUBBEL_KRACHT: 0.8,
+  DRIESPRONG_MS: 170,                  // zo kort na het landen moet je opnieuw springen voor de volgende van de drie
+  DRIESPRONG_KRACHT: [1, 1.12, 1.27],  // eerste, tweede en derde sprong (de derde is een salto)
   KAN_DASH: true,
   DASH_RENNEN: true, // dashknop vasthouden = rennen (RENNEN_FACTOR), ook als KAN_RENNEN uit staat
   DASH_SNELHEID: 279, // Q 1-12: rennen en dash even snel (midden van 184 en 323), x 1,1
