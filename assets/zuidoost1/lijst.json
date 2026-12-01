@@ -417,6 +417,48 @@
    "b": 64,
    "h": 64,
    "schaal": 0.75
+  },
+  "vijand_Supporter1_ko": {
+   "bestand": "vijanden/vijand_Supporter1_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Supporter2_ko": {
+   "bestand": "vijanden/vijand_Supporter2_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Supporter3_ko": {
+   "bestand": "vijanden/vijand_Supporter3_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Supporter4_ko": {
+   "bestand": "vijanden/vijand_Supporter4_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Supporter5_ko": {
+   "bestand": "vijanden/vijand_Supporter5_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Lobby_ko": {
+   "bestand": "vijanden/vijand_Lobby_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.72
+  },
+  "vijand_Datacentrale_ko": {
+   "bestand": "vijanden/vijand_Datacentrale_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
   }
  },
  "anims": {
@@ -1214,6 +1256,69 @@
   },
   "vijand_Rendementdenker_ko": {
    "strook": "vijand_Rendementdenker_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Supporter1_ko": {
+   "strook": "vijand_Supporter1_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Supporter2_ko": {
+   "strook": "vijand_Supporter2_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Supporter3_ko": {
+   "strook": "vijand_Supporter3_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Supporter4_ko": {
+   "strook": "vijand_Supporter4_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Supporter5_ko": {
+   "strook": "vijand_Supporter5_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Lobby_ko": {
+   "strook": "vijand_Lobby_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Datacentrale_ko": {
+   "strook": "vijand_Datacentrale_ko",
    "frames": [
     0,
     8

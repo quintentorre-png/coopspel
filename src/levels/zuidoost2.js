@@ -156,6 +156,8 @@ export const zuidoost2 = {
       { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Ze zitten je flink in de weg. Maar je kunt erop staan en meeliften naar boven, of erop stuiteren.' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Jij moet naar Kleiburg? [v:Fossiel & Co] heeft de brug over het water weggehaald. Je komt er alleen nog over door van prijs naar prijs te springen.' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Op de galerijen staan [v:rendementdenkers]. Die schieten met hun grafieken, en die pijl sla je niet weg. Zie je een groene pijl? Opzij!' },
+      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'En die hoppende koelkasten zijn datacentrales. Ze vreten meer stroom dan de hele flat. Laat ze eerst ontladen, dan sla je ze.' },
+      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'O, en de kraaien op de lantaarnpalen gooien met walnoten. Persoonlijk vind ik dat nog het vriendelijkste wat hier rondvliegt.' },
     ],
     [ // 3 buurman bij het buurthuis
       { spreker: 'Buurman', portret: 'portret_zo_buurman2', tekst: 'Op ons buurthuis liggen al zonnepanelen. De opbrengst gaat naar de rekening van iedereen in de K-buurt.' },

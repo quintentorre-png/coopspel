@@ -240,9 +240,10 @@ export const zuidoost1 = {
     [ // 1 de energiepionier op het perron (opdrachtgever; praat zelf, uitroepteken). Zij geeft de missie.
       { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Daar ben je! Welkom in Zuidoost. Fijn dat je wilt helpen, want we hebben een groot probleem.' },
       { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Hier wekken buren samen hun eigen stroom op: zonnepanelen op de daken, van en voor de buurt. Dat zijn onze energiecoöperaties.' },
-      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Maar Fossiel & Co neemt ze een voor een over. En in De Groene Hub, ons hart, zit nu iets groots en zwarts. Een monster van olie.' },
+      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Maar Fossiel & Co neemt ze een voor een over. En in De Groene Hub, ons hart, zit nu iets groots en zwarts. Iets wat al miljoenen jaren uitgestorven had moeten zijn.' },
       { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Ga naar De Groene Hub in Holendrecht. Langs de ArenA, door de Poort, door de flats van het Kraaiennest en langs de Gaasperplas.' },
       { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Kijk uit: de wedstrijd is net afgelopen, het is overal druk. En er stuiteren voetballen rond. Loop eronderdoor als ze hoog zijn, of sla ze weg!' },
+      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'De supporters duwen je alleen opzij, die zijn gewoon blij. Een knuffel mag. Maar de scooters stoppen voor niemand. Ontwijken!' },
     ],
     [ // 2 sjaalverkoopster op de boulevard
       { spreker: 'Sjaalverkoopster', portret: 'portret_zo_sjaal', tekst: 'Sjaals! Shirts! Alles moet weg, nu iedereen blij is!' },

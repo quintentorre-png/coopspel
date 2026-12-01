@@ -115,8 +115,10 @@ export const noord3 = {
   ],
   gesprekken: [
     [ // 1 werfbewoonster bij de pont
-      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Welkom op de NDSM-werf! Hier bouwden ze vroeger schepen. Nu werken hier kunstenaars, makers en koks.' },
-      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'De werkplaatsen in de loods hebben we zelf opgeknapt. Samen, als vereniging.' },
+      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Welkom op de NDSM-werf! Hier bouwden ze vroeger schepen. Nu werken hier kunstenaars, makers en koks.' },
+      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'De werkplaatsen in de loods hebben we zelf opgeknapt. Samen, als vereniging.' },
+      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Zie je die wankele mannetjes in pak? Eindeloze opschalers. Alles moet groter, sneller, meer. Ze struikelen over hun eigen groeicijfers.' },
+      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Eén tikje en ze liggen. Ze komen wel in groepjes, want alleen durven ze niks.' },
     ],
     [ // 2 kok bij Pllek
       { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Over de hellingbaan? Spring over de oude meerpalen. Daar lagen vroeger de schepen aan vast.' },

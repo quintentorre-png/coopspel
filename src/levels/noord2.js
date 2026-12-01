@@ -129,10 +129,12 @@ export const noord2 = {
     [ // 1 buurman bij de metro
       { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'Hoi! Welkom in het Noorderpark. Vroeger twee parken met een kanaal ertussen, nu een groot park voor heel Noord.' },
       { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'Het dak van de metro lijkt op een vliegende schotel, hè? Je kunt er zelfs op staan.' },
+      { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'Kijk wel uit voor de [v:snoepautomaten] op poten. Ze schieten blikjes tot ze oververhit zijn. Dan zijn ze even kwetsbaar, net als ik na drie blikjes.' },
+      { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'En die [v:mini-supermarkten] smijten met vers eten. Alleen als hun deuren open staan kun je ze raken. Zonde van de appels.' },
     ],
     [ // 2 zwemjuf bij het Noorderparkbad
-      { spreker: 'Zwemjuf', portret: 'portret_nd_bad', tekst: 'Het Noorderparkbad is van iedereen hier. Kinderen uit de hele buurt leren hier zwemmen.' },
-      { spreker: 'Zwemjuf', portret: 'portret_nd_bad', tekst: 'Het buitenbad is open! Klim de duiktoren op en spring van de hoge plank, dan kom je er zo overheen.' },
+      { spreker: 'Badmeester', portret: 'portret_nd_bad', tekst: 'Het Noorderparkbad is van iedereen hier. Kinderen uit de hele buurt leren hier zwemmen.' },
+      { spreker: 'Badmeester', portret: 'portret_nd_bad', tekst: 'Het buitenbad is open! Klim de duiktoren op en spring van de hoge plank, dan kom je er zo overheen.' },
     ],
     [ // 3 winkelier in de Van der Pekstraat
       { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Welkom in de Van der Pekstraat! Bakker, groenteboer, fietsenmaker: allemaal uit de buurt.' },

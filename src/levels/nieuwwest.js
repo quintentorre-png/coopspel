@@ -47,7 +47,7 @@ export const nieuwwest = {
   uitgangRechts: true, // rechts het scherm uit = level gehaald
   naMissie: [
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Ga maar door de achterdeur naar buiten.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Oefen daar even met je zwaard, en dan op naar Zuidoost. Succes!' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Oefen daar even met je zwaard, en dan op naar Oost. Succes!' },
   ],
   zwaardKlaarTekst: 'Je hebt het coöperatiezwaard! Ga door de achterdeur naar buiten.',
   tegelsoorten: [
@@ -150,13 +150,15 @@ export const nieuwwest = {
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Wij hebben een opdracht voor je, van Community Wealth Building in RuParé.' },
       { spreker: 'Jij', tekst: 'RuParé? Waar is dat?' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Gewoon rechtdoor, door de wijk. Ga daarheen en kijk wat er speelt.' },
-      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Pas op voor die types in pak. En voor de meeuwen: bukken als ze duiken!' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Pas op voor die types in pak. Die duwen iedereen opzij, behalve hun eigen aandeelhouders.' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'En de meeuwen: bukken als ze duiken! Ze willen je broodje, en ze vragen het niet netjes.' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Ratten? Spring er gewoon op. En fatbikes kun je niet verslaan. Niemand kan dat. Gewoon ontwijken.' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Succes!' },
     ],
     // Markt op het Osdorpplein: eten uit de hele wereld.
     [
       { spreker: 'Marktkoopvrouw', portret: 'portret_prater_2', tekst: 'Hé jij! Proef eens: msemen, vers van de plaat.' },
-      { spreker: 'Jij', tekst: 'Mmm! Wat lekker.' },
+      { spreker: 'Jij', tekst: 'Mmm! Wat lekker. Mag ik er nog een?' },
       { spreker: 'Marktkoopvrouw', portret: 'portret_prater_2', tekst: 'Turks brood, roti, baklava, kibbeling. Op dit plein eet je de hele wereld rond.' },
     ],
     // Wooncoöperatie Eureka! (Slotermeer, Research ronde 8): 100 woningen, CO2-neutraal, betaald met obligettes van buurtgenoten.
@@ -170,7 +172,7 @@ export const nieuwwest = {
     // Picknick aan de Sloterplas.
     [
       { spreker: 'Buurman', portret: 'portret_prater_4', tekst: 'Zondag barbecueën we hier met de hele flat. Kom je ook?' },
-      { spreker: 'Buurman', portret: 'portret_prater_4', tekst: 'Iedereen neemt iets mee. Zo eet niemand alleen.' },
+      { spreker: 'Buurman', portret: 'portret_prater_4', tekst: 'Iedereen neemt iets mee. Zo eet niemand alleen. En ik doe de saus, want mijn saus is legendarisch.' },
     ],
   ],
   // Wat iemand zegt na een knuffel (teksten van het Verhaal-spoor).
@@ -219,7 +221,7 @@ export const nieuwwest = {
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Mensen die het zelf regelen. Samen eigenaar, samen beslissen.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Samen goedkoper eten inkopen. Zelf stroom opwekken. Samen een huis bouwen.' },
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'En wat het oplevert, blijft gewoon in de wijk. Zoals hier.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'In Zuidoost kopen ze nu de energiecoöps op. Daar moet jij heen.' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'In Oost kopen beleggers de huizen op en moeten buren weg. Daar moet jij heen.' },
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daarom geven we je dit. Van ons samen.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Het coöperatiezwaard. Het is van iedereen die meedoet.' },
     { spreker: 'Jij', tekst: 'Komt goed. Samen.' },
