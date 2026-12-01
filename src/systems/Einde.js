@@ -50,10 +50,10 @@ export const einde = (o = {}) => (scene, level) => {
     }
     // Romée als laatste (Q): zij was ook de eerste die je sprak.
     if (romee) {
-      const r = new Persoon(scene, midden, vloer - 260, [], romee.figuur);
-      r.setAlpha(0);
-      scene.tweens.add({ targets: r, alpha: 1, y: vloer, duration: 700, ease: 'Bounce.out' });
-      await new Promise((k) => scene.time.delayedCall(800, k));
+      // Q 1-12: ze valt niet uit de lucht, ze komt namens Meentcoop gewoon het plein op lopen.
+      const r = new Persoon(scene, midden + 280, vloer, [], romee.figuur);
+      r.setFlipX(true);
+      await loopBinnen(r, midden + 26, 1500);
       if (scene.anims.exists(`${romee.figuur}_juichen`)) r.play(`${romee.figuur}_juichen`);
       else speel(r, romee.figuur, 'stil');
       scene.hartjes(r.x, r.y - 50, 10);
