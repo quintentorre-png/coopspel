@@ -10,6 +10,8 @@
   "tegels_markt": "tegels/tegels_markt.png",
   "vijand_Gondel": "vijanden/vijand_Gondel.png",
   "vijand_Pont": "vijanden/vijand_Pont.png",
+  "vijand_Pont_hek": "vijanden/vijand_Pont_hek.png",
+  "vijand_Gondel_hek": "vijanden/vijand_Gondel_hek.png",
   "vijand_Schommel": "vijanden/vijand_Schommel.png",
   "vijand_Pompoen": "vijanden/vijand_Pompoen.png",
   "vijand_Bonusfolder": "vijanden/vijand_Bonusfolder.png",
@@ -21,19 +23,24 @@
   "ding_bonenrank_b": "dingen/bonenrank_b.png",
   "ding_boom": "dingen/boom.png",
   "ding_boom_b": "dingen/boom_b.png",
+  "ding_ceuvel_boot_a": "dingen/ceuvel_boot_a.png",
+  "ding_ceuvel_boot_b": "dingen/ceuvel_boot_b.png",
+  "ding_ceuvel_boot_c": "dingen/ceuvel_boot_c.png",
+  "ding_ceuvel_boot_d": "dingen/ceuvel_boot_d.png",
+  "ding_ceuvel_cafe": "dingen/ceuvel_cafe.png",
   "ding_cs_steiger": "dingen/cs_steiger.png",
   "ding_dijkhuis_a": "dingen/dijkhuis_a.png",
   "ding_dijkhuis_a_b": "dingen/dijkhuis_a_b.png",
   "ding_dijkhuis_b": "dingen/dijkhuis_b.png",
   "ding_dijkhuis_b_b": "dingen/dijkhuis_b_b.png",
   "ding_eye": "dingen/eye.png",
+  "ding_flat_steiger": "dingen/flat_steiger.png",
   "ding_kademuur": "dingen/kademuur.png",
-  "ding_moestuin": "dingen/moestuin.png",
-  "ding_moestuin_b": "dingen/moestuin_b.png",
   "ding_overhoeks": "dingen/overhoeks.png",
   "ding_overhoeks_voor": "dingen/overhoeks_voor.png",
   "ding_sluisdeur": "dingen/sluisdeur.png",
   "ding_steiger_noord": "dingen/steiger_noord.png",
+  "ding_steigerdoek": "dingen/steigerdoek.png",
   "ding_talud": "dingen/talud.png",
   "ding_talud_b": "dingen/talud_b.png",
   "ding_talud_steil": "dingen/talud_steil.png",
@@ -75,7 +82,8 @@
   "portret_nd_tuin": "portretten/portret_nd_tuin.png",
   "portret_nd_visser": "portretten/portret_nd_visser.png",
   "portret_nd_fotograaf": "portretten/portret_nd_fotograaf.png",
-  "portret_nd_schrijver": "portretten/portret_nd_schrijver.png"
+  "portret_nd_schrijver": "portretten/portret_nd_schrijver.png",
+  "portret_nd_toon": "portretten/portret_nd_toon.png"
  },
  "stroken": {
   "water": {
@@ -131,6 +139,36 @@
    "h": 64,
    "schaal": 0.9
   },
+  "nd_toon": {
+   "bestand": "personen/nd_toon.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_toerist_a": {
+   "bestand": "personen/nd_toerist_a.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_toerist_b": {
+   "bestand": "personen/nd_toerist_b.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_fietser": {
+   "bestand": "personen/nd_fietser.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_vader": {
+   "bestand": "personen/nd_vader.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
   "nd_menno_zwaaien": {
    "bestand": "personen/nd_menno_zwaaien.png",
    "b": 64,
@@ -164,7 +202,7 @@
    "bestand": "vijanden/vijand_Opschaler_a.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.6
+   "schaal": 0.8
   },
   "vijand_Kiloknaller_b": {
    "bestand": "vijanden/vijand_Kiloknaller_b.png",
@@ -188,7 +226,7 @@
    "bestand": "vijanden/vijand_Opschaler_b.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.6
+   "schaal": 0.8
   },
   "vijand_Kiloknaller_c": {
    "bestand": "vijanden/vijand_Kiloknaller_c.png",
@@ -212,7 +250,7 @@
    "bestand": "vijanden/vijand_Opschaler_c.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.6
+   "schaal": 0.8
   },
   "vijand_Gifspuit": {
    "bestand": "vijanden/vijand_Gifspuit.png",
@@ -308,6 +346,51 @@
   },
   "nd_schrijver_stil": {
    "strook": "nd_schrijver",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "nd_toon_stil": {
+   "strook": "nd_toon",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "nd_toerist_a_stil": {
+   "strook": "nd_toerist_a",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "nd_toerist_b_stil": {
+   "strook": "nd_toerist_b",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "nd_fietser_stil": {
+   "strook": "nd_fietser",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "nd_vader_stil": {
+   "strook": "nd_vader",
    "frames": [
     0,
     5
@@ -747,13 +830,13 @@
    "onder": 7
   },
   "vijand_Gondel": {
-   "onder": 2
+   "onder": 0
   },
   "vijand_Schommel": {
-   "onder": 4
+   "onder": 0
   },
   "vijand_Sluisboot": {
-   "onder": 6
+   "onder": 2
   },
   "vijand_Grondgrijper": {
    "onder": 14
