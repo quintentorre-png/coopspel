@@ -10,6 +10,7 @@
 //
 // Nieuwe vijand erbij? Zet zijn plaatje in BUREN met één of meer buren (assets/buren/<buur>_zwaai.png en
 // _lopen.png, 9 frames van 64x64, frame 0 = stilstaan) en geef hem een familie voor de zinnen.
+import { bovenkant } from './Kopje.js';
 import { speel } from './Art.js';
 import { metNaam } from './Naam.js';
 import { kaal } from './Markeer.js';
@@ -254,7 +255,7 @@ function praat(v, tekst) {
   const zicht = s.cameras.main.worldView;
   if (v.x < zicht.x || v.x > zicht.right) return;
   if (v.zegt) v.zegt.destroy();
-  const t = s.add.text(v.x, v.getBounds().top - 3, kaal(metNaam(tekst)), {
+  const t = s.add.text(v.x, bovenkant(v) - 4, kaal(metNaam(tekst)), {
     fontFamily: 'monospace', fontSize: '8px', color: '#111111', backgroundColor: '#ffffff',
     padding: { x: 3, y: 2 }, wordWrap: { width: 120 }, align: 'center',
   }).setOrigin(0.5, 1).setDepth(40);
@@ -263,7 +264,7 @@ function praat(v, tekst) {
     if (!v.active || !v.visible) { t.destroy(); return; }
     const z = s.cameras.main.worldView;
     t.x = Phaser.Math.Clamp(v.x, z.x + t.width / 2 + 2, z.right - t.width / 2 - 2);
-    t.y = Math.max(z.y + t.height + 2, v.getBounds().top - 3);
+    t.y = Math.max(z.y + t.height + 2, bovenkant(v) - 4);
   };
   s.events.on('update', volg);
   t.once('destroy', () => s.events.off('update', volg));
@@ -275,7 +276,7 @@ function praat(v, tekst) {
 // Een vraagteken boven het hoofd: "waar ben ik?"
 function vraagteken(v) {
   const s = v.scene;
-  const t = s.add.text(v.x, v.getBounds().top - 2, '?', {
+  const t = s.add.text(v.x, bovenkant(v) - 3, '?', {
     fontFamily: 'monospace', fontSize: '12px', color: '#ffffff', stroke: '#000000', strokeThickness: 3,
   }).setOrigin(0.5, 1).setDepth(40);
   s.tweens.add({ targets: t, y: t.y - 5, duration: 220, yoyo: true, repeat: 1, onComplete: () => t.destroy() });

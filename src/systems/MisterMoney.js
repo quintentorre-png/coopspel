@@ -12,6 +12,7 @@
 //   systemen: [misterMoney({ links: 268, rechts: 294, x: 281, vloer: 34 })]
 //     links, rechts  hekken (in tegels); x = waar Mister Money staat; vloer = rij waar ze op staan
 import { TEGEL } from '../config.js';
+import { bovenkant } from './Kopje.js';
 import { geluid } from '../geluid/Geluid.js';
 import { toonBaasNaam } from '../ui/BaasNaam.js';
 
@@ -113,7 +114,7 @@ class MisterMoneyGevecht {
 
   // Een kort kreetje boven iemand (zoals zegIets, maar voor een los plaatje).
   roep(wie, tekst) {
-    const t = this.scene.add.text(wie.x, wie.y - 44, tekst, {
+    const t = this.scene.add.text(wie.x, bovenkant(wie) - 3, tekst, {
       fontFamily: 'monospace', fontSize: '7px', color: '#1a1a1e', backgroundColor: '#ffffff', padding: { x: 2, y: 1 },
     }).setOrigin(0.5, 1).setDepth(30);
     this.scene.tweens.add({ targets: t, y: t.y - 8, alpha: 0, delay: 700, duration: 500, onComplete: () => t.destroy() });
