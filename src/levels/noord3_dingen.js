@@ -7,8 +7,8 @@ export const NOORD3_DINGEN = {
   loods: {b: 344, h: 152, zak: 4, vlakken: [[110, 335, 87], [8, 112, 117], [110, 330, 60], [10, 108, 27], [205, 282, 35]]}, // NDSM-loods: graffitimuur, luifel, richel, dak, hoge kop
   ijhallen: {b: 344, h: 183, zak: 5, vlakken: [[15, 330, 127], [113, 232, 63], [236, 330, 63], [195, 236, 68], [110, 170, 38], [282, 330, 38]]}, // IJ-hallen: kraampjes, luifels, het dak
   faralda_b: {b: 192, h: 331, zak: 6, vlakken: [[34, 86, 90], [33, 73, 287], [1, 23, 272], [31, 86, 253], [31, 86, 205]], trappen: [[65, 287, 189, 265]], klim: [[41, 287, 90]]}, // kraan Faralda, gespiegeld: de arm wijst naar rechts
-  ndsm_steiger: {b: 192, h: 88, vlakken: [[0, 191, 79]]}, // pontsteiger NDSM: het blauwe dak
-  muur_a: {b: 96, h: 40, vlakken: [[0, 95, 40]]}, // graffitimuur: bovenop
-  muur_b: {b: 96, h: 72, vlakken: [[0, 95, 72]]}, // graffitimuur: bovenop
-  muur_c: {b: 96, h: 104, vlakken: [[0, 95, 104]]}, // graffitimuur: bovenop
+  ndsm_steiger: {b: 400, h: 230, zak: 26, vlakken: [[15, 390, 142]]}, // pontsteiger NDSM: het lange stalen dak
+  muur_a: {b: 72, h: 36, vlakken: [[2, 69, 35]]}, // graffitimuur: bovenop
+  muur_b: {b: 77, h: 73, vlakken: [[2, 74, 72]]}, // graffitimuur: bovenop
+  muur_c: {b: 93, h: 119, vlakken: [[2, 90, 113]]}, // graffitimuur: bovenop
 };

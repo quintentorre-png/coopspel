@@ -10,6 +10,7 @@
   "ding_kraam_a": "dingen/kraam_a.png",
   "ding_kraam_b": "dingen/kraam_b.png",
   "ding_kraam_c": "dingen/kraam_c.png",
+  "ding_krattenmuur": "dingen/krattenmuur.png",
   "ding_metro": "dingen/metro.png",
   "ding_metro_voor": "dingen/metro_voor.png",
   "ding_mos": "dingen/mos.png",
@@ -179,6 +180,16 @@
    "herhaal": true
   }
  },
+ "decor": [
+  {
+   "bestand": "dingen/krattenmuur.png",
+   "x": 168,
+   "y": 25.5,
+   "linksboven": true,
+   "diepte": 1,
+   "_waarom": "krattenmuur van de markt"
+  }
+ ],
  "raakvlakken": {
   "vijand_Winkelwagentje": {
    "onder": 4

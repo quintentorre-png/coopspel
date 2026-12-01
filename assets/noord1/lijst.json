@@ -13,6 +13,8 @@
   "vijand_Schommel": "vijanden/vijand_Schommel.png",
   "vijand_Sluisboot": "vijanden/vijand_Sluisboot.png",
   "ding_adam": "dingen/adam.png",
+  "ding_beschoeiing": "dingen/beschoeiing.png",
+  "ding_beschoeiing_b": "dingen/beschoeiing_b.png",
   "ding_boom": "dingen/boom.png",
   "ding_boom_b": "dingen/boom_b.png",
   "ding_cs_steiger": "dingen/cs_steiger.png",
@@ -27,6 +29,11 @@
   "ding_overhoeks": "dingen/overhoeks.png",
   "ding_overhoeks_voor": "dingen/overhoeks_voor.png",
   "ding_sluisdeur": "dingen/sluisdeur.png",
+  "ding_steiger_noord": "dingen/steiger_noord.png",
+  "ding_talud": "dingen/talud.png",
+  "ding_talud_b": "dingen/talud_b.png",
+  "ding_talud_steil": "dingen/talud_steil.png",
+  "ding_talud_steil_b": "dingen/talud_steil_b.png",
   "ding_tolhuis": "dingen/tolhuis.png",
   "ding_tolhuis_voor": "dingen/tolhuis_voor.png",
   "ding_villa_a": "dingen/villa_a.png",
@@ -740,20 +747,11 @@
  "decor": [
   {
    "bestand": "dingen/bouwhek.png",
-   "x": 138,
-   "y": 25,
+   "x": 137.5,
+   "y": 24,
    "linksboven": true,
    "diepte": 1,
-   "_waarom": "bouwhek van Overhoeks"
-  }
- ],
- "onzichtbaar": [
-  {
-   "vanX": 138,
-   "totX": 139,
-   "vanY": 25,
-   "totY": 33,
-   "_waarom": "bouwhek-plaatje staat ervoor"
+   "_waarom": "bouwtoren van Overhoeks"
   }
  ]
 }

@@ -21,7 +21,9 @@ export const noord5 = {
   randjes: true,
   eigenDingen: { ...NOORD1_DINGEN, ...NOORD2_DINGEN, ...NOORD5_DINGEN },
   kamers: [{ naam: 'buiten', vanX: 0, totX: 69 }],
-  tegelsoorten: [],
+  tegelsoorten: [
+    { soort: 'park', vanY: 34 },   // Het Groene Veld: gras en klei (Q 1-12: geen bakstenen weg door het veld)
+  ],
   dingen: [
     { soort: 'boom', x: 4 },
     { soort: 'kraam_a', x: 10 },

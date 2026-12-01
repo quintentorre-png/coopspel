@@ -14,6 +14,13 @@ export const NOORD1_DINGEN = {
   villa_b: {b: 128, h: 128, zak: 0, vlakken: [[35, 90, 28], [25, 118, 78]], hekjes: [[34, 91, 38, 28]]}, // baksteenhuis aan de dijk: balkon, dakgoot
   villa_b_b: {b: 128, h: 128, zak: 0, vlakken: [[37, 92, 28], [9, 102, 78]], hekjes: [[36, 93, 38, 28]]}, // baksteenhuis aan de dijk: balkon, dakgoot
   cs_steiger: {b: 400, h: 230, zak: 26, vlakken: [[15, 390, 142]]}, // pontsteiger achter Centraal: het lange stalen dak
+  steiger_noord: {b: 128, h: 230, zak: 26, vlakken: [[8, 120, 142]]}, // pontsteiger Buiksloterweg: het korte stalen dak
+  talud: {b: 64, h: 48, randje: false, vlakken: [], trap: [0, 0, 63, 48]}, // grasdijk met trapje, omhoog naar rechts
+  talud_b: {b: 64, h: 48, randje: false, vlakken: [], trap: [0, 48, 63, 0]}, // grasdijk met trapje, omhoog naar links
+  talud_steil: {b: 48, h: 48, randje: false, vlakken: [], trap: [0, 0, 47, 48]}, // steile grasdijk met trapje
+  talud_steil_b: {b: 48, h: 48, randje: false, vlakken: [], trap: [0, 48, 47, 0]}, // steile grasdijk met trapje
+  beschoeiing: {b: 10, h: 60, zak: 12, vlakken: []}, // houten beschoeiing langs de sloot
+  beschoeiing_b: {b: 10, h: 60, zak: 12, vlakken: []}, // houten beschoeiing langs de sloot
   moestuin: {b: 64, h: 30, vlakken: [[2, 61, 20]]}, // moestuinbak van de buurt
   moestuin_b: {b: 64, h: 30, vlakken: [[2, 61, 20]]}, // moestuinbak van de buurt
   kademuur: {b: 112, h: 22, vlakken: []}, // kademuurtje

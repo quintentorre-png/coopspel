@@ -5,6 +5,14 @@
  "plaatjes": {
   "tegels": "tegels/tegels.png",
   "ding_badhuis": "dingen/badhuis.png",
+  "ding_bijen_a": "dingen/bijen_a.png",
+  "ding_bijen_a_b": "dingen/bijen_a_b.png",
+  "ding_bijen_b": "dingen/bijen_b.png",
+  "ding_bijen_b_b": "dingen/bijen_b_b.png",
+  "ding_bonen": "dingen/bonen.png",
+  "ding_bonen_b": "dingen/bonen_b.png",
+  "ding_kas": "dingen/kas.png",
+  "ding_krattenmuur": "dingen/krattenmuur.png",
   "ding_noordoogst": "dingen/noordoogst.png",
   "ding_tuindorp_0": "dingen/tuindorp_0.png",
   "ding_tuindorp_0_b": "dingen/tuindorp_0_b.png",
@@ -212,6 +220,16 @@
    "herhaal": false
   }
  },
+ "decor": [
+  {
+   "bestand": "dingen/krattenmuur.png",
+   "x": 164,
+   "y": 25.5,
+   "linksboven": true,
+   "diepte": 1,
+   "_waarom": "oogstkratten van NoordOogst"
+  }
+ ],
  "raakvlakken": {
   "vijand_Opgeklopt": {
    "onder": 11
