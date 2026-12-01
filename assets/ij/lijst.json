@@ -1,8 +1,19 @@
 {
- "_uitleg": "Art van Over het IJ (met de rankenhaak naar Centraal). erft: noord1. Script: project-map art/centraal/stijlgids/maak.py.",
+ "_uitleg": "Art van Over het IJ (met de rankenhaak naar Centraal). erft: noord1 (EYE, A'DAM, mensen). Script: project-map art/centraal/stijlgids/maakij.py.",
  "erft": "noord1",
  "lucht": "#b8cfe6",
- "plaatjes": {},
+ "plaatjes": {
+  "ding_dukdalf_a": "dingen/dukdalf_a.png",
+  "ding_dukdalf_b": "dingen/dukdalf_b.png",
+  "ding_dukdalf_c": "dingen/dukdalf_c.png",
+  "ding_woonark": "dingen/woonark.png",
+  "ding_woonboot": "dingen/woonboot.png",
+  "ding_platbodem": "dingen/platbodem.png",
+  "ding_pont": "dingen/pont.png",
+  "ding_busdak": "dingen/busdak.png",
+  "ding_cs_ij": "dingen/cs_ij.png",
+  "ding_cs_ij_b": "dingen/cs_ij_b.png"
+ },
  "stroken": {},
  "anims": {},
  "lagen": [
@@ -13,17 +24,24 @@
   },
   {
    "bestand": "achtergrond/laag_1.png",
-   "factor": 0.1,
+   "factor": 0.08,
    "factorY": 1,
    "herhaal": false,
-   "y": 330
+   "y": 354
   },
   {
    "bestand": "achtergrond/laag_2.png",
-   "factor": 0.3,
+   "factor": 0.2,
    "factorY": 1,
    "herhaal": false,
-   "y": 344
+   "y": 354
+  },
+  {
+   "bestand": "achtergrond/laag_3.png",
+   "factor": 0.45,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 354
   }
  ]
 }
