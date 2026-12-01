@@ -103,6 +103,16 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     // Aan de rankenhaak: Rankenhaak.js stuurt (slingeren), hier gebeurt dan niks.
     if (this.aanHaak) return;
     const grond = this.opGrond;
+    // Net geland: onthoud wanneer (voor de drie-sprong). Na de derde begint de ketting opnieuw.
+    // blocked.down = echt op grond of een platform (touching.down gaat ook aan als je door munten vliegt).
+    const echtGrond = this.body.blocked.down;
+    if (echtGrond && !this.wasGrond) {
+      this.landTijd = this.scene.time.now;
+      this.kettingKlaar = (this.ketting || 0) > 0 && this.ketting < 3;
+      if (this.ketting >= 3) this.ketting = 0;
+      this.derdeSprong = false;
+    }
+    this.wasGrond = echtGrond;
     this.coyote = grond ? HELD.COYOTE_MS : Math.max(0, this.coyote - ms);
     this.dashVast = b.vast('dash');
     this.omhoogVast = b.vast('omhoog');
@@ -317,10 +327,24 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     // Springen: gewone sprong, muursprong of dubbelsprong.
     if (this.buffer > 0) {
       if (this.coyote > 0) {
-        this.setVelocityY(-HELD.SPRONG);
+        // Drie-sprong (Q 1-12, zoals in Mario): spring je meteen na het landen opnieuw (en loop je), dan gaat elke
+        // sprong hoger. De derde is een salto. Tussen het landen en de volgende sprong mag maar heel kort zitten.
+        const nu = this.scene.time.now;
+        const snel = Math.abs(this.body.velocity.x) > HELD.LOOP * 0.5;
+        if (this.kettingKlaar && nu - (this.landTijd || 0) < HELD.DRIESPRONG_MS && snel && this.ketting < 3) this.ketting += 1;
+        else this.ketting = 1;
+        this.kettingKlaar = false;
+        const kracht = HELD.DRIESPRONG_KRACHT[this.ketting - 1];
+        this.setVelocityY(-HELD.SPRONG * kracht);
         this.coyote = 0;
         this.buffer = 0;
-        geluid.effect('springen');
+        if (this.ketting === 3) {
+          this.saltoTijd = HELD.SALTO_MS * 1.4;
+          this.derdeSprong = true;          // de derde sprong gaat altijd helemaal door (ook als je loslaat)
+          geluid.effect('dubbelsprong', { toon: 1.15 });
+          this.dubbelWolkje();
+          if (!this.scene.anims.exists('held_dubbelsprong') && this.scene.anims.exists('held_springen')) this.play('held_springen');
+        } else geluid.effect('springen', { toon: this.ketting === 2 ? 1.1 : 1 });
         const vx = Math.abs(this.body.velocity.x);
         const meeTe = Math.max(vx, this.naDash > 0 ? HELD.DASH_SNELHEID * 0.85 : 0);
         this.luchtVaart = meeTe > HELD.LOOP * 1.05 ? meeTe : 0;
@@ -334,10 +358,11 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.muurSlot = 160;
         this.muurTijd = 0;
         this.buffer = 0;
-      } else if (this.luchtSprongen > 0 && this.vaardig.dubbelsprong) {
+      } else if (this.luchtSprongen > 0 && this.vaardig.dubbelsprong && !this.bijnaGeland()) {
         // Altijd een echte nieuwe sprong omhoog, ook als je nog aan het stijgen was.
         this.setVelocityY(Math.min(this.body.velocity.y, -HELD.SPRONG * HELD.DUBBEL_KRACHT));
         this.dubbelBezig = true;
+        this.ketting = 0;
         geluid.effect('dubbelsprong');
         this.luchtSprongen -= 1;
         this.buffer = 0;
@@ -350,7 +375,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     // Knop los = korter springen. Niet bij de dubbelsprong: die gaat altijd helemaal door,
     // anders voelt een snelle tik als "er gebeurt niks".
     if (grond) this.dubbelBezig = false;
-    if (b.los('spring') && this.body.velocity.y < 0 && !this.dubbelBezig) {
+    if (b.los('spring') && this.body.velocity.y < 0 && !this.dubbelBezig && !this.derdeSprong) {
       this.setVelocityY(this.body.velocity.y * HELD.SPRONG_AFKAP);
     }
 
@@ -420,6 +445,20 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (Math.abs(this.body.velocity.x) > 10) return this.rent ? 'rennen' : 'lopen';
     if (this.omhoogVast) return 'omhoogkijken';
     return 'stil';
+  }
+
+  // Vallend en vlak boven de grond? Dan is een druk op springen bedoeld voor de volgende sprong op de grond
+  // (de drie-sprong), niet voor de dubbelsprong in de lucht.
+  bijnaGeland() {
+    if (this.body.velocity.y <= 0) return false;
+    const s = this.scene; const x = this.body.center.x; const y = this.body.bottom;
+    const laag = s.lvl && s.lvl.laag;
+    for (let d = 2; d <= 14; d += 4) {
+      const t = laag && laag.getTileAtWorldXY(x, y + d);
+      if (t && t.collides) return true;
+    }
+    const vlakken = s.physics.overlapRect(x - 6, y, 12, 14, false, true);
+    return vlakken.some((v) => v.gameObject && v.gameObject.type === 'Zone');
   }
 
   naloop() {
