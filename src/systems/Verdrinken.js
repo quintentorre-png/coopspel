@@ -143,7 +143,10 @@ export function startVerdrinken(scene, naAfloop) {
     const cam = scene.cameras.main;
     cam.fadeOut(160, 0, 0, 0);
     cam.once('camerafadeoutcomplete', () => {
-      const plek = scene.veiligePlek || veiligBij(scene, scene.checkpoint);
+      // Voorbij een checkpoint gekomen zonder daarna nog op vaste tegels te staan (over het IJ, van boot naar boot)?
+      // Dan terug bij dat checkpoint in plaats van helemaal terug naar de kade (Q 1-12).
+      const cp = scene.checkpoint; const vp = scene.veiligePlek;
+      const plek = vp && !(cp && cp.x > vp.x + 32) ? vp : (vp ? { x: cp.x, y: cp.y } : veiligBij(scene, cp));
       held.body.enable = true;
       held.setPosition(plek.x, plek.y);
       held.setVelocity(0, 0);
