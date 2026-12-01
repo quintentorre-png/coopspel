@@ -68,6 +68,18 @@
    "h": 64,
    "schaal": 0.8
   },
+  "vijand_Wurgcontract_aanval": {
+   "bestand": "vijanden/vijand_Wurgcontract_aanval.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Wurgcontract_geraakt": {
+   "bestand": "vijanden/vijand_Wurgcontract_geraakt.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
   "vijand_Wurgcontract_ko": {
    "bestand": "vijanden/vijand_Wurgcontract_ko.png",
    "b": 64,
@@ -210,6 +222,24 @@
    ],
    "fps": 10,
    "herhaal": true
+  },
+  "vijand_Wurgcontract_aanval": {
+   "strook": "vijand_Wurgcontract_aanval",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Wurgcontract_geraakt": {
+   "strook": "vijand_Wurgcontract_geraakt",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 30,
+   "herhaal": false
   },
   "vijand_Wurgcontract_ko": {
    "strook": "vijand_Wurgcontract_ko",
@@ -367,7 +397,7 @@
    "onder": 1
   },
   "vijand_Wurgcontract": {
-   "onder": 20
+   "onder": 16
   },
   "vijand_Jaknikker": {
    "onder": 1
