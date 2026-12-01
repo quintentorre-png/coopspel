@@ -141,11 +141,11 @@ class Ceremonie {
     }
   }
 
-  levend() { return [...this.mijn].filter((v) => v.active && !v.ko).length; }
+  levend() { return [...this.mijn].filter((v) => v.active && !v.ko && !v.soort.vriendelijk).length; }
 
   // Een willekeurige vijand van deze golf. Hooguit twee vliegers tegelijk: die zijn lastiger te pakken.
   kies() {
-    const vliegers = [...this.mijn].filter((v) => v.active && !v.ko && VLIEGERS.includes(v.naam)).length;
+    const vliegers = [...this.mijn].filter((v) => v.active && !v.ko && !v.soort.vriendelijk && VLIEGERS.includes(v.naam)).length;
     let lijst = this.w.soorten.flatMap(([n, k]) => Array(k).fill(n));
     if (vliegers >= 2) lijst = lijst.filter((n) => !VLIEGERS.includes(n));
     return Phaser.Utils.Array.GetRandom(lijst);
