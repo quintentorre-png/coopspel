@@ -129,7 +129,10 @@ export function bouwDingen(scene, level, vloerY) {
       // Hekjes van balkons (soort.hekjes = [x0, x1, hoogte boven, hoogte onder]): alleen het hek van het balkon
       // waar je op staat (of boven bent) komt vóór je; hekjes van balkons boven je blijven achter je (Q).
       if (scene.textures.exists(`${sleutel}_voor`)) {
-        if (soort.hekjes) {
+        if (soort.hekjes && d.decor) {
+          // Decor (geen balkons om op te staan): de hekjes horen gewoon bij de gevel, altijd achter iedereen.
+          scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(-1.5);
+        } else if (soort.hekjes) {
           const h = scene.textures.get(`${sleutel}_voor`).getSourceImage().height;
           soort.hekjes.forEach(([x0, x1, boven, onderkant]) => {
             const beeld = scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(-1.5)
