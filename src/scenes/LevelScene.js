@@ -40,6 +40,17 @@ export class LevelScene extends Phaser.Scene {
     this.besturing = new Besturing(this);
     const level = LEVELS[this.levelNaam];
     this.levelData = level;
+    // Na de eerste vijand die je met het zwaard verslaat zegt de held iets (Q 1-12): niemand is dood, ze moeten even bijkomen.
+    const koZin = level.eersteKoZin;
+    if (koZin) {
+      const opKO = (v) => {
+        if (!this.held || !this.held.zwaard || (koZin.soort && v.naam !== koZin.soort)) return;
+        this.events.off('vijandKO', opKO);
+        this.time.delayedCall(900, () => this.held && this.zegIets(this.held, koZin.tekst));
+      };
+      this.events.on('vijandKO', opKO);
+      this.events.once('shutdown', () => this.events.off('vijandKO', opKO));
+    }
     this.toonNamen = !!level.toonNamen;
     // Wat de held in dit level kan (bijv. nog geen zwaard). Wie het zwaard al kreeg, houdt het.
     this.vaardigheden = { ...(level.vaardigheden || {}) };
