@@ -110,6 +110,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.slagTijd = Math.max(0, this.slagTijd - ms);
     this.slagPauze = Math.max(0, this.slagPauze - ms);
     this.naDash = Math.max(0, this.naDash - ms);
+    this.schildWacht = Math.max(0, (this.schildWacht || 0) - ms);
     this.comboTijd = Math.max(0, (this.comboTijd || 0) - ms);
     this.onkwetsbaar = Math.max(0, this.onkwetsbaar - ms);
     this.terugslag = Math.max(0, this.terugslag - ms);
@@ -242,9 +243,11 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.knuffelt) richting = 0;
 
     // Dash: kort en snel vooruit, zonder zwaartekracht.
-    if (HELD.KAN_DASH && b.net('dash') && this.dashKlaar && this.dashTijd <= 0) {
+    // Met de schildstoot (na Oost) moet je 2 seconden wachten voor de volgende (Q 1-12).
+    if (HELD.KAN_DASH && b.net('dash') && this.dashKlaar && this.dashTijd <= 0 && !(this.vaardig.schildstoot && this.schildWacht > 0)) {
       this.dashTijd = HELD.DASH_MS;
       this.dashKlaar = false;
+      if (this.vaardig.schildstoot) this.schildWacht = HELD.SCHILD_WACHT_MS;
       geluid.effect('dash');
       if (richting !== 0) this.kijkt = richting;
     }
