@@ -8,6 +8,7 @@ import {
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, horde, jaKnikken } from './gedrag/nacht.js';
 import { graaien } from './gedrag/zuid.js';
+import { twijfel, grijzeKopie } from './gedrag/ceremonie.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
 import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, pompoen, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
@@ -346,6 +347,12 @@ const LIJST = [
     gedrag: [achtervolgen({ snelheid: 15, bereik: 200 }), schild({ schildLevens: 2 })] },
   { naam: 'Koerspijl', level: 'Centraal', b: 23, h: 8, kleur: 0xffffff, levens: 1,
     zwaartekracht: false, botst: false, hoogte: 50, gedrag: [zigzag()] },
+
+  // De ceremonie in Ruigoord (Q 1-12): de void lekt de kerk in.
+  { naam: 'Twijfel', level: 'Ruigoord', b: 16, h: 14, kleur: 0x8e8e8e, vorm: 'rond', levens: 1, knuffel: 'ko', schade: 0,
+    zwaartekracht: false, botst: false, hoogte: 60, gedrag: [twijfel()] },
+  { naam: 'GrijzeKopie', level: 'Ruigoord', b: 14, h: 34, kleur: 0x6a6a6a, levens: 1, knuffel: false, schade: 1,
+    zwaartekracht: false, botst: false, pogoBaar: false, gedrag: [grijzeKopie()] },
 ];
 
 export const SOORTEN = Object.fromEntries(LIJST.map((s) => [s.naam, s]));

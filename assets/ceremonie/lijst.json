@@ -1,0 +1,930 @@
+{
+ "_uitleg": "De kerk van Ruigoord: de ceremonie. Gemaakt met project-map art/westpoort/stijlgids/maak_ceremonie.py.",
+ "erft": "ruigoord",
+ "lucht": "#2a2233",
+ "plaatjes": {},
+ "stroken": {
+  "vijand_Rat": {
+   "bestand": "../nieuwwest/vijanden/vijand_Rat.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.54
+  },
+  "vijand_Rat_ko": {
+   "bestand": "../nieuwwest/vijanden/vijand_Rat_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.54
+  },
+  "vijand_Zakenman": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman_ko": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Meeuw": {
+   "bestand": "../nieuwwest/vijanden/vijand_Meeuw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Meeuw_duik": {
+   "bestand": "../nieuwwest/vijanden/vijand_Meeuw_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Meeuw_ko": {
+   "bestand": "../nieuwwest/vijanden/vijand_Meeuw_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman2": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman2_duwen": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman2_duwen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman2_ko": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman2_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman3": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman3_duwen": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman3_duwen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman3_ko": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman3_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman4": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman4.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman4_duwen": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman4_duwen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman4_ko": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman4_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman5": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman5.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman5_duwen": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman5_duwen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Zakenman5_ko": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman5_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar_gooien": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar_ko": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar2": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar2_gooien": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar2_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar2_ko": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar2_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Parkiet": {
+   "bestand": "../oost1/vijanden/vijand_Parkiet.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  },
+  "vijand_Parkiet_duik": {
+   "bestand": "../oost1/vijanden/vijand_Parkiet_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  },
+  "vijand_Parkiet_ko": {
+   "bestand": "../oost1/vijanden/vijand_Parkiet_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  },
+  "vijand_Makelaar3": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar3_gooien": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar3_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar3_ko": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar3_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar4": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar4.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar4_gooien": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar4_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar4_ko": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar4_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar5": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar5.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar5_gooien": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar5_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Makelaar5_ko": {
+   "bestand": "../oost1/vijanden/vijand_Makelaar5_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Olievreter": {
+   "bestand": "../zuidoost1/vijanden/vijand_Olievreter.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Lobby": {
+   "bestand": "../zuidoost1/vijanden/vijand_Lobby.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.72
+  },
+  "vijand_Lobby_ko": {
+   "bestand": "../zuidoost1/vijanden/vijand_Lobby_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.72
+  },
+  "vijand_Kiloknaller_a": {
+   "bestand": "../noord1/vijanden/vijand_Kiloknaller_a.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.55
+  },
+  "vijand_Opschaler_a": {
+   "bestand": "../noord1/vijanden/vijand_Opschaler_a.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  },
+  "vijand_Kiloknaller_b": {
+   "bestand": "../noord1/vijanden/vijand_Kiloknaller_b.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.55
+  },
+  "vijand_Opschaler_b": {
+   "bestand": "../noord1/vijanden/vijand_Opschaler_b.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  },
+  "vijand_Kiloknaller_c": {
+   "bestand": "../noord1/vijanden/vijand_Kiloknaller_c.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.55
+  },
+  "vijand_Opschaler_c": {
+   "bestand": "../noord1/vijanden/vijand_Opschaler_c.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  }
+ },
+ "anims": {
+  "vijand_Rat_lopen": {
+   "strook": "vijand_Rat",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": true
+  },
+  "vijand_Rat_stil": {
+   "strook": "vijand_Rat",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Rat_ko": {
+   "strook": "vijand_Rat_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Zakenman_lopen": {
+   "strook": "vijand_Zakenman",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Zakenman_stil": {
+   "strook": "vijand_Zakenman",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Zakenman_ko": {
+   "strook": "vijand_Zakenman_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Meeuw_lopen": {
+   "strook": "vijand_Meeuw",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 11,
+   "herhaal": true
+  },
+  "vijand_Meeuw_duik": {
+   "strook": "vijand_Meeuw_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Meeuw_ko": {
+   "strook": "vijand_Meeuw_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Zakenman2_lopen": {
+   "strook": "vijand_Zakenman2",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Zakenman2_stil": {
+   "strook": "vijand_Zakenman2",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Zakenman2_duwen": {
+   "strook": "vijand_Zakenman2_duwen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Zakenman2_ko": {
+   "strook": "vijand_Zakenman2_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Zakenman3_lopen": {
+   "strook": "vijand_Zakenman3",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Zakenman3_stil": {
+   "strook": "vijand_Zakenman3",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Zakenman3_duwen": {
+   "strook": "vijand_Zakenman3_duwen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Zakenman3_ko": {
+   "strook": "vijand_Zakenman3_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Zakenman4_lopen": {
+   "strook": "vijand_Zakenman4",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Zakenman4_stil": {
+   "strook": "vijand_Zakenman4",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Zakenman4_duwen": {
+   "strook": "vijand_Zakenman4_duwen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Zakenman4_ko": {
+   "strook": "vijand_Zakenman4_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Zakenman5_lopen": {
+   "strook": "vijand_Zakenman5",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Zakenman5_stil": {
+   "strook": "vijand_Zakenman5",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Zakenman5_duwen": {
+   "strook": "vijand_Zakenman5_duwen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Zakenman5_ko": {
+   "strook": "vijand_Zakenman5_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Makelaar_lopen": {
+   "strook": "vijand_Makelaar",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Makelaar_stil": {
+   "strook": "vijand_Makelaar",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Makelaar_gooien": {
+   "strook": "vijand_Makelaar_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Makelaar_ko": {
+   "strook": "vijand_Makelaar_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Makelaar2_lopen": {
+   "strook": "vijand_Makelaar2",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Makelaar2_stil": {
+   "strook": "vijand_Makelaar2",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Makelaar2_gooien": {
+   "strook": "vijand_Makelaar2_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Makelaar2_ko": {
+   "strook": "vijand_Makelaar2_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Parkiet_lopen": {
+   "strook": "vijand_Parkiet",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Parkiet_stil": {
+   "strook": "vijand_Parkiet",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Parkiet_duik": {
+   "strook": "vijand_Parkiet_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Parkiet_ko": {
+   "strook": "vijand_Parkiet_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Makelaar3_lopen": {
+   "strook": "vijand_Makelaar3",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Makelaar3_stil": {
+   "strook": "vijand_Makelaar3",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Makelaar3_gooien": {
+   "strook": "vijand_Makelaar3_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Makelaar3_ko": {
+   "strook": "vijand_Makelaar3_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Makelaar4_lopen": {
+   "strook": "vijand_Makelaar4",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Makelaar4_stil": {
+   "strook": "vijand_Makelaar4",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Makelaar4_gooien": {
+   "strook": "vijand_Makelaar4_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Makelaar4_ko": {
+   "strook": "vijand_Makelaar4_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Makelaar5_lopen": {
+   "strook": "vijand_Makelaar5",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Makelaar5_stil": {
+   "strook": "vijand_Makelaar5",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Makelaar5_gooien": {
+   "strook": "vijand_Makelaar5_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Makelaar5_ko": {
+   "strook": "vijand_Makelaar5_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Olievreter_stil": {
+   "strook": "vijand_Olievreter",
+   "frames": [
+    0,
+    9
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Olievreter_lopen": {
+   "strook": "vijand_Olievreter",
+   "frames": [
+    0,
+    9
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "vijand_Olievreter_gooien": {
+   "strook": "vijand_Olievreter",
+   "frames": [
+    10,
+    18
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Lobby_stil": {
+   "strook": "vijand_Lobby",
+   "frames": [
+    0,
+    15
+   ],
+   "fps": 16,
+   "herhaal": true
+  },
+  "vijand_Lobby_lopen": {
+   "strook": "vijand_Lobby",
+   "frames": [
+    0,
+    15
+   ],
+   "fps": 16,
+   "herhaal": true
+  },
+  "vijand_Lobby_ko": {
+   "strook": "vijand_Lobby_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kiloknaller_a_stil": {
+   "strook": "vijand_Kiloknaller_a",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_a_lopen": {
+   "strook": "vijand_Kiloknaller_a",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Opschaler_a_stil": {
+   "strook": "vijand_Opschaler_a",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Opschaler_a_lopen": {
+   "strook": "vijand_Opschaler_a",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Opschaler_a_ko": {
+   "strook": "vijand_Opschaler_a",
+   "frames": [
+    9,
+    9
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Kiloknaller_b_stil": {
+   "strook": "vijand_Kiloknaller_b",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_b_lopen": {
+   "strook": "vijand_Kiloknaller_b",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Opschaler_b_stil": {
+   "strook": "vijand_Opschaler_b",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Opschaler_b_lopen": {
+   "strook": "vijand_Opschaler_b",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Opschaler_b_ko": {
+   "strook": "vijand_Opschaler_b",
+   "frames": [
+    9,
+    9
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Kiloknaller_c_stil": {
+   "strook": "vijand_Kiloknaller_c",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_c_lopen": {
+   "strook": "vijand_Kiloknaller_c",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Opschaler_c_stil": {
+   "strook": "vijand_Opschaler_c",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Opschaler_c_lopen": {
+   "strook": "vijand_Opschaler_c",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Opschaler_c_ko": {
+   "strook": "vijand_Opschaler_c",
+   "frames": [
+    9,
+    9
+   ],
+   "fps": 1,
+   "herhaal": false
+  }
+ },
+ "raakvlakken": {
+  "vijand_Meeuw": {
+   "onder": 15
+  },
+  "vijand_Parkiet": {
+   "onder": 16
+  },
+  "vijand_Olievreter": {
+   "onder": 8
+  },
+  "vijand_Lobby": {
+   "onder": 10
+  }
+ }
+}
