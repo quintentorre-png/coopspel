@@ -229,7 +229,8 @@ const LIJST = [
   // Een klap laat het hoofd terugzwiepen (pas op!), een knuffel of tweede klap maakt ze wakker: dan schudden ze voor het eerst nee.
   { naam: 'Systeemverdediger', level: 'Oost', b: 18, h: 40, kleur: 0x9a96a3, levens: 2, knuffel: 'ko',
     art: 'vijand_Jaknikker', gedrag: [jaKnikken()],
-    kreten: { mompel: ['Ja.', 'Jaja.', 'Zo hoort het.', 'Regels zijn regels.', 'Altijd zo gedaan.', 'Ja hoor.'],
+    kreten: { mompel: ['Ja!', 'Jaja.', 'Tuurlijk!', 'Natuurlijk.', 'Akkoord!', 'Zo hoort het.', 'Prima zo.', 'Helemaal mee eens.', 'Zoals altijd.',
+      'Regels zijn regels.', 'Altijd zo gedaan.', 'Ja hoor.', 'Ja, ja, ja!', 'Zeker weten.', 'Goedgekeurd!', 'Uiteraard.', 'Komt goed.', 'Geen bezwaar.'],
       ko: ['...nee? Wacht eens even...', 'Huh? Waar ben ik?', 'Wacht, het kan ook anders?'] } },
   // Horde: onzichtbaar; als je voorbij bent komen er systeemverdedigers van links achter je aan.
   { naam: 'Horde', level: 'Oost', b: 8, h: 8, levens: 1, onkwetsbaar: true, schade: 0, verborgen: true,

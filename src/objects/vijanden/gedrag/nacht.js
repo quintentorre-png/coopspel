@@ -177,8 +177,9 @@ export const jaKnikken = ({ klapMs = 640, raakVan = 260, raakTot = 440, bereik =
       }
       basis.bijwerken(v, dt);
       // Mompelen: de hele groep deelt één klokje, dus nooit een koor.
-      if (nu > (s.mompelNa || 0) && Math.abs(v.held.x - v.x) < 190 && Phaser.Math.Between(0, 400) === 0) {
-        s.mompelNa = nu + 2600;
+      // Q 1-12: veel vaker, ze knikken overal ja op.
+      if (nu > (s.mompelNa || 0) && Math.abs(v.held.x - v.x) < 220 && Phaser.Math.Between(0, 60) === 0) {
+        s.mompelNa = nu + 500 + Math.random() * 500;
         v.kreet('mompel');
       }
     },
@@ -188,6 +189,7 @@ export const jaKnikken = ({ klapMs = 640, raakVan = 260, raakTot = 440, bereik =
       v.klapKant = vanX < v.x ? -1 : 1;        // het hoofd zwiept naar de held toe
       v.richting = v.klapKant;
       v.staatExtra = 'klap';
+      v.kreet('mompel');
       return undefined;
     },
   };
