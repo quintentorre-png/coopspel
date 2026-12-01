@@ -251,7 +251,7 @@ const LIJST = [
   // Deel 1, het IJ: de pont (vaart, je rijdt mee), futen (stapstenen die onderduiken), palingen uit de kademuur,
   // weggelopen deelscooters, en de glazenwassersbak aan de A'DAM Toren (lift).
   { naam: 'Pont', level: 'Noord', b: 740, h: 8, kleur: 0x2d5fa8, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
-    zwaartekracht: false, botst: false, hoogte: 15, pogoBaar: false, knuffel: false, gedrag: [pontVaart()] },
+    zwaartekracht: false, botst: false, hoogte: -8, pogoBaar: false, knuffel: false, gedrag: [pontVaart()] },
   // Bovendek, stuurhuisdaken en trapbordessen van de pont (Q 1-12: de pont is groot, twee verdiepingen).
   { naam: 'Pontdek', level: 'Noord', b: 290, h: 6, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [pontDek()] },
