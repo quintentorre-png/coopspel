@@ -253,7 +253,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.knuffelt) richting = 0;
 
     // Dash: kort en snel vooruit, zonder zwaartekracht.
-    // Met de schildstoot (na Oost) moet je 2 seconden wachten voor de volgende (Q 1-12).
+    // Met de schildstoot (na Oost) moet je 1,5 seconde wachten voor de volgende (Q 1-12).
     if (HELD.KAN_DASH && b.net('dash') && this.dashKlaar && this.dashTijd <= 0 && !(this.vaardig.schildstoot && this.schildWacht > 0)) {
       this.dashTijd = HELD.DASH_MS;
       this.dashKlaar = false;
