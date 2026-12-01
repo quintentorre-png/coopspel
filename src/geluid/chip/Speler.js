@@ -8,9 +8,11 @@ const VOORUIT = 0.25;      // zoveel seconden vooruit inplannen
 const TIK_MS = 25;
 
 // Blokgolf met een bepaalde 'duty' (0.125, 0.25 of 0.5), zoals bij de NES.
-function blokgolf(ctx, duty) {
-  const n = 64, re = new Float32Array(n), im = new Float32Array(n);
-  for (let k = 1; k < n; k++) im[k] = (2 / (k * Math.PI)) * Math.sin(k * Math.PI * duty) * 0.9;
+// 'zacht' (Q 1-12: de melodie snerpte): een 50%-golf waarvan de hoge boventonen
+// sneller wegvallen. Klinkt nog als chiptune, maar ronder, bijna als een fluit.
+function blokgolf(ctx, duty, zacht = false) {
+  const n = zacht ? 24 : 64, re = new Float32Array(n), im = new Float32Array(n);
+  for (let k = 1; k < n; k++) im[k] = (2 / (k * Math.PI)) * Math.sin(k * Math.PI * duty) * 0.9 * (zacht ? Math.pow(k, -0.6) : 1);
   // cosinus-vorm: zelfde klank, maar zo begint de golf netjes
   for (let k = 1; k < n; k++) { re[k] = im[k]; im[k] = 0; }
   return ctx.createPeriodicWave(re, im);
@@ -34,10 +36,10 @@ export class ChipSpeler {
     this.ctx = ctx;
     // Lichte filter en compressor: minder scherp, alles even hard.
     this.uit = ctx.createGain();
-    const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 7500;
+    const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 5200;
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
     this.uit.connect(filter).connect(comp).connect(uitgang);
-    this.golven = { 0.125: blokgolf(ctx, 0.125), 0.25: blokgolf(ctx, 0.25), 0.5: blokgolf(ctx, 0.5) };
+    this.golven = { 0.125: blokgolf(ctx, 0.125), 0.25: blokgolf(ctx, 0.25), 0.5: blokgolf(ctx, 0.5), zacht: blokgolf(ctx, 0.5, true) };
     this.ruis = ruisBuffer(ctx);
     this.timer = null;
     this.opDeel = null;   // functie(deelnaam), handig voor de testpagina
@@ -94,17 +96,23 @@ export class ChipSpeler {
     if (e.vibrato && duur > 0.3) {
       const lfo = ctx.createOscillator(), diepte = ctx.createGain();
       lfo.frequency.value = 5.5; diepte.gain.setValueAtTime(0, t);
-      diepte.gain.setValueAtTime(0, t + 0.18); diepte.gain.linearRampToValueAtTime(e.freq * 0.012, t + 0.4);
+      diepte.gain.setValueAtTime(0, t + 0.18); diepte.gain.linearRampToValueAtTime(e.freq * (e.zacht ? 0.008 : 0.012), t + 0.4);
       lfo.connect(diepte).connect(osc.frequency); lfo.start(t); lfo.stop(t + duur + 0.05);
     }
-    const v = e.volume, los = 0.03;
+    const v = e.volume, los = e.zacht ? 0.06 : 0.03;
+    let doel = this.hoofd;
+    if (e.filter) {
+      // Eigen filter per noot: hoge noten worden niet scherp.
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = e.filter; f.Q.value = 0.5;
+      f.connect(this.hoofd); doel = f;
+    }
     const eind = t + Math.max(0.02, duur - (e.legato ? 0 : 0.012));
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(v, t + 0.004);
+    g.gain.linearRampToValueAtTime(v, t + (e.zacht ? 0.018 : 0.004));
     if (e.kanaal !== 'bas') g.gain.setTargetAtTime(v * (e.sustain ?? 0.65), t + 0.02, 0.12);
     g.gain.setValueAtTime(e.kanaal !== 'bas' ? v * (e.sustain ?? 0.65) * 0.9 : v, Math.max(t + 0.01, eind - 0.001));
     g.gain.linearRampToValueAtTime(0, eind + los);
-    osc.connect(g).connect(this.hoofd);
+    osc.connect(g).connect(doel);
     osc.start(t); osc.stop(eind + los + 0.01);
   }
 
