@@ -11,7 +11,7 @@ import { graaien } from './gedrag/zuid.js';
 import { twijfel, grijzeKopie } from './gedrag/ceremonie.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
-import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, pompoen, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
+import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, pompoen, bonusfolder, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
@@ -271,6 +271,9 @@ const LIJST = [
     gedrag: [kraanSlinger({ lengte: 72, hoek: 62, tijd: 3.6, haak: 14 })] },
   { naam: 'Sluisboot', level: 'Noord', b: 60, h: 8, kleur: 0x2f7a3a, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift({ snelheid: 40, wachtMs: 1600, kabels: false })] },
+  // Bonusfolder (Q 1-12, deel 3): reclamefolder die naar je toe fladdert. Eén klap.
+  { naam: 'Bonusfolder', level: 'Noord', b: 22, h: 20, kleur: 0xf2c230, levens: 1, knuffel: 'ko', schade: 1, pogoBaar: true,
+    zwaartekracht: false, botst: false, hoogte: 70, art: 'vijand_Bonusfolder', gedrag: [bonusfolder()] },
   // Reuzenpompoen (design-pass 1-12): stuiterkussen uit de moestuin. Land erop en je springt hoog.
   { naam: 'Pompoen', level: 'Noord', b: 32, h: 30, kleur: 0xe07a1a, onkwetsbaar: true, schade: 0, knuffel: false, pogoBaar: false,
     zwaartekracht: false, botst: false, vast: true, kracht: 620, gedrag: [pompoen()] },

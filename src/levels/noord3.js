@@ -47,15 +47,26 @@ export const noord3 = {
   vijanden: [
     // Gekozen vijanden (Q 1-12), deel 3 = de werf: snoepmechs als zware machines bij de loods en de graffitimuren,
     // een horde eindeloze opschalers in de IJ-hallen (struikelen over elkaar), containers bij Pllek.
-    { naam: 'Container', x: 30, vloer: 34 }, { naam: 'Kiloknaller', x: 39, vloer: 34 }, { naam: 'Kiloknaller', x: 86, vloer: 34 },
-    { naam: 'Snoepmech', x: 118, vloer: 34 },
+    // Q 1-12 (eigen verdeling): deel 3 = de horde opschalers, dieren, pompoenen om op te stuiteren en bonusfolders.
+    { naam: 'Opschaler', x: 36, vloer: 34 }, { naam: 'Opschaler', x: 39, vloer: 34 }, { naam: 'Opschaler', x: 41, vloer: 34 },
+    { naam: 'Opschaler', x: 107, vloer: 34 }, { naam: 'Opschaler', x: 111, vloer: 34 }, { naam: 'Opschaler', x: 116, vloer: 34 },
+    // Pompoenen: een drijvende pompoen in de hellingbaan (de hoge route naar het dak van de Kraanspoor), een op de
+    // meerpaal in de insteekhaven, een voor de loods (naar de luifel) en een boven op de middelste graffitimuur.
+    { naam: 'Pompoen', x: 54, vloer: 34.5 }, { naam: 'Pompoen', x: 104, vloer: 34 }, { naam: 'Pompoen', x: 157, vloer: 33 },
+    { naam: 'Pompoen', x: 176, vloer: 29.4 },
+    // Bonusfolders fladderen op je af, juist waar je springt (water, de arm van de kraan, de daken).
+    { naam: 'Bonusfolder', x: 66, vloer: 34 }, { naam: 'Bonusfolder', x: 98, vloer: 30 }, { naam: 'Bonusfolder', x: 124, vloer: 30 },
+    { naam: 'Bonusfolder', x: 152, vloer: 34 }, { naam: 'Bonusfolder', x: 186, vloer: 30 },
+    // Dieren: meeuwen boven de werf, snoeken in de hellingbaan en voor de loods.
+    { naam: 'Meeuw', x: 24, vloer: 34 }, { naam: 'Meeuw', x: 82, vloer: 34 }, { naam: 'Meeuw', x: 165, vloer: 34 },
+    { naam: 'Snoek', x: 60, vloer: 34 }, { naam: 'Snoek', x: 98, vloer: 34 },
     // De IJ-hallen (design-pass 1-12): de horde opschalers zit op drie hoogtes (straat, luifels, dak). Een rijdende
     // container dendert er dwars doorheen: spring erop en rij over ze heen.
     { naam: 'Container', x: 127, vloer: 34 },
     { naam: 'Opschaler', x: 133, vloer: 34 }, { naam: 'Opschaler', x: 137, vloer: 34 }, { naam: 'Opschaler', x: 141, vloer: 34 },
     { naam: 'Opschaler', x: 146, vloer: 30 }, { naam: 'Opschaler', x: 138, vloer: 26 }, { naam: 'Opschaler', x: 147, vloer: 26 },
     // De graffitimuren: een trap van drie muren met een snoepmech bovenop de hoogste. Klim terwijl hij afkoelt.
-    { naam: 'Snoepmech', x: 183, vloer: 27 }, { naam: 'Opschaler', x: 172, vloer: 34 }, { naam: 'Opschaler', x: 179, vloer: 34 },
+    { naam: 'Opschaler', x: 182, vloer: 27 }, { naam: 'Opschaler', x: 185, vloer: 27 }, { naam: 'Opschaler', x: 172, vloer: 34 }, { naam: 'Opschaler', x: 179, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 5, vloer: 34 }, { naam: 'Noorderling', x: 26, vloer: 34 }, { naam: 'Noorderling', x: 38, vloer: 34 },
     { naam: 'Noorderling', x: 108, vloer: 34 }, { naam: 'Noorderling', x: 140, vloer: 34 }, { naam: 'Noorderling', x: 186, vloer: 34 },
@@ -118,7 +129,7 @@ export const noord3 = {
       { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Welkom op de NDSM-werf! Hier bouwden ze vroeger schepen. Nu werken hier kunstenaars, makers en koks.' },
       { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'De werkplaatsen in de loods hebben we zelf opgeknapt. Samen, als vereniging.' },
       { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Zie je die wankele mannetjes in pak? Eindeloze opschalers. Alles moet groter, sneller, meer. Ze struikelen over hun eigen groeicijfers.' },
-      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Eén tikje en ze liggen. Ze komen wel in groepjes, want alleen durven ze niks.' },
+      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Eén tikje en ze liggen. Ze komen wel in groepjes, want alleen durven ze niks. En pas op voor de bonusfolders, die waaien je zo in je gezicht.' },
     ],
     [ // 2 kok bij Pllek
       { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Over de hellingbaan? Spring over de oude meerpalen. Daar lagen vroeger de schepen aan vast.' },

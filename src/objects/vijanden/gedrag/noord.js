@@ -904,3 +904,25 @@ export const pompoen = () => () => ({
     return true;
   },
 });
+
+// Bonusfolder (Q 1-12, deel 3): een reclamefolder die door de lucht naar je toe fladdert. Hij zwalkt op en neer en draait
+// mee met de wind. Eén klap en hij scheurt. Soms roept hij een aanbieding, soms niks.
+export const bonusfolder = ({ snelheid = 46, ziet = 260 } = {}) => () => ({
+  start(v) { v.fase = Math.random() * 6; v.praatT = 800 + Math.random() * 3000; v.basisX = v.scaleX; },
+  bijwerken(v, dt) {
+    if (v.verdoofd > 0) return;
+    const h = v.held; v.fase += dt * 3; v.praatT -= dt * 1000;
+    const dx = h.x - v.x, dy = (h.y - 18) - v.y; const d = Math.hypot(dx, dy) || 1;
+    if (d < ziet) {
+      const zw = Math.sin(v.fase) * 28;
+      v.setVelocity(dx / d * snelheid, dy / d * snelheid * 0.8 + zw);
+      if (v.praatT <= 0) {
+        v.praatT = 3500 + Math.random() * 3000;
+        if (Math.random() < 0.6) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['BONUS!', '1+1 gratis!', 'Op = op!', 'Alleen vandaag!', 'Spaar zegels!', '2e halve prijs!', 'Nu met 10% meer plastic!', 'Hamsteren!', 'Mega-actie!']));
+      }
+    } else v.setVelocity(0, Math.sin(v.fase) * 12);
+    v.setFlipX(dx < 0);
+    v.rotation = Math.sin(v.fase * 1.3) * 0.25;
+    v.scaleX = v.basisX * (0.75 + 0.25 * Math.abs(Math.cos(v.fase * 2)));
+  },
+});

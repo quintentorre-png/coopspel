@@ -56,13 +56,18 @@ export const noord2 = {
   vijanden: [
     // Gekozen vijanden (Q 1-12), deel 2 = boodschappen: mini-supermarkten in de winkelstraat (vers eten in een boog,
     // alleen raak met de deuren open), containers en kiloknallers op de markt van het Mosveld, een snoepmech op het Mosplein.
-    { naam: 'Kiloknaller', x: 58, vloer: 34 },
+    // Q 1-12 (eigen verdeling): deel 2 = veel supermarkten, veel kiloknallers, één snoepautomaat, vogels en vissen.
+    { naam: 'Kiloknaller', x: 46, vloer: 34 }, { naam: 'Kiloknaller', x: 58, vloer: 34 }, { naam: 'Kiloknaller', x: 84, vloer: 34 },
+    { naam: 'Kiloknaller', x: 133, vloer: 34 },
     { naam: 'Supermarkt', x: 96, vloer: 34 }, { naam: 'Supermarkt', x: 112, vloer: 34 }, { naam: 'Supermarkt', x: 140, vloer: 34 },
-    { naam: 'Container', x: 156, vloer: 34 }, { naam: 'Kiloknaller', x: 163, vloer: 34 }, { naam: 'Kiloknaller', x: 178, vloer: 34 },
-    { naam: 'Container', x: 190, vloer: 34 },
+    { naam: 'Supermarkt', x: 158, vloer: 34 }, { naam: 'Kiloknaller', x: 163, vloer: 34 }, { naam: 'Kiloknaller', x: 178, vloer: 34 },
+    { naam: 'Kiloknaller', x: 190, vloer: 34 },
     // Het Mosplein (climax): een snoepmech op het dak van het Mosplein-gebouw (klim de balkons op terwijl hij afkoelt),
     // een tweede op het plein, een kiloknaller aan het eind. De pompoen stuitert je over het plein de daken op.
-    { naam: 'Snoepmech', x: 198, vloer: 24 }, { naam: 'Snoepmech', x: 221, vloer: 33 }, { naam: 'Kiloknaller', x: 229, vloer: 33 },
+    { naam: 'Snoepmech', x: 198, vloer: 24 }, { naam: 'Supermarkt', x: 221, vloer: 33 }, { naam: 'Kiloknaller', x: 229, vloer: 33 },
+    // Dieren: meeuwen boven het park en de markt, een snoek die tussen de futen uit het kanaal springt.
+    { naam: 'Meeuw', x: 50, vloer: 34 }, { naam: 'Meeuw', x: 170, vloer: 34 }, { naam: 'Meeuw', x: 214, vloer: 33 },
+    { naam: 'Snoek', x: 30, vloer: 34 },
     { naam: 'Pompoen', x: 211, vloer: 34 },
     // Futen in het Noorderparkkanaal (stapstenen die onderduiken).
     { naam: 'Fuut', x: 28, vloer: 34, plekken: [-1, 2], fase: 0 },
