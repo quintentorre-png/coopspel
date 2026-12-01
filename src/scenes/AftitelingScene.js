@@ -5,7 +5,7 @@ import { BREEDTE, HOOGTE } from '../config.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 
 const REGELS = [
-  ['groot', 'CO-OP FIGHTER'],
+  ['groot', 'COOP FIGHTER'],
   ['', ''],
   ['', 'Status Quo is verslagen.'],
   ['', 'De tijd loopt weer.'],
