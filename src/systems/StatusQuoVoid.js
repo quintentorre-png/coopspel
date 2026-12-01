@@ -166,7 +166,7 @@ class Geschokt extends Voorfase {
         s.filmBezig = false;
         s.startGesprek(regels, false, () => {
           sq.voorfase = null;
-          s.muziek = 'eindbaas'; muziekVoorLevel(s);
+          s.muziek = null;   // tijdens het gevecht kiest Muziekregie vanzelf 'eindbaas'
           // Nu het echte gevecht, zonder de gewone openingspraat (die hebben we net gehad).
           sq.start({ zonderPraten: true });
         });
