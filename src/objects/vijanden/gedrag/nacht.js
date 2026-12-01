@@ -67,6 +67,12 @@ export const wurgen = ({ snelheid = 40, bereik = 230, deinen = 7, wikkelMs = 150
     v.setAlpha(1);
     if (v.verdoofd > 0) { v.body.setVelocity(0, 0); return; }
     if (v.afstandTotHeld() > bereik) { v.body.setVelocity(0, Math.cos(v.t * 2) * deinen); return; }
+    // Dichtbij: terugtrekken en uitschieten (aanval-strook, Q 1-12). Daarna even niet.
+    const nu = v.scene.time.now;
+    if (v.staatExtra === 'aanval' && nu > v.aanvalTot) v.staatExtra = null;
+    if (!v.staatExtra && nu > (v.aanvalWacht || 0) && v.afstandTotHeld() < 52) {
+      v.staatExtra = 'aanval'; v.aanvalTot = nu + 640; v.aanvalWacht = nu + 1800;
+    }
     const hoek = Phaser.Math.Angle.Between(v.x, v.y, held.x, held.body.center.y + 10);
     v.body.setVelocity(Math.cos(hoek) * snelheid, Math.sin(hoek) * snelheid + Math.cos(v.t * 2.4) * deinen * 2);
     v.richting = v.richtingNaarHeld();
@@ -77,19 +83,21 @@ export const wurgen = ({ snelheid = 40, bereik = 230, deinen = 7, wikkelMs = 150
     held.levens -= 1;
     held.onkwetsbaar = wikkelMs + 900;
     held.wikkel(wikkelMs);
-    v.wikkelt = wikkelMs;
+    v.wikkelt = wikkelMs; v.staatExtra = null;
     v.setDepth(held.depth + 1);
     v.scene.hud.werkBij();
     v.scene.cameras.main.shake(120, 0.004);
     return true;
   },
   bijRaak(v) {
+    v.staatExtra = null;
     // Slaan terwijl hij om je heen zit: dan laat hij los (en is hij geraakt).
     if (v.wikkelt > 0) { v.wikkelt = 1; v.held.gewikkeld = 0; }
   },
   bijDood(v) {
     if (v.wikkelt > 0) v.held.gewikkeld = 0;
     v.wikkelt = 0;
+    v.staatExtra = null;
     if (!herrijsMs) return;
     // Onthouden hoe hij hing, dan na een tijdje weer opstaan.
     const s = v.scene;
