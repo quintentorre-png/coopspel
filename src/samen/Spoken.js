@@ -7,6 +7,7 @@
 // Daarom niet vaker dan 10 keer per seconde, en maar 1 keer per seconde als je stilstaat.
 import { kamer } from './Kamer.js';
 import { koppelVechten } from './SamenVechten.js';
+import { meldWaar } from './Volgen.js';
 
 const ELKE_MS = 100;        // 10x per seconde als je beweegt
 const STIL_MS = 1000;       // 1x per seconde als er niets verandert
@@ -31,7 +32,7 @@ function zetBeeld(sprite, b) {
 export function koppelSamen(scene) {
   if (!kamer.aan) {
     // Nog geen kamer (je zit nog in het keuzescherm)? Dan koppelen zodra je in een kamer gaat.
-    if (!new URLSearchParams(location.search).has('samen')) return;
+    if (!new URLSearchParams(location.search).has('samen') && !document.getElementById('samenkeuze')) return;
     const uit = kamer.opWijziging(() => { if (kamer.aan) { uit(); koppelSamen(scene); } });
     scene.events.once('shutdown', uit);
     return;
@@ -39,6 +40,7 @@ export function koppelSamen(scene) {
   // Samen kun je wel knock-out gaan (ook in de speeltuin), zodat een vriend je kan opknuffelen.
   if (scene.lvl) scene.lvl.oneindigLeven = false;
   koppelVechten(scene);
+  meldWaar(scene);   // als je de baas van de kamer bent: de anderen gaan mee naar dit deel
   const spoken = new Map();   // id -> { lijf, slag, naam }
   let vorige = '';
   let vorigeTijd = 0;

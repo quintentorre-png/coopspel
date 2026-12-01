@@ -1,9 +1,11 @@
-// Samen spelen (Q 1-12): het schermpje om een kamer te maken of mee te doen, en het bordje bovenin
-// met de code en wie er meespeelt. Gewone HTML over het spel heen (dan werkt het toetsenbord van een telefoon ook).
+// Samen spelen (Q 1-12): het schermpje om een kamer te maken of mee te doen, en het bordje onderin
+// met de code en wie er meespeelt. Te openen vanaf het titelscherm (knop SAMEN SPELEN), of los met ?samen (speeltuin). Gewone HTML over het spel heen (dan werkt het toetsenbord van een telefoon ook).
 import { kamer, MAX_SPELERS, nieuweCode, netteCode } from './Kamer.js';
-import { haalNaam } from '../systems/Naam.js';
+import { haalNaam, bewaarNaam } from '../systems/Naam.js';
+import { zetVolgenAan } from './Volgen.js';
 
-const deelLink = (code) => `${location.origin}${location.pathname}?samen=${code}`;
+// De link voor vrienden: het gewone spel (titelscherm), en meteen in jouw kamer.
+const deelLink = (code) => `${location.origin}${location.pathname}?spel&samen=${code}`;
 
 // Toetsen in de invulvakjes niet ook naar het spel sturen.
 const houdToetsen = (el) => ['keydown', 'keyup'].forEach((s) => el.addEventListener(s, (e) => e.stopPropagation()));
@@ -14,17 +16,30 @@ function zetCodeInLink(code) {
   history.replaceState(null, '', `${location.pathname}?${zoek.toString().replace(/=(&|$)/g, '$1')}`);
 }
 
-export function startSamen() {
+// Wat er gebeurt als je in een kamer zit (titelscherm: door naar figuur kiezen) of op Terug drukt.
+let opKlaar = null;
+let opTerug = null;
+
+// Met een code in de link (van een vriend gekregen): meteen meedoen als je naam al bekend is.
+// Geeft true als dat gelukt is (of het keuzeschermpje staat open).
+export function startSamen(opties = {}) {
   maakBordje();
+  zetVolgenAan();
+  opKlaar = opties.opKlaar || null;
+  opTerug = opties.opTerug || null;
   const code = netteCode(new URLSearchParams(location.search).get('samen'));
-  // Met een code in de link (van een vriend gekregen): meteen meedoen, alleen nog je naam als die er niet is.
-  if (code.length === 4 && haalNaam()) { ga(code, haalNaam()); return; }
+  if (code.length === 4 && haalNaam() && !opties.altijdKeuze) { ga(code, haalNaam()); return; }
   toonKeuze(code);
 }
 
+// Vanaf het titelscherm: het schermpje openen.
+export function openSamen(opties) { startSamen({ ...opties, altijdKeuze: true }); }
+
 function ga(code, naam) {
+  bewaarNaam(naam);
   kamer.ga(code, naam);
   zetCodeInLink(kamer.code);
+  if (opKlaar) { const f = opKlaar; opKlaar = null; f(); }
 }
 
 function toonKeuze(code = '') {
@@ -43,7 +58,7 @@ function toonKeuze(code = '') {
         <input class="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KOEK">
         <button type="submit" class="mee">Meedoen</button>
       </div>
-      <button type="button" class="alleen">Toch alleen spelen</button>
+      <button type="button" class="alleen">${opTerug ? 'Terug' : 'Toch alleen spelen'}</button>
       <div class="melding"></div>
     </form>`;
   document.body.appendChild(doos);
@@ -72,12 +87,17 @@ function toonKeuze(code = '') {
     doos.remove();
     ga(c, n);
   };
-  doos.querySelector('.alleen').onclick = () => { doos.remove(); zetCodeInLink(null); };
+  doos.querySelector('.alleen').onclick = () => {
+    doos.remove();
+    if (!kamer.aan) zetCodeInLink(null);
+    if (opTerug) { const f = opTerug; opTerug = null; f(); }
+  };
   (naamVeld.value ? codeVeld : naamVeld).focus();
 }
 
 // Het bordje bovenin: code, hoeveel spelers, wie, en een knop om de link te delen.
 function maakBordje() {
+  if (document.getElementById('samenbord')) return;
   const bord = document.createElement('div');
   bord.id = 'samenbord';
   bord.innerHTML = '<span class="tekst"></span><button type="button" class="deel">Deel</button><button type="button" class="uit">x</button>';
@@ -88,7 +108,7 @@ function maakBordje() {
   deel.onclick = async () => {
     const link = deelLink(kamer.code);
     try {
-      if (navigator.share) { await navigator.share({ title: 'Coop Fighter', text: `Speel mee! Kamer ${kamer.code}`, url: link }); return; }
+      if (navigator.share) { await navigator.share({ title: 'Coop Fighter', text: `Speel mee met Coop Fighter! Kamer ${kamer.code}`, url: link }); return; }
       await navigator.clipboard.writeText(link);
       deel.textContent = 'Gekopieerd!';
     } catch (e) { deel.textContent = kamer.code; }
