@@ -254,24 +254,60 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
     // Dash: kort en snel vooruit, zonder zwaartekracht.
     // Met de schildstoot (na Oost) moet je 1,5 seconde wachten voor de volgende (Q 1-12).
+    // Q (1-12): dashen zoals in Celeste. Zonder richting: de kant waar je naar kijkt. Met de pijltjes: 8 richtingen.
+    // Schuin omlaag op de grond = een glijdash met extra vaart (spring je eruit, dan neem je die vaart mee).
+    // Recht omlaag = grondstoot: snel naar beneden, en bij de landing een schokgolf die vijanden raakt.
     if (HELD.KAN_DASH && b.net('dash') && this.dashKlaar && this.dashTijd <= 0 && !(this.vaardig.schildstoot && this.schildWacht > 0)) {
       this.dashTijd = HELD.DASH_MS;
       this.dashKlaar = false;
       if (this.vaardig.schildstoot) this.schildWacht = HELD.SCHILD_WACHT_MS;
       geluid.effect('dash');
       if (richting !== 0) this.kijkt = richting;
+      const dy = b.vast('omhoog') ? -1 : b.vast('omlaag') ? 1 : 0;
+      let dx = richting;
+      if (dx === 0 && dy === 0) dx = this.kijkt;
+      this.dashGlij = false; this.grondStoot = false;
+      if (dx === 0 && dy > 0) {
+        // Grondstoot: op de grond meteen de schokgolf, in de lucht eerst snel omlaag.
+        this.grondStoot = true;
+        this.dashTijd = HELD.STOOT_MAX_MS;
+        if (grond) { this.stootLanding(); return; }
+      } else if (dy > 0 && grond) {
+        // Glijdash: laag over de grond, sneller en verder.
+        this.dashGlij = true; dx = dx || this.kijkt;
+        this.dashTijd = HELD.DASH_MS * HELD.GLIJ_LENGTE;
+      }
+      const n = dx !== 0 && dy !== 0 ? Math.SQRT1_2 : 1;
+      this.dashRicht = this.dashGlij ? { x: dx * HELD.GLIJ_KRACHT, y: 0 } : { x: dx * n, y: dy * n };
     }
     // Springen tijdens een dash op de grond: de dash stopt en je neemt de vaart mee de lucht in.
-    if (this.dashTijd > 0 && this.buffer > 0 && this.coyote > 0) {
+    if (this.dashTijd > 0 && !this.grondStoot && this.buffer > 0 && this.coyote > 0) {
       this.dashTijd = 0;
       this.body.setAllowGravity(true);
       this.naDash = HELD.DASHSLAG_VENSTER;
+      if (this.dashGlij) this.glijVaart = HELD.DASH_SNELHEID * HELD.GLIJ_KRACHT;   // de extra vaart gaat mee de lucht in
+    }
+    if (this.dashTijd > 0 && this.grondStoot) {
+      // Grondstoot: recht omlaag tot je landt.
+      this.dashTijd -= ms;
+      this.body.setAllowGravity(false);
+      this.setVelocity(0, HELD.STOOT_SNELHEID);
+      if (this.body.blocked.down || this.dashTijd <= 0) this.stootLanding();
+      this.naloop();
+      return;
     }
     if (this.dashTijd > 0) {
       this.dashTijd -= ms;
       this.body.setAllowGravity(false);
-      this.setVelocity(this.kijkt * HELD.DASH_SNELHEID, 0);
-      if (this.dashTijd <= 0) { this.body.setAllowGravity(true); this.naDash = HELD.DASHSLAG_VENSTER; }
+      const r = this.dashRicht || { x: this.kijkt, y: 0 };
+      this.setVelocity(r.x * HELD.DASH_SNELHEID, r.y * HELD.DASH_SNELHEID);
+      if (this.dashGlij && Math.random() < 0.5) this.stofWolkje();
+      if (this.dashTijd <= 0) {
+        this.body.setAllowGravity(true); this.naDash = HELD.DASHSLAG_VENSTER;
+        // Na een dash omhoog niet als een raket doorschieten.
+        if (r.y < 0) this.setVelocityY(this.body.velocity.y * 0.5);
+        this.dashGlij = false;
+      }
       this.naloop();
       return;
     }
@@ -346,7 +382,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
           if (!this.scene.anims.exists('held_dubbelsprong') && this.scene.anims.exists('held_springen')) this.play('held_springen');
         } else geluid.effect('springen', { toon: this.ketting === 2 ? 1.1 : 1 });
         const vx = Math.abs(this.body.velocity.x);
-        const meeTe = Math.max(vx, this.naDash > 0 ? HELD.DASH_SNELHEID * 0.85 : 0);
+        const meeTe = Math.max(vx, this.naDash > 0 ? HELD.DASH_SNELHEID * 0.85 : 0, this.glijVaart || 0);
+        this.glijVaart = 0;
         this.luchtVaart = meeTe > HELD.LOOP * 1.05 ? meeTe : 0;
         if (this.luchtVaart) this.setVelocityX(Math.sign(this.body.velocity.x || this.kijkt) * this.luchtVaart);
         this.stofWolkje();
@@ -422,6 +459,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.klimt) return 'klimmen';
     if (this.hangt) return this.optrekTijd > 0 ? 'optrekken' : 'hangen';
     if (this.dashSlagTijd > 0) return 'dashslag';
+    if (this.dashTijd > 0 && this.grondStoot) return 'stuiteren';
+    if (this.dashTijd > 0 && this.dashRicht && this.dashRicht.y < 0) return 'springen';
     if (this.dashTijd > 0) return 'dash';
     if (this.werpTijd > 0) return 'speerworp'; // bliksem gooien als een speer (Q 1-12)
     if (this.laadtBliksem >= 0.35) return 'mikken'; // bliksem vasthouden: arm naar achteren, klaar om te gooien
@@ -518,6 +557,26 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.saltoBeeld.setVisible(codeSalto);
     this.setVisible(!codeSalto);
     this.werkVlakkenBij();
+  }
+
+  // De grondstoot komt neer: schokgolf naar twee kanten, vijanden dichtbij worden geraakt.
+  stootLanding() {
+    const sc = this.scene;
+    this.dashTijd = 0; this.grondStoot = false;
+    this.body.setAllowGravity(true);
+    this.setVelocity(0, 0);
+    this.naloop();
+    sc.cameras.main.shake(140, 0.007);
+    geluid.effect('dash', { toon: 0.6 });
+    this.landStof();
+    const y = this.body.bottom;
+    for (const kant of [-1, 1]) {
+      const golf = sc.add.ellipse(this.x + kant * 6, y - 3, 14, 6, 0xfff4b0, 0.85).setDepth(9);
+      sc.tweens.add({ targets: golf, x: golf.x + kant * HELD.STOOT_BEREIK, scaleX: 2.2, alpha: 0, duration: 320, ease: 'Quad.easeOut', onComplete: () => golf.destroy() });
+    }
+    const vlak = new Phaser.Geom.Rectangle(this.x - HELD.STOOT_BEREIK, y - 22, HELD.STOOT_BEREIK * 2, 24);
+    if (sc.vijanden && sc.vijanden.controleerSlag) sc.vijanden.controleerSlag(vlak, this.x, HELD.STOOT_KRACHT);
+    if (sc.baas && sc.baas.raakSlag) sc.baas.raakSlag(vlak);
   }
 
   stofWolkje() {

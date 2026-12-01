@@ -37,6 +37,12 @@ export const HELD = {
   DASH_RENNEN: true, // dashknop vasthouden = rennen (RENNEN_FACTOR), ook als KAN_RENNEN uit staat
   DASH_SNELHEID: 279, // Q 1-12: rennen en dash even snel (midden van 184 en 323), x 1,1
   DASH_MS: 176, // dash blijft even ver als na Q 30-11 (0,7 x zo lang): 279 x 0,176 = 49 px
+  GLIJ_KRACHT: 1.3,     // Q 1-12: schuin omlaag dashen op de grond = glijdash, zo veel sneller
+  GLIJ_LENGTE: 1.4,     // en zo veel langer
+  STOOT_SNELHEID: 520,  // grondstoot (recht omlaag dashen): zo snel naar beneden
+  STOOT_MAX_MS: 1200,
+  STOOT_BEREIK: 40,     // schokgolf: zo ver naar links en rechts
+  STOOT_KRACHT: 1,
   KAN_MUURSPRONG: true,
   MUUR_GLIJ: 70,     // zo snel glij je langs een muur naar beneden
   COYOTE_MS: 90,     // nog springen net na de rand
