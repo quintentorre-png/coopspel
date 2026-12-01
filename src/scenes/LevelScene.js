@@ -1,4 +1,5 @@
 // Het speelbare level: held, grond, vijanden, munten, gesprekken.
+import { bovenkant } from '../systems/Kopje.js';
 import { koppelSamen } from '../samen/Spoken.js';
 import { metNaam } from '../systems/Naam.js';
 import { HOOGTE, TEGEL, WERELD, HELD } from '../config.js';
@@ -645,7 +646,7 @@ export class LevelScene extends Phaser.Scene {
     if (wie.x < zicht.x + 4 || wie.x > zicht.right - 4 || vak().bottom < zicht.y || vak().top > zicht.bottom) return;
     if (wie.zegt) wie.zegt.destroy();
     tekst = kaal(metNaam(tekst));
-    const t = this.add.text(wie.x, vak().top - 6, tekst, {
+    const t = this.add.text(wie.x, bovenkant(wie) - 4, tekst, {
       fontFamily: 'monospace', fontSize: '8px', color: '#111111', backgroundColor: '#ffffff',
       padding: { x: 3, y: 2 }, wordWrap: { width: 130 }, align: 'center',
     }).setOrigin(0.5, 1).setDepth(40);
@@ -655,7 +656,7 @@ export class LevelScene extends Phaser.Scene {
       if (!wie.active) { t.destroy(); return; }
       const z = this.cameras.main.worldView;
       t.x = Phaser.Math.Clamp(wie.x, z.x + t.width / 2 + 2, z.right - t.width / 2 - 2);
-      t.y = vak().top - 6;
+      t.y = bovenkant(wie) - 4;
       // Niet over een ouder wolkje heen: dan erboven.
       for (const a of this.wolkjes) {
         if (a === t) break;
@@ -673,7 +674,7 @@ export class LevelScene extends Phaser.Scene {
 
   // Een kort teken boven een vijand (bijv. ! als een meeuw gaat duiken).
   roep(wie, teken) {
-    const t = this.add.text(wie.x, wie.y - 18, teken, {
+    const t = this.add.text(wie.x, bovenkant(wie) - 2, teken, {
       fontFamily: 'monospace', fontSize: '10px', color: '#ffdd55', stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5, 1).setDepth(40);
     this.tweens.add({ targets: t, y: t.y - 6, alpha: 0, duration: 500, onComplete: () => t.destroy() });

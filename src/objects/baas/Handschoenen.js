@@ -13,6 +13,7 @@
 //   Fase 3 (nog sneller, oog rood): dubbele vuistplet met schokgolf, meubelworp, klap, grijp.
 //   In fase 3 komen er bewoners die een neergeslagen hand vasthouden. Niemand haalt dit alleen.
 // - Verslagen: de handschoenen blijken leeg. De bewoonster bedankt je.
+import { bovenkant } from '../../systems/Kopje.js';
 import { Projectiel } from '../vijanden/Projectiel.js';
 import { geefSchildstoot } from '../../systems/Schildstoot.js';
 import { toonBaasNaam } from '../../ui/BaasNaam.js';
@@ -165,7 +166,7 @@ export class Handschoenen {
   praat(wie, tekst, ms = 2200) {
     if (!wie || !wie.visible) return;
     if (wie.ballon) wie.ballon.destroy();
-    const t = this.s.add.text(wie.x, wie.y - wie.displayHeight / 2 - 4, tekst, {
+    const t = this.s.add.text(wie.x, bovenkant(wie) - 4, tekst, {
       fontFamily: 'monospace', fontSize: '8px', color: '#111111', backgroundColor: '#ffffff',
       padding: { x: 3, y: 2 }, wordWrap: { width: 150 }, align: 'center',
     }).setOrigin(0.5, 1).setDepth(41);
@@ -174,7 +175,7 @@ export class Handschoenen {
     const volg = () => {
       if (!t.active) return;
       t.x = Phaser.Math.Clamp(wie.x, zicht.x + t.width / 2 + 2, zicht.right - t.width / 2 - 2);
-      t.y = Math.max(t.height + 2, wie.y - wie.displayHeight / 2 - 4);
+      t.y = Math.max(t.height + 2, bovenkant(wie) - 4);
     };
     volg();
     this.s.events.on('update', volg);
