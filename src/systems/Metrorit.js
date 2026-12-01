@@ -89,6 +89,13 @@ export const metroRit = (o = {}) => (scene, level) => {
   }
   // Boven het dak van de metro zie je de tunnel, niet de tegels van het dak (die houden je wel tegen).
   scene.lvl.laag.forEachTile((t) => { if (t.y * T < plafond - 10) t.setAlpha(0); });
+  // Kop en staart (Q 1-12: geen kale bakstenen rand): de tegels zijn onzichtbaar, je ziet de wand van de cabine.
+  const wb = scene.lvl.laag.layer.width;
+  scene.lvl.laag.forEachTile((t) => { if (t.x === 0 || t.x === wb - 1) t.setAlpha(0); });
+  [[0, T], [(wb - 1) * T, T]].forEach(([x, w]) => {
+    scene.add.rectangle(x, plafond - 10, w, vloer - plafond + 10, KLEUR.romp).setOrigin(0).setDepth(24).setStrokeStyle(2, KLEUR.rand);
+    scene.add.rectangle(x + 3, plafond + 14, w - 6, 40, KLEUR.raam).setOrigin(0).setDepth(24);
+  });
   // Daglicht aan het eind: Zuid ligt boven de grond.
   const dag = scene.add.rectangle(0, 0, BREEDTE, HOOGTE, 0xbfe0f0, 1).setOrigin(0).setScrollFactor(0).setDepth(-94).setAlpha(0);
 
