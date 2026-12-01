@@ -6,6 +6,7 @@ import { maakAchtergrondLagen } from '../systems/Parallax.js';
 import { laadArt, maakAnimaties } from '../systems/Art.js';
 import { kiesLevel } from '../levels/alle.js';
 import { laadKaartArt, maakKaartTexturen } from '../kaart/laadKaartArt.js';
+import { laadBaasNamen } from '../ui/BaasNaam.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('boot'); }
@@ -14,6 +15,7 @@ export class BootScene extends Phaser.Scene {
     this.keuze = kiesLevel();
     laadArt(this, this.keuze.art);
     laadKaartArt(this);
+    laadBaasNamen(this);
     geluid.laadAlles();   // effecten alvast klaarzetten, zodat het eerste geluid niet stil blijft
   }
 
