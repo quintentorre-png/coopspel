@@ -605,6 +605,42 @@ export const snoekSprong = ({ pauze = 2400, kracht = 330, zwaarte = 700, waarsch
 // dwars over de loopbrug. Niet te verslaan. Van opzij duwt hij je weg (geen schade); bovenop kun je staan en meerijden.
 // Eronderdoor kan ook: bukken, glijden, of wachten tot hij uitzwaait (dan hangt hij hoger).
 // thuis = het ophangpunt. De haak zit bovenaan het plaatje, de onderkant van de container 'haak' pixels lager.
+// Geplet tussen twee containers (Q 1-12): een hartje kwijt en even plat als een dubbeltje, dan schiet je omhoog eruit.
+function plet(s, held) {
+  if (held.geplet) return;
+  const geraakt = held.raak(held.x);
+  held.setVelocity(0, -300);
+  held.terugslag = 260;
+  if (!geraakt) return;
+  if (s.hud && s.hud.werkBij) s.hud.werkBij();
+  held.geplet = true;
+  const sx = held.scaleX; const sy = held.scaleY;
+  s.cameras.main.shake(140, 0.006);
+  for (let i = 0; i < 6; i++) {   // sterretjes rond je hoofd
+    const st = s.add.star(held.x, held.body.top, 4, 2, 4, 0xfff2a0).setDepth(30);
+    s.tweens.add({ targets: st, x: st.x + Phaser.Math.Between(-22, 22), y: st.y - Phaser.Math.Between(6, 22), angle: 180, alpha: 0,
+      duration: 600, onComplete: () => st.destroy() });
+  }
+  s.tweens.add({ targets: held, scaleX: sx * 0.3, scaleY: sy * 1.15, duration: 70, onComplete: () => {
+    s.tweens.add({ targets: held, scaleX: sx, scaleY: sy, delay: 380, duration: 260, ease: 'Back.out', onComplete: () => {
+      held.setScale(sx, sy); held.geplet = false;
+    } });
+  } });
+}
+
+// Zit de held klem tussen deze container en een buurcontainer? marge: zoveel ruimte mag er nog over zijn.
+function klem(v, marge) {
+  const held = v.scene.held; const hb = held && held.body;
+  if (!hb || held.geplet) return false;
+  return v.scene.vijanden.lijst.some((w) => {
+    if (w === v || !w.active || w.naam !== v.naam || Math.abs(w.y - v.y) > v.body.height) return false;
+    const [l, r] = w.x > v.x ? [v, w] : [w, v];
+    return held.x > l.body.right - 6 && held.x < r.body.left + 6
+      && r.body.left - l.body.right < hb.width + marge
+      && hb.bottom > l.body.top + 5 && hb.top < l.body.bottom + 8;
+  });
+}
+
 export const kraanSlinger = ({ lengte = 58, hoek = 50, tijd = 2.8, haak = 56 } = {}) => () => {
   const plek = (v) => {
     const a = Phaser.Math.DegToRad(Math.sin((v.t / tijd) * Math.PI * 2) * hoek);
@@ -630,6 +666,8 @@ export const kraanSlinger = ({ lengte = 58, hoek = 50, tijd = 2.8, haak = 56 } =
       v.body.velocity.set((nx - v.x) / dt, (ny - v.y) / dt);
       v.setPosition(nx, ny);
       v.richting = 1;
+      // Q 1-12: sta je tussen twee containers die tegen elkaar aan zwaaien, dan word je geplet.
+      if (klem(v, 0)) plet(v.scene, v.scene.held);
       const hx = v.x; const hy = v.y - haak;
       v.touw.clear();
       v.touw.lineStyle(3, 0x1a1423).lineBetween(v.anker.x, v.anker.y, hx, hy);
@@ -640,6 +678,8 @@ export const kraanSlinger = ({ lengte = 58, hoek = 50, tijd = 2.8, haak = 56 } =
     bijAanraking(v, held) {
       if (held.body.bottom <= v.body.top + 5) return true;
       const weg = held.x < v.x ? -1 : 1;
+      if (held.geplet) return true;
+      if (klem(v, 24)) { plet(v.scene, held); return true; }
       held.setVelocity(weg * 190, -110);
       held.terugslag = 220;
       return true;

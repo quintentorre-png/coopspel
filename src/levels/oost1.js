@@ -8,7 +8,7 @@
 //   175-195  Artis, de poort met de gouden adelaars.
 //   196-251  Entrepotdok: pakhuizen op de kade, met brede stukken water zonder boten. Over de pakhuizen MOET je.
 //   249-261  Kade, rechts het scherm uit: naar de Dapperbuurt (deel 2).
-// Vijanden (Q 30-11): ratten in de metro, daarna makelaars, snoeken en parkieten.
+// Vijanden (Q 30-11): ratten in de metro, daarna speculanten, snoeken en parkieten.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt, D deur (twee aan twee).
 import { statusQuoScene } from '../systems/StatusQuoScene.js';
@@ -22,16 +22,17 @@ export const oost1 = {
   volgende: 'oost2',   // ...en daar begint deel 2 (de Dapperbuurt)
   klaarTekst: 'Weesperplein en de Plantage gehaald!',
   randjes: true,       // dun donker randje op alles waar je kunt staan (Q, ronde 3)
-  // Status Quo verschijnt hier voor het eerst (Q 30-11): hij stempelt de aanvraag van de buurt af.
+  // Status Quo verschijnt hier voor het eerst (Q 1-12): meteen als je uit de metro stapt spreekt hij je aan.
+  // Daarna loopt hij weg en duwt de oma bij het tramhokje omver. Jij kunt niks doen (filmpje).
   systemen: [statusQuoScene({
-    x: 78, vloer: 34, doet: 'stempel',
-    slachtoffers: [{ x: 65, tekst: 'Hé! Daar wachten we al acht jaar op!' }, { x: 92, tekst: 'Niet weer...' }],
+    x: 53, vloer: 34, film: true,
     regels: [
-      { tekst: 'Een aanvraag voor een wooncoöperatie. Van de buurt zelf. Hoe schattig.' },
-      { tekst: 'AFGEWEZEN. Wonen is een product, en producten hebben een prijs.' },
+      { tekst: 'Kijk eens aan. Een held met een zwaard, net uit de metro.' },
       { tekst: 'Ik ben Status Quo. Alles blijft zoals het is. Dat is altijd zo geweest.' },
-      { tekst: 'Jij bent die held met het zwaard? Ga je gang. Het maakt toch niets uit.' },
+      { tekst: 'Wooncoöperaties? Huizen van de buurt zelf, die nooit te koop komen? Hoe schattig.' },
+      { tekst: 'Wonen is een product, en producten hebben een prijs. Loop maar naar De Nieuwe Meent. Het maakt toch niets uit.' },
     ],
+    weglopen: { duwX: 64, zegt: 'Opzij, mevrouw. Tijd is geld.', roept: 'Au! Hé!' },
   })],
   kamers: [
     { naam: 'metro', vanX: 0, totX: 39, top: 10 },
@@ -81,20 +82,20 @@ export const oost1 = {
     { soort: 'pakhuis', x: 255.5 },  // laatste pakhuis: alleen via de daken te halen
   ],
   ladders: [],
-  // Vijanden (Q 30-11): ratten in de metro, daarna makelaars; snoeken in het water, halsbandparkieten in de lucht.
+  // Vijanden (Q 30-11): ratten in de metro, daarna speculanten; snoeken in het water, halsbandparkieten in de lucht.
   // Plaatjes komen van de art-thread; zolang ze er niet zijn een tijdelijk plaatje.
   vijanden: [
     // Q 30-11: geen ratten op de onderste laag (het perron); daar geeft de bewoonster je de missie.
     { naam: 'Rat', x: 20, vloer: 26 },        // metro, tussenverdieping
-    // Makelaars (Q): de oma bij het tramhokje waarschuwt, één pand later de eerste. Daarna vooral op de daken.
-    { naam: 'Makelaar', x: 80, vloer: 34 },     // Weesperplein, voor het café
-    { naam: 'Makelaar', x: 126, vloer: 22.8 },  // dak rood pand na de gracht
-    { naam: 'Makelaar', x: 146, vloer: 23.4 },  // dak, Plantage Middenlaan
-    { naam: 'Makelaar', x: 162, vloer: 23.4 },  // dak
-    { naam: 'Makelaar', x: 189, vloer: 34 },    // bij Artis
-    { naam: 'Makelaar', x: 203, vloer: 21.75 }, // dak eerste pakhuis
-    { naam: 'Makelaar', x: 229, vloer: 21.75 }, // dak pakhuis
-    { naam: 'Makelaar', x: 256, vloer: 21.75 }, // dak laatste pakhuis
+    // Speculanten (Q, was makelaars): de oma bij het tramhokje waarschuwt, één pand later de eerste. Daarna vooral op de daken.
+    { naam: 'Speculant', x: 80, vloer: 34 },     // Weesperplein, voor het café
+    { naam: 'Speculant', x: 126, vloer: 22.8 },  // dak rood pand na de gracht
+    { naam: 'Speculant', x: 146, vloer: 23.4 },  // dak, Plantage Middenlaan
+    { naam: 'Speculant', x: 162, vloer: 23.4 },  // dak
+    { naam: 'Speculant', x: 189, vloer: 34 },    // bij Artis
+    { naam: 'Speculant', x: 203, vloer: 21.75 }, // dak eerste pakhuis
+    { naam: 'Speculant', x: 229, vloer: 21.75 }, // dak pakhuis
+    { naam: 'Speculant', x: 256, vloer: 21.75 }, // dak laatste pakhuis
     { naam: 'Snoek', x: 105, vloer: 35.5 },   // Nieuwe Herengracht
     { naam: 'Snoek', x: 219, vloer: 35.5 },   // Entrepotdok
     { naam: 'Snoek', x: 243, vloer: 35.5, fase: 0 },    // laatste water: twee om en om (Q)
@@ -109,11 +110,12 @@ export const oost1 = {
     { naam: 'Parkiet', x: 230, vloer: 30 },   // boven de pakhuizen
     { naam: 'Parkiet', x: 246, vloer: 24 },   // boven het laatste water
   ],
-  // Geen pop-up-uitleg (Q): bewoners waarschuwen je. De bewoonster op het perron (missie en ratten), de oma bij het tramhokje voor de makelaars.
-  // Alleen die twee spreken je zelf aan, en pas als je vlak naast ze staat. De oma heeft een uitroepteken.
-  vanzelfPraten: [2, 4],
-  uitroep: [4],
-  praters: ['oost_student', 'oost_louisa', 'oost_fietser', 'oost_buurvrouw', 'oost_2', 'oost_3', 'oost_4', 'oost_5'],
+  // Geen pop-up-uitleg (Q): bewoners waarschuwen je. De bewoonster op het perron (missie en ratten), de oma die Status Quo
+  // omverduwde, en de bewoner in badjas (uitroepteken) vlak voor de eerste speculant (vijandendoc, Q 1-12).
+  // Zij spreken je zelf aan, en pas als je vlak naast ze staat.
+  vanzelfPraten: [2, 4, 5],
+  uitroep: [5],
+  praters: ['oost_student', 'oost_louisa', 'oost_fietser', 'oost_buurvrouw', 'oost_badjas', 'oost_2', 'oost_3', 'oost_4', 'oost_5'],
   kaart: [
     "########################################                                                                                                                                                                                                                                 ",
     "########################################                                                                                                                                                                                                                                 ",
@@ -148,7 +150,7 @@ export const oost1 = {
     "#                                      #                                                                                                                    ####                                                                                                         ",
     "#                                 ######                                                           ooo      ooo                                             ####                                                                                                         ",
     "#                                      #                                                                                                                    ####                                                                #                          #             ",
-    "#  P   N                               #   D    N     C         N                        N                                         C    N                   ####                C               N  C   N                        # C                        #             ",
+    "#  P   N                               #   D    N     C         N        N               N                                         C    N                   ####                C               N  C   N                        # C                        #             ",
     "################################################################################################                   ####################################################################################################         ################           ##############",
     "################################################################################################                   ####################################################################################################         ################           ##############"
   ],
@@ -172,7 +174,7 @@ export const oost1 = {
     [ // 2 metro, perron: de bewoonster geeft de missie (praat zelf)
       // Q 30-11: de bewoonster van deel 5 (gebaseerd op de voorzitter van het platform wooncoöperaties) geeft je de missie.
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Hé, daar ben je! De CWB-man zei al dat je zou komen. Welkom in Oost.' },
-      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Huizen hier worden opgekocht door beleggers. Makelaars drijven de prijzen op en buren moeten weg.' },
+      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Huizen hier worden opgekocht door beleggers. Speculanten kopen ze op, laten ze leeg staan en verkopen ze duurder door. Buren moeten weg.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Maar bij De Nieuwe Meent bouwen bewoners samen een huis dat nooit te koop komt: een wooncoöperatie.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'De Oude Economie wil dat huis inpikken. Loop door Oost naar De Nieuwe Meent en help ons. Ik zie je daar!' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'O, en boven zitten ratten. Spring erop, dan zijn ze even van de kaart.' },
@@ -180,9 +182,14 @@ export const oost1 = {
     [ // 3 net buiten de metro
       { spreker: 'Fietser', portret: 'portret_oost_fietser', tekst: 'Sorry, sorry! Moet door, heb een bezichtiging met 80 andere mensen.' },
     ],
-    [ // 4 bij het tramhokje (praat zelf, uitroepteken): waarschuwt kort voor de makelaars (Q)
-      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Welkom in Oost, jongen. Mooi hè? Geniet ervan zolang het nog kan.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Pas op voor de makelaars!' },
+    [ // 4 bij het tramhokje (praat zelf): Status Quo duwde haar net omver (Q 1-12)
+      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Au... Zag je dat, jongen? Die man in dat pak duwde me gewoon omver.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Zo gaat het hier steeds. Wie geen geld heeft, moet opzij. Welkom in Oost.' },
+    ],
+    [ // 5 vlak voor de eerste speculant (praat zelf, uitroepteken): uitleg uit het vijandendoc (Q 1-12)
+      { spreker: 'Bewoner', portret: 'portret_oost_badjas', tekst: 'Pas op! Speculanten!' },
+      { spreker: 'Bewoner', portret: 'portret_oost_badjas', tekst: 'Die kopen huizen niet om erin te wonen. Ze kopen, wachten tot de prijs stijgt en verkopen weer. Mijn huis is in een jaar drie keer verkocht.' },
+      { spreker: 'Bewoner', portret: 'portret_oost_badjas', tekst: "En ze gooien met bordjes die als een boemerang terugkomen. Sla zo'n bordje terug, dan krijgen ze hun eigen winst tegen hun kop." },
     ],
     [
       { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Zie je die zuil? Buurtorganisatie 1018.' },

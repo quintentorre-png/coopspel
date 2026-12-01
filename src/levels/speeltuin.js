@@ -63,7 +63,7 @@ export const speeltuin = {
     { naam: 'Meteropnemer', x: 208 },
     { naam: 'Boorrobot', x: 218 },
     { naam: 'Kolenkarretje', x: 228 },
-    { naam: 'Makelaar', x: 238 },
+    { naam: 'Speculant', x: 238 },
     { naam: 'Huurverhoger', x: 248 },
     { naam: 'Vakantiekoffer', x: 258 },
     { naam: 'Sloopkogel', x: 268 },

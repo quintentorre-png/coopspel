@@ -71,6 +71,25 @@ export const oost4 = {
     // Betondorp: schimmelwoningen
     { naam: 'Schimmelwoning', x: 126, vloer: 34 },
     { naam: 'Schimmelwoning', x: 133, vloer: 28.81 },   // op het dak
+    // Q 1-12: Betondorp was te lineair. Huizenbubbels boven de daken, en stuiterbubbels van het dak omhoog naar De Brink.
+    { naam: 'Huizenbubbel', x: 124, vloer: 25 },
+    { naam: 'Huizenbubbel', x: 160, vloer: 24 },
+    { naam: 'Huizenbubbel', x: 170, vloer: 26 },
+    { naam: 'Stuiterbubbel', x: 139, vloer: 25.5 },
+    { naam: 'Stuiterbubbel', x: 142.5, vloer: 23.5 },
+    // Geheime luchtroute (easter egg, Q 1-12): alleen vanaf de top van de klokkentoren op De Brink bereikbaar.
+    // Een rij stuiterbubbels hoog boven Betondorp, over de horde heen, tot je bij de Ringdijk weer neerkomt.
+    { naam: 'Stuiterbubbel', x: 156, vloer: 19.5 },
+    { naam: 'Stuiterbubbel', x: 160.5, vloer: 19 },
+    { naam: 'Stuiterbubbel', x: 165, vloer: 19.5 },
+    { naam: 'Stuiterbubbel', x: 169.5, vloer: 19 },
+    { naam: 'Stuiterbubbel', x: 174, vloer: 19.5 },
+    { naam: 'Stuiterbubbel', x: 178.5, vloer: 19 },
+    { naam: 'Stuiterbubbel', x: 183, vloer: 19.5 },
+    { naam: 'Stuiterbubbel', x: 187.5, vloer: 19 },
+    { naam: 'Stuiterbubbel', x: 192, vloer: 19.5 },
+    { naam: 'Stuiterbubbel', x: 196.5, vloer: 19 },
+    { naam: 'Stuiterbubbel', x: 201, vloer: 19.5 },
     { naam: 'Wurgcontract', x: 145, vloer: 20 },
     { naam: 'Schimmelwoning', x: 160, vloer: 34 },
     { naam: 'Schimmelwoning', x: 168, vloer: 34 },
