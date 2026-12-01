@@ -581,7 +581,14 @@ export class LevelScene extends Phaser.Scene {
       const z = this.cameras.main.worldView;
       t.x = Phaser.Math.Clamp(wie.x, z.x + t.width / 2 + 2, z.right - t.width / 2 - 2);
       t.y = vak().top - 6;
+      // Niet over een ouder wolkje heen: dan erboven.
+      for (const a of this.wolkjes) {
+        if (a === t) break;
+        if (Math.abs(a.x - t.x) < (a.width + t.width) / 2 + 2 && t.y > a.y - a.height - 2 && t.y - t.height < a.y + 2) t.y = a.y - a.height - 2;
+      }
     };
+    this.wolkjes = (this.wolkjes || []).filter((a) => a.active);
+    this.wolkjes.push(t);
     volg();
     this.events.on('update', volg);
     t.once('destroy', () => this.events.off('update', volg));

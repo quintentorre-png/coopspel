@@ -79,7 +79,7 @@ export const centraal1 = {
           if (w >= 160) {
             const mx = L + w / 2, my = B - 40;
             gr.fillStyle(0x1a1423).fillRect(mx - 74, my - 14, 148, 30); gr.fillStyle(0xf4efe4).fillRect(mx - 72, my - 12, 144, 26);
-            scene.add.text(mx, my + 1, 'HIER BOUWT\nSTATUS QUO B.V.', { fontFamily: 'monospace', fontSize: '8px', fontStyle: 'bold', color: '#2d4f7c', align: 'center' }).setOrigin(0.5).setDepth(-1);
+            scene.add.text(mx, my + 1, 'HIER BOUWT\nSTATUS QUO B.V.', { fontFamily: 'monospace', fontSize: '7px', fontStyle: 'bold', color: '#2d4f7c', align: 'center', lineSpacing: -3 }).setOrigin(0.5).setDepth(-1);
           }
         } else {
           // De arm van een gele bouwkraan: vakwerk.
@@ -126,8 +126,9 @@ export const centraal1 = {
         scene.add.rectangle(px + 2, hal - 16, 2, 2, i === 1 ? 0x4e8a43 : 0xd64045).setOrigin(0).setDepth(-3);
         scene.add.rectangle(px + 6, hal - 13, 10, 3, 0xd64045).setOrigin(0).setDepth(-3);
       }
-      scene.add.rectangle(pz - 4, hal - 52, 76, 12, 0x1c2c4c).setOrigin(0).setDepth(-5).setStrokeStyle(1, 0xefeae0);
-      scene.add.text(pz + 2, hal - 51, 'M52  Noord / Zuid', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' }).setDepth(-5);
+      // Bordje zo breed als de tekst (het lettertype is breder dan het oude).
+      const m52 = scene.add.text(pz + 2, hal - 53, 'M52  Noord / Zuid', { fontFamily: 'monospace', fontSize: '7px', color: '#ffffff' }).setDepth(-4.8);
+      scene.add.rectangle(pz - 4, hal - 53, m52.width + 12, m52.height + 1, 0x1c2c4c).setOrigin(0).setDepth(-4.9).setStrokeStyle(1, 0xefeae0);
       // Mezzanine-vloer (de hal) boven het perron.
       // De hal staat op een dikke betonnen wand die tot de vloer doorloopt, met lampjes en een plint.
       const hx = (300 + 9) * 16, hb = 6 * 16;
