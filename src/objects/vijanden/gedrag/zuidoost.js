@@ -88,7 +88,7 @@ export const supporterStroom = ({ snelheid = 58, gebied = 520, wachtMin = 100, w
 // Voetbal (Q 30-11, ronde 2): stuitert OP JE AF. Komt van rechts het beeld in, en bij elke stuit kiest hij
 // opnieuw jouw kant. Hoge en lage stuiters door elkaar: spring erover, ga eronderdoor, of schiet hem weg.
 // Raakt hij je, dan kost dat een hartje.
-export const voetbalStroom = ({ snelheid = 95, gebied = 520, laag = 260, hoog = 380 } = {}) => () => ({
+export const voetbalStroom = ({ snelheid = 105, gebied = 520, laag = 420, hoog = 520, vloerStuit = 300 } = {}) => () => ({
   start(v) {
     v.wacht = 500 + Math.random() * 2500;
     verstop(v, v.wacht);
@@ -100,7 +100,9 @@ export const voetbalStroom = ({ snelheid = 95, gebied = 520, laag = 260, hoog = 
       if (v.inBeeld) {
         v.weg = false; v.schade = 1; v.body.checkCollision.none = false;
         v.tempo = snelheid * (0.85 + Math.random() * 0.4);
-        v.setVelocity(-v.tempo, -laag);
+        v.richting = -1;
+        v.stuit = (Math.random() < 0.5 ? laag : hoog) * (0.95 + Math.random() * 0.15);
+        v.setVelocity(-v.tempo, -v.stuit * 0.6);
       }
       return;
     }
@@ -111,17 +113,24 @@ export const voetbalStroom = ({ snelheid = 95, gebied = 520, laag = 260, hoog = 
       return;
     }
     if (b.blocked.down) {
-      // Weer op de held af, met een nieuwe stuit: soms laag (springen), soms hoog (eronderdoor).
-      // Even platgedrukt bij elke stuit, zodat je het echt ziet stuiteren.
+      // Echt stuiteren (Q 1-12): de bal houdt zijn richting en elke stuit is lager dan de vorige,
+      // tot hij uitrolt. Geen gemik op de held meer. Even platgedrukt bij elke stuit.
       if (v.basis == null) v.basis = [v.scaleX, v.scaleY];
-      if (v.platTw) v.platTw.stop();
-      v.setScale(v.basis[0] * 1.25, v.basis[1] * 0.7);
-      v.platTw = v.scene.tweens.add({ targets: v, scaleX: v.basis[0], scaleY: v.basis[1], duration: 140, ease: 'Back.out' });
-      v.richting = Math.sign(v.held.x - v.x) || -1;
-      v.setVelocity(v.richting * v.tempo, -(Math.random() < 0.5 ? laag : hoog) * (0.9 + Math.random() * 0.2));
+      const op = Math.max((v.stuit || laag) * 0.85, vloerStuit);
+      if (op > 0) {
+        v.stuit = op;
+        if (v.platTw) v.platTw.stop();
+        v.setScale(v.basis[0] * 1.25, v.basis[1] * 0.7);
+        v.platTw = v.scene.tweens.add({ targets: v, scaleX: v.basis[0], scaleY: v.basis[1], duration: 140, ease: 'Back.out' });
+        v.setVelocity(v.richting * v.tempo, -op);
+      } else {
+        v.stuit = 0; // uitgestuiterd: rollen
+        v.setVelocity(v.richting * v.tempo * 0.9, 0);
+      }
     } else if (b.blocked.left || b.blocked.right) {
+      // Tegen een muur: terugkaatsen, net als een echte bal.
       v.richting = b.blocked.left ? 1 : -1;
-      v.setVelocityX(v.richting * v.tempo);
+      v.setVelocityX(v.richting * v.tempo * 0.8);
     }
     v.angle += v.richting * v.tempo * 0.12;
     if (uitBeeld(v)) verstop(v, 1200 + Math.random() * 2500);
