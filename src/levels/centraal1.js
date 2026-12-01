@@ -23,15 +23,15 @@ export const centraal1 = {
   klaarTekst: 'De metro vertrekt!',
   randjes: true,
   eigenDingen: CENTRAAL_DINGEN,
-  kamers: [{ naam: 'buiten', vanX: 0, totX: 361 }],
+  kamers: [{ naam: 'buiten', vanX: 0, totX: 431 }],
   tegelsoorten: [
-    { soort: 'vloer', vanX: 300, totX: 361, vanY: 32, totY: 34 },  // het dak van het station
-    { soort: 'school', vanX: 300, totX: 361, vanY: 33 },             // trap en perron
+    { soort: 'vloer', vanX: 370, totX: 431, vanY: 32, totY: 34 },  // het dak van het station
+    { soort: 'school', vanX: 370, totX: 431, vanY: 33 },             // trap en perron
   ],
   systemen: [
     // De opengebroken straat: donkere kuilen met rood-wit lint, zodat je er niet doorheen de lucht ziet.
     (scene) => {
-      [[39, 43], [58, 67], [81, 126], [150, 156], [166, 171], [199, 229], [243, 245], [250, 252], [257, 259], [274, 279]].forEach(([a, b]) => {
+      [[39, 43], [58, 67], [81, 126], [220, 223], [269, 299], [313, 315], [320, 322], [327, 329], [344, 349]].forEach(([a, b]) => {
         const x = a * 16, w = (b - a + 1) * 16;
         // Een echte bouwput (Q 1-12: geen kale rechte gaten): damwanden van staal langs de kanten, een stempel
         // ertussen, natte klei en grondwater onderin.
@@ -47,7 +47,7 @@ export const centraal1 = {
         for (let i = 0; i < w; i += 8) scene.add.rectangle(x + i, 32 * 16 - 10, 4, 3, i % 16 ? 0xffffff : 0xd64045).setOrigin(0).setDepth(-2);
       });
       // Massieve stukken achter een getekend gebouw: de tegels zie je niet, het gebouw wel.
-      [[78, 80, 18, 31], [74, 76, 29, 29], [69, 72, 26, 26], [74, 76, 23, 23], [69, 72, 20, 20], [81, 88, 18, 18], [94, 100, 20, 20], [100, 123, 10, 10], [122, 126, 22, 22], [127, 142, 25, 31], [157, 165, 29, 31], [160, 162, 25, 31], [180, 183, 29, 31], [184, 186, 26, 31], [187, 198, 22, 31], [203, 205, 25, 25], [209, 226, 12, 12], [236, 262, 0, 27], [266, 268, 23, 31], [300, 323, 32, 47], [308, 361, 32, 33], [308, 361, 0, 31]].forEach(([x0, x1, y0, y1]) => scene.lvl.laag.forEachTile((t) => { t.alpha = 0; }, scene, x0, y0, x1 - x0 + 1, y1 - y0 + 1));
+      [[78, 80, 18, 31], [74, 76, 29, 29], [69, 72, 26, 26], [74, 76, 23, 23], [69, 72, 20, 20], [81, 88, 18, 18], [94, 100, 20, 20], [100, 123, 10, 10], [122, 126, 22, 22], [127, 142, 25, 31], [273, 275, 25, 25], [279, 296, 12, 12], [306, 332, 0, 27], [336, 338, 23, 31], [370, 393, 32, 47], [378, 431, 32, 33], [378, 431, 0, 31]].forEach(([x0, x1, y0, y1]) => scene.lvl.laag.forEachTile((t) => { t.alpha = 0; }, scene, x0, y0, x1 - x0 + 1, y1 - y0 + 1));
       // Bouwsteigers (de tegels zijn onzichtbaar): planken met buizen tot de grond, torens met bouwdoek, een kraanarm.
       const gr = scene.add.graphics().setDepth(-1);
       const vast = (tx, ty) => { const t = scene.lvl.laag.getTileAt(tx, ty); return t && t.index > 0; };
@@ -55,7 +55,7 @@ export const centraal1 = {
       const kruis = (xa, xb, y0, y1) => { gr.lineStyle(3, 0x1a1423).lineBetween(xa, y0, xb, y1); gr.lineStyle(1, 0x9aa3b5).lineBetween(xa, y0, xb, y1); };
       const plankje = (x, y, w) => { gr.fillStyle(0x1a1423).fillRect(x, y, w, 8); gr.fillStyle(0xb07a45).fillRect(x + 1, y + 1, w - 2, 3); gr.fillStyle(0x7a4a2a).fillRect(x + 1, y + 4, w - 2, 3);
         for (let i = x + 12; i < x + w - 4; i += 24) gr.fillStyle(0x1a1423).fillRect(i, y + 1, 1, 6); };
-      [['toren', 78, 80, 18, 31], ['plank', 74, 76, 29, 29], ['plank', 69, 72, 26, 26], ['plank', 74, 76, 23, 23], ['plank', 69, 72, 20, 20], ['plank', 81, 88, 18, 18], ['plank', 94, 100, 20, 20], ['kraan', 100, 123, 10, 10], ['plank', 122, 126, 22, 22], ['plank', 203, 205, 25, 25], ['kraan', 209, 226, 12, 12], ['toren', 236, 262, 0, 27], ['toren', 266, 268, 23, 31], ['toren', 308, 361, 0, 31]].forEach(([soort, x0, x1, y0, y1]) => {
+      [['schutting', 78, 80, 18, 31], ['plank', 74, 76, 29, 29], ['plank', 69, 72, 26, 26], ['plank', 74, 76, 23, 23], ['plank', 69, 72, 20, 20], ['plank', 81, 88, 18, 18], ['plank', 94, 100, 20, 20], ['kraan', 100, 123, 10, 10], ['plank', 122, 126, 22, 22], ['plank', 273, 275, 25, 25], ['kraan', 279, 296, 12, 12], ['toren', 306, 332, 0, 27], ['schutting', 336, 338, 23, 31], ['toren', 378, 431, 0, 31]].forEach(([soort, x0, x1, y0, y1]) => {
         const L = x0 * 16, R = (x1 + 1) * 16, T = y0 * 16, B = (y1 + 1) * 16, w = R - L;
         if (soort === 'plank') {
           // Steigerplanken zijn van onderen en opzij door te springen, je landt er alleen bovenop (Q 1-12: de held
@@ -68,6 +68,22 @@ export const centraal1 = {
           plankje(L, T, w);
           gr.fillStyle(0x1a1423).fillRect(L, T - 10, w, 2); gr.fillStyle(0xd64045).fillRect(L + 1, T - 10, w - 2, 1); // leuning
           buis(L + 3, T - 12, T); buis(R - 4, T - 12, T);
+        } else if (soort === 'schutting') {
+          // Q 1-12: een dichte houten bouwschutting (geen doorzichtig net), zodat je ziet dat je er niet door kunt,
+          // met rood-wit afzetlint en grote gele pijlen naar boven.
+          gr.fillStyle(0x1a1423).fillRect(L - 2, T - 2, w + 4, B - T + 2);
+          gr.fillStyle(0x3f5a43).fillRect(L, T, w, B - T);
+          for (let x = L + 8; x < R; x += 8) gr.fillStyle(0x334a37).fillRect(x, T, 1, B - T);
+          for (let y = T; y < B; y += 6) { gr.fillStyle(y % 12 ? 0xd64045 : 0xf4efe4).fillRect(L, y, w, 0); }
+          gr.fillStyle(0xf4efe4).fillRect(L, T, w, 4); for (let x = L; x < R; x += 8) gr.fillStyle(0xd64045).fillRect(x, T, 4, 4);
+          gr.fillStyle(0xf4efe4).fillRect(L, B - 6, w, 4); for (let x = L + 4; x < R; x += 8) gr.fillStyle(0xd64045).fillRect(x, B - 6, 4, 4);
+          const pijl = (cx, cy) => { gr.fillStyle(0x1a1423).fillTriangle(cx, cy - 11, cx - 10, cy + 1, cx + 10, cy + 1).fillRect(cx - 5, cy, 10, 12);
+            gr.fillStyle(0xf2d23d).fillTriangle(cx, cy - 8, cx - 7, cy, cx + 7, cy).fillRect(cx - 3, cy, 6, 10); };
+          for (let y = B - 40; y > T + 20; y -= 44) pijl(L + w / 2, y);
+          // Ook vóór de schutting, op de straat, een bordje met een pijl omhoog.
+          const by = 32 * 16;
+          if (B >= by - 2) { gr.fillStyle(0x1a1423).fillRect(L - 34, by - 40, 3, 40); gr.fillStyle(0x1a1423).fillRect(L - 44, by - 52, 24, 20);
+            gr.fillStyle(0xf2d23d).fillRect(L - 42, by - 50, 20, 16); gr.fillStyle(0x1a1423).fillTriangle(L - 32, by - 48, L - 39, by - 40, L - 25, by - 40).fillRect(L - 34, by - 41, 5, 6); }
         } else if (soort === 'toren') {
           // Bouwdoek met een opdruk, buizen en planken per verdieping.
           // Bouwnet (Q 1-12: geen dichte grijze plaat): je ziet de gevels er half doorheen, zo hoort de steiger bij de straat.
@@ -93,12 +109,12 @@ export const centraal1 = {
       // Metrostation Rokin (Q 30-11, naar de foto's): donkere stenen wanden met de echte kunstwerken (het snoekskelet,
       // het klavier en de vitrine met bodemvondsten), twee roltrappen: straat -> hal met poortjes -> perron.
       const RT_X = -44, RT_Y = -74;   // waar de treden in roltrap.png beginnen
-      const mx = 300 * 16, my = 32 * 16, mw = (361 + 1 - 300) * 16, mh = (48 - 32) * 16;
+      const mx = 370 * 16, my = 32 * 16, mw = (431 + 1 - 370) * 16, mh = (48 - 32) * 16;
       scene.add.rectangle(mx, my, mw, mh, 0x2e2639).setOrigin(0).setDepth(-6);
       // Hal (bovenste niveau): plafond met lampen, grijze tegelwand, poortjes.
       const hal = 39 * 16;
       // Het dak van de hal: de straat erboven als betonnen plaat (stoeprand bovenop, plafond met lichtbak eronder).
-      const dx = (300 + 8) * 16, dw = mx + mw - dx;
+      const dx = (370 + 8) * 16, dw = mx + mw - dx;
       scene.add.rectangle(dx, my, dw, 32, 0x6e6a7c).setOrigin(0).setDepth(-1);
       scene.add.rectangle(dx, my, dw, 4, 0x9a96a3).setOrigin(0).setDepth(-1);
       scene.add.rectangle(dx, my + 26, dw, 6, 0x2e2639).setOrigin(0).setDepth(-1);
@@ -112,15 +128,15 @@ export const centraal1 = {
         scene.add.rectangle(x + 2, my + 33, 24, 4, 0xf2e6b0).setOrigin(0).setDepth(-5);
       }
       for (let x = mx; x < mx + mw; x += 16) scene.add.rectangle(x, my + 40, 1, per0 - my - 40, 0x3b3547).setOrigin(0).setDepth(-5);
-      for (let y = hal + 40; y < per0; y += 16) scene.add.rectangle(mx, y, (300 + 12) * 16 - mx, 1, 0x3b3547).setOrigin(0).setDepth(-5);
-      scene.add.rectangle(mx, per0 - 10, (300 + 12) * 16 - mx, 10, 0x2e2639).setOrigin(0).setDepth(-5);   // plint
-      scene.add.rectangle(mx, per0, (300 + 23) * 16 - mx, 48 * 16 - per0, 0x6e6a7c).setOrigin(0).setDepth(-5);
-      scene.add.rectangle(mx, per0, (300 + 23) * 16 - mx, 2, 0x9a96a3).setOrigin(0).setDepth(-5);
+      for (let y = hal + 40; y < per0; y += 16) scene.add.rectangle(mx, y, (370 + 12) * 16 - mx, 1, 0x3b3547).setOrigin(0).setDepth(-5);
+      scene.add.rectangle(mx, per0 - 10, (370 + 12) * 16 - mx, 10, 0x2e2639).setOrigin(0).setDepth(-5);   // plint
+      scene.add.rectangle(mx, per0, (370 + 23) * 16 - mx, 48 * 16 - per0, 0x6e6a7c).setOrigin(0).setDepth(-5);
+      scene.add.rectangle(mx, per0, (370 + 23) * 16 - mx, 2, 0x9a96a3).setOrigin(0).setDepth(-5);
       // Betonnen rand van de stationsbak tegen de straat (geen kale snede door de bakstenen).
       scene.add.rectangle(mx - 5, my, 7, 48 * 16 - my, 0x6e6a7c).setOrigin(0).setDepth(0.5);
       scene.add.rectangle(mx - 5, my, 2, 48 * 16 - my, 0x9a96a3).setOrigin(0).setDepth(0.5);
       scene.add.rectangle(mx + 1, my, 1, 48 * 16 - my, 0x1a1423).setOrigin(0).setDepth(0.5);
-      const pz = (300 + 10) * 16;
+      const pz = (370 + 10) * 16;
       for (let i = 0; i < 3; i++) {
         const px = pz + i * 20;
         scene.add.rectangle(px, hal, 6, 18, 0x9a96a3).setOrigin(0, 1).setDepth(-3).setStrokeStyle(1, 0x1a1423);
@@ -131,7 +147,7 @@ export const centraal1 = {
       scene.add.text(pz + 2, hal - 51, 'M52  Noord / Zuid', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' }).setDepth(-5);
       // Mezzanine-vloer (de hal) boven het perron.
       // De hal staat op een dikke betonnen wand die tot de vloer doorloopt, met lampjes en een plint.
-      const hx = (300 + 9) * 16, hb = 6 * 16;
+      const hx = (370 + 9) * 16, hb = 6 * 16;
       scene.add.rectangle(hx, hal + 8, hb, 48 * 16 - hal - 8, 0x5a5468).setOrigin(0).setDepth(-2);
       for (let y = hal + 24; y < 48 * 16; y += 16) scene.add.rectangle(hx, y, hb, 1, 0x4a4458).setOrigin(0).setDepth(-2);
       scene.add.rectangle(hx, hal, hb, 8, 0x9a96a3).setOrigin(0).setDepth(-2);
@@ -140,18 +156,18 @@ export const centraal1 = {
       // Perronwand: de kunstwerken om en om, onderkant op het perron.
       const per = 46 * 16;
       ['ce_wand_snoek', 'ce_wand_klavier'].forEach((k, i) => {
-        for (let x = (300 + 12) * 16 + i * 256; x < mx + mw; x += 512) scene.add.image(x, per, k).setOrigin(0, 1).setDepth(-4);
+        for (let x = (370 + 12) * 16 + i * 256; x < mx + mw; x += 512) scene.add.image(x, per, k).setOrigin(0, 1).setDepth(-4);
       });
       // Twee roltrappen: de traptegels zijn onzichtbaar, de art ligt over de treden.
-      [[300, 32], [300 + 14, 39]].forEach(([tx, ty]) => scene.add.image(tx * 16 + RT_X, ty * 16 + RT_Y, 'ce_roltrap').setOrigin(0).setDepth(-3));
+      [[370, 32], [370 + 14, 39]].forEach(([tx, ty]) => scene.add.image(tx * 16 + RT_X, ty * 16 + RT_Y, 'ce_roltrap').setOrigin(0).setDepth(-3));
       let camH = null;
       return {
         bijwerken() {
           // Camera (Q: zoals Oost): op straat zie je maar een strookje grond; pas bij de trap mag hij mee naar beneden.
           const cam = scene.cameras.main;
-          const doelH = scene.held.x < (300 + 2) * 16 ? (32 + 2) * 16 : 48 * 16;
+          const doelH = scene.held.x < (370 + 2) * 16 ? (32 + 2) * 16 : 48 * 16;
           camH = camH === null ? doelH : camH + Math.max(-8, Math.min(8, doelH - camH));
-          cam.setBounds(0, 0, (361 + 1) * 16, camH);
+          cam.setBounds(0, 0, (431 + 1) * 16, camH);
         },
       };
     },
@@ -165,8 +181,8 @@ export const centraal1 = {
         { tekst: 'Wolven! Pak hem! Alles moet blijven zoals het is!' },
       ],
     }),
-    wolvenjacht({ vanX: 36, totX: 300, snelheid: 110, maxAchter: 200, drempels: [[66, 81]] }),
-    metroVertrek({ vanX: 328, totX: 356, vloer: 46 }),
+    wolvenjacht({ vanX: 36, totX: 152, snelheid: 110, maxAchter: 200, drempels: [[66, 81]] }),
+    metroVertrek({ vanX: 398, totX: 426, vloer: 46 }),
   ],
   dingen: [
     { soort: 'cs', x: 18, y: 32, decor: true },
@@ -180,14 +196,23 @@ export const centraal1 = {
     { soort: 'monument', x: 161, y: 32, decor: true },
     { soort: 'lantaarn', x: 175, y: 32, decor: true },
     { soort: 'bijenkorf', x: 191, y: 32, decor: true },
-    { soort: 'rokin', x: 212, y: 32, decor: true },
-    { soort: 'gevel_wit', x: 234, y: 32, decor: true },
-    { soort: 'rokin', x: 250, y: 32, decor: true },
-    { soort: 'gevel_gracht', x: 270, y: 32, decor: true },
-    { soort: 'gevel_cafe', x: 284, y: 32, decor: true },
-    { soort: 'rokinpaviljoen', x: 296, y: 32, decor: true },
+    { soort: 'gevel_gracht', x: 205, y: 32, decor: true },
+    { soort: 'tramhokje', x: 214, y: 32 },
+    { soort: 'gevel_wit', x: 230, y: 32, decor: true },
+    { soort: 'lantaarn', x: 237, y: 32 },
+    { soort: 'rokin', x: 247, y: 32, decor: true },
+    { soort: 'kraam_rood', x: 243, y: 32 },
+    { soort: 'kraam_blauw', x: 250, y: 32 },
+    { soort: 'kraam_rood', x: 256, y: 32 },
+    { soort: 'gevel_cafe', x: 262, y: 32, decor: true },
+    { soort: 'rokin', x: 282, y: 32, decor: true },
+    { soort: 'gevel_wit', x: 304, y: 32, decor: true },
+    { soort: 'rokin', x: 320, y: 32, decor: true },
+    { soort: 'gevel_gracht', x: 340, y: 32, decor: true },
+    { soort: 'gevel_cafe', x: 354, y: 32, decor: true },
+    { soort: 'rokinpaviljoen', x: 366, y: 32, decor: true },
   ],
-  haakpunten: [{ x: 106, y: 14 }, { x: 115, y: 14 }, { x: 211, y: 18 }, { x: 223, y: 19 }],
+  haakpunten: [{ x: 106, y: 14 }, { x: 115, y: 14 }, { x: 281, y: 18 }, { x: 293, y: 19 }],
   ladders: [],
   // Q 30-11 19:19: meer uitdaging. Een sloopkogel tussen de haakpunten (wachten en dan gaan), meeuwen boven de steigers,
   // ratten op het dak van de Beurs en in de steigertunnel, een slingerende container in de bouwput van het Rokin.
@@ -197,68 +222,76 @@ export const centraal1 = {
     { naam: 'Meeuw', x: 97, vloer: 20 },
     { naam: 'Rat', x: 137, vloer: 25 },
     { naam: 'Meeuw', x: 192, vloer: 22 },
-    { naam: 'Kraanlast', x: 216, vloer: 13, gedrag: [kraanSlinger({ lengte: 130, hoek: 34, tijd: 3.2 })] },
-    { naam: 'Rat', x: 247, vloer: 32 },
-    { naam: 'Rat', x: 254, vloer: 32 },
+    { naam: 'Kraanlast', x: 286, vloer: 13, gedrag: [kraanSlinger({ lengte: 130, hoek: 34, tijd: 3.2 })] },
+    { naam: 'Rat', x: 317, vloer: 32 },
+    { naam: 'Rat', x: 324, vloer: 32 },
+    // Q 1-12: een paar speculanten en wat rustige vijanden op de Dam en het Rokin (geen wolven meer: lopen en vechten).
+    { naam: 'Speculant', x: 168, vloer: 32 },
+    { naam: 'Meeuw', x: 180, vloer: 24 },
+    { naam: 'Speculant', x: 190, vloer: 32 },
+    { naam: 'Rat', x: 208, vloer: 32 },
+    { naam: 'Speculant', x: 230, vloer: 32 },
+    { naam: 'Meeuw', x: 240, vloer: 22 },
+    { naam: 'Deelscooter', x: 260, vloer: 32 },
   ],
   uitroep: [1],
   praters: ['nd_pont', 'zo_sjaal', 'nd_markt'],  // bestaande buurtbewoners
   kaart: [
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                    ########################                                                                                                                ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                 ##################         ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                                                      o  o  o  o  o  o  o                                                                                                                   ###########################                                             ######################################################",
-    "                                                                              ###########                                                                                                                                                   ###########################                                             ######################################################",
-    "                                                                              ###              C                                                                                                                                            ###########################                                             ######################################################",
-    "                                                                     ####     ###             #######                                                                                     o o o o o o                                       ###########################                                             ######################################################",
-    "                                                                              ###                                                                                                                                                           ###########################                                             ######################################################",
-    "                                                                              ###                                         #####                                                            ############                                     ###########################                                             ######################################################",
-    "                                                                          ### ###                                                                                                          ############                                     ###########################   ###                                       ######################################################",
-    "                                                                              ###                                                                                                          ############                                     ###########################   ###                                       ######################################################",
-    "                                                           o o o o            ###                                              ################                 ###                        ############    ###                              ###########################   ###                                       ######################################################",
-    "                                                                     ####     ###                                              ################                 ###                     ###############                                     ###########################   ###                                       ######################################################",
-    "                                                                              ###                                              ################                 ###                     ###############                                     ###########################   ###                                       ######################################################",
-    "                                                                              ###                                              ################                 ###                     ###############                                                                   ###                                       ######################################################",
-    "                                              ############                ### ###                                              ################              #########              ###################                                                                   ###                                       ######################################################",
-    "                                              ############                    ###                                              ################              #########              ###################                                                                   ###                                       ######################################################",
-    "    P                               N        C############           C        ###                                              ################  C N         #########         C    ###################                                C N      o  o  o  o  o  o  o  o C  ###                           C           ######################################################",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      #####################       ######################################################",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ######################      ######################################################",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ########################                                                          ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      #########################                                                         ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ##########################                                                        ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ############################                                                      ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      #############################  C                                                  ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ###################################                                               ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ####################################                                              ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ######################################                                            ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      #######################################                                           ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ########################################                                          ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ##########################################                                        ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ###########################################                                       ",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ##################################################################################",
-    "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ##################################################################################"
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                    ########################                                                                                                                                                                                      ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                       ##################         ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                                                      o  o  o  o  o  o  o                                                                                                                                                                                         ###########################                                             ######################################################",
+    "                                                                              ###########                                                                                                                                                                                                                         ###########################                                             ######################################################",
+    "                                                                              ###              C                                                                                                                                                                                                                  ###########################                                             ######################################################",
+    "                                                                     ####     ###             #######                                                                                                                                                                                                             ###########################                                             ######################################################",
+    "                                                                              ###                                                                                                                                                                                                                                 ###########################                                             ######################################################",
+    "                                                                              ###                                         #####                                                                                                                                                                                   ###########################                                             ######################################################",
+    "                                                                          ### ###                                                                                                                                                                                                                                 ###########################   ###                                       ######################################################",
+    "                                                                              ###                                                                                                                                                                                                                                 ###########################   ###                                       ######################################################",
+    "                                                           o o o o            ###                                              ################                                                                                                                                  ###                              ###########################   ###                                       ######################################################",
+    "                                                                     ####     ###                                              ################                                                                                                                                                                   ###########################   ###                                       ######################################################",
+    "                                                                              ###                                              ################                                                                       o o o                                                                                       ###########################   ###                                       ######################################################",
+    "                                                                              ###                                              ################                                                                                                                                                                                                 ###                                       ######################################################",
+    "                                              ############                ### ###                                              ################                                                                                                                                                                                                 ###                                       ######################################################",
+    "                                              ############                    ###                                              ################                 o   o   o   o   o   o   o   o   o                                                                                                                                               ###                                       ######################################################",
+    "    P                               N        C############           C        ###                                              ################  C      N                                               C                                            C                                                       C N      o  o  o  o  o  o  o  o C  ###                           C           ######################################################",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      #####################       ######################################################",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ######################      ######################################################",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ########################                                                          ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      #########################                                                         ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ##########################                                                        ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ############################                                                      ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      #############################  C                                                  ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ###################################                                               ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ####################################                                              ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ######################################                                            ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      #######################################                                           ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ########################################                                          ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ##########################################                                        ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ###########################################                                       ",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ##################################################################################",
+    "#######################################     ##############          #############                                              #############################################################################################    #############################################                               #############   ####   ####   ##############      ##################################################################################"
   ],
   bordjes: [
     { x: 6, y: 32 - 3, tekst: 'Amsterdam Centraal' },
     { x: 70, y: 32 - 3, tekst: 'Damrak' },
     { x: 150, y: 32 - 3, tekst: 'De Dam' },
     { x: 202, y: 32 - 3, tekst: 'Rokin' },
-    { x: 297, y: 32 - 5, tekst: 'metro Rokin  M52' },
+    { x: 367, y: 32 - 5, tekst: 'metro Rokin  M52' },
   ],
   gesprekken: [
     [ // 2 conducteur (uitroep: rennen!)
@@ -267,6 +300,7 @@ export const centraal1 = {
       { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Onder de kraan hangt een sloopkogel. Wacht tot hij wegzwaait, dan je rankenhaak. Ga naar metro Rokin, en snel!' },
     ],
     [ // 3 op de Dam
+      { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Die wolven durven niet op de Dam, hier zijn te veel mensen. Maar kijk uit: op het Rokin lopen speculanten.' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Status Quo? Die zit niet hier. Die zit op de Zuidas, bij station Zuid, tussen de glazen torens.' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Neem de metro bij het Rokin. Die gaat in één keer naar Zuid!' },
     ],
