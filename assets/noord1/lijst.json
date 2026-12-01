@@ -164,7 +164,7 @@
    "bestand": "vijanden/vijand_Opschaler_a.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.6
+   "schaal": 0.8
   },
   "vijand_Kiloknaller_b": {
    "bestand": "vijanden/vijand_Kiloknaller_b.png",
@@ -188,7 +188,7 @@
    "bestand": "vijanden/vijand_Opschaler_b.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.6
+   "schaal": 0.8
   },
   "vijand_Kiloknaller_c": {
    "bestand": "vijanden/vijand_Kiloknaller_c.png",
@@ -212,7 +212,7 @@
    "bestand": "vijanden/vijand_Opschaler_c.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.6
+   "schaal": 0.8
   },
   "vijand_Gifspuit": {
    "bestand": "vijanden/vijand_Gifspuit.png",
