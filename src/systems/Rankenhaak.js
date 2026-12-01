@@ -41,13 +41,25 @@ export function maakHaakpunten(scene, level) {
   (level.kaart || []).forEach((rij, y) => {
     for (let x = 0; x < rij.length; x++) if (rij[x] === '@') punten.push({ x: x * T + T / 2, y: y * T + T / 2 });
   });
-  scene.haakpunten = punten.map((p) => ({ ...p, beeld: tekenPunt(scene, p) }));
+  scene.haakpunten = punten.map((p) => ({ ...p, beeld: tekenPunt(scene, p, level.haakStijl) }));
   scene.haakRank = scene.add.graphics().setDepth(9);
   scene.haakDoel = scene.add.graphics().setDepth(9);
 }
 
-function tekenPunt(scene, p) {
+function tekenPunt(scene, p, stijl) {
   const g = scene.add.graphics().setDepth(2);
+  if (stijl === 'lamp') {
+    // Zuid (Q 1-12): een moderne hanglamp aan een staalkabel boven het plein; je haakt aan de ring eronder.
+    g.lineStyle(3, 0x1a1423).lineBetween(p.x, p.y - 400, p.x, p.y - 12);
+    g.lineStyle(1, 0x9a96a3).lineBetween(p.x, p.y - 400, p.x, p.y - 12);
+    g.fillStyle(0x1a1423).fillRect(p.x - 10, p.y - 13, 20, 8);
+    g.fillStyle(0x4a4458).fillRect(p.x - 9, p.y - 12, 18, 5); g.fillStyle(0x6e6a7c).fillRect(p.x - 9, p.y - 12, 18, 1);
+    g.fillStyle(0xfff4b0).fillRect(p.x - 8, p.y - 7, 16, 2);
+    g.fillStyle(0xfff4b0, 0.18).fillTriangle(p.x - 8, p.y - 6, p.x + 8, p.y - 6, p.x + 16, p.y + 16).fillTriangle(p.x - 8, p.y - 6, p.x - 16, p.y + 16, p.x + 16, p.y + 16);
+    g.lineStyle(3, 0x1a1423).strokeCircle(p.x, p.y, 4);
+    g.lineStyle(1, 0xf2b33d).strokeCircle(p.x, p.y, 4);
+    return g;
+  }
   g.fillStyle(0x1a1423).fillCircle(p.x, p.y, 6);
   g.fillStyle(0x3f8a2e).fillCircle(p.x, p.y, 5);
   g.fillStyle(0x77b35a).fillCircle(p.x - 1, p.y - 1, 3);

@@ -42,23 +42,35 @@ export const statusQuo = (o = {}) => (scene) => {
 // Plaatjes en animaties (laden als ze er nog niet zijn).
 function laad(scene, klaar) {
   const L = scene.load; let nodig = false;
-  const strook = (k, b = 128) => { if (!scene.textures.exists(k)) { L.spritesheet(k, `${MAP}${k}.png`, { frameWidth: b, frameHeight: b }); nodig = true; } };
+  // Q 1-12: fase 1 is 0,6x zo groot (eigen kleinere stroken van 91 px), de rest 152 px (ruimte voor rook, niets afgesneden).
+  const maat = (k) => (k.includes('_f1_') || k.endsWith('normaal_f1') ? 91 : 152);
+  const strook = (k, b = maat(k)) => { if (!scene.textures.exists(k)) { L.spritesheet(k, `${MAP}${k}.png`, { frameWidth: b, frameHeight: b }); nodig = true; } };
   const los = (k, bestand = k) => { if (!scene.textures.exists(k)) { L.image(k, `${MAP}${bestand}.png`); nodig = true; } };
   [1, 2, 3].forEach((f) => { strook(`statusquo_f${f}_stil`); strook(`statusquo_f${f}_lopen`);
     ['telegraph', 'aanval', 'geraakt'].forEach((d) => los(`statusquo_f${f}_${d}`)); });
   los('statusquo_f1_oproepen'); los('statusquo_normaal');
+  ['statusquo_f1_koffer', 'statusquo_f1_knip', 'statusquo_f2_zweep', 'statusquo_f2_storm', 'statusquo_f3_maskers'].forEach((k) => strook(k));
+  // Projectielen (getekend, met dikke rand, zodat altijd duidelijk is wat je raakt).
+  los('sq_masker'); los('sq_das'); los('sq_daspunt');
+  if (!scene.textures.exists('sq_golf')) { L.spritesheet('sq_golf', `${MAP}sq_golf.png`, { frameWidth: 28, frameHeight: 22 }); nodig = true; }
   strook('statusquo_normaal_taunt', 96);
   ['overgang_normaal_f1', 'overgang_f1_f2', 'overgang_f2_f3', 'verslagen'].forEach((k) => strook(`statusquo_${k}`));
   if (!scene.textures.exists('portret_statusquo_gg')) { L.image('portret_statusquo_gg', `${MAP}portret_statusquo.png`); nodig = true; }
   const anims = () => {
     const A = scene.anims; const fr = (k) => A.generateFrameNumbers(k);
     const maak = (key, tex, fps, rep) => { if (!A.exists(key) && scene.textures.exists(tex)) A.create({ key, frames: fr(tex), frameRate: fps, repeat: rep }); };
-    [1, 2, 3].forEach((f) => { maak(`sq_f${f}_stil`, `statusquo_f${f}_stil`, 9, -1); maak(`sq_f${f}_lopen`, `statusquo_f${f}_lopen`, 8, -1); });
+    [1, 2, 3].forEach((f) => { maak(`sq_f${f}_stil`, `statusquo_f${f}_stil`, 9, -1); maak(`sq_f${f}_lopen`, `statusquo_f${f}_lopen`, 11, -1); });
     maak('sq_taunt', 'statusquo_normaal_taunt', 8, -1);
     maak('sq_naar1', 'statusquo_overgang_normaal_f1', 9, 0);
     maak('sq_naar2', 'statusquo_overgang_f1_f2', 9, 0);
     maak('sq_naar3', 'statusquo_overgang_f2_f3', 9, 0);
     maak('sq_verslagen', 'statusquo_verslagen', 9, 0);
+    maak('sq_f1_koffer', 'statusquo_f1_koffer', 11, 0);
+    maak('sq_f1_knip', 'statusquo_f1_knip', 16, 0);
+    maak('sq_f2_zweep', 'statusquo_f2_zweep', 14, 0);
+    maak('sq_f2_storm', 'statusquo_f2_storm', 16, -1);
+    maak('sq_f3_maskers', 'statusquo_f3_maskers', 11, 0);
+    maak('sq_golf', 'sq_golf', 12, -1);
     klaar();
   };
   if (!nodig) { anims(); return; }
@@ -82,20 +94,22 @@ class StatusQuo {
     this.dingen = [];        // schokgolven, maskers, zweep
     this.graaiers = [];
     this.y0 = 0;             // voeten boven de vloer (zweven)
-    const x = this.tot - 6 * TEGEL;
+    const x = this.midden + 6 * TEGEL;   // Q 1-12: zo dichtbij dat jullie bij het gesprek allebei in beeld staan (het plein is breder)
     this.beeld = scene.add.rectangle(x, this.vloer, 40, 96, 0x6e6a7c).setOrigin(0.5, 1).setStrokeStyle(3, 0x1a1423).setDepth(8).setVisible(false);
     laad(scene, () => {
       if (!scene.textures.exists('statusquo_normaal')) return;
       const oud = this.beeld;
-      this.beeld = scene.add.sprite(oud.x, this.vloer + 5, 'statusquo_normaal').setOrigin(0.5, 1).setDepth(8).setFlipX(true);
+      // Q 1-12: de gewone vorm 0,8x zo groot; de stroken hebben hun voeten op de onderste rij (niet zweven).
+      this.beeld = scene.add.sprite(oud.x, this.vloer + 2, 'statusquo_normaal').setOrigin(0.5, 1).setDepth(8).setFlipX(true).setScale(0.8);
       if (scene.anims.exists('sq_taunt')) this.beeld.play('sq_taunt');
       oud.destroy();
     });
     // Levensbalk bovenin (pas zichtbaar als het gevecht begint).
-    this.balk = scene.add.rectangle(100, 32, 200, 6, 0xd64045).setOrigin(0, 0.5).setScrollFactor(0).setDepth(44).setVisible(false);
-    this.balkRand = scene.add.rectangle(99, 32, 202, 8).setStrokeStyle(1, 0xffffff).setOrigin(0, 0.5).setScrollFactor(0).setDepth(44).setVisible(false);
-    this.faseTekst = scene.add.text(200, 42, '', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 2 })
-      .setOrigin(0.5, 0).setScrollFactor(0).setDepth(44).setVisible(false);
+    this.balk = scene.add.rectangle(100, 215, 200, 6, 0xd64045).setOrigin(0, 0.5).setScrollFactor(0).setDepth(44).setVisible(false);
+    this.balkRand = scene.add.rectangle(99, 215, 202, 8).setStrokeStyle(1, 0xffffff).setOrigin(0, 0.5).setScrollFactor(0).setDepth(44).setVisible(false);
+    // Q 1-12: balk en naam onderin (zoals bij de andere bazen), niet over de score heen.
+    this.faseTekst = scene.add.text(8, 24, '', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 2 })
+      .setOrigin(0, 0).setScrollFactor(0).setDepth(44).setVisible(false);
     this.naam = null;
     // Het hek dat achter je dichtgaat (zichtbaar, geen onzichtbare muur).
     this.hek = scene.add.rectangle(this.van, this.vloer, 10, 0, 0x2e2639).setOrigin(0.5, 1).setDepth(9).setStrokeStyle(1, 0x9a96a3);
@@ -109,9 +123,10 @@ class StatusQuo {
 
   // Raakvlak: het figuur zit niet precies midden in het plaatje (kijkt naar rechts, iets naar links geschoven).
   get vlak() {
-    const b = this.fase === 2 ? 56 : 46; const h = this.fase === 3 ? 100 : 98;
-    const cx = this.beeld.x - (this.sprite ? (this.beeld.flipX ? -8 : 8) : 0);
-    const onder = this.beeld.y - (this.sprite ? 5 : 0);
+    // Q 1-12: het raakvlak past precies om het lijf (fase 1 is 0,6x zo groot).
+    const b = [0, 30, 56, 46][this.fase]; const h = [0, 60, 98, 100][this.fase];
+    const cx = this.beeld.x - (this.sprite ? (this.beeld.flipX ? -1 : 1) * (this.fase === 1 ? 5 : 8) : 0);
+    const onder = this.beeld.y;
     return new Phaser.Geom.Rectangle(cx - b / 2, onder - h, b, h);
   }
 
@@ -159,9 +174,10 @@ class StatusQuo {
     s.cameras.main.shake(900, 0.006);
     this.rook(this.beeld.x, this.vloer, 24);
     if (this.sprite && s.anims.exists('sq_naar1')) {
+      this.beeld.setScale(1).setY(this.vloer);
       this.beeld.play('sq_naar1');
       this.beeld.once('animationcomplete', () => this.begin());
-    } else s.time.delayedCall(900, () => this.begin());
+    } else s.time.delayedCall(900, () => { this.beeld.setScale && this.beeld.setScale(1); this.begin(); });
   }
 
   begin() {
@@ -174,7 +190,7 @@ class StatusQuo {
     [this.balk, this.balkRand, this.faseTekst].forEach((d) => d.setVisible(true));
     this.faseTekst.setText(`fase 1: ${NAAM[1]}`);
     if (this.naam) this.naam.destroy();
-    this.naam = toonBaasNaam(s, 'status_quo', 'STATUS QUO', 4, 0);
+    this.naam = toonBaasNaam(s, 'status_quo', 'STATUS QUO', 210, 1);
     s.zegIets && s.zegIets(this.beeld, ZEGT[1]);
     this.volgende(1.2);
   }
@@ -196,7 +212,7 @@ class StatusQuo {
     } else {
       this.vy += 900 * dt;
       this.beeld.x += this.vx * dt; this.beeld.y += this.vy * dt;
-      if (this.beeld.y >= this.vloer + 5) { this.beeld.y = this.vloer + 5; this.vy = 0; }
+      if (this.beeld.y >= this.vloer) { this.beeld.y = this.vloer; this.vy = 0; }
     }
     const minX = this.van + 30, maxX = this.tot - 30;
     if (this.beeld.x < minX || this.beeld.x > maxX) {
@@ -259,11 +275,12 @@ class StatusQuo {
     this.deel = 'tele'; this.vx = 0;
     this.roep();
     geluid.effect('dash', { toon: 0.6 });
-    if (a === 'koffer') { this.t = 0.8; this.toon(`statusquo_f1_telegraph`); }
-    else if (a === 'oproepen') { this.t = 0.5; this.toon(this.fase === 1 ? 'statusquo_f1_oproepen' : `statusquo_f${this.fase}_telegraph`); }
-    else if (a === 'zweep') { this.t = 0.65; this.toon('statusquo_f2_telegraph'); }
+    // Q 1-12: elke aanval is een echte animatie (opzwaaien, toeslaan); het laatste frame valt samen met de klap.
+    if (a === 'koffer') { this.t = 0.8; this.toon('statusquo_f1_telegraph', 'sq_f1_koffer'); }
+    else if (a === 'oproepen') { this.t = 0.55; if (this.fase === 1) this.toon('statusquo_f1_oproepen', 'sq_f1_knip'); else this.toon(`statusquo_f${this.fase}_telegraph`); }
+    else if (a === 'zweep') { this.t = 0.65; this.toon('statusquo_f2_telegraph', 'sq_f2_zweep'); }
     else if (a === 'storm') { this.t = 0.7; this.toon('statusquo_f2_telegraph'); }
-    else if (a === 'maskers') { this.t = 0.85; this.zweef(true, this.vloer - 36); this.toon('statusquo_f3_telegraph'); }
+    else if (a === 'maskers') { this.t = 0.85; this.zweef(true, this.vloer - 36); this.toon('statusquo_f3_telegraph', 'sq_f3_maskers'); }
     else if (a === 'grijs') {
       // Hij zweeft naar het middenplatform; de vloer begint te roken (waarschuwing).
       this.t = 1.1; this.toon('statusquo_f3_telegraph');
@@ -277,10 +294,15 @@ class StatusQuo {
     const s = this.scene; const a = this.actie;
     this.deel = 'aanval';
     if (a === 'koffer') {
-      this.t = 0.3; this.toon('statusquo_f1_aanval');
+      this.t = 0.3; if (!s.anims.exists('sq_f1_koffer')) this.toon('statusquo_f1_aanval');
       s.cameras.main.shake(200, 0.009); geluid.effect('geraakt', { toon: 0.4 });
-      [-1, 1].forEach((k) => this.dingen.push({ soort: 'golf', x: this.vlak.centerX + k * 24, k, t: 2.2,
-        beeld: s.add.rectangle(0, this.vloer, 14, 14, 0xf4efe4).setOrigin(0.5, 1).setDepth(9).setStrokeStyle(2, 0x1a1423) }));
+      // Twee schokgolven van stof en munten over de vloer (spring eroverheen of ga op een luifel).
+      [-1, 1].forEach((k) => {
+        const beeld = s.textures.exists('sq_golf')
+          ? s.add.sprite(0, this.vloer, 'sq_golf').setOrigin(0.5, 1).setDepth(9).setFlipX(k < 0).play('sq_golf')
+          : s.add.rectangle(0, this.vloer, 14, 14, 0xf4efe4).setOrigin(0.5, 1).setDepth(9).setStrokeStyle(2, 0x1a1423);
+        this.dingen.push({ soort: 'golf', x: this.vlak.centerX + k * 18, k, t: 2.2, beeld });
+      });
     } else if (a === 'oproepen') {
       this.t = 0.4;
       const n = this.fase === 3 ? 1 : 2;
@@ -295,29 +317,31 @@ class StatusQuo {
       }
       this.munten(this.vlak.centerX + this.richting * 20, this.vlak.top + 20);
     } else if (a === 'zweep') {
-      this.t = 0.35; this.toon('statusquo_f2_aanval');
+      this.t = 0.35; if (!s.anims.exists('sq_f2_zweep')) this.toon('statusquo_f2_aanval');
       geluid.effect('dash', { toon: 1.6 });
-      // Laag en ver: op borsthoogte van de held. Bukken, springen of hoger staan.
+      // Laag en ver: op borsthoogte van de held. Bukken, springen of hoger staan. De das schiet uit en trekt terug.
       const x0 = this.vlak.centerX + this.richting * 20;
-      const z = { soort: 'zweep', x0, x1: x0 + this.richting * 190, y0: this.vloer - 38, y1: this.vloer - 27, t: 0.3, beeld: s.add.graphics().setDepth(9) };
-      z.beeld.fillStyle(0x1a1423).fillRect(Math.min(z.x0, z.x1), z.y0 - 1, 190, z.y1 - z.y0 + 2);
-      z.beeld.fillStyle(0xd64045).fillRect(Math.min(z.x0, z.x1), z.y0 + 1, 190, z.y1 - z.y0 - 2);
-      z.beeld.fillStyle(0xfff4b0).fillCircle(z.x1, (z.y0 + z.y1) / 2, 6);
+      const z = { soort: 'zweep', x0, x1: x0 + this.richting * 190, y0: this.vloer - 37, y1: this.vloer - 29, t: 0.34 };
+      const c = s.add.container(x0, (z.y0 + z.y1) / 2).setDepth(9);
+      const band = s.add.tileSprite(0, 0, 4, 8, 'sq_das').setOrigin(this.richting > 0 ? 0 : 1, 0.5);
+      const punt = s.add.image(0, 0, 'sq_daspunt').setFlipX(this.richting < 0);
+      c.add([band, punt]); z.beeld = c;
+      s.tweens.add({ targets: band, width: 190, duration: 110, ease: 'Quad.out', yoyo: true, hold: 120,
+        onUpdate: () => punt.setX(this.richting * band.width) });
       this.dingen.push(z);
     } else if (a === 'storm') {
-      this.t = 0; this.toon(null, 'sq_f2_lopen');
+      this.t = 0; this.toon(null, s.anims.exists('sq_f2_storm') ? 'sq_f2_storm' : 'sq_f2_lopen');
       this.vx = this.richting * 300;
     } else if (a === 'maskers') {
-      this.t = 0.4; this.toon('statusquo_f3_aanval');
+      this.t = 0.4; if (!s.anims.exists('sq_f3_maskers')) this.toon('statusquo_f3_aanval');
       const bx = this.vlak.centerX + this.richting * 24, by = this.vlak.top + 24;
       [-0.22, 0, 0.22].forEach((d, i) => {
         const hoek = Math.atan2(this.held.body.center.y - by, this.held.x - bx) + d;
         s.time.delayedCall(i * 120, () => {
           if (this.over) return;
-          const m = s.add.container(bx, by).setDepth(9);
-          m.add(s.add.circle(0, 0, 8, 0xf4efe4).setStrokeStyle(2, 0x1a1423));
-          m.add(s.add.rectangle(-3, -2, 2, 3, 0x1a1423)); m.add(s.add.rectangle(3, -2, 2, 3, 0x1a1423));
-          m.add(s.add.rectangle(0, 3, 9, 2, 0x1a1423));
+          // Een grijnsmasker (uit zijn eigen tekening), met een rookstaart erachter.
+          const m = s.textures.exists('sq_masker') ? s.add.image(bx, by, 'sq_masker').setDepth(9).setFlipX(this.richting < 0)
+            : s.add.circle(bx, by, 8, 0xf4efe4).setStrokeStyle(2, 0x1a1423).setDepth(9);
           this.dingen.push({ soort: 'masker', beeld: m, vx: Math.cos(hoek) * 135, vy: Math.sin(hoek) * 135, t: 4 });
         });
       });
@@ -335,7 +359,7 @@ class StatusQuo {
 
   zweef(aan, y) {
     this.zweeft = aan; this.vy = 0;
-    if (aan) this.doelY = y + 5; else this.doelY = this.vloer + 5;
+    if (aan) this.doelY = y; else this.doelY = this.vloer;
   }
 
   suf() {
@@ -356,15 +380,18 @@ class StatusQuo {
       d.t -= dt;
       if (d.soort === 'golf') {
         d.x += d.k * 230 * dt; d.beeld.setPosition(d.x, this.vloer);
-        if (!this.over && opVloer && Math.abs(held.x - d.x) < 12 && held.raak(d.x - d.k * 20)) s.hud.werkBij();
+        if (!this.over && opVloer && Math.abs(held.x - d.x) < 11 && held.raak(d.x - d.k * 20)) s.hud.werkBij();
         if (d.t <= 0 || d.x < this.van || d.x > this.tot) { d.beeld.destroy(); return false; }
       } else if (d.soort === 'zweep') {
         const r = new Phaser.Geom.Rectangle(Math.min(d.x0, d.x1), d.y0, Math.abs(d.x1 - d.x0), d.y1 - d.y0);
         if (!this.over && raakt(r, held.raakVak) && held.raak(this.beeld.x)) s.hud.werkBij();
         if (d.t <= 0) { d.beeld.destroy(); return false; }
       } else if (d.soort === 'masker') {
-        d.beeld.x += d.vx * dt; d.beeld.y += d.vy * dt; d.beeld.angle += 200 * dt;
-        const r = new Phaser.Geom.Rectangle(d.beeld.x - 8, d.beeld.y - 8, 16, 16);
+        d.beeld.x += d.vx * dt; d.beeld.y += d.vy * dt; d.beeld.angle = Math.sin(d.t * 14) * 12;
+        d.rook = (d.rook || 0) - dt;
+        if (d.rook <= 0) { d.rook = 0.05; const c = s.add.circle(d.beeld.x - d.vx * 0.06, d.beeld.y - d.vy * 0.06, 3, 0x6e6a7c, 0.7).setDepth(8);
+          s.tweens.add({ targets: c, alpha: 0, scale: 0.3, duration: 300, onComplete: () => c.destroy() }); }
+        const r = new Phaser.Geom.Rectangle(d.beeld.x - 7, d.beeld.y - 8, 14, 16);
         if (!this.over && raakt(r, held.raakVak) && held.raak(d.beeld.x)) { s.hud.werkBij(); d.t = 0; }
         if (held.slagVlak && held.slaat && raakt(r, held.slagVlak)) { d.t = 0; geluid.effect('raak'); this.munten(d.beeld.x, d.beeld.y, 3); }
         if (d.t <= 0 || this.over) { d.beeld.destroy(); return false; }
@@ -423,7 +450,7 @@ class StatusQuo {
     this.grijs.clear(); this.grijsAan = false;
     this.fase += 1; this.treffers = 0; this.stap = -1; this.vx = 0;
     this.zweef(this.fase === 3, this.vloer - 36);
-    if (this.fase === 3) this.beeld.y = this.vloer + 5;
+    if (this.fase === 3) this.beeld.y = this.vloer;
     s.cameras.main.flash(300, 255, 255, 255);
     s.cameras.main.shake(800, 0.008);
     this.rook(this.beeld.x, this.vloer, 20);
@@ -434,7 +461,11 @@ class StatusQuo {
       this.stil(); this.knipper = 0.8; this.vecht = true; this.volgende(0.8);
     };
     const anim = `sq_naar${this.fase}`;
-    if (this.sprite && s.anims.exists(anim)) { this.beeld.play(anim); this.beeld.once('animationcomplete', klaar); }
+    if (this.sprite && s.anims.exists(anim)) {
+      // De overgang naar fase 2 is op ware grootte getekend: hij groeit van 0,6 naar 1 tijdens het oppompen.
+      if (this.fase === 2) { this.beeld.setScale(0.6); s.tweens.add({ targets: this.beeld, scale: 1, duration: 900, ease: 'Back.out' }); }
+      this.beeld.play(anim); this.beeld.once('animationcomplete', klaar);
+    }
     else s.time.delayedCall(1000, klaar);
   }
 
@@ -447,7 +478,7 @@ class StatusQuo {
     // De geldgraaiers op het plein krijgen hun kleur terug.
     this.graaiers.forEach((g) => { if (g.active && !g.ko) { s.hartjes && s.hartjes(g.x, g.y - 20, 4); g.ruimOp(); } });
     s.cameras.main.flash(500, 255, 244, 176);
-    s.tweens.add({ targets: this.beeld, y: this.vloer + 5, duration: 400 });
+    s.tweens.add({ targets: this.beeld, y: this.vloer, duration: 400 });
     const weg = () => s.time.delayedCall(500, () => s.events.emit('statusQuoVerslagen'));
     if (this.sprite && s.anims.exists('sq_verslagen')) { this.beeld.play('sq_verslagen'); this.beeld.once('animationcomplete', weg); }
     else { s.tweens.add({ targets: this.beeld, alpha: 0, scaleX: 0.2, scaleY: 0.2, duration: 1400 }); s.time.delayedCall(1400, weg); }

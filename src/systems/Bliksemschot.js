@@ -156,8 +156,10 @@ function beweeg(scene, f, dt) {
   scene.vijanden.controleerSlag(f.vlak, f.x - f.kant * 40, BLIKSEM.KRACHT); // projectielen kapot
   if (scene.baas && scene.baas.raakBliksem) { if (scene.baas.raakBliksem(f.vlak)) { stop(scene, f); return; } }
   else if (scene.baas) scene.baas.raakSlag(f.vlak);
-  // Tegen een muur, of te ver: weg.
-  if (f.weg > BLIKSEM.BEREIK || scene.lvl.laag.getTileAtWorldXY(f.x, f.y)) stop(scene, f);
+  // Tegen een muur, of te ver: weg. Platforms waar je van onderen door kunt springen (bijv. het AEX-bord op Zuid)
+  // houden de bliksem niet tegen (Q 1-12).
+  const t = scene.lvl.laag.getTileAtWorldXY(f.x, f.y);
+  if (f.weg > BLIKSEM.BEREIK || (t && t.index > 0 && (t.collideLeft || t.collideRight))) stop(scene, f);
 }
 
 function stop(scene, f) {
