@@ -67,7 +67,9 @@
   "ding_podium": "dingen/podium.png",
   "ding_station": "dingen/station.png",
   "portret_zo_pionier": "portretten/portret_zo_pionier.png",
-  "zo_zonnepaneel": "zo_zonnepaneel.png"
+  "zo_zonnepaneel": "zo_zonnepaneel.png",
+  "portret_mister_money": "portretten/portret_mister_money.png",
+  "portret_rendementdenker": "portretten/portret_rendementdenker.png"
  },
  "stroken": {
   "zo_steward": {
@@ -351,6 +353,60 @@
    "b": 24,
    "h": 24,
    "schaal": 0.75
+  },
+  "vijand_Olievreter": {
+   "bestand": "vijanden/vijand_Olievreter.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Datacentrale": {
+   "bestand": "vijanden/vijand_Datacentrale.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Lobby": {
+   "bestand": "vijanden/vijand_Lobby.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.72
+  },
+  "vijand_Scooter1": {
+   "bestand": "vijanden/vijand_Scooter1.png",
+   "b": 48,
+   "h": 48,
+   "schaal": 1.6
+  },
+  "vijand_Scooter2": {
+   "bestand": "vijanden/vijand_Scooter2.png",
+   "b": 48,
+   "h": 48,
+   "schaal": 1.6
+  },
+  "vijand_Scooter3": {
+   "bestand": "vijanden/vijand_Scooter3.png",
+   "b": 48,
+   "h": 48,
+   "schaal": 1.6
+  },
+  "vijand_Rendementdenker": {
+   "bestand": "vijanden/vijand_Rendementdenker.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.75
+  },
+  "vijand_MisterMoney": {
+   "bestand": "vijanden/vijand_MisterMoney.png",
+   "b": 96,
+   "h": 96,
+   "schaal": 0.8
+  },
+  "vijand_Energieprijs": {
+   "bestand": "vijanden/vijand_Energieprijs.png",
+   "b": 48,
+   "h": 48,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -992,6 +1048,150 @@
    ],
    "fps": 1,
    "herhaal": true
+  },
+  "vijand_Olievreter_stil": {
+   "strook": "vijand_Olievreter",
+   "frames": [
+    0,
+    9
+   ],
+   "fps": 7,
+   "herhaal": true
+  },
+  "vijand_Olievreter_lopen": {
+   "strook": "vijand_Olievreter",
+   "frames": [
+    0,
+    9
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "vijand_Olievreter_gooien": {
+   "strook": "vijand_Olievreter",
+   "frames": [
+    10,
+    18
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Datacentrale_stil": {
+   "strook": "vijand_Datacentrale",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Datacentrale_lopen": {
+   "strook": "vijand_Datacentrale",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Datacentrale_hop": {
+   "strook": "vijand_Datacentrale",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Datacentrale_laden": {
+   "strook": "vijand_Datacentrale",
+   "frames": [
+    9,
+    14
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Datacentrale_schieten": {
+   "strook": "vijand_Datacentrale",
+   "frames": [
+    15,
+    15
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Lobby_stil": {
+   "strook": "vijand_Lobby",
+   "frames": [
+    0,
+    15
+   ],
+   "fps": 16,
+   "herhaal": true
+  },
+  "vijand_Lobby_lopen": {
+   "strook": "vijand_Lobby",
+   "frames": [
+    0,
+    15
+   ],
+   "fps": 16,
+   "herhaal": true
+  },
+  "vijand_Rendementdenker_stil": {
+   "strook": "vijand_Rendementdenker",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Rendementdenker_laden": {
+   "strook": "vijand_Rendementdenker",
+   "frames": [
+    1,
+    6
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "vijand_Rendementdenker_schieten": {
+   "strook": "vijand_Rendementdenker",
+   "frames": [
+    7,
+    8
+   ],
+   "fps": 8,
+   "herhaal": false
+  },
+  "vijand_MisterMoney_stil": {
+   "strook": "vijand_MisterMoney",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_MisterMoney_lopen": {
+   "strook": "vijand_MisterMoney",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_MisterMoney_gooien": {
+   "strook": "vijand_MisterMoney",
+   "frames": [
+    9,
+    13
+   ],
+   "fps": 10,
+   "herhaal": false
   }
  },
  "lagen": [
@@ -1009,5 +1209,25 @@
   }
  ],
  "decor": [],
- "onzichtbaar": []
+ "onzichtbaar": [],
+ "raakvlakken": {
+  "vijand_Olievreter": {
+   "onder": 6
+  },
+  "vijand_Lobby": {
+   "onder": 10
+  },
+  "vijand_Scooter1": {
+   "onder": 5
+  },
+  "vijand_Scooter2": {
+   "onder": 5
+  },
+  "vijand_Scooter3": {
+   "onder": 5
+  },
+  "vijand_Energieprijs": {
+   "onder": 4
+  }
+ }
 }

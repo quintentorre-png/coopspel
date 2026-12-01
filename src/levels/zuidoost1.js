@@ -7,10 +7,12 @@
 //            het Bijlmerplein met de boog, het stadsdeelkantoor met de trappen.
 //   160-203  Onder het spoor door (of eroverheen): het wordt druk met supporters.
 //   203-296  ArenA Boulevard: Pathé ArenA, AFAS Live, een kleine Ziggo Dome, het kleurrijke gebouw, de Johan Cruijff ArenA.
+//   268-294  Voor de ArenA: filmpje en minibaas Mister Money (systems/MisterMoney.js). Tussen de supporters rijden scooters.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
 import { ZUIDOOST_DINGEN } from './zuidoost_dingen.js';
 import { ZUIDOOST1_GEBOUWEN } from './zuidoost1_gebouwen.js';
+import { misterMoney } from '../systems/MisterMoney.js';
 
 export const zuidoost1 = {
   naam: 'Zuidoost 1: Bijlmer ArenA',
@@ -52,6 +54,8 @@ export const zuidoost1 = {
     { soort: 'vlag', x: 291 },
   ],
   ladders: [],
+  // Minibaas (Q 1-12): voor de ArenA verkoopt Mister Money datacentrales aan rendementdenkers. Hekken dicht tot hij KO is.
+  systemen: [misterMoney({ links: 268, rechts: 294, x: 283, vloer: 34 })],
   vijanden: [
     { naam: 'Poortganger', x: 8, vloer: 29.375 },
     { naam: 'Poortganger', x: 18, vloer: 29.375 },
@@ -142,6 +146,9 @@ export const zuidoost1 = {
     { naam: 'Kauw', x: 243, vloer: 34, fase: 1 },
     { naam: 'Kauw', x: 245, vloer: 34, fase: 2 },
     { naam: 'Veegwagen', x: 228, vloer: 34 },
+    { naam: 'Scooter', x: 186, vloer: 34 },
+    { naam: 'Scooter', x: 214, vloer: 34 },
+    { naam: 'Scooter', x: 240, vloer: 34 },
   ],
   vanzelfPraten: [1],
   uitroep: [1],
@@ -184,7 +191,7 @@ export const zuidoost1 = {
     "                                                                                                                                                                                                                                                                                                            ",
     "                                                                                                                                                                                                                                                                                                            ",
     "                                                                                                                                                                                                                                                                                                            ",
-    "                                                    C                         N                     C               N                       C                                                                 C                                           C           N                         N           ",
+    "                                                    C                         N                     C               N                       C                                                                 C                                           C           N                                  N  ",
     "############################################################################################################################################################################################################################################################################################################",
     "############################################################################################################################################################################################################################################################################################################"
   ],
@@ -218,7 +225,7 @@ export const zuidoost1 = {
       { spreker: 'Sjaalverkoopster', portret: 'portret_zo_sjaal', tekst: 'Vroeger stond ik hier alleen. Nu kopen we met een paar kraampjes samen in. Dat scheelt de helft.' },
     ],
     [ // 5 buurtbewoonster bij de ArenA
-      { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Je hebt het gehaald! Mooi hè, de ArenA. Maar Zuidoost is veel meer dan het stadion. Hier wonen bijna 90.000 mensen.' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Je hebt Mister Money weggejaagd! En mooi hè, de ArenA. Maar Zuidoost is veel meer dan het stadion. Hier wonen bijna 90.000 mensen.' },
       { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Fossiel & Co probeert onze energiecoöperaties over te nemen. Zonnepanelen op ónze daken, en de winst naar hen.' },
       { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Ga via het Kraaiennest naar de flats. Daar weten ze meer. En dan door naar De Groene Hub!' },
     ],
