@@ -12,6 +12,10 @@ import { RapportScene } from './scenes/RapportScene.js';
 import { AftitelingScene } from './scenes/AftitelingScene.js';
 import { zetLettertype, laadLettertype } from './systems/Lettertype.js';
 import { maakScherp } from './systems/Scherp.js';
+import { startApp } from './systems/App.js';
+
+// Als app: alles bewaren na de eerste keer (sw.js), zie systems/App.js.
+startApp();
 
 // Geluid testen zonder spel: dezelfde link met ?geluid erachter.
 const alleenGeluid = new URLSearchParams(location.search).has('geluid');

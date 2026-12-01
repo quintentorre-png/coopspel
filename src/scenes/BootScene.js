@@ -7,6 +7,7 @@ import { laadArt, maakAnimaties } from '../systems/Art.js';
 import { kiesLevel } from '../levels/alle.js';
 import { laadKaartArt, maakKaartTexturen } from '../kaart/laadKaartArt.js';
 import { laadBaasNamen } from '../ui/BaasNaam.js';
+import { naLaden } from '../systems/Wissel.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('boot'); }
@@ -20,6 +21,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   create() {
+    naLaden(this);   // na een wissel zonder herladen: oude plaatjes van het vorige deel weg (systems/Wissel.js)
     const g = this.add.graphics();
 
     // Alleen een grijs plaatje maken als er geen echte art voor is.

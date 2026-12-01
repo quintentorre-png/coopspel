@@ -1,0 +1,20 @@
+{
+  "name": "Coop Fighter",
+  "short_name": "Coop Fighter",
+  "description": "Vecht voor een nieuwe economie: een pixel-art avontuur door coöperatief Amsterdam.",
+  "lang": "nl",
+  "id": "./?spel",
+  "start_url": "./?spel",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#1a1423",
+  "icons": [
+    { "src": "assets/app/icoon_128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icoon_256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icoon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icoon_maskable_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -4,6 +4,7 @@ import { BREEDTE, HOOGTE } from '../config.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { vraagNaam } from '../systems/Naam.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
+import { maakVolschermKnop } from '../ui/Volschermknop.js';
 
 export class TitelScene extends Phaser.Scene {
   constructor() { super('titel'); }
@@ -63,6 +64,7 @@ export class TitelScene extends Phaser.Scene {
     }).setOrigin(0.5);
     this.time.delayedCall(1600, () => this.tweens.add({ targets: start, alpha: { from: 1, to: 0.3 }, duration: 550, yoyo: true, repeat: -1 }));
 
+    maakVolschermKnop(this, BREEDTE - 14, 14);   // volledig scherm (Q 1-12; niet op iPhone of als app)
     luisterNaarToetsen(this, { doorgaan: () => this.verder() });
     this.input.on('pointerdown', () => this.verder());
     this.weg = false;
