@@ -64,11 +64,18 @@ export const noord1 = {
     // Gekozen vijanden (Q 1-12), deel 1 = kennismaking: kiloknallers in de Tolhuistuin en op de dijk (stuiteren je
     // achterna tussen dijk en dijkhuisjes), een rijdende container in het laagland. Verder draait dit deel om de pont,
     // de toren en de schommel.
-    { naam: 'Kiloknaller', x: 185, vloer: 29 }, { naam: 'Kiloknaller', x: 191, vloer: 34 },
+    // Q 1-12 (eigen verdeling): deel 1 = snoepautomaten, meeuwen van boven, veel fatbikes bij de pont en containers.
+    { naam: 'Snoepmech', x: 185, vloer: 29 },
     // Tolhuistuin (design-pass 1-12): de reuzenpompoen in de moestuin stuitert je op de luifel; de bonenrank groeit tot boven
     // de bomen (geheim muntenpad over de kruin van de iep). Zo leer je de twee voedselmechanieken van Noord.
     { naam: 'Pompoen', x: 196.5, vloer: 34 },
-    { naam: 'Kiloknaller', x: 214, vloer: 31 }, { naam: 'Kiloknaller', x: 241, vloer: 31 }, { naam: 'Kiloknaller', x: 265, vloer: 31 },
+    { naam: 'Snoepmech', x: 241, vloer: 31 },
+    // Fatbikes: de bestaande uit Nieuw-West (niet te verslaan, ontwijken). vloer 33.9: net boven de straat, anders rijdt hij niet weg.
+    { naam: 'Fatbike', x: 100, vloer: 33.9 }, { naam: 'Fatbike', x: 116, vloer: 33.9 }, { naam: 'Fatbike', x: 128, vloer: 33.9 },
+    { naam: 'Fatbike', x: 172, vloer: 33.9 },
+    { naam: 'Meeuw', x: 110, vloer: 34 }, { naam: 'Meeuw', x: 158, vloer: 34 }, { naam: 'Meeuw', x: 218, vloer: 31 },
+    { naam: 'Meeuw', x: 262, vloer: 31 },
+    { naam: 'Container', x: 162, vloer: 34 },
     { naam: 'Container', x: 249, vloer: 34 },
     // De pont (Q 1-12: groot, twee verdiepingen, zonder getekende mensen): vaart van de steiger achter Centraal naar de
     // pontsteiger aan de Buiksloterweg. Onderdek, trapbordessen, bovendek en de daken van de twee stuurhuizen: overal
@@ -153,8 +160,8 @@ export const noord1 = {
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Aan de overkant telen buren samen hun eten: in moestuinen, op daken, bij NoordOogst. Ze koken samen en gooien niks weg.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Maar De Grote Grijpers pakken alles af. Ze grijpen de oogst en verkopen hem aan de grote ketens. De buurt houdt niks over.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Steek over met de pont, ga door Noord naar Het Groene Veld en laat hem alles teruggeven. Je schildstoot en je bliksem heb je nog. Gebruik ze!' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Pas op voor de kiloknallers: kleine bommetjes met een lontje, vol aanbiedingen. Ze stuiteren op je af en knallen. Sla ze voor het lontje op is.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'En de rijdende containers verliezen onderweg overal eten. Die kun je niet stoppen, maar je kunt er wel op meerijden. Gratis, dat dan weer wel.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Pas op voor de snoepautomaten op poten: ze schieten blikjes tot ze oververhit zijn. Dan zijn ze even kwetsbaar. Sla ze dan!' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'En aan de overkant scheuren de fatbikes over de stoep. Die stop je niet: spring opzij. Kijk ook naar boven, de meeuwen duiken op je eten.' },
     ],
     [ // 2 pontwachter (uitroepteken)
       { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Goeiemorgen! Jij moet naar Noord? De pont is gratis. Stap maar op het dek.' },

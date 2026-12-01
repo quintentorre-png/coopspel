@@ -40,8 +40,9 @@ export const noord5 = {
     // Gekozen vijanden (Q 1-12), deel 5 = opwarmer voor de baas: een mini-supermarkt en kiloknallers op het Groene Veld.
     // Design-pass (1-12): de laatste proef voor de baas gebruikt alles van Noord: een kiloknaller op de kraam, een supermarkt
     // die vers eten over de sloot smijt, en de pompoen die je er in één boog overheen stuitert.
-    { naam: 'Kiloknaller', x: 10, vloer: 27 }, { naam: 'Kiloknaller', x: 20, vloer: 34 }, { naam: 'Supermarkt', x: 39.5, vloer: 34 },
-    { naam: 'Kiloknaller', x: 31, vloer: 27 }, { naam: 'Pompoen', x: 33.5, vloer: 34 },
+    // Q 1-12: deel 5 = examen, van elke kleine vijand één (in een groepje voor de opschalers), dan de baas.
+    { naam: 'Kiloknaller', x: 10, vloer: 27 }, { naam: 'Opschaler', x: 20, vloer: 34 }, { naam: 'Opschaler', x: 22, vloer: 34 },
+    { naam: 'Opschaler', x: 27, vloer: 34 }, { naam: 'Gifspuit', x: 31, vloer: 27 }, { naam: 'Supermarkt', x: 39.5, vloer: 34 }, { naam: 'Pompoen', x: 33.5, vloer: 34 },
     // In de arena: een reuzenpompoen midden op het veld. Stuiter omhoog naar de kabel (fase 2) of over de slingerende
     // grijper heen, op zijn kop (fase 3).
     { naam: 'Pompoen', x: 55.5, vloer: 34 },
