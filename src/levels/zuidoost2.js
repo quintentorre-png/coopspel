@@ -2,9 +2,9 @@
 // Gemaakt met project-map art/zuidoost2/stijlgids/level.py (pas dat script aan en draai het opnieuw).
 //   0-43     Metrostation Kraaiennest: je stapt uit op het hoge perron.
 //   44-103   Twee honingraatflats (7 en 10 hoog): over de galerijen omhoog naar het dak en het trappenhuis.
-//   104-113  De vijver. Alleen bovenlangs: de oude loopbrug tussen de daken.
+//   102-115  De vijver. Alleen bovenlangs: de oude loopbrug tussen de daken.
 //   114-143  Kleiburg (de Flat), door de bewoners gered. Over het dak, dan via de galerijen of het trappenhuis omlaag.
-//   144-152  Nog een vijver: de loopbrug van galerij 2 naar het dak van het buurthuis.
+//   142-155  Nog een vijver: de loopbrug van galerij 2 naar het dak van het buurthuis.
 //   153-195  De K-buurt: buurthuis met zonnepanelen, en rechts eruit naar Gaasperdam.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
@@ -53,9 +53,17 @@ export const zuidoost2 = {
     { naam: 'Poortganger', x: 178, vloer: 38 },
     { naam: 'Poortganger', x: 186, vloer: 38 },
     { naam: 'Fatbike', x: 182, vloer: 38 },
-    { naam: 'Netknoop', x: 170, vloer: 38, panelen: [[-34, 40], [10, 80], [54, 120]] },
     { naam: 'Kraai', x: 92, vloer: 14.25 },
     { naam: 'Kraai', x: 130, vloer: 14.25 },
+    { naam: 'Kraai', x: 48, vloer: 24.188 },
+    { naam: 'Kraai', x: 58, vloer: 24.188 },
+    { naam: 'Kraai', x: 64, vloer: 24.188 },
+    { naam: 'Kraai', x: 84, vloer: 20.812 },
+    { naam: 'Kraai', x: 92, vloer: 20.812 },
+    { naam: 'Kraai', x: 100, vloer: 20.812 },
+    { naam: 'Kraai', x: 118, vloer: 20.75 },
+    { naam: 'Kraai', x: 126, vloer: 20.75 },
+    { naam: 'Kraai', x: 139, vloer: 20.75 },
     { naam: 'Rendementdenker', x: 56, vloer: 29.0 },
     { naam: 'Rendementdenker', x: 63, vloer: 34.125 },
     { naam: 'Datacentrale', x: 86, vloer: 30.688 },
@@ -66,14 +74,36 @@ export const zuidoost2 = {
     { naam: 'Rendementdenker', x: 74, vloer: 32.375 },
     { naam: 'Rendementdenker', x: 134, vloer: 31.875 },
     { naam: 'Rendementdenker', x: 172, vloer: 38 },
+    { naam: 'Rendementdenker', x: 48, vloer: 32.375 },
+    { naam: 'Rendementdenker', x: 60, vloer: 27.312 },
+    { naam: 'Rendementdenker', x: 84, vloer: 34.125 },
+    { naam: 'Rendementdenker', x: 92, vloer: 29.0 },
+    { naam: 'Rendementdenker', x: 100, vloer: 23.938 },
+    { naam: 'Rendementdenker', x: 116, vloer: 26.875 },
+    { naam: 'Rendementdenker', x: 124, vloer: 30.25 },
+    { naam: 'Rendementdenker', x: 130, vloer: 31.875 },
+    { naam: 'Rendementdenker', x: 140, vloer: 23.5 },
+    { naam: 'Datacentrale', x: 52, vloer: 30.688 },
+    { naam: 'Datacentrale', x: 64, vloer: 25.625 },
+    { naam: 'Datacentrale', x: 96, vloer: 32.375 },
+    { naam: 'Datacentrale', x: 82, vloer: 22.25 },
+    { naam: 'Datacentrale', x: 120, vloer: 21.875 },
+    { naam: 'Datacentrale', x: 137, vloer: 35.25 },
     { naam: 'Olievat', x: 158, vloer: 38 },
     { naam: 'Datacentrale', x: 66, vloer: 38 },
     { naam: 'Datacentrale', x: 96, vloer: 38 },
     { naam: 'Energieprijs', x: 52, vloer: 35, lift: 320, fase: 0.1 },
     { naam: 'Energieprijs', x: 86, vloer: 35, lift: 380, fase: 0.5 },
     { naam: 'Energieprijs', x: 124, vloer: 35, lift: 380, fase: 0.3 },
+    { naam: 'Energieprijs', x: 103.5, vloer: 38.5, lift: 260, fase: 0.75 },
     { naam: 'Energieprijs', x: 106, vloer: 38.5, lift: 260, fase: 0.0 },
+    { naam: 'Energieprijs', x: 108.5, vloer: 38.5, lift: 260, fase: 0.35 },
     { naam: 'Energieprijs', x: 111, vloer: 38.5, lift: 260, fase: 0.5 },
+    { naam: 'Energieprijs', x: 113.5, vloer: 38.5, lift: 260, fase: 0.15 },
+    { naam: 'Energieprijs', x: 144, vloer: 38.5, lift: 260, fase: 0.6 },
+    { naam: 'Energieprijs', x: 147, vloer: 38.5, lift: 260, fase: 0.1 },
+    { naam: 'Energieprijs', x: 150, vloer: 38.5, lift: 260, fase: 0.45 },
+    { naam: 'Energieprijs', x: 153, vloer: 38.5, lift: 260, fase: 0.85 },
     { naam: 'Energieprijs', x: 182, vloer: 35, lift: 240, fase: 0.2 },
   ],
   vanzelfPraten: [2],
@@ -121,8 +151,8 @@ export const zuidoost2 = {
     "                                                                                                                                                                                                    ",
     "                                                                                                                                                                        o   o   o   o   o   o       ",
     "                                                  C                                                                                                             C   N                               ",
-    "########################################################################################################          ##############################         ###########################################",
-    "########################################################################################################          ##############################         ###########################################"
+    "######################################################################################################              ##########################              ########################################",
+    "######################################################################################################              ##########################              ########################################"
   ],
   bordjes: [
     { x: 2, y: 25, tekst: 'metro Kraaiennest' },

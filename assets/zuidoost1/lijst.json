@@ -224,31 +224,31 @@
    "bestand": "vijanden/vijand_Kraai.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.8
+   "schaal": 0.45
   },
   "vijand_Kraai_duik": {
    "bestand": "vijanden/vijand_Kraai_duik.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.8
+   "schaal": 0.45
   },
   "vijand_Kraai_idle": {
    "bestand": "vijanden/vijand_Kraai_idle.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.8
+   "schaal": 0.45
   },
   "vijand_Kraai_ko": {
    "bestand": "vijanden/vijand_Kraai_ko.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.8
+   "schaal": 0.45
   },
   "vijand_Kraai_opvliegen": {
    "bestand": "vijanden/vijand_Kraai_opvliegen.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.8
+   "schaal": 0.45
   },
   "vijand_Olievat": {
    "bestand": "vijanden/vijand_Olievat.png",
@@ -372,21 +372,21 @@
   },
   "vijand_Scooter1": {
    "bestand": "vijanden/vijand_Scooter1.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.6
+   "b": 96,
+   "h": 96,
+   "schaal": 0.88
   },
   "vijand_Scooter2": {
    "bestand": "vijanden/vijand_Scooter2.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.6
+   "b": 96,
+   "h": 96,
+   "schaal": 0.88
   },
   "vijand_Scooter3": {
    "bestand": "vijanden/vijand_Scooter3.png",
-   "b": 48,
-   "h": 48,
-   "schaal": 1.6
+   "b": 96,
+   "h": 96,
+   "schaal": 0.88
   },
   "vijand_Rendementdenker": {
    "bestand": "vijanden/vijand_Rendementdenker.png",
@@ -1230,13 +1230,13 @@
    "onder": 10
   },
   "vijand_Scooter1": {
-   "onder": 5
+   "onder": 10
   },
   "vijand_Scooter2": {
-   "onder": 5
+   "onder": 10
   },
   "vijand_Scooter3": {
-   "onder": 5
+   "onder": 10
   },
   "vijand_Energieprijs": {
    "onder": 4

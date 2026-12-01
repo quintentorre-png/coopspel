@@ -14,7 +14,7 @@ export class Projectiel extends Phaser.GameObjects.Rectangle {
     super(scene, x, y, opties.b || 6, opties.h || 6, opties.kleur || 0xdddddd);
     scene.add.existing(this);
     scene.physics.add.existing(this);
-    this.setDepth(7);
+    this.setDepth(27); // altijd vóór de balkonhekjes (26), Q 1-12
     this.opties = opties;
     this.body.setAllowGravity(!!opties.zwaartekracht);
     this.body.setVelocity(opties.vx || 0, opties.vy || 0);
@@ -24,7 +24,7 @@ export class Projectiel extends Phaser.GameObjects.Rectangle {
     scene.projectielen.push(this);
     if (opties.plaatje && scene.textures.exists(opties.plaatje)) {
       this.setFillStyle(0, 0);
-      this.beeld = scene.add.image(x, y, opties.plaatje).setDepth(7).setScale(opties.schaal || 1);
+      this.beeld = scene.add.image(x, y, opties.plaatje).setDepth(27).setScale(opties.schaal || 1);
     }
   }
 
