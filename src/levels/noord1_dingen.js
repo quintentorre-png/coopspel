@@ -16,6 +16,8 @@ export const NOORD1_DINGEN = {
   cs_steiger: {b: 192, h: 88, vlakken: [[0, 191, 79]]}, // pontsteiger achter Centraal: het blauwe dak
   moestuin: {b: 64, h: 30, vlakken: [[2, 61, 20]]}, // moestuinbak van de buurt
   moestuin_b: {b: 64, h: 30, vlakken: [[2, 61, 20]]}, // moestuinbak van de buurt
-  kademuur: {b: 112, h: 22, vlakken: []}, // kademuurtje met twee palinggaten
-  boom: {b: 96, h: 160, vlakken: [[18, 78, 150], [4, 30, 92]]}, // iep: de kruin
+  kademuur: {b: 112, h: 22, vlakken: []}, // kademuurtje
+  sluisdeur: {b: 48, h: 112, zak: 56, vlakken: [[0, 47, 106]]}, // sluisdeur van de Willem I-sluis: de balanceerbalk
+  boom: {b: 160, h: 160, zak: 10, vlakken: [[22, 48, 62], [112, 134, 62], [14, 38, 96], [118, 146, 89], [62, 86, 100], [22, 60, 130], [72, 135, 143]]}, // iep: takken en kruin
+  boom_b: {b: 160, h: 160, zak: 10, vlakken: [[96, 140, 56], [32, 60, 72], [94, 112, 92], [26, 52, 97], [36, 76, 134]]}, // iep: takken en kruin
 };
