@@ -5,6 +5,7 @@
 //   metroAankomst (deel 3) je stapt uit op Zuid; de deuren gaan dicht en de metro rijdt verder, met de wolven erin.
 import { TEGEL, HOOGTE, BREEDTE } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
+import { gaNaar } from './Wissel.js';
 
 const T = TEGEL;
 const KLEUR = { romp: 0xc8c4c8, rand: 0x4a4458, raam: 0x1c2c4c, deur: 0xd64045, binnen: 0xefeae0, vloer: 0x6e6a7c };
@@ -57,7 +58,7 @@ export const metroVertrek = (o = {}) => (scene) => {
             // Via de kaart (Q 1-12): de jacht in Centrum is hier af, terug naar de kaart; daar ga je door naar Zuid.
             // Los gespeeld (?level=centraal1) rijd je meteen door naar deel 2.
             if (scene.vanKaart) { scene.doorDeur = false; scene.levelKlaar(scene.levelData.klaarTekst || 'Gehaald!'); return; }
-            scene.metUitslag(() => { location.search = scene.linkNaar(scene.levelData.volgende); });
+            scene.metUitslag(() => { gaNaar(scene.game, scene.linkNaar(scene.levelData.volgende)); });
           });
         });
       });
@@ -193,7 +194,7 @@ export const metroRit = (o = {}) => (scene, level) => {
           scene.tweens.add({ targets: held, x: held.x + 40, y: held.y - 10, alpha: 0, duration: 400 });
           scene.time.delayedCall(450, () => {
             cam.fadeOut(400, 255, 255, 255);
-            cam.once('camerafadeoutcomplete', () => scene.metUitslag(() => { location.search = scene.linkNaar(scene.levelData.volgende); }));
+            cam.once('camerafadeoutcomplete', () => scene.metUitslag(() => { gaNaar(scene.game, scene.linkNaar(scene.levelData.volgende)); }));
           });
         });
       }

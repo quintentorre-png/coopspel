@@ -27,6 +27,7 @@ import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
 import { nieuweScore, telTijd, uitslag, baasVerslagen, wereldRapport, proefRapport } from '../systems/Score.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij } from '../systems/Verdrinken.js';
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
+import { gaNaar, laadVooruit, volgendeDelen } from '../systems/Wissel.js';
 
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
@@ -41,6 +42,8 @@ export class LevelScene extends Phaser.Scene {
     this.besturing = new Besturing(this);
     const level = LEVELS[this.levelNaam];
     this.levelData = level;
+    // Het volgende deel alvast binnenhalen terwijl je speelt (systems/Wissel.js).
+    this.time.delayedCall(3000, () => volgendeDelen(level).forEach((n) => laadVooruit(n)));
     // Na de eerste vijand die je met het zwaard verslaat zegt de held iets (Q 1-12): niemand is dood, ze moeten even bijkomen.
     const koZin = level.eersteKoZin;
     if (koZin) {
@@ -225,7 +228,7 @@ export class LevelScene extends Phaser.Scene {
         this.doorDeur = true;
         this.physics.pause();
         this.cameras.main.fadeOut(300, 0, 0, 0);
-        this.cameras.main.once('camerafadeoutcomplete', () => this.metUitslag(() => { location.search = this.linkNaar(volgende); }));
+        this.cameras.main.once('camerafadeoutcomplete', () => this.metUitslag(() => { gaNaar(this.game, this.linkNaar(volgende)); }));
         return;
       }
       this.levelKlaar(this.levelData.klaarTekst || 'Nieuw-West gehaald!', true);
@@ -693,7 +696,7 @@ export class LevelScene extends Phaser.Scene {
         this.doorDeur = true;
         this.physics.pause();
         cam.fadeOut(300, 0, 0, 0);
-        cam.once('camerafadeoutcomplete', () => this.metUitslag(() => { location.search = this.linkNaar(deur.naarLevel); }));
+        cam.once('camerafadeoutcomplete', () => this.metUitslag(() => { gaNaar(this.game, this.linkNaar(deur.naarLevel)); }));
       } else this.levelKlaar(this.levelData.klaarTekst || 'Gehaald!');
       return;
     }

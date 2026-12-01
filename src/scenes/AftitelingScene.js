@@ -3,6 +3,7 @@
 // Echte namen van de opdrachtgevers staan hier niet in (afspraak: geen echte namen in de openbare code).
 import { BREEDTE, HOOGTE } from '../config.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
+import { gaNaar } from '../systems/Wissel.js';
 
 // Q 1-12: kort en mooi. Eerst dank aan Meentcoop, dan een oproep om mee te doen, en wie het spel maakte.
 // Geen lijst met levels en geen "gemaakt met".
@@ -83,7 +84,7 @@ export class AftitelingScene extends Phaser.Scene {
       this.klaar = true;
       this.time.delayedCall(4000, () => {
         this.cameras.main.fadeOut(1000, 0, 0, 0);
-        this.cameras.main.once('camerafadeoutcomplete', () => { location.search = '?spel'; });
+        this.cameras.main.once('camerafadeoutcomplete', () => { gaNaar(this.game, '?spel'); });
       });
     }
   }
