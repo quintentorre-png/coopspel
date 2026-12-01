@@ -51,7 +51,11 @@ export function gaNaar(spel, zoek) {
   const samen = new URLSearchParams(location.search).get('samen');
   if (samen && !/[?&]samen(=|&|$)/.test(link)) link += `&samen=${samen}`;
   const herlaad = () => { location.search = link; };
-  if (!spel || herladenBeter || bezig) { herlaad(); return; }
+  // Echt herladen (nieuwe versie online) alleen als je niet op volledig scherm speelt: herladen haalt
+  // je uit volledig scherm en geeft een zwart scherm (Q 1-12). Op volledig scherm komt de nieuwe versie
+  // bij de volgende start; de plaatjes zelf zijn dan al vernieuwd in de opslag.
+  const volScherm = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  if (!spel || bezig || (herladenBeter && !volScherm)) { herlaad(); return; }
   bezig = true;
   // Eerst het huidige beeld van Phaser laten afmaken: we worden vaak midden in een update aangeroepen
   // (aan het eind van een camera-overgang), en een scène die dan al stopt laat de rest struikelen.
@@ -60,9 +64,13 @@ export function gaNaar(spel, zoek) {
 
 function wissel(spel, link, herlaad) {
   // Waakhond: komt het nieuwe deel niet op gang, dan toch herladen.
-  const t0 = Date.now();
+  // Zolang er nog bestanden binnenkomen (trage verbinding) gewoon wachten; pas na 20 s zonder voortgang herladen.
+  let t0 = Date.now(); let vorige = -1;
   const kijk = () => {
     if (!bezig) return;
+    const boot = spel.scene.getScene('boot');
+    const voortgang = boot && boot.load ? boot.load.totalComplete + boot.load.totalFailed : 0;
+    if (voortgang !== vorige) { vorige = voortgang; t0 = Date.now(); }
     if (Date.now() - t0 > 20000) herlaad(); else setTimeout(kijk, 1000);
   };
   setTimeout(kijk, 1000);
