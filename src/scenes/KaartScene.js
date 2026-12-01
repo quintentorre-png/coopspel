@@ -9,6 +9,8 @@ import { FIGUREN, huidigeFiguur } from '../systems/Figuren.js';
 import { PLEKKEN, gehaald, naarKaart, extraHarten } from '../kaart/plekken.js';
 import { inVoid, heeftHoop, maakZwartWit } from '../systems/Hoop.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
+import { kamer } from '../samen/Kamer.js';
+import { openSamen } from '../samen/SamenMenu.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { maakBekerknop } from './RanglijstScene.js';
 import { geluid } from '../geluid/Geluid.js';
@@ -236,11 +238,35 @@ export class KaartScene extends Phaser.Scene {
     this.status = this.add.text(x + 1 + b / 2, 148, '', { ...TEKST, fontStyle: 'bold', align: 'center', wordWrap: { width: b - 10 } }).setOrigin(0.5);
     // Highscore van deze wereld (Q 1-12), uit het wereldrapport (Score.js).
     this.record = this.add.text(x + 1 + b / 2, 172, '', { ...TEKST, fontSize: '7px', color: '#ffe14a' }).setOrigin(0.5);
-    this.knop = this.add.text(x + 1 + b / 2, 202, '', {
-      ...TEKST, fontSize: '10px', fontStyle: 'bold', color: '#1a1423', backgroundColor: '#f2b33d', padding: { x: 7, y: 5 },
+    this.knop = this.add.text(x + 1 + b / 2, 188, '', {
+      ...TEKST, fontSize: '10px', fontStyle: 'bold', color: '#1a1423', backgroundColor: '#f2b33d', padding: { x: 7, y: 4 },
     }).setOrigin(0.5).setInteractive();
     this.knop.on('pointerdown', () => this.instappen());
-    k.add([this.band, this.naam, this.plaatje, this.plek, this.sector, this.status, this.record, this.knop]);
+    // Samen spelen (Q 1-12): per level, hier op het kaartje. Kamer maken of code invullen, en dan samen dit deel in.
+    this.samenKnop = this.add.text(x + 1 + b / 2, 209, '', {
+      ...TEKST, fontSize: '7px', fontStyle: 'bold', color: '#1a1423', backgroundColor: '#7fd4ff', padding: { x: 4, y: 2 },
+    }).setOrigin(0.5).setInteractive();
+    this.samenKnop.on('pointerdown', () => this.samen());
+    this.input.keyboard.on('keydown-S', () => this.samen());
+    const werkSamenBij = () => this.samenKnop.active && this.samenKnop.setText(kamer.aan ? `SAMEN: ${kamer.code}` : 'SAMEN SPELEN');
+    werkSamenBij();
+    const uitKamer = kamer.opWijziging(werkSamenBij);
+    this.events.once('shutdown', uitKamer);
+    k.add([this.band, this.naam, this.plaatje, this.plek, this.sector, this.status, this.record, this.knop, this.samenKnop]);
+  }
+
+  // Samen spelen: nog geen kamer? Eerst kamer maken of code invullen, daarna samen dit deel in.
+  samen() {
+    const k = this.knoppen[this.keuze];
+    if (this.onderweg || this.samenOpen) return;
+    if (!k.open) { this.instappen(); return; }   // dicht: zelfde schudje als bij instappen
+    if (kamer.aan) { this.instappen(); return; }
+    this.samenOpen = true;
+    this.input.keyboard.enabled = false;
+    openSamen({
+      opKlaar: () => { this.samenOpen = false; this.input.keyboard.enabled = true; this.instappen(); },
+      opTerug: () => { this.samenOpen = false; this.input.keyboard.enabled = true; },
+    });
   }
 
   tik(i) { if (this.keuze === i) this.instappen(); else this.kies(i); }
@@ -275,7 +301,7 @@ export class KaartScene extends Phaser.Scene {
     const record = wereldRecord(p.id);
     this.record.setVisible(bestaat).setText(record ? `Highscore ${record.toLocaleString('nl-NL')}` : 'Nog geen score')
       .setColor(record ? '#ffe14a' : '#8a8690');
-    this.record.setY(Math.min(onder + 2 + this.record.height / 2, 186 - this.record.height / 2));
+    this.record.setY(Math.min(onder + 2 + this.record.height / 2, 174 - this.record.height / 2));
     this.knop.setText(open ? 'INSTAPPEN' : 'DICHT').setBackgroundColor(open ? '#f2b33d' : '#4a4458');
   }
 
@@ -288,7 +314,7 @@ export class KaartScene extends Phaser.Scene {
 
   instappen() {
     const k = this.knoppen[this.keuze];
-    if (this.onderweg) return;
+    if (this.onderweg || this.samenOpen) return;
     if (!k.open) {
       geluid.effect('geraakt', { volume: 0.4 });
       this.tweens.add({ targets: this.knop, x: this.knop.x + 3, duration: 50, yoyo: true, repeat: 2 });

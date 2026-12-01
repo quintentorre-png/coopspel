@@ -8,7 +8,10 @@ import { zetVolgenAan } from './Volgen.js';
 const deelLink = (code) => `${location.origin}${location.pathname}?spel&samen=${code}`;
 
 // Toetsen in de invulvakjes niet ook naar het spel sturen.
-const houdToetsen = (el) => ['keydown', 'keyup'].forEach((s) => el.addEventListener(s, (e) => e.stopPropagation()));
+// Ook tikken en klikken niet: Phaser luistert op het hele venster, en zou anders 'door' het schermpje heen
+// klikken op wat eronder ligt (bijv. een ander level op de kaart).
+const houdToetsen = (el) => ['keydown', 'keyup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'pointerdown', 'pointerup']
+  .forEach((s) => el.addEventListener(s, (e) => e.stopPropagation()));
 
 function zetCodeInLink(code) {
   const zoek = new URLSearchParams(location.search);
