@@ -154,6 +154,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     const kant = this.x < this.held.x ? -1 : 1; // valt van de held af
     this.vloerX = this.x;
     const vloer = this.zoekVloer();
+    this.koVloer = vloer;   // voor de balkonhekjes: wie knock-out op een balkon ligt, ligt achter dat hekje (Q 1-12)
     const koAnim = this.artSleutel && `${this.artSleutel}_ko`;
     // Zit het raakvlak hoog in het plaatje (bubbel, spook, vogel), dan eindigt de ko-animatie onderaan het plaatje: zet dat op de vloer.
     if (this.soort.koOnderaan) this.setOrigin(0.5, 1);
@@ -189,7 +190,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     }
     this.scene.time.delayedCall(280, () => {
       if (!this.active) return;
-      this.setTint(0x9a9a9a);
+      // Q 1-12: niet te donker, anders lijken donkere figuren (pakken, vogels) zwart.
+      this.setTint(0xd8d8d8);
       // Sterretjes boven het hoofd: even knock-out.
       const ster = this.scene.add.text(this.x + kant * 10, vloer - 14, '* *', {
         fontFamily: 'monospace', fontSize: '8px', color: '#ffffff',

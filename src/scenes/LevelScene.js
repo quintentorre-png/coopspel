@@ -658,11 +658,14 @@ export class LevelScene extends Phaser.Scene {
   zetHekjes(held) {
     const hekjes = this.hekjes || [];
     if (!hekjes.length) return;
-    const figuren = [held, ...this.vijanden.lijst.filter((v) => v.active && v.visible && v.body)];
+    // Bewoners doen ook mee (Q 1-12): wie op de stoep onder een galerij staat, kwam anders achter jouw hekje.
+    const figuren = [held, ...this.vijanden.lijst.filter((v) => v.active && v.visible && v.body),
+      ...((this.lvl && this.lvl.personen) || []).filter((q) => q.active && q.visible)];
     // Overlap met het plaatje (niet alleen het lichaam): anders valt bijv. het hoofd van een vijand op de galerij
     // eronder toch achter jouw hekje (Q 1-12).
     const overlapt = (a, k) => {
       const g = a.getBounds();
+      if (!a.body) return g.right > k.links && g.left < k.rechts && g.bottom > k.boven && g.top < k.onder;
       return (a.body.right > k.links && a.body.left < k.rechts && a.body.bottom > k.boven - 2 && a.body.top < k.onder)
         || (g.right > k.links && g.left < k.rechts && g.bottom > k.boven && g.top < k.onder);
     };
@@ -670,6 +673,9 @@ export class LevelScene extends Phaser.Scene {
     // wie er van onderaf langs springt, of hoger op een ander balkon staat, blijft vóór dit hekje (Q 1-12).
     // Vijanden tellen alleen als ze er echt op staan (dus vliegers nooit).
     const erop = (a, k) => {
+      if (!a.body) { const b = a.getBounds().bottom; return b <= k.vloerY + 3 && b >= k.vloerY - 6; }
+      // Knock-out (lichaam uit): ligt hij op dit balkon, dan blijft hij achter het hekje (anders zweeft hij erboven, Q 1-12).
+      if (a.ko) return a.koVloer != null && Math.abs(a.koVloer - k.vloerY) <= 4;
       const opVloer = a.body.bottom <= k.vloerY + 2 && a.body.bottom >= k.vloerY - 8;
       if (a === held) return opVloer && a.body.velocity.y >= 0;
       // Zwevers en blokkers (bijv. de energieprijzen in ZO2) staan nooit op een balkon: altijd vóór de hekjes (Q 1-12).
