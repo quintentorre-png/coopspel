@@ -148,6 +148,10 @@ class Verschijning {
       s.startGesprek(regels, false, () => { this.filmAan(); this.wegEnDuwen(); });
       return;
     }
+    if (this.o.karton) {
+      s.startGesprek(regels, false, () => { this.filmAan(); this.wordKarton(); });
+      return;
+    }
     s.startGesprek(regels, false, () => {
       this.filmAan();
       // Weg in de rook, dan kun je weer.
@@ -156,6 +160,32 @@ class Verschijning {
       this.fase = 'weg';
       this.kijkNaar(null, 500);
       s.time.delayedCall(550, () => this.filmUit());
+    });
+  }
+
+  // Centraal (Q 1-12): poef, het was een kartonnen bord. Het valt plat om, van je af, en wiebelt na.
+  wordKarton() {
+    const s = this.scene; const b = this.beeld;
+    this.rook(b.x, this.vloer, 16);
+    geluid.effect('geraakt', { toon: 0.7 });
+    const kant = s.held.x < b.x ? 1 : -1;
+    const k = s.textures.exists(this.o.karton)
+      ? s.add.sprite(b.x, this.vloer, this.o.karton, 0).setOrigin(0.5, 1).setScale(b.scaleX || 0.8).setDepth(6)
+      : s.add.rectangle(b.x, this.vloer, 22, 50, 0xd8c8a8).setOrigin(0.5, 1).setDepth(6);
+    if (k.setFlipX) k.setFlipX(kant > 0);
+    b.destroy();
+    this.fase = 'weg';
+    s.time.delayedCall(500, () => {
+      s.tweens.add({ targets: k, angle: 90 * kant, y: this.vloer - (k.displayWidth || 40) / 2 + 10, duration: 520, ease: 'Quad.easeIn', onComplete: () => {
+        s.cameras.main.shake(90, 0.003);
+        for (let i = 0; i < 10; i++) {
+          const c = s.add.circle(k.x + kant * Phaser.Math.Between(4, 60), this.vloer - 3, Phaser.Math.Between(3, 6), 0xd8c8a8, 0.9).setDepth(6);
+          s.tweens.add({ targets: c, y: c.y - Phaser.Math.Between(6, 18), x: c.x + Phaser.Math.Between(-10, 10), alpha: 0, scale: 1.6, duration: 600, onComplete: () => c.destroy() });
+        }
+        s.tweens.add({ targets: k, angle: 86 * kant, duration: 90, yoyo: true, repeat: 1 });
+        this.kijkNaar(null, 500);
+        s.time.delayedCall(600, () => this.filmUit());
+      } });
     });
   }
 
