@@ -32,8 +32,9 @@ function leesMelodie(tekst) {
 }
 
 const STANDAARD = {
-  lead:  { duty: 0.25, volume: 0.17 },
-  tweede:{ duty: 0.125, volume: 0.06 },
+  // Q 1-12: melodie was snerpend. Nu een zachte golf met filter, iets zachter dan de rest.
+  lead:  { duty: 'zacht', volume: 0.15, filter: 2600, zacht: true },
+  tweede:{ duty: 'zacht', volume: 0.055, filter: 1800, zacht: true },
   bas:   { volume: 0.26 },
   kick: 0.38, snare: 0.12, hihat: 0.035,
 };
@@ -58,7 +59,7 @@ export function maakNummer(lied) {
     let s = 0;
     const lead = { ...mix.lead, ...(deel.lead || {}) };
     for (const m of melodie) {
-      if (m.noot) zet(begin + s, { kanaal: 'lead', freq: freq(midi(m.noot)), duur: m.lengte, duty: lead.duty, volume: lead.volume, vibrato: m.lengte >= 6 });
+      if (m.noot) zet(begin + s, { kanaal: 'lead', freq: freq(midi(m.noot)), duur: m.lengte, duty: lead.duty, volume: lead.volume, filter: lead.filter, zacht: lead.zacht, vibrato: m.lengte >= 6 });
       s += m.lengte;
     }
     if (deel.melodie && s !== lengte) console.warn(`Deel ${naam}: melodie is ${s} stappen, maten zijn ${lengte}`);
@@ -69,7 +70,7 @@ export function maakNummer(lied) {
       // Zachte echo van de melodie, drie zestienden later (klinkt ruimtelijk, niet druk).
       let t = 0;
       for (const m of melodie) {
-        if (m.noot && t + 3 < lengte) zet(begin + t + 3, { kanaal: 'tweede', freq: freq(midi(m.noot)), duur: Math.min(m.lengte, lengte - t - 3), duty: tw.duty, volume: tw.volume });
+        if (m.noot && t + 3 < lengte) zet(begin + t + 3, { kanaal: 'tweede', freq: freq(midi(m.noot)), duur: Math.min(m.lengte, lengte - t - 3), duty: tw.duty, volume: tw.volume, filter: tw.filter, zacht: tw.zacht });
         t += m.lengte;
       }
     } else if (deel.tweede === 'arp' || deel.tweede === 'arpLangzaam') {
@@ -77,12 +78,12 @@ export function maakNummer(lied) {
       deel.akkoorden.forEach((a, maat) => {
         const t = akkoord(a).slice(0, 3).map((x) => x + 12);
         const reeks = [t[0], t[1], t[2], t[1] ];
-        for (let k = 0; k < 16; k += elk) zet(begin + maat * 16 + k, { kanaal: 'tweede', freq: freq(reeks[(k / elk) % 4] + 12), duur: elk, duty: tw.duty, volume: tw.volume });
+        for (let k = 0; k < 16; k += elk) zet(begin + maat * 16 + k, { kanaal: 'tweede', freq: freq(reeks[(k / elk) % 4] + 12), duur: elk, duty: tw.duty, volume: tw.volume, filter: tw.filter, zacht: tw.zacht });
       });
     } else if (deel.tweede && deel.tweede !== 'stil') {
       let t = 0;
       for (const m of leesMelodie(deel.tweede)) {
-        if (m.noot) zet(begin + t, { kanaal: 'tweede', freq: freq(midi(m.noot)), duur: m.lengte, duty: tw.duty, volume: tw.volume * 1.6, vibrato: m.lengte >= 6 });
+        if (m.noot) zet(begin + t, { kanaal: 'tweede', freq: freq(midi(m.noot)), duur: m.lengte, duty: tw.duty, volume: tw.volume * 1.6, filter: tw.filter, zacht: tw.zacht, vibrato: m.lengte >= 6 });
         t += m.lengte;
       }
     }

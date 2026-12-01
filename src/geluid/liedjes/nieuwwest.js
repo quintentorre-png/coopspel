@@ -62,7 +62,7 @@ export const nieuwwest = {
         D6:6 C6:2 B5:4 G5:4
         A5:4 G5:4 F5:4 A5:4
         G5:8 F5:2 E5:2 D5:2 B4:2`,
-      lead: { volume: 0.14 },
+      lead: { volume: 0.13 },   // hoog: iets zachter
       tweede: 'echo', bas: 'drijf', drums: 'vol',
     },
   },
