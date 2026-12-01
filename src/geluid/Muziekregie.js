@@ -19,7 +19,7 @@ function gevechtsMuziek(scene) {
     // In de metro (Centraal 2) jagen de wolven al vanaf het begin: daar speelt het metronummer.
     if (soort === 'Wolvenjacht' && sys.bezig && !sys.gestopt && scene.levelNaam !== 'centraal2') return 'jacht';
     if (soort === 'Verschijning' && sys.fase === 'bezig') return 'statusquo';   // Status Quo verschijnt
-    if (soort === 'MisterMoneyGevecht' && (sys.fase === 'gevecht' || sys.fase === 'opnieuw')) return 'baas_mistermoney';
+    if (soort === 'MisterMoneyGevecht' && (['film', 'naam', 'gevecht', 'opnieuw'].includes(sys.fase))) return 'baas_mistermoney';
   }
   return null;
 }

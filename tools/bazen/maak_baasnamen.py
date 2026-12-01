@@ -71,7 +71,8 @@ def naam(woord, verloop, S=2, gat=3, rand=3, gloed=None):
 
 GOUD = [CREME, GEEL, GEEL, GEEL, C('#e8a87c'), C('#cf7c56'), C('#a8543f')]
 for sleutel, tekst in [('oude_economie', 'DE OUDE ECONOMIE'), ('olie_monster', 'HET OLIE-MONSTER'),
-                       ('grote_grijpers', 'DE GROTE GRIJPERS'), ('status_quo', 'STATUS QUO')]:
+                       ('grote_grijpers', 'DE GROTE GRIJPERS'), ('status_quo', 'STATUS QUO'),
+                       ('mister_money', 'MISTER MONEY')]:
     # Q 1-12: de voedselwereld krijgt een groene rand.
     im = naam(tekst, GOUD, gloed=C('#4fa03a') if sleutel == 'grote_grijpers' else None)
     im.save(UIT + f'naam_{sleutel}.png'); print(sleutel, im.size)
