@@ -142,7 +142,8 @@ export class LevelScene extends Phaser.Scene {
     this.physics.world.gravity.y = WERELD.ZWAARTEKRACHT;
 
     if (this.inGesprek) {
-      if (b.net('spring') || b.net('sla') || b.net('omhoog') || this.hud.getikt) this.hud.dialoog.verder();
+      // filmBezig: een filmpje zonder tekstvak (bijv. Mister Money), dan doen de knoppen even niks.
+      if (!this.filmBezig && (b.net('spring') || b.net('sla') || b.net('omhoog') || this.hud.getikt)) this.hud.dialoog.verder();
       this.hud.getikt = false;
       return;
     }
