@@ -1,6 +1,6 @@
 // Laadt de echte art van het level (als die er is) en maakt grijze blokjes
 // voor alles wat nog ontbreekt. Met ?grijs in de link is alles grijs.
-import { GRIJS, TEGEL, HELD, HOOGTE, BREEDTE } from '../config.js';
+import { GRIJS, TEGEL, HELD, HOOGTE } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
 import { maakAchtergrondLagen } from '../systems/Parallax.js';
 import { laadArt, maakAnimaties } from '../systems/Art.js';
@@ -22,21 +22,6 @@ export class BootScene extends Phaser.Scene {
     // Grote munt (10 munten waard), voor alle werelden: tools/algemeen/maak_grote_munt.py
     this.load.spritesheet('munt_groot', 'assets/algemeen/munt_groot.png', { frameWidth: 16, frameHeight: 16 });
     geluid.laadAlles();   // effecten alvast klaarzetten, zodat het eerste geluid niet stil blijft
-    this.laadBalk();
-  }
-
-  // Tijdens het laden een dun balkje onderin in plaats van een leeg zwart scherm (Q 1-12: "zwarte hapering").
-  // Komt alles uit de opslag, dan is het maar een flits; het balkje verschijnt pas na 150 ms.
-  laadBalk() {
-    const b = 120; const x = (BREEDTE - b) / 2; const y = HOOGTE - 24;
-    const rand = this.add.rectangle(x - 1, y - 1, b + 2, 5, 0xffffff, 0.25).setOrigin(0).setVisible(false);
-    const vol = this.add.rectangle(x, y, 1, 3, 0xf2d16b).setOrigin(0).setVisible(false);
-    const t0 = Date.now();
-    this.load.on('progress', (p) => {
-      vol.width = Math.max(1, b * p);
-      if (Date.now() - t0 > 150) { rand.setVisible(true); vol.setVisible(true); }
-    });
-    this.load.once('complete', () => { rand.destroy(); vol.destroy(); });
   }
 
   create() {
