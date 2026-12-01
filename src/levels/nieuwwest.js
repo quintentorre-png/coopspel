@@ -53,7 +53,7 @@ export const nieuwwest = {
   // RuParé: de trap (treetjes) loopt van de stoep naar het bordes voor de glazen puien, 2 tegels hoog.
   // Daar zit de ingang (de D op rij 9). Het hek van het bordes komt vóór je als je erop staat.
   eigenDingen: {
-    rupare: { b: 282, h: 134, zak: 7, randje: false, vlakken: [[74, 204, 39]], trap: [18, 7, 74, 39],
+    rupare: { b: 282, h: 134, zak: 7, randje: false, vlakken: [[74, 204, 39]], trap: [18, 7, 74, 39], trapAlleenHeld: true, // de jogger liep de trap op en kwam vast te zitten (Q 1-12)
       hekjesUitPlaatje: true, hekjes: [[74, 205, 51, 40]] },
   },
   // Dingen om op te klimmen (zie src/systems/Dingen.js): x = midden in tegels.
