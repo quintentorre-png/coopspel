@@ -53,11 +53,13 @@ export const noord2 = {
   ],
   ladders: [],
   vijanden: [
-    // Gekozen vijanden (Q 1-12): kiloknallers, snoepautomaat-mechs in de winkelstraat en op de markt, containers.
-    { naam: 'Kiloknaller', x: 58, vloer: 34 }, { naam: 'Kiloknaller', x: 95, vloer: 34 }, { naam: 'Kiloknaller', x: 145, vloer: 34 },
-    { naam: 'Kiloknaller', x: 196, vloer: 34 },
-    { naam: 'Snoepmech', x: 106, vloer: 34 }, { naam: 'Snoepmech', x: 162, vloer: 34 }, { naam: 'Snoepmech', x: 208, vloer: 34 },
-    { naam: 'Container', x: 138, vloer: 34 }, { naam: 'Container', x: 186, vloer: 34 },
+    // Gekozen vijanden (Q 1-12), deel 2 = boodschappen: mini-supermarkten in de winkelstraat (vers eten in een boog,
+    // alleen raak met de deuren open), containers en kiloknallers op de markt van het Mosveld, een snoepmech op het Mosplein.
+    { naam: 'Kiloknaller', x: 58, vloer: 34 },
+    { naam: 'Supermarkt', x: 96, vloer: 34 }, { naam: 'Supermarkt', x: 112, vloer: 34 }, { naam: 'Supermarkt', x: 140, vloer: 34 },
+    { naam: 'Container', x: 156, vloer: 34 }, { naam: 'Kiloknaller', x: 163, vloer: 34 }, { naam: 'Kiloknaller', x: 178, vloer: 34 },
+    { naam: 'Container', x: 192, vloer: 34 },
+    { naam: 'Snoepmech', x: 208, vloer: 34 },
     // Futen in het Noorderparkkanaal (stapstenen die onderduiken).
     { naam: 'Fuut', x: 28, vloer: 34, plekken: [-1, 2], fase: 0 },
     { naam: 'Fuut', x: 29, vloer: 34, plekken: [2, -1], fase: 1.1 },

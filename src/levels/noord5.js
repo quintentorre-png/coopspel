@@ -31,13 +31,13 @@ export const noord5 = {
     { soort: 'boom', x: 41 },
     { soort: 'kisten_9', x: 47 },
     { soort: 'kisten_5', x: 51 },
-    { soort: 'kisten_5', x: 61 },
+    { soort: 'kisten_5_b', x: 61 },
     { soort: 'kisten_9', x: 65 },
   ],
   ladders: [],
   vijanden: [
-    // Gekozen vijanden (Q 1-12): twee kiloknallers op weg naar de arena.
-    { naam: 'Kiloknaller', x: 12, vloer: 34 }, { naam: 'Kiloknaller', x: 31, vloer: 34 },
+    // Gekozen vijanden (Q 1-12), deel 5 = opwarmer voor de baas: een mini-supermarkt en kiloknallers op het Groene Veld.
+    { naam: 'Kiloknaller', x: 12, vloer: 34 }, { naam: 'Supermarkt', x: 30, vloer: 34 }, { naam: 'Kiloknaller', x: 33, vloer: 34 },
     { naam: 'Noorderling', x: 7, vloer: 34 }, { naam: 'Noorderling', x: 25, vloer: 34 },
   ],
   vanzelfPraten: [1],

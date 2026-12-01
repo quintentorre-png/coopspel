@@ -10,7 +10,7 @@ import { schimmelSporen, wurgen, horde, jaKnikken } from './gedrag/nacht.js';
 import { graaien } from './gedrag/zuid.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
-import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
+import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
@@ -249,8 +249,11 @@ const LIJST = [
   // Voedsel, Noord (Q 30-11, vijandendoc ronde 2). Gedrag in gedrag/noord.js.
   // Deel 1, het IJ: de pont (vaart, je rijdt mee), futen (stapstenen die onderduiken), palingen uit de kademuur,
   // weggelopen deelscooters, en de glazenwassersbak aan de A'DAM Toren (lift).
-  { naam: 'Pont', level: 'Noord', b: 320, h: 8, kleur: 0x2d5fa8, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+  { naam: 'Pont', level: 'Noord', b: 740, h: 8, kleur: 0x2d5fa8, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, hoogte: -8, pogoBaar: false, knuffel: false, gedrag: [pontVaart()] },
+  // Bovendek, stuurhuisdaken en trapbordessen van de pont (Q 1-12: de pont is groot, twee verdiepingen).
+  { naam: 'Pontdek', level: 'Noord', b: 290, h: 6, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+    zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [pontDek()] },
   { naam: 'Fuut', level: 'Noord', b: 24, h: 10, kleur: 0x8a5a3a, onkwetsbaar: false, vast: true, draagbaar: true, schade: 0, levens: 99,
     zwaartekracht: false, botst: false, pogoBaar: true, knuffel: false, gedrag: [fuutDuik()] },
   { naam: 'Paling', level: 'Noord', b: 30, h: 10, kleur: 0x5a6a2a, levens: 99, knuffel: false, pogoBaar: true,
@@ -282,6 +285,12 @@ const LIJST = [
   // Levende gifspuit B (deel 4, moestuinen): pompt zich op en spuit een boog gif die als plas blijft liggen.
   { naam: 'Gifspuit', level: 'Noord', b: 26, h: 38, kleur: 0xe8e4dc, levens: 2, knuffel: 'ko', schade: 1,
     art: ['vijand_Gifspuit'], gedrag: [gifspuit()] },
+  // Mini-supermarkt A/B/C (voedselverspiller): smijt vers eten in een boog; alleen te raken met de deuren open.
+  { naam: 'Supermarkt', level: 'Noord', b: 36, h: 40, kleur: 0x8a4a3a, levens: 2, knuffel: 'ko', schade: 1, zwaar: true,
+    art: ['vijand_Supermarkt_a', 'vijand_Supermarkt_b', 'vijand_Supermarkt_c'], gedrag: [miniSupermarkt()] },
+  // Eindeloze opschalers A/B/C: klein en dronken-onhandig, in groepjes, struikelen. Eén klap.
+  { naam: 'Opschaler', level: 'Noord', b: 18, h: 30, kleur: 0x5a5a6a, levens: 1, knuffel: 'ko', schade: 1,
+    art: ['vijand_Opschaler_a', 'vijand_Opschaler_b', 'vijand_Opschaler_c'], gedrag: [opschaler()] },
   // Deel 2, Van der Pekbuurt en Mosplein: het winkelwagentje (rolt je achterna; spring erin en hij lanceert je tegen
   // het Amsterdammertje omhoog) en de reuzenfles frisdrank met prikbubbels (trampolines die opstijgen, drie stuiters en knap).
   { naam: 'Winkelwagentje', level: 'Noord', b: 28, h: 18, kleur: 0xb0b0b8, levens: 99, knuffel: false, pogoBaar: false,

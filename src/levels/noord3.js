@@ -44,11 +44,13 @@ export const noord3 = {
   ],
   ladders: [],
   vijanden: [
-    // Gekozen vijanden (Q 1-12): kiloknallers, snoepautomaat-mechs bij de loods en de graffitimuren, containers.
-    { naam: 'Kiloknaller', x: 33, vloer: 34 }, { naam: 'Kiloknaller', x: 86, vloer: 34 }, { naam: 'Kiloknaller', x: 133, vloer: 34 },
-    { naam: 'Kiloknaller', x: 170, vloer: 34 },
-    { naam: 'Snoepmech', x: 118, vloer: 34 }, { naam: 'Snoepmech', x: 180, vloer: 34 },
-    { naam: 'Container', x: 146, vloer: 34 }, { naam: 'Container', x: 192, vloer: 34 },
+    // Gekozen vijanden (Q 1-12), deel 3 = de werf: snoepmechs als zware machines bij de loods en de graffitimuren,
+    // een horde eindeloze opschalers in de IJ-hallen (struikelen over elkaar), containers bij Pllek.
+    { naam: 'Container', x: 30, vloer: 34 }, { naam: 'Kiloknaller', x: 39, vloer: 34 }, { naam: 'Kiloknaller', x: 86, vloer: 34 },
+    { naam: 'Snoepmech', x: 118, vloer: 34 },
+    { naam: 'Opschaler', x: 132, vloer: 34 }, { naam: 'Opschaler', x: 135, vloer: 34 }, { naam: 'Opschaler', x: 138, vloer: 34 },
+    { naam: 'Opschaler', x: 144, vloer: 34 }, { naam: 'Opschaler', x: 147, vloer: 34 },
+    { naam: 'Snoepmech', x: 176, vloer: 34 }, { naam: 'Opschaler', x: 186, vloer: 34 }, { naam: 'Opschaler', x: 189, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 5, vloer: 34 }, { naam: 'Noorderling', x: 26, vloer: 34 }, { naam: 'Noorderling', x: 38, vloer: 34 },
     { naam: 'Noorderling', x: 108, vloer: 34 }, { naam: 'Noorderling', x: 140, vloer: 34 }, { naam: 'Noorderling', x: 186, vloer: 34 },
