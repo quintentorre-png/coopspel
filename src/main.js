@@ -11,6 +11,7 @@ import { VerliesScene } from './scenes/VerliesScene.js';
 import { RapportScene } from './scenes/RapportScene.js';
 import { AftitelingScene } from './scenes/AftitelingScene.js';
 import { zetLettertype, laadLettertype } from './systems/Lettertype.js';
+import { maakScherp } from './systems/Scherp.js';
 
 // Geluid testen zonder spel: dezelfde link met ?geluid erachter.
 const alleenGeluid = new URLSearchParams(location.search).has('geluid');
@@ -41,6 +42,9 @@ const spel = alleenGeluid ? null : new Phaser.Game({
   },
   scene: [BootScene, LevelScene, HudScene, TitelScene, KaartScene, ReisScene, VerliesScene, OptiesScene, AftitelingScene, RapportScene],
 });
+
+// Scherpe tekst: tekenen op een groter vlak (Q 1-12, zie systems/Scherp.js).
+maakScherp(spel);
 
 // Handig om in de console te proberen.
 window.spel = spel;
