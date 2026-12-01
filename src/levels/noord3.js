@@ -44,7 +44,6 @@ export const noord3 = {
   ],
   ladders: [],
   vijanden: [
-    { naam: 'Deelscooter', x: 64, vloer: 34 }, { naam: 'Deelscooter', x: 175, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 5, vloer: 34 }, { naam: 'Noorderling', x: 26, vloer: 34 }, { naam: 'Noorderling', x: 38, vloer: 34 },
     { naam: 'Noorderling', x: 108, vloer: 34 }, { naam: 'Noorderling', x: 140, vloer: 34 }, { naam: 'Noorderling', x: 186, vloer: 34 },
