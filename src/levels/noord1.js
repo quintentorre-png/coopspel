@@ -98,9 +98,11 @@ export const noord1 = {
     { naam: 'Noorderling', x: 117, vloer: 34 }, { naam: 'Noorderling', x: 177, vloer: 34 }, { naam: 'Noorderling', x: 189, vloer: 34 },
     { naam: 'Noorderling', x: 229, vloer: 34 }, { naam: 'Noorderling', x: 260, vloer: 31 },
   ],
-  vanzelfPraten: [1],
-  uitroep: [2],
-  praters: ['nd_menno', 'nd_pont', 'nd_eye', 'nd_scooter', 'nd_tuin', 'nd_visser'],
+  vanzelfPraten: [2, 3],
+  uitroep: [4],
+  praters: ['nd_visser', 'nd_fotograaf', 'nd_menno', 'nd_pont', 'nd_eye', 'nd_scooter', 'nd_tuin'],
+  // Het tweetal van het fotoproject staat samen: de schrijver naast de fotograaf.
+  praterNaast: { 2: { figuur: 'nd_schrijver', dx: 1.1 } },
   knuffelZinnen: {
     Noorderling: ['Goeiemorgen!', 'Ach, lief!', 'Welkom in Noord!', 'Ga je ook naar de markt?', 'Wat een held!'],
   },
@@ -138,7 +140,7 @@ export const noord1 = {
     "                                                                                                                                   o      ##                                                                     C                          N                         C                 ############",
     "                                                                                      o o o                                               ##                                                                    ############            ##############            ############          ############",
     "                                                                                                                                          ##                                                                    ############            ##############            ############          ############",
-    "    P N    N        C                                                                           CN                            C           ##                              C  N                    N             ############            ##############            ############          ############",
+    "    P  N  N  N      C                                                                           CN                            C           ##                              C  N                    N             ############            ##############            ############          ############",
     "##########################                                                                  ########         ###############################           #####################################################################   ###############################    ############          ############",
     "##########################                                                                  ########         ###############################           #####################################################################   ###############################    ############          ############"
   ],
@@ -155,35 +157,44 @@ export const noord1 = {
     { x: 288, y: 22, tekst: 'naar Noorderpark  >>' },
   ],
   gesprekken: [
-    [ // 1 de voedselpionier: geeft de missie van Noord (praat je zelf aan). Likeness van een opdrachtgever (Q 30-11), geen naam in het spel.
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Daar ben je! Fijn. Ik wacht al op je. Noord heeft je hulp nodig.' },
+    [ // 1 visser op de Buiksloterweg
+      { spreker: 'Visser', portret: 'portret_nd_visser', tekst: 'Vroeger ving ik hier zo een emmer vol. Nu bijt er bijna niks meer.' },
+      { spreker: 'Visser', portret: 'portret_nd_visser', tekst: 'Verderop is het Noorderpark. Daar is de buurt nog volop bezig.' },
+    ],
+    [ // 2 het tweetal van Wat Niet Mag Wijken (likeness, Q 1-12; geen namen in het spel). Ze spreken je zelf aan.
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Hé {naam}! Daar ben je. Wij wachtten al op je. Wij zijn van Wat Niet Mag Wijken.' },
+      { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'Een jaar lang zijn we door heel Noord gefietst. Veertien plekken die buren zelf hebben opgebouwd. Ik schreef hun verhalen op.' },
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'En ik fotografeerde ze. Een buurthuis, moestuinen, een muziekstudio, een kringloop, een markt met gratis eten.' },
+      { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'Maar Noord groeit razendsnel. Grote projectontwikkelaars kopen de grond op, contracten lopen af. Die plekken moeten wijken.' },
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Zelfs NoordOogst, waar buren samen hun eten telen. Daar willen ze sportvelden. En nu grijpt er ook nog iets de oogst weg.' },
+      { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'Wat de buurt zelf bouwt, mag niet wijken. Daarom ben jij hier.' },
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Kijk, daar staat de Voedselpionier. Hij heeft een missie voor je. Succes, {naam}!' },
+    ],
+    [ // 3 de voedselpionier: geeft de missie van Noord (praat je zelf aan). Likeness van een opdrachtgever (Q 30-11), geen naam in het spel.
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Daar ben je! Ze hebben je al verteld wat er speelt, hè? Noord heeft je hulp nodig.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Aan de overkant telen buren samen hun eten: in moestuinen, op daken, bij NoordOogst. Ze koken samen en gooien niks weg.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Maar De Grote Grijpers pakken alles af. Ze grijpen de oogst en verkopen hem aan de grote ketens. De buurt houdt niks over.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Steek over met de pont, ga door Noord naar Het Groene Veld en laat hem alles teruggeven. Je schildstoot en je bliksem heb je nog. Gebruik ze!' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Pas op voor de snoepautomaten op poten: ze schieten blikjes tot ze oververhit zijn. Dan zijn ze even kwetsbaar. Sla ze dan!' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'En aan de overkant scheuren de fatbikes over de stoep. Die stop je niet: spring opzij. Kijk ook naar boven, de meeuwen duiken op je eten.' },
     ],
-    [ // 2 pontwachter (uitroepteken)
+    [ // 4 pontwachter (uitroepteken)
       { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Goeiemorgen! Jij moet naar Noord? De pont is gratis. Stap maar op het dek.' },
       { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Neem de trap naar het bovendek, daar heb je het mooiste uitzicht. Vanaf het dak van het stuurhuis zie je heel Noord!' },
       { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Aan de overkant begint Noord. Daar telen, koken en delen ze al jaren samen. Groeten aan de buren!' },
     ],
-    [ // 3 bezoekster bij het EYE
+    [ // 5 bezoekster bij het EYE
       { spreker: 'Bezoekster', portret: 'portret_nd_eye', tekst: 'Mooi hè, het EYE? Een filmmuseum, net een witte vogel aan het water.' },
       { spreker: 'Bezoekster', portret: 'portret_nd_eye', tekst: 'Bij de A\'DAM Toren gaan de glazenwassers met een bakje langs de gevel omhoog. Spring erin, dan kom je over het bouwhek.' },
     ],
-    [ // 4 buurvrouw op het plein
+    [ // 6 buurvrouw op het plein
       { spreker: 'Buurvrouw', portret: 'portret_nd_scooter', tekst: 'Hoi! Hier op het plein eten we in de zomer samen, met groente uit de tuin.' },
       { spreker: 'Buurvrouw', portret: 'portret_nd_scooter', tekst: 'Tenminste, als er nog wat te oogsten valt.' },
     ],
-    [ // 5 tuinier bij de moestuinbakken van de Tolhuistuin
+    [ // 7 tuinier bij de moestuinbakken van de Tolhuistuin
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Welkom in de Tolhuistuin! Hier kweken buren samen sla, bonen en kruiden.' },
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Maar de laatste tijd verdwijnt onze oogst. Een enorme grijpmachine pakt alles, voor de grote ketens. Wij zien er niks meer van terug.' },
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Ze noemen ze De Grote Grijpers. Ze zitten bij Het Groene Veld, helemaal in het noorden. Bij NoordOogst weten ze meer.' },
-    ],
-    [ // 6 visser op de Buiksloterweg
-      { spreker: 'Visser', portret: 'portret_nd_visser', tekst: 'Vroeger ving ik hier zo een emmer vol. Nu bijt er bijna niks meer.' },
-      { spreker: 'Visser', portret: 'portret_nd_visser', tekst: 'Verderop is het Noorderpark. Daar is de buurt nog volop bezig.' },
     ],
   ],
 };
