@@ -116,7 +116,7 @@ export const oost2 = {
     "                                                                                                                                            ##                                                ####                     o##########################        ",
     "                                                                                                                                            ##                                                ####                    ############################        ",
     "                                                                                                                                            ##                                                ####                    ############################        ",
-    "   P                N               C                                  N                        C                        N                  ##                          N C           N       ####                C   ############################        ",
+    "   P    N                           C                                  N                        C                        N                  ##                          N C           N       ####                C   ############################        ",
     "##################################################       ####       ######################################################################################################################################################################################",
     "##################################################       ####       ######################################################################################################################################################################################"
   ],
@@ -135,7 +135,11 @@ export const oost2 = {
       { spreker: 'Reiziger', portret: 'portret_oost_3', tekst: 'Verder naar het Oostelijk Havengebied? Aan het eind van het perron naar beneden.' },
     ],
     [ // 2 Mauritskade (praat zelf, uitroepteken): waarschuwt voor de huisjesmelkers (Q)
-      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Hé, jij daar! Pas op voor de huisjesmelkers!' },
+      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Hé, jij daar! Pas op, hier lopen huisjesmelkers rond!' },
+      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Een huisjesmelker verhuurt piepkleine kamertjes voor de hoofdprijs. Schimmel gratis erbij, reparaties nooit.' },
+      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Mijn kamer is zo klein dat ik moet uitademen voor de deur dicht kan. Achthonderd euro per maand. Exclusief uitademen.' },
+      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Die daar op het dak heeft een huisjeskoe. Die melkt hij elke maand leeg: huur, servicekosten, administratiekosten, kostenkosten...' },
+      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Tip: die koe stormt op je af en kan slecht remmen. Spring eroverheen. En kijk omhoog: de melker gooit melkflessen vanaf het dak. Die kun je kapotslaan!' },
     ],
     [ // 3 Oosterpark, bij het monument
       { spreker: 'Parkbezoekster', portret: 'portret_oost_4', tekst: 'Daar achter staat het Nationaal Monument Slavernijverleden.' },
