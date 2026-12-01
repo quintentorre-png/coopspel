@@ -69,8 +69,10 @@ function plaatsArtLagen(scene, art) {
     if (!scene.textures.exists(sleutel)) return;
     const h = scene.textures.get(sleutel).getSourceImage().height;
     if (l.herhaal === false) {
-      scene.add.image(0, HOOGTE - h + (l.y || 0), sleutel).setOrigin(0)
+      const img = scene.add.image(0, HOOGTE - h + (l.y || 0), sleutel).setOrigin(0)
         .setScrollFactor(l.factor ?? 0, l.factorY ?? (l.factor ?? 0) * 0.5).setDepth(-90 + i);
+      // Een stilstaande lucht van precies schermbreed liet soms een streepje van 1 pixel aan de rand zien (Q 1-12).
+      if (!(l.factor) && img.width <= BREEDTE + 2) img.setX(-2).setDisplaySize(BREEDTE + 4, h);
       return;
     }
     const s = scene.add.tileSprite(0, HOOGTE - h + (l.y || 0), BREEDTE, h, sleutel)
