@@ -40,6 +40,7 @@
     "ding_zuil_devlugt": "dingen/zuil_devlugt.png",
     "ding_zuil_fruittuin": "dingen/zuil_fruittuin.png",
     "ding_zuil_meentcoop": "dingen/zuil_meentcoop.png",
+    "ding_zuil_debundel": "dingen/zuil_debundel.png",
     "ding_zuil_renieuw": "dingen/zuil_renieuw.png",
     "ding_iamsterdam": "objecten/iamsterdam.png",
     "ding_galerijflat": "objecten/galerijflat.png",
@@ -53,6 +54,7 @@
     "portret_prater_4": "portretten/portret_prater_4.png",
     "portret_romee": "portretten/portret_romee.png",
     "portret_ruparevrouw": "portretten/portret_ruparevrouw.png",
+    "portret_debundel": "portretten/portret_debundel.png",
     "ding_bbq": "dingen/bbq.png"
   },
   "stroken": {
@@ -743,6 +745,12 @@
     },
     "romee": {
       "bestand": "personen/romee.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "debundel": {
+      "bestand": "personen/debundel.png",
       "b": 64,
       "h": 64,
       "schaal": 0.9
@@ -1987,6 +1995,15 @@
     },
     "romee_stil": {
       "strook": "romee",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 6,
+      "herhaal": true
+    },
+    "debundel_stil": {
+      "strook": "debundel",
       "frames": [
         0,
         5

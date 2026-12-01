@@ -76,6 +76,7 @@ export const nieuwwest = {
     // Station Lelylaan
     { soort: 'halte', x: 23 },
     { soort: 'zuil', poster: 'cwb', x: 36 },
+    { soort: 'zuil', poster: 'debundel', x: 43.5 }, // De Bundel (Q 1-12), met de NPC ernaast
     { soort: 'container', x: 52 },
     { soort: 'lamp', x: 56 },
     { soort: 'zuil', poster: 'devlugt', x: 66 },
@@ -114,7 +115,7 @@ export const nieuwwest = {
   ladders: [],
   // Wie er staat bij de N's (in volgorde): echte figuren in plaats van grijze blokjes (Q, 30-11).
   vanzelfPraten: [1], // Romée bij de metro spreekt je zelf aan
-  praters: [FIGUUR_ROMEE, 'prater_2', 'prater_3', 'prater_4'],
+  praters: [FIGUUR_ROMEE, 'debundel', 'prater_2', 'prater_3', 'prater_4'],
   // Munten die hoger liggen dan de kaart (boven het scherm): x en y in tegels.
   extraMunten: [
     { x: 56, y: -1 },
@@ -132,7 +133,7 @@ export const nieuwwest = {
     "#                    ooooo                                                                      oooooooooooooooo                 ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                    ",
     "#                                                                                                                                                                                                                                                 D        ##                      ###########                             B          ",
     "#                                                                                                                                                                                                                                                          ##                      ###########            B                B          ",
-    "#  P     N          a                C    a       a         r      m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C    BB    r     z    BB   m  r   ",
+    "#  P     N          a                C    a   N   a         r      m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C    BB    r     z    BB   m  r   ",
     "###############################   ##############################################################################################################################         ###############################             #################################################################################################################",
     "###############################   ##############################################################################################################################         ###############################             #################################################################################################################",
   ],
@@ -162,6 +163,15 @@ export const nieuwwest = {
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'En de meeuwen: bukken als ze duiken! Ze willen je broodje, en ze vragen het niet netjes.' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Ratten? Spring er gewoon op. En fatbikes kun je niet verslaan. Niemand kan dat. Gewoon ontwijken.' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Succes!' },
+    ],
+    // De Bundel (Q 1-12): wooncoöperatie in Nieuw-West, 132 woningen, minstens de helft voor mensen uit de buurt.
+    // Ze staat bij de poster; praten mag, hoeft niet.
+    [
+      { spreker: 'De Bundel', portret: 'portret_debundel', tekst: 'Hoi {naam}! Zie je die poster? Dat zijn wij: De Bundel.' },
+      { spreker: 'De Bundel', portret: 'portret_debundel', tekst: 'Een wooncoöperatie hier in Nieuw-West. 132 woningen, samen gebouwd en samen beheerd.' },
+      { spreker: 'De Bundel', portret: 'portret_debundel', tekst: 'Minstens de helft is voor mensen die hier al wonen of werken. Zo blijft de buurt van de buurt.' },
+      { spreker: 'Jij', tekst: 'Dus geen huisjesmelker die de huur opdrijft?' },
+      { spreker: 'De Bundel', portret: 'portret_debundel', tekst: 'Precies. Alleen bewoners die samen beslissen. Los ben je een takje, samen een bundel!' },
     ],
     // Markt op het Osdorpplein: eten uit de hele wereld.
     [
