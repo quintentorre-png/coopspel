@@ -76,7 +76,7 @@ function vang(scene, held, s) {
 
 function spoor(scene, s) {
   const p = scene.add.rectangle(s.x + Phaser.Math.Between(-4, 4), s.y + Phaser.Math.Between(-2, 2), 2, 2,
-    Phaser.Math.RND.pick([0x9ee6ff, 0x3aa0ff, 0xffffff])).setDepth(13);
+    Phaser.Math.RND.pick([0xff4d4d, 0xffa23a, 0xffe14a, 0x5fd35f, 0x3aa0ff, 0xb06cff])).setDepth(13);   // regenboog (Q 1-12)
   scene.tweens.add({ targets: p, alpha: 0, duration: 220, onComplete: () => p.destroy() });
 }
 
