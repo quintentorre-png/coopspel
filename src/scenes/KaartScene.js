@@ -93,6 +93,7 @@ export class KaartScene extends Phaser.Scene {
     });
 
     this.maakNamen(data);
+    this.maakDlc(data);
     this.maakWolken();
 
     // Pijltje boven de gekozen plek.
@@ -170,6 +171,21 @@ export class KaartScene extends Phaser.Scene {
         [wolk, schaduw].forEach((w) => { w.x += snel * dt / 1000; if (w.x > KAART_X + 30) w.x -= KAART_X + 80; });
       });
     });
+  }
+
+  // West (Q 1-12): voorlopig op slot met "DLC". Later komt daar een PvP-arena die je vrijspeelt na het uitspelen.
+  maakDlc(data) {
+    const d = data.stadsdelen.E; if (!d || !this.delen.E) return;
+    this.grijs([this.delen.E.blok, this.delen.E.icoon]);
+    const [ix, iy] = d.icoon;
+    const bord = this.add.container(ix, iy - 9).setDepth(53);
+    const tekst = this.add.text(0, 0, 'DLC', { fontFamily: 'VT323', fontSize: '10px', color: '#f2b33d' }).setOrigin(0, 0.5);
+    const b = Math.round(tekst.width + 17);
+    tekst.x = -b / 2 + 13;
+    bord.add(this.add.rectangle(0, 0, b, 13, 0x1a1423, 0.92).setStrokeStyle(1, 0xf2b33d));
+    bord.add(this.add.image(-b / 2 + 7, 0, 'kaart_slot'));
+    bord.add(tekst);
+    this.tweens.add({ targets: bord, y: bord.y - 1, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 
   // Namen van de stadsdelen (Q 1-12): als scherpe tekst, en zo geplaatst dat spelden en het pijltje
