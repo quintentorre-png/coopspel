@@ -68,6 +68,24 @@
    "h": 64,
    "schaal": 0.8
   },
+  "vijand_Jaknikker": {
+   "bestand": "vijanden/vijand_Jaknikker.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Jaknikker_klap": {
+   "bestand": "vijanden/vijand_Jaknikker_klap.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Jaknikker_ko": {
+   "bestand": "vijanden/vijand_Jaknikker_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
   "vijand_Systeemverdediger1": {
    "bestand": "vijanden/vijand_Systeemverdediger1.png",
    "b": 64,
@@ -187,6 +205,42 @@
    "fps": 10,
    "herhaal": false
   },
+  "vijand_Jaknikker_lopen": {
+   "strook": "vijand_Jaknikker",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Jaknikker_stil": {
+   "strook": "vijand_Jaknikker",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Jaknikker_klap": {
+   "strook": "vijand_Jaknikker_klap",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Jaknikker_ko": {
+   "strook": "vijand_Jaknikker_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
   "vijand_Systeemverdediger1_lopen": {
    "strook": "vijand_Systeemverdediger1",
    "frames": [
@@ -299,6 +353,12 @@
   },
   "vijand_Wurgcontract": {
    "onder": 20
+  },
+  "vijand_Jaknikker": {
+   "onder": 1
+  },
+  "vijand_Jaknikker_klap": {
+   "onder": 1
   },
   "vijand_Systeemverdediger1": {
    "onder": 0

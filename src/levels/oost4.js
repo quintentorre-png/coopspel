@@ -9,7 +9,7 @@
 //   246-270  De Nieuwe Meent: door de voordeur naar binnen (deel 5).
 // Q 1-12: het level was te lang en vóór de Jaap Edenbaan was het leeg. Korter gemaakt, met meer klimwerk.
 // Vijanden (Q 30-11): schimmelwoningen (sporenwolken), wurgcontracten (wikkelen zich om je heen),
-// systeemverdedigers (zombies, massaal; een knuffel of klap maakt ze wakker).
+// systeemverdedigers = ja-knikkers (Q 1-12; massaal, een klap laat het hoofd terugzwiepen, een knuffel maakt ze wakker).
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
 
@@ -170,11 +170,11 @@ export const oost4 = {
     { x: 245, y: 29, tekst: 'De Nieuwe Meent' },
   ],
   gesprekken: [
-    [ // 1 buurvrouw van het Stadsdorp (praat zelf, uitroepteken)
-      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Jongen, wat doe jij hier zo laat? Het is niet pluis in de Watergraafsmeer vannacht.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Er schuifelen systeemverdedigers rond. Blinddoek voor, oordoppen in: ze zien niks en horen niks, ze lopen alleen maar door.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Een knuffel maakt ze wakker. En kijk uit voor die wurgcontracten: druk snel op springen als er een om je heen zit.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Wij van het Stadsdorp lopen samen een rondje en houden een oogje op elkaar. Buren helpen buren. Ga maar, ik schijn wel even bij.' },
+    [ // 1 buurvrouw met zaklamp, van het Stadsdorp (praat zelf, uitroepteken). Q 1-12: zij legt de ja-knikkers uit.
+      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Psst! Doe voorzichtig. Het is nacht en de ja-knikkers zijn op pad.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Ze zien niks en horen niks. Ze knikken alleen maar ja tegen alles wat het systeem zegt.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Geef je ze een klap, dan zwiept dat hoofd terug op die veer. Pas op dat je hem zelf niet tegen je kop krijgt!' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'En kijk uit voor die wurgcontracten: druk snel op springen als er een om je heen zit. Ga maar, ik schijn wel even bij.' },
     ],
     [ // 2 buurtwerker op De Brink
       { spreker: 'Buurtwerker', portret: 'portret_oost4_buurtwerker', tekst: 'Hoi! Ik doe buurtwerk hier in Betondorp. Deze huizen zijn honderd jaar oud, van beton, en in veel ervan groeit schimmel.' },

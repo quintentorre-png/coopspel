@@ -6,7 +6,7 @@
 import {
   lopen, achtervolgen, afstandHouden, golven, zwevenNaarHeld, rollen, hoppen, rails,
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
-import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
+import { schimmelSporen, wurgen, horde, jaKnikken } from './gedrag/nacht.js';
 import { graaien } from './gedrag/zuid.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
@@ -225,10 +225,12 @@ const LIJST = [
   { naam: 'Geldgraaier', level: 'Zuid', b: 18, h: 40, kleur: 0xe8eef4, levens: 2, knuffel: 'ko',
     art: ['vijand_Geldgraaier1', 'vijand_Geldgraaier2', 'vijand_Geldgraaier3'], vervanger: 'vijand_Maatpakje', gedrag: [graaien()],
     kreten: { ko: ['Oh... hallo. Wie ben jij?', 'Ik had al jaren niemand gesproken...', 'Wat is het hier mooi, eigenlijk.', 'Zin in koffie? Samen?'] } },
-  // Systeemverdedigers: zombies met blinddoek en oordoppen. Knuffel of sla ze wakker (dan gaan ze verbaasd zitten).
+  // Systeemverdedigers zijn ja-knikkers (Q 1-12, ontwerp C): een groot hoofd op een veer, blind en doof, knikt overal ja op.
+  // Een klap laat het hoofd terugzwiepen (pas op!), een knuffel of tweede klap maakt ze wakker: dan schudden ze voor het eerst nee.
   { naam: 'Systeemverdediger', level: 'Oost', b: 18, h: 40, kleur: 0x9a96a3, levens: 2, knuffel: 'ko',
-    art: ['vijand_Systeemverdediger1', 'vijand_Systeemverdediger2', 'vijand_Systeemverdediger3'], gedrag: [schuifelen()],
-    kreten: { ko: ['Huh? Waar ben ik?', 'Wat doe ik hier?', 'Oh... ik zag het niet.', 'Wacht, het kan ook anders?'] } },
+    art: 'vijand_Jaknikker', gedrag: [jaKnikken()],
+    kreten: { mompel: ['Ja.', 'Jaja.', 'Zo hoort het.', 'Regels zijn regels.', 'Altijd zo gedaan.', 'Ja hoor.'],
+      ko: ['...nee? Wacht eens even...', 'Huh? Waar ben ik?', 'Wacht, het kan ook anders?'] } },
   // Horde: onzichtbaar; als je voorbij bent komen er systeemverdedigers van links achter je aan.
   { naam: 'Horde', level: 'Oost', b: 8, h: 8, levens: 1, onkwetsbaar: true, schade: 0, verborgen: true,
     zwaartekracht: false, botst: false, gedrag: [horde()] },
