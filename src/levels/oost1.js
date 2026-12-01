@@ -23,9 +23,9 @@ export const oost1 = {
   klaarTekst: 'Weesperplein en de Plantage gehaald!',
   randjes: true,       // dun donker randje op alles waar je kunt staan (Q, ronde 3)
   // Status Quo verschijnt hier voor het eerst (Q 1-12): meteen als je uit de metro stapt spreekt hij je aan.
-  // Daarna loopt hij weg en duwt de oma bij het tramhokje omver. Jij kunt niks doen (filmpje).
+  // Daarna loopt hij weg en duwt de oma bij het tramhokje omver (Q 1-12: jij kunt intussen gewoon lopen).
   systemen: [statusQuoScene({
-    x: 53, vloer: 34, film: true,
+    x: 53, vloer: 34,
     regels: [
       { tekst: 'Kijk eens aan. Een held met een zwaard, net uit de metro.' },
       { tekst: 'Ik ben Status Quo. Alles blijft zoals het is. Dat is altijd zo geweest.' },

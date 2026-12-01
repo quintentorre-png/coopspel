@@ -13,9 +13,11 @@
 //                  'meten'    loopt rond met een rekenmachine, alles wordt grijs
 //     slachtoffers lijst { x, tekst }: bewoners die iets roepen (tekstwolkje) als hij bezig is
 //     van          zo dichtbij (pixels) moet je komen voor hij begint (standaard 170, dan staat hij in beeld)
-//     film         true: vanaf het moment dat hij verschijnt kun jij niks (zoals bij elk filmpje)
 //     weglopen     { duwX, zegt, roept }: na het gesprek loopt hij weg, duwt de persoon bij tegel duwX omver
 //                  (zegt: wat hij dan zegt, roept: wat die persoon roept) en verdwijnt verderop in rook
+//
+// Q (1-12): het scherm mag niet bevriezen als hij verschijnt. Alleen het gesprek zelf zet het spel even stil
+// (zoals elk gesprek); daarvoor en daarna kun je gewoon lopen. Een oude 'film: true' in een level doet niks meer.
 import { TEGEL } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
 
@@ -74,9 +76,9 @@ class Verschijning {
   bijwerken() {
     const s = this.scene; const held = s.held;
     if (this.fase !== 'wacht') return;
-    if (Math.abs(held.x - this.x) > this.van || s.inGesprek || s.doorDeur) return;
+    if (Math.abs(held.x - this.x) > this.van) return;
+    if (s.inGesprek || s.doorDeur || s.ko || s.verdrinkt || s.klaar) return;
     this.fase = 'bezig';
-    if (this.o.film) this.filmAan();
     // Verschijnen uit grijze rook.
     this.rook(this.x, this.vloer);
     geluid.effect('geraakt', { toon: 0.45 });
@@ -121,31 +123,13 @@ class Verschijning {
     } else klaar();
   }
 
-  // Filmpje: jij kunt niks, de wereld staat stil (de tweens van het filmpje lopen wel door).
-  filmAan() {
-    const s = this.scene;
-    s.inGesprek = true; s.filmBezig = true;
-    s.held.setVelocity(0, 0);
-    s.physics.pause();
-  }
-  filmUit() {
-    const s = this.scene;
-    s.inGesprek = false; s.filmBezig = false;
-    s.physics.resume();
-  }
-
-  // Camera even opzij schuiven zodat je ziet wat er gebeurt (0 = terug naar de held).
-  kijkNaar(x, duur = 600) {
-    const s = this.scene; const cam = s.cameras.main;
-    s.tweens.add({ targets: cam.followOffset, x: x == null ? 0 : s.held.x - x, duration: duur, ease: 'Sine.inOut' });
-  }
-
   praat() {
     const s = this.scene;
+    // Is er net een ander gesprek, een deur of een knock-out bezig: even wachten.
+    if (s.inGesprek || s.doorDeur || s.ko || s.verdrinkt || s.klaar) { s.time.delayedCall(200, () => this.praat()); return; }
     const regels = (this.o.regels || [{ tekst: 'Alles blijft zoals het is.' }])
       .map((r) => ({ spreker: 'Status Quo', portret: PORTRET, ...r }));
     if (this.o.weglopen) {
-      if (this.o.film) this.filmUit();
       s.startGesprek(regels, false, () => this.wegEnDuwen());
       return;
     }
@@ -160,15 +144,13 @@ class Verschijning {
     s.time.delayedCall(200, kijk);
   }
 
-  // Na het gesprek (Q 1-12): hij loopt weg, duwt iemand omver en verdwijnt. Jij kunt niks.
+  // Na het gesprek (Q 1-12): hij loopt weg, duwt iemand omver en verdwijnt. Jij kunt intussen gewoon lopen.
   wegEnDuwen() {
     const s = this.scene; const w = this.o.weglopen; const b = this.beeld;
-    this.filmAan();
     const doelX = w.duwX * TEGEL + TEGEL / 2;
     const slachtoffer = (s.lvl.personen || []).reduce((best, p) =>
       (Math.abs(p.x - doelX) < 24 && (!best || Math.abs(p.x - doelX) < Math.abs(best.x - doelX)) ? p : best), null);
     const tot = (slachtoffer ? slachtoffer.x : doelX) - 16;
-    this.kijkNaar((b.x + tot) / 2 + 40, 900);
     b.setFlipX(false);
     const zeg = (tekst) => {
       const nep = { x: b.x, active: true, visible: true, body: { bottom: this.vloer, top: this.vloer - 62 } };
@@ -214,8 +196,6 @@ class Verschijning {
         if (p) s.tweens.add({ targets: p, angle: 0, x: p.x - 14, duration: 500, ease: 'Back.out', onComplete: () => {
           p.gevallen = false; if (p.anims) p.anims.resume();
         } });
-        this.kijkNaar(null, 700);
-        s.time.delayedCall(500, () => this.filmUit());
       });
     } });
   }
