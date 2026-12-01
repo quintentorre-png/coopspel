@@ -56,10 +56,18 @@ const SLEUTEL = 'coopspel_gehaald';
 export function gehaald() {
   try { return JSON.parse(localStorage.getItem(SLEUTEL) || '[]'); } catch (e) { return []; }
 }
-// Elke gehaalde wereld op de kaart geeft blijvend een hartje extra (Q, 30-11).
-export function extraHarten() {
+// Elke verslagen wereld geeft blijvend een hartje extra (Q, 30-11). Nieuw-West is het begin, geen wereld met een baas,
+// dus die telt niet. Met `tot` (een level of plek-id) tellen alleen de werelden die vóór die wereld komen:
+// in Zuidoost na Oost heb je dus 7 hartjes, ook als je Zuidoost of Noord al eens gehaald had.
+export const geeftHart = (p) => p.id !== 'nieuwwest';
+export function extraHarten(tot) {
   const lijst = gehaald();
-  return PLEKKEN.filter((p) => lijst.includes(p.level)).length;
+  let werelden = PLEKKEN;
+  if (tot) {
+    const i = PLEKKEN.findIndex((p) => p.level === tot || p.id === tot);
+    if (i >= 0) werelden = PLEKKEN.slice(0, i);
+  }
+  return werelden.filter((p) => geeftHart(p) && lijst.includes(p.level)).length;
 }
 
 export function wisVoortgang() {

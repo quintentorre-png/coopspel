@@ -3,7 +3,7 @@
 //   0-29     Metro Reigersbos en het winkelcentrum (galerij, glazen trappenhuizen, dak), naar foto's (ronde 2).
 //   30-100   De Reigersbosmarkt en de woonerven: rijtjeshuizen met zonnepanelen, een buurtmoestuin met kasje.
 //   104-206  Gaasperpark en de Gaasperplas: een strandje, dan water. Over de steigers en de uitkijktoren van de strandwacht.
-//            Snoekbaarzen springen tussen de steigers, visdieven duiken, rivierkreeften kruipen op de oevers.
+//            Snoekbaarzen springen tussen de steigers, visdieven duiken, olievreters kruipen over de oevers.
 //   206-261  Holendrecht: station Holendrecht (hoog perron), De Groene Hub. Fossiel & Co heeft hem in handen. Door de voordeur naar binnen (deel 4).
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt, D deur.
@@ -19,16 +19,19 @@ export const zuidoost3 = {
   deurNaarLevel: { 0: 'zuidoost4' },
   deurBreedte: { 0: [3944, 4008] },
   randjes: true,
-  olie: [[48, 56], [82, 92], [168, 197]], // vervuild water (Q 1-12)
-  // Status Quo daagt je uit (Q 30-11): hij trekt de stekker uit de zonnepanelen van de rijtjeshuizen.
+  olie: [[0, 262]], // vervuild water (Q 1-12: al het water in Reigersbos is olie)
+  // Status Quo daagt je uit (Q 30-11): hij trekt de stekker eruit. Ronde 3 (Q 1-12): meteen als je uit metro
+  // Reigersbos stapt, als filmpje, en hij waarschuwt je voor de fossiele lobby's die hier rondvliegen.
   systemen: [statusQuoScene({
-    x: 66, vloer: 34, doet: 'stekker',
-    slachtoffers: [{ x: 60, tekst: 'Onze panelen! Die hebben we samen gekocht!' }, { x: 70, tekst: 'Het licht is uit...' }],
+    x: 31, vloer: 34, doet: 'stekker', van: 330,
+    slachtoffers: [{ x: 33, tekst: 'Hé! Onze marktlampen!' }, { x: 41, tekst: 'Het licht is uit...' }],
     regels: [
       { tekst: 'Zonnepanelen. Op een rijtjeshuis. Van de bewoners zelf. Wat een gedoe.' },
       { tekst: 'Stroom komt uit het stopcontact. En het stopcontact is van ons.' },
       { tekst: 'O, jij weer. Je hebt in Oost één huis gered. Er zijn er nog een miljoen.' },
       { tekst: 'Ik heb geen haast. Ik heb nooit haast. Ik ben er altijd al.' },
+      { tekst: 'Kijk maar omhoog. Mijn vrienden van de fossiele lobby vliegen hier overal rond. Ze fluisteren, ze duwen, ze geven nooit op.' },
+      { tekst: 'Kom je bij het water, dan zijn het er nog meer. Veel plezier.' },
     ],
   })],
   eigenDingen: ZUIDOOST3_DINGEN,
@@ -42,7 +45,7 @@ export const zuidoost3 = {
     { soort: 'fruit', x: 32 },
     { soort: 'zuil', poster: 'samenEten', x: 37 },
     { soort: 'fruit_b', x: 41 },
-    { soort: 'zuil', poster: 'moestuin', x: 45 },
+    { soort: 'zuil', poster: 'moestuin', x: 44 },
     { soort: 'tjasker', x: 99 },
     { soort: 'rijtjes', x: 52 },
     { soort: 'rijtjes_b', x: 64.5 },
@@ -79,14 +82,17 @@ export const zuidoost3 = {
     { naam: 'Lobby', x: 40, vloer: 30 }, { naam: 'Lobby', x: 43, vloer: 28 }, { naam: 'Lobby', x: 46, vloer: 31 },
     { naam: 'Lobby', x: 70, vloer: 29 }, { naam: 'Lobby', x: 73, vloer: 27 }, { naam: 'Lobby', x: 76, vloer: 30 }, { naam: 'Lobby', x: 79, vloer: 28 },
     // Gaasperplas
-    { naam: 'Rivierkreeft', x: 110, vloer: 34 }, { naam: 'Rivierkreeft', x: 116, vloer: 34 },
-    { naam: 'Rivierkreeft', x: 125, vloer: 33.375 }, { naam: 'Rivierkreeft', x: 141, vloer: 33.375 }, { naam: 'Rivierkreeft', x: 164, vloer: 33.06 },
-    { naam: 'Rivierkreeft', x: 183, vloer: 30.44 },
+    { naam: 'Olievreter', x: 110, vloer: 34 }, { naam: 'Olievreter', x: 116, vloer: 34 },   // olievreters i.p.v. kreeften (Q 1-12)
+    { naam: 'Olievreter', x: 125, vloer: 33.375 }, { naam: 'Olievreter', x: 141, vloer: 33.375 }, { naam: 'Olievreter', x: 164, vloer: 33.06 },
+    { naam: 'Olievreter', x: 183, vloer: 30.44 },
+    // Extra fossiele lobby's (Q 1-12)
+    { naam: 'Lobby', x: 122, vloer: 27 }, { naam: 'Lobby', x: 130, vloer: 25 }, { naam: 'Lobby', x: 160, vloer: 27 },
+    { naam: 'Lobby', x: 166, vloer: 24 }, { naam: 'Lobby', x: 200, vloer: 26 }, { naam: 'Lobby', x: 228, vloer: 25 }, { naam: 'Lobby', x: 255, vloer: 27 },
     // Op het boorplatform: olievreters op de dekken, lobby's eromheen.
     { naam: 'Olievreter', x: 187, vloer: 28.5 }, { naam: 'Olievreter', x: 185, vloer: 26.81 },
     { naam: 'Lobby', x: 176, vloer: 26 }, { naam: 'Lobby', x: 180, vloer: 24 }, { naam: 'Lobby', x: 192, vloer: 25 },
     { naam: 'Lobby', x: 150, vloer: 28 }, { naam: 'Lobby', x: 154, vloer: 26 },
-    { naam: 'Rivierkreeft', x: 202, vloer: 34 },
+    { naam: 'Olievreter', x: 202, vloer: 34 },
     { naam: 'Snoekbaars', x: 129.5, vloer: 35.5, fase: 0 }, { naam: 'Snoekbaars', x: 137, vloer: 35.5, fase: 0.5 },
     { naam: 'Snoekbaars', x: 151, vloer: 35.5, fase: 0.25 }, { naam: 'Snoekbaars', x: 161, vloer: 35.5, fase: 0.75 },
     { naam: 'Snoekbaars', x: 178.5, vloer: 35.5, fase: 0 }, { naam: 'Snoekbaars', x: 195, vloer: 35.5, fase: 0.5 },
@@ -129,8 +135,8 @@ export const zuidoost3 = {
     "                                                                                                                                                                                         ooo                                                                          ",
     "      o   o   o   o   o   o                                                                                                                                                                                                                                           ",
     "                                                                                                                                                                                                                                                                      ",
-    "                                                                                                                                                  oo                                                                                                                  ",
-    "                                                  o  o  o     o  o  o                                                                                                ooo                                 ooo                                                          ",
+    "                                                                                                                                                                                                                                                                      ",
+    "                                                  o  o  o     o  o  o                                                                             oo                 ooo                                 ooo                                                          ",
     "                                                                                                                                                                                                                                                                      ",
     "          o   o   o                                                                                       o o o o                                                                                                                                                     ",
     "                                                                        o o o                                                                                                                                           o   o   o   o   o   o                         ",
@@ -160,7 +166,7 @@ export const zuidoost3 = {
     ],
     [ // 3 strandwacht (praat zelf, uitroepteken)
       { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Ho! Zwemmen is er nu niet bij, de plas is te diep en te koud. Neem de steigers.' },
-      { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Er zitten rivierkreeften. Van voren knippen ze je, spring er bovenop. En kijk uit voor de snoekbaarzen tussen de steigers.' },
+      { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Fossiel & Co heeft olievreters losgelaten. Die slurpen ons water vies. En kijk uit voor de snoekbaarzen tussen de steigers.' },
       { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Visdieven duiken pijlsnel omlaag. Te ver? Klim op mijn uitkijktoren, daar kom je verder.' },
     ],
     [ // 4 buurtbewoonster bij De Groene Hub

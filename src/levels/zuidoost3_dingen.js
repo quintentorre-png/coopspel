@@ -5,9 +5,9 @@ export const ZUIDOOST3_DINGEN = {
   'steiger_9_10': {b: 144, h: 38, zak: 24, vlakken: [[0, 143, 34]]}, // steiger in de Gaasperplas, 10 px boven het water
   'steiger_8_64': {b: 128, h: 92, zak: 24, vlakken: [[0, 127, 88]]}, // steiger in de Gaasperplas, 64 px boven het water
   'steiger_5_36': {b: 80, h: 64, zak: 24, vlakken: [[0, 79, 60]]}, // steiger in de Gaasperplas, 36 px boven het water
-  'uitkijktoren': {b: 48, h: 168, zak: 0, vlakken: [[0, 47, 132]], klim: [[24, 132, 0]]}, // uitkijktoren van de strandwacht: ladder op, bovenop staan
-  'rijtjes': {b: 192, h: 128, zak: 9, vlakken: [[48, 63, 52], [112, 125, 52], [169, 183, 52], [0, 191, 100]]}, // rijtjeshuizen met zonnepanelen: luifels boven de deur, dak
-  'rijtjes_b': {b: 192, h: 128, zak: 9, vlakken: [[128, 143, 52], [66, 79, 52], [8, 22, 52], [0, 191, 100]]}, // rijtjeshuizen met zonnepanelen: luifels boven de deur, dak
+  'uitkijktoren': {b: 73, h: 141, zak: 0, vlakken: [[1, 72, 81], [8, 58, 122]], hekjes: [[0, 73, 99, 81]], klim: [[24, 81, 0]]}, // uitkijktoren van de strandwacht (ronde 4, Q 1-12): ladder op, achter de reling op het dek, op het dak van het huisje
+  'rijtjes': {b: 192, h: 128, zak: 9, vlakken: [[0, 191, 100]]}, // rijtjeshuizen met zonnepanelen: het dak (de deuren zijn geen platforms, Q 1-12)
+  'rijtjes_b': {b: 192, h: 128, zak: 9, vlakken: [[0, 191, 100]]}, // rijtjeshuizen met zonnepanelen: het dak (de deuren zijn geen platforms, Q 1-12)
   'moestuin': {b: 160, h: 95, zak: 14, vlakken: [[15, 67, 75]]}, // buurtmoestuin: dak van het kasje
   'groenehub': {b: 224, h: 160, zak: 3, vlakken: [[35, 190, 72], [33, 190, 131]]}, // De Groene Hub (buitenkant): lijst tussen de verdiepingen, dak met zonnepanelen
   'reigersbos': {b: 458, h: 232, zak: 5, vlakken: [[0, 90, 101], [92, 410, 75], [96, 410, 100], [52, 96, 124], [256, 290, 124], [348, 376, 124], [132, 172, 150], [292, 334, 150], [50, 457, 178]]}, // winkelcentrum en metro Reigersbos: metro-dak, luifel, galerij, balkons, trappenhuizen, dak

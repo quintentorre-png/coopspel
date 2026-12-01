@@ -153,18 +153,34 @@ export function bouwDingen(scene, level, vloerY) {
         vlakkenHier.push([van, tot, Math.round(h0 + (h1 - h0) * (i + 1) / stappen)]);
       }
     });
-    vlakkenHier.forEach(([van, tot, hoog]) => {
+    // Vlakken nooit breder dan wat er getekend is (Q 1-12): bij de randen alleen zover als het plaatje daar niet leeg is.
+    const iH = sleutel ? scene.textures.get(sleutel).getSourceImage().height : 0;
+    const vol = (px, hoog) => {
+      for (let dy = -1; dy <= 3; dy++) {
+        const a = scene.textures.getPixelAlpha(px, iH - hoog + dy, sleutel);
+        if (a) return true;
+      }
+      return false;
+    };
+    vlakkenHier.forEach(([van0, tot0, hoog]) => {
+      let van = van0; let tot = tot0;
+      if (sleutel && soort.bijsnijden !== false) {
+        while (van < tot && !vol(van, hoog)) van++;
+        while (tot > van && !vol(tot, hoog)) tot--;
+        if (tot - van < 4) { van = van0; tot = tot0; }
+      }
       const x = links + van;
       const y = onder - hoog;
       const b = tot - van + 1;
       if (!sleutel) scene.add.rectangle(x, y, b, 4, 0x9a9a9a).setOrigin(0).setDepth(-1);
       else if (location.search.includes('vlakken')) scene.add.rectangle(x, y, b, 2, 0xff0000).setOrigin(0).setDepth(40);
       // Een zwart lijntje met korte randjes laat zien waar je kunt staan (Q: zwart en duidelijk, nooit breder dan het gebouw).
+      // Dun en overal gelijk (Q 1-12): 1 pixel, met een randje van 3.
       if ((level.randjes || d.randjes) && sleutel && soort.randje !== false) {
-        scene.add.rectangle(x, y, b, 2, 0x000000, 1).setOrigin(0).setDepth(-1);
-        scene.add.rectangle(x, y + 2, b, 1, 0xfff4d8, 0.35).setOrigin(0).setDepth(-1);
-        scene.add.rectangle(x, y, 1, 5, 0x000000, 1).setOrigin(0).setDepth(-1);
-        scene.add.rectangle(x + b - 1, y, 1, 5, 0x000000, 1).setOrigin(0).setDepth(-1);
+        scene.add.rectangle(x, y, b, 1, 0x000000, 1).setOrigin(0).setDepth(-1);
+        scene.add.rectangle(x, y + 1, b, 1, 0xfff4d8, 0.3).setOrigin(0).setDepth(-1);
+        scene.add.rectangle(x, y, 1, 3, 0x000000, 1).setOrigin(0).setDepth(-1);
+        scene.add.rectangle(x + b - 1, y, 1, 3, 0x000000, 1).setOrigin(0).setDepth(-1);
       }
       // Alleen de bovenkant telt: van onder of opzij ga je er gewoon langs.
       maakVlak(x, y, b);

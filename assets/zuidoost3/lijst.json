@@ -31,7 +31,8 @@
   "ding_zuil_moestuin": "dingen/zuil_moestuin.png",
   "ding_zuil_samenEten": "dingen/zuil_samenEten.png",
   "ding_pijp_115": "dingen/pijp_115.png",
-  "ding_pijp_70": "dingen/pijp_70.png"
+  "ding_pijp_70": "dingen/pijp_70.png",
+  "ding_uitkijktoren_voor": "dingen/uitkijktoren_voor.png"
  },
  "stroken": {
   "zo_markt3": {
@@ -45,6 +46,24 @@
    "b": 64,
    "h": 64,
    "schaal": 0.9
+  },
+  "vijand_Snoekbaars": {
+   "bestand": "vijanden/vijand_Snoekbaars.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Snoekbaars_gemormel": {
+   "bestand": "vijanden/vijand_Snoekbaars_gemormel.png",
+   "b": 48,
+   "h": 32,
+   "schaal": 0.8
+  },
+  "vijand_Snoekbaars_ko": {
+   "bestand": "vijanden/vijand_Snoekbaars_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
   }
  },
  "anims": {
@@ -78,7 +97,7 @@
    "factor": 0.2,
    "factorY": 1,
    "herhaal": false,
-   "y": 282
+   "y": 322
   }
  ],
  "decor": [],

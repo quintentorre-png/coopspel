@@ -8,7 +8,7 @@ import {
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, schuifelen, horde } from './gedrag/nacht.js';
 import { graaien } from './gedrag/zuid.js';
-import { supporterStroom, voetbalStroom, olievat, kreeft, walnotenGooien, netknoop, stroompje,
+import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
 import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
@@ -86,7 +86,7 @@ const LIJST = [
   // Zwarte kraai (deel 2): zit op een flatrand of lantaarnpaal, krast KRA! en duikt dan. In de lucht laat hij walnoten vallen.
   { naam: 'Kraai', level: 'Zuidoost', b: 19, h: 14, kleur: 0x1c1c22, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, hoogte: 10, vervanger: 'vijand_Meeuw',
-    gedrag: [opvliegen({ dichtbij: 140, hoogte: 60 }), walnotenGooien(), () => ({ start(v) { if (v.artSleutel === 'vijand_Meeuw') v.setTint(0x30303a); } })] },
+    gedrag: [opvliegen({ dichtbij: 140, hoogte: 60, alleenHoog: 200 }), () => ({ start(v) { if (v.artSleutel === 'vijand_Meeuw') v.setTint(0x30303a); } })] },
   // Visdief (deel 3): hangt boven het water, mikt en stort zich pijlsnel omlaag.
   { naam: 'Visdief', level: 'Zuidoost', b: 23, h: 10, kleur: 0xf4f4f4, levens: 1, knuffel: 'ko', koOnderaan: true,
     zwaartekracht: false, botst: false, hoogte: 80, vervanger: 'vijand_Meeuw',
@@ -113,14 +113,14 @@ const LIJST = [
     gedrag: [stroompje()] },
   // Energievijanden van Fossiel & Co (Q 1-12, ontwerpen gekozen 1-12).
   // Olievreter: een levende olievlek die op je af kruipt en af en toe een klodder olie ophoest.
-  { naam: 'Olievreter', level: 'Zuidoost', b: 30, h: 22, kleur: 0x16130f, levens: 2, knuffel: 'ko', pogoBaar: true,
+  { naam: 'Olievreter', level: 'Zuidoost', b: 30, h: 22, kleur: 0x16130f, levens: 2, knuffel: 'ko', pogoBaar: true, koSmelten: true,
     kreten: { gooien: ['Kuch!', 'Bluh!', 'Hoest!'], ko: ['Blub...'] },
     gedrag: [achtervolgen({ snelheid: 22, bereik: 190 }), gooienBoog({ pauze: 2700, bereik: 160, kracht: 1.1, kleur: 0x16130f, spat: 0x16130f, loslaten: 380 })] },
   // Datacentrale: hoppende koelkast vol servers; laadt op en schiet bliksemtranen in een kring.
   { naam: 'Datacentrale', level: 'Zuidoost', b: 28, h: 34, kleur: 0x6a6e78, levens: 3, knuffel: 'ko', pogoBaar: true,
     kreten: { ko: ['Storing...', '404...'] }, gedrag: [datacentrale()] },
   // Fossiele lobby: vliegend bureau dat met zijn bladen klappert. Komen in groepen en zitten je achterna.
-  { naam: 'Lobby', level: 'Zuidoost', b: 32, h: 18, kleur: 0x5a3a24, levens: 1, knuffel: 'ko', pogoBaar: true, koOnderaan: true,
+  { naam: 'Lobby', level: 'Zuidoost', b: 32, h: 18, kleur: 0x5a3a24, levens: 2, knuffel: 'ko', pogoBaar: true, koOnderaan: true,
     zwaartekracht: false, botst: false, hoogte: 44, gedrag: [lobbyVlucht()] },
   // Vieze scooter: rijdt tussen de supporters door, alleen te ontwijken. Drie verschillende.
   { naam: 'Scooter', level: 'Zuidoost', b: 40, h: 40, kleur: 0x6a3a2a, levens: 1, onkwetsbaar: true, pogoBaar: false, knuffel: false,
@@ -131,9 +131,10 @@ const LIJST = [
   // Mister Money: minibaas aan het eind van deel 1 (zie systems/MisterMoney.js).
   { naam: 'MisterMoney', level: 'Zuidoost', b: 34, h: 58, kleur: 0x4a8a4a, levens: 10, knuffel: false, pogoBaar: true, zwaar: true,
     kreten: { ko: ['Mijn geld...!'] }, gedrag: [misterMoney()] },
-  // Stijgende energieprijs (deel 2): zweeft rustig omhoog, je kunt erop stuiteren. Niet kapot te krijgen.
-  { naam: 'Energieprijs', level: 'Zuidoost', b: 32, h: 22, kleur: 0x2a2228, levens: 1, knuffel: false, pogoBaar: true, stuiterKracht: 400,
-    zwaartekracht: false, botst: false, gedrag: [energieprijs()] },
+  // Stijgende energieprijs (deel 2): komt van onder het scherm en zweeft rustig omhoog. Doet geen pijn, zit alleen in de
+  // weg (Q 1-12): je botst ertegen, kunt erop staan en meeliften, of erop stuiteren (omlaag slaan). Niet kapot te krijgen.
+  { naam: 'Energieprijs', level: 'Zuidoost', b: 32, h: 22, kleur: 0x2a2228, levens: 1, schade: 0, knuffel: false, pogoBaar: true, stuiterKracht: 400,
+    zwaartekracht: false, botst: false, draagbaar: true, blokkeert: true, vast: true, gedrag: [energieprijs()] },
   { naam: 'Roetwolk', level: 'Zuidoost', b: 29, h: 21, kleur: 0x505050, vorm: 'rond', levens: 1,
     zwaartekracht: false, botst: false, hoogte: 30, gedrag: [zwevenNaarHeld(), donkerMaken()] },
   { naam: 'Pijpleidingworm', level: 'Zuidoost', b: 16, h: 34, kleur: 0x7c7c7c, levens: 2,

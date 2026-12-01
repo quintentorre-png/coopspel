@@ -94,7 +94,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
   bijwerken(dt) {
     if (!this.active || this.ko) return;
     this.verdoofd = Math.max(0, this.verdoofd - dt * 1000);
-    this.gedrag.forEach((g) => g.bijwerken && g.bijwerken(this, dt));
+    this.gedrag.forEach((g) => this.scene && g.bijwerken && g.bijwerken(this, dt));
+    if (!this.scene || !this.active) return; // tijdens zijn eigen beurt opgeruimd (bijv. knock-out)
     this.setFlipX(this.richting < 0);
     if (this.artSleutel && !this.knuffelBezig) {
       let staat = this.staatExtra || (this.verdoofd > 0 && this.verdoofd <= 250 && this.soort.zwaar && 'geraakt') || (this.remt && 'remmen') || (this.draait && 'omdraaien') || (this.duwt && 'duwen') || (this.duikt && 'duik') || (this.gooitTot > this.scene.time.now && 'gooien')
@@ -154,6 +155,23 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     const koAnim = this.artSleutel && `${this.artSleutel}_ko`;
     // Zit het raakvlak hoog in het plaatje (bubbel, spook, vogel), dan eindigt de ko-animatie onderaan het plaatje: zet dat op de vloer.
     if (this.soort.koOnderaan) this.setOrigin(0.5, 1);
+    if (this.soort.koSmelten) {
+      // Olievreter (Q 1-12): valt niet om, maar verliest zijn vorm en smelt weg tot een plasje olie.
+      this.anims.stop();
+      const sx = this.scaleX; const sy = this.scaleY;
+      const onder = this.getBottomCenter().y;
+      this.setOrigin(0.5, 1); this.y = onder;
+      this.scene.tweens.add({ targets: this, y: vloer, duration: 150, ease: 'Quad.in' });
+      this.scene.tweens.add({ targets: this, scaleY: sy * 0.6, scaleX: sx * 1.15, duration: 260, ease: 'Sine.in' });
+      this.scene.tweens.add({ targets: this, scaleY: sy * 0.14, scaleX: sx * 1.75, duration: 520, delay: 260, ease: 'Quad.out' });
+      this.setTint(0x2a2520);
+      for (let i = 0; i < 5; i++) {
+        const dr = this.scene.add.circle(this.x + (Math.random() - 0.5) * 18, vloer - 14 - Math.random() * 8, 1.5, 0x16130f).setDepth(4);
+        this.scene.tweens.add({ targets: dr, y: vloer - 1, duration: 260 + Math.random() * 200, delay: Math.random() * 300, ease: 'Quad.in',
+          onComplete: () => this.scene.tweens.add({ targets: dr, scaleX: 2, scaleY: 0.5, alpha: 0, duration: 300, onComplete: () => dr.destroy() }) });
+      }
+      return;
+    }
     if (koAnim && this.scene.anims.exists(koAnim)) {
       this.anims.stop();
       this.setFlipX(kant < 0);
