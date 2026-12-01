@@ -6,6 +6,7 @@ export const NOORD3_DINGEN = {
   faralda: {b: 192, h: 331, zak: 6, vlakken: [[105, 157, 90], [118, 158, 287], [168, 190, 272], [105, 160, 253], [105, 160, 205]], trappen: [[2, 265, 126, 287]], klim: [[150, 287, 90]]}, // kraan Faralda: de voet, de suites, de arm (schuin), het contragewicht, ladder in de toren
   loods: {b: 344, h: 152, zak: 4, vlakken: [[110, 335, 87], [8, 112, 117], [110, 330, 60], [10, 108, 27], [205, 282, 35]]}, // NDSM-loods: graffitimuur, luifel, richel, dak, hoge kop
   ijhallen: {b: 344, h: 183, zak: 5, vlakken: [[15, 330, 127], [113, 232, 63], [236, 330, 63], [195, 236, 68], [110, 170, 38], [282, 330, 38]]}, // IJ-hallen: kraampjes, luifels, het dak
+  faralda_b: {b: 192, h: 331, zak: 6, vlakken: [[34, 86, 90], [33, 73, 287], [1, 23, 272], [31, 86, 253], [31, 86, 205]], trappen: [[65, 287, 189, 265]], klim: [[41, 287, 90]]}, // kraan Faralda, gespiegeld: de arm wijst naar rechts
   ndsm_steiger: {b: 192, h: 88, vlakken: [[0, 191, 79]]}, // pontsteiger NDSM: het blauwe dak
   muur_a: {b: 96, h: 40, vlakken: [[0, 95, 40]]}, // graffitimuur: bovenop
   muur_b: {b: 96, h: 72, vlakken: [[0, 95, 72]]}, // graffitimuur: bovenop
