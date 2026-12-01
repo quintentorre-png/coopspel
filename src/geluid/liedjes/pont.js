@@ -4,7 +4,7 @@ export const pont = {
   naam: "Noord 1: het IJ, de pont en het EYE",
   tempo: 112,
   klank: {'lead': 'zacht', 'tweede': 'bel'},
-  mix: {'tweede': {'volume': 0.06, 'filter': 3000}},
+  mix: {'tweede': {'volume': 0.06, 'filter': 2000}},
   delen: {
     intro: {
       akkoorden: ['A', 'E'],

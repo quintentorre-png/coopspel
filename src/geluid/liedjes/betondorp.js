@@ -3,8 +3,9 @@
 export const betondorp = {
   naam: "Oost 4: Watergraafsmeer en Betondorp",
   tempo: 116,
+  leadOctaaf: -1,   // Q 1-12: melodie een octaaf lager, zodat hij niet schel wordt
   klank: {'lead': 'koper', 'tweede': 'zacht', 'bas': 'pluk'},
-  mix: {'lead': {'volume': 0.15, 'filter': null}},
+  mix: {'snare': 0.08, 'klap': 0.07, 'hihat': 0.025, 'lead': {'volume': 0.15, 'filter': 1500}},
   delen: {
     intro: {
       akkoorden: ['G', 'D'],

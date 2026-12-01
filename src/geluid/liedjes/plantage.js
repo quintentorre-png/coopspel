@@ -5,7 +5,7 @@ export const plantage = {
   tempo: 112,
   swing: 0.3,
   klank: {'lead': 'tokkel', 'tweede': 'bel', 'bas': 'pluk'},
-  mix: {'lead': {'volume': 0.2, 'filter': 3200}},
+  mix: {'lead': {'volume': 0.2, 'filter': 2200}},
   delen: {
     intro: {
       akkoorden: ['Bb', 'F'],

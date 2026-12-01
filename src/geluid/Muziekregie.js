@@ -13,6 +13,8 @@ function gevechtsMuziek(scene) {
     if (b.constructor && b.constructor.name === 'StatusQuo') return 'eindbaas';   // de eindbaas bij Zuid
     return 'baas_' + scene.levelData.baas;
   }
+  // Noord 4: de Grondgrijper (bulldozer) jaagt je op.
+  if (scene.vijanden && scene.vijanden.lijst && scene.vijanden.lijst.some((v) => v.naam === 'Grondgrijper' && v.staat === 'jaag')) return 'noord4_jacht';
   for (const sys of scene.systemen || []) {
     if (!sys) continue;
     const soort = sys.constructor && sys.constructor.name;
