@@ -24,6 +24,7 @@ import { haaktest } from './haaktest.js';
 import { zuidoost4 } from './zuidoost4.js';
 import { westpoort } from './westpoort.js';
 import { ruigoord } from './ruigoord.js';
+import { ceremonieLevel } from './ceremonie.js';
 
 // Oost deel 1 (Q, 30-11). 'wonen' blijft de sleutel die de kaart gebruikt voor Oost.
 export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, oost2, oost3, oost4, oost5, wonen: oost1, zuidoost1, zuidoost2, zuidoost3, zuidoost4, centraal1, centraal2, centraal3 };
@@ -32,7 +33,7 @@ export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, oost2, oost3, oo
 Object.assign(LEVELS, { noord1, noord2, noord3, noord4, noord5, voedsel: noord1 });
 Object.assign(LEVELS, { haaktest });
 // Het zwart-witte hoofdstuk na de void (Q 1-12): ?level=westpoort, ?level=ruigoord (systems/Hoop.js)
-Object.assign(LEVELS, { westpoort, ruigoord }); // de rankenhaak uitproberen (?level=haaktest)
+Object.assign(LEVELS, { westpoort, ruigoord, ceremonie: ceremonieLevel }); // de rankenhaak uitproberen (?level=haaktest)
 // Oost deel 3, het Oostelijk Havengebied (Q, 30-11): ?level=oost3
 // Oost deel 2, de Dapperbuurt (Q, 30-11): ?level=oost2
 

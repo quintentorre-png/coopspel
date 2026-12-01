@@ -3,9 +3,9 @@
 //   0-40     Zand uit de haven, duinen. Nog grijs, maar de kleur glitcht steeds vaker terug.
 //   41-100   Het dorp: bomen, de poppenboom, een houten uitkijktoren, de moestuin. De mensen hier zien je.
 //            Hoe verder je komt, hoe meer kleur.
-//   101-131  De kerk: hier begint de ceremonie (het wave-gevecht, komt nog: eerst kiest Q de waves).
+//   101-131  De kerk: na de ceremoniemeester ga je naar binnen, naar de ceremonie (levels/ceremonie.js).
 // Fase 1: grijze blokjes. Art komt na het fotovel.
-// Testen: ?level=ruigoord   (met &hoopnu krijg je bij de kerk alvast Radicale Hoop, om de terugweg naar Zuid te testen)
+// Testen: ?level=ruigoord   (met &hoopnu krijg je bij de kerk meteen Radicale Hoop); de ceremonie zelf: ?level=ceremonie
 import { grijzeWereld } from '../systems/Grijs.js';
 import { startCeremonie } from '../systems/Ceremonie.js';
 
@@ -30,20 +30,20 @@ export const ruigoord = {
     "                                                                                                                                    ",
     "                                                                                                                                    ",
     "                                                                                                                                    ",
-    "                                                                                                                 ######             ",
-    "                                                                                                                 ######             ",
-    "                                                               oO               o                                ######             ",
-    "                                                              ####            ####                               ######             ",
-    "                                                                                                                 ######             ",
-    "                                                          o                                                   o o###### o o         ",
-    "                                                         ####                                              ###################      ",
-    "                                                                                                           #                 #      ",
-    "                                                     o                      ######                         #                 #      ",
-    "               o               oo                   ####                                                   #                 #      ",
-    "                              ####                                                                                                  ",
+    "                                                                                                                                    ",
+    "                                                                                                                                    ",
+    "                                                               oO               o                                                   ",
+    "                                                              ####            ####                                                  ",
+    "                                                                                                                                    ",
+    "                                                          o                                                                         ",
+    "                                                         ####                                                                       ",
+    "                                                                                                                                    ",
+    "                                                     o                      ######                                                  ",
+    "               o               oo                   ####                                                                            ",
+    "                              ####                                                                  o  o  o                         ",
     "              ##              ####                                                                                                  ",
-    "            ######          ########                                                                     ##                         ",
-    "  P       ##########      ############    N   C                     N                 N     N   C       ###         M               ",
+    "            ######          ########                                                                                                ",
+    "  P       ##########      ############    N   C                     N                 N     N   C       ##          M               ",
     "####################################################################################################################################",
     "####################################################################################################################################"
   ],

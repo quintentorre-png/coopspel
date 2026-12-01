@@ -1,0 +1,11 @@
+{
+ "lagen": [
+  {
+   "bestand": "achtergrond/kerk.png",
+   "factor": 1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 16
+  }
+ ]
+}
