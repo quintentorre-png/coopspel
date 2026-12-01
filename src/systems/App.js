@@ -20,7 +20,8 @@ export function startApp() {
     // Al aan het spelen? Dan pas bij het volgende deel.
     let net = false;
     try { net = Date.now() - Number(sessionStorage.getItem('coopspel-ververst') || 0) < 60000; } catch (f) { /* */ }
-    if (Date.now() - START < 15000 && !net) {
+    // Niet op volledig scherm: herladen zou je daar uit halen (Q 1-12).
+    if (Date.now() - START < 15000 && !net && !isVolScherm()) {
       try { sessionStorage.setItem('coopspel-ververst', String(Date.now())); } catch (f) { /* */ }
       location.reload();
     } else meldNieuweVersie();
