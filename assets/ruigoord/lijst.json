@@ -1,1 +1,126 @@
-{ "_uitleg": "Art van Ruigoord. Nog fase 1.", "erft": "westpoort", "lucht": "#f2c9a0" }
+{
+ "_uitleg": "Art van Ruigoord, tijdens een feest bij nacht (Q 1-12). Gemaakt met project-map art/westpoort/stijlgids/maak.py.",
+ "erft": "westpoort",
+ "lucht": "#0e122c",
+ "plaatjes": {
+  "portret_kunstenaar": "portretten/portret_kunstenaar.png",
+  "portret_poppenmaker": "portretten/portret_poppenmaker.png",
+  "portret_muzikant": "portretten/portret_muzikant.png",
+  "portret_tuinvrouw": "portretten/portret_tuinvrouw.png",
+  "portret_ceremoniemeester": "portretten/portret_ceremoniemeester.png"
+ },
+ "stroken": {
+  "rg_kunstenaar": {
+   "bestand": "personen/rg_kunstenaar.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "rg_poppenmaker": {
+   "bestand": "personen/rg_poppenmaker.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "rg_muzikant": {
+   "bestand": "personen/rg_muzikant.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "rg_tuinvrouw": {
+   "bestand": "personen/rg_tuinvrouw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "rg_ceremoniemeester": {
+   "bestand": "personen/rg_ceremoniemeester.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "rg_kunstenaar_stil": {
+   "strook": "rg_kunstenaar",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "rg_poppenmaker_stil": {
+   "strook": "rg_poppenmaker",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "rg_muzikant_stil": {
+   "strook": "rg_muzikant",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "rg_tuinvrouw_stil": {
+   "strook": "rg_tuinvrouw",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "rg_ceremoniemeester_stil": {
+   "strook": "rg_ceremoniemeester",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": true
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/haven.png",
+   "factor": 0.2,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 74
+  },
+  {
+   "bestand": "achtergrond/feest.png",
+   "factor": 0.5,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 72
+  }
+ ],
+ "decor": [
+  {
+   "bestand": "dingen/kerk.png",
+   "x": 116,
+   "y": 18,
+   "diepte": -5
+  },
+  {
+   "bestand": "dingen/kampvuur.png",
+   "x": 89,
+   "y": 18,
+   "diepte": -4
+  }
+ ]
+}

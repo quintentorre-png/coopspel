@@ -1,1 +1,151 @@
-{ "_uitleg": "Art van Westpoort (zwart-wit hoofdstuk). Nog fase 1: alleen de held en mensen van Nieuw-West.", "erft": "nieuwwest", "lucht": "#9a9a9a" }
+{
+ "_uitleg": "Art van Westpoort (zwart-wit hoofdstuk). Gemaakt met project-map art/westpoort/stijlgids/maak.py.",
+ "erft": "nieuwwest",
+ "lucht": "#a0a4a8",
+ "plaatjes": {
+  "portret_collega": "portretten/portret_collega.png",
+  "portret_pakmens": "portretten/portret_pakmens.png",
+  "portret_manager": "portretten/portret_manager.png",
+  "portret_receptie": "portretten/portret_receptie.png",
+  "portret_chauffeur": "portretten/portret_chauffeur.png"
+ },
+ "stroken": {
+  "wp_collega": {
+   "bestand": "personen/wp_collega.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_manager": {
+   "bestand": "personen/wp_manager.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_receptie": {
+   "bestand": "personen/wp_receptie.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_chauffeur": {
+   "bestand": "personen/wp_chauffeur.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_pak_a": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_pak_d": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_pak_e": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman5.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  }
+ },
+ "anims": {
+  "wp_collega_stil": {
+   "strook": "wp_collega",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "wp_manager_stil": {
+   "strook": "wp_manager",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "wp_receptie_stil": {
+   "strook": "wp_receptie",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "wp_chauffeur_stil": {
+   "strook": "wp_chauffeur",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "wp_pak_a_stil": {
+   "strook": "wp_pak_a",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "wp_pak_d_stil": {
+   "strook": "wp_pak_d",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "wp_pak_e_stil": {
+   "strook": "wp_pak_e",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 10,
+   "herhaal": true
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/haven.png",
+   "factor": 0.3,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 102
+  }
+ ],
+ "decor": [
+  {
+   "bestand": "achtergrond/kantoor.png",
+   "x": 1,
+   "y": 7,
+   "linksboven": true,
+   "diepte": -6
+  },
+  {
+   "bestand": "achtergrond/kantoor.png",
+   "x": 1,
+   "y": 14,
+   "linksboven": true,
+   "diepte": -6
+  }
+ ]
+}
