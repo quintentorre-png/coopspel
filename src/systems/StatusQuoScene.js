@@ -33,13 +33,14 @@ function laadArt(scene, klaar) {
   const L = scene.load; let nodig = false;
   if (!scene.textures.exists('statusquo')) { L.spritesheet('statusquo', MAP + 'baas/statusquo.png', { frameWidth: 96, frameHeight: 96 }); nodig = true; }
   if (!scene.textures.exists(PORTRET)) { L.image(PORTRET, MAP + 'portretten/portret_status_quo.png'); nodig = true; }
-  // Lopen en de duw met zijn aktetas (Q 1-12: een echte duw-animatie).
-  ['statusquo_lopen', 'statusquo_slaan'].forEach((k) => {
+  // Lopen en de duw met zijn aktetas (Q 1-12: een echte duw-animatie). Nieuwe vorm (De Grijze Glimlach): zolang die
+  // plaatjes er niet zijn, wiebelt hij bij het lopen en duwt hij met een rukje.
+  [].forEach((k) => {   // ['statusquo_lopen', 'statusquo_slaan'] zodra er nieuwe plaatjes zijn
     if (!scene.textures.exists(k)) { L.spritesheet(k, MAP + `baas/${k}.png`, { frameWidth: 96, frameHeight: 96 }); nodig = true; }
   });
   const maakAnim = () => {
     if (scene.textures.exists('statusquo') && !scene.anims.exists('statusquo_stil')) {
-      scene.anims.create({ key: 'statusquo_stil', frames: scene.anims.generateFrameNumbers('statusquo', { start: 0, end: 4 }), frameRate: 5, repeat: -1 });
+      scene.anims.create({ key: 'statusquo_stil', frames: scene.anims.generateFrameNumbers('statusquo', { start: 0, end: 8 }), frameRate: 8, repeat: -1 });
     }
     if (scene.textures.exists('statusquo_lopen') && !scene.anims.exists('statusquo_lopen')) {
       scene.anims.create({ key: 'statusquo_lopen', frames: scene.anims.generateFrameNumbers('statusquo_lopen', { start: 1, end: 8 }), frameRate: 9, repeat: -1 });

@@ -86,24 +86,6 @@
    "h": 96,
    "schaal": 0.8
   },
-  "statusquo_lopen": {
-   "bestand": "baas/statusquo_lopen.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.8
-  },
-  "statusquo_slaan": {
-   "bestand": "baas/statusquo_slaan.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.8
-  },
-  "baas_statusquo2": {
-   "bestand": "baas/statusquo2.png",
-   "b": 128,
-   "h": 128,
-   "schaal": 1.4
-  },
   "vijand_Rat": {
    "bestand": "vijanden/vijand_Rat.png",
    "b": 64,
@@ -261,34 +243,9 @@
    "strook": "statusquo",
    "frames": [
     0,
-    4
-   ],
-   "fps": 5
-  },
-  "statusquo_lopen": {
-   "strook": "statusquo_lopen",
-   "frames": [
-    1,
     8
    ],
-   "fps": 9
-  },
-  "statusquo_slaan": {
-   "strook": "statusquo_slaan",
-   "frames": [
-    1,
-    8
-   ],
-   "fps": 14,
-   "herhaal": false
-  },
-  "baas_statusquo2_lopen": {
-   "strook": "baas_statusquo2",
-   "frames": [
-    1,
-    8
-   ],
-   "fps": 7
+   "fps": 8
   },
   "ce_karton_stil": {
    "strook": "ce_karton",
