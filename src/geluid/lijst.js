@@ -27,6 +27,8 @@ import { oliemonster } from './liedjes/oliemonster.js';
 import { mistermoney } from './liedjes/mistermoney.js';
 import { eindbaas } from './liedjes/eindbaas.js';
 import { einde } from './liedjes/einde.js';
+import { statusquo } from './liedjes/statusquo.js';
+import { rupare } from './liedjes/rupare.js';
 
 const MAP = 'assets/geluid/';
 
@@ -62,6 +64,8 @@ export const MUZIEK = {
   baas_grotegrijper: { chip: { ...baas, naam: 'Baas: De Grote Grijpers (Noord)' }, volume: 0.65 },
   eindbaas:   { chip: eindbaas, volume: 0.65 },
   einde:      { chip: einde, volume: 0.7 },
+  statusquo:  { chip: statusquo, volume: 0.54 },   // als hij verschijnt (cutscene)
+  rupare:     { chip: rupare, volume: 1.1 },      // binnen in RuParé (Nieuw-West)
 };
 
 export const EFFECTEN = {
