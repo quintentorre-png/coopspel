@@ -5,6 +5,7 @@
 // Gebruik: import { geluid } from './geluid/Geluid.js';
 //          geluid.effect('springen');  geluid.muziek('nieuwwest');  geluid.zetUit(true);
 import { MUZIEK, EFFECTEN } from './lijst.js';
+import { ChipSpeler } from './chip/Speler.js';
 
 const OPSLAG = 'coopspel-geluid-uit';
 
@@ -93,10 +94,21 @@ class Geluid {
     if (this.huidig && this.huidig.naam === naam) return;
     this.stopMuziek();
     if (!naam || !MUZIEK[naam]) return;
-    if (!this.vrij) { this.gewenst = naam; this.maakCtx(); this.laad(MUZIEK[naam].bestand); return; }
+    if (!this.vrij) { this.gewenst = naam; this.maakCtx(); if (MUZIEK[naam].bestand) this.laad(MUZIEK[naam].bestand); return; }
     const m = MUZIEK[naam];
     const mijn = { naam };
     this.huidig = mijn;
+    if (m.chip) {
+      // Zelf gecomponeerd: noten die de chip-speler live afspeelt.
+      const gain = this.ctx.createGain();
+      gain.gain.value = m.volume;
+      gain.connect(this.muziekGain);
+      mijn.chip = new ChipSpeler(this.ctx, gain);
+      mijn.chip.opDeel = (d) => this.opDeel && this.opDeel(naam, d);
+      mijn.chip.speel(m.chip);
+      mijn.gain = gain;
+      return;
+    }
     this.laad(m.bestand).then((buf) => {
       if (!buf || this.huidig !== mijn) return;
       const ctx = this.ctx;
@@ -117,6 +129,7 @@ class Geluid {
     const h = this.huidig;
     this.huidig = null;
     this.gewenst = null;
+    if (h && h.chip) { h.chip.opDeel = null; h.chip.stop(0.3); return; }
     if (!h || !h.bron) return;
     const t = this.ctx.currentTime;
     h.gain.gain.cancelScheduledValues(t);
