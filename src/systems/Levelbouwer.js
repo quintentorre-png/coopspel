@@ -141,6 +141,14 @@ export function bouwLevel(scene, level) {
             scene.tweens.add({ targets: persoon.uitroep, y: py - 62, yoyo: true, repeat: -1, duration: 300 });
           }
           uit.personen.push(persoon);
+          // level.praterNaast: { nr: { figuur, dx } }: iemand die naast deze prater staat en hetzelfde gesprek voert
+          // (bijv. een tweetal dat je samen opwacht, Noord 1). dx in tegels.
+          const maat = (level.praterNaast || {})[gesprekNr];
+          if (maat && scene.textures.exists(maat.figuur)) {
+            const q = new Persoon(scene, x + maat.dx * TEGEL, py, gesprek, maat.figuur);
+            if (maat.spiegel) q.setFlipX(true);
+            uit.personen.push(q);
+          }
           break;
         }
         case 'F': {

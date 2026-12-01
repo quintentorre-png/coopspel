@@ -73,7 +73,9 @@
   "portret_nd_eye": "portretten/portret_nd_eye.png",
   "portret_nd_scooter": "portretten/portret_nd_scooter.png",
   "portret_nd_tuin": "portretten/portret_nd_tuin.png",
-  "portret_nd_visser": "portretten/portret_nd_visser.png"
+  "portret_nd_visser": "portretten/portret_nd_visser.png",
+  "portret_nd_fotograaf": "portretten/portret_nd_fotograaf.png",
+  "portret_nd_schrijver": "portretten/portret_nd_schrijver.png"
  },
  "stroken": {
   "water": {
@@ -113,6 +115,18 @@
   },
   "nd_visser": {
    "bestand": "personen/nd_visser.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_fotograaf": {
+   "bestand": "personen/nd_fotograaf.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_schrijver": {
+   "bestand": "personen/nd_schrijver.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -281,6 +295,24 @@
     1
    ],
    "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_fotograaf_stil": {
+   "strook": "nd_fotograaf",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "nd_schrijver_stil": {
+   "strook": "nd_schrijver",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
    "herhaal": true
   },
   "nd_menno_zwaaien": {
