@@ -30,6 +30,10 @@ import { einde } from './liedjes/einde.js';
 import { statusquo } from './liedjes/statusquo.js';
 import { rupare } from './liedjes/rupare.js';
 import { grijperjacht } from './liedjes/grijperjacht.js';
+import { voidNummer } from './liedjes/void.js';
+import { westpoort } from './liedjes/westpoort.js';
+import { ruigoord } from './liedjes/ruigoord.js';
+import { ceremonie } from './liedjes/ceremonie.js';
 
 const MAP = 'assets/geluid/';
 
@@ -68,6 +72,11 @@ export const MUZIEK = {
   einde:      { chip: einde, volume: 0.7 },
   statusquo:  { chip: statusquo, volume: 0.54 },   // als hij verschijnt (cutscene)
   noord4_jacht: { chip: grijperjacht, volume: 0.57 },   // Noord 4: zolang de Grondgrijper achter je aan zit
+  // Nieuw hoofdstuk (Q 1-12): de void, zwart-wit Westpoort, Ruigoord en de ceremonie.
+  void:       { chip: voidNummer, volume: 0.5 },
+  westpoort:  { chip: westpoort, volume: 1.1 },
+  ruigoord:   { chip: ruigoord, volume: 1.2 },
+  ceremonie:  { chip: ceremonie, volume: 0.55 },
   rupare:     { chip: rupare, volume: 1.1 },      // binnen in RuParé (Nieuw-West)
 };
 
