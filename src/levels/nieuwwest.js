@@ -24,6 +24,8 @@ export const nieuwwest = {
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
   vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
+  // Na de eerste zakenman die je met het zwaard neerhaalt (Q 1-12).
+  eersteKoZin: { soort: 'Zakenman', tekst: 'Wauw. Die moet even bijkomen van al die solidariteit!' },
   // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen niet bij de deur van de buurtkamer.
   veiligVanaf: 242,
   veiligTot: 286, // buiten achter de buurtkamer mag je weer vechten (oefenen met het zwaard)

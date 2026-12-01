@@ -1,4 +1,5 @@
 import { vijandVerslagen } from '../../systems/Score.js';
+import { liefdeTreffer, verdwaasd } from '../../systems/Liefde.js';
 import { speel, raakvlakOnder, schaalVan } from '../../systems/Art.js';
 import { geluid } from '../../geluid/Geluid.js';
 
@@ -124,6 +125,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     if (this.scene.hitStop) this.scene.hitStop(kracht >= 2 ? 90 : 45); // treffer voelen: heel even stilstaan
     this.setTintFill(0xffffff);
     this.scene.time.delayedCall(90, () => this.active && this.clearTint());
+    liefdeTreffer(this, kracht);   // een liefdevolle treffer: roze plof en hartjes (Q 1-12)
     // Eerste verloren leven: een eigen kreet (bijv. de speculant, Q 1-12).
     if (this.levens > 0 && !this.alGeraakt) { this.alGeraakt = true; this.kreet('geraakt'); }
     if (this.levens <= 0) {
@@ -147,7 +149,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
   sterf() {
     this.gedrag.forEach((g) => g.bijDood && g.bijDood(this));
     this.ko = true;
-    vijandVerslagen(this.scene, this);   // punten (Q 1-12)
+    vijandVerslagen(this.scene, this);
+    this.scene.events.emit('vijandKO', this);   // punten (Q 1-12)
     geluid.effect('knockout');
     this.body.enable = false;
     this.scene.time.delayedCall(300, () => this.kreet('ko'));
@@ -194,11 +197,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
       if (!this.active) return;
       // Q 1-12: niet te donker, anders lijken donkere figuren (pakken, vogels) zwart.
       this.setTint(0xd8d8d8);
-      // Sterretjes boven het hoofd: even knock-out.
-      const ster = this.scene.add.text(this.x + kant * 10, vloer - 14, '* *', {
-        fontFamily: 'monospace', fontSize: '8px', color: '#ffffff',
-      }).setOrigin(0.5).setDepth(4);
-      this.scene.tweens.add({ targets: ster, y: vloer - 22, alpha: 0, duration: 1400, onComplete: () => ster.destroy() });
+      // Verdwaasd (Q 1-12): hartjes draaien rond zijn hoofd. Hij moet even bijkomen, meer niet.
+      verdwaasd(this, this.x + kant * 10, vloer - 12);
     });
   }
 
