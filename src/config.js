@@ -13,7 +13,7 @@ export const HELD = {
   RAAK_SCHAAL: 0.85, // waar vijanden je kunnen raken: zo groot t.o.v. je lichaam (Q, 30-11)
   KNUFFEL_MS: 650,
   KLIM: 95,          // zo snel klim je op een ladder of paal
-  LOOP: 150,         // pixels per seconde (Q, ronde 5: 1,15 x zo snel als 130)
+  LOOP: 165,         // pixels per seconde (Q, ronde 5: 1,15 x zo snel als 130; Q 1-12: x 1,1)
   VERSNELLING: 1800, // hoe snel je op snelheid bent
   REMMEN: 2400,      // hoe snel je stilstaat
   LUCHT_REMMEN: 320, // in de lucht richting loslaten: rustig afremmen en doorglijden (Q, ronde 4)
@@ -28,13 +28,13 @@ export const HELD = {
   KAN_RENNEN: false,
   RENNEN_NA_MS: 450, // zo lang in één richting lopen, dan ga je rennen
   BUK_LOOP_FACTOR: 0.45, // gebukt lopen: iets minder dan half zo snel (Q, 30-11)
-  RENNEN_FACTOR: 1.224, // rennen: 1,25 x lopen, daarna 1,15 x en toen 0,85 x zo snel (Q, 30-11)
+  RENNEN_FACTOR: 1.691, // rennen = dash-snelheid (Q 1-12: rennen en dash even snel, x 1,1): 279 / 165
   KAN_DUBBELSPRONG: true,
   DUBBEL_KRACHT: 0.8,
   KAN_DASH: true,
   DASH_RENNEN: true, // dashknop vasthouden = rennen (RENNEN_FACTOR), ook als KAN_RENNEN uit staat
-  DASH_SNELHEID: 323, // 380 x 0,85 (Q 30-11: dashen 0,85 x zo snel)
-  DASH_MS: 153, // 219 x 0,7 (Q 30-11: dash 0,7 x zo lang). 323 x 0,153 = 49 px
+  DASH_SNELHEID: 279, // Q 1-12: rennen en dash even snel (midden van 184 en 323), x 1,1
+  DASH_MS: 176, // dash blijft even ver als na Q 30-11 (0,7 x zo lang): 279 x 0,176 = 49 px
   KAN_MUURSPRONG: true,
   MUUR_GLIJ: 70,     // zo snel glij je langs een muur naar beneden
   COYOTE_MS: 90,     // nog springen net na de rand
