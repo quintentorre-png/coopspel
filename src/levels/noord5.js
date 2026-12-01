@@ -31,9 +31,8 @@ export const noord5 = {
     { soort: 'boom_b', x: 28 },
     { soort: 'kraam_c', x: 31 },
     { soort: 'boom', x: 41 },
-    { soort: 'kisten_9', x: 47 },
-    { soort: 'kisten_5', x: 51 },
-    { soort: 'kisten_5_b', x: 61 },
+    { soort: 'kisten_trap', x: 49 },
+    { soort: 'kisten_pallet', x: 60 },
     { soort: 'kisten_9', x: 65 },
   ],
   ladders: [],
@@ -43,6 +42,9 @@ export const noord5 = {
     // die vers eten over de sloot smijt, en de pompoen die je er in één boog overheen stuitert.
     { naam: 'Kiloknaller', x: 10, vloer: 27 }, { naam: 'Kiloknaller', x: 20, vloer: 34 }, { naam: 'Supermarkt', x: 39.5, vloer: 34 },
     { naam: 'Kiloknaller', x: 31, vloer: 27 }, { naam: 'Pompoen', x: 33.5, vloer: 34 },
+    // In de arena: een reuzenpompoen midden op het veld. Stuiter omhoog naar de kabel (fase 2) of over de slingerende
+    // grijper heen, op zijn kop (fase 3).
+    { naam: 'Pompoen', x: 55.5, vloer: 34 },
     { naam: 'Noorderling', x: 7, vloer: 34 }, { naam: 'Noorderling', x: 25, vloer: 34 },
   ],
   vanzelfPraten: [1],

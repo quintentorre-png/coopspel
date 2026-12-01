@@ -735,16 +735,16 @@
   {
    "bestand": "achtergrond/laag_1.png",
    "factor": 0.1,
-   "factorY": 1,
+   "factorY": 0.3,
    "herhaal": false,
-   "y": 330
+   "y": 444
   },
   {
    "bestand": "achtergrond/laag_2.png",
    "factor": 0.3,
-   "factorY": 1,
+   "factorY": 0.45,
    "herhaal": false,
-   "y": 344
+   "y": 510
   }
  ],
  "decor": [
