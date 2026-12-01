@@ -97,7 +97,7 @@ export const noord5 = {
   gesprekken: [
     [ // 1 boer op het veld (spreekt je zelf aan: de waarschuwing voor de baas)
       { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'Daar ben je! Kijk, boven het veld. De Grote Grijpers. Ze grijpen alles wat wij samen telen.' },
-      { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'Onze kolen, onze pompoenen. Hij verkoopt ze straks terug in de supermarkt, voor het dubbele.' },
+      { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'Onze kolen, onze pompoenen. Ze verkopen ze straks terug in de supermarkt, voor het dubbele. In plastic.' },
       { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'We hebben kisten opgestapeld op het veld. Klim erop als het moet. Wij staan achter je!' },
     ],
   ],

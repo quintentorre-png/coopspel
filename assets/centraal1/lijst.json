@@ -139,6 +139,24 @@
    "b": 64,
    "h": 64,
    "schaal": 0.9
+  },
+  "vijand_Geldgraaier1_ko": {
+   "bestand": "vijanden/vijand_Geldgraaier1_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier2_ko": {
+   "bestand": "vijanden/vijand_Geldgraaier2_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier3_ko": {
+   "bestand": "vijanden/vijand_Geldgraaier3_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -338,6 +356,33 @@
     8
    ],
    "fps": 12
+  },
+  "vijand_Geldgraaier1_ko": {
+   "strook": "vijand_Geldgraaier1_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Geldgraaier2_ko": {
+   "strook": "vijand_Geldgraaier2_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Geldgraaier3_ko": {
+   "strook": "vijand_Geldgraaier3_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
   }
  },
  "raakvlakken": {

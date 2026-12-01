@@ -23,7 +23,7 @@ import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
-import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
+import { KO_AAN, KO_TEST, startKnockout, naKnockout } from '../systems/Knockout.js';
 import { nieuweScore, telTijd, uitslag, baasVerslagen, wereldRapport, proefRapport, wereldVan } from '../systems/Score.js';
 import { stuurScore } from '../systems/Ranglijst.js';
 import { openRanglijst } from './RanglijstScene.js';
@@ -167,7 +167,7 @@ export class LevelScene extends Phaser.Scene {
     cam.setRoundPixels(true);
 
     // Los testen van het verliezen (?verlies): de eerste keer begin je met één hartje.
-    if (KO_AAN() && !LevelScene.koGetest) { LevelScene.koGetest = true; this.held.levens = 1; }
+    if (KO_TEST() && !LevelScene.koGetest) { LevelScene.koGetest = true; this.held.levens = 1; }
     naKnockout(this);
 
     this.scene.launch('hud', { level: this });
