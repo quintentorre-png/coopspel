@@ -7,6 +7,7 @@ import { BREEDTE, HOOGTE } from '../config.js';
 import { LEVELS } from '../levels/alle.js';
 import { FIGUREN, huidigeFiguur } from '../systems/Figuren.js';
 import { PLEKKEN, gehaald, naarKaart, extraHarten } from '../kaart/plekken.js';
+import { inVoid, heeftHoop, maakZwartWit } from '../systems/Hoop.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { maakBekerknop } from './RanglijstScene.js';
@@ -37,10 +38,17 @@ export class KaartScene extends Phaser.Scene {
     this.maakWater();
 
     // Welke plekken zijn open? Nieuw-West altijd; daarna steeds de volgende als de vorige gehaald is.
+    // Na de void (Q 1-12, systems/Hoop.js): de wereld is zwart-wit en alleen Westpoort is open.
+    const void_ = inVoid();
+    if (void_) maakZwartWit(this, 0);
     this.knoppen = PLEKKEN.map((p, i) => {
       const bestaat = !!LEVELS[p.level];
-      const beurt = i === 0 || klaar.includes(PLEKKEN[i - 1].level);
-      return { p, bestaat, open: bestaat && (beurt || alles), gedaan: klaar.includes(p.level), vorigeNaam: i > 0 ? PLEKKEN[i - 1].naam : null };
+      let beurt = i === 0 || klaar.includes(PLEKKEN[i - 1].level);
+      if (p.geheim) beurt = void_ || heeftHoop() || klaar.includes(p.level);   // Westpoort: pas na de void
+      const open = bestaat && (void_ ? p.geheim : (beurt || alles));
+      const vorigeNaam = p.geheim ? 'Zuid' : i > 0 ? PLEKKEN[i - 1].naam : null;
+      const dichtTekst = void_ && !p.geheim ? 'Alles is grijs.' : null;
+      return { p, bestaat, open, gedaan: klaar.includes(p.level) || (p.geheim && heeftHoop()), vorigeNaam, dichtTekst };
     });
     const perDeel = Object.fromEntries(this.knoppen.map((k) => [k.p.stadsdeel, k]));
 
@@ -243,7 +251,7 @@ export class KaartScene extends Phaser.Scene {
     const oud = this.knoppen[this.keuze];
     if (oud) this.zak(oud.p.stadsdeel);
     this.keuze = i;
-    const { p, open, gedaan, bestaat, vorigeNaam, x, y } = this.knoppen[i];
+    const { p, open, gedaan, bestaat, vorigeNaam, dichtTekst, x, y } = this.knoppen[i];
     // Gekozen stadsdeel komt omhoog, met een witte rand.
     const d = this.delen[p.stadsdeel];
     [d.blok, d.rand].forEach((o) => o.setDepth(30));
@@ -258,7 +266,7 @@ export class KaartScene extends Phaser.Scene {
     this.plek.setText(p.plek);
     this.sector.setText(`Missie: ${p.sector}`);
     const st = gedaan ? ['GEHAALD!', '#cde07a'] : !bestaat ? ['KOMT NOG', '#9a96a3']
-      : !open ? [`Eerst ${vorigeNaam} halen`, '#e8a87c'] : ['', '#ffffff'];
+      : !open ? [dichtTekst || `Eerst ${vorigeNaam} halen`, '#e8a87c'] : ['', '#ffffff'];
     this.status.setText(st[0]).setColor(st[1]);
     // Alles onder elkaar, zodat lange regels (twee regels plek of missie) niets overlappen.
     this.sector.setY(this.plek.y + this.plek.height + 4);

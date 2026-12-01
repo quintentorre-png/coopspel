@@ -1,0 +1,75 @@
+// Ruigoord (Q 1-12): het zwart-witte hoofdstuk, deel 2. Van de haven naar het kunstenaarsdorp.
+// Gemaakt met project-map art/westpoort/stijlgids/level_ruigoord.py (pas dat script aan en draai het opnieuw).
+//   0-40     Zand uit de haven, duinen. Nog grijs, maar de kleur glitcht steeds vaker terug.
+//   41-100   Het dorp: bomen, de poppenboom, een houten uitkijktoren, de moestuin. De mensen hier zien je.
+//            Hoe verder je komt, hoe meer kleur.
+//   101-131  De kerk: hier begint de ceremonie (het wave-gevecht, komt nog: eerst kiest Q de waves).
+// Fase 1: grijze blokjes. Art komt na het fotovel.
+// Testen: ?level=ruigoord   (met &hoopnu krijg je bij de kerk alvast Radicale Hoop, om de terugweg naar Zuid te testen)
+import { grijzeWereld } from '../systems/Grijs.js';
+import { startCeremonie } from '../systems/Ceremonie.js';
+
+export const ruigoord = {
+  naam: 'Ruigoord',
+  art: 'ruigoord',      // assets/ruigoord/ (erft westpoort)
+  zonderKrachten: true,
+  vaardigheden: { zwaard: false, dubbelsprong: true },
+  klaarTekst: 'Radicale hoop!',
+  kamers: [{ naam: 'ruigoord', vanX: 0, totX: 131 }],
+  tegelsoorten: [{ soort: 'park', vanX: 41 }],
+  systemen: [grijzeWereld({ depri: true, glitchVanaf: 0, kleurVan: 38, kleurTot: 104 })],
+  naMissieDoe: (scene) => startCeremonie(scene),   // na het praten met de ceremoniemeester
+  praters: ['rg_kunstenaar', 'rg_poppenmaker', 'rg_muzikant', 'rg_tuinvrouw'],
+  missieFiguur: 'rg_ceremoniemeester',   // niet de CWB-man (persoon_missie)
+  vanzelfPraten: [1],
+  bordjes: [
+    { x: 40, y: 14, tekst: 'Vrijstaat Ruigoord' },
+  ],
+  kaart: [
+    "                                                                                                                                    ",
+    "                                                                                                                                    ",
+    "                                                                                                                                    ",
+    "                                                                                                                                    ",
+    "                                                                                                                 ######             ",
+    "                                                                                                                 ######             ",
+    "                                                               oO               o                                ######             ",
+    "                                                              ####            ####                               ######             ",
+    "                                                                                                                 ######             ",
+    "                                                          o                                                   o o###### o o         ",
+    "                                                         ####                                              ###################      ",
+    "                                                                                                           #                 #      ",
+    "                                                     o                      ######                         #                 #      ",
+    "               o               oo                   ####                                                   #                 #      ",
+    "                              ####                                                                                                  ",
+    "              ##              ####                                                                                                  ",
+    "            ######          ########                                                                     ##                         ",
+    "  P       ##########      ############    N   C                     N                 N     N   C       ###         M               ",
+    "####################################################################################################################################",
+    "####################################################################################################################################"
+  ],
+  gesprekken: [
+    [ // 1 kunstenaar bij de ingang (spreekt je aan)
+      { spreker: 'Kunstenaar', tekst: 'Hé! Jij komt uit de haven, hè? Helemaal grijs. Dat zie je hier vaker.' },
+      { spreker: 'Kunstenaar', tekst: 'Kom maar binnen. Hier mag je kleur hebben. Niemand zegt hier dat iets normaal is.' },
+    ],
+    [ // 2 poppenmaker bij de poppenboom
+      { spreker: 'Poppenmaker', tekst: 'In 1973 moest dit hele dorp weg. Onder het zand, voor de haven. Iedereen zei: daar kun je niks tegen doen.' },
+      { spreker: 'Poppenmaker', tekst: 'Toen kwamen wij. We bleven gewoon. We maakten kunst, feest, een moestuin. Het dorp staat er nog.' },
+      { spreker: 'Poppenmaker', tekst: 'Dat noemen wij radicale hoop.' },
+    ],
+    [ // 3 muzikant met trommel
+      { spreker: 'Muzikant', tekst: 'Status Quo? Die kennen we wel. Hij zegt altijd dat het niet anders kan.' },
+      { spreker: 'Muzikant', tekst: 'Maar hij is leeg, weet je. Een pak zonder iemand erin. Hij leeft alleen zolang jij gelooft dat er niks anders is.' },
+    ],
+    [ // 4 tuinvrouw in de moestuin
+      { spreker: 'Tuinvrouw', tekst: 'Je zwaard kwijt? Geeft niks. Een zwaard is maar een ding. Waar het om gaat, is wat erin zit.' },
+      { spreker: 'Tuinvrouw', tekst: 'Ga naar de kerk. Daar wachten ze op je.' },
+    ],
+  ],
+  missie: [ // de ceremoniemeester bij de kerkdeur
+    { spreker: 'Ceremoniemeester', tekst: 'Daar ben je. We zagen je al aankomen, helemaal grijs, met hangende schouders.' },
+    { spreker: 'Ceremoniemeester', tekst: 'Luister. Er is wel een manier om Status Quo te verslaan. Niet met een zwaard alleen.' },
+    { spreker: 'Ceremoniemeester', tekst: 'De enige manier om Status Quo te verslaan is met radicale hoop. Daarvoor hebben we de ceremonie nodig.' },
+    { spreker: 'Ceremoniemeester', tekst: 'Kom met ons mee. Dan laten we het je zien.' },
+  ],
+};

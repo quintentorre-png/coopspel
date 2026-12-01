@@ -48,6 +48,15 @@ export const PLEKKEN = [
     route: [[4.900, 52.379], [4.893, 52.369], [4.890, 52.360], [4.893, 52.353], [4.892, 52.342], [4.873, 52.339]],
     tekst: ['Dit is het moment.', 'Status Quo wacht op het plein bij Zuid.', 'Samen zijn we sterker.'],
   },
+  {
+    // Het zwart-witte hoofdstuk (Q 1-12): na de void is dit de enige plek die nog open is (systems/Hoop.js).
+    // Westpoort (kantoor en haven) en daarna Ruigoord, waar je Radicale Hoop vindt. Dan kun je terug naar Zuid.
+    id: 'westpoort', level: 'westpoort', stadsdeel: 'B', naam: 'Westpoort', plek: 'Westpoort tot Ruigoord', sector: 'Radicale hoop',
+    geheim: true,
+    punt: [4.790, 52.405], lucht: '#9a9a9a', voertuig: 'metro', halte: 'Volgende halte: Sloterdijk',
+    route: [[4.873, 52.339], [4.834, 52.358], [4.837, 52.389], [4.790, 52.405]],
+    tekst: ['Maandag.', 'Weer naar kantoor.', 'Dit is normaal.'],
+  },
 ];
 
 // Van lengte- en breedtegraad naar pixels op de kaart (zelfde rekensom als tools/kaart/maak_kaart.py).
