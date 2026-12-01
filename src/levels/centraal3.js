@@ -2,9 +2,9 @@
 // Gemaakt met project-map art/centraal/stijlgids/level3.py (pas dat script aan en draai het opnieuw).
 //   0-34     Het perron van station Zuid (hoog, tussen de A10). Je stapt uit, de metro rijdt verder met de wolven erin.
 //   35-47    De trap af naar het plein.
-//   48-205   De Zuidas: glazen torens met balkons en dakranden. Zielloze geldgraaiers sissen je toe.
+//   48-146   De Zuidas: glazen torens met balkons en dakranden. Zielloze geldgraaiers sissen je toe.
 //            Een knuffel geeft ze hun kleur terug.
-//   206-261  Het plein bij station Zuid: het gevecht met Status Quo. Daarna de bedankjes en de aftiteling.
+//   153-183  Het plein bij station Zuid: het gevecht met Status Quo (luifels, koersbord, ranken). Daarna de bedankjes en de aftiteling.
 import { metroAankomst } from '../systems/Metrorit.js';
 import { statusQuo } from '../objects/baas/StatusQuo.js';
 import { einde } from '../systems/Einde.js';
@@ -17,8 +17,8 @@ export const centraal3 = {
   klaarTekst: 'Status Quo verslagen!',
   randjes: true,
   eigenDingen: CENTRAAL_DINGEN,
-  kamers: [{ naam: 'buiten', vanX: 0, totX: 261 }],
-  tegelsoorten: [{ soort: 'school', vanX: 0, totX: 261 }],  // natuursteen op het plein bij Zuid
+  kamers: [{ naam: 'buiten', vanX: 0, totX: 183 }],
+  tegelsoorten: [{ soort: 'school', vanX: 0, totX: 183 }],  // natuursteen op het plein bij Zuid
   systemen: [
     (scene) => {
       // Station Zuid ligt hoog, op een viaduct (Q 1-12: geen kaal blok bakstenen): betonnen dek op pijlers, eronder
@@ -55,12 +55,31 @@ export const centraal3 = {
       g.lineStyle(1, 0x9a96a3).lineBetween(35 * T, (P + 1) * T - 15, (35 + S - P) * T, S * T - 15);
       for (let k = 0; k <= S - P; k += 3) g.fillStyle(0x1a1423).fillRect((35 + k) * T, (P + 1 + k) * T - 14, 2, 14);
       // De rechterrand van het plein: geen kale muur, die tegels zijn onzichtbaar (de camera stopt daar toch).
-      scene.lvl.laag.forEachTile((t) => { t.alpha = 0; }, scene, 261, 0, 1, S);
+      scene.lvl.laag.forEachTile((t) => { t.alpha = 0; }, scene, 183, 0, 1, S);
+      // De platforms in de arena: alleen van boven (erdoor springen kan), getekend als glazen luifel en een koersbord.
+      [[156, 160, 30, 'luifel'], [176, 180, 30, 'luifel'], [166, 170, 27, 'koersbord']].forEach(([x0, x1, y, soort]) => {
+        scene.lvl.laag.forEachTile((t) => { t.alpha = 0; t.setCollision(false, false, true, false); }, scene, x0, y, x1 - x0 + 1, 1);
+        const L = x0 * T, R = (x1 + 1) * T, Y = y * T, w = R - L, pg = scene.add.graphics().setDepth(-1);
+        // palen tot de grond
+        [L + 6, R - 8].forEach((px) => { pg.fillStyle(0x1a1423).fillRect(px - 2, Y + 6, 6, S * T - Y - 6); pg.fillStyle(0x9a96a3).fillRect(px - 1, Y + 6, 4, S * T - Y - 6); pg.fillStyle(0xd8dde6).fillRect(px - 1, Y + 6, 1, S * T - Y - 6); });
+        if (soort === 'luifel') {
+          pg.fillStyle(0x1a1423).fillRect(L - 2, Y - 1, w + 4, 9);
+          pg.fillStyle(0x6e6a7c).fillRect(L, Y + 3, w, 4);
+          pg.fillStyle(0xa8d4e6, 0.9).fillRect(L, Y, w, 3); pg.fillStyle(0xffffff).fillRect(L + 4, Y, 10, 1).fillRect(L + w / 2, Y, 6, 1);
+        } else {
+          // Een koersbord met dalende en stijgende pijlen (Status Quo: alles moet blijven zoals het is).
+          pg.fillStyle(0x1a1423).fillRect(L - 2, Y - 1, w + 4, 30);
+          pg.fillStyle(0x0d1420).fillRect(L, Y + 7, w, 20);
+          pg.fillStyle(0x9a96a3).fillRect(L, Y, w, 6); pg.fillStyle(0xd8dde6).fillRect(L, Y, w, 1);
+          scene.add.text(L + 4, Y + 9, 'AEX  -0,0%  ▬ ▬ ▬', { fontFamily: 'monospace', fontSize: '8px', color: '#f2d23d' }).setDepth(-1);
+          scene.add.text(L + 4, Y + 18, 'STATUS QUO  =', { fontFamily: 'monospace', fontSize: '7px', color: '#d64045' }).setDepth(-1);
+        }
+      });
       return { bijwerken() {} };
     },
     metroAankomst({ vanX: 1, totX: 33, vloer: 22 }),
-    statusQuo({ vanX: 206, totX: 261, vloer: 34 }),
-    einde({ x: 233, vloer: 34 }),
+    statusQuo({ vanX: 153, totX: 183, vloer: 34, midden: 168.5, middenY: 27 }),
+    einde({ x: 168, vloer: 34 }),
   ],
   dingen: [
     { soort: 'zuid_perron', x: 17, y: 22 },
@@ -75,14 +94,7 @@ export const centraal3 = {
     { soort: 'ito', x: 123, y: 34 },
     { soort: 'mahler4', x: 131, y: 34 },
     { soort: 'ito', x: 139, y: 34 },
-    { soort: 'mahler4', x: 147, y: 34 },
-    { soort: 'terras', x: 155, y: 34 },
-    { soort: 'mahler4', x: 164, y: 34 },
-    { soort: 'terras', x: 172, y: 34 },
-    { soort: 'ito', x: 182, y: 34 },
-    { soort: 'mahler4', x: 190, y: 34 },
-    { soort: 'ito', x: 198, y: 34 },
-    { soort: 'station_zuid', x: 233, y: 34, decor: true },
+    { soort: 'station_zuid', x: 168, y: 34, decor: true },
     { soort: 'zuidboom', x: 55, y: 34, decor: true },
     { soort: 'zuidboom', x: 65, y: 34, decor: true },
     { soort: 'zuidboom', x: 75, y: 34, decor: true },
@@ -92,68 +104,57 @@ export const centraal3 = {
     { soort: 'zuidboom', x: 115, y: 34, decor: true },
     { soort: 'zuidboom', x: 125, y: 34, decor: true },
     { soort: 'zuidboom', x: 135, y: 34, decor: true },
-    { soort: 'zuidboom', x: 145, y: 34, decor: true },
-    { soort: 'zuidboom', x: 155, y: 34, decor: true },
-    { soort: 'zuidboom', x: 165, y: 34, decor: true },
-    { soort: 'zuidboom', x: 175, y: 34, decor: true },
-    { soort: 'zuidboom', x: 185, y: 34, decor: true },
-    { soort: 'zuidboom', x: 195, y: 34, decor: true },
   ],
-  haakpunten: [{ x: 214, y: 22 }, { x: 226, y: 18 }, { x: 238, y: 22 }, { x: 250, y: 18 }],
+  haakpunten: [{ x: 162, y: 25 }, { x: 174, y: 25 }, { x: 168, y: 22 }],
   ladders: [],
   vijanden: [
     { naam: 'Geldgraaier', x: 66, vloer: 34 },
-    { naam: 'Geldgraaier', x: 74, vloer: 34 },
-    { naam: 'Geldgraaier', x: 88, vloer: 34 },
-    { naam: 'Geldgraaier', x: 104, vloer: 34 },
-    { naam: 'Geldgraaier', x: 116, vloer: 34 },
-    { naam: 'Geldgraaier', x: 132, vloer: 34 },
-    { naam: 'Geldgraaier', x: 150, vloer: 34 },
-    { naam: 'Geldgraaier', x: 162, vloer: 34 },
-    { naam: 'Geldgraaier', x: 176, vloer: 34 },
-    { naam: 'Geldgraaier', x: 186, vloer: 34 },
-    { naam: 'Geldgraaier', x: 196, vloer: 34 },
+    { naam: 'Geldgraaier', x: 78, vloer: 34 },
+    { naam: 'Geldgraaier', x: 92, vloer: 34 },
+    { naam: 'Geldgraaier', x: 108, vloer: 34 },
+    { naam: 'Geldgraaier', x: 124, vloer: 34 },
+    { naam: 'Geldgraaier', x: 138, vloer: 34 },
   ],
   vanzelfPraten: [1],
   uitroep: [2],
   praters: ['nd_metro', 'zo_sjaal', 'nd_scooter'],  // bestaande buurtbewoners (Q 1-12: geen grijze blokken),
   kaart: [
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "                                                                                                                                                                                                                                                                     #",
-    "    P                         N                                                                                                                                                                                                                                      #",
-    "###################################                                                                                                                                                                                                                                  #",
-    "####################################                                                                                                                                                                                                                                 #",
-    "#####################################                                                                                                                                                                                                                                #",
-    "######################################                                                                                                                                                                                                                               #",
-    "#######################################                                                                                                                                                                                                                              #",
-    "########################################                                                                                                                                                                                                                             #",
-    "#########################################                             o  o  o  o  o  o  o                                                                                                                                                                            #",
-    "##########################################                                                                                                                                                                                                                           #",
-    "###########################################                                                                                                                                                                                                                          #",
-    "############################################                                                                                                                                                                                                                         #",
-    "#############################################                                                                                                                                                                                                                        #",
-    "##############################################      C       N                                       C                                       N         C                                                 C                                                            #",
-    "######################################################################################################################################################################################################################################################################",
-    "######################################################################################################################################################################################################################################################################"
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "                                                                                                                                                                                       #",
+    "    P                         N                                                                                                                                                        #",
+    "###################################                                                                                                                                                    #",
+    "####################################                                                                                                                                                   #",
+    "#####################################                                                                                                                                                  #",
+    "######################################                                                                                                                                                 #",
+    "#######################################                                                                                                                                                #",
+    "########################################                                                                                                                              #####            #",
+    "#########################################                             o  o  o  o  o  o  o                                                                                              #",
+    "##########################################                                                                                                                                             #",
+    "###########################################                                                                                                                 #####               #####  #",
+    "############################################                                                                                                                                           #",
+    "#############################################                                                                                                                                          #",
+    "##############################################      C       N                                       C                   N                            C                                 #",
+    "########################################################################################################################################################################################",
+    "########################################################################################################################################################################################"
   ],
   bordjes: [
     { x: 8, y: 22 - 4, tekst: 'Amsterdam Zuid' },
@@ -194,7 +195,6 @@ export const centraal3 = {
   ],
   eindRomee: { figuur: 'romee', gesprek: [
     { spreker: 'Romée', portret: 'portret_romee', tekst: 'Daar ben je! Ik zei het toch, helemaal aan het begin: jij kunt dit.' },
-    { spreker: 'Romée', portret: 'portret_romee', tekst: 'Namens Meentcoop en alle coöperaties in de stad: dank je wel!' },
     { spreker: 'Romée', portret: 'portret_romee', tekst: 'Gefeliciteerd! Van Nieuw-West tot Zuid: de hele stad doet weer mee. Samen!' },
   ] },
 };

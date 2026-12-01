@@ -4,36 +4,31 @@
 import { BREEDTE, HOOGTE } from '../config.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 
+// Q 1-12: kort en mooi. Eerst dank aan Meentcoop, dan een oproep om mee te doen, en wie het spel maakte.
+// Geen lijst met levels en geen "gemaakt met".
 const REGELS = [
   ['groot', 'COOP FIGHTER'],
   ['', ''],
   ['', 'Status Quo is verslagen.'],
-  ['', 'De tijd loopt weer.'],
   ['', 'De stad is van iedereen.'],
   ['', ''],
-  ['kop', 'Een spel over'],
-  ['', 'Community Wealth Building in Amsterdam'],
   ['', ''],
   ['kop', 'Met dank aan'],
-  ['', 'De Community Wealth Building man'],
-  ['', 'De bewoners van De Nieuwe Meent'],
-  ['', 'De Energiepionier van De Groene Hub'],
-  ['', 'De tuinders en koks van Noord'],
-  ['', 'Meentcoop'],
+  ['groot', 'Meentcoop'],
   ['', ''],
-  ['kop', 'Werelden'],
-  ['', 'Nieuw-West: RuParé'],
-  ['', 'Oost: wonen'],
-  ['', 'Zuidoost: energie'],
-  ['', 'Noord: voedsel'],
-  ['', 'Centraal tot Zuid: de eindstrijd'],
   ['', ''],
-  ['kop', 'Echte plekken, echte coöperaties'],
-  ['', 'Kijk eens rond in je eigen buurt.'],
-  ['', 'Er is vast al iemand bezig.'],
+  ['', 'De coöperatieve beweging in Amsterdam'],
+  ['', 'groeit alleen maar.'],
+  ['', 'Buren die samen wonen, samen energie opwekken,'],
+  ['', 'samen eten verbouwen en samen beslissen.'],
   ['', ''],
-  ['kop', 'Gemaakt met'],
-  ['', 'Phaser, PixelLab en Claude'],
+  ['', 'Wil je ook lid worden?'],
+  ['link', 'meent.coop'],
+  ['', ''],
+  ['', ''],
+  ['', ''],
+  ['kop', 'Een game van'],
+  ['groot', 'Quinten Torre'],
   ['', ''],
   ['', ''],
   ['groot', 'Samen sterker.'],
@@ -64,10 +59,12 @@ export class AftitelingScene extends Phaser.Scene {
     REGELS.forEach(([soort, tekst]) => {
       const groot = soort === 'groot';
       const t = this.add.text(BREEDTE / 2, y, tekst, {
-        fontFamily: 'monospace', fontSize: groot ? '16px' : '9px', fontStyle: soort ? 'bold' : 'normal',
-        color: soort === 'kop' ? '#f2b33d' : '#ffffff', stroke: '#1a1423', strokeThickness: groot ? 3 : 2, align: 'center',
+        fontFamily: 'monospace', fontSize: groot ? '16px' : soort === 'link' ? '12px' : '9px', fontStyle: soort ? 'bold' : 'normal',
+        color: soort === 'kop' ? '#f2b33d' : soort === 'link' ? '#7ad04a' : '#ffffff', stroke: '#1a1423', strokeThickness: groot ? 3 : 2, align: 'center',
       }).setOrigin(0.5, 0);
       this.lijst.add(t);
+      // De site van Meentcoop: aantikken opent hem in een nieuw tabblad.
+      if (soort === 'link') t.setInteractive({ useHandCursor: true }).on('pointerup', () => window.open('https://meent.coop', '_blank'));
       y += groot ? 26 : 14;
     });
     this.lengte = y;
