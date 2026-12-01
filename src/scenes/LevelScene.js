@@ -22,7 +22,7 @@ import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
-import { nieuweScore, telTijd, uitslag, baasVerslagen } from '../systems/Score.js';
+import { nieuweScore, telTijd, uitslag, baasVerslagen, wereldRapport, proefRapport } from '../systems/Score.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij } from '../systems/Verdrinken.js';
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
 
@@ -122,6 +122,12 @@ export class LevelScene extends Phaser.Scene {
       }
     }
 
+    // Testlink (Q 1-12): &rapport toont meteen het wereldrapport, met nepcijfers voor de eerdere delen.
+    if (zoek.has('rapport')) {
+      proefRapport(this, LEVELS);
+      this.time.delayedCall(900, () => this.levelKlaar('', true));
+    }
+
     const cam = this.cameras.main;
     this.zetKamer(this.held.x);
     // Horizontaal zit de camera strak vast aan de held (lerp 1): anders schuift de held
@@ -168,7 +174,7 @@ export class LevelScene extends Phaser.Scene {
       this.vijanden.lijst.forEach((v) => v.active && v.anims && v.anims.isPaused && v.anims.resume());
     }
     if (this.klaar) {
-      if (b.net('spring')) this.herstart();
+      if (b.net('spring') && !this.rapportBezig) this.herstart();
       return;
     }
     if (this.ko) return; // knock-out: het verliesscherm regelt de rest
@@ -197,7 +203,7 @@ export class LevelScene extends Phaser.Scene {
         this.cameras.main.once('camerafadeoutcomplete', () => this.metUitslag(() => { location.search = this.linkNaar(volgende); }));
         return;
       }
-      this.levelKlaar(this.levelData.klaarTekst || 'Nieuw-West gehaald!');
+      this.levelKlaar(this.levelData.klaarTekst || 'Nieuw-West gehaald!', true);
       return;
     }
 
@@ -663,12 +669,29 @@ export class LevelScene extends Phaser.Scene {
     this.hud.werkBij();
   }
 
-  levelKlaar(titel) {
+  // wereldEind: het laatste deel van een wereld (na een baas altijd): dan het rapport van de hele wereld (Q 1-12).
+  levelKlaar(titel, wereldEind = false) {
     if (this.klaar) return;
     if (this.baas) baasVerslagen(this);
     this.klaar = true;
     this.physics.pause();
+    if (this.baas || wereldEind) {
+      this.toonWereldRapport(() => this.herstart());
+      return;
+    }
     this.hud.toonKlaar(this.munten, titel, uitslag(this));
+  }
+
+  // Scorerapport van de hele wereld; daarna verder().
+  toonWereldRapport(verder) {
+    if (this.baas) baasVerslagen(this);
+    this.physics.pause();
+    const r = wereldRapport(this);
+    if (!r || !r.delen.length) { verder(); return; }
+    this.rapportBezig = true;
+    if (this.hud && this.hud.uitleg && this.hud.uitleg.tekst) this.hud.uitleg.tekst.setVisible(false);
+    this.scene.launch('rapport', { rapport: r, verder: () => { this.rapportBezig = false; verder(); } });
+    this.scene.bringToTop('rapport');
   }
 
   // Score-uitslag van dit deel (Q 1-12) even laten zien voor je naar het volgende deel gaat.
