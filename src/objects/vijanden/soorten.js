@@ -234,7 +234,7 @@ const LIJST = [
       ko: ['...nee? Wacht eens even...', 'Huh? Waar ben ik?', 'Wacht, het kan ook anders?'] } },
   // Horde: onzichtbaar; als je voorbij bent komen er systeemverdedigers van links achter je aan.
   { naam: 'Horde', level: 'Oost', b: 8, h: 8, levens: 1, onkwetsbaar: true, schade: 0, verborgen: true,
-    zwaartekracht: false, botst: false, gedrag: [horde()] },
+    zwaartekracht: false, botst: false, gedrag: [horde({ aantal: 5, elkeMs: 900 })] },   // Q 1-12: minder vijanden in Oost 4
   { naam: 'Huurverhoger', level: 'Oost', b: 18, h: 34, kleur: 0x989898, levens: 2,
     gedrag: [afstandHouden({ dichtbij: 100, ver: 180, snelheid: 25 }),
       gooienBoog({ pauze: 2200, bereik: 220, kracht: 1.1, steedsSneller: true, kleur: 0xffffff })] },
