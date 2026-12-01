@@ -6,6 +6,7 @@ import { geluid } from '../geluid/Geluid.js';
 // Zo hoog (in pixels boven rij 0) kan de held maximaal komen.
 const BOVEN_MAX = 600;
 import { LEVELS } from '../levels/alle.js';
+import { krijgKracht } from '../systems/Krachtkrijgen.js';
 
 import { bouwLevel } from '../systems/Levelbouwer.js';
 import { Vijandbeheer } from '../systems/Vijandbeheer.js';
@@ -122,6 +123,8 @@ export class LevelScene extends Phaser.Scene {
       }
     }
 
+    // Testlink (Q 1-12): &kracht=schild|bliksem|haak speelt meteen het filmpje van een nieuwe kracht.
+    if (zoek.get('kracht')) this.time.delayedCall(900, () => krijgKracht(this, zoek.get('kracht')));
     // Testlink (Q 1-12): &rapport toont meteen het wereldrapport, met nepcijfers voor de eerdere delen.
     if (zoek.has('rapport')) {
       proefRapport(this, LEVELS);
