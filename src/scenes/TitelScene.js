@@ -81,8 +81,13 @@ export class TitelScene extends Phaser.Scene {
   verder() {
     if (this.weg) return;
     this.weg = true;
-    // Eerst je naam (Q, 1-12), dan naar de kaart.
-    vraagNaam(this, () => this.naarKaart());
+    // Eerst je naam (Q, 1-12), dan kies je je figuur (Q 1-12), dan naar de kaart.
+    vraagNaam(this, () => this.naarKeuze());
+  }
+
+  naarKeuze() {
+    this.cameras.main.fadeOut(250, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('kies'));
   }
 
   naarKaart() {

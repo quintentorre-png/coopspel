@@ -6,6 +6,10 @@ import { Uitleg } from '../ui/Uitleg.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { bliksemKlaar } from '../systems/Bliksemschot.js';
 import { totaal, uitslagTekst } from '../systems/Score.js';
+import { Wisselknop } from '../ui/Wisselknop.js';
+
+// Hartjes beginnen rechts van het wisselknopje (Q 1-12: knopje linksboven, vóór de hartjes).
+const HART_X = 27;
 
 export class HudScene extends Phaser.Scene {
   constructor() { super('hud'); }
@@ -13,7 +17,9 @@ export class HudScene extends Phaser.Scene {
   init(data) { this.level = data.level; }
 
   create() {
-    this.harten = Array.from({ length: this.level.maxLevens || HELD.LEVENS }, (_, i) => this.add.image(8 + i * 9, 8, 'hart').setOrigin(0));
+    this.harten = [];
+    this.wisselknop = new Wisselknop(this);
+    this.maakHarten();
     this.muntTekst = this.add.text(BREEDTE - 26, 6, '', { fontFamily: 'monospace', fontSize: '9px', color: '#ffffff' }).setOrigin(1, 0);
     // Score (Q 1-12): bovenin het midden, met een donker randje zodat je hem overal kunt lezen.
     this.scoreTekst = this.add.text(BREEDTE / 2, 4, '', {
@@ -33,7 +39,16 @@ export class HudScene extends Phaser.Scene {
     this.werkBij();
   }
 
+  // Opnieuw als het aantal verandert (wisselen van figuur: andere hartjes).
+  maakHarten() {
+    this.harten.forEach((h) => h.destroy());
+    const x0 = this.wisselknop && this.wisselknop.zichtbaar ? HART_X : 8;
+    this.hartX = x0;
+    this.harten = Array.from({ length: this.level.maxLevens || HELD.LEVENS }, (_, i) => this.add.image(x0 + i * 9, 8, 'hart').setOrigin(0));
+  }
+
   werkBij() {
+    if (this.harten.length !== (this.level.maxLevens || HELD.LEVENS)) this.maakHarten();
     const levens = this.level.held.levens;
     this.harten.forEach((h, i) => h.setTexture(i < levens ? 'hart' : 'hartLeeg'));
     this.muntTekst.setText(`munten ${this.level.munten}`);
@@ -64,7 +79,7 @@ export class HudScene extends Phaser.Scene {
     const lv = this.level;
     if (!lv.vaardigheden || !lv.vaardigheden.bliksem) return;
     if (!this.bliksemIcoon) this.bliksemIcoon = this.add.graphics().setDepth(95);
-    const g = this.bliksemIcoon; const k = bliksemKlaar(lv); const x = 8 + this.harten.length * 9 + 6; const y = 5;
+    const g = this.bliksemIcoon; const k = bliksemKlaar(lv); const x = (this.hartX || 8) + this.harten.length * 9 + 6; const y = 5;
     const vorm = [[x + 5, y], [x + 1, y + 7], [x + 4, y + 7], [x + 2, y + 13], [x + 8, y + 5], [x + 5, y + 5], [x + 7, y]];
     const pts = vorm.map(([a, b]) => ({ x: a, y: b }));
     g.clear();
@@ -74,6 +89,9 @@ export class HudScene extends Phaser.Scene {
   }
 
   update(tijd, deltaMs) {
+    this.wisselknop.werkBij(deltaMs);
+    // Knopje net verschenen (spullen gekregen): de hartjes schuiven op.
+    if ((this.hartX === HART_X) !== this.wisselknop.zichtbaar) { this.maakHarten(); this.werkBij(); }
     this.tekenBliksem();
     this.knoppen.bijwerken();
     this.dialoog.bijwerken(deltaMs / 1000);

@@ -26,9 +26,13 @@ export function geefBliksem(scene) {
 }
 
 // Hoe ver is het opladen (0 = niet aan het laden, 1 = vol)? Voor het icoontje in beeld.
+// Per figuur anders (Q 1-12, zie Figuren.js): De Snelle laadt twee keer zo snel op (bliksemvuist, kort en hard),
+// De Verre gooit een bliksempijl die twee keer zo ver gaat en door alle vijanden heen.
+const figB = (scene) => (scene.held && scene.held.fig && scene.held.fig.bliksem) || { laad: 1, bereik: 1, kracht: 1, door: 3 };
+
 export function bliksemKlaar(scene) {
   if (!scene.bliksemLaadT) return 0;
-  return Math.min(1, (scene.time.now - scene.bliksemLaadT) / BLIKSEM.OPLADEN_MS);
+  return Math.min(1, (scene.time.now - scene.bliksemLaadT) / (BLIKSEM.OPLADEN_MS * figB(scene).laad));
 }
 
 // Elke frame vanuit LevelScene.
@@ -107,12 +111,15 @@ function schiet(scene) {
   geluid.effect('dash', { toon: 1.3 });
   const kant = held.kijkt;
   const y = held.body.bottom - 39; // de hand bij het loslaten
+  const fb = figB(scene);
   const f = { x: held.x + kant * 32, y, kant, weg: 0, actief: true, geraakt: new Set(),
+    bereik: BLIKSEM.BEREIK * fb.bereik, kracht: BLIKSEM.KRACHT * fb.kracht, door: fb.door, dik: fb.pijl ? 1.5 : fb.vuist ? 1.3 : 1,
     beeld: scene.add.graphics().setDepth(14), vlak: new Phaser.Geom.Rectangle(0, 0, 26, 14) };
   scene.flitsen = scene.flitsen || [];
   scene.flitsen.push(f);
   // Even een witte flits rond de held.
-  const gloed = scene.add.circle(held.x + kant * 10, y, 10, 0xfff4b0, 0.8).setDepth(13);
+  const gloed = scene.add.circle(held.x + kant * 10, y, fb.vuist ? 16 : 10, 0xfff4b0, 0.8).setDepth(13);
+  if (fb.vuist) scene.cameras.main.shake(90, 0.005);
   scene.tweens.add({ targets: gloed, scale: 2.2, alpha: 0, duration: 180, onComplete: () => gloed.destroy() });
   scene.cameras.main.shake(60, 0.002);
 }
@@ -122,16 +129,17 @@ function teken(f, t) {
   // Een zigzag van licht: geel met een witte kern, steeds net anders.
   // Een geworpen schicht: lange gekartelde staart, punt vooraan, zijtakjes die flikkeren.
   const punten = [];
-  for (let i = 0; i <= 8; i++) punten.push([f.x - f.kant * i * 6, f.y + (i % 2 ? -4 : 4) * (0.5 + 0.5 * Math.sin(t / 25 + i * 1.7))]);
-  const lijn = (pp, dik, kleur, a) => { g.lineStyle(dik, kleur, a).beginPath().moveTo(...pp[0]); pp.forEach((p) => g.lineTo(...p)); g.strokePath(); };
+  const k = f.dik || 1;
+  for (let i = 0; i <= 8; i++) punten.push([f.x - f.kant * i * 6 * k, f.y + (i % 2 ? -4 : 4) * k * (0.5 + 0.5 * Math.sin(t / 25 + i * 1.7))]);
+  const lijn = (pp, dik, kleur, a) => { g.lineStyle(dik * k, kleur, a).beginPath().moveTo(...pp[0]); pp.forEach((p) => g.lineTo(...p)); g.strokePath(); };
   lijn(punten, 8, 0xf2b33d, 0.35); lijn(punten, 4, 0xfff4b0, 0.9); lijn(punten, 2, 0xffffff, 1);
   for (let i = 2; i <= 6; i += 2) {
     const [px, py] = punten[i]; const op = Math.sin(t / 20 + i) > 0 ? -1 : 1;
     lijn([[px, py], [px - f.kant * 4, py + op * 6], [px - f.kant * 2, py + op * 10]], 1, 0xfff4b0, 0.9);
   }
   // De punt: een pijlvormige kop.
-  g.fillStyle(0xffffff, 1).fillTriangle(f.x + f.kant * 6, f.y, f.x - f.kant * 2, f.y - 5, f.x - f.kant * 2, f.y + 5);
-  g.fillStyle(0xfff4b0, 0.8).fillCircle(f.x, f.y, 4);
+  g.fillStyle(0xffffff, 1).fillTriangle(f.x + f.kant * 6 * k, f.y, f.x - f.kant * 2 * k, f.y - 5 * k, f.x - f.kant * 2 * k, f.y + 5 * k);
+  g.fillStyle(0xfff4b0, 0.8).fillCircle(f.x, f.y, 4 * k);
 }
 
 function beweeg(scene, f, dt) {
@@ -148,18 +156,18 @@ function beweeg(scene, f, dt) {
     f.geraakt.add(v);
     v.doorBliksem = scene.time.now;
     const blok = v.gedrag.some((g) => g.bijBliksem && g.bijBliksem(v) === false);
-    if (!blok) v.raak(f.x - f.kant * 40, BLIKSEM.KRACHT);
+    if (!blok) v.raak(f.x - f.kant * 40, f.kracht);
     if (!v.soort.doorBliksemHeen) f.treffers = (f.treffers || 0) + 1;
-    if (blok || f.treffers >= 3) stop(scene, f);
+    if (blok || f.treffers >= f.door) stop(scene, f);
   });
   if (!f.actief) return;
-  scene.vijanden.controleerSlag(f.vlak, f.x - f.kant * 40, BLIKSEM.KRACHT); // projectielen kapot
+  scene.vijanden.controleerSlag(f.vlak, f.x - f.kant * 40, f.kracht); // projectielen kapot
   if (scene.baas && scene.baas.raakBliksem) { if (scene.baas.raakBliksem(f.vlak)) { stop(scene, f); return; } }
   else if (scene.baas) scene.baas.raakSlag(f.vlak);
   // Tegen een muur, of te ver: weg. Platforms waar je van onderen door kunt springen (bijv. het AEX-bord op Zuid)
   // houden de bliksem niet tegen (Q 1-12).
   const t = scene.lvl.laag.getTileAtWorldXY(f.x, f.y);
-  if (f.weg > BLIKSEM.BEREIK || (t && t.index > 0 && (t.collideLeft || t.collideRight))) stop(scene, f);
+  if (f.weg > f.bereik || (t && t.index > 0 && (t.collideLeft || t.collideRight))) stop(scene, f);
 }
 
 function stop(scene, f) {

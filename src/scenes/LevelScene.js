@@ -22,6 +22,8 @@ import { Fossiel } from '../objects/baas/Fossiel.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
 import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
+import { maakBoemerang, werkBoemerangBij } from '../systems/Boemerang.js';
+import { FIGUREN, VUIST, huidigeFiguur } from '../systems/Figuren.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, KO_TEST, startKnockout, naKnockout } from '../systems/Knockout.js';
@@ -97,7 +99,8 @@ export class LevelScene extends Phaser.Scene {
     this.werkAchtergrondBij = plaatsAchtergrond(this, grondY);
 
     // Hoeveel harten: het gewone aantal, plus één per wereld die je al gehaald hebt (alleen in het hele spel, via de kaart).
-    this.maxLevens = HELD.LEVENS + (this.vanKaart ? extraHarten(this.vanKaart) : 0);
+    // Elke figuur heeft eigen hartjes (Q 1-12): De Sterke 6, De Verre 5, De Snelle 4.
+    this.maxLevens = FIGUREN[huidigeFiguur(this)].levens + (this.vanKaart ? extraHarten(this.vanKaart) : 0);
     this.held = new Held(this, this.lvl.start.x, this.lvl.start.y);
     this.held.levens = this.maxLevens;
     this.herstelKlok = 0; this.vorigeLevens = undefined; this.baasHeling = false;
@@ -115,6 +118,7 @@ export class LevelScene extends Phaser.Scene {
     this.physics.add.collider(this.held, this.lvl.dingVlakken, null,
       (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + 10);
     this.vijanden = new Vijandbeheer(this);
+    maakBoemerang(this);   // de zonneschijven van De Verre
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
     // Eindbaas (Zuidoost deel 4): Fossiel (was het Olie-Monster) op het groene dak van De Groene Hub.
     // Eindbaas (Noord deel 5): De Grote Grijpers boven Het Groene Veld.
@@ -319,8 +323,9 @@ export class LevelScene extends Phaser.Scene {
     this.herstelLevens(held, dt);
 
     if (held.zwaard) {
-      if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
-      if (held.slaat) this.controleerSlag();
+      // De Verre slaat niet zelf: de zonneschijf raakt (systems/Boemerang.js).
+      if (b.net('sla') && held.probeerSlag() && !held.gooitNu) this.controleerSlag();
+      else if (held.slaat && !held.gooitNu) this.controleerSlag();
     } else if (b.net('sla') && held.probeerKnuffel() && held.dashSlagTijd <= 0) {
       // Geen zwaard: je aanval is een knuffel. Ook mensen met wie je praat kun je knuffelen (Q, 1-12).
       const wie = this.vijanden.zoekKnuffel(held.knuffelVlak) || this.zoekPersoon(held.knuffelVlak);
@@ -348,6 +353,7 @@ export class LevelScene extends Phaser.Scene {
     if (held.glijdt) this.vijanden.controleerSlag(held.slideVlak, held.x);
     werkSchildstootBij(this);
     werkBliksemBij(this, dt);
+    werkBoemerangBij(this, dt);
     werkHaakBij(this, dt);
     this.vijanden.controleerAanraking();
 
@@ -493,15 +499,21 @@ export class LevelScene extends Phaser.Scene {
       p.eindigtLevel = false;
       p.gesprek = naMissie;
     });
-    // Waar de opgestoken vuist zit in het laatste beeld van heldz_omhoog (96x64): (56, 9).
+    // Waar de opgestoken vuist zit in het laatste beeld van heldz_omhoog (96x64): (56, 9) bij De Sterke.
+    // De andere figuren (Q 1-12) krijgen hun eigen spullen: bokshandschoenen of twee zonneschijven (Figuren.js).
+    const fig = held.fig || FIGUREN.sterk;
+    const v = VUIST[fig.id] || VUIST.sterk;
     const vuist = () => {
       const f = (held.flipX ? -1 : 1);
-      return { x: held.x + (56 - 96 * held.originX) * held.scaleX * f, y: held.y + (9 - 64 * held.originY) * held.scaleY };
+      return { x: held.x + (v.x - 96 * held.originX) * held.scaleX * f, y: held.y + (v.y - 64 * held.originY) * held.scaleY };
     };
+    const ding = fig.id === 'sterk' ? 'zwaard' : `item_${fig.id}`;
+    // De twee anderen krijgen tegelijk hun spullen (systems/Drietal.js).
+    if (this.drietal) this.drietal.geefSpullen();
     // Het zwaard daalt precies naar de plek waar je vuist het zo pakt.
     const doelX = vuist().x + (held.flipX ? -2 : 2);
     const doelY = vuist().y - 12;
-    const zwaard = this.add.image(doelX, this.cameras.main.worldView.top - 20, 'zwaard').setDepth(30).setAngle(0);
+    const zwaard = this.add.image(doelX, this.cameras.main.worldView.top - 20, this.textures.exists(ding) ? ding : 'zwaard').setDepth(30).setAngle(0);
     const glans = this.add.circle(doelX, doelY, 5, 0xfff4b0, 0.8).setDepth(29).setAlpha(0);
     geluid.effect('munt');
     // Een spoor van glinsters achter het dalende zwaard.
@@ -525,15 +537,17 @@ export class LevelScene extends Phaser.Scene {
           held.anims.pause(beelden[beelden.length - 1]);
         }
         zwaard.setPosition(doelX, doelY).setAngle(held.flipX ? 45 : -45).setFlipX(held.flipX);
+        if (fig.id !== 'sterk') zwaard.setVisible(false);   // handschoenen en schijven zitten al in het beeld
         glans.setPosition(zwaard.x, zwaard.y);
         this.cameras.main.flash(120, 255, 244, 176);
         this.tweens.add({ targets: glans, alpha: 0.9, scale: 9, duration: 500, yoyo: true });
         this.hartjes(held.x, held.body.top - 10, 6);
-        const tekst = this.add.text(held.x, held.body.top - 50, 'het coöperatiezwaard!', {
+        const tekst = this.add.text(held.x, held.body.top - 50, `${fig.id === 'sterk' ? 'het' : 'de'} ${fig.wapen}!`, {
           fontFamily: 'monospace', fontSize: '9px', color: '#fff4b0', backgroundColor: 'rgba(0,0,0,0.6)', padding: { x: 4, y: 2 },
         }).setOrigin(0.5, 1).setDepth(31);
         this.tweens.add({ targets: tekst, y: tekst.y - 6, duration: 600 });
         // Q (30-11): meteen door, de coöperatieman vertelt direct waar je nu heen moet.
+        if (this.drietal) this.time.delayedCall(700, () => this.drietal.samen());
         this.time.delayedCall(1500, () => {
           zwaard.destroy(); glans.destroy(); tekst.destroy();
           held.omhoogHouden = false;

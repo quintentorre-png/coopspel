@@ -3,8 +3,9 @@
 // Je begint altijd in Nieuw-West; een volgende plek gaat pas open als je de vorige gehaald hebt
 // (met ?alles in de link staat alles open, om te testen).
 // Bij instappen zoomt de kaart in op de plek en begint het level meteen (geen metrofilmpje).
-import { BREEDTE, HOOGTE, HELD } from '../config.js';
+import { BREEDTE, HOOGTE } from '../config.js';
 import { LEVELS } from '../levels/alle.js';
+import { FIGUREN, huidigeFiguur } from '../systems/Figuren.js';
 import { PLEKKEN, gehaald, naarKaart, extraHarten } from '../kaart/plekken.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
@@ -119,7 +120,7 @@ export class KaartScene extends Phaser.Scene {
 
   // Net een wereld gehaald: er komt blijvend een hartje bij.
   toonNieuwHart() {
-    const totaal = HELD.LEVENS + extraHarten();
+    const totaal = FIGUREN[huidigeFiguur(this)].levens + extraHarten();   // elke figuur eigen hartjes (Q 1-12)
     const vak = this.add.container(KAART_X / 2, HOOGTE / 2).setDepth(80).setScale(0);
     vak.add(this.add.rectangle(0, 0, 200, 52, 0x1a1423, 0.95).setStrokeStyle(2, 0xff5d8f));
     vak.add(this.add.image(-78, 0, 'liefde').setScale(3));
