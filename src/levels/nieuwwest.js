@@ -130,7 +130,7 @@ export const nieuwwest = {
   gesprekken: [
     // Romée Smithuis van Meentcoop wacht je op bij de metro (Q, 30-11). Ze spreekt je zelf aan.
     [
-      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Hé, daar ben je! Welkom in Nieuw-West.' },
+      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Hé {naam}, daar ben je! Welkom in Nieuw-West.' },
       { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Ik ben Romée, van Meentcoop. Dat is een vereniging van Amsterdamse coöperaties.' },
       { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Wij hebben een opdracht voor je, van Community Wealth Building in RuParé.' },
       { spreker: 'Jij', tekst: 'RuParé? Waar is dat?' },
@@ -146,7 +146,7 @@ export const nieuwwest = {
     ],
     // Wooncoöperatie Eureka! (Slotermeer, Research ronde 8): 100 woningen, CO2-neutraal, betaald met obligettes van buurtgenoten.
     [
-      { spreker: 'Eureka!', portret: 'portret_prater_3', tekst: 'Hé! Leuk je hier te zien!' },
+      { spreker: 'Eureka!', portret: 'portret_prater_3', tekst: 'Hé {naam}! Leuk je hier te zien!' },
       { spreker: 'Eureka!', portret: 'portret_prater_3', tekst: 'Dit wordt Eureka!, ons huis. Honderd woningen, en we bouwen het samen als wooncoöperatie.' },
       { spreker: 'Jij', tekst: 'Samen? Van wie is het dan?' },
       { spreker: 'Eureka!', portret: 'portret_prater_3', tekst: 'Van ons allemaal. De buurt heeft meebetaald met obligettes. Van baby tot opa van honderd woont hier straks.' },
@@ -197,7 +197,7 @@ export const nieuwwest = {
   // Het gesprek bij M (teksten van het Verhaal-spoor). Daarna krijg je het zwaard en is het level klaar.
   missie: [
     { spreker: 'Jij', tekst: 'Ze zeiden dat ik me hier moest melden?' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Goed dat je er bent.' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Goed dat je er bent, {naam}.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Het gaat goed met de coöps in deze stad. Maar sommigen willen dat tegenhouden.' },
     { spreker: 'Jij', tekst: 'Coöps? Wat is dat eigenlijk?' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Mensen die het zelf regelen. Samen eigenaar, samen beslissen.' },

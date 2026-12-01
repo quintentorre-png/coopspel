@@ -1,4 +1,5 @@
 // Het speelbare level: held, grond, vijanden, munten, gesprekken.
+import { metNaam } from '../systems/Naam.js';
 import { HOOGTE, TEGEL, WERELD, HELD } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
 
@@ -254,13 +255,21 @@ export class LevelScene extends Phaser.Scene {
       if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
       if (held.slaat) this.controleerSlag();
     } else if (b.net('sla') && held.probeerKnuffel() && held.dashSlagTijd <= 0) {
-      // Geen zwaard: je aanval is een knuffel.
-      const wie = this.vijanden.zoekKnuffel(held.knuffelVlak);
+      // Geen zwaard: je aanval is een knuffel. Ook mensen met wie je praat kun je knuffelen (Q, 1-12).
+      const wie = this.vijanden.zoekKnuffel(held.knuffelVlak) || this.zoekPersoon(held.knuffelVlak);
       if (wie) {
         held.kijkt = wie.x < held.x ? -1 : 1;
         wie.geknuffeld(held);
       }
       else this.hartjes(held.x + held.kijkt * 12, held.body.top + 6, 1);
+    }
+    // Omlaag bij een vriendelijk iemand: altijd een knuffel, ook met het zwaard (Q, 1-12).
+    if (b.net('omlaag') && held.opGrond && !held.knuffelt && !held.slaat && !held.glijdt && held.dashSlagTijd <= 0) {
+      const vriend = this.vijanden.zoekVriend(held.knuffelVlak) || this.zoekPersoon(held.knuffelVlak);
+      if (vriend && held.knuffelNu()) {
+        held.kijkt = vriend.x < held.x ? -1 : 1;
+        vriend.geknuffeld(held);
+      }
     }
     // Knuffelduik (dash-aanval zonder zwaard): wie je onderweg raakt, knuffel je.
     if (!held.zwaard && held.dashSlagTijd > 0) {
@@ -466,24 +475,33 @@ export class LevelScene extends Phaser.Scene {
     }
   }
 
+  // Iemand om mee te praten binnen het knuffelvlak (niet tijdens een gesprek).
+  zoekPersoon(vlak) {
+    return this.lvl.personen.find((p) => p.active && p.visible && !p.knuffelBezig
+      && Phaser.Geom.Intersects.RectangleToRectangle(vlak, p.getBounds())) || null;
+  }
+
   // Een wolkje met tekst boven iemands hoofd.
   zegIets(wie, tekst) {
     // Alleen als je de spreker ook echt ziet: geen tekstballonnetjes uit het niets.
     const zicht = this.cameras.main.worldView;
-    if (!wie || !wie.active || !wie.visible || !wie.body) return;
-    if (wie.x < zicht.x + 4 || wie.x > zicht.right - 4 || wie.body.bottom < zicht.y || wie.body.top > zicht.bottom) return;
+    if (!wie || !wie.active || !wie.visible) return;
+    // Mensen zonder natuurkunde (Persoon) gebruiken de randen van hun plaatje.
+    const vak = () => wie.body || wie.getBounds();
+    if (wie.x < zicht.x + 4 || wie.x > zicht.right - 4 || vak().bottom < zicht.y || vak().top > zicht.bottom) return;
     if (wie.zegt) wie.zegt.destroy();
-    const t = this.add.text(wie.x, wie.body.top - 6, tekst, {
+    tekst = metNaam(tekst);
+    const t = this.add.text(wie.x, vak().top - 6, tekst, {
       fontFamily: 'monospace', fontSize: '8px', color: '#111111', backgroundColor: '#ffffff',
       padding: { x: 3, y: 2 }, wordWrap: { width: 130 }, align: 'center',
     }).setOrigin(0.5, 1).setDepth(40);
     // Het ballonnetje blijft bij de spreker (en binnen beeld).
     const volg = () => {
       if (!t.active) return;
-      if (!wie.active || !wie.body) { t.destroy(); return; }
+      if (!wie.active) { t.destroy(); return; }
       const z = this.cameras.main.worldView;
       t.x = Phaser.Math.Clamp(wie.x, z.x + t.width / 2 + 2, z.right - t.width / 2 - 2);
-      t.y = wie.body.top - 6;
+      t.y = vak().top - 6;
     };
     volg();
     this.events.on('update', volg);

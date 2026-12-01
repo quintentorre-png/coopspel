@@ -1,6 +1,7 @@
 // Dialoogpaneel onderin beeld. Links het hoofd van de spreker (64x64),
 // rechts de naam en de tekst, die letter voor letter verschijnt.
 import { BREEDTE, HOOGTE, GRIJS } from '../config.js';
+import { metNaam, sprekerNaam } from '../systems/Naam.js';
 
 const PANEEL_H = 76;
 const RAND = 4;
@@ -43,13 +44,13 @@ export class Dialoog {
 
   toonRegel() {
     const regel = this.regels[this.nr];
-    this.naam.setText(regel.spreker);
+    this.naam.setText(sprekerNaam(regel.spreker));
     // Portret: eigen sleutel in de regel, anders 'portret_' + spreker (bijv. portret_cwb-man), anders grijs.
     const t = this.scene.textures;
     const opNaam = `portret_${regel.spreker.toLowerCase().replace(/\s+/g, '-')}`;
     const sleutel = [regel.portret, opNaam].find((k) => k && t.exists(k)) || 'portret';
     this.portret.setTexture(sleutel);
-    this.volledig = regel.tekst;
+    this.volledig = metNaam(regel.tekst);
     this.getoond = 0;
     this.tekst.setText('');
     this.pijltje.setVisible(false);

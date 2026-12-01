@@ -36,3 +36,48 @@ html, body {
 @media (orientation: portrait) and (pointer: coarse) {
   #draai { display: flex; }
 }
+
+/* Naam invullen op het startscherm (Naam.js) */
+#naamvraag {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 6, 26, 0.55);
+  z-index: 20;
+  touch-action: auto;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#naamvraag form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: #1a1423;
+  border: 3px solid #f2b33d;
+  box-shadow: 0 0 0 3px #1a1423, 6px 6px 0 3px #000;
+  font-family: monospace;
+}
+#naamvraag label { color: #fff4b0; font-size: 20px; font-weight: bold; letter-spacing: 1px; }
+#naamvraag input {
+  font: bold 20px monospace;
+  width: 12em;
+  padding: 6px 8px;
+  text-align: center;
+  color: #1a1423;
+  background: #efeae0;
+  border: 3px solid #000;
+  outline: none;
+}
+#naamvraag input.leeg { border-color: #d64045; }
+#naamvraag button {
+  font: bold 16px monospace;
+  padding: 6px 16px;
+  color: #1a1423;
+  background: #f2b33d;
+  border: 3px solid #000;
+  cursor: pointer;
+}
