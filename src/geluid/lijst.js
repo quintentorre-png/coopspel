@@ -1,13 +1,14 @@
 // Alle geluiden van het spel op een rij (spoor Geluid).
-// Muziek: per wereld een nummer. lusStart/lusEind (seconden) = het stuk dat herhaalt;
-// zonder lus-punten herhaalt het hele nummer.
+// Muziek: per wereld een nummer, als noten (chip) of als bestand (met optioneel lusStart/lusEind).
 // Effecten: korte, zachte geluidjes (Q 30-11: niet te dramatisch), met een eigen volume (0 tot 1).
+import { nieuwwest } from './liedjes/nieuwwest.js';
+
 const MAP = 'assets/geluid/';
 
+// Muziek wordt zelf gecomponeerd als noten (Q 1-12), zie src/geluid/liedjes/.
+// De PixelLab-muziek was te druk en niet bij te sturen.
 export const MUZIEK = {
-  titel:     { bestand: MAP + 'muziek/titel_a.mp3', volume: 0.55 },
-  nieuwwest: { bestand: MAP + 'muziek/nieuwwest_a.mp3', volume: 0.5 },
-  oost1:     { bestand: MAP + 'muziek/oost1_a.mp3', volume: 0.5 },
+  nieuwwest: { chip: nieuwwest, volume: 0.7 },
 };
 
 export const EFFECTEN = {

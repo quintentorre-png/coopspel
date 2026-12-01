@@ -1,23 +1,20 @@
 // Testpagina voor geluid: speellink + ?geluid. Het spel start dan niet;
-// je ziet knoppen om muziek (versie A en B) en effecten te beluisteren.
+// je ziet knoppen om muziek en effecten (versie A en B) te beluisteren.
 import { geluid } from './Geluid.js';
 import { MUZIEK, EFFECTEN } from './lijst.js';
 
+// Zelf gecomponeerde nummers (noten, geen bestanden).
 const NUMMERS = [
-  { naam: 'titel', titel: 'Titelscherm en kaart' },
-  { naam: 'nieuwwest', titel: 'Nieuw-West' },
-  { naam: 'oost1', titel: 'Oost: Weesperplein en Plantage' },
+  { naam: 'nieuwwest', titel: 'Nieuw-West (proef 1)' },
 ];
+const DEEL_UITLEG = {
+  intro: 'intro', A: 'deel A (hoofdmelodie)', A2: 'deel A, tweede keer (sluit af)',
+  B: 'deel B (rustiger)', C: 'deel C (heldhaftig, hoog)',
+};
 const EFFECT_NAMEN = {
   springen: 'Springen', dubbelsprong: 'Dubbelsprong (salto)', dash: 'Dash', zwaard: 'Zwaardslag',
   knuffel: 'Knuffelen', knockout: 'Vijand knock-out', munt: 'Munt', geraakt: 'Geraakt',
 };
-
-// Versie B van elk nummer erbij zetten, alleen voor deze pagina.
-for (const n of NUMMERS) {
-  const a = MUZIEK[n.naam];
-  if (a) MUZIEK[n.naam + '_b'] = { ...a, bestand: a.bestand.replace('_a.mp3', '_b.mp3') };
-}
 
 // En versie B van elk effect.
 const EFFECT_SLEUTELS = Object.keys(EFFECTEN);
@@ -48,7 +45,8 @@ export function maakGeluidtest() {
     <button id="uit"></button>
     <h1>Coop Fighter: geluid</h1>
     <p>Tik op een knop om te luisteren. Op een telefoon: zet het geluid van je telefoon aan (niet op stil).</p>
-    <h2>Muziek</h2><div id="muziek"></div>
+    <h2>Muziek (zelf gecomponeerd)</h2><div id="muziek"></div>
+    <p id="deel">&nbsp;</p>
     <div class="rij"><button id="stop">Muziek stoppen</button></div>
     <h2>Effecten (nieuw, zachter)</h2><div id="effecten"></div>`;
   document.body.appendChild(doos);
@@ -58,7 +56,7 @@ export function maakGeluidtest() {
   for (const n of NUMMERS) {
     const rij = document.createElement('div'); rij.className = 'rij';
     rij.innerHTML = `<span>${n.titel}</span>`;
-    for (const [label, sleutel] of [['Versie A', n.naam], ['Versie B', n.naam + '_b']]) {
+    for (const [label, sleutel] of [['Speel', n.naam]]) {
       if (!MUZIEK[sleutel]) continue;
       const k = document.createElement('button'); k.textContent = label;
       k.onclick = () => { geluid.ontgrendel(); geluid.muziek(sleutel); toonMuziek(sleutel); };
@@ -67,7 +65,9 @@ export function maakGeluidtest() {
     mDoos.appendChild(rij);
   }
   const toonMuziek = (s) => muziekKnoppen.forEach((k) => k.classList.toggle('aan', k.dataset.sleutel === s));
-  doos.querySelector('#stop').onclick = () => { geluid.stopMuziek(); toonMuziek(null); };
+  const deelRegel = doos.querySelector('#deel');
+  geluid.opDeel = (nummer, deel) => { deelRegel.textContent = 'Nu: ' + (DEEL_UITLEG[deel] || deel); };
+  doos.querySelector('#stop').onclick = () => { geluid.stopMuziek(); toonMuziek(null); deelRegel.innerHTML = '&nbsp;'; };
 
   const eDoos = doos.querySelector('#effecten');
   for (const naam of EFFECT_SLEUTELS) {
