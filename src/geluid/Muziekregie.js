@@ -18,6 +18,7 @@ function gevechtsMuziek(scene) {
     const soort = sys.constructor && sys.constructor.name;
     // In de metro (Centraal 2) jagen de wolven al vanaf het begin: daar speelt het metronummer.
     if (soort === 'Wolvenjacht' && sys.bezig && !sys.gestopt && scene.levelNaam !== 'centraal2') return 'jacht';
+    if (soort === 'Verschijning' && sys.fase === 'bezig') return 'statusquo';   // Status Quo verschijnt
     if (soort === 'MisterMoneyGevecht' && (sys.fase === 'gevecht' || sys.fase === 'opnieuw')) return 'baas_mistermoney';
   }
   return null;
@@ -25,7 +26,9 @@ function gevechtsMuziek(scene) {
 
 export function muziekVoorLevel(scene) {
   const naam = scene.levelNaam;
-  let nummer = gevechtsMuziek(scene) || LEVEL_NUMMER[naam] || naam;
+  // Binnen in RuParé (de buurtkamer in Nieuw-West) een eigen nummer.
+  const binnen = naam === 'nieuwwest' && scene.kamer && scene.kamer.naam === 'buurtkamer' ? 'rupare' : null;
+  let nummer = gevechtsMuziek(scene) || binnen || LEVEL_NUMMER[naam] || naam;
   if (!MUZIEK[nummer]) nummer = 'nieuwwest';
   geluid.muziek(nummer);   // zelfde nummer = gewoon doorspelen
 }
