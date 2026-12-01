@@ -5,6 +5,7 @@
 //   metroAankomst (deel 3) je stapt uit op Zuid; de deuren gaan dicht en de metro rijdt verder, met de wolven erin.
 import { TEGEL, HOOGTE, BREEDTE } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
+import { gaNaar } from './Wissel.js';
 
 const T = TEGEL;
 const KLEUR = { romp: 0xc8c4c8, rand: 0x4a4458, raam: 0x1c2c4c, deur: 0xd64045, binnen: 0xefeae0, vloer: 0x6e6a7c };
@@ -55,7 +56,7 @@ export const metroVertrek = (o = {}) => (scene) => {
           scene.cameras.main.fadeOut(500, 0, 0, 0);
           scene.cameras.main.once('camerafadeoutcomplete', () => {
             // Q 1-12: altijd eerst het gevecht in de rijdende metro (deel 2). Pas daarna is Centrum af (zie metroRit).
-            scene.metUitslag(() => { location.search = scene.linkNaar(scene.levelData.volgende); });
+            scene.metUitslag(() => { gaNaar(scene.game, scene.linkNaar(scene.levelData.volgende)); });
           });
         });
       });
@@ -195,7 +196,7 @@ export const metroRit = (o = {}) => (scene, level) => {
               // Via de kaart vanuit Centrum (Q 1-12): na het metrogevecht is Centrum af, terug naar de kaart.
               // Op de kaart begint Zuid daarna bij het uitstappen (centraal3).
               if (scene.vanKaart === 'ij') { cam.fadeIn(500, 255, 255, 255); scene.doorDeur = false; scene.levelKlaar(scene.levelData.klaarTekst || 'Gehaald!'); return; }
-              scene.metUitslag(() => { location.search = scene.linkNaar(scene.levelData.volgende); });
+              scene.metUitslag(() => { gaNaar(scene.game, scene.linkNaar(scene.levelData.volgende)); });
             });
           });
         });

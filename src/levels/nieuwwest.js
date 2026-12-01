@@ -24,6 +24,8 @@ export const nieuwwest = {
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
   vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
+  // Naast de coöperatieman (M) staat de Ru Paré-vrouw; zij praat mee (zelfde gesprek). dx in tegels.
+  missieNaast: { figuur: 'ruparevrouw', dx: -2.5 },
   // Na de eerste zakenman die je met het zwaard neerhaalt (Q 1-12).
   eersteKoZin: { soort: 'Zakenman', tekst: 'Wauw. Die moet even bijkomen van al die solidariteit!' },
   // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen niet bij de deur van de buurtkamer.
@@ -36,13 +38,16 @@ export const nieuwwest = {
     { naam: 'buiten', vanX: 286, totX: 325, boven: 96 },
   ],
   gevel: { vanX: 236, totX: 250, vanY: 4 },
+  // Ru Paré binnen (Q 1-12, naar foto's): de oude gymzaal, dubbel hoog. De tussenverdieping met de kassen is getekend,
+  // de tegels eronder zijn onzichtbaar (alleen om op te staan).
+  onzichtbaar: [{ vanX: 253, totX: 259, y: 6 }],
   // Q (30-11): met het zwaard ga je door de achterdeur naar buiten, oefent daar, en loopt rechts het scherm uit.
   deurPlaatje: 'deur_groot', // houten deuren op de maat van de held (Q 30-11)
   slotDeuren: [2],     // deze deur (en zijn tweeling) gaat pas open als je het zwaard hebt
   uitgangRechts: true, // rechts het scherm uit = level gehaald
   naMissie: [
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Nu ga! Door de achterdeur naar buiten.' },
-    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Oefen daar even met je zwaard, en dan op naar Zuidoost. Succes! En neem een koekje mee.' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Ga maar door de achterdeur naar buiten.' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Oefen daar even met je zwaard, en dan op naar Zuidoost. Succes!' },
   ],
   zwaardKlaarTekst: 'Je hebt het coöperatiezwaard! Ga door de achterdeur naar buiten.',
   tegelsoorten: [
@@ -108,14 +113,14 @@ export const nieuwwest = {
     { x: 121, y: -2 }, { x: 122, y: -2.5 }, { x: 123, y: -2.7 }, { x: 124, y: -2.5 }, { x: 125, y: -2 },
   ],
   kaart: [
-    "#                                                                                                                                                                                                                                                          ##                       ##########                                        ",
-    "#                                                                                                                                                                                                                                                          ##                       ##########                                        ",
-    "#                                                                                                                                                                                                                                                          ##                       ##########                                        ",
     "#                                                                                                                                                                                                                                                          ###################################                                        ",
     "#                                                                                                                                                                                                                                                          ##                      ###########                                        ",
+    "#                                                                                                                                                                                                                                                          ##                      ###########                                        ",
+    "#                                                                                                                                                                                                                                                          ##                      ###########                                        ",
+    "#                                                                                                                                                                                                                                                          ##                      ###########                                        ",
     "#                                                       o                                                                                                                                                                                                  ##                      ###########                                        ",
-    "#                                                                               oooooo                                                                                                                                                                     ##                      ###########                                        ",
-    "#                                                                                                                                                                                                                                                          ##  #######             ###########                                        ",
+    "#                                                                               oooooo                                                                                                                                                                     #########               ###########                                        ",
+    "#                                                                                                                                                                                                                                                          ##                      ###########                                        ",
     "#                    ooooo                                                                      oooooooooooooooo                 ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                    ",
     "#                                                                                                                                                                                                                                                 D        ##                      ###########                             B          ",
     "#                                                                                                                                                                                                                                                          ##                      ###########            B                B          ",
@@ -205,20 +210,18 @@ export const nieuwwest = {
     ],
   },
   // Het gesprek bij M (teksten van het Verhaal-spoor). Daarna krijg je het zwaard en is het level klaar.
-  // Q 1-12: de RuParé-vrouw en de Community Wealth Building man geven je samen de missie en het zwaard, om en om.
-  missieNaast: { figuur: 'gonca', dx: -26 },
+  // Ru Paré-vrouw en de Community Wealth Building man geven je samen de missie en het zwaard (Q 1-12), om beurten.
   missie: [
     { spreker: 'Jij', tekst: 'Ze zeiden dat ik me hier moest melden?' },
-    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Welkom in RuParé, {naam}! Kom binnen, er is koffie. Of thee. Of allebei, we zijn hier niet moeilijk.' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Welkom in Ru Paré, {naam}! Vroeger was dit een school. Nu is het van de buurt.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Goed dat je er bent. Het gaat goed met de coöps in deze stad. Maar sommigen willen dat tegenhouden.' },
     { spreker: 'Jij', tekst: 'Coöps? Wat is dat eigenlijk?' },
-    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Mensen die het zelf regelen. Samen eigenaar, samen beslissen.' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Mensen die het zelf regelen. Samen eigenaar, samen beslissen.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Samen goedkoper eten inkopen. Zelf stroom opwekken. Samen een huis bouwen.' },
-    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'En wat het oplevert, blijft gewoon in de wijk. Niet in een kluis op de Zuidas.' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'En wat het oplevert, blijft gewoon in de wijk. Zoals hier.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'In Zuidoost kopen ze nu de energiecoöps op. Daar moet jij heen.' },
-    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Maar niet met lege handen.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Neem dit mee. Het coöperatiezwaard. Het is van iedereen die meedoet.' },
-    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Dus ook een beetje van mij. Breng het heel terug, hè?' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daarom geven we je dit. Van ons samen.' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Het coöperatiezwaard. Het is van iedereen die meedoet.' },
     { spreker: 'Jij', tekst: 'Komt goed. Samen.' },
   ],
 };

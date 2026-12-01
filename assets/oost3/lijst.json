@@ -58,31 +58,31 @@
    "bestand": "vijanden/vijand_Aalscholver.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.8
+   "schaal": 0.64
   },
   "vijand_Aalscholver_idle": {
    "bestand": "vijanden/vijand_Aalscholver_idle.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.8
+   "schaal": 0.64
   },
   "vijand_Aalscholver_opvliegen": {
    "bestand": "vijanden/vijand_Aalscholver_opvliegen.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.8
+   "schaal": 0.64
   },
   "vijand_Aalscholver_duik": {
    "bestand": "vijanden/vijand_Aalscholver_duik.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.8
+   "schaal": 0.64
   },
   "vijand_Aalscholver_ko": {
    "bestand": "vijanden/vijand_Aalscholver_ko.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.8
+   "schaal": 0.64
   },
   "vijand_Baars": {
    "bestand": "vijanden/vijand_Baars.png",

@@ -5,8 +5,8 @@
 //   1e verdieping (rij 41): de werkplaats waar buren zonnepanelen bouwen. Naar links.
 //   2e verdieping (rij 31): de buurtbatterijen. Naar rechts.
 //   3e verdieping (rij 21): het kantoor van de coöperaties. Naar links, het dakluik.
-//   Dak (rij 11): de eindbaas, het Olie-Monster van Fossiel & Co. Drie rijen zonnepanelen en een regenwatertank.
-//   Zie src/objects/baas/OlieMonster.js.
+//   Dak (rij 11): de eindbaas Fossiel, van Fossiel & Co (T-rex van kolenbotten). Drie rijen zonnepanelen en een
+//   regenwatertank. Zie src/objects/baas/Fossiel.js. Direct naar het gevecht: ?level=zuidoost4&baas
 //
 // Tekens: # vloer en muren, P start, N bewoner om mee te praten, C checkpoint, o munt.
 import { ZUIDOOST4_DINGEN } from './zuidoost4_dingen.js';
@@ -16,8 +16,8 @@ export const zuidoost4 = {
   naam: 'Zuidoost 4: De Groene Hub',
   art: 'zuidoost4', // plaatjes in assets/zuidoost4/ (erft van zuidoost3 -> zuidoost2 -> zuidoost1 -> oost1 -> Nieuw-West)
   vaardigheden: { zwaard: true },
-  klaarTekst: 'Het Olie-Monster verslagen! De Groene Hub is weer van de buurt.',
-  baas: 'oliemonster',
+  klaarTekst: 'Fossiel verslagen! De Groene Hub is weer van de buurt.',
+  baas: 'fossiel',
   arena: { van: 2, tot: 25, vloer: 11, luik: [3, 5], hek: 25, camera: 1, start: 7, panelen: [[6, 10, 52], [11.5, 15.5, 52], [17, 21, 52]] },
   randjes: true,
   eigenDingen: { ...ZUIDOOST4_DINGEN, ...ZUIDOOST4_MEUBELS },

@@ -17,15 +17,19 @@ import { Held } from '../objects/Held.js';
 import { Handschoenen } from '../objects/baas/Handschoenen.js';
 import { OlieMonster } from '../objects/baas/OlieMonster.js';
 import { GroteGrijper } from '../objects/baas/GroteGrijper.js';
+import { Fossiel } from '../objects/baas/Fossiel.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
 import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
-import { nieuweScore, telTijd, uitslag, baasVerslagen, wereldRapport, proefRapport } from '../systems/Score.js';
+import { nieuweScore, telTijd, uitslag, baasVerslagen, wereldRapport, proefRapport, wereldVan } from '../systems/Score.js';
+import { stuurScore } from '../systems/Ranglijst.js';
+import { openRanglijst } from './RanglijstScene.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij } from '../systems/Verdrinken.js';
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
+import { gaNaar, laadVooruit, volgendeDelen } from '../systems/Wissel.js';
 
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
@@ -40,6 +44,8 @@ export class LevelScene extends Phaser.Scene {
     this.besturing = new Besturing(this);
     const level = LEVELS[this.levelNaam];
     this.levelData = level;
+    // Het volgende deel alvast binnenhalen terwijl je speelt (systems/Wissel.js).
+    this.time.delayedCall(3000, () => volgendeDelen(level).forEach((n) => laadVooruit(n)));
     // Na de eerste vijand die je met het zwaard verslaat zegt de held iets (Q 1-12): niemand is dood, ze moeten even bijkomen.
     const koZin = level.eersteKoZin;
     if (koZin) {
@@ -109,9 +115,9 @@ export class LevelScene extends Phaser.Scene {
       (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + 10);
     this.vijanden = new Vijandbeheer(this);
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
-    // Eindbaas (Zuidoost deel 4): het Olie-Monster op het groene dak van De Groene Hub.
+    // Eindbaas (Zuidoost deel 4): Fossiel (was het Olie-Monster) op het groene dak van De Groene Hub.
     // Eindbaas (Noord deel 5): De Grote Grijpers boven Het Groene Veld.
-    const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster, grotegrijper: GroteGrijper };
+    const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster, grotegrijper: GroteGrijper, fossiel: Fossiel };
     this.baas = BAZEN[this.levelData.baas] ? new BAZEN[this.levelData.baas](this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));
     // Eigen systemen van een level (bijv. de wolvenjacht of de rijdende metro in de eindwereld).
@@ -132,6 +138,16 @@ export class LevelScene extends Phaser.Scene {
         this.held.setPosition(cp.x, cp.y - 2);
         this.lvl.personen.forEach((q) => { if (q.x < cp.x) q.alGesproken = true; });
       }
+    }
+
+    // Testlink (Q 1-12): &baas zet je meteen bij de baasarena, zonder het level door te lopen.
+    if (zoek.has('baas') && this.levelData.arena && !LevelScene.baasGebruikt && zoek.get('level') === this.levelNaam) {
+      LevelScene.baasGebruikt = true;
+      const a = this.levelData.arena;
+      const x = (a.start + 1) * 16; const y = a.vloer * 16 - 20;
+      this.checkpoint = { x, y };
+      this.held.setPosition(x, y);
+      this.lvl.personen.forEach((q) => { if (q.x < x || q.y > y + 40) q.alGesproken = true; });
     }
 
     // Testlink (Q 1-12): &kracht=schild|bliksem|haak speelt meteen het filmpje van een nieuwe kracht.
@@ -173,7 +189,8 @@ export class LevelScene extends Phaser.Scene {
       if (!this.bevroren) {
         this.bevroren = true;
         this.vijanden.lijst.forEach((v) => {
-          if (!v.active || !v.anims) return;
+          // Wie knock-out ligt, blijft liggen (Q 1-12: in Oost 1 stonden ze na een gesprek weer rechtop).
+          if (!v.active || !v.anims || v.ko) return;
           const stil = v.artSleutel && `${v.artSleutel}_stil`;
           if (stil && this.anims.exists(stil)) v.play(stil, true); else v.anims.pause();
         });
@@ -214,7 +231,7 @@ export class LevelScene extends Phaser.Scene {
         this.doorDeur = true;
         this.physics.pause();
         this.cameras.main.fadeOut(300, 0, 0, 0);
-        this.cameras.main.once('camerafadeoutcomplete', () => this.metUitslag(() => { location.search = this.linkNaar(volgende); }));
+        this.cameras.main.once('camerafadeoutcomplete', () => this.metUitslag(() => { gaNaar(this.game, this.linkNaar(volgende)); }));
         return;
       }
       this.levelKlaar(this.levelData.klaarTekst || 'Nieuw-West gehaald!', true);
@@ -286,7 +303,11 @@ export class LevelScene extends Phaser.Scene {
     // zodat je ziet waar je heen gaat.
     const cam = this.cameras.main;
     const kijkOp = b.vast('omhoog') || held.body.velocity.y < -40 || held.klimt;
-    const doel = kijkOp ? 70 : 24;
+    // Q 1-12: zit er boven je alleen lucht (geen grond, daken, munten of vijanden), dan kijkt de camera
+    // niet zo ver omhoog: daar heb je niets aan. Dan zie je meer van wat onder en naast je is.
+    this.bovenCheck = (this.bovenCheck || 0) - dt;
+    if (this.bovenCheck <= 0) { this.bovenCheck = 0.25; this.allesLeegBoven = this.leegBoven(held); }
+    const doel = this.allesLeegBoven ? (kijkOp ? 34 : 8) : (kijkOp ? 70 : 24);
     cam.followOffset.y += (doel - cam.followOffset.y) * Math.min(1, dt * (kijkOp ? 4 : 2));
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
     this.vijanden.bijwerken(dt);
@@ -408,9 +429,18 @@ export class LevelScene extends Phaser.Scene {
   zetVijandNeer(naam, x, y) { return this.vijanden.zetNeer(naam, x, y); }
 
   pakMunt(munt) {
+    const waarde = munt.waarde || 1;
+    if (waarde > 1) {
+      // Grote munt: hoger muntgeluid, even een glinstering en de waarde in beeld.
+      geluid.effect('munt', { toon: 1.5 });
+      this.time.delayedCall(90, () => geluid.effect('munt', { toon: 1.8 }));
+      const t = this.add.text(munt.x, munt.y - 8, `+${waarde}`, {
+        fontFamily: 'monospace', fontSize: '10px', fontStyle: 'bold', color: '#f2b33d', stroke: '#1a1423', strokeThickness: 3,
+      }).setOrigin(0.5, 1).setDepth(30);
+      this.tweens.add({ targets: t, y: t.y - 18, alpha: 0, duration: 900, onComplete: () => t.destroy() });
+    } else geluid.effect('munt');
     munt.destroy();
-    geluid.effect('munt');
-    this.munten += 1;
+    this.munten += waarde;
     this.hud.werkBij();
   }
 
@@ -624,6 +654,25 @@ export class LevelScene extends Phaser.Scene {
     this.tweens.add({ targets: t, y: t.y - 6, alpha: 0, duration: 500, onComplete: () => t.destroy() });
   }
 
+  // Is er boven de held (tot ruim een scherm hoog, een scherm breed) iets om naar te kijken of naartoe te gaan?
+  leegBoven(held) {
+    const x0 = held.x - 200; const x1 = held.x + 200;
+    const y1 = held.body.top - 20; const y0 = held.body.bottom - 220;
+    if (y1 <= y0) return false;
+    const binnen = (o) => o.active !== false && o.x >= x0 && o.x <= x1 && o.y >= y0 && o.y <= y1;
+    const laag = this.lvl.laag;
+    if (laag && laag.getTilesWithinWorldXY(x0, y0, x1 - x0, y1 - y0, { isNotEmpty: true }).length) return false;
+    const vlakken = this.lvl.dingVlakken ? this.lvl.dingVlakken.getChildren() : [];
+    if (vlakken.some((v) => v.x + v.width / 2 >= x0 && v.x - v.width / 2 <= x1 && v.y >= y0 && v.y <= y1)) return false;
+    if (this.lvl.munten.getChildren().some(binnen)) return false;
+    if (this.vijanden && this.vijanden.lijst.some((v) => !v.ko && binnen(v))) return false;
+    if ((this.lvl.personen || []).some(binnen)) return false;
+    // Een gebouw of toren als decor (bijv. station Muiderpoort) is ook de moeite van het bekijken waard.
+    if ((this.lvl.decorBeelden || []).some((d) => d.visible && d.getBounds().top < y1 - 24
+      && d.getBounds().bottom > y0 && d.getBounds().right > x0 && d.getBounds().left < x1)) return false;
+    return true;
+  }
+
   // De camera blijft binnen de kamer (straat of binnen) waar x in ligt.
   zetKamer(x) {
     const kamer = this.lvl.kamers.find((k) => x >= k.links && x < k.rechts) || this.lvl.kamers[0];
@@ -650,7 +699,7 @@ export class LevelScene extends Phaser.Scene {
         this.doorDeur = true;
         this.physics.pause();
         cam.fadeOut(300, 0, 0, 0);
-        cam.once('camerafadeoutcomplete', () => this.metUitslag(() => { location.search = this.linkNaar(deur.naarLevel); }));
+        cam.once('camerafadeoutcomplete', () => this.metUitslag(() => { gaNaar(this.game, this.linkNaar(deur.naarLevel)); }));
       } else this.levelKlaar(this.levelData.klaarTekst || 'Gehaald!');
       return;
     }
@@ -705,7 +754,20 @@ export class LevelScene extends Phaser.Scene {
     if (!r || !r.delen.length) { verder(); return; }
     this.rapportBezig = true;
     if (this.hud && this.hud.uitleg && this.hud.uitleg.tekst) this.hud.uitleg.tekst.setVisible(false);
-    this.scene.launch('rapport', { rapport: r, verder: () => { this.rapportBezig = false; verder(); } });
+    // Daarna de online ranglijst van deze wereld (Q 1-12). De score gaat er alleen op als je de hele wereld speelde.
+    const ranglijst = () => {
+      const w = wereldVan(this.levelNaam);
+      const zoek = new URLSearchParams(location.search);
+      const proef = ['test', 'rapport', 'alles', 'cp'].some((k) => zoek.has(k));
+      const delen = Object.keys(LEVELS).filter((n) => w && w.delen(n) && !['wonen', 'voedsel'].includes(n)).length;
+      const heel = r.delen.length >= delen;
+      if (w && heel && !proef) stuurScore(w.id, r.totaal).catch(() => {});
+      const melding = !w ? '' : proef ? 'proefrun: deze score telt niet mee' : heel ? '' : 'speel de hele wereld vanaf deel 1 om erop te komen';
+      if (!w) { this.rapportBezig = false; verder(); return; }
+      // Even wachten, zodat je eigen score al binnen is als de lijst laadt.
+      this.time.delayedCall(300, () => openRanglijst(this, { wereld: w.id, melding, verder: () => { this.rapportBezig = false; verder(); } }));
+    };
+    this.scene.launch('rapport', { rapport: r, verder: ranglijst });
     this.scene.bringToTop('rapport');
   }
 

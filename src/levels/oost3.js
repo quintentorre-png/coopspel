@@ -75,10 +75,10 @@ export const oost3 = {
     { naam: 'Baars', x: 209, vloer: 35.5, fase: 0.25 },
     { naam: 'Baars', x: 215, vloer: 35.5, fase: 0.75 },
     // Aalscholvers op meerpalen: zitten hun vleugels te drogen, vliegen op als je dichtbij en in beeld bent
-    { naam: 'Aalscholver', x: 100, vloer: 32.688 },
-    { naam: 'Aalscholver', x: 103, vloer: 32.688 },
-    { naam: 'Aalscholver', x: 248, vloer: 32.688 },
-    { naam: 'Aalscholver', x: 251, vloer: 32.688 },
+    { naam: 'Aalscholver', x: 100, vloer: 32.938 },
+    { naam: 'Aalscholver', x: 103, vloer: 32.938 },
+    { naam: 'Aalscholver', x: 248, vloer: 32.938 },
+    { naam: 'Aalscholver', x: 251, vloer: 32.938 },
     // Slingerende containers aan de ligger van de kranen (niet te verslaan; bovenop kun je staan)
     { naam: 'Kraanlast', x: 116.5, vloer: 13.0, fase: 0 },
     { naam: 'Kraanlast', x: 143.938, vloer: 8.0, fase: 0.5 },

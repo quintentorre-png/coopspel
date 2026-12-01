@@ -50,6 +50,60 @@
    "b": 64,
    "h": 64,
    "schaal": 0.9
+  },
+  "fossiel_stil": {
+   "bestand": "vijanden/fossiel_stil.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1
+  },
+  "fossiel_lopen": {
+   "bestand": "vijanden/fossiel_lopen.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1
+  },
+  "fossiel_brul": {
+   "bestand": "vijanden/fossiel_brul.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1
+  },
+  "fossiel_spuwen": {
+   "bestand": "vijanden/fossiel_spuwen.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1
+  },
+  "fossiel_bijten": {
+   "bestand": "vijanden/fossiel_bijten.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1
+  },
+  "fossiel_stampen": {
+   "bestand": "vijanden/fossiel_stampen.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1
+  },
+  "fossiel_geraakt": {
+   "bestand": "vijanden/fossiel_geraakt.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1
+  },
+  "fossiel_verslagen": {
+   "bestand": "vijanden/fossiel_verslagen.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1
+  },
+  "fossiel_schedel": {
+   "bestand": "vijanden/fossiel_schedel.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1
   }
  },
  "anims": {
@@ -63,6 +117,78 @@
    ],
    "fps": 4,
    "herhaal": true
+  },
+  "fossiel_stil": {
+   "strook": "fossiel_stil",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "fossiel_lopen": {
+   "strook": "fossiel_lopen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "fossiel_brul": {
+   "strook": "fossiel_brul",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "fossiel_spuwen": {
+   "strook": "fossiel_spuwen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "fossiel_bijten": {
+   "strook": "fossiel_bijten",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "fossiel_stampen": {
+   "strook": "fossiel_stampen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "fossiel_geraakt": {
+   "strook": "fossiel_geraakt",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 16,
+   "herhaal": false
+  },
+  "fossiel_verslagen": {
+   "strook": "fossiel_verslagen",
+   "frames": [
+    0,
+    12
+   ],
+   "fps": 9,
+   "herhaal": false
   }
  },
  "lagen": [

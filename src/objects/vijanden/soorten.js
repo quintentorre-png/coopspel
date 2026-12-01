@@ -117,7 +117,7 @@ const LIJST = [
     kreten: { gooien: ['Kuch!', 'Bluh!', 'Hoest!'], ko: ['Blub...'] },
     gedrag: [achtervolgen({ snelheid: 22, bereik: 190 }), gooienBoog({ pauze: 2700, bereik: 160, kracht: 1.1, kleur: 0x16130f, spat: 0x16130f, loslaten: 380 })] },
   // Datacentrale: hoppende koelkast vol servers; laadt op en schiet bliksemtranen in een kring.
-  { naam: 'Datacentrale', level: 'Zuidoost', b: 28, h: 34, kleur: 0x6a6e78, levens: 3, knuffel: 'ko', pogoBaar: true,
+  { naam: 'Datacentrale', level: 'Zuidoost', b: 28, h: 34, kleur: 0x6a6e78, levens: 4, knuffel: 'ko', pogoBaar: true,
     kreten: { ko: ['Storing...', '404...'] }, gedrag: [datacentrale()] },
   // Fossiele lobby: vliegend bureau dat met zijn bladen klappert. Komen in groepen en zitten je achterna.
   { naam: 'Lobby', level: 'Zuidoost', b: 32, h: 18, kleur: 0x5a3a24, levens: 2, knuffel: 'ko', pogoBaar: true, koOnderaan: true,
@@ -126,7 +126,7 @@ const LIJST = [
   { naam: 'Scooter', level: 'Zuidoost', b: 44, h: 44, kleur: 0x6a3a2a, levens: 1, onkwetsbaar: true, pogoBaar: false, knuffel: false,
     art: ['vijand_Scooter1', 'vijand_Scooter2', 'vijand_Scooter3'], gedrag: [scooterStroom()] },
   // Rendementdenker: brein in een pak, laadt op en stuurt een zigzaggende groene grafiekpijl op je af.
-  { naam: 'Rendementdenker', level: 'Zuidoost', b: 18, h: 34, kleur: 0xc43a6a, levens: 2, knuffel: 'ko', pogoBaar: true,
+  { naam: 'Rendementdenker', level: 'Zuidoost', b: 18, h: 34, kleur: 0xc43a6a, levens: 3, knuffel: 'ko', pogoBaar: true,
     kreten: { ko: ['Verlies...!', 'Dat stond niet in de spreadsheet!'] }, gedrag: [rendementdenker()] },
   // Mister Money: minibaas aan het eind van deel 1 (zie systems/MisterMoney.js).
   { naam: 'MisterMoney', level: 'Zuidoost', b: 34, h: 58, kleur: 0x4a8a4a, levens: 10, knuffel: false, pogoBaar: true, zwaar: true,
@@ -194,7 +194,7 @@ const LIJST = [
     gedrag: [snoekSprong({ pauze: 2600, kracht: 360, zwaarte: 650 })] },
   // Aalscholver: zit op een meerpaal zijn vleugels te drogen, vliegt op als je dichtbij en in beeld bent.
   // Dan mikt hij, duikt schuin recht op je af en blijft even met zijn snavel in de grond steken (Q 30-11).
-  { naam: 'Aalscholver', level: 'Oost', b: 28, h: 14, kleur: 0x2e2639, levens: 1, knuffel: 'ko', koOnderaan: true,
+  { naam: 'Aalscholver', level: 'Oost', b: 22, h: 11, kleur: 0x2e2639, levens: 1, knuffel: 'ko', koOnderaan: true,
     zwaartekracht: false, botst: false, vervanger: 'vijand_Meeuw',
     gedrag: [opvliegen({ paal: 'aalscholver_paal', dichtbij: 130, hoogte: 70, aanval: steekDuik })] },
   // Huizenbubbel (Q: veel in dit verticale level): zweeft naar je toe, groeit, knalt vanzelf als je hem niet doorprikt.
@@ -234,7 +234,7 @@ const LIJST = [
       ko: ['...nee? Wacht eens even...', 'Huh? Waar ben ik?', 'Wacht, het kan ook anders?'] } },
   // Horde: onzichtbaar; als je voorbij bent komen er systeemverdedigers van links achter je aan.
   { naam: 'Horde', level: 'Oost', b: 8, h: 8, levens: 1, onkwetsbaar: true, schade: 0, verborgen: true,
-    zwaartekracht: false, botst: false, gedrag: [horde({ aantal: 5, elkeMs: 900 })] },   // Q 1-12: minder vijanden in Oost 4
+    zwaartekracht: false, botst: false, gedrag: [horde({ aantal: 4, elkeMs: 900 })] },   // Q 1-12: minder vijanden in Oost 4 (en later nog 0,7x)
   { naam: 'Huurverhoger', level: 'Oost', b: 18, h: 34, kleur: 0x989898, levens: 2,
     gedrag: [afstandHouden({ dichtbij: 100, ver: 180, snelheid: 25 }),
       gooienBoog({ pauze: 2200, bereik: 220, kracht: 1.1, steedsSneller: true, kleur: 0xffffff })] },
@@ -290,7 +290,7 @@ const LIJST = [
   { naam: 'Gifspuit', level: 'Noord', b: 26, h: 38, kleur: 0xe8e4dc, levens: 2, knuffel: 'ko', schade: 1,
     art: ['vijand_Gifspuit'], gedrag: [gifspuit()] },
   // Mini-supermarkt A/B/C (voedselverspiller): smijt vers eten in een boog; alleen te raken met de deuren open.
-  { naam: 'Supermarkt', level: 'Noord', b: 36, h: 40, kleur: 0x8a4a3a, levens: 2, knuffel: 'ko', schade: 1, zwaar: true,
+  { naam: 'Supermarkt', level: 'Noord', b: 54, h: 60, kleur: 0x8a4a3a, levens: 2, knuffel: 'ko', schade: 1, zwaar: true,
     art: ['vijand_Supermarkt_a', 'vijand_Supermarkt_b', 'vijand_Supermarkt_c'], gedrag: [miniSupermarkt()] },
   // Eindeloze opschalers A/B/C: klein en dronken-onhandig, in groepjes, struikelen. Eén klap.
   { naam: 'Opschaler', level: 'Noord', b: 18, h: 30, kleur: 0x5a5a6a, levens: 1, knuffel: 'ko', schade: 1,

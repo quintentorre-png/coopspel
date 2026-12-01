@@ -178,10 +178,10 @@ export const centraal3 = {
   // Q 1-12: de RuParé-vrouw doet samen met de CWB-man het woord, Aman (initiatiefnemer) samen met de Energiepionier,
   // en er juicht een bonte menigte uit de hele stad mee.
   eindPersonen: [
-    { figuur: 'persoon_missie', samen: 'gonca', gesprek: [
-      { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Daar is onze held! Weet je nog, in RuParé? Toen je nog niet eens wist wat een coöp was.' },
+    { figuur: 'persoon_missie', samen: 'ruparevrouw', gesprek: [
+      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daar is onze held! Weet je nog, in Ru Paré? Toen je nog niet eens wist wat een coöp was.' },
       { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Het is je gelukt. Rijkdom die in de buurt blijft, bij de mensen die er wonen. Dat is waar we voor vochten.' },
-      { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'En het zwaard is nog heel ook. Bijna.' },
+      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'En het zwaard is nog heel ook. Bijna.' },
       { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Dank je wel, {naam}. Namens heel Nieuw-West.' },
     ] },
     { figuur: 'oost5_bewoonster', gesprek: [

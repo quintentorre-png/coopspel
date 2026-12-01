@@ -8,9 +8,11 @@ import { LEVELS } from '../levels/alle.js';
 import { PLEKKEN, gehaald, naarKaart, extraHarten } from '../kaart/plekken.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
+import { maakBekerknop } from './RanglijstScene.js';
 import { geluid } from '../geluid/Geluid.js';
 import { wereldRecord } from '../systems/Score.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
+import { gaNaar } from '../systems/Wissel.js';
 
 const TEKST = { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' };
 const KLEUR = { F: '#3fa39b', E: '#e8a87c', B: '#9a96a3', A: '#d64045', N: '#8bbd5a', K: '#7fb4d9', M: '#8a5ab5', T: '#f2b33d' };
@@ -98,6 +100,7 @@ export class KaartScene extends Phaser.Scene {
 
     this.maakKaartje();
     maakPauzeknop(this, 'kaart');
+    maakBekerknop(this, BREEDTE - 32, 11);   // ranglijst (Q 1-12)
 
     const n = this.knoppen.length;
     luisterNaarToetsen(this, {
@@ -286,7 +289,7 @@ export class KaartScene extends Phaser.Scene {
       const zoek = new URLSearchParams(location.search);
       ['test', 'kaart', 'art', 'menu', 'spel', 'reis'].forEach((s) => zoek.delete(s));
       zoek.set('level', p.level); zoek.set('wereld', p.level);
-      location.search = zoek.toString().replace(/=(&|$)/g, '$1');
+      gaNaar(this.game, '?' + zoek.toString().replace(/=(&|$)/g, '$1'));
       return;
     }
     this.scene.start('level', { level: p.level, vanKaart: p.level });

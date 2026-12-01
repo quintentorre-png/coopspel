@@ -52,8 +52,8 @@
     "portret_prater_3": "portretten/portret_prater_3.png",
     "portret_prater_4": "portretten/portret_prater_4.png",
     "portret_romee": "portretten/portret_romee.png",
-    "ding_bbq": "dingen/bbq.png",
-    "portret_gonca": "portretten/portret_gonca.png"
+    "portret_ruparevrouw": "portretten/portret_ruparevrouw.png",
+    "ding_bbq": "dingen/bbq.png"
   },
   "stroken": {
     "held_stil": {
@@ -747,21 +747,17 @@
       "h": 64,
       "schaal": 0.9
     },
+    "ruparevrouw": {
+      "bestand": "personen/ruparevrouw.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
     "heldz_werpen": {
       "bestand": "held/heldz_werpen.png",
       "b": 96,
       "h": 96,
       "schaal": 0.9
-    },
-    "gonca": {
-      "bestand": "personen/gonca.png",
-      "b": 64,
-      "h": 64
-    },
-    "gonca_zwaaien": {
-      "bestand": "personen/gonca_zwaaien.png",
-      "b": 64,
-      "h": 64
     }
   },
   "anims": {
@@ -1998,6 +1994,15 @@
       "fps": 6,
       "herhaal": true
     },
+    "ruparevrouw_stil": {
+      "strook": "ruparevrouw",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 6,
+      "herhaal": true
+    },
     "heldz_werpen": {
       "strook": "heldz_werpen",
       "frames": [
@@ -2006,24 +2011,6 @@
       ],
       "fps": 24,
       "herhaal": false
-    },
-    "gonca_stil": {
-      "strook": "gonca",
-      "frames": [
-        0,
-        8
-      ],
-      "fps": 6,
-      "herhaal": true
-    },
-    "gonca_zwaai": {
-      "strook": "gonca_zwaaien",
-      "frames": [
-        0,
-        8
-      ],
-      "fps": 9,
-      "herhaal": true
     }
   },
   "lagen": [
@@ -2052,9 +2039,16 @@
     {
       "bestand": "achtergrond/buurtkamer_binnen.png",
       "x": 253,
-      "y": 4,
+      "y": 0.625,
       "linksboven": true,
       "diepte": -6
+    },
+    {
+      "bestand": "achtergrond/gymvloer.png",
+      "x": 253,
+      "y": 12,
+      "linksboven": true,
+      "diepte": 1
     },
     {
       "bestand": "objecten/metro_lelylaan.png",
