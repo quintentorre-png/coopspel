@@ -1,6 +1,7 @@
 // Leest een level uit tekst (zie src/levels/) en zet alles in de scène.
 import { TEGEL } from '../config.js';
 import { Persoon } from '../objects/Persoon.js';
+import { GROTE_MUNTEN } from '../levels/grote_munten.js';
 
 // Letters in de kaart die een vijandsoort neerzetten.
 const VIJAND_LETTERS = {
@@ -89,6 +90,8 @@ export function bouwLevel(scene, level) {
         case 'P': uit.start = { x, y: onder }; break;
         case 'B': uit.blokken.create(x, ty * TEGEL + TEGEL / 2, 'breekbaar'); break;
         case 'o': uit.munten.create(x, ty * TEGEL + TEGEL / 2, 'munt'); break;
+        // O = grote munt (Q 1-12): 10 munten waard, de geheime beloning op lastige plekken of na een groep vijanden.
+        case 'O': maakGroteMunt(scene, uit.munten, x, ty * TEGEL + TEGEL / 2); break;
         case 'C': {
           const paal = scene.textures.exists('checkpoint')
             ? scene.add.sprite(x, onder, 'checkpoint').setOrigin(0.5, 1).setDepth(2)
@@ -156,6 +159,8 @@ export function bouwLevel(scene, level) {
     const { naam, x, vloer, ...rest } = v;
     uit.vijandPlekken.push({ naam, x: x * TEGEL + TEGEL / 2, y: (vloer ?? hoogte - 2) * TEGEL, extra: Object.keys(rest).length ? rest : null });
   });
+  // Grote munten die niet in de kaart staan (x, y in tegels; mag een halve tegel zijn).
+  (level.groteMunten || GROTE_MUNTEN[scene.levelNaam] || []).forEach((g) => maakGroteMunt(scene, uit.munten, g.x * TEGEL + TEGEL / 2, g.y * TEGEL + TEGEL / 2));
   uit.arenaX = (level.arenaX ?? breedte - 40) * TEGEL;
 
   // Geesten: stille plekhouders waar later misschien een vijand komt (Q, 30-11: nog geen vijanden).
@@ -219,6 +224,7 @@ export function bouwLevel(scene, level) {
       ? scene.add.image(d.x * TEGEL, d.y * TEGEL, `art_decor_${i}`).setOrigin(0)
       : scene.add.image(d.x * TEGEL + TEGEL / 2, d.y * TEGEL, `art_decor_${i}`).setOrigin(0.5, 1);
     img.setDepth(d.voor ? 25 : (d.diepte ?? -5));
+    (uit.decorBeelden = uit.decorBeelden || []).push(img);   // de camera kijkt of er boven je iets te zien is
     // Niet over de rand van de kamer heen tekenen (de gevel mag niet binnen te zien zijn).
     const kamer = uit.kamers.find((k) => img.x >= k.links && img.x < k.rechts);
     if (kamer && uit.kamers.length > 1) {
@@ -230,4 +236,24 @@ export function bouwLevel(scene, level) {
   });
 
   return uit;
+}
+
+// Grote munt: draait, glinstert af en toe, en is 10 gewone munten waard (zie LevelScene.pakMunt).
+// Ook te gebruiken vanuit level-code: level.groteMunten = [{ x, y }] in tegels.
+export function maakGroteMunt(scene, groep, x, y) {
+  if (!scene.textures.exists('munt_groot')) return groep.create(x, y, 'munt');
+  if (!scene.anims.exists('munt_groot_draai')) {
+    scene.anims.create({ key: 'munt_groot_draai', frames: scene.anims.generateFrameNumbers('munt_groot', { start: 0, end: 3 }), frameRate: 6, repeat: -1, repeatDelay: 900 });
+  }
+  const m = groep.create(x, y, 'munt_groot');
+  m.waarde = 10;
+  m.setDepth(3);
+  m.play('munt_groot_draai');
+  scene.tweens.add({ targets: m, y: y - 2, yoyo: true, repeat: -1, duration: 700, ease: 'Sine.easeInOut' });
+  const glans = scene.time.addEvent({ delay: 1400, loop: true, callback: () => {
+    if (!m.active) { glans.remove(); return; }
+    const g = scene.add.rectangle(m.x + Phaser.Math.Between(-6, 6), m.y + Phaser.Math.Between(-6, 6), 2, 2, 0xfff4d8).setDepth(4);
+    scene.tweens.add({ targets: g, alpha: 0, scale: 2, duration: 450, onComplete: () => g.destroy() });
+  } });
+  return m;
 }
