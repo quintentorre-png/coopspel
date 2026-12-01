@@ -17,7 +17,7 @@ export const HAAK = {
   MIN_TOUW: 44,     // korter wordt het touw niet
   INHALEN: 70,      // zoveel pixels per seconde trekt de rank je naar het punt (geeft lift)
   DUW: 620,         // zo hard maak je vaart met links/rechts
-  MAX_VAART: 560,   // hoogste slingersnelheid
+  MAX_VAART: 430,   // hoogste slingersnelheid (Q 1-12: was 560, te snel)
   ZET: 150,         // aanhaken zonder vaart: een zetje in de richting waar je kijkt
   LOS_BONUS: 1.12,  // loslaten: een beetje extra vaart
 };

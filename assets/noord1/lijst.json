@@ -10,8 +10,11 @@
   "tegels_markt": "tegels/tegels_markt.png",
   "vijand_Gondel": "vijanden/vijand_Gondel.png",
   "vijand_Pont": "vijanden/vijand_Pont.png",
+  "vijand_Schommel": "vijanden/vijand_Schommel.png",
+  "vijand_Sluisboot": "vijanden/vijand_Sluisboot.png",
   "ding_adam": "dingen/adam.png",
   "ding_boom": "dingen/boom.png",
+  "ding_boom_b": "dingen/boom_b.png",
   "ding_cs_steiger": "dingen/cs_steiger.png",
   "ding_dijkhuis_a": "dingen/dijkhuis_a.png",
   "ding_dijkhuis_a_b": "dingen/dijkhuis_a_b.png",
@@ -23,6 +26,7 @@
   "ding_moestuin_b": "dingen/moestuin_b.png",
   "ding_overhoeks": "dingen/overhoeks.png",
   "ding_overhoeks_voor": "dingen/overhoeks_voor.png",
+  "ding_sluisdeur": "dingen/sluisdeur.png",
   "ding_tolhuis": "dingen/tolhuis.png",
   "ding_tolhuis_voor": "dingen/tolhuis_voor.png",
   "ding_villa_a": "dingen/villa_a.png",
@@ -92,16 +96,6 @@
   },
   "vijand_Fuut": {
    "bestand": "vijanden/vijand_Fuut.png",
-   "b": 48,
-   "h": 48
-  },
-  "vijand_Paling": {
-   "bestand": "vijanden/vijand_Paling.png",
-   "b": 48,
-   "h": 48
-  },
-  "vijand_Deelscooter": {
-   "bestand": "vijanden/vijand_Deelscooter.png",
    "b": 48,
    "h": 48
   }
@@ -196,42 +190,6 @@
    ],
    "fps": 4,
    "herhaal": true
-  },
-  "vijand_Paling_stil": {
-   "strook": "vijand_Paling",
-   "frames": [
-    0,
-    3
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Paling_lopen": {
-   "strook": "vijand_Paling",
-   "frames": [
-    0,
-    3
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Deelscooter_stil": {
-   "strook": "vijand_Deelscooter",
-   "frames": [
-    0,
-    1
-   ],
-   "fps": 6,
-   "herhaal": true
-  },
-  "vijand_Deelscooter_lopen": {
-   "strook": "vijand_Deelscooter",
-   "frames": [
-    0,
-    1
-   ],
-   "fps": 6,
-   "herhaal": true
   }
  },
  "raakvlakken": {
@@ -241,14 +199,14 @@
   "vijand_Fuut": {
    "onder": 7
   },
-  "vijand_Paling": {
-   "onder": 4
-  },
-  "vijand_Deelscooter": {
-   "onder": 3
-  },
   "vijand_Gondel": {
    "onder": 2
+  },
+  "vijand_Schommel": {
+   "onder": 4
+  },
+  "vijand_Sluisboot": {
+   "onder": 6
   }
  },
  "lagen": [

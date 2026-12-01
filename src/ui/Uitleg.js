@@ -10,6 +10,7 @@ const TOETSEN = [
   ['pijl omhoog', 'omhoog kijken (+ X: omhoog slaan)'],
   ['X', 'aanval'],
   ['pijl omlaag', 'bukken'],
+  ['omlaag bij bewoner', 'knuffel'],
   ['omlaag + spatie', 'door een dak naar beneden'],
   ['shift', 'dash (vasthouden = rennen)'],
   ['in de lucht pijl omlaag', 'stuiteren op vijand of blok', 'stuiteren'],
@@ -28,6 +29,7 @@ const KORT = [
   ['spatie', 'springen'],
   ['X', 'aanval'],
   ['shift', 'dash'],
+  ['omlaag bij bewoner', 'knuffel'],
 ];
 
 // Alleen in het eerste deel van elke wereld komt de uitleg vanzelf in beeld (Q 1-12). Elders alleen met H of '?'.
@@ -38,6 +40,7 @@ const AANRAAK = [
   ['A', 'springen (langer = hoger)'],
   ['X', 'aanval'],
   ['v', 'bukken'],
+  ['v bij bewoner', 'knuffel'],
   ['v + A', 'door een dak naar beneden'],
   ['D', 'dash'],
   ['in de lucht v', 'stuiteren op vijand of blok', 'stuiteren'],

@@ -143,7 +143,7 @@ export const deelscooter = ({ snelheid = 62, bereik = 110 } = {}) => () => ({
 
 // Glazenwassersbak (deel 1, A'DAM Toren): gaat langzaam op en neer langs de gevel (soort.lift = zoveel pixels).
 // Je staat erin en gaat mee. Bovenin en onderin wacht hij even. Niet te raken.
-export const gondelLift = ({ snelheid = 46, wachtMs = 1400 } = {}) => () => ({
+export const gondelLift = ({ snelheid = 46, wachtMs = 1400, kabels = true } = {}) => () => ({
   start(v) {
     v.onder = v.thuis.y; v.boven = v.thuis.y - (v.soort.lift || 160);
     v.richting = -1; v.wacht = wachtMs; v.setDepth(6);
@@ -152,7 +152,7 @@ export const gondelLift = ({ snelheid = 46, wachtMs = 1400 } = {}) => () => ({
   bijwerken(v, dt) {
     v.body.setAllowGravity(false);
     const g = v.kabels; g.clear().lineStyle(1, 0x4a4458, 1);
-    [-20, 20].forEach((dx) => g.lineBetween(v.x + dx, v.boven - 40, v.x + dx, v.y - 14));
+    if (kabels) [-20, 20].forEach((dx) => g.lineBetween(v.x + dx, v.boven - 40, v.x + dx, v.y - 14));
     if (v.wacht > 0) { v.wacht -= dt * 1000; v.setVelocity(0, 0); return; }
     const doel = v.richting < 0 ? v.boven : v.onder;
     v.setVelocity(0, v.richting * snelheid);

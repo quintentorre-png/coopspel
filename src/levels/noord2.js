@@ -2,8 +2,10 @@
 // Gemaakt met project-map art/noord/stijlgids/level2.py (pas dat script aan en draai het opnieuw).
 //   0-24     Metrostation Noorderpark: de trap op, het perron met de metro, het ovale dak als een vliegende schotel.
 //   25-32    Het Noorderparkkanaal: over de futen.
-//   33-72    Het Noorderpark: bomen, het Noorderparkbad (over de daken).
-//   73-147   De Van der Pekbuurt: rode baksteen, steile oranje daken. De winkels van de Van der Pekstraat: via luifels het dak op.
+//   33-65    Het Noorderpark: iepen, het Noorderparkbad (over de daken).
+//   66-74    Het buitenbad: de duiktoren op, van de hoge plank eroverheen.
+//   75-147   De Van der Pekbuurt: rode baksteen, steile oranje daken. De winkels van de Van der Pekstraat: via luifels het dak op.
+//            121-129: de renovatie. De straat ligt open en staat vol water: over de planken van de bouwsteiger.
 //   148-181  Het Mosveld: de markt, kramen met groente, fruit en kruiden. Een muur van groentekratten: over de kraam erover.
 //   182-235  Het Mosplein: de bakstenen toren, balkons en luifels. Rechts eruit.
 //
@@ -28,9 +30,9 @@ export const noord2 = {
   ],
   dingen: [
     { soort: 'metro', x: 13 },
-    { soort: 'boom', x: 36 },
+    { soort: 'boom', x: 37 },
     { soort: 'bad', x: 52 },
-    { soort: 'boom', x: 67 },
+    { soort: 'duiktoren', x: 65 },
     { soort: 'pek_a', x: 79 },
     { soort: 'pek_b', x: 87 },
     { soort: 'winkels', x: 102 },
@@ -38,6 +40,7 @@ export const noord2 = {
     { soort: 'pek_d_b', x: 126 },
     { soort: 'pek_b_b', x: 134 },
     { soort: 'pek_a_b', x: 142 },
+    { soort: 'bouwsteiger', x: 122 },
     { soort: 'zuil', poster: 'voedselbank', x: 148 },
     { soort: 'kraam_a', x: 156 },
     { soort: 'kraam_b', x: 164 },
@@ -54,7 +57,7 @@ export const noord2 = {
     { naam: 'Fuut', x: 28, vloer: 34, plekken: [-1, 2], fase: 0 },
     { naam: 'Fuut', x: 29, vloer: 34, plekken: [2, -1], fase: 1.1 },
     // Noorderlingen (vriendelijk, een knuffel mag)
-    { naam: 'Noorderling', x: 4, vloer: 34 }, { naam: 'Noorderling', x: 40, vloer: 34 }, { naam: 'Noorderling', x: 70, vloer: 34 },
+    { naam: 'Noorderling', x: 4, vloer: 34 }, { naam: 'Noorderling', x: 40, vloer: 34 }, { naam: 'Noorderling', x: 77, vloer: 34 },
     { naam: 'Noorderling', x: 84, vloer: 34 }, { naam: 'Noorderling', x: 115, vloer: 34 }, { naam: 'Noorderling', x: 153, vloer: 34 },
     { naam: 'Noorderling', x: 172, vloer: 34 }, { naam: 'Noorderling', x: 176, vloer: 34 }, { naam: 'Noorderling', x: 218, vloer: 34 },
   ],
@@ -90,17 +93,17 @@ export const noord2 = {
     "                                                                                             o  o  o  o  o  o  o                                                                                                                            ",
     "                                                                                                                                             o    o                                                                                         ",
     "      o   o   o   o                                                                                                                                                                                                                         ",
-    "                                                                                                                                                                       o   o                                                                ",
+    "                                                                    o o o                                                                                              o   o                                                                ",
     "                                                                              o       o                               o       o    o                       o   o   o    ##     o                                                            ",
     "                                              o  o  o  o  o                                                                                                             ##                                                                  ",
-    "         o o o o o                                                                                                                                                      ##                                                                  ",
+    "         o o o o o                                                                                                  o  o   o  o  o                                      ##                                                                  ",
     "                                                                                                                                                                        ##                                                                  ",
     "                                                                                                                                                                        ##                                                                  ",
     "                           o o o                                                                                                                                        ##                                                                  ",
     "                                                                                                                                                                        ##                                                                  ",
     "  P    N                           C N                                     C            N                                                             C         N       ##            C   N                                                 ",
-    "#########################        ###########################################################################################################################################################################################################",
-    "#########################        ###########################################################################################################################################################################################################"
+    "#########################        #################################         ##############################################         ##########################################################################################################",
+    "#########################        #################################         ##############################################         ##########################################################################################################"
   ],
   bordjes: [
     { x: 1, y: 29, tekst: 'metro Noorderpark' },
@@ -118,7 +121,7 @@ export const noord2 = {
     ],
     [ // 2 zwemjuf bij het Noorderparkbad
       { spreker: 'Zwemjuf', portret: 'portret_nd_bad', tekst: 'Het Noorderparkbad is van iedereen hier. Kinderen uit de hele buurt leren hier zwemmen.' },
-      { spreker: 'Zwemjuf', portret: 'portret_nd_bad', tekst: 'Klim maar over het dak, dan zie je de Van der Pekbuurt al liggen.' },
+      { spreker: 'Zwemjuf', portret: 'portret_nd_bad', tekst: 'Het buitenbad is open! Klim de duiktoren op en spring van de hoge plank, dan kom je er zo overheen.' },
     ],
     [ // 3 winkelier in de Van der Pekstraat
       { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Welkom in de Van der Pekstraat! Bakker, groenteboer, fietsenmaker: allemaal uit de buurt.' },
