@@ -58,6 +58,9 @@ const AANRAAK = [
   ['?', 'uitleg aan of uit'],
 ];
 
+// Wat slaan is, per figuur (Q 1-12, systems/Figuren.js).
+const AANVAL = { sterk: 'slaan met het zwaard', snel: 'stoten', ver: 'schijf gooien' };
+
 export class Uitleg {
   constructor(scene, knoppen) {
     this.scene = scene;
@@ -102,7 +105,7 @@ export class Uitleg {
         if (r[2] === 'bliksem' || r[2] === 'haak') return kan[r[2]] === true;   // krachten: alleen als je ze hebt
         return kan[r[2]] !== false && (r[2] !== 'stuiteren' || zwaard);
       })
-      .map(([k, w]) => [k, w === 'aanval' ? (zwaard ? 'slaan met het zwaard' : 'knuffelen') : w]);
+      .map(([k, w]) => [k, w === 'aanval' ? (zwaard ? AANVAL[(held && held.fig && held.fig.id) || 'sterk'] : 'knuffelen') : w]);
     const breed = Math.max(...rijen.map((r) => r[0].length));
     this.tekst.setText(['BESTURING', ...rijen.map(([k, w]) => `${k.padEnd(breed)}  ${w}`)].join('\n'));
   }

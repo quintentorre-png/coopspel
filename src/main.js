@@ -4,6 +4,7 @@ import { BootScene } from './scenes/BootScene.js';
 import { LevelScene } from './scenes/LevelScene.js';
 import { HudScene } from './scenes/HudScene.js';
 import { TitelScene } from './scenes/TitelScene.js';
+import { KiesScene } from './scenes/KiesScene.js';
 import { KaartScene } from './scenes/KaartScene.js';
 import { ReisScene } from './scenes/ReisScene.js';
 import { OptiesScene } from './scenes/OptiesScene.js';
@@ -45,7 +46,7 @@ const spel = alleenGeluid ? null : new Phaser.Game({
     // hapert het op schermen van 90 of 120 Hz (veel telefoons en laptops).
     arcade: { gravity: { y: WERELD.ZWAARTEKRACHT }, debug: false, fixedStep: false },
   },
-  scene: [BootScene, LevelScene, HudScene, TitelScene, KaartScene, ReisScene, VerliesScene, OptiesScene, AftitelingScene, RapportScene, RanglijstScene],
+  scene: [BootScene, LevelScene, HudScene, TitelScene, KiesScene, KaartScene, ReisScene, VerliesScene, OptiesScene, AftitelingScene, RapportScene, RanglijstScene],
 });
 
 // Scherpe tekst: tekenen op een groter vlak (Q 1-12, zie systems/Scherp.js).

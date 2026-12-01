@@ -16,6 +16,8 @@
 // w Winkelwagen (van de bewoner ernaast; op hol als een zakenpersoon die bewoner opzij duwt), f Fatbike (verkeer).
 
 // Romée Smithuis (Meentcoop), getekend naar een foto (Q, 30-11).
+import { maakDrietal } from '../systems/Drietal.js';
+
 const FIGUUR_ROMEE = 'romee';
 const PORTRET_ROMEE = 'portret_romee';
 
@@ -24,6 +26,10 @@ export const nieuwwest = {
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
   vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
+  // Met z'n vijven in Ru Paré (Q 1-12): de twee andere speelbare figuren komen na jou binnen en krijgen tegelijk
+  // hun spullen. Daarna kun je wisselen met het knopje linksboven (systems/Drietal.js, systems/Figuren.js).
+  systemen: [maakDrietal],
+  drietal: { kamer: 'buurtkamer' },
   // Naast de coöperatieman (M) staat de Ru Paré-vrouw; zij praat mee (zelfde gesprek). dx in tegels.
   missieNaast: { figuur: 'ruparevrouw', dx: -2.5 },
   // Na de eerste zakenman die je met het zwaard neerhaalt (Q 1-12).
@@ -47,9 +53,9 @@ export const nieuwwest = {
   uitgangRechts: true, // rechts het scherm uit = level gehaald
   naMissie: [
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Ga maar door de achterdeur naar buiten.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Oefen daar even met je zwaard, en dan op naar Oost. Succes!' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Oefen daar even met jullie spullen, en dan op naar Oost. Succes!' },
   ],
-  zwaardKlaarTekst: 'Je hebt het coöperatiezwaard! Ga door de achterdeur naar buiten.',
+  zwaardKlaarTekst: 'Jullie zijn met z\'n drieën! Wisselen: knopje linksboven. Ga door de achterdeur naar buiten.',
   tegelsoorten: [
     { soort: 'vloer', vanX: 253, totX: 275, vanY: 12, totY: 12 },
     { soort: 'school', vanX: 251, totX: 285 },
@@ -222,8 +228,8 @@ export const nieuwwest = {
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Samen goedkoper eten inkopen. Zelf stroom opwekken. Samen een huis bouwen.' },
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'En wat het oplevert, blijft gewoon in de wijk. Zoals hier.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'In Oost kopen beleggers de huizen op en moeten buren weg. Daar moet jij heen.' },
-    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daarom geven we je dit. Van ons samen.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Het coöperatiezwaard. Het is van iedereen die meedoet.' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daarom geven we jullie alle drie iets. Van ons samen.' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Een zwaard, bokshandschoenen en twee zonneschijven. Ze zijn van iedereen die meedoet.' },
     { spreker: 'Jij', tekst: 'Komt goed. Samen.' },
   ],
 };

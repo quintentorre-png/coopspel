@@ -8,6 +8,7 @@ import { kiesLevel } from '../levels/alle.js';
 import { laadKaartArt, maakKaartTexturen } from '../kaart/laadKaartArt.js';
 import { laadBaasNamen } from '../ui/BaasNaam.js';
 import { naLaden } from '../systems/Wissel.js';
+import { laadFiguren, zetFiguurAnims, huidigeFiguur } from '../systems/Figuren.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('boot'); }
@@ -17,6 +18,7 @@ export class BootScene extends Phaser.Scene {
     laadArt(this, this.keuze.art);
     laadKaartArt(this);
     laadBaasNamen(this);
+    if (this.keuze.art) laadFiguren(this);   // De Snelle en De Verre (Q 1-12)
     // Grote munt (10 munten waard), voor alle werelden: tools/algemeen/maak_grote_munt.py
     this.load.spritesheet('munt_groot', 'assets/algemeen/munt_groot.png', { frameWidth: 16, frameHeight: 16 });
     geluid.laadAlles();   // effecten alvast klaarzetten, zodat het eerste geluid niet stil blijft
@@ -184,6 +186,7 @@ export class BootScene extends Phaser.Scene {
     g.destroy();
     this.maakTegelset();
     maakAnimaties(this);
+    zetFiguurAnims(this, huidigeFiguur(this));   // de held_-animaties met de beelden van de gekozen figuur
     maakKaartTexturen(this);
     // Gewone speellink: meteen Nieuw-West, zoals altijd. Met ?test de speeltuin, met ?level=naam dat level.
     // Titelscherm en kaart staan (nog) los om te testen: ?menu = titelscherm, ?kaart = meteen de kaart.
@@ -193,6 +196,7 @@ export class BootScene extends Phaser.Scene {
     else if (zoek.get('wereld')) this.scene.start('level', { level: this.keuze.naam, vanKaart: zoek.get('wereld') });
     else if (zoek.has('menu') || zoek.has('spel') || zoek.has('ranglijst')) this.scene.start('titel');
     else if (zoek.has('kaart')) this.scene.start('kaart');
+    else if (zoek.has('kies')) this.scene.start('kies', { los: true });   // het keuzescherm los testen
     else this.scene.start('level', { level: this.keuze.naam });
   }
 

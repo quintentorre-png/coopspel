@@ -7,6 +7,7 @@ import { liefdeZwaai } from '../systems/Liefde.js';
 import { geluid } from '../geluid/Geluid.js';
 import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 import * as Beweging from './HeldBeweging.js';
+import { FIGUREN, huidigeFiguur, zetFiguurAnims } from '../systems/Figuren.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
@@ -24,11 +25,13 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     scene.physics.add.existing(this);
 
     this.setOrigin(0.5, 1);
+    // Welke figuur speel je (De Sterke, De Snelle of De Verre)? Zie systems/Figuren.js.
+    this.fig = FIGUREN[huidigeFiguur(scene)];
     this.pasRaakvlakAan();
     this.setDepth(10);
 
     this.kijkt = 1;          // 1 = rechts, -1 = links
-    this.levens = HELD.LEVENS;
+    this.levens = this.fig.levens;
     this.coyote = 0;
     this.buffer = 0;
     this.slagTijd = 0;
@@ -65,6 +68,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     // Stuitervlak onder de voeten: 2x zo breed als de held en flink diep (Q: makkelijker raken).
     this.pogoVlak = new Phaser.Geom.Rectangle(0, 0, HELD.RAAK_B * 3, 24);   // breder (Q 30-11)
   }
+
+  // Eén dash per sprong; De Snelle heeft er twee (Q 1-12).
+  get dashKlaar() { return this._dashKlaar; }
+  set dashKlaar(v) { this._dashKlaar = v; if (v) this.dashOver = (this.fig && this.fig.luchtDash) || 1; }
 
   get opGrond() { return this.body.blocked.down || this.body.touching.down; }
   get slaat() { return this.slagTijd > 0; }
@@ -260,8 +267,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     // Recht omlaag = grondstoot: snel naar beneden, en bij de landing een schokgolf die vijanden raakt.
     if (HELD.KAN_DASH && b.net('dash') && this.dashKlaar && this.dashTijd <= 0 && !(this.vaardig.schildstoot && this.schildWacht > 0)) {
       this.dashTijd = HELD.DASH_MS;
-      this.dashKlaar = false;
-      if (this.vaardig.schildstoot) this.schildWacht = HELD.SCHILD_WACHT_MS;
+      this.dashOver -= 1;
+      if (grond || this.dashOver <= 0) this._dashKlaar = false;
+      if (this.vaardig.schildstoot) this.schildWacht = HELD.SCHILD_WACHT_MS * this.fig.schildWacht;
       geluid.effect('dash');
       if (richting !== 0) this.kijkt = richting;
       const dy = b.vast('omhoog') ? -1 : b.vast('omlaag') ? 1 : 0;
@@ -325,7 +333,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       if (richting !== 0) {
         if (!this.slaat) this.kijkt = richting;
         const snel = this.bukt ? HELD.BUK_LOOP_FACTOR : this.rent ? HELD.RENNEN_FACTOR : 1;
-        let doel = richting * HELD.LOOP * snel * this.snelheidsFactor;
+        let doel = richting * HELD.LOOP * this.fig.loop * snel * this.snelheidsFactor;
         // Vaart uit een dash of rennen blijft in de lucht bewaard (zolang je dezelfde kant op stuurt).
         if (!grond && this.luchtVaart > Math.abs(doel) && Math.sign(vx) === richting) doel = richting * this.luchtVaart;
         const stap = HELD.VERSNELLING * stuur * dt * (Math.sign(doel) !== Math.sign(vx) ? 2 : 1);
@@ -468,7 +476,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
       && /^heldz_(slaan|bukslaan|omhoogslaan|dashslag|slag\d)$/.test(this.anims.currentAnim.key) && this.slagPauze > 0)) {
-      if (this.anims.currentAnim.key === 'heldz_dashslag') return 'dashslag'; // de stoot laten uitspelen
+      if (this.anims.currentAnim && this.anims.currentAnim.key === 'heldz_dashslag') return 'dashslag'; // de stoot laten uitspelen
       if (this.bukSlag && this.bukt) return 'bukslaan';
       if (this.omhoogSlag) return 'omhoogslaan';
       return this.comboStap ? `slag${this.comboStap}` : 'slaan';
@@ -699,6 +707,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   probeerSlag() {
     if (this.slagPauze > 0 || this.pogo) return false;
+    // De Verre: beide zonneschijven onderweg? Dan eerst wachten tot er een terug is (behalve de dash-aanval).
+    if (this.fig.werpt && (this.schijvenUit || 0) >= 2 && !this.magDashSlag()) return false;
     this.slagTijd = HELD.SLAG_MS;
     this.slagPauze = HELD.SLAG_PAUZE_MS;
     geluid.effect('zwaard');
@@ -729,9 +739,13 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.slagPauze = HELD.SLAG3_PAUZE_MS;
         this.slagKracht = HELD.SLAG3_KRACHT;
         this.comboTijd = 0;
-        this.slag3Sprong = 320; // een sprongetje vooruit (tijdens de beelden 2 en 3)
+        this.slag3Sprong = this.fig.werpt ? 0 : 320; // een sprongetje vooruit (tijdens de beelden 2 en 3)
       }
     }
+    this.slagKracht *= this.fig.kracht;   // De Snelle: dubbele schade
+    // De Verre gooit een zonneschijf (systems/Boemerang.js); de dash-aanval blijft een gewone duw.
+    this.gooitNu = !!this.fig.werpt && this.dashSlagTijd <= 0;
+    if (this.gooitNu) { this.scene.events.emit('gooi-schijf', this); return true; }
     if (this.scene.anims.exists('slag')) this.slagBeeld.play('slag');
     liefdeZwaai(this, this.slagKracht >= 2 || this.comboStap === 3);   // het zwaard straalt liefde uit (Q 1-12)
     return true;
@@ -788,6 +802,17 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.bukt) { this.bukt = false; this.pasRaakvlakAan(); }
   }
 
+  // Wisselen van figuur (knopje linksboven, systems/Wisselknop.js): andere beelden, snelheid en kracht.
+  zetFiguur(id) {
+    this.fig = FIGUREN[id];
+    zetFiguurAnims(this.scene, id);
+    const k = this.anims.currentAnim && this.anims.currentAnim.key;
+    this.anims.stop();
+    if (k && this.scene.anims.exists(k)) this.play(k);
+    this.naloop();
+    this.pasRaakvlakAan();
+  }
+
   werkVlakkenBij() {
     const body = this.body;
     if (this.slaat && this.omhoogSlag) {
@@ -799,7 +824,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         .setVisible(!(this.zwaard && this.scene.anims.exists('heldz_omhoogslaan')));
     } else if (this.slaat) {
       const groot = this.dashSlagTijd > 0 || this.comboStap === 3;
-      this.slagVlak.width = groot ? 56 : 42; // de dash-aanval en de derde slag reiken verder
+      this.slagVlak.width = (groot ? 56 : 42) * (this.dashSlagTijd > 0 ? 1 : this.fig.bereik); // de dash-aanval en de derde slag reiken verder; De Snelle half zo ver
       this.slagVlak.height = this.comboStap === 3 ? 34 : 24;
       const x = this.kijkt > 0 ? body.right : body.left - this.slagVlak.width;
       this.slagVlak.setPosition(x, this.bukSlag ? body.bottom - 30 : body.top + HELD.RAAK_H * 0.15);

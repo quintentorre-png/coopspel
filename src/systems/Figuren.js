@@ -1,0 +1,125 @@
+// Drie speelbare figuren (Q 1-12): De Sterke (de held met het zwaard), De Snelle (kickbokser met
+// regenboog-bokshandschoenen) en De Verre (energie-installateur met twee zonneschijf-boemerangs).
+// Alle drie krijgen hun spullen in Ru Paré. Daarna wissel je met het knopje linksboven (laptop: C).
+//
+// Hoe het werkt: de beelden van elke figuur hebben dezelfde namen als die van de held (held_lopen, heldz_slag1, ...).
+// Kies je een andere figuur, dan worden die animaties opnieuw gemaakt met de beelden van die figuur. De rest van
+// het spel (knock-out, verdrinken, rankenhaak, ...) merkt daar niets van.
+// Beelden: assets/figuren/<figuur>/ (gemaakt met tools/figuren/bouw.py), lijst in figurenData.js.
+// Testen: ?figuur=snel of ?figuur=ver in de link; ?kies = meteen het keuzescherm.
+import DATA from './figurenData.js';
+
+export const FIGUREN = {
+  sterk: {
+    id: 'sterk', naam: 'De Sterke', wapen: 'coöperatiezwaard', levens: 6, loop: 0.94, kracht: 1, bereik: 1,
+    luchtDash: 1, schildWacht: 1, moeilijk: 1, kleur: '#f2b33d',
+    balk: { schade: 3, levens: 5, beweging: 2 },
+    uitleg: 'Groot zwaard en veel hartjes.',
+    bliksem: { laad: 1, bereik: 1, kracht: 1, door: 3 },
+  },
+  snel: {
+    id: 'snel', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, kracht: 2, bereik: 0.5,
+    luchtDash: 2, schildWacht: 0.67, moeilijk: 3, kleur: '#c77dff',
+    balk: { schade: 5, levens: 2, beweging: 5 },
+    uitleg: 'Supersnel en dubbele schade, maar kort bereik.',
+    // Bliksemvuist: twee keer zo snel opgeladen, kort maar heel hard.
+    bliksem: { laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true },
+  },
+  ver: {
+    id: 'ver', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 5, loop: 1, kracht: 1, bereik: 1,
+    luchtDash: 1, schildWacht: 1, moeilijk: 2, kleur: '#7ed957', werpt: true,
+    balk: { schade: 3, levens: 4, beweging: 3 },
+    uitleg: 'Gooit schijven die terugkomen. Raakt van ver.',
+    // Bliksempijl: twee keer zo ver, harder, en door alle vijanden heen.
+    bliksem: { laad: 1, bereik: 2, kracht: 1.5, door: 99, pijl: true },
+  },
+};
+export const VOLGORDE = ['sterk', 'snel', 'ver'];
+const SLEUTEL = 'coopspel_figuur';
+
+export function huidigeFiguur(scene) {
+  const uitLink = new URLSearchParams(location.search).get('figuur');
+  if (uitLink && FIGUREN[uitLink]) return uitLink;
+  const r = scene && scene.registry.get('figuur');
+  if (r && FIGUREN[r]) return r;
+  try { const s = localStorage.getItem(SLEUTEL); if (FIGUREN[s]) return s; } catch (e) { /* geen opslag */ }
+  return 'sterk';
+}
+
+export function bewaarFiguur(scene, id) {
+  scene.registry.set('figuur', id);
+  try { localStorage.setItem(SLEUTEL, id); } catch (e) { /* alleen deze sessie */ }
+}
+
+export const volgendeFiguur = (id) => VOLGORDE[(VOLGORDE.indexOf(id) + 1) % VOLGORDE.length];
+
+// In preload van de BootScene: de bladen van alle figuren (staan ze er al, dan slaat de loader ze over).
+export function laadFiguren(scene) {
+  Object.entries(DATA).forEach(([id, f]) => {
+    Object.entries(f.stroken).forEach(([k, s]) => {
+      scene.load.spritesheet(k, `assets/figuren/${s.bestand}`, { frameWidth: s.b, frameHeight: s.h });
+    });
+    scene.load.image(`kop_${id}`, `assets/figuren/${id}/kop.png`);
+    scene.load.image(`item_${id}`, `assets/figuren/${id}/item.png`);
+  });
+  scene.load.image('kop_sterk', 'assets/figuren/kop_sterk.png');
+}
+
+// De schaal van de bladen (0,9, net als de held) in de artlijst zetten, zodat de held ze goed tekent.
+function meldSchaal(scene) {
+  const art = scene.registry.get('art');
+  if (!art) return null;
+  art.stroken = art.stroken || {};
+  Object.values(DATA).forEach((f) => Object.entries(f.stroken).forEach(([k, s]) => { if (!art.stroken[k]) art.stroken[k] = { ...s }; }));
+  return art;
+}
+
+// Definitie van een held-animatie voor een figuur (of die van de held zelf).
+function definitie(art, id, sleutel) {
+  if (id !== 'sterk' && DATA[id] && DATA[id].anims[sleutel]) return DATA[id].anims[sleutel];
+  return art.anims && art.anims[sleutel];
+}
+
+function maak(scene, sleutel, def, frames) {
+  if (scene.anims.exists(sleutel)) scene.anims.remove(sleutel);
+  if (!def || !scene.textures.exists(def.strook)) return false;
+  const [van, tot] = def.frames;
+  scene.anims.create({
+    key: sleutel,
+    frames: scene.anims.generateFrameNumbers(def.strook, frames ? { frames } : { start: van, end: tot ?? van }),
+    frameRate: def.fps || 8,
+    repeat: def.herhaal === false ? 0 : -1,
+  });
+  return true;
+}
+
+// Alle held_/heldz_-animaties opnieuw maken voor deze figuur. Geeft true als het gelukt is.
+export function zetFiguurAnims(scene, id) {
+  const art = meldSchaal(scene);
+  if (!art || !art.anims) return false;
+  const sleutels = new Set(Object.keys(art.anims).filter((k) => /^heldz?_/.test(k)));
+  Object.values(DATA).forEach((f) => Object.keys(f.anims).forEach((k) => sleutels.add(k)));
+  sleutels.forEach((k) => maak(scene, k, definitie(art, id, k)));
+  // Bliksem: mikken en de worp (zie Bliksemschot.js). De held gebruikt beeld 8 tot 10 van heldz_werpen.
+  const werp = definitie(art, id, 'heldz_werpen');
+  const speer = id !== 'sterk' && DATA[id] ? DATA[id].speer : { mikken: [8], worp: [8, 9, 10] };
+  if (werp) {
+    maak(scene, 'heldz_mikken', { ...werp, fps: 1, herhaal: true }, speer.mikken);
+    maak(scene, 'heldz_speerworp', { ...werp, fps: 18, herhaal: false }, speer.worp);
+  }
+  scene.registry.set('figuurAnims', id);
+  return true;
+}
+
+// Losse animaties per figuur voor het keuzescherm en Ru Paré (kies_snel_lopen, kies_ver_zomhoog, ...).
+export function kiesAnim(scene, id, staat, metWapen = false) {
+  const sleutel = `kies_${id}_${metWapen ? 'z' : ''}${staat}`;
+  if (scene.anims.exists(sleutel)) return sleutel;
+  const art = meldSchaal(scene);
+  if (!art) return null;
+  const def = definitie(art, id, `${metWapen ? 'heldz' : 'held'}_${staat}`) || definitie(art, id, `held_${staat}`);
+  return maak(scene, sleutel, def) ? sleutel : null;
+}
+
+// Waar de opgestoken hand zit in het laatste beeld van heldz_omhoog (96x64), per figuur.
+export const VUIST = { sterk: { x: 56, y: 9 }, snel: { x: 61, y: 4 }, ver: { x: 73, y: 6 } };
