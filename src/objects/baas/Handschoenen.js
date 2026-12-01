@@ -15,6 +15,7 @@
 // - Verslagen: de handschoenen blijken leeg. De bewoonster bedankt je.
 import { Projectiel } from '../vijanden/Projectiel.js';
 import { geefSchildstoot } from '../../systems/Schildstoot.js';
+import { toonBaasNaam } from '../../ui/BaasNaam.js';
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const Rect = Phaser.Geom.Rectangle;
@@ -232,9 +233,8 @@ export class Handschoenen {
 
   maakBalk() {
     const s = this.s;
-    this.balkNaam = s.add.text(200, 200, 'DE OUDE ECONOMIE', {
-      fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 2,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(45);
+    if (this.balkNaam) this.balkNaam.destroy();
+    this.balkNaam = toonBaasNaam(s, 'oude_economie', 'DE OUDE ECONOMIE', 210, 1);
     this.balk = s.add.graphics().setScrollFactor(0).setDepth(45);
     this.tekenBalk();
   }
