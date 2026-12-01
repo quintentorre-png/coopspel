@@ -50,6 +50,12 @@
    "h": 64,
    "schaal": 0.85
   },
+  "vijand_Schimmelwoning_geraakt": {
+   "bestand": "vijanden/vijand_Schimmelwoning_geraakt.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.85
+  },
   "vijand_Schimmelwoning_ko": {
    "bestand": "vijanden/vijand_Schimmelwoning_ko.png",
    "b": 64,
@@ -168,6 +174,15 @@
    ],
    "fps": 8,
    "herhaal": true
+  },
+  "vijand_Schimmelwoning_geraakt": {
+   "strook": "vijand_Schimmelwoning_geraakt",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 30,
+   "herhaal": false
   },
   "vijand_Schimmelwoning_ko": {
    "strook": "vijand_Schimmelwoning_ko",
