@@ -29,6 +29,8 @@ export class Dialoog {
     this.regelH = maat.height - een.height;
     maat.destroy(); een.destroy();
     this.perRegel = Math.floor((BREEDTE - tekstX - RAND - 8) / this.letterB);
+    // Past de zin niet in het vak, dan in stukjes (bladzijden): eerst de eerste regels, met de knop de rest.
+    this.perBlad = Math.max(1, Math.floor((PANEEL_H - 20 - 4) / this.regelH));
     this.tekstX = tekstX; this.tekstY = y + 20;
     this.kleurStukjes = [];
     this.pijltje = scene.add.text(BREEDTE - RAND - 12, y + PANEEL_H - 13, 'v', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' });
@@ -64,6 +66,7 @@ export class Dialoog {
     this.volledig = tekst;
     this.stukken = stukken;
     this.breekAf();
+    this.blad = 0;
     this.getoond = 0;
     this.vorigeGetoond = -1;
     this.tekst.setText('');
@@ -71,9 +74,23 @@ export class Dialoog {
   }
 
   // Knop ingedrukt: eerst de hele zin tonen, daarna naar de volgende.
+  // Bladzijde: [eerste letter, na de laatste letter] van de regels die nu in het vak passen.
+  bladGrenzen() {
+    const r = this.regelsTekst; const van = this.blad * this.perBlad;
+    const tot = Math.min(r.length, van + this.perBlad) - 1;
+    return [r[van] ? r[van][0] : 0, r[tot] ? (tot === r.length - 1 ? this.volledig.length : r[tot][1]) : this.volledig.length];
+  }
+
   verder() {
-    if (this.getoond < this.volledig.length) {
-      this.getoond = this.volledig.length;
+    const [, eind] = this.bladGrenzen();
+    if (this.getoond < eind) {
+      this.getoond = eind;
+      return;
+    }
+    if ((this.blad + 1) * this.perBlad < this.regelsTekst.length) {
+      this.blad += 1;
+      this.getoond = this.bladGrenzen()[0];
+      this.vorigeGetoond = -1;
       return;
     }
     this.nr += 1;
@@ -125,7 +142,8 @@ export class Dialoog {
     this.stukken.forEach((s) => { for (let i = s.van; i < s.tot; i++) gekleurd[i] = s.soort; });
     const regels = [];
     const stukjes = [];
-    this.regelsTekst.forEach(([b, e], r) => {
+    const eerste = this.blad * this.perBlad;
+    this.regelsTekst.slice(eerste, eerste + this.perBlad).forEach(([b, e], r) => {
       let regel = '';
       for (let i = b; i < Math.min(e, n); i++) regel += gekleurd[i] ? ' ' : t[i];
       regels.push(regel);
