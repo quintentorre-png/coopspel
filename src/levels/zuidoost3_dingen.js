@@ -8,7 +8,7 @@ export const ZUIDOOST3_DINGEN = {
   'uitkijktoren': {b: 73, h: 141, zak: 0, vlakken: [[1, 72, 81], [8, 58, 122]], hekjes: [[0, 73, 99, 81]], klim: [[24, 81, 0]]}, // uitkijktoren van de strandwacht (ronde 4, Q 1-12): ladder op, achter de reling op het dek, op het dak van het huisje
   'rijtjes': {b: 192, h: 128, zak: 9, vlakken: [[0, 191, 100]]}, // rijtjeshuizen met zonnepanelen: het dak (de deuren zijn geen platforms, Q 1-12)
   'rijtjes_b': {b: 192, h: 128, zak: 9, vlakken: [[0, 191, 100]]}, // rijtjeshuizen met zonnepanelen: het dak (de deuren zijn geen platforms, Q 1-12)
-  'moestuin': {b: 160, h: 95, zak: 14, vlakken: [[15, 67, 75]]}, // buurtmoestuin: dak van het kasje
+  'moestuin': {b: 160, h: 95, zak: 14, vlakken: []}, // buurtmoestuin met kasje (geen platform, Q 1-12)
   'groenehub': {b: 224, h: 160, zak: 3, vlakken: [[35, 190, 72], [33, 190, 131]]}, // De Groene Hub (buitenkant): lijst tussen de verdiepingen, dak met zonnepanelen
   'reigersbos': {b: 458, h: 232, zak: 5, vlakken: [[0, 90, 101], [92, 410, 75], [96, 410, 100], [52, 96, 124], [256, 290, 124], [348, 376, 124], [132, 172, 150], [292, 334, 150], [50, 457, 178]]}, // winkelcentrum en metro Reigersbos: metro-dak, luifel, galerij, balkons, trappenhuizen, dak
   'holendrecht': {b: 458, h: 233, zak: 4, vlakken: [[0, 457, 87]], trappen: [[150, 2, 64, 60], [10, 141, 420, 179]]}, // station Holendrecht: trap, hoog perron, schuin dak

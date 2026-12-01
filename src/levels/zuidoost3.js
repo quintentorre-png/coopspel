@@ -23,8 +23,9 @@ export const zuidoost3 = {
   // Status Quo daagt je uit (Q 30-11): hij trekt de stekker eruit. Ronde 3 (Q 1-12): meteen als je uit metro
   // Reigersbos stapt, als filmpje, en hij waarschuwt je voor de fossiele lobby's die hier rondvliegen.
   systemen: [statusQuoScene({
-    x: 31, vloer: 34, doet: 'stekker', van: 330,
-    slachtoffers: [{ x: 33, tekst: 'Hé! Onze marktlampen!' }, { x: 41, tekst: 'Het licht is uit...' }],
+    // Ronde 6 (Q 1-12): vlak bij het begin, je ziet hem meteen als het level opent.
+    x: 11, vloer: 34, doet: 'stekker', van: 330,
+    slachtoffers: [{ x: 15, tekst: 'Hé! Onze marktlampen!' }, { x: 24, tekst: 'Hij trekt de stekker eruit!' }],
     regels: [
       { tekst: 'Zonnepanelen. Op een rijtjeshuis. Van de bewoners zelf. Wat een gedoe.' },
       { tekst: 'Stroom komt uit het stopcontact. En het stopcontact is van ons.' },
@@ -46,10 +47,10 @@ export const zuidoost3 = {
     { soort: 'zuil', poster: 'samenEten', x: 37 },
     { soort: 'fruit_b', x: 41 },
     { soort: 'zuil', poster: 'moestuin', x: 44 },
-    { soort: 'tjasker', x: 99 },
+    { soort: 'tjasker', x: 102.5 },
     { soort: 'rijtjes', x: 52 },
     { soort: 'rijtjes_b', x: 64.5 },
-    { soort: 'moestuin', x: 76 },
+    { soort: 'moestuin', x: 74.5 },
     { soort: 'rijtjes', x: 87 },
     { soort: 'zuil', poster: 'energiecafe', x: 94 },
     { soort: 'watersport', x: 111.6 },
@@ -75,14 +76,14 @@ export const zuidoost3 = {
     // Reigersbos: olievaten van Fossiel & Co tussen de buren.
     { naam: 'Poortganger', x: 8, vloer: 34 }, { naam: 'Poortganger', x: 18, vloer: 34 }, { naam: 'Poortganger', x: 30, vloer: 34 },
     { naam: 'Poortganger', x: 58, vloer: 34 }, { naam: 'Poortganger', x: 74, vloer: 34 },
-    { naam: 'Olievat', x: 34, vloer: 34 }, { naam: 'Olievat', x: 97, vloer: 34 },
+    { naam: 'Olievat', x: 46, vloer: 34 }, { naam: 'Olievat', x: 97, vloer: 34 },   // ronde 6: eerste vat verder naar rechts (Q 1-12)
     // Vervuiling (Q 1-12): olievreters kruipen uit de oliesloten, zwermen fossiele lobby's (vliegende bureaus) zitten je achterna.
-    { naam: 'Olievreter', x: 59, vloer: 34 },
+    { naam: 'Olievat', x: 59, vloer: 34 },   // ronde 6 (Q 1-12): een paar olievreters werden olievaten
     { naam: 'Olievreter', x: 95, vloer: 34 },
     { naam: 'Lobby', x: 43, vloer: 28 },
-    { naam: 'Lobby', x: 73, vloer: 27 }, { naam: 'Lobby', x: 79, vloer: 28 },
+    { naam: 'Lobby', x: 73, vloer: 27 },
     // Gaasperplas
-    { naam: 'Olievreter', x: 113, vloer: 34 },   // olievreters i.p.v. kreeften (Q 1-12)
+    { naam: 'Olievat', x: 113, vloer: 34 },
     { naam: 'Olievreter', x: 141, vloer: 33.375 },
     { naam: 'Olievreter', x: 183, vloer: 30.44 },
     // Iets minder olievreters en lobby's (Q 1-12: het werd te moeilijk)
@@ -90,19 +91,19 @@ export const zuidoost3 = {
     { naam: 'Lobby', x: 200, vloer: 26 },
     // Op het boorplatform: olievreters op de dekken, lobby's eromheen.
     { naam: 'Olievreter', x: 187, vloer: 28.5 },
-    { naam: 'Lobby', x: 180, vloer: 24 },
     { naam: 'Lobby', x: 154, vloer: 26 },
     { naam: 'Olievreter', x: 202, vloer: 34 },
     { naam: 'Snoekbaars', x: 129.5, vloer: 35.5, fase: 0 }, { naam: 'Snoekbaars', x: 137, vloer: 35.5, fase: 0.5 },
     { naam: 'Snoekbaars', x: 151, vloer: 35.5, fase: 0.25 }, { naam: 'Snoekbaars', x: 161, vloer: 35.5, fase: 0.75 },
     { naam: 'Snoekbaars', x: 178.5, vloer: 35.5, fase: 0 }, { naam: 'Snoekbaars', x: 195, vloer: 35.5, fase: 0.5 },
-    { naam: 'Visdief', x: 138, vloer: 34 }, { naam: 'Visdief', x: 165, vloer: 34 }, { naam: 'Visdief', x: 186, vloer: 34 },
+    // Ronde 6 (Q 1-12): geen gewone vogels meer, maar fossiele lobby's boven het water.
+    { naam: 'Lobby', x: 138, vloer: 27 }, { naam: 'Lobby', x: 165, vloer: 26 }, { naam: 'Lobby', x: 186, vloer: 25 },
     // Holendrecht: Fossiel & Co houdt De Groene Hub bezet.
     { naam: 'Olievat', x: 226, vloer: 34 }, { naam: 'Olievat', x: 244, vloer: 34 },
-    { naam: 'Olievreter', x: 216, vloer: 34 },
+    { naam: 'Olievat', x: 216, vloer: 34 },
     { naam: 'Olievreter', x: 240, vloer: 34 },
     { naam: 'Lobby', x: 220, vloer: 30 },
-    { naam: 'Lobby', x: 239, vloer: 26 }, { naam: 'Lobby', x: 245, vloer: 27 },
+    { naam: 'Lobby', x: 239, vloer: 26 },   // ronde 6: 3 lobby's weg op drukke plekken (79, 180, 245)
   ],
   vanzelfPraten: [3],
   uitroep: [3],
