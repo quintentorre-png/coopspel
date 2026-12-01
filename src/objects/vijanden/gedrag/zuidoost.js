@@ -21,6 +21,8 @@ function verstop(v, wacht) {
 function komBinnen(v, gebied) {
   const h = v.held;
   const cam = v.scene.cameras.main.worldView;
+  // Tijdens het gevecht met Mister Money (en het filmpje ervoor) is de straat leeg.
+  if (v.scene.geenStroom) return false;
   // De held moet in dit stuk straat zijn, en ongeveer op straathoogte (niet hoog op een dak).
   // (En niet als de held ver onder hun stuk staat: supporters op het perron komen niet als jij beneden loopt.)
   if (Math.abs(h.x - v.thuis.x) > gebied || h.y < v.thuis.y - 120 || h.y > v.thuis.y + 60) return false;
@@ -354,6 +356,349 @@ export const stroompje = ({ sprong = 230, opzij = 85, levenMs = 7000 } = {}) => 
     if (v.body.blocked.down || v.body.touching.down) {
       v.richting = v.richtingNaarHeld();
       v.setVelocity(v.richting * opzij, -sprong * (0.8 + Math.random() * 0.4));
+    }
+  },
+});
+
+// ---- Energievijanden van Fossiel & Co (Q 1-12) ----
+
+// Is de vijand goed in beeld?
+function goedInBeeld(v, rand = 12) {
+  const c = v.scene.cameras.main.worldView;
+  return v.x > c.x + rand && v.x < c.right - rand && v.y > c.y && v.y - 30 < c.bottom;
+}
+// Staat er grond (of een balkon) vóór hem in de richting r?
+function grondVoorKant(v, r) {
+  const b = v.body;
+  const x = r > 0 ? b.right + 2 : b.left - 2;
+  if (v.laag.getTileAtWorldXY(x, b.bottom + 8)) return true;
+  const vlakken = v.scene.lvl.dingVlakken;
+  return !!(vlakken && vlakken.getChildren().some((d) => x >= d.body.left && x <= d.body.right && Math.abs(d.body.top - b.bottom) < 6));
+}
+// Een klein plaatje maken als het er nog niet is.
+function textuur(s, sleutel, b, h, teken) {
+  if (s.textures.exists(sleutel)) return sleutel;
+  const g = s.add.graphics(); teken(g); g.generateTexture(sleutel, b, h); g.destroy();
+  return sleutel;
+}
+const kies = (l) => Phaser.Utils.Array.GetRandom(l);
+
+// Datacentrale (Q 1-12): een hoppende koelkast vol servers. Hupt op je af, stopt soms, laadt op
+// (zoemen, trillen, vonkjes) en schiet dan bliksemtranen in een kring om zich heen. Daarna even moe.
+export const datacentrale = ({ sprong = 175, stap = 55, hupMs = 620, laadMs = 950, tranen = 8, snelheid = 125, zicht = 220 } = {}) => () => ({
+  start(v) { v.fase = 'hup'; v.wacht = 400 + Math.random() * 700; v.hupjes = 0; },
+  bijwerken(v, dt) {
+    const ms = dt * 1000; const b = v.body; const s = v.scene;
+    v.wacht -= ms;
+    if (v.fase === 'laden') {
+      v.setVelocityX(0);
+      v.x = v.vastX + Math.sin(s.time.now / 16) * 1.2;
+      if (Math.random() < 0.35) {
+        const vonk = s.add.rectangle(v.x + Phaser.Math.Between(-14, 14), b.top + Phaser.Math.Between(0, 20), 2, 2, 0x9ae8ff).setDepth(7);
+        s.tweens.add({ targets: vonk, y: vonk.y - 10, alpha: 0, duration: 260, onComplete: () => vonk.destroy() });
+      }
+      if (v.wacht <= 0) {
+        v.x = v.vastX;
+        const sleutel = textuur(s, 'zo_bliksemtraan', 8, 8, (g) => {
+          g.fillStyle(0x2a6ad8, 1).fillCircle(4, 4, 4);
+          g.fillStyle(0x9ae8ff, 1).fillCircle(4, 4, 3);
+          g.fillStyle(0xffffff, 1).fillRect(3, 2, 2, 4);
+        });
+        for (let i = 0; i < tranen; i++) {
+          const hoek = (i / tranen) * Math.PI * 2 - Math.PI / 2;
+          new Projectiel(s, v.x, b.center.y - 4, {
+            b: 7, h: 7, kleur: 0x9ae8ff, plaatje: sleutel, vx: Math.cos(hoek) * snelheid, vy: Math.sin(hoek) * snelheid,
+            leeftijd: 1500, slaanbaar: true,
+          });
+        }
+        s.cameras.main.shake(70, 0.002);
+        v.fase = 'schieten'; v.staatExtra = 'schieten'; v.wacht = 480;
+      }
+      return;
+    }
+    if (v.fase === 'schieten') {
+      v.setVelocityX(0);
+      if (v.wacht <= 0) { v.fase = 'hup'; v.staatExtra = null; v.wacht = hupMs * 1.8; }
+      return;
+    }
+    if (v.verdoofd > 0) return;
+    if (!b.blocked.down && !b.touching.down) { v.staatExtra = 'hop'; return; }
+    v.staatExtra = null;
+    v.setVelocityX(0);
+    if (v.wacht > 0) return;
+    const dx = v.held.x - v.x;
+    const dichtbij = Math.abs(dx) < zicht && Math.abs(v.held.y - v.y) < 90;
+    if (goedInBeeld(v, 16) && dichtbij && v.hupjes >= 2 && Math.random() < 0.6) {
+      v.fase = 'laden'; v.wacht = laadMs; v.staatExtra = 'laden'; v.vastX = v.x; v.hupjes = 0;
+      v.richting = Math.sign(dx) || 1;
+      if (Math.random() < 0.5) s.zegIets(v, kies(['BZZZT...', 'Opladen!', 'Meer stroom!']));
+      return;
+    }
+    v.hupjes += 1;
+    // Op je af als je dichtbij bent, anders rond zijn eigen plek.
+    v.richting = dichtbij ? (Math.sign(dx) || 1) : (v.x > v.thuis.x ? -1 : 1);
+    if (!grondVoorKant(v, v.richting)) v.richting *= -1;
+    v.setVelocity(v.richting * stap, -sprong);
+    v.wacht = hupMs;
+  },
+});
+
+// Fossiele lobby (Q 1-12): een vliegend bureau dat met zijn bladen klappert als vleugels. Ze zijn met veel
+// en zitten je achterna, met een beetje traagheid (zoals vogels). Na een tik vliegen ze even weg.
+export const lobbyVlucht = ({ snelheid = 72, zicht = 240, wendbaar = 1.8 } = {}) => () => ({
+  start(v) { v.t = Math.random() * 6; v.vx = 0; v.vy = 0; v.jaagt = false; v.snel = snelheid * (0.85 + Math.random() * 0.3); },
+  bijwerken(v, dt) {
+    const s = v.scene; const h = v.held;
+    v.body.setAllowGravity(false);
+    v.t += dt;
+    if (v.verdoofd > 0) { v.vx *= 0.94; v.vy *= 0.94; v.setVelocity(v.vx, v.vy); return; }
+    if (!v.jaagt) {
+      // Zweeft rond zijn plek tot jij in de buurt komt.
+      if (v.afstandTotHeld() < zicht && goedInBeeld(v, 0)) {
+        v.jaagt = true;
+        if (Math.random() < 0.35 && s.time.now > (s.lobbyPraatT || 0)) {
+          s.lobbyPraatT = s.time.now + 2500;
+          s.zegIets(v, kies(['Even lobbyen!', 'Wij hebben een voorstel!', 'Mag ik u even spreken?', 'Subsidie voor olie!']));
+        }
+      }
+      v.setVelocity(Math.cos(v.t) * 14, (v.thuis.y + Math.sin(v.t * 2) * 6 - v.y) * 3);
+      v.richting = Math.cos(v.t) < 0 ? -1 : 1;
+      return;
+    }
+    const doelX = h.x + Math.cos(v.t * 1.3) * 18;
+    const doelY = h.body.center.y - 8 + Math.sin(v.t * 2.6) * 14;
+    const hoek = Math.atan2(doelY - v.body.center.y, doelX - v.x);
+    const k = Math.min(1, wendbaar * dt);
+    v.vx += (Math.cos(hoek) * v.snel - v.vx) * k;
+    v.vy += (Math.sin(hoek) * v.snel - v.vy) * k;
+    // Niet allemaal op één kluitje: een beetje afstand van de andere lobby's.
+    s.vijanden.lijst.forEach((o) => {
+      if (o === v || o.naam !== v.naam || !o.active || o.ko) return;
+      const ax = v.x - o.x; const ay = v.y - o.y; const d2 = ax * ax + ay * ay;
+      if (d2 < 400 && d2 > 0.01) { v.vx += (ax / Math.sqrt(d2)) * 6; v.vy += (ay / Math.sqrt(d2)) * 6; }
+    });
+    v.setVelocity(v.vx, v.vy);
+    if (Math.abs(v.vx) > 8) v.richting = v.vx < 0 ? -1 : 1;
+    // Heel ver weg (achtergelaten): terug naar zijn plek.
+    if (v.afstandTotHeld() > 520) { v.jaagt = false; v.body.reset(v.thuis.x, v.thuis.y); }
+  },
+  bijRaak(v, vanX) { const weg = v.x < vanX ? -1 : 1; v.vx = weg * 170; v.vy = -50; },
+  bijHeldGeraakt(v) { v.vx = -v.vx * 1.4; v.vy = -70; },
+});
+
+// Scooter (Q 1-12): een gewone, vieze scooter die tussen de supporters door scheurt. Niet te verslaan:
+// alleen ontwijken. Hij is nét groter dan de supporters, dus je ziet alleen de helm boven de drukte uit.
+// Zo nu en dan een toeter, en een wolkje uitlaatgas achter hem.
+export const scooterStroom = ({ snelheid = 130, gebied = 520, wachtMin = 2600, wachtMax = 6000 } = {}) => () => ({
+  start(v) { verstop(v, 1200 + Math.random() * wachtMax); },
+  bijwerken(v, dt) {
+    const s = v.scene;
+    if (!v.inBeeld) {
+      v.wacht -= dt * 1000;
+      if (v.wacht <= 0 && !komBinnen(v, gebied)) v.wacht = 500;
+      if (v.inBeeld) {
+        v.tempo = snelheid * (0.9 + Math.random() * 0.25);
+        v.getoeterd = false;
+        // Achter de supporters (die staan op 13), maar vóór de held.
+        v.setDepth(12.4);
+      }
+      return;
+    }
+    const b = v.body;
+    v.richting = -1;
+    if (b.blocked.left) { verstop(v, wachtMin); return; }
+    v.setVelocityX(-v.tempo);
+    // Een beetje hobbelen.
+    v.y += Math.sin(s.time.now / 45) * 0.15;
+    const cam = s.cameras.main.worldView;
+    if (!v.getoeterd && v.x < cam.right - 10) {
+      v.getoeterd = true;
+      if (Math.random() < 0.6) s.zegIets(v, kies(['Toet toet!', 'Opzij!', 'Bezorging!', 'Brrrm!']));
+    }
+    if (Math.random() < 0.3) {
+      const w = s.add.circle(b.right + 2, b.bottom - 6, Phaser.Math.Between(2, 4), 0x5a5a5e, 0.7).setDepth(12.3);
+      s.tweens.add({ targets: w, x: w.x + 14, y: w.y - 6, scale: 2, alpha: 0, duration: 500, onComplete: () => w.destroy() });
+    }
+    if (uitBeeld(v)) verstop(v, wachtMin + Math.random() * (wachtMax - wachtMin));
+  },
+  bijRaak(v) {
+    if (v.inBeeld && v.scene.time.now > (v.boosT || 0)) { v.boosT = v.scene.time.now + 1500; v.scene.zegIets(v, 'Hé, mijn scooter!'); }
+    return false;
+  },
+  bijAanraking(v) { return !v.inBeeld; },
+  bijHeldGeraakt(v) { v.scene.zegIets(v, 'Kijk uit, man!'); },
+});
+
+// Rendementdenker (Q 1-12): een groot brein in een pak. Slentert heen en weer, kijkt je aan, laadt op
+// (het brein gloeit) en stuurt dan een groene grafieklijn met een pijl op je af, die zigzagt als een koers.
+// Sla de pijl kapot of ontwijk hem.
+export const rendementdenker = ({ snelheid = 20, bereik = 56, zicht = 210, laadMs = 900, pauze = 2600, pijlSnelheid = 135 } = {}) => () => ({
+  start(v) { v.fase = 'loop'; v.wacht = pauze * (0.4 + Math.random() * 0.6); v.richting = Math.random() < 0.5 ? -1 : 1; },
+  bijwerken(v, dt) {
+    const s = v.scene; const ms = dt * 1000; const b = v.body;
+    v.wacht -= ms;
+    if (v.fase === 'laden') {
+      v.setVelocityX(0); v.setAngle(0);
+      if (v.wacht <= 0) { grafiekPijl(v, pijlSnelheid); v.fase = 'schiet'; v.staatExtra = 'schieten'; v.wacht = 450; }
+      return;
+    }
+    if (v.fase === 'schiet') {
+      v.setVelocityX(0);
+      if (v.wacht <= 0) { v.fase = 'loop'; v.staatExtra = null; v.wacht = pauze; }
+      return;
+    }
+    if (v.verdoofd > 0) return;
+    // Slenteren rond zijn plek (met een klein waggeltje).
+    if (Math.abs(v.x - v.thuis.x) > bereik) v.richting = v.x > v.thuis.x ? -1 : 1;
+    if (b.blocked.left) v.richting = 1;
+    if (b.blocked.right) v.richting = -1;
+    if (b.blocked.down && !grondVoorKant(v, v.richting)) v.richting *= -1;
+    v.setVelocityX(v.richting * snelheid);
+    v.setAngle(b.blocked.down ? Math.sin(s.time.now / 110) * 4 : 0);
+    const h = v.held;
+    if (v.wacht <= 0 && goedInBeeld(v, 16) && v.afstandTotHeld() < zicht && Math.abs(h.y - v.y) < 110) {
+      v.richting = v.richtingNaarHeld();
+      v.fase = 'laden'; v.wacht = laadMs; v.staatExtra = 'laden';
+      if (Math.random() < 0.4 && s.time.now > (s.denkerPraatT || 0)) {
+        s.denkerPraatT = s.time.now + 3000;
+        s.zegIets(v, kies(['Rendement!', 'Groei, groei, groei!', 'Reken maar!', 'Winst voor ons!']));
+      }
+    }
+  },
+});
+
+// De groene grafieklijn: een pijlpunt die zigzaggend (als een beurskoers) naar waar jij stond vliegt,
+// met een lijn erachteraan.
+function grafiekPijl(v, snelheid) {
+  const s = v.scene; const h = v.held;
+  const x0 = v.x + v.richting * 6; const y0 = v.body.top + 6;
+  const hoek = Math.atan2(h.body.center.y - y0, h.x - x0);
+  const dx = Math.cos(hoek); const dy = Math.sin(hoek);
+  const lijn = s.add.graphics().setDepth(7);
+  const spoor = [{ x: x0, y: y0 }];
+  let zig = 1; let zigT = 0;
+  const p = new Projectiel(s, x0, y0, {
+    b: 8, h: 8, kleur: 0x3ee05a, vx: dx * snelheid, vy: dy * snelheid, leeftijd: 2300, slaanbaar: true,
+    bijwerken(q, t) {
+      // Om de 0,12 seconde een knik, steeds een beetje naar boven (koers omhoog).
+      zigT += t;
+      if (zigT > 0.12) { zigT = 0; zig = -zig; spoor.push({ x: q.x, y: q.y }); if (spoor.length > 9) spoor.shift(); }
+      const loodX = -dy; const loodY = dx;
+      q.body.setVelocity(dx * snelheid + loodX * zig * 70, dy * snelheid + loodY * zig * 70);
+      lijn.clear();
+      const pts = [...spoor, { x: q.x, y: q.y }];
+      lijn.lineStyle(4, 0x0e3a18, 1).beginPath().moveTo(pts[0].x, pts[0].y);
+      pts.forEach((pt) => lijn.lineTo(pt.x, pt.y)); lijn.strokePath();
+      lijn.lineStyle(2, 0x3ee05a, 1).beginPath().moveTo(pts[0].x, pts[0].y);
+      pts.forEach((pt) => lijn.lineTo(pt.x, pt.y)); lijn.strokePath();
+      // Pijlpunt in de vliegrichting.
+      const px = q.x + dx * 5; const py = q.y + dy * 5;
+      lijn.fillStyle(0x0e3a18, 1).fillTriangle(px + dx * 3, py + dy * 3, px - dx * 8 + loodX * 6, py - dy * 8 + loodY * 6, px - dx * 8 - loodX * 6, py - dy * 8 - loodY * 6);
+      lijn.fillStyle(0x3ee05a, 1).fillTriangle(px, py, px - dx * 6 + loodX * 4, py - dy * 6 + loodY * 4, px - dx * 6 - loodX * 4, py - dy * 6 - loodY * 4);
+    },
+  });
+  p.setFillStyle(0, 0);
+  const weg = p.weg.bind(p);
+  p.weg = () => { if (lijn.active) s.tweens.add({ targets: lijn, alpha: 0, duration: 200, onComplete: () => lijn.destroy() }); weg(); };
+}
+
+// Stijgende energieprijs (Q 1-12, deel 2): een prijsbord met gemene oogjes dat in een rustig patroon
+// omhoog zweeft (volgt je niet). Je kunt erop stuiteren (omlaag in de lucht) om hoger te komen; ertegenaan
+// botsen doet pijn. Bovenaan verdwijnt hij, en onderaan komt er weer een. Niet kapot te slaan ("Prijs is prijs!").
+// Level-entry: lift (hoe hoog in pixels, standaard 120), fase (0-1: waar in de cyclus hij begint).
+export const energieprijs = ({ stijg = 24, wachtMs = 700 } = {}) => () => ({
+  start(v) {
+    v.body.setAllowGravity(false);
+    v.t = Math.random() * 6; v.hoog = v.soort.lift || 120; v.fase = 'stijgt';
+    v.basisSchaal = v.scaleX;
+    const f = v.soort.fase ?? Math.random();
+    v.body.reset(v.thuis.x, v.thuis.y - f * v.hoog);
+    v.setDepth(6);
+  },
+  bijwerken(v, dt) {
+    const s = v.scene; const ms = dt * 1000;
+    v.body.setAllowGravity(false);
+    v.t += dt;
+    if (v.fase === 'weg') {
+      v.wacht -= ms;
+      if (v.wacht <= 0) {
+        v.fase = 'stijgt'; v.body.reset(v.thuis.x, v.thuis.y); v.body.enable = true;
+        v.setVisible(true).setAlpha(0).setScale(v.basisSchaal * 0.4);
+        s.tweens.add({ targets: v, alpha: 1, scaleX: v.basisSchaal, scaleY: v.basisSchaal, duration: 380, ease: 'Back.out' });
+      }
+      return;
+    }
+    // Rustig omhoog met een klein slingertje.
+    v.setVelocity((v.thuis.x + Math.sin(v.t * 1.4) * 6 - v.x) * 3, -stijg);
+    if (v.thuis.y - v.y >= v.hoog) {
+      v.fase = 'weg'; v.wacht = wachtMs; v.setVelocity(0, 0);
+      s.tweens.add({ targets: v, alpha: 0, duration: 250, onComplete: () => { if (v.active) { v.setVisible(false); v.body.enable = false; } } });
+    }
+  },
+  bijRaak(v) {
+    if (v.scene.time.now > (v.praatT || 0)) { v.praatT = v.scene.time.now + 1800; v.scene.zegIets(v, kies(['Prijs is prijs!', 'Omhoog!', '+20%!'])); }
+    return false;
+  },
+});
+
+// Mister Money (Q 1-12): de minibaas van deel 1. Een stapel geld in een pak met hoge hoed en monocle.
+// Waggelt op je af en strooit pakjes geld in een boog. Bij 6 en bij 3 levens roept hij hulp in
+// (een datacentrale, dan een rendementdenker). 10 klappen. Zie systems/MisterMoney.js voor het filmpje en de arena.
+export const misterMoney = ({ snelheid = 34, pauze = 2100, bereik = 260 } = {}) => () => ({
+  start(v) { v.gooiWacht = 1400; v.hulp = 0; v.hupWacht = 3000; },
+  bijwerken(v, dt) {
+    const s = v.scene; const ms = dt * 1000; const b = v.body;
+    if (v.verdoofd > 0) return;
+    v.richting = v.richtingNaarHeld();
+    const dx = Math.abs(v.held.x - v.x);
+    v.setVelocityX(dx > 30 && b.blocked.down ? v.richting * snelheid : (b.blocked.down ? 0 : b.velocity.x));
+    // Af en toe een zware sprong op je af (de grond trilt bij het neerkomen).
+    v.hupWacht -= ms;
+    if (v.hupWacht <= 0 && b.blocked.down && dx < 160) {
+      v.hupWacht = 3800 + Math.random() * 1500;
+      v.setVelocity(v.richting * Math.min(140, dx * 1.1), -290);
+      v.sprong = true;
+    }
+    if (v.sprong && b.blocked.down && b.velocity.y >= 0) { v.sprong = false; s.cameras.main.shake(120, 0.006); }
+    v.gooiWacht -= ms;
+    if (v.gooiWacht <= 0 && dx < bereik && b.blocked.down) {
+      v.gooiWacht = pauze * (0.8 + Math.random() * 0.4);
+      const bundel = textuur(s, 'zo_geldbundel', 12, 7, (g) => {
+        g.fillStyle(0x1e4a22, 1).fillRect(0, 0, 12, 7);
+        g.fillStyle(0x6ac46a, 1).fillRect(1, 1, 10, 5);
+        g.fillStyle(0xe8d27a, 1).fillRect(5, 0, 2, 7);
+      });
+      v.gooitTot = s.time.now + 500;
+      const aantal = v.levens <= 5 ? 3 : 2;
+      for (let i = 0; i < aantal; i++) {
+        s.time.delayedCall(220 + i * 140, () => {
+          if (!v.active || v.ko) return;
+          const tijd = 0.75 + i * 0.18;
+          const g = s.physics.world.gravity.y;
+          const doelX = v.held.x + (i - (aantal - 1) / 2) * 26;
+          new Projectiel(s, v.x + v.richting * 14, b.top + 14, {
+            b: 10, h: 7, kleur: 0x6ac46a, plaatje: bundel, zwaartekracht: true, slaanbaar: true, spat: 0x6ac46a,
+            vx: (doelX - v.x) / tijd, vy: ((v.held.body.top + 8) - (b.top + 14)) / tijd - 0.5 * g * tijd,
+          });
+        });
+      }
+      if (Math.random() < 0.5) s.zegIets(v, kies(['Geld zat!', 'Alles is te koop!', 'Hier, koop maar wat!', 'Kassa!']));
+    }
+  },
+  bijRaak(v) {
+    const s = v.scene;
+    // Hulp inroepen (na deze klap: levens - 1).
+    const na = v.levens - 1;
+    if ((na === 6 && v.hulp === 0) || (na === 3 && v.hulp === 1)) {
+      const soort = v.hulp === 0 ? 'Datacentrale' : 'Rendementdenker';
+      v.hulp += 1;
+      s.time.delayedCall(300, () => {
+        if (!v.active || v.ko) return;
+        s.zegIets(v, v.hulp === 1 ? 'Ik koop er gewoon nog een!' : 'Denkers, aan het werk!');
+        const kant = v.x < v.held.x ? -1 : 1;
+        const n = s.vijanden.zetNeer(soort, v.x + kant * 40, v.thuis.y);
+        if (n) { n.setAlpha(0); s.tweens.add({ targets: n, alpha: 1, duration: 300 }); if (s.misterMoney) s.misterMoney.helpers.push(n); }
+      });
     }
   },
 });
