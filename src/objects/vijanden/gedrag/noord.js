@@ -15,8 +15,9 @@ function heldStaatOp(v) {
 // Je staat op het dek en vaart mee (draagbaar). Niet te raken.
 export const pontVaart = ({ snelheid = 60, wachtMs = 2600 } = {}) => () => ({
   start(v) {
-    v.van = v.thuis.x; v.tot = v.thuis.x + (v.soort.afstand || 40) * TEGEL;
-    v.richting = 1; v.wacht = wachtMs; v.setDepth(4);
+    v.van = v.thuis.x; v.richting = 1;   // richting blijft 1: anders spiegelt het plaatje (GVB achterstevoren)
+    v.tot = v.thuis.x + (v.soort.afstand || 40) * TEGEL;
+    v.vaart = 1; v.wacht = wachtMs; v.setDepth(4);
     v.body.friction.x = 0; // meerijden regelt Vijandbeheer
   },
   bijwerken(v, dt) {
@@ -26,11 +27,11 @@ export const pontVaart = ({ snelheid = 60, wachtMs = 2600 } = {}) => () => ({
       return;
     }
     // Zacht optrekken en afremmen.
-    const doel = v.richting > 0 ? v.tot : v.van;
+    const doel = v.vaart > 0 ? v.tot : v.van;
     const rest = Math.abs(doel - v.x);
-    const vaart = snelheid * Math.min(1, 0.25 + rest / 90) * Math.min(1, 0.3 + Math.abs(v.x - (v.richting > 0 ? v.van : v.tot)) / 60);
-    v.setVelocityX(v.richting * vaart);
-    if (rest < 2) { v.x = doel; v.setVelocityX(0); v.richting *= -1; v.wacht = wachtMs; }
+    const vaart = snelheid * Math.min(1, 0.25 + rest / 90) * Math.min(1, 0.3 + Math.abs(v.x - (v.vaart > 0 ? v.van : v.tot)) / 60);
+    v.setVelocityX(v.vaart * vaart);
+    if (rest < 2) { v.x = doel; v.setVelocityX(0); v.vaart *= -1; v.wacht = wachtMs; }
     v.y = v.thuis.y + Math.sin(v.scene.time.now / 500) * 1; // deinen
   },
   bijRaak() { return false; },

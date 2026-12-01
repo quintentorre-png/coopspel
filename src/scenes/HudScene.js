@@ -64,7 +64,7 @@ export class HudScene extends Phaser.Scene {
     const lv = this.level;
     if (!lv.vaardigheden || !lv.vaardigheden.bliksem) return;
     if (!this.bliksemIcoon) this.bliksemIcoon = this.add.graphics().setDepth(95);
-    const g = this.bliksemIcoon; const k = bliksemKlaar(lv); const v = this.uitleg && this.uitleg.vraag; const x = v ? v.x + v.width + 4 : 8 + this.harten.length * 9 + 6; const y = 5;   // naast het vraagteken, niet eroverheen
+    const g = this.bliksemIcoon; const k = bliksemKlaar(lv); const x = 8 + this.harten.length * 9 + 6; const y = 5;
     const vorm = [[x + 5, y], [x + 1, y + 7], [x + 4, y + 7], [x + 2, y + 13], [x + 8, y + 5], [x + 5, y + 5], [x + 7, y]];
     const pts = vorm.map(([a, b]) => ({ x: a, y: b }));
     g.clear();
