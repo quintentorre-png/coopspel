@@ -612,7 +612,13 @@ export class LevelScene extends Phaser.Scene {
     const hekjes = this.hekjes || [];
     if (!hekjes.length) return;
     const figuren = [held, ...this.vijanden.lijst.filter((v) => v.active && v.visible && v.body)];
-    const overlapt = (a, k) => a.body.right > k.links && a.body.left < k.rechts && a.body.bottom > k.boven - 2 && a.body.top < k.onder;
+    // Overlap met het plaatje (niet alleen het lichaam): anders valt bijv. het hoofd van een vijand op de galerij
+    // eronder toch achter jouw hekje (Q 1-12).
+    const overlapt = (a, k) => {
+      const g = a.getBounds();
+      return (a.body.right > k.links && a.body.left < k.rechts && a.body.bottom > k.boven - 2 && a.body.top < k.onder)
+        || (g.right > k.links && g.left < k.rechts && g.bottom > k.boven && g.top < k.onder);
+    };
     // Alleen wie echt óp dit balkon staat of erop landt (voeten op de vloer van het balkon, niet omhoog springend):
     // wie er van onderaf langs springt, of hoger op een ander balkon staat, blijft vóór dit hekje (Q 1-12).
     // Vijanden tellen alleen als ze er echt op staan (dus vliegers nooit).
@@ -641,6 +647,12 @@ export class LevelScene extends Phaser.Scene {
         if (p.eigen.length) a.setDepth(Math.min(...p.eigen.map((k) => k.beeld.depth)) - 0.00001);
         else a.setDepth(Math.max(...p.anders.map((k) => k.beeld.depth)) + 0.00001);
       } else if (a.hekDiepte != null) { a.setDepth(a.hekDiepte); a.hekDiepte = null; }
+      // De slag van de held gaat mee, anders verdwijnt hij achter een hekje.
+      if (a === held) {
+        if (held.slagBeeld) held.slagBeeld.setDepth(held.depth + 0.000005);
+        if (held.saltoBeeld) held.saltoBeeld.setDepth(held.depth);
+      }
     });
   }
+
 }

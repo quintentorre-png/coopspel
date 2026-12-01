@@ -63,9 +63,9 @@ export const DINGEN = {
   betonhuis_b: { b: 176, h: 144, zak: 17, vlakken: [[92, 132, 54], [26, 64, 54], [6, 171, 100]] },
   brink: { b: 192, h: 256, zak: 31, vlakken: [[2, 68, 84], [22, 50, 112], [50, 80, 116], [80, 124, 124], [156, 186, 118], [112, 156, 196], [114, 156, 228]] }, // De Brink: daken trapsgewijs omhoog, dan de klokkentoren
   eik: { b: 176, h: 224, zak: 30, vlakken: [[18, 80, 88], [100, 160, 116], [24, 88, 150], [84, 122, 196]] },   // Park Frankendael: oude eik, op de takken staan
-  middenweg: { b: 144, h: 208, zak: 0, vlakken: [[12, 108, 54], [44, 100, 84], [44, 100, 140], [0, 143, 198]] }, // winkelpand: luifel, twee balkons, dak
+  middenweg: { b: 144, h: 208, zak: 0, vlakken: [[12, 108, 54], [44, 100, 84], [44, 100, 140], [0, 143, 198]], hekjes: [[43, 102, 96, 85], [43, 102, 152, 141], [0, 145, 208, 199]] }, // winkelpand: luifel, twee balkons, dak
   frankendael: { b: 256, h: 160, zak: 6, vlakken: [] },                                                         // Huize Frankendael (achtergrond)
-  nieuwemeent: { b: 256, h: 256, zak: 16, vlakken: [[0, 82, 52], [0, 254, 84], [0, 254, 116], [0, 254, 148], [0, 254, 180], [12, 250, 208]] }, // De Nieuwe Meent: galerijen en daktuin
+  nieuwemeent: { b: 256, h: 256, zak: 16, vlakken: [[0, 82, 52], [0, 254, 84], [0, 254, 116], [0, 254, 148], [0, 254, 180], [12, 250, 208]], hekjes: [[0, 84, 64, 53], [0, 256, 96, 85], [0, 256, 128, 117], [0, 256, 160, 149], [0, 256, 192, 181]] }, // De Nieuwe Meent: galerijen en daktuin
   // Oost deel 5: De Nieuwe Meent van binnen.
   keuken: { b: 192, h: 112, zak: 8, vlakken: [[34, 164, 32], [116, 142, 75]] },  // gemeenschappelijke keuken: op tafel en op de plank
   fietsen: { b: 176, h: 96, zak: 2, vlakken: [[2, 50, 74]] },                    // fietsenstalling: bovenop de kast
@@ -87,11 +87,11 @@ export const DINGEN = {
   oba: { b: 176, h: 176, zak: 14, vlakken: [[0, 175, 73], [11, 175, 105], [11, 175, 130], [0, 175, 163]] }, // OBA Linnaeusstraat: luifel, vensterbanken, dak
   boom: { b: 112, h: 176, zak: 3, vlakken: [[0, 30, 58], [66, 110, 78], [30, 85, 158]] }, // twee takken en de kruin
   // Oost deel 3: het Oostelijk Havengebied. trappen = meerdere trappen (zelfde als trap), bijv. een brug op en af.
-  javahuis_a: { b: 112, h: 224, zak: 17, vlakken: [[44, 66, 72], [44, 66, 110], [44, 66, 148], [13, 37, 112], [5, 102, 187]] }, // balkons, erker, daktuin
-  javahuis_a_b: { b: 112, h: 224, zak: 17, vlakken: [[45, 67, 72], [45, 67, 110], [45, 67, 148], [74, 98, 112], [9, 106, 187]] },
-  javahuis_b: { b: 112, h: 224, zak: 16, vlakken: [[16, 68, 74], [16, 68, 112], [16, 68, 150], [12, 98, 193], [62, 94, 209]] }, // drie balkons, dakterras, opbouw
-  javahuis_b_b: { b: 112, h: 224, zak: 16, vlakken: [[43, 95, 74], [43, 95, 112], [43, 95, 150], [13, 99, 193], [17, 49, 209]] },
-  eester: { b: 176, h: 144, vlakken: [[40, 133, 66], [22, 154, 114], [38, 72, 139]] }, // buurtcoöperatie De Eester: bord, daklijst, torentje
+  javahuis_a: { b: 112, h: 224, zak: 17, vlakken: [[44, 66, 72], [44, 66, 110], [44, 66, 148], [13, 37, 112], [5, 102, 187]], hekjes: [[43, 68, 84, 73], [43, 68, 122, 111], [43, 68, 160, 149], [4, 104, 195, 188]] }, // balkons, erker, daktuin
+  javahuis_a_b: { b: 112, h: 224, zak: 17, vlakken: [[45, 67, 72], [45, 67, 110], [45, 67, 148], [74, 98, 112], [9, 106, 187]], hekjes: [[44, 69, 84, 73], [44, 69, 122, 111], [44, 69, 160, 149], [8, 108, 195, 188]] },
+  javahuis_b: { b: 112, h: 224, zak: 16, vlakken: [[16, 68, 74], [16, 68, 112], [16, 68, 150], [12, 98, 193], [62, 94, 209]], hekjes: [[15, 70, 84, 75], [15, 70, 122, 113], [15, 70, 160, 151], [11, 100, 204, 194]] }, // drie balkons, dakterras, opbouw
+  javahuis_b_b: { b: 112, h: 224, zak: 16, vlakken: [[43, 95, 74], [43, 95, 112], [43, 95, 150], [13, 99, 193], [17, 49, 209]], hekjes: [[42, 97, 84, 75], [42, 97, 122, 113], [42, 97, 160, 151], [12, 101, 204, 194]] },
+  eester: { b: 176, h: 144, vlakken: [[40, 133, 66], [22, 154, 114], [38, 72, 139]], hekjes: [[21, 156, 126, 115]] }, // buurtcoöperatie De Eester: bord, daklijst, torentje
   // Havenkraan: machinehuis, de giek als loopbrug, ladder langs de poot (Q: hier MOET je de hoogte in).
   kraan_a: { b: 288, h: 368, randje: false, vlakken: [[20, 130, 160], [0, 287, 192]], klim: [[60, 192, 0]] },
   kraan_b: { b: 288, h: 368, randje: false, vlakken: [[157, 267, 160], [0, 287, 192]], klim: [[227, 192, 0]] },
