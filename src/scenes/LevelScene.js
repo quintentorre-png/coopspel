@@ -23,7 +23,9 @@ import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
-import { nieuweScore, telTijd, uitslag, baasVerslagen, wereldRapport, proefRapport } from '../systems/Score.js';
+import { nieuweScore, telTijd, uitslag, baasVerslagen, wereldRapport, proefRapport, wereldVan } from '../systems/Score.js';
+import { stuurScore } from '../systems/Ranglijst.js';
+import { openRanglijst } from './RanglijstScene.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij } from '../systems/Verdrinken.js';
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
 
@@ -694,7 +696,20 @@ export class LevelScene extends Phaser.Scene {
     if (!r || !r.delen.length) { verder(); return; }
     this.rapportBezig = true;
     if (this.hud && this.hud.uitleg && this.hud.uitleg.tekst) this.hud.uitleg.tekst.setVisible(false);
-    this.scene.launch('rapport', { rapport: r, verder: () => { this.rapportBezig = false; verder(); } });
+    // Daarna de online ranglijst van deze wereld (Q 1-12). De score gaat er alleen op als je de hele wereld speelde.
+    const ranglijst = () => {
+      const w = wereldVan(this.levelNaam);
+      const zoek = new URLSearchParams(location.search);
+      const proef = ['test', 'rapport', 'alles', 'cp'].some((k) => zoek.has(k));
+      const delen = Object.keys(LEVELS).filter((n) => w && w.delen(n) && !['wonen', 'voedsel'].includes(n)).length;
+      const heel = r.delen.length >= delen;
+      if (w && heel && !proef) stuurScore(w.id, r.totaal).catch(() => {});
+      const melding = !w ? '' : proef ? 'proefrun: deze score telt niet mee' : heel ? '' : 'speel de hele wereld vanaf deel 1 om erop te komen';
+      if (!w) { this.rapportBezig = false; verder(); return; }
+      // Even wachten, zodat je eigen score al binnen is als de lijst laadt.
+      this.time.delayedCall(300, () => openRanglijst(this, { wereld: w.id, melding, verder: () => { this.rapportBezig = false; verder(); } }));
+    };
+    this.scene.launch('rapport', { rapport: r, verder: ranglijst });
     this.scene.bringToTop('rapport');
   }
 

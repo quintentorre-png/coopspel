@@ -8,6 +8,7 @@ import { LEVELS } from '../levels/alle.js';
 import { PLEKKEN, gehaald, naarKaart, extraHarten } from '../kaart/plekken.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
+import { maakBekerknop } from './RanglijstScene.js';
 import { geluid } from '../geluid/Geluid.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 
@@ -97,6 +98,7 @@ export class KaartScene extends Phaser.Scene {
 
     this.maakKaartje();
     maakPauzeknop(this, 'kaart');
+    maakBekerknop(this, BREEDTE - 32, 11);   // ranglijst (Q 1-12)
 
     const n = this.knoppen.length;
     luisterNaarToetsen(this, {

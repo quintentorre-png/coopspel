@@ -4,6 +4,7 @@ import { BREEDTE, HOOGTE } from '../config.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { vraagNaam } from '../systems/Naam.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
+import { maakBekerknop, openRanglijst } from './RanglijstScene.js';
 
 export class TitelScene extends Phaser.Scene {
   constructor() { super('titel'); }
@@ -63,8 +64,15 @@ export class TitelScene extends Phaser.Scene {
     }).setOrigin(0.5);
     this.time.delayedCall(1600, () => this.tweens.add({ targets: start, alpha: { from: 1, to: 0.3 }, duration: 550, yoyo: true, repeat: -1 }));
 
+    // Ranglijst (Q 1-12): bekerknop rechtsboven, of R / pijl omhoog. ?ranglijst opent hem meteen.
+    if (maakBekerknop(this, BREEDTE - 12, 11)) this.add.text(BREEDTE - 24, 11, opTelefoon ? 'RANGLIJST' : 'RANGLIJST (R)', {
+      fontFamily: 'monospace', fontSize: '6px', color: '#f2b33d', backgroundColor: 'rgba(26,20,35,0.7)', padding: { x: 3, y: 1 },
+    }).setOrigin(1, 0.5).setDepth(90);
+    this.input.keyboard.on('keydown-UP', () => openRanglijst(this));
+    if (new URLSearchParams(location.search).has('ranglijst')) this.time.delayedCall(1800, () => openRanglijst(this));
+
     luisterNaarToetsen(this, { doorgaan: () => this.verder() });
-    this.input.on('pointerdown', () => this.verder());
+    this.input.on('pointerdown', (p, dingen) => { if (!dingen || !dingen.length) this.verder(); });
     this.weg = false;
   }
 
