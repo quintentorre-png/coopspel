@@ -9,10 +9,14 @@ import { ReisScene } from './scenes/ReisScene.js';
 import { OptiesScene } from './scenes/OptiesScene.js';
 import { VerliesScene } from './scenes/VerliesScene.js';
 import { AftitelingScene } from './scenes/AftitelingScene.js';
+import { zetLettertype, laadLettertype } from './systems/Lettertype.js';
 
 // Geluid testen zonder spel: dezelfde link met ?geluid erachter.
 const alleenGeluid = new URLSearchParams(location.search).has('geluid');
 if (alleenGeluid) import('./geluid/Geluidtest.js').then(({ maakGeluidtest }) => maakGeluidtest());
+
+// Eerst het leesbare lettertype klaarzetten (Q 1-12).
+if (!alleenGeluid) { zetLettertype(); await laadLettertype(); }
 
 const spel = alleenGeluid ? null : new Phaser.Game({
   type: Phaser.AUTO,

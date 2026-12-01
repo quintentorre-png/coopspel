@@ -58,9 +58,9 @@ export class Uitleg {
     this.knoppen = knoppen;
     this.zelfDicht = false;   // al eens vanzelf verdwenen
     this.kort = true;         // bij de start: alleen de simpelste uitleg
-    this.tekst = scene.add.text(200, 22, '', {
-      fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', lineSpacing: 3,
-      backgroundColor: 'rgba(0,0,0,0.75)', padding: { x: 8, y: 6 },
+    this.tekst = scene.add.text(200, 20, '', {
+      fontFamily: 'monospace', fontSize: '6px', color: '#ffffff', lineSpacing: 0, // wordt VT323 12px (Lettertype.js)
+      backgroundColor: 'rgba(0,0,0,0.8)', padding: { x: 8, y: 5 },
     }).setOrigin(0.5, 0).setDepth(80);
 
     this.vraag = scene.add.text(12 + ((scene.level && scene.level.maxLevens) || HELD.LEVENS) * 9, 6, '?', {
