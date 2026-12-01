@@ -679,7 +679,8 @@ export class LevelScene extends Phaser.Scene {
       this.toonWereldRapport(() => this.herstart());
       return;
     }
-    this.hud.toonKlaar(this.munten, titel, uitslag(this));
+    uitslag(this);   // bewaren voor het wereldrapport, niet tussendoor laten zien (Q 1-12)
+    this.hud.toonKlaar(this.munten, titel);
   }
 
   // Scorerapport van de hele wereld; daarna verder().
@@ -694,12 +695,12 @@ export class LevelScene extends Phaser.Scene {
     this.scene.bringToTop('rapport');
   }
 
-  // Score-uitslag van dit deel (Q 1-12) even laten zien voor je naar het volgende deel gaat.
+  // Naar het volgende deel: score van dit deel bewaren, meteen door.
+  // Q (1-12): geen uitslag tussendoor. De score van dit deel wordt alleen bewaard voor het wereldrapport na de baas.
   metUitslag(verder) {
     if (this.baas) baasVerslagen(this);
-    const u = uitslag(this);
-    if (!u || !this.hud || !this.hud.toonUitslag) { verder(); return; }
-    this.hud.toonUitslag(u, verder);
+    uitslag(this);
+    verder();
   }
 
   // Link naar een volgend deel. Kwam je via de kaart (het hele spel), dan onthoudt de link dat,
