@@ -1,5 +1,5 @@
-// Eindbaas van de voedselwereld Noord (deel 5, Het Groene Veld): De Grote Grijper.
-// Een reuzengrijper uit een grijpautomaat, van een grote keten. Hij grijpt de oogst van de buurt weg.
+// Eindbaas van de voedselwereld Noord (deel 5, Het Groene Veld): De Grote Grijpers (meervoud, Q 1-12).
+// Reuzengrijpers uit een grijpautomaat, van de grote ketens. Ze grijpen de oogst van de buurt weg.
 // Hij hangt aan een staalkabel boven het veld (de kraan zelf zit hoog boven het scherm).
 //
 // Regels (12 treffers, 4 per fase):
@@ -7,6 +7,9 @@
 //   Raak je zijn vingers, dan doet dat pijn. Mist hij, dan zit hij even vast in de grond: sla zijn kop (of stuiter erop).
 // - Fase 2, Hoog en droog: hij hangt hoog en gooit groentekisten (een schaduw laat zien waar). Klim op de stapels kisten
 //   en raak zijn kabel (bliksem, of je zwaard): dan valt hij neer en kun je zijn kop slaan (twee keer per val).
+//   Q 1-12: in deze fase komt er een TWEEDE grijper bij (Hulpgrijper hieronder): kleiner, hij volgt je en klapt omlaag
+//   zoals de grote in fase 1. Een klap op zijn kop als hij vastzit duwt hem even weg. De twee staan nooit over elkaar:
+//   ze houden altijd minstens AFSTAND pixels tussen zich (zie houdUitElkaar). In fase 3 vliegt de tweede weg.
 // - Fase 3, Slingeren: hij balt zijn vingers en slingert als een sloopkogel over het veld (spring over hem heen,
 //   of wacht op een stapel). Zijn kassa-hart zit op de kabel erboven: spring op zijn kop, rijd mee en sla het hart.
 //   Ook de schildstoot telt.
@@ -20,9 +23,11 @@ const Rect = Phaser.Geom.Rectangle;
 const SCHAAL = 0.75;          // het plaatje is 128x128: zo is hij 96 groot
 const PER_FASE = 4;
 const WAARSCHUW = [800, 650, 500];
+const AFSTAND = 112;          // Q 1-12: de twee grijpers overlappen nooit (de grote is 96 breed, de kleine 72)
 const KRETEN = {
   intro: 'Wat een mooie oogst! Die neem ik mee. Voor de schappen. Voor de winst!',
-  fase2: 'Je krijgt me niet te pakken! Ik hang hier boven alles.',
+  fase2: 'Je krijgt me niet te pakken! Ik hang hier boven alles. En ik heb een collega!',
+  tweede: 'Grijpen? Daar ben ik ook goed in!',
   fase3: 'Genoeg! Dan sloop ik het hele veld!',
   geraakt: ['Au! Mijn marge!', 'Kraak!', 'Dat staat niet in het contract!', 'Hé! Afblijven!'],
   grijp: ['GRIJP!', 'Hebbes!', 'Alles is van mij!'],
@@ -55,6 +60,7 @@ export class GroteGrijper {
     this.kisten = [];
     this.bewoners = [];
     this.kabelHeel = true;
+    this.hulp = null;           // de tweede grijper (fase 2)
     this.lijf = scene.add.image(this.kx, this.ky, this.bestaat('baas_grijper') ? 'baas_grijper' : '__WHITE')
       .setOrigin(0.5, 0).setScale(SCHAAL).setDepth(8).setVisible(false);
     this.kabel = scene.add.graphics().setDepth(7);
@@ -176,7 +182,7 @@ export class GroteGrijper {
 
   maakBalk() {
     const s = this.s;
-    this.balkNaam = s.add.text(200, 200, 'DE GROTE GRIJPER', {
+    this.balkNaam = s.add.text(200, 200, 'DE GROTE GRIJPERS', {
       fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 2,
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(45);
     this.balk = s.add.graphics().setScrollFactor(0).setDepth(45);
@@ -324,6 +330,10 @@ export class GroteGrijper {
       this.ky = d.as.y + Math.cos(d.th) * d.L - 48;
     }
 
+    if (this.hulp) {
+      this.hulp.bijwerken(dt);
+      if (this.hulp.klaar) this.hulp = null; else this.houdUitElkaar();
+    }
     // De plank op zijn kop: meerijden in fase 3.
     // De plank op zijn kop (fase 3): sta je erop, dan schuif je mee (zelf, want de held zet zijn eigen vaart).
     if (this.plank.body.enable) {
@@ -394,9 +404,31 @@ export class GroteGrijper {
     r(this.hartVlak, 0xff00ff);
   }
 
+  // Q 1-12: de twee grijpers staan nooit over elkaar. Wie vrij kan bewegen (volgen / hoog hangen) schuift opzij;
+  // kunnen ze allebei, dan schuiven ze allebei de helft. Zit er een tegen de rand, dan schuift de ander.
+  houdUitElkaar() {
+    const h = this.hulp; if (!h || h.weggaan) return;
+    const dx = h.x - this.kx; const tekort = AFSTAND - Math.abs(dx);
+    if (tekort <= 0) return;
+    const kant = dx === 0 ? (h.x < this.midden ? -1 : 1) : Math.sign(dx);
+    const grootVrij = this.staat === 'hoog' || this.staat === 'volg';
+    const kleinVrij = h.vrij;
+    const lo = this.links + 40; const hi = this.rechts - 40;
+    let deelKlein = kleinVrij ? (grootVrij ? 0.5 : 1) : 0;
+    // de kleine kan niet verder dan de rand: de rest moet de grote doen
+    const kleinDoel = Phaser.Math.Clamp(h.x + kant * tekort * deelKlein, lo, hi);
+    const gedaan = Math.abs(kleinDoel - h.x);
+    h.x = kleinDoel;
+    const rest = tekort - gedaan;
+    if (rest > 0) this.kx = Phaser.Math.Clamp(this.kx - kant * rest, lo, hi);
+    // Lukt het nog steeds niet (de grote zit vast en de kleine zit klem), dan wacht de kleine met zakken.
+    if (Math.abs(h.x - this.kx) < AFSTAND - 1) h.blokkeer();
+  }
+
   // ---------- Raken en geraakt worden
   raakSlag(vlak) {
     if (!this.gestart || this.over) return;
+    if (this.hulp && this.hulp.raakSlag(vlak)) return;
     if (this.fase === 1 && this.staat === 'hoog' && raakt(vlak, this.kabelVlak)) { this.knapKabel(); return; }
     if (this.fase === 2) { const h = this.hartVlak; if (h && raakt(vlak, h)) this.raakHart(); return; }
     if (raakt(vlak, this.kopVlak)) this.raakKop();
@@ -405,6 +437,7 @@ export class GroteGrijper {
   // Het bliksemschot: in fase 2 knapt het de kabel. Verder telt het als een klap.
   raakBliksem(vlak) {
     if (!this.gestart || this.over) return false;
+    if (this.hulp && this.hulp.raakSlag(vlak)) return true;
     if (this.fase === 1 && this.staat === 'hoog' && raakt(vlak, this.kabelVlak)) { this.knapKabel(); return true; }
     if (this.fase === 2) { const h = this.hartVlak; if (h && raakt(vlak, h)) { this.raakHart(); return true; } return false; }
     if (raakt(vlak, this.kopVlak) && this.raakbaar) { this.raakKop(); return true; }
@@ -472,8 +505,11 @@ export class GroteGrijper {
       this.omhoog(() => {}, this.vloer - 150);
       this.later(1600, () => this.tip('Hij hangt te hoog! Klim op de kisten en raak zijn kabel. Met je bliksem gaat het makkelijkst!', 1));
       this.later(2400, () => this.fase2Lus());
+      // Niet via later(): een geknapte kabel zou deze afspraak anders annuleren.
+      this.s.time.delayedCall(2600, () => { if (!this.over && this.fase === 1 && !this.hulp) this.hulp = new Hulpgrijper(this); });
     } else {
       this.kisten.forEach((c) => { c.beeld.destroy(); c.schaduw.destroy(); }); this.kisten = [];
+      if (this.hulp) { this.hulp.weg(); }
       this.kabelHeel = true;
       this.praat(this.lijf, KRETEN.fase3, 2600);
       this.omhoog(() => {}, this.vloer - 160);
@@ -488,6 +524,7 @@ export class GroteGrijper {
     this.over = true; this.token += 1;
     this.raakbaar = false; this.gevaar = false;
     this.plank.body.enable = false;
+    if (this.hulp) this.hulp.weg();
     this.kisten.forEach((c) => { c.beeld.destroy(); c.schaduw.destroy(); }); this.kisten = [];
     this.hart.setVisible(false);
     this.tekenBalk();
@@ -531,9 +568,9 @@ export class GroteGrijper {
     const P = (tekst) => ({ spreker: 'Voedselpionier', portret: portret('portret_nd_menno'), tekst });
     const B = (tekst) => ({ spreker: 'Boerin', portret: portret('portret_nd_oogst'), tekst });
     const gesprek = [
-      P('Het is je gelukt! De Grote Grijper ligt plat. En kijk: alle oogst rolt terug het veld op.'),
+      P('Het is je gelukt! De Grote Grijpers zijn weg. En kijk: alle oogst rolt terug het veld op.'),
       B('Onze kolen, onze pompoenen, onze appels. Die gaan naar de buurtmaaltijd, de voedselbank en de markt.'),
-      P('Eten is van ons allemaal. Als we samen telen, samen koken en samen delen, heeft niemand een grijper nodig.'),
+      P('Eten is van ons allemaal. Als we samen telen, samen koken en samen delen, heeft niemand grijpers nodig.'),
       P('Neem dit mee: een rank van onze bonen. De Rankenhaak. Houd D vast bij een knoop van bonenrank, en slinger!'),
       P('Bij Centraal wacht De Greep, de baas van alle grijpers. Met de haak kom je overal. Succes, held!'),
     ];
@@ -546,5 +583,81 @@ export class GroteGrijper {
       geefHaak(s);
       s.levelKlaar(s.levelData.klaarTekst || 'Gehaald!');
     });
+  }
+}
+
+// De tweede grijper (Q 1-12, fase 2 van het gevecht): kleiner, volgt je over het veld, trilt, en klapt omlaag.
+// Zit hij vast, dan kun je zijn kop slaan: dan schiet hij omhoog en is hij even versuft. Hij telt niet mee voor de balk.
+class Hulpgrijper {
+  constructor(baas) {
+    this.b = baas; const s = baas.s;
+    this.x = baas.held.x < baas.midden ? baas.rechts - 60 : baas.links + 60;
+    this.y = baas.boven - 120; this.staat = 'binnen'; this.gevaar = false; this.raakbaar = false;
+    this.klaar = false; this.weggaan = false; this.wacht = 0; this.tijd = 0;
+    const sl = baas.bestaat('baas_grijper') ? 'baas_grijper' : '__WHITE';
+    this.lijf = s.add.image(this.x, this.y, sl).setOrigin(0.5, 0).setScale(0.56).setDepth(8).setTint(0xb8d0ff);
+    this.kabel = s.add.graphics().setDepth(7);
+    s.tweens.add({ targets: this, y: baas.vloer - 190, duration: 1000, ease: 'Back.out', onComplete: () => {
+      if (this.weggaan) return;
+      baas.praat(this.lijf, KRETEN.tweede, 2200);
+      this.volg();
+    } });
+  }
+  get vrij() { return this.staat === 'volg' || this.staat === 'binnen'; }
+  get H() { return 72; }
+  get kopVlak() { return new Rect(this.x - 22, this.y + 4, 44, 30); }
+  get vingerVlak() { return new Rect(this.x - 25, this.y + 34, 50, 36); }
+  later(ms, fn) { this.b.s.time.delayedCall(ms, () => { if (!this.weggaan && !this.b.over) fn(); }); }
+  zet(stand) { const k = { open: 'baas_grijper', dicht: 'baas_grijper_dicht', ko: 'baas_grijper_ko' }[stand]; if (this.b.bestaat(k)) this.lijf.setTexture(k); }
+  volg() { this.staat = 'volg'; this.gevaar = false; this.raakbaar = false; this.zet('open'); this.later(1500, () => this.mik()); }
+  mik() { if (this.staat !== 'volg') return; this.staat = 'mik'; this.lijf.setTint(0xffe066); this.later(850, () => { this.lijf.setTint(0xb8d0ff); this.staat = 'zak'; this.gevaar = true; }); }
+  blokkeer() { if (this.staat === 'mik') { this.staat = 'volg'; this.lijf.setTint(0xb8d0ff); this.later(500, () => this.mik()); } }
+  klapNeer() {
+    this.staat = 'vast'; this.gevaar = false; this.raakbaar = true; this.zet('dicht');
+    this.y = this.b.vloer - this.H; this.b.stof(this.x, this.b.vloer - 4, 6); this.b.s.cameras.main.shake(100, 0.005);
+    this.later(1500, () => { if (this.staat === 'vast') this.omhoog(600); });
+  }
+  omhoog(rust) {
+    this.staat = 'omhoog'; this.gevaar = false; this.raakbaar = false; this.zet('open');
+    this.b.s.tweens.add({ targets: this, y: this.b.vloer - 190, duration: 600, ease: 'Sine.inOut', onComplete: () => {
+      if (this.weggaan || this.b.over) return; this.staat = 'rust'; this.later(rust, () => this.volg());
+    } });
+  }
+  raakSlag(vlak) {
+    if (!this.raakbaar || !raakt(vlak, this.kopVlak)) return false;
+    this.raakbaar = false; this.lijf.setTintFill(0xffffff);
+    this.b.s.time.delayedCall(90, () => this.lijf.setTint(0xb8d0ff));
+    this.b.groente(this.x, this.y + 40, 4);
+    this.b.praat(this.lijf, Phaser.Utils.Array.GetRandom(['Au!', 'Mijn knoppen!', 'Oei!']), 800);
+    this.omhoog(1800);   // versuft: even rust
+    return true;
+  }
+  weg() {
+    if (this.weggaan) return; this.weggaan = true; this.gevaar = false; this.raakbaar = false;
+    this.b.praat(this.lijf, 'Ik ben weg! Zoek het zelf maar uit, baas!', 1600);
+    this.b.s.tweens.add({ targets: this, y: this.b.boven - 160, duration: 900, ease: 'Back.in', onComplete: () => {
+      this.lijf.destroy(); this.kabel.destroy(); this.klaar = true;
+    } });
+  }
+  bijwerken(dt) {
+    const b = this.b; const held = b.held; this.tijd += dt;
+    if (this.staat === 'volg') {
+      const doel = Phaser.Math.Clamp(held.x, b.links + 40, b.rechts - 40);
+      this.x += Phaser.Math.Clamp(doel - this.x, -95 * dt, 95 * dt);
+      this.y = b.vloer - 190 + Math.sin(this.tijd * 3.4) * 3;
+    } else if (this.staat === 'zak') {
+      this.y += 400 * dt;
+      if (this.y + this.H >= b.vloer) this.klapNeer();
+    }
+    if (!this.lijf.active) return;
+    this.lijf.setPosition(this.x + (this.staat === 'mik' ? Math.sin(this.tijd * 60) * 2 : 0), this.y);
+    const g = this.kabel; g.clear();
+    g.lineStyle(3, 0x1a1423).lineBetween(this.x, b.boven - 40, this.x, this.y + 4);
+    g.lineStyle(1, 0xc8c4cc).lineBetween(this.x, b.boven - 40, this.x, this.y + 4);
+    if (this.gevaar && raakt(this.vingerVlak, held.raakVak)) { if (held.raak(this.x)) b.s.hud.werkBij(); }
+    if (location.search.includes('vlakken') && b.debug) {
+      b.debug.lineStyle(1, this.raakbaar ? 0x00ff00 : 0xffff00, 1).strokeRect(this.kopVlak.x, this.kopVlak.y, 44, 30);
+      b.debug.lineStyle(1, this.gevaar ? 0xff0000 : 0x888888, 1).strokeRect(this.vingerVlak.x, this.vingerVlak.y, 50, 36);
+    }
   }
 }

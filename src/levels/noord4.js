@@ -48,7 +48,6 @@ export const noord4 = {
   ],
   ladders: [],
   vijanden: [
-    { naam: 'Deelscooter', x: 52, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 8, vloer: 34 }, { naam: 'Noorderling', x: 27, vloer: 34 }, { naam: 'Noorderling', x: 62, vloer: 34 },
     { naam: 'Noorderling', x: 86, vloer: 34 }, { naam: 'Noorderling', x: 102, vloer: 34 }, { naam: 'Noorderling', x: 132, vloer: 34 },
@@ -60,7 +59,7 @@ export const noord4 = {
     regels: [
       { spreker: 'Status Quo', tekst: 'Hmm. Appels, bonen, bijen. Alles door vrijwilligers. Geen winst.' },
       { spreker: 'Status Quo', tekst: 'Niet rendabel. Dit veld wordt een parkeerplaats. Zo gaat dat nu eenmaal.' },
-      { spreker: 'Status Quo', tekst: 'De Grote Grijper haalt de oogst wel op. Alles blijft zoals het is.' },
+      { spreker: 'Status Quo', tekst: 'De Grote Grijpers halen de oogst wel op. Alles blijft zoals het is.' },
     ],
     slachtoffers: [{ x: 147, tekst: 'Hé! Dat is onze moestuin!' }],
   })],
@@ -135,7 +134,7 @@ export const noord4 = {
     ],
     [ // 5 boerin van NoordOogst
       { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Dit is NoordOogst: een boomgaard, bijen en groente, van en voor de buurt. Iedereen mag meehelpen en meeoogsten.' },
-      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Maar De Grote Grijper wil ons veld hebben. Hij staat op Het Groene Veld, verderop.' },
+      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Maar De Grote Grijpers willen ons veld hebben. Ze staan op Het Groene Veld, verderop.' },
     ],
   ],
 };

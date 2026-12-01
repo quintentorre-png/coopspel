@@ -2,7 +2,7 @@
 // Gemaakt met project-map art/noord/stijlgids/level2.py (pas dat script aan en draai het opnieuw).
 //   0-24     Metrostation Noorderpark: de trap op, het perron met de metro, het ovale dak als een vliegende schotel.
 //   25-32    Het Noorderparkkanaal: over de futen.
-//   33-72    Het Noorderpark: bomen, het Noorderparkbad (over de daken), deelscooters.
+//   33-72    Het Noorderpark: bomen, het Noorderparkbad (over de daken).
 //   73-147   De Van der Pekbuurt: rode baksteen, steile oranje daken. De winkels van de Van der Pekstraat: via luifels het dak op.
 //   148-181  Het Mosveld: de markt, kramen met groente, fruit en kruiden. Een muur van groentekratten: over de kraam erover.
 //   182-235  Het Mosplein: de bakstenen toren, balkons en luifels. Rechts eruit.
@@ -53,9 +53,6 @@ export const noord2 = {
     // Futen in het Noorderparkkanaal (stapstenen die onderduiken).
     { naam: 'Fuut', x: 28, vloer: 34, plekken: [-1, 2], fase: 0 },
     { naam: 'Fuut', x: 29, vloer: 34, plekken: [2, -1], fase: 1.1 },
-    // Deelscooters in het park.
-    { naam: 'Deelscooter', x: 45, vloer: 34 }, { naam: 'Deelscooter', x: 64, vloer: 34 },
-    { naam: 'Deelscooter', x: 158, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 4, vloer: 34 }, { naam: 'Noorderling', x: 40, vloer: 34 }, { naam: 'Noorderling', x: 70, vloer: 34 },
     { naam: 'Noorderling', x: 84, vloer: 34 }, { naam: 'Noorderling', x: 115, vloer: 34 }, { naam: 'Noorderling', x: 153, vloer: 34 },
@@ -131,7 +128,7 @@ export const noord2 = {
     [ // 4 marktkoopvrouw op het Mosveld
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Verse groente, kruiden, fruit! Alles van boeren uit de buurt.' },
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Wat we niet verkopen, gaat vanavond naar de buurtmaaltijd. Niks weg!' },
-      { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Maar die Grote Grijper koopt de boeren leeg voor de ketens. Daarna liggen onze kramen half leeg.' },
+      { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Maar die Grote Grijpers kopen de boeren leeg voor de ketens. Daarna liggen onze kramen half leeg.' },
     ],
     [ // 5 buurvrouw op het Mosplein
       { spreker: 'Buurvrouw', portret: 'portret_nd_mos', tekst: 'Dit is het Mosplein. Die bakstenen toren staat hier al zestig jaar.' },

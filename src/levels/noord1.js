@@ -6,8 +6,8 @@
 //   125-137  De A'DAM Toren: met de bak van de glazenwassers langs de gevel omhoog, het uitkijkdek op (en de schommel).
 //   138-139  Bouwhek van Overhoeks: daar kom je alleen van bovenaf overheen.
 //   140-162  Overhoeks: de golvende witte balkons af.
-//   163-198  De Tolhuistuin: paviljoen, moestuinbakken van de buurt, deelscooters op het plein.
-//   199-271  De Buiksloterweg: houten dijkhuisjes, oude baksteenhuizen, palingen uit de kademuur. Rechts eruit: naar Noorderpark.
+//   163-198  De Tolhuistuin: paviljoen, moestuinbakken van de buurt.
+//   199-271  De Buiksloterweg: houten dijkhuisjes, oude baksteenhuizen. Rechts eruit: naar Noorderpark.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
 import { NOORD1_DINGEN } from './noord1_dingen.js';
@@ -59,16 +59,13 @@ export const noord1 = {
     { naam: 'Fuut', x: 60, vloer: 34, plekken: [-6, 2, 8], fase: 0.5 },
     // De glazenwassersbak aan de A'DAM Toren: gaat op en neer langs de gevel.
     { naam: 'Gondel', x: 131, vloer: 34, lift: 228 },
-    // Deelscooters zonder berijder, palingen uit de kademuur.
-    { naam: 'Deelscooter', x: 178, vloer: 34 }, { naam: 'Deelscooter', x: 218, vloer: 34 }, { naam: 'Deelscooter', x: 251, vloer: 34 },
-    { naam: 'Paling', x: 202, vloer: 34, afstand: 6, fase: 0 }, { naam: 'Paling', x: 235, vloer: 34, afstand: 6, fase: 0.6 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 2, vloer: 34 }, { naam: 'Noorderling', x: 16, vloer: 34 }, { naam: 'Noorderling', x: 98, vloer: 34 },
     { naam: 'Noorderling', x: 117, vloer: 34 }, { naam: 'Noorderling', x: 171, vloer: 34 }, { naam: 'Noorderling', x: 183, vloer: 34 },
     { naam: 'Noorderling', x: 226, vloer: 34 }, { naam: 'Noorderling', x: 259, vloer: 34 },
   ],
   vanzelfPraten: [1],
-  uitroep: [2, 4, 6],
+  uitroep: [2],
   praters: ['nd_menno', 'nd_pont', 'nd_eye', 'nd_scooter', 'nd_tuin', 'nd_visser'],
   knuffelZinnen: {
     Noorderling: ['Goeiemorgen!', 'Ach, lief!', 'Welkom in Noord!', 'Ga je ook naar de markt?', 'Wat een held!'],
@@ -125,7 +122,7 @@ export const noord1 = {
     [ // 1 de voedselpionier: geeft de missie van Noord (praat je zelf aan). Likeness van een opdrachtgever (Q 30-11), geen naam in het spel.
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Daar ben je! Fijn. Ik wacht al op je. Noord heeft je hulp nodig.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Aan de overkant telen buren samen hun eten: in moestuinen, op daken, bij NoordOogst. Ze koken samen en gooien niks weg.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Maar De Grote Grijper pakt alles af. Hij grijpt de oogst en verkoopt hem aan de grote ketens. De buurt houdt niks over.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Maar De Grote Grijpers pakken alles af. Ze grijpen de oogst en verkopen hem aan de grote ketens. De buurt houdt niks over.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Steek over met de pont, ga door Noord naar Het Groene Veld en laat hem alles teruggeven. Je schildstoot en je bliksem heb je nog. Gebruik ze!' },
     ],
     [ // 2 pontwachter (uitroepteken)
@@ -137,18 +134,18 @@ export const noord1 = {
       { spreker: 'Bezoekster', portret: 'portret_nd_eye', tekst: 'Mooi hè, het EYE? Een filmmuseum, net een witte vogel aan het water.' },
       { spreker: 'Bezoekster', portret: 'portret_nd_eye', tekst: 'Bij de A\'DAM Toren gaan de glazenwassers met een bakje langs de gevel omhoog. Spring erin, dan kom je over het bouwhek.' },
     ],
-    [ // 4 buurvrouw op het plein (uitroep: deelscooters)
-      { spreker: 'Buurvrouw', portret: 'portret_nd_scooter', tekst: 'Kijk uit! Die deelscooters rijden hier zomaar zelf rond, zonder iemand erop.' },
-      { spreker: 'Buurvrouw', portret: 'portret_nd_scooter', tekst: 'Sla er een om. Dan ligt hij stil, en kun je er zelfs op staan.' },
+    [ // 4 buurvrouw op het plein
+      { spreker: 'Buurvrouw', portret: 'portret_nd_scooter', tekst: 'Hoi! Hier op het plein eten we in de zomer samen, met groente uit de tuin.' },
+      { spreker: 'Buurvrouw', portret: 'portret_nd_scooter', tekst: 'Tenminste, als er nog wat te oogsten valt.' },
     ],
     [ // 5 tuinier bij de moestuinbakken van de Tolhuistuin
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Welkom in de Tolhuistuin! Hier kweken buren samen sla, bonen en kruiden.' },
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Maar de laatste tijd verdwijnt onze oogst. Een enorme grijpmachine pakt alles, voor de grote ketens. Wij zien er niks meer van terug.' },
-      { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Ze noemen hem De Grote Grijper. Hij zit bij Het Groene Veld, helemaal in het noorden. Bij NoordOogst weten ze meer.' },
+      { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Ze noemen ze De Grote Grijpers. Ze zitten bij Het Groene Veld, helemaal in het noorden. Bij NoordOogst weten ze meer.' },
     ],
-    [ // 6 visser op de Buiksloterweg (uitroep: palingen)
-      { spreker: 'Visser', portret: 'portret_nd_visser', tekst: 'Pas op, palingen! Ze glippen uit de gaten in de kademuur en schieten zo over het pad.' },
-      { spreker: 'Visser', portret: 'portret_nd_visser', tekst: 'Altijd in hetzelfde ritme. Kijk even goed, en spring op tijd.' },
+    [ // 6 visser op de Buiksloterweg
+      { spreker: 'Visser', portret: 'portret_nd_visser', tekst: 'Vroeger ving ik hier zo een emmer vol. Nu bijt er bijna niks meer.' },
+      { spreker: 'Visser', portret: 'portret_nd_visser', tekst: 'Verderop is het Noorderpark. Daar is de buurt nog volop bezig.' },
     ],
   ],
 };

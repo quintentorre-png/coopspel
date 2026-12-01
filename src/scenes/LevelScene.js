@@ -93,7 +93,7 @@ export class LevelScene extends Phaser.Scene {
     this.vijanden = new Vijandbeheer(this);
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
     // Eindbaas (Zuidoost deel 4): het Olie-Monster op het groene dak van De Groene Hub.
-    // Eindbaas (Noord deel 5): De Grote Grijper boven Het Groene Veld.
+    // Eindbaas (Noord deel 5): De Grote Grijpers boven Het Groene Veld.
     const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster, grotegrijper: GroteGrijper };
     this.baas = BAZEN[this.levelData.baas] ? new BAZEN[this.levelData.baas](this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));

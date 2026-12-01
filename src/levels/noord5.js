@@ -1,7 +1,7 @@
-// Noord, deel 5: Het Groene Veld (Q 30-11: voedselwereld). Het laatste level van Noord: de eindbaas De Grote Grijper.
+// Noord, deel 5: Het Groene Veld (Q 30-11: voedselwereld). Het laatste level van Noord: de eindbazen De Grote Grijpers.
 // Gemaakt met project-map art/noord/stijlgids/level5.py (pas dat script aan en draai het opnieuw).
 //   0-43     Het Groene Veld: oogstkramen, de buren waarschuwen je.
-//   44-68    De arena (één scherm): stapels groentekisten. De Grote Grijper hangt aan zijn kabel boven het veld.
+//   44-68    De arena (één scherm): stapels groentekisten. De Grote Grijpers hangen aan hun kabels boven het veld.
 //            Zie src/objects/baas/GroteGrijper.js. Na de baas: de Voedselpionier geeft je de Rankenhaak.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
@@ -14,7 +14,7 @@ export const noord5 = {
   art: 'noord5', // plaatjes in assets/noord5/ (erft noord4 -> noord3 -> noord2 -> noord1 -> ...)
   vaardigheden: { zwaard: true, schildstoot: true, bliksem: true },
   volgende: 'ij',  // met de rankenhaak over het IJ terug naar Centraal (Q 30-11), daarna de eindwereld
-  klaarTekst: 'De Grote Grijper verslagen! De oogst is weer van de buurt.',
+  klaarTekst: 'De Grote Grijpers verslagen! De oogst is weer van de buurt.',
   baas: 'grotegrijper',
   // De arena (in tegels): van x tot x (muren van kisten), vloer = rij van de grond, start = hier begint het gevecht.
   arena: { van: 44, tot: 69, vloer: 34, start: 48 },
@@ -87,7 +87,7 @@ export const noord5 = {
   ],
   gesprekken: [
     [ // 1 boer op het veld (spreekt je zelf aan: de waarschuwing voor de baas)
-      { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'Daar ben je! Kijk, boven het veld. De Grote Grijper. Hij grijpt alles wat wij samen telen.' },
+      { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'Daar ben je! Kijk, boven het veld. De Grote Grijpers. Ze grijpen alles wat wij samen telen.' },
       { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'Onze kolen, onze pompoenen. Hij verkoopt ze straks terug in de supermarkt, voor het dubbele.' },
       { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'We hebben kisten opgestapeld op het veld. Klim erop als het moet. Wij staan achter je!' },
     ],
