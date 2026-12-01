@@ -40,10 +40,30 @@
   "ding_meubel_19": "dingen/meubel_19.png",
   "ding_meubel_20": "dingen/meubel_20.png",
   "ding_meubel_21": "dingen/meubel_21.png",
-  "ding_meubel_22": "dingen/meubel_22.png"
+  "ding_meubel_22": "dingen/meubel_22.png",
+  "portret_zo_initiatiefnemer": "portretten/portret_zo_initiatiefnemer.png"
  },
- "stroken": {},
- "anims": {},
+ "stroken": {
+  "zo_initiatiefnemer": {
+   "bestand": "personen/zo_initiatiefnemer.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 1.0
+  }
+ },
+ "anims": {
+  "zo_initiatiefnemer_stil": {
+   "strook": "zo_initiatiefnemer",
+   "frames": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "fps": 4,
+   "herhaal": true
+  }
+ },
  "lagen": [
   {
    "bestand": "achtergrond/lucht.png",

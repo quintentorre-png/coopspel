@@ -9,7 +9,7 @@ import * as Beweging from './HeldBeweging.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
+  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', speerworp: 'slaan', mikken: 'stil', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -398,7 +398,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.hangt) return this.optrekTijd > 0 ? 'optrekken' : 'hangen';
     if (this.dashSlagTijd > 0) return 'dashslag';
     if (this.dashTijd > 0) return 'dash';
-    if (this.werpTijd > 0) return 'werpen'; // bliksem gooien als Zeus
+    if (this.werpTijd > 0) return 'speerworp'; // bliksem gooien als een speer (Q 1-12)
+    if (this.laadtBliksem >= 0.35) return 'mikken'; // bliksem vasthouden: arm naar achteren, klaar om te gooien
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
       && /^heldz_(slaan|bukslaan|omhoogslaan|dashslag|slag\d)$/.test(this.anims.currentAnim.key) && this.slagPauze > 0)) {
@@ -432,7 +433,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     const metZwaard = this.zwaard && anims.exists(`heldz_${staat}`);
     const vorige = this.anims.currentAnim && this.anims.currentAnim.key;
     speel(this, metZwaard ? 'heldz' : 'held', staat);
-    if (this.herstartWerp && staat === 'werpen') {
+    if (this.herstartWerp && staat === 'speerworp') {
       this.herstartWerp = false;
       if (this.anims.currentAnim) this.play(this.anims.currentAnim.key);
     }

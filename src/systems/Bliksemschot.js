@@ -1,15 +1,16 @@
 // De kracht van energiecoöperaties (beloning na het Olie-Monster, Zuidoost deel 4, Q 30-11):
-// het bliksemschot. Geen eigen knop meer (Q 30-11): houd de slaanknop (X; telefoon: X) 1 seconde (Q 30-11, eerst 1,5)
-// vast, de held laadt zichtbaar op, en bij loslaten schiet hij. Geen wachttijd daarna.
+// het bliksemschot. Geen eigen knop meer (Q 30-11): houd de slaanknop (X; telefoon: X) een halve seconde (Q 1-12, eerst 1)
+// vast, de held laadt zichtbaar op en neemt de speerwerphouding aan, en bij loslaten gooit hij. Geen wachttijd daarna.
 // Een flits schiet recht vooruit en raakt wat hij tegenkomt, ook wat te hoog of te ver is voor je zwaard.
-// Bij loslaten de Zeus-worp (heldz_werpen): bliksem slaat in je hand, dan gooi je hem. held.laadtBliksem (0 tot 1) tijdens opladen, scene.events 'bliksem-werp' bij het loslaten van de schicht.
+// Speerworp (Q 1-12, i.p.v. de Zeus-worp met bliksem uit de lucht): tijdens het vasthouden 'mikken' (arm naar achteren),
+// bij loslaten een korte worp recht vooruit. Beelden uit heldz_werpen. held.laadtBliksem (0 tot 1) tijdens opladen, scene.events 'bliksem-werp' bij het loslaten van de schicht.
 // Aan: vaardigheden.bliksem (bewaard in de registry en in de browser). Testen: ?bliksem in de link.
 // Geven na de baas: geefBliksem(scene). Werkt hetzelfde als de schildstoot (Schildstoot.js).
 
 import { geluid } from '../geluid/Geluid.js';
 
 const SLEUTEL = 'coopspel_bliksem';
-export const BLIKSEM = { OPLADEN_MS: 1000, SNELHEID: 520, BEREIK: 300, KRACHT: 2 };
+export const BLIKSEM = { OPLADEN_MS: 500, SNELHEID: 520, BEREIK: 300, KRACHT: 2 };
 
 export function heeftBliksem(scene) {
   if (scene.registry.get('bliksem')) return true;
@@ -44,8 +45,9 @@ export function werkBliksemBij(scene, dt) {
   const laad = bliksemKlaar(scene);
   held.laadtBliksem = laad;
   tekenLading(scene, laad);
-  // Tijdens de worp op de grond even stilstaan (in de lucht mag je doorzweven).
-  if (held.werpTijd > 0 && held.opGrond) held.setVelocityX(held.body.velocity.x * 0.6);
+  maakSpeerAnims(scene);
+  // Tijdens het mikken en de worp op de grond stilstaan (in de lucht mag je doorzweven).
+  if ((held.werpTijd > 0 || laad >= 0.35) && held.opGrond) held.setVelocityX(held.body.velocity.x * 0.5);
   (scene.flitsen || []).forEach((f) => beweeg(scene, f, dt));
   if (scene.flitsen) scene.flitsen = scene.flitsen.filter((f) => f.actief);
 }
@@ -82,38 +84,21 @@ function tekenLading(scene, laad) {
   }
 }
 
-// Zeus-worp (Q 30-11): arm omhoog, de bliksem slaat uit de lucht in je hand, dan gooi je hem.
-// De animatie heldz_werpen duurt 11 beelden op 24 per seconde; bij beeld 9 laat je los.
-const WERP_MS = 470, LOS_MS = 370, INSLAG_MS = 130;
+// Speerworp (Q 1-12): beeld 8 van heldz_werpen = arm met de bliksem naar achteren (mikken),
+// beelden 8 tot 10 = de worp naar voren. Kort en krachtig: de schicht vertrekt meteen.
+const WERP_MS = 200, LOS_MS = 60;
+function maakSpeerAnims(scene) {
+  if (scene.anims.exists('heldz_speerworp') || !scene.textures.exists('heldz_werpen')) return;
+  const fr = (lijst) => scene.anims.generateFrameNumbers('heldz_werpen', { frames: lijst });
+  scene.anims.create({ key: 'heldz_mikken', frames: fr([8]), frameRate: 1, repeat: -1 });
+  scene.anims.create({ key: 'heldz_speerworp', frames: fr([8, 9, 10]), frameRate: 18, repeat: 0 });
+}
+
 function werp(scene) {
   const held = scene.held;
   held.werpTijd = WERP_MS;
   held.herstartWerp = true;
-  scene.time.delayedCall(INSLAG_MS, () => inslag(scene));
   scene.time.delayedCall(LOS_MS, () => { if (held.active && !(held.terugslag > 0)) schiet(scene); });
-}
-
-// Een bliksem uit de lucht in de opgeheven hand.
-function inslag(scene) {
-  const held = scene.held;
-  if (!held.active) return;
-  const kant = held.kijkt;
-  const hx = held.x + kant * 6, hy = held.body.bottom - 78;
-  const top = scene.cameras.main.worldView.y - 4;
-  const g = scene.add.graphics().setDepth(14);
-  const punten = [[hx + Phaser.Math.Between(-30, 30), top]];
-  const n = 7;
-  for (let i = 1; i < n; i++) {
-    const t = i / n;
-    punten.push([Phaser.Math.Linear(punten[0][0], hx, t) + Phaser.Math.Between(-9, 9), Phaser.Math.Linear(top, hy, t)]);
-  }
-  punten.push([hx, hy]);
-  const lijn = (dik, kleur, a) => { g.lineStyle(dik, kleur, a).beginPath().moveTo(...punten[0]); punten.forEach((p) => g.lineTo(...p)); g.strokePath(); };
-  lijn(7, 0xf2b33d, 0.45); lijn(3, 0xfff4b0, 1); lijn(1, 0xffffff, 1);
-  const gloed = scene.add.circle(hx, hy, 8, 0xfff4b0, 0.9).setDepth(13);
-  scene.tweens.add({ targets: gloed, scale: 2.6, alpha: 0, duration: 240, onComplete: () => gloed.destroy() });
-  scene.tweens.add({ targets: g, alpha: 0, duration: 200, delay: 60, onComplete: () => g.destroy() });
-  scene.cameras.main.flash(60, 255, 244, 176, false);
 }
 
 function schiet(scene) {
