@@ -1,7 +1,7 @@
 // Met z'n vijven in Ru Paré (Q 1-12): je stapt binnen met je eigen figuur, daarna komen de twee anderen ook
 // binnen (zelfde deur). Ze lopen achter je aan. Na het gesprek krijgen jullie alle drie tegelijk je spullen van
 // de Community Wealth Building man en de Ru Paré-vrouw: het zwaard, de bokshandschoenen en de twee zonneschijven.
-// Jullie houden ze omhoog, een high five ("SAMEN!"), en de twee anderen springen in het wisselknopje linksboven.
+// Jullie houden ze omhoog, een high five ("SAMEN!"), en de twee anderen blijven staan als maatjes (Maatjes.js).
 // Gebruik: in een level systemen: [maakDrietal] en drietal: { kamer: 'buurtkamer' }. LevelScene.krijgZwaard roept
 // scene.drietal.geefSpullen() en scene.drietal.samen() aan.
 import { VOLGORDE, FIGUREN, VUIST, kiesAnim, huidigeFiguur } from './Figuren.js';
@@ -83,7 +83,7 @@ class Drietal {
         geluid.effect('springen', { toon: 0.8, volume: 0.3 });
         s.tweens.add({ targets: a, alpha: 1, duration: 220 });
         a.binnenGekomen = true;
-        this.zegHoi(a, i === 0 ? 'Wacht op ons!' : 'Wij doen ook mee!');
+        this.zegHoi(a, i === 0 ? `${FIGUREN[id].roep}: Wacht op ons!` : `${FIGUREN[id].roep}: Wij doen ook mee!`);
       });
     });
   }
@@ -144,7 +144,7 @@ class Drietal {
     this.anderen.forEach((a, i) => { a.binnenGekomen = true; a.setAlpha(1); a.x = held.x - AFSTAND[i]; });
   }
 
-  // High five en dan springen de twee anderen in het wisselknopje linksboven.
+  // High five, en daarna blijven de twee anderen hier staan als maatjes (Maatjes.js): omhoog bij hen = inwisselen.
   samen() {
     const s = this.scene; const held = s.held;
     this.klaar = true;
@@ -155,20 +155,9 @@ class Drietal {
     s.tweens.add({ targets: t, alpha: 0, y: t.y - 10, delay: 1400, duration: 400, onComplete: () => t.destroy() });
     geluid.effect('munt', { toon: 1.3 });
     s.hartjes && s.hartjes(held.x - 16, held.body.top - 6, 5);
-    const cam = s.cameras.main;
-    this.anderen.forEach((a, i) => {
-      s.time.delayedCall(900 + i * 200, () => {
-        if (!a.active) return;
-        // Naar het knopje linksboven (in beeld: 10, 10).
-        s.tweens.add({
-          targets: a, x: cam.worldView.left + 10, y: cam.worldView.top + 24, scale: 0.15, alpha: 0.2,
-          duration: 520, ease: 'Cubic.easeIn',
-          onComplete: () => {
-            a.destroy();
-            if (s.hud && s.hud.wisselknop) s.hud.wisselknop.knipper();
-          },
-        });
-      });
+    s.time.delayedCall(900, () => {
+      if (s.maatjes) s.maatjes.neem(this.anderen);
+      this.anderen = [];
     });
   }
 

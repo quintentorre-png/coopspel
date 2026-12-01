@@ -8,6 +8,8 @@ import { Persoon } from '../objects/Persoon.js';
 import { speel } from './Art.js';
 import { markeerGehaald } from '../kaart/plekken.js';
 import { baasVerslagen } from './Score.js';
+import { VOLGORDE, kiesAnim } from './Figuren.js';
+import { voeten } from './Drietal.js';
 
 export const einde = (o = {}) => (scene, level) => {
   const vloer = (o.vloer ?? 34) * TEGEL;
@@ -54,8 +56,24 @@ export const einde = (o = {}) => (scene, level) => {
       });
       return p;
     });
+    // Q 1-12: je twee maatjes (de andere figuren) komen ook en staan vlak naast je.
+    const eigen = held.fig ? held.fig.id : 'sterk';
+    const buren = VOLGORDE.filter((id) => id !== eigen).map((id, i) => {
+      const k = kiesAnim(scene, id, 'lopen', true);
+      if (!k) return null;
+      const a = scene.add.sprite(midden + (i ? 240 : -240), vloer, k).setScale(0.9).setDepth(8).setFlipX(!!i);
+      a.play(k); voeten(a); a.fig = id; a.doel = midden + (i ? 20 : -18);
+      return a;
+    }).filter(Boolean);
+    const buurBinnen = (a) => new Promise((klaar) => scene.tweens.add({ targets: a, x: a.doel, duration: 1500, ease: 'Sine.out', onComplete: () => {
+      const k = kiesAnim(scene, a.fig, 'stil', true); if (k) { a.play(k); voeten(a); }
+      a.setFlipX(a.x > midden);
+      klaar();
+    } }));
     await Promise.all([...mensen.map((p, i) => loopBinnen(p, midden + plekken[i], 1400 + i * 200)),
-      ...maatjes.filter(Boolean).map((p) => loopBinnen(p, p.doel, 1700))]);
+      ...maatjes.filter(Boolean).map((p) => loopBinnen(p, p.doel, 1700)), ...buren.map(buurBinnen)]);
+    // Bij het bedankje steken jullie alle drie je spullen omhoog.
+    buren.forEach((a) => { const k = kiesAnim(scene, a.fig, 'omhoog', true); if (k) { a.play(k); voeten(a); const b = a.anims.currentAnim.frames; a.anims.pause(b[b.length - 1]); } });
     held.setPosition(midden, held.y);
     const praten = (regels) => new Promise((klaar) => {
       scene.inGesprek = true; scene.physics.pause();

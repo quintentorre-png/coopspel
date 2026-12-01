@@ -6,10 +6,7 @@ import { Uitleg } from '../ui/Uitleg.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { bliksemKlaar } from '../systems/Bliksemschot.js';
 import { totaal, uitslagTekst } from '../systems/Score.js';
-import { Wisselknop } from '../ui/Wisselknop.js';
 
-// Hartjes beginnen rechts van het wisselknopje (Q 1-12: knopje linksboven, vóór de hartjes).
-const HART_X = 27;
 
 export class HudScene extends Phaser.Scene {
   constructor() { super('hud'); }
@@ -18,7 +15,6 @@ export class HudScene extends Phaser.Scene {
 
   create() {
     this.harten = [];
-    this.wisselknop = new Wisselknop(this);
     this.maakHarten();
     this.muntTekst = this.add.text(BREEDTE - 26, 6, '', { fontFamily: 'monospace', fontSize: '9px', color: '#ffffff' }).setOrigin(1, 0);
     // Score (Q 1-12): bovenin het midden, met een donker randje zodat je hem overal kunt lezen.
@@ -42,7 +38,7 @@ export class HudScene extends Phaser.Scene {
   // Opnieuw als het aantal verandert (wisselen van figuur: andere hartjes).
   maakHarten() {
     this.harten.forEach((h) => h.destroy());
-    const x0 = this.wisselknop && this.wisselknop.zichtbaar ? HART_X : 8;
+    const x0 = 8;
     this.hartX = x0;
     this.harten = Array.from({ length: this.level.maxLevens || HELD.LEVENS }, (_, i) => this.add.image(x0 + i * 9, 8, 'hart').setOrigin(0));
   }
@@ -89,9 +85,6 @@ export class HudScene extends Phaser.Scene {
   }
 
   update(tijd, deltaMs) {
-    this.wisselknop.werkBij(deltaMs);
-    // Knopje net verschenen (spullen gekregen): de hartjes schuiven op.
-    if ((this.hartX === HART_X) !== this.wisselknop.zichtbaar) { this.maakHarten(); this.werkBij(); }
     this.tekenBliksem();
     this.knoppen.bijwerken();
     this.dialoog.bijwerken(deltaMs / 1000);
