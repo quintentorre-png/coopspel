@@ -10,6 +10,7 @@ import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { maakBekerknop } from './RanglijstScene.js';
 import { geluid } from '../geluid/Geluid.js';
+import { wereldRecord } from '../systems/Score.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 
 const TEKST = { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' };
@@ -58,7 +59,6 @@ export class KaartScene extends Phaser.Scene {
       }
       this.delen[c] = { blok, rand, icoon, diepte: 10 + i };
     });
-    this.add.image(0, 0, 'kaart_kaart_namen').setOrigin(0).setDepth(45);
 
     // Routes als stippelpad (metro) of golfjes (pont), alleen naar plekken die open zijn.
     const pad = this.add.graphics().setDepth(42);
@@ -90,6 +90,7 @@ export class KaartScene extends Phaser.Scene {
       this.add.zone(x, y, 28, 28).setInteractive().setDepth(51).on('pointerdown', () => this.tik(i));
     });
 
+    this.maakNamen(data);
     this.maakWolken();
 
     // Pijltje boven de gekozen plek.
@@ -130,8 +131,8 @@ export class KaartScene extends Phaser.Scene {
 
   grijs(beelden) {
     beelden.forEach((b) => {
-      if (b.preFX) { const fx = b.preFX.addColorMatrix(); fx.grayscale(0.55); fx.brightness(0.85, true); }
-      else b.setTint(0x777777);
+      // Geen preFX (kleurfilter): dat tekent via een tussenbuffer en viel weg sinds de scherpe tekst (Scherp.js).
+      b.setTint(0x8a8690);
     });
   }
 
@@ -169,6 +170,30 @@ export class KaartScene extends Phaser.Scene {
     });
   }
 
+  // Namen van de stadsdelen (Q 1-12): als scherpe tekst, en zo geplaatst dat spelden en het pijltje
+  // ze niet afdekken. Eerst onder het icoon; botst dat, dan een stukje opzij, omlaag of omhoog.
+  maakNamen(data) {
+    const stijl = { fontFamily: 'VT323', fontSize: '10px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 3 };
+    // Waar de spelden zitten, met ruimte voor het vinkje (rechtsboven) en het pijltje erboven.
+    const bezet = this.knoppen.map(({ x, y }) => new Phaser.Geom.Rectangle(x - 7, y - 19, 18, 26));
+    const geplaatst = [];
+    Object.entries(data.stadsdelen).forEach(([c, d]) => {
+      const [ix, iy] = d.icoon;
+      const t = this.add.text(0, 0, d.naam.toUpperCase(), stijl).setOrigin(0.5, 0).setDepth(54);
+      const w = t.width; const h = t.height - 4;
+      const pogingen = [[0, 4], [0, 12], [-(w / 2 + 10), 4], [w / 2 + 10, 4], [0, -h - 18], [0, 20]];
+      let gekozen = pogingen[0];
+      for (const [dx, dy] of pogingen) {
+        const vak = new Phaser.Geom.Rectangle(ix + dx - w / 2, iy + dy + 2, w, h);
+        const raak = bezet.some((r) => Phaser.Geom.Intersects.RectangleToRectangle(r, vak))
+          || geplaatst.some((r) => Phaser.Geom.Intersects.RectangleToRectangle(r, vak));
+        if (!raak && vak.right < KAART_X - 4 && vak.x > 4) { gekozen = [dx, dy]; break; }
+      }
+      t.setPosition(Math.round(ix + gekozen[0]), Math.round(iy + gekozen[1]));
+      geplaatst.push(new Phaser.Geom.Rectangle(t.x - w / 2, t.y + 2, w, h));
+    });
+  }
+
   // Het kaartje rechts: herkenningspunt, naam van het stadsdeel, de plek, de missie en de knop.
   maakKaartje() {
     const x = KAART_X; const b = BREEDTE - x - 2;
@@ -182,12 +207,14 @@ export class KaartScene extends Phaser.Scene {
     this.plaatje = this.add.image(x + 1 + b / 2, 76, 'icoon_F').setScale(2);
     this.plek = this.add.text(x + 7, 98, '', { ...TEKST, fontSize: '7px', color: '#efeae0', wordWrap: { width: b - 12 }, lineSpacing: -3 });
     this.sector = this.add.text(x + 7, 126, '', { ...TEKST, fontSize: '7px', color: '#c8c4c8', wordWrap: { width: b - 12 }, lineSpacing: -3 });
-    this.status = this.add.text(x + 1 + b / 2, 160, '', { ...TEKST, fontStyle: 'bold', align: 'center', wordWrap: { width: b - 10 } }).setOrigin(0.5);
+    this.status = this.add.text(x + 1 + b / 2, 148, '', { ...TEKST, fontStyle: 'bold', align: 'center', wordWrap: { width: b - 10 } }).setOrigin(0.5);
+    // Highscore van deze wereld (Q 1-12), uit het wereldrapport (Score.js).
+    this.record = this.add.text(x + 1 + b / 2, 172, '', { ...TEKST, fontSize: '7px', color: '#ffe14a' }).setOrigin(0.5);
     this.knop = this.add.text(x + 1 + b / 2, 202, '', {
       ...TEKST, fontSize: '10px', fontStyle: 'bold', color: '#1a1423', backgroundColor: '#f2b33d', padding: { x: 7, y: 5 },
     }).setOrigin(0.5).setInteractive();
     this.knop.on('pointerdown', () => this.instappen());
-    k.add([this.band, this.naam, this.plaatje, this.plek, this.sector, this.status, this.knop]);
+    k.add([this.band, this.naam, this.plaatje, this.plek, this.sector, this.status, this.record, this.knop]);
   }
 
   tik(i) { if (this.keuze === i) this.instappen(); else this.kies(i); }
@@ -215,6 +242,14 @@ export class KaartScene extends Phaser.Scene {
     const st = gedaan ? ['GEHAALD!', '#cde07a'] : !bestaat ? ['KOMT NOG', '#9a96a3']
       : !open ? [`Eerst ${vorigeNaam} halen`, '#e8a87c'] : ['', '#ffffff'];
     this.status.setText(st[0]).setColor(st[1]);
+    // Alles onder elkaar, zodat lange regels (twee regels plek of missie) niets overlappen.
+    this.sector.setY(this.plek.y + this.plek.height + 4);
+    let onder = this.sector.y + this.sector.height + 4;
+    if (st[0]) { this.status.setY(onder + this.status.height / 2); onder += this.status.height; }
+    const record = wereldRecord(p.id);
+    this.record.setVisible(bestaat).setText(record ? `Highscore ${record.toLocaleString('nl-NL')}` : 'Nog geen score')
+      .setColor(record ? '#ffe14a' : '#8a8690');
+    this.record.setY(Math.min(onder + 2 + this.record.height / 2, 186 - this.record.height / 2));
     this.knop.setText(open ? 'INSTAPPEN' : 'DICHT').setBackgroundColor(open ? '#f2b33d' : '#4a4458');
   }
 

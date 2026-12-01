@@ -39,6 +39,10 @@ export function bouwLevel(scene, level) {
   const set = kaart.addTilesetImage('tegels_alle', 'tegels_alle', TEGEL, TEGEL, 0, 0, 0);
   const laag = kaart.createLayer(0, set, 0, 0);
   laag.setCollision([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  // Tegels die er wel zijn om op te staan, maar niet te zien (de getekende tussenverdieping in Ru Paré).
+  (level.onzichtbaar || []).forEach(({ vanX, totX, y }) => {
+    for (let x = vanX; x <= totX; x++) { const t = laag.getTileAt(x, y); if (t) t.setVisible(false); }
+  });
 
   // Water in de gaten van de vloer (alleen als er art voor is).
   const waterKolommen = new Set(); // waar water ligt (voor verdrinken, zie Verdrinken.js)

@@ -17,6 +17,7 @@ import { Held } from '../objects/Held.js';
 import { Handschoenen } from '../objects/baas/Handschoenen.js';
 import { OlieMonster } from '../objects/baas/OlieMonster.js';
 import { GroteGrijper } from '../objects/baas/GroteGrijper.js';
+import { Fossiel } from '../objects/baas/Fossiel.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
 import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
@@ -42,6 +43,17 @@ export class LevelScene extends Phaser.Scene {
     this.besturing = new Besturing(this);
     const level = LEVELS[this.levelNaam];
     this.levelData = level;
+    // Na de eerste vijand die je met het zwaard verslaat zegt de held iets (Q 1-12): niemand is dood, ze moeten even bijkomen.
+    const koZin = level.eersteKoZin;
+    if (koZin) {
+      const opKO = (v) => {
+        if (!this.held || !this.held.zwaard || (koZin.soort && v.naam !== koZin.soort)) return;
+        this.events.off('vijandKO', opKO);
+        this.time.delayedCall(900, () => this.held && this.zegIets(this.held, koZin.tekst));
+      };
+      this.events.on('vijandKO', opKO);
+      this.events.once('shutdown', () => this.events.off('vijandKO', opKO));
+    }
     this.toonNamen = !!level.toonNamen;
     // Wat de held in dit level kan (bijv. nog geen zwaard). Wie het zwaard al kreeg, houdt het.
     this.vaardigheden = { ...(level.vaardigheden || {}) };
@@ -100,9 +112,9 @@ export class LevelScene extends Phaser.Scene {
       (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + 10);
     this.vijanden = new Vijandbeheer(this);
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
-    // Eindbaas (Zuidoost deel 4): het Olie-Monster op het groene dak van De Groene Hub.
+    // Eindbaas (Zuidoost deel 4): Fossiel (was het Olie-Monster) op het groene dak van De Groene Hub.
     // Eindbaas (Noord deel 5): De Grote Grijpers boven Het Groene Veld.
-    const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster, grotegrijper: GroteGrijper };
+    const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster, grotegrijper: GroteGrijper, fossiel: Fossiel };
     this.baas = BAZEN[this.levelData.baas] ? new BAZEN[this.levelData.baas](this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));
     // Eigen systemen van een level (bijv. de wolvenjacht of de rijdende metro in de eindwereld).
@@ -123,6 +135,16 @@ export class LevelScene extends Phaser.Scene {
         this.held.setPosition(cp.x, cp.y - 2);
         this.lvl.personen.forEach((q) => { if (q.x < cp.x) q.alGesproken = true; });
       }
+    }
+
+    // Testlink (Q 1-12): &baas zet je meteen bij de baasarena, zonder het level door te lopen.
+    if (zoek.has('baas') && this.levelData.arena && !LevelScene.baasGebruikt && zoek.get('level') === this.levelNaam) {
+      LevelScene.baasGebruikt = true;
+      const a = this.levelData.arena;
+      const x = (a.start + 1) * 16; const y = a.vloer * 16 - 20;
+      this.checkpoint = { x, y };
+      this.held.setPosition(x, y);
+      this.lvl.personen.forEach((q) => { if (q.x < x || q.y > y + 40) q.alGesproken = true; });
     }
 
     // Testlink (Q 1-12): &kracht=schild|bliksem|haak speelt meteen het filmpje van een nieuwe kracht.

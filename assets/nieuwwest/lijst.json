@@ -2023,9 +2023,16 @@
     {
       "bestand": "achtergrond/buurtkamer_binnen.png",
       "x": 253,
-      "y": 4,
+      "y": 0.625,
       "linksboven": true,
       "diepte": -6
+    },
+    {
+      "bestand": "achtergrond/gymvloer.png",
+      "x": 253,
+      "y": 12,
+      "linksboven": true,
+      "diepte": 1
     },
     {
       "bestand": "objecten/metro_lelylaan.png",
