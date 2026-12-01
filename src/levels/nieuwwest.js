@@ -48,8 +48,14 @@ export const nieuwwest = {
     { soort: 'school', vanX: 251, totX: 285 },
     { soort: 'platform', totY: 11 },
     { soort: 'markt', vanX: 70, totX: 149 },
-    { soort: 'park', vanX: 150, totX: 239 },
+    { soort: 'park', vanX: 150, totX: 234 }, // daarna het pleintje voor RuParé
   ],
+  // RuParé: de trap (treetjes) loopt van de stoep naar het bordes voor de glazen puien, 2 tegels hoog.
+  // Daar zit de ingang (de D op rij 9). Het hek van het bordes komt vóór je als je erop staat.
+  eigenDingen: {
+    rupare: { b: 282, h: 134, zak: 7, randje: false, vlakken: [[74, 204, 39]], trap: [18, 7, 74, 39],
+      hekjesUitPlaatje: true, hekjes: [[74, 205, 51, 40]] },
+  },
   // Dingen om op te klimmen (zie src/systems/Dingen.js): x = midden in tegels.
   dingen: [
     // Station Lelylaan
@@ -80,9 +86,11 @@ export const nieuwwest = {
     { soort: 'boot', x: 203, y: 12.95 },
     { soort: 'boot', x: 209.5, y: 12.95 },
     { soort: 'ylamp', x: 218 },
-    { soort: 'zuil', poster: 'tuinenvanwest', x: 226 },
+    { soort: 'zuil', poster: 'tuinenvanwest', x: 221.5 },
     { soort: 'bbq', x: 226 },                       // de barbecue van de buurman (Q 30-11)
-    { soort: 'zuil', poster: 'rupare', x: 232 },
+    { soort: 'zuil', poster: 'rupare', x: 229 },
+    // RuParé (Q 1-12): groot gebouw, met de stalen trap omhoog naar de ingang op het bordes (tools/rupare).
+    { soort: 'rupare', x: 241.6875 },
     // Buiten achter de buurtkamer: oefenen met het zwaard
     { soort: 'zuil', poster: 'cwb', x: 301 },
     { soort: 'lamp', x: 312 },
@@ -107,9 +115,9 @@ export const nieuwwest = {
     "#                                                                               oooooo                                                                                                                                                                     ##                      ###########                                        ",
     "#                                                                                                                                                                                                                                                          ##  #######             ###########                                        ",
     "#                    ooooo                                                                      oooooooooooooooo                 ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                    ",
-    "#                                                                                                                                                                                                                                                          ##                      ###########                             B          ",
+    "#                                                                                                                                                                                                                                                 D        ##                      ###########                             B          ",
     "#                                                                                                                                                                                                                                                          ##                      ###########            B                B          ",
-    "#  P     N          a                C    a       a         r      m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y      C         D    ##  D             M   D ###########   D  C    BB    r     z    BB   m  r   ",
+    "#  P     N          a                C    a       a         r      m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C    BB    r     z    BB   m  r   ",
     "###############################   ##############################################################################################################################         ###############################             #################################################################################################################",
     "###############################   ##############################################################################################################################         ###############################             #################################################################################################################",
   ],
