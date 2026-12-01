@@ -16,4 +16,6 @@ export const NOORD2_DINGEN = {
   kraam_a: {b: 128, h: 116, zak: 0, vlakken: [[10, 118, 106], [8, 118, 29]]}, // marktkraam: het luifeldak, de toonbank
   kraam_b: {b: 128, h: 118, zak: 0, vlakken: [[10, 118, 106], [8, 118, 29]]}, // marktkraam: het luifeldak, de toonbank
   kraam_c: {b: 128, h: 123, zak: 0, vlakken: [[10, 118, 106]]}, // marktkraam met kruiden: het luifeldak
+  duiktoren: {b: 128, h: 147, zak: 13, vlakken: [[22, 103, 127], [52, 107, 82], [17, 40, 62], [67, 112, 25]], klim: [[25, 127, 13]]}, // duiktoren van het buitenbad: hoge plank, middelste plank, bordes, lage plank, ladder
+  bouwsteiger: {b: 256, h: 160, zak: 0, vlakken: [[0, 128, 124], [0, 128, 80], [0, 125, 42], [128, 256, 124], [128, 256, 80]], klim: [[95, 42, 0], [70, 80, 42], [112, 124, 80]]}, // bouwsteiger van de renovatie: planken en ladders
 };

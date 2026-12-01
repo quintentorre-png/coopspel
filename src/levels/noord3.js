@@ -2,10 +2,10 @@
 // Gemaakt met project-map art/noord/stijlgids/level3.py (pas dat script aan en draai het opnieuw).
 //   0-21     De pontsteiger van de NDSM-werf (veer 906 vanaf Centraal).
 //   22-43    Pllek: restaurant van oude zeecontainers, stadsstrand. Over de containers.
-//   44-52    De oude hellingbaan: over de meerpalen.
-//   53-75    De Kraanspoor: glazen kantoor op een oude kraanbaan. Trappenhuis op, over de baan, het dak op.
-//   76-93    Kraan Faralda.
-//   94-99    Insteekhaven: over de meerpalen.
+//   44-74    De oude hellingbaan, vol water: over de meerpalen, dan het trappenhuis van de Kraanspoor op en over de
+//            loopbrug (de Kraanspoor staat op zijn oude kraanbaan boven het water).
+//   75-93    Kraan Faralda: de ladder in de toren op, over de arm naar rechts.
+//   94-103   Het water voor de loods: vanaf de punt van de arm spring je naar de hoge kop van de loods.
 //   100-127  De scheepsbouwloods: graffiti, het dak.
 //   128-153  De IJ-hallen: vlooienmarkt.
 //   154-160  Water: over een meerpaal.
@@ -32,7 +32,7 @@ export const noord3 = {
     { soort: 'ndsm_steiger', x: 11 },
     { soort: 'pllek', x: 33 },
     { soort: 'kraanspoor', x: 63 },
-    { soort: 'faralda', x: 87 },
+    { soort: 'faralda_b', x: 87 },
     { soort: 'loods', x: 112 },
     { soort: 'zuil', poster: 'langetafel', x: 125 },
     { soort: 'ijhallen', x: 141 },
@@ -73,7 +73,7 @@ export const noord3 = {
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
-    "                                                                                                                                                                                                        ",
+    "                                                                                               o  o  o                                                                                                  ",
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
@@ -82,15 +82,15 @@ export const noord3 = {
     "                                                                                                                                    o   o   o   o   o                                                   ",
     "                                                                                                                                                                                                        ",
     "                                                                                                        o   o   o   o   o                                                                               ",
-    "                                                                                                                                                                                                        ",
+    "                                                         o   o   o   o   o                                                                                                                              ",
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                            o o                                         ",
     "                                                                                                                                                                                                        ",
     "                                             o   o  o                                                                                                                                                   ",
     "                                                                                                                                                                                                        ",
-    "  P      N          C         N                ## #                         CN                  ##   C  N                       C        N                   #      C                                   ",
-    "############################################         #########################################      ######################################################       #######################################",
-    "############################################         #########################################      ######################################################       #######################################"
+    "  P      N          C         N                ## #                         CN                       C  N                       C        N                   #      C                                   ",
+    "############################################                               ###################          ##################################################       #######################################",
+    "############################################                               ###################          ##################################################       #######################################"
   ],
   bordjes: [
     { x: 1, y: 29, tekst: 'NDSM-werf' },
@@ -112,7 +112,7 @@ export const noord3 = {
     ],
     [ // 3 kraanmachinist
       { spreker: 'Kraanmachinist', portret: 'portret_nd_kraan', tekst: 'Dit is kraan Faralda. Vroeger tilde hij scheepsdelen, nu zit er een hotel in.' },
-      { spreker: 'Kraanmachinist', portret: 'portret_nd_kraan', tekst: 'De werf is van de makers. Wij houden hem samen draaiende.' },
+      { spreker: 'Kraanmachinist', portret: 'portret_nd_kraan', tekst: 'Wil je over het water? Klim de ladder in de toren op en loop over de arm. Vanaf de punt spring je zo op de loods.' },
     ],
     [ // 4 graffitikunstenaar bij de loods
       { spreker: 'Graffitikunstenaar', portret: 'portret_nd_graffiti', tekst: 'Mooi hè? Deze muren zijn van iedereen. Ik schilder een lange tafel waar de hele buurt aan eet.' },
