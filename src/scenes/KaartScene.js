@@ -9,6 +9,7 @@ import { PLEKKEN, gehaald, naarKaart, extraHarten } from '../kaart/plekken.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { geluid } from '../geluid/Geluid.js';
+import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 
 const TEKST = { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' };
 const KLEUR = { F: '#3fa39b', E: '#e8a87c', B: '#9a96a3', A: '#d64045', N: '#8bbd5a', K: '#7fb4d9', M: '#8a5ab5', T: '#f2b33d' };
@@ -21,6 +22,7 @@ export class KaartScene extends Phaser.Scene {
   init(data) { this.vorige = data && data.vorige; this.nieuwHart = !!(data && data.nieuwHart); }
 
   create() {
+    muziekVoorScherm('titel');   // spoor Geluid
     this.cameras.main.fadeIn(350, 0, 0, 0);
     const data = this.cache.json.get('kaart_stadsdelen');
     this.naarKaart = (p) => naarKaart(data.projectie, p);
