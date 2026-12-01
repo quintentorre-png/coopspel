@@ -4,6 +4,8 @@
 import { aanraak } from '../systems/Besturing.js';
 import { HELD } from '../config.js';
 
+const GOUD = 0xf2b33d;
+
 // Grote knoppen (Q: "veel groter"). Links een kruis om te lopen, omhoog (deur, praten)
 // en omlaag (stuiteren). Rechts maximaal vier knoppen in een ruit, zoals op een spelcomputer (Q 30-11):
 // onder springen (A), links slaan (X, vasthouden = bliksem), rechts dash (D), boven rankenhaak (R).
@@ -44,6 +46,10 @@ export class Aanraakknoppen {
         .setOrigin(0.5).setAlpha(0.9).setDepth(91).setVisible(false);
       return { ...k, img, txt };
     });
+
+    // Wachttijd van de schildstoot op de dashknop: donker met een gouden rand die volloopt (Q 1-12).
+    this.wachtBeeld = scene.add.graphics().setDepth(92);
+    this.wasWachten = false;
 
     // Toon de knoppen zodra iemand het scherm aanraakt (of meteen op een aanraakscherm).
     if (scene.sys.game.device.input.touch) this.zetAan();
@@ -99,5 +105,31 @@ export class Aanraakknoppen {
       aanraak[b.naam] = b.ingedrukt;
       b.img.setAlpha(b.ingedrukt ? 1 : 0.75);
     });
+    this.toonSchildWacht();
+  }
+
+  // De dashknop laat zien hoe lang je nog moet wachten op de volgende schildstoot.
+  toonSchildWacht() {
+    const g = this.wachtBeeld;
+    g.clear();
+    const knop = this.beelden.find((b) => b.naam === 'dash');
+    const held = this.scene.level && this.scene.level.held;
+    const wacht = held && held.vaardig && held.vaardig.schildstoot ? (held.schildWacht || 0) : 0;
+    const wachten = knop.zichtbaar && wacht > 0;
+    if (wachten) {
+      const deel = 1 - wacht / HELD.SCHILD_WACHT_MS;
+      g.fillStyle(0x000000, 0.55).fillCircle(knop.x, knop.y, knop.r);
+      g.lineStyle(4, GOUD, 1).beginPath()
+        .arc(knop.x, knop.y, knop.r - 2, -Math.PI / 2, -Math.PI / 2 + deel * Math.PI * 2).strokePath();
+      knop.txt.setAlpha(0.4);
+    } else {
+      knop.txt.setAlpha(0.9);
+      if (this.wasWachten && knop.zichtbaar) {
+        // Weer klaar: de knop licht even goud op.
+        const ring = this.scene.add.circle(knop.x, knop.y, knop.r).setStrokeStyle(3, GOUD, 1).setDepth(92);
+        this.scene.tweens.add({ targets: ring, scale: 1.4, alpha: 0, duration: 300, onComplete: () => ring.destroy() });
+      }
+    }
+    this.wasWachten = wachten;
   }
 }
