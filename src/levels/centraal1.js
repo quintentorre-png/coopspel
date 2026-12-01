@@ -9,6 +9,7 @@
 //
 // Tekens: # grond, P start, N iemand om mee te praten, C checkpoint, o munt.
 import { wolvenjacht } from '../systems/Wolvenjacht.js';
+import { statusQuoScene } from '../systems/StatusQuoScene.js';
 import { metroVertrek } from '../systems/Metrorit.js';
 import { CENTRAAL_DINGEN } from './centraal_dingen.js';
 import { kraanSlinger, slingeren } from '../objects/vijanden/gedrag/beweging.js';
@@ -79,7 +80,7 @@ export const centraal1 = {
           if (w >= 160) {
             const mx = L + w / 2, my = B - 40;
             gr.fillStyle(0x1a1423).fillRect(mx - 74, my - 14, 148, 30); gr.fillStyle(0xf4efe4).fillRect(mx - 72, my - 12, 144, 26);
-            scene.add.text(mx, my + 1, 'HIER BOUWT\nSTATUS QUO B.V.', { fontFamily: 'monospace', fontSize: '7px', fontStyle: 'bold', color: '#2d4f7c', align: 'center', lineSpacing: -3 }).setOrigin(0.5).setDepth(-1);
+            scene.add.text(mx, my + 1, 'HIER BOUWT\nSTATUS QUO B.V.', { fontFamily: 'monospace', fontSize: '8px', fontStyle: 'bold', color: '#2d4f7c', align: 'center' }).setOrigin(0.5).setDepth(-1);
           }
         } else {
           // De arm van een gele bouwkraan: vakwerk.
@@ -126,9 +127,8 @@ export const centraal1 = {
         scene.add.rectangle(px + 2, hal - 16, 2, 2, i === 1 ? 0x4e8a43 : 0xd64045).setOrigin(0).setDepth(-3);
         scene.add.rectangle(px + 6, hal - 13, 10, 3, 0xd64045).setOrigin(0).setDepth(-3);
       }
-      // Bordje zo breed als de tekst (het lettertype is breder dan het oude).
-      const m52 = scene.add.text(pz + 2, hal - 53, 'M52  Noord / Zuid', { fontFamily: 'monospace', fontSize: '7px', color: '#ffffff' }).setDepth(-4.8);
-      scene.add.rectangle(pz - 4, hal - 53, m52.width + 12, m52.height + 1, 0x1c2c4c).setOrigin(0).setDepth(-4.9).setStrokeStyle(1, 0xefeae0);
+      scene.add.rectangle(pz - 4, hal - 52, 76, 12, 0x1c2c4c).setOrigin(0).setDepth(-5).setStrokeStyle(1, 0xefeae0);
+      scene.add.text(pz + 2, hal - 51, 'M52  Noord / Zuid', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' }).setDepth(-5);
       // Mezzanine-vloer (de hal) boven het perron.
       // De hal staat op een dikke betonnen wand die tot de vloer doorloopt, met lampjes en een plint.
       const hx = (300 + 9) * 16, hb = 6 * 16;
@@ -144,8 +144,7 @@ export const centraal1 = {
       });
       // Twee roltrappen: de traptegels zijn onzichtbaar, de art ligt over de treden.
       [[300, 32], [300 + 14, 39]].forEach(([tx, ty]) => scene.add.image(tx * 16 + RT_X, ty * 16 + RT_Y, 'ce_roltrap').setOrigin(0).setDepth(-3));
-      // De kartonnen Status Quo (Q 30-11): na zijn praatje valt hij om, plat als karton.
-      let karton = null, camH = null;
+      let camH = null;
       return {
         bijwerken() {
           // Camera (Q: zoals Oost): op straat zie je maar een strookje grond; pas bij de trap mag hij mee naar beneden.
@@ -153,25 +152,19 @@ export const centraal1 = {
           const doelH = scene.held.x < (300 + 2) * 16 ? (32 + 2) * 16 : 48 * 16;
           camH = camH === null ? doelH : camH + Math.max(-8, Math.min(8, doelH - camH));
           cam.setBounds(0, 0, (361 + 1) * 16, camH);
-          if (!karton) karton = scene.lvl.personen.find((p) => p.texture.key === 'ce_karton') || 'geen';
-          if (karton === 'geen' || karton.om) return;
-          if (!karton.alGesproken || scene.inGesprek) return;
-          karton.om = true;
-          scene.lvl.personen.splice(scene.lvl.personen.indexOf(karton), 1);
-          karton.toonWolkje(false);
-          karton.anims && karton.anims.stop();
-          const kant = scene.held.x < karton.x ? 1 : -1;  // valt van je af
-          scene.tweens.add({ targets: karton, angle: 90 * kant, y: karton.y - 14, duration: 520, ease: 'Quad.easeIn', onComplete: () => {
-            scene.cameras.main.shake(90, 0.003);
-            for (let i = 0; i < 10; i++) {
-              const c = scene.add.circle(karton.x + kant * Phaser.Math.Between(4, 60), karton.y - 3, Phaser.Math.Between(3, 6), 0xd8c8a8, 0.9).setDepth(6);
-              scene.tweens.add({ targets: c, y: c.y - Phaser.Math.Between(6, 18), x: c.x + Phaser.Math.Between(-10, 10), alpha: 0, scale: 1.6, duration: 600, onComplete: () => c.destroy() });
-            }
-            scene.tweens.add({ targets: karton, angle: 86 * kant, duration: 90, yoyo: true, repeat: 1 });   // wiebelt na, plat karton
-          } });
         },
       };
     },
+    // Status Quo (Q 1-12): dezelfde korte cutscene als in Oost, Zuidoost en Noord. Hij verschijnt in rook, praat,
+    // en dan blijkt het een kartonnen bord: hij valt plat om. Daarna komen de wolven.
+    statusQuoScene({
+      x: 30, vloer: 32, van: 130, karton: 'ce_karton',
+      regels: [
+        { tekst: 'Zo. Daar ben je dan, held. Helemaal uit Noord.' },
+        { tekst: 'Dacht je echt dat ik hier op je zou wachten? Ik ben van karton, sukkel. Dit is een VAL.' },
+        { tekst: 'Wolven! Pak hem! Alles moet blijven zoals het is!' },
+      ],
+    }),
     wolvenjacht({ vanX: 36, totX: 300, snelheid: 110, maxAchter: 200, drempels: [[66, 81]] }),
     metroVertrek({ vanX: 328, totX: 356, vloer: 46 }),
   ],
@@ -208,9 +201,8 @@ export const centraal1 = {
     { naam: 'Rat', x: 247, vloer: 32 },
     { naam: 'Rat', x: 254, vloer: 32 },
   ],
-  vanzelfPraten: [1],
-  uitroep: [2],
-  praters: ['ce_karton', 'nd_pont', 'zo_sjaal', 'nd_markt'],  // bestaande buurtbewoners
+  uitroep: [1],
+  praters: ['nd_pont', 'zo_sjaal', 'nd_markt'],  // bestaande buurtbewoners
   kaart: [
     "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
     "                                                                                                                                                                                                                                            ###########################                                             ######################################################",
@@ -243,7 +235,7 @@ export const centraal1 = {
     "                                                                              ###                                              ################                 ###                     ###############                                                                   ###                                       ######################################################",
     "                                              ############                ### ###                                              ################              #########              ###################                                                                   ###                                       ######################################################",
     "                                              ############                    ###                                              ################              #########              ###################                                                                   ###                                       ######################################################",
-    "    P                         N     N        C############           C        ###                                              ################  C N         #########         C    ###################                                C N      o  o  o  o  o  o  o  o C  ###                           C           ######################################################",
+    "    P                               N        C############           C        ###                                              ################  C N         #########         C    ###################                                C N      o  o  o  o  o  o  o  o C  ###                           C           ######################################################",
     "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      #####################       ######################################################",
     "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ######################      ######################################################",
     "#######################################     ##############          #############                                              #######################       #########      ###########################                               #############   ####   ####   ##############      ########################                                                          ",
@@ -269,11 +261,6 @@ export const centraal1 = {
     { x: 297, y: 32 - 5, tekst: 'metro Rokin  M52' },
   ],
   gesprekken: [
-    [ // 1 Status Quo... van karton (praat zelf)
-      { spreker: 'Status Quo', portret: 'portret_status_quo', tekst: 'Zo. Daar ben je dan, held. Helemaal uit Noord.' },
-      { spreker: 'Status Quo', portret: 'portret_status_quo', tekst: 'Dacht je echt dat ik hier op je zou wachten? Ik ben van karton, sukkel. Dit is een VAL.' },
-      { spreker: 'Status Quo', portret: 'portret_status_quo', tekst: 'Wolven! Pak hem! Alles moet blijven zoals het is!' },
-    ],
     [ // 2 conducteur (uitroep: rennen!)
       { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Rennen! Die geldwolven stoppen nergens voor. Alleen bij de poortjes van de metro: ze hebben geen OV-kaart.' },
       { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Het Damrak ligt helemaal open. Klim de steigers op: wolven kunnen niet klimmen!' },
