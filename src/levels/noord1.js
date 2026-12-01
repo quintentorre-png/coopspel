@@ -55,6 +55,10 @@ export const noord1 = {
   ],
   ladders: [],
   vijanden: [
+    // Gekozen vijanden (Q 1-12): kiloknallers in de Tolhuistuin en op de dijk, een rijdende container tussen de dijkhuisjes.
+    { naam: 'Kiloknaller', x: 173, vloer: 34 }, { naam: 'Kiloknaller', x: 199, vloer: 34 },
+    { naam: 'Kiloknaller', x: 213, vloer: 31 }, { naam: 'Kiloknaller', x: 238, vloer: 31 },
+    { naam: 'Container', x: 249, vloer: 34 },
     // De pont: vaart tussen de steiger achter Centraal en het IJ voor het EYE. Op het dek vaar je mee.
     { naam: 'Pont', x: 35, vloer: 34, afstand: 38 },
     // Futen: het laatste stuk naar de Buiksloterweg. Ze duiken op en weer onder (stapstenen die verdwijnen).

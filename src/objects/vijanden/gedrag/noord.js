@@ -2,6 +2,7 @@
 // Vijandendoc ronde 2: elke vijand doet iets met platformen (je staat erop, stuitert erop of rijdt mee).
 // Plekken en afstanden komen uit het level: { naam: 'Fuut', x, vloer, plekken: [-3, 0, 3] } (zie Levelbouwer).
 import { TEGEL } from '../../../config.js';
+import { Projectiel } from '../Projectiel.js';
 
 function verberg(v) { v.body.enable = false; v.setVisible(false); }
 function toon(v, x, y) { v.body.enable = true; v.setPosition(x, y); v.body.reset(x, y); v.setVisible(true); }
@@ -548,3 +549,245 @@ function tekenKlauw(v, railY) {
   [-1, 1].forEach((z) => { g.lineStyle(3, 0x1a1423).lineBetween(k.x + z * 5, k.y + 3, k.x + z * open, k.y + 16);
     g.lineStyle(1, 0xc8c4cc).lineBetween(k.x + z * 5, k.y + 3, k.x + z * open, k.y + 16); });
 }
+
+// ---------- Gekozen vijanden van Noord (Q 1-12, vijandenthread ronde 3) ----------
+
+// Kiloknaller: een halve bom op veren met een kiloknaller-sticker. Ziet hij je, dan steekt hij zijn lontje aan
+// en stuitert op je af. Het lontje brandt (hij knippert steeds sneller rood) en dan: BOEM. Sta je te dichtbij,
+// dan kost dat een hartje. Daarna ligt hij zwartgeblakerd knock-out. Eén klap vooraf en hij gaat meteen knock-out.
+export const kiloknaller = ({ zicht = 170, sprong = 190, snelheid = 70, pauze = 420, lontMs = 3200, straal = 38 } = {}) => () => ({
+  start(v) { v.lont = -1; v.wacht = pauze; v.landde = true; },
+  bijwerken(v, dt) {
+    const h = v.held; const dx = h.x - v.x;
+    if (v.lont < 0) {
+      if (Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 90) {
+        v.lont = lontMs; v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Kiloknaller!', 'Op = op!', 'Alles moet weg!', 'Halve prijs!']));
+      } else { if (v.body.blocked.down) v.setVelocityX(0); return; }
+    }
+    v.lont -= dt * 1000;
+    // knipperen: hoe korter het lontje, hoe sneller
+    const tik = Math.max(70, v.lont / 6);
+    if (Math.floor(v.lont / tik) % 2 === 0) v.setTint(0xff6a4a); else v.clearTint();
+    if (v.lont <= 0) { this.boem(v); return; }
+    if (!v.body.blocked.down) { v.landde = false; return; }
+    if (!v.landde) {   // neerkomen: even indeuken
+      v.landde = true; const sx = v.scaleX; const sy = v.scaleY;
+      v.scene.tweens.add({ targets: v, scaleY: sy * 0.75, scaleX: sx * 1.15, duration: 70, yoyo: true });
+    }
+    v.setVelocityX(0);
+    v.wacht -= dt * 1000;
+    if (v.wacht <= 0) {
+      v.richting = Math.sign(dx) || 1;
+      v.setVelocity(v.richting * snelheid, -sprong);
+      v.wacht = pauze;
+    }
+  },
+  boem(v) {
+    const s = v.scene;
+    const ring = s.add.circle(v.x, v.y - 12, 6, 0xffd24a).setDepth(20).setStrokeStyle(3, 0xd2122e);
+    s.tweens.add({ targets: ring, radius: straal, alpha: 0, duration: 320, ease: 'Quad.out', onComplete: () => ring.destroy() });
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2; const p = s.add.rectangle(v.x, v.y - 12, 4, 4, i % 2 ? 0xffd24a : 0xff6a4a).setDepth(20);
+      s.tweens.add({ targets: p, x: v.x + Math.cos(a) * straal, y: v.y - 12 + Math.sin(a) * straal, alpha: 0, duration: 380, onComplete: () => p.destroy() });
+    }
+    s.cameras.main.shake(140, 0.006);
+    const h = v.held;
+    if (Phaser.Math.Distance.Between(h.x, h.y - 20, v.x, v.y - 12) < straal + 14 && h.raak(v.x)) s.hud.werkBij();
+    v.lont = 0; v.clearTint(); v.setTint(0x4a4448);
+    v.sterf();
+  },
+  bijDood(v) { if (v.lont > 0) { v.lont = 0; v.clearTint(); } },
+});
+
+// Rijdende container: rijdt heen en weer (draait om bij muren en randen) en valt niet aan. Je kunt erop meerijden.
+// Onderweg valt er soms eten uit (steeds iets anders) en dat blijft liggen: zoveel eten wordt weggegooid.
+export const rijdendeContainer = ({ snelheid = 38, elkeMs = 2600, max = 10 } = {}) => () => ({
+  start(v) { v.richting = 1; v.tot = elkeMs * (0.5 + Math.random()); v.gevallen = 0; v.body.friction.x = 0; },
+  bijwerken(v, dt) {
+    if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
+    else if (v.body.blocked.down && v.scene.lvl && v.scene.lvl.laag) {
+      const voor = v.scene.lvl.laag.getTileAtWorldXY(v.x + v.richting * (v.body.width / 2 + 4), v.body.bottom + 4);
+      if (!voor) v.richting *= -1;
+    }
+    v.setVelocityX(v.richting * snelheid);
+    v.setFlipX(v.richting < 0);
+    v.y += Math.sin(v.scene.time.now / 90) * 0.15; // hobbelen
+    v.tot -= dt * 1000;
+    if (v.tot <= 0 && v.gevallen < max && v.body.blocked.down) {
+      v.tot = elkeMs * (0.7 + Math.random() * 0.6); v.gevallen += 1;
+      const n = 1 + Math.floor(Math.random() * 12); const sleutel = `eten_${n}`;
+      if (!v.scene.textures.exists(sleutel)) return;
+      const e = v.scene.add.image(v.x - v.richting * v.body.width / 2, v.body.top + 6, sleutel).setOrigin(0.5, 1).setScale(0.55).setDepth(3);
+      const vloer = v.body.bottom;
+      v.scene.tweens.add({ targets: e, x: e.x - v.richting * 14, duration: 420 });
+      v.scene.tweens.add({ targets: e, y: vloer, duration: 420, ease: 'Bounce.out' });
+    }
+  },
+  bijRaak() { return false; },
+  bijAanraking() { return true; },
+});
+
+// De Grondgrijper (deel 4): een onverwoestbare reuzenbulldozer. Zodra je voorbij zijn startplek bent, komt hij
+// achter je aan door het hele dorp en schuift alles op. Hij is net iets langzamer dan jij, maar blijf je hangen
+// dan haalt hij je in: 2 hartjes. Eroverheen kan: van een dak of balkon op zijn dak springen (je rijdt mee) of met
+// een stuiter op zijn schuif. Bij soort.eind (tegel) loopt hij vast, bijv. aan de rand van de sloot.
+export const grondgrijper = ({ snelheid = 112, inhalen = 175, ver = 300, start = 4 } = {}) => () => ({
+  start(v) {
+    v.staat = 'wacht'; v.body.setAllowGravity(false); v.body.moves = true; v.setDepth(7);
+    v.eind = (v.soort.eind || 110) * TEGEL; v.vloerY = v.y; v.stof = 0;
+    v.setVisible(false); v.body.enable = false;
+  },
+  bijwerken(v, dt) {
+    const h = v.held;
+    if (v.staat === 'wacht') {
+      if (h.x > v.thuis.x + start * TEGEL) {
+        v.staat = 'jaag'; v.setVisible(true); v.body.enable = true;
+        const x = Math.max(v.thuis.x - 120, h.x - ver); v.setPosition(x, v.vloerY); v.body.reset(x, v.vloerY);
+        v.scene.cameras.main.shake(400, 0.004);
+        v.scene.zegIets(v, 'GRONDGRIJPER! Alles wordt bouwgrond!');
+      }
+      return;
+    }
+    if (v.staat === 'vast') { v.setVelocityX(0); return; }
+    const afstand = h.x - v.x;
+    const vaart = afstand > ver ? inhalen : snelheid;
+    v.richting = afstand >= 0 ? 1 : -1;
+    v.setFlipX(v.richting < 0);
+    v.setVelocityX(v.richting * vaart);
+    v.y = v.vloerY + Math.sin(v.scene.time.now / 60) * 0.6; // het ronkt
+    v.stof -= dt * 1000;
+    if (v.stof <= 0) {
+      v.stof = 120;
+      const p = v.scene.add.circle(v.x - v.richting * v.body.width / 2, v.vloerY - 4, 3 + Math.random() * 3, 0x8a6a4a, 0.8).setDepth(6);
+      v.scene.tweens.add({ targets: p, y: p.y - 14, x: p.x - v.richting * 10, alpha: 0, scale: 1.8, duration: 600, onComplete: () => p.destroy() });
+    }
+    if (v.x + v.body.width / 2 >= v.eind && v.richting > 0) {
+      v.staat = 'vast'; v.setVelocityX(0); v.scene.cameras.main.shake(300, 0.006);
+      v.scene.zegIets(v, v.soort.vastTekst || 'Ik zit vast!');
+    }
+  },
+  bijRaak() { return false; },
+  bijAanraking(v, held) {
+    if (held.body.bottom <= v.body.top + 8) return true; // erop staan: geen pijn
+    if (held.raak(v.x)) { held.levens -= 1; held.setVelocityX(v.richting * 260); v.scene.hud.werkBij(); }
+    return true;
+  },
+});
+
+// Klein plaatje voor een projectiel, één keer getekend (blikje, gifdruppel).
+function zorgVoorTextuur(s, sleutel, teken) {
+  if (s.textures.exists(sleutel)) return;
+  const g = s.make.graphics({ x: 0, y: 0, add: false }); const [b, h] = teken(g); g.generateTexture(sleutel, b, h); g.destroy();
+}
+
+// Snoepautomaat-mech (deel 2 en 3): een snoepautomaat op robotpoten met een gatling die blikjes frisdrank afvuurt.
+// Ziet hij je, dan draait de loop warm en schiet hij een lang salvo recht vooruit (springen of bukken).
+// Tijdens het schieten ketsen klappen af op zijn kast. Daarna moet hij afkoelen: dan staat hij te stomen
+// en is hij kwetsbaar. Hij stapt langzaam heen en weer als hij niets ziet.
+export const snoepmech = ({ zicht = 190, warmMs = 650, salvo = 9, tussenMs = 130, koelMs = 2200, snelheid = 22, loop = 18 } = {}) => () => ({
+  start(v) {
+    v.mfase = 'loop'; v.mT = 0; v.richting = -1; v.loopVan = v.thuis.x - loop * 2; v.loopTot = v.thuis.x + loop * 2;
+    zorgVoorTextuur(v.scene, 'blikje', (g) => {
+      g.fillStyle(0x1a1423).fillRect(0, 0, 8, 6); g.fillStyle(0xd2122e).fillRect(1, 1, 6, 4);
+      g.fillStyle(0xefeae0).fillRect(3, 1, 2, 4); g.fillStyle(0xc8c4cc).fillRect(0, 1, 1, 4).fillRect(7, 1, 1, 4); return [8, 6];
+    });
+  },
+  bijwerken(v, dt) {
+    const h = v.held; const dx = h.x - v.x; v.mT -= dt * 1000;
+    if (v.mfase === 'loop') {
+      if (v.x < v.loopVan) v.richting = 1; else if (v.x > v.loopTot) v.richting = -1;
+      v.setVelocityX(v.richting * snelheid);
+      if (Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 60 && v.verdoofd <= 0) {
+        v.mfase = 'warm'; v.mT = warmMs; v.richting = Math.sign(dx) || 1; v.setVelocityX(0);
+        v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Dorst?', 'Suiker!', 'Nog eentje!', 'Gratis refill!']));
+      }
+      return;
+    }
+    v.setVelocityX(0);
+    if (v.mfase === 'warm') {
+      v.x += Math.sin(v.scene.time.now / 20) * 0.3; // trillen: de loop draait warm
+      if (v.mT <= 0) { v.mfase = 'vuur'; v.schoten = salvo; v.mT = 0; }
+      return;
+    }
+    if (v.mfase === 'vuur') {
+      if (v.mT > 0) return;
+      v.mT = tussenMs; v.schoten -= 1;
+      const y = v.body.bottom - v.body.height * 0.42;
+      const x = v.x + v.richting * (v.body.width / 2 + 2);
+      const flits = v.scene.add.circle(x, y, 4, 0xffd24a).setDepth(20);
+      v.scene.tweens.add({ targets: flits, alpha: 0, scale: 0.3, duration: 90, onComplete: () => flits.destroy() });
+      new Projectiel(v.scene, x, y + Phaser.Math.Between(-2, 2), {
+        b: 8, h: 6, kleur: 0xd2122e, plaatje: 'blikje', vx: v.richting * 230, vy: Phaser.Math.Between(-8, 8), leeftijd: 2200, slaanbaar: true,
+      });
+      if (v.schoten <= 0) {
+        v.mfase = 'koel'; v.mT = koelMs; v.setTint(0xffb0a0);
+        v.scene.zegIets(v, 'Oververhit...');
+        v.stoom = v.scene.time.addEvent({ delay: 180, repeat: Math.floor(koelMs / 180) - 1, callback: () => {
+          if (!v.active) return;
+          const p = v.scene.add.circle(v.x + Phaser.Math.Between(-8, 8), v.body.top + 4, 3, 0xefeae0, 0.7).setDepth(6);
+          v.scene.tweens.add({ targets: p, y: p.y - 18, alpha: 0, scale: 2, duration: 700, onComplete: () => p.destroy() });
+        } });
+      }
+      return;
+    }
+    if (v.mfase === 'koel' && v.mT <= 0) { v.mfase = 'loop'; v.clearTint(); }
+  },
+  bijRaak(v) {
+    if (v.mfase === 'koel') return true;
+    // Tijdens het warmdraaien en schieten ketst je klap af op de stalen kast.
+    const s = v.scene; const k = s.add.circle(v.x, v.body.top + 10, 5, 0xffffff).setDepth(20);
+    s.tweens.add({ targets: k, alpha: 0, scale: 2, duration: 160, onComplete: () => k.destroy() });
+    return false;
+  },
+  bijDood(v) { if (v.stoom) v.stoom.remove(); v.clearTint(); },
+});
+
+// Levende gifspuit (deel 4, moestuinen): een witte drukspuit op pootjes. Hij scharrelt rond, en ziet hij je, dan
+// pompt hij zichzelf op (hij zwelt op en neer) en spuit een boog gif. Waar het gif neerkomt blijft even een
+// groene plas liggen: daar niet in staan.
+export const gifspuit = ({ zicht = 150, pompMs = 900, pauze = 2600, snelheid = 20, plasMs = 2600, druppels = 5 } = {}) => () => ({
+  start(v) {
+    v.gWacht = pauze; v.richting = -1;
+    zorgVoorTextuur(v.scene, 'gifdruppel', (g) => { g.fillStyle(0x2a6a1a).fillCircle(3, 3, 3); g.fillStyle(0x7ae04a).fillCircle(3, 3, 2); return [6, 6]; });
+  },
+  bijwerken(v, dt) {
+    const h = v.held; const dx = h.x - v.x;
+    if (v.pompt) { v.setVelocityX(0); return; }
+    v.gWacht -= dt * 1000;
+    const ziet = Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 80;
+    if (!ziet) {
+      if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
+      else if (Math.abs(v.x - v.thuis.x) > 40) v.richting = Math.sign(v.thuis.x - v.x);
+      v.setVelocityX(v.richting * snelheid); return;
+    }
+    v.richting = Math.sign(dx) || 1; v.setVelocityX(0);
+    if (v.gWacht > 0 || v.verdoofd > 0) return;
+    v.gWacht = pauze; v.pompt = true;
+    const sy = v.scaleY;
+    v.scene.tweens.add({ targets: v, scaleY: sy * 1.12, duration: pompMs / 6, yoyo: true, repeat: 2 });
+    v.scene.time.delayedCall(pompMs, () => {
+      v.pompt = false;
+      if (!v.active || v.ko) return;
+      const s = v.scene; const x0 = v.x + v.richting * (v.body.width / 2); const y0 = v.body.bottom - v.body.height * 0.35;
+      const doel = Phaser.Math.Clamp(Math.abs(h.x - v.x), 40, zicht);
+      for (let i = 0; i < druppels; i++) {
+        const tijd = 0.55; const afstand = doel * (0.7 + i * 0.12);
+        new Projectiel(s, x0, y0, {
+          b: 6, h: 6, kleur: 0x7ae04a, plaatje: 'gifdruppel', zwaartekracht: true, slaanbaar: false, leeftijd: 3000,
+          vx: v.richting * afstand / tijd, vy: -0.5 * s.physics.world.gravity.y * tijd + 20,
+          bijwerken: (p) => {
+            const t = s.lvl.laag.getTileAtWorldXY(p.x, p.y + 5);
+            if (!t || p.body.velocity.y <= 0) return;
+            const py = t.pixelY - 2; const px = p.x; p.weg();
+            if (s.projectielen.some((q) => q.isPlas && Math.abs(q.x - px) < 14)) return;
+            const plas = new Projectiel(s, px, py, { b: 22, h: 4, kleur: 0x7ae04a, slaanbaar: false, doorMuren: true, leeftijd: plasMs,
+              bijwerken: (q) => { q.setAlpha(q.t > plasMs - 600 ? (plasMs - q.t) / 600 : 0.9); } });
+            plas.setStrokeStyle(1, 0x2a6a1a);
+            plas.isPlas = true; plas.body.setVelocity(0, 0);
+          },
+        });
+      }
+      s.zegIets(v, Phaser.Utils.Array.GetRandom(['Psssht!', 'Onkruid weg!', 'Gifje erover!', 'Nog een laagje!']));
+    });
+  },
+});

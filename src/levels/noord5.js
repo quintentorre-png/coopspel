@@ -36,6 +36,8 @@ export const noord5 = {
   ],
   ladders: [],
   vijanden: [
+    // Gekozen vijanden (Q 1-12): twee kiloknallers op weg naar de arena.
+    { naam: 'Kiloknaller', x: 12, vloer: 34 }, { naam: 'Kiloknaller', x: 31, vloer: 34 },
     { naam: 'Noorderling', x: 7, vloer: 34 }, { naam: 'Noorderling', x: 25, vloer: 34 },
   ],
   vanzelfPraten: [1],

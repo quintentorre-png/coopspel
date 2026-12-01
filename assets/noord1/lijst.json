@@ -39,6 +39,18 @@
   "ding_villa_b_voor": "dingen/villa_b_voor.png",
   "ding_zuil_buurtmaaltijd": "dingen/zuil_buurtmaaltijd.png",
   "ding_zuil_noordoogst": "dingen/zuil_noordoogst.png",
+  "eten_1": "vijanden/eten_1.png",
+  "eten_2": "vijanden/eten_2.png",
+  "eten_3": "vijanden/eten_3.png",
+  "eten_4": "vijanden/eten_4.png",
+  "eten_5": "vijanden/eten_5.png",
+  "eten_6": "vijanden/eten_6.png",
+  "eten_7": "vijanden/eten_7.png",
+  "eten_8": "vijanden/eten_8.png",
+  "eten_9": "vijanden/eten_9.png",
+  "eten_10": "vijanden/eten_10.png",
+  "eten_11": "vijanden/eten_11.png",
+  "eten_12": "vijanden/eten_12.png",
   "portret_nd_menno": "portretten/portret_nd_menno.png",
   "portret_nd_pont": "portretten/portret_nd_pont.png",
   "portret_nd_eye": "portretten/portret_nd_eye.png",
@@ -98,6 +110,60 @@
    "bestand": "vijanden/vijand_Fuut.png",
    "b": 48,
    "h": 48
+  },
+  "vijand_Kiloknaller_a": {
+   "bestand": "vijanden/vijand_Kiloknaller_a.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.55
+  },
+  "vijand_Kiloknaller_b": {
+   "bestand": "vijanden/vijand_Kiloknaller_b.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.55
+  },
+  "vijand_Kiloknaller_c": {
+   "bestand": "vijanden/vijand_Kiloknaller_c.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.55
+  },
+  "vijand_Container": {
+   "bestand": "vijanden/vijand_Container.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Snoepmech_a": {
+   "bestand": "vijanden/vijand_Snoepmech_a.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Snoepmech_b": {
+   "bestand": "vijanden/vijand_Snoepmech_b.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Snoepmech_c": {
+   "bestand": "vijanden/vijand_Snoepmech_c.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Gifspuit": {
+   "bestand": "vijanden/vijand_Gifspuit.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Grondgrijper": {
+   "bestand": "vijanden/vijand_Grondgrijper.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1.2
   }
  },
  "anims": {
@@ -190,6 +256,168 @@
    ],
    "fps": 4,
    "herhaal": true
+  },
+  "vijand_Kiloknaller_a_stil": {
+   "strook": "vijand_Kiloknaller_a",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_a_lopen": {
+   "strook": "vijand_Kiloknaller_a",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_b_stil": {
+   "strook": "vijand_Kiloknaller_b",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_b_lopen": {
+   "strook": "vijand_Kiloknaller_b",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_c_stil": {
+   "strook": "vijand_Kiloknaller_c",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_c_lopen": {
+   "strook": "vijand_Kiloknaller_c",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Container_stil": {
+   "strook": "vijand_Container",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Container_lopen": {
+   "strook": "vijand_Container",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 5,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_a_stil": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_a_lopen": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_b_stil": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_b_lopen": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_c_stil": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_c_lopen": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "vijand_Gifspuit_stil": {
+   "strook": "vijand_Gifspuit",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Gifspuit_lopen": {
+   "strook": "vijand_Gifspuit",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "vijand_Grondgrijper_stil": {
+   "strook": "vijand_Grondgrijper",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "herhaal": true
+  },
+  "vijand_Grondgrijper_lopen": {
+   "strook": "vijand_Grondgrijper",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 8,
+   "herhaal": true
   }
  },
  "raakvlakken": {
@@ -207,6 +435,9 @@
   },
   "vijand_Sluisboot": {
    "onder": 6
+  },
+  "vijand_Grondgrijper": {
+   "onder": 14
   }
  },
  "lagen": [

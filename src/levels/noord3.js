@@ -44,6 +44,11 @@ export const noord3 = {
   ],
   ladders: [],
   vijanden: [
+    // Gekozen vijanden (Q 1-12): kiloknallers, snoepautomaat-mechs bij de loods en de graffitimuren, containers.
+    { naam: 'Kiloknaller', x: 33, vloer: 34 }, { naam: 'Kiloknaller', x: 86, vloer: 34 }, { naam: 'Kiloknaller', x: 133, vloer: 34 },
+    { naam: 'Kiloknaller', x: 170, vloer: 34 },
+    { naam: 'Snoepmech', x: 118, vloer: 34 }, { naam: 'Snoepmech', x: 180, vloer: 34 },
+    { naam: 'Container', x: 146, vloer: 34 }, { naam: 'Container', x: 192, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 5, vloer: 34 }, { naam: 'Noorderling', x: 26, vloer: 34 }, { naam: 'Noorderling', x: 38, vloer: 34 },
     { naam: 'Noorderling', x: 108, vloer: 34 }, { naam: 'Noorderling', x: 140, vloer: 34 }, { naam: 'Noorderling', x: 186, vloer: 34 },

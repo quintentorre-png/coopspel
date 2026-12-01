@@ -53,6 +53,11 @@ export const noord2 = {
   ],
   ladders: [],
   vijanden: [
+    // Gekozen vijanden (Q 1-12): kiloknallers, snoepautomaat-mechs in de winkelstraat en op de markt, containers.
+    { naam: 'Kiloknaller', x: 58, vloer: 34 }, { naam: 'Kiloknaller', x: 95, vloer: 34 }, { naam: 'Kiloknaller', x: 145, vloer: 34 },
+    { naam: 'Kiloknaller', x: 196, vloer: 34 },
+    { naam: 'Snoepmech', x: 106, vloer: 34 }, { naam: 'Snoepmech', x: 162, vloer: 34 }, { naam: 'Snoepmech', x: 208, vloer: 34 },
+    { naam: 'Container', x: 138, vloer: 34 }, { naam: 'Container', x: 186, vloer: 34 },
     // Futen in het Noorderparkkanaal (stapstenen die onderduiken).
     { naam: 'Fuut', x: 28, vloer: 34, plekken: [-1, 2], fase: 0 },
     { naam: 'Fuut', x: 29, vloer: 34, plekken: [2, -1], fase: 1.1 },

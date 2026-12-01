@@ -10,7 +10,7 @@ import { schimmelSporen, wurgen, horde, jaKnikken } from './gedrag/nacht.js';
 import { graaien } from './gedrag/zuid.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
-import { pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
+import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, pontVaart, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
@@ -266,6 +266,22 @@ const LIJST = [
     gedrag: [kraanSlinger({ lengte: 72, hoek: 62, tijd: 3.6, haak: 14 })] },
   { naam: 'Sluisboot', level: 'Noord', b: 60, h: 8, kleur: 0x2f7a3a, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift({ snelheid: 40, wachtMs: 1600, kabels: false })] },
+  // Gekozen vijanden van Noord (Q 1-12, vijandenthread ronde 3).
+  // Kiloknallers A, B en C: stuiteren op je af met een brandend lontje en ontploffen (een hartje als je dichtbij bent).
+  { naam: 'Kiloknaller', level: 'Noord', b: 22, h: 30, kleur: 0xd2122e, levens: 1, knuffel: 'ko', schade: 1,
+    art: ['vijand_Kiloknaller_a', 'vijand_Kiloknaller_b', 'vijand_Kiloknaller_c'], gedrag: [kiloknaller()] },
+  // Rijdende container B: rijdt heen en weer, valt niet aan, verliest eten dat blijft liggen. Je kunt erop meerijden.
+  { naam: 'Container', level: 'Noord', b: 40, h: 42, kleur: 0x2f6a3a, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+    knuffel: false, pogoBaar: true, gedrag: [rijdendeContainer()] },
+  // De Grondgrijper A (deel 4): onverwoestbare reuzenbulldozer die je door het dorp achternazit. 2 hartjes.
+  { naam: 'Grondgrijper', level: 'Noord', b: 136, h: 76, kleur: 0xd8a020, onkwetsbaar: true, vast: true, draagbaar: true, schade: 2,
+    zwaartekracht: false, botst: false, knuffel: false, pogoBaar: true, gedrag: [grondgrijper()] },
+  // Snoepautomaat-mech A/B/C (deel 2 en 3): gatling met blikjes, lang salvo, dan afkoelen en kwetsbaar.
+  { naam: 'Snoepmech', level: 'Noord', b: 34, h: 40, kleur: 0xb83a2a, levens: 3, knuffel: 'ko', schade: 1,
+    art: ['vijand_Snoepmech_a', 'vijand_Snoepmech_b', 'vijand_Snoepmech_c'], gedrag: [snoepmech()] },
+  // Levende gifspuit B (deel 4, moestuinen): pompt zich op en spuit een boog gif die als plas blijft liggen.
+  { naam: 'Gifspuit', level: 'Noord', b: 26, h: 38, kleur: 0xe8e4dc, levens: 2, knuffel: 'ko', schade: 1,
+    art: ['vijand_Gifspuit'], gedrag: [gifspuit()] },
   // Deel 2, Van der Pekbuurt en Mosplein: het winkelwagentje (rolt je achterna; spring erin en hij lanceert je tegen
   // het Amsterdammertje omhoog) en de reuzenfles frisdrank met prikbubbels (trampolines die opstijgen, drie stuiters en knap).
   { naam: 'Winkelwagentje', level: 'Noord', b: 28, h: 18, kleur: 0xb0b0b8, levens: 99, knuffel: false, pogoBaar: false,
