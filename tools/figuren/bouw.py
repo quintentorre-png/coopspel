@@ -84,6 +84,6 @@ for fig in ['snel','ver']:
   alles[fig]={'stroken':bladen,'anims':anims,'speer':speer}
 json.dump(alles,open(f'{UIT}/figuren.json','w'),indent=1)
 for f in alles: print(f,{k:v['n'] for k,v in alles[f]['stroken'].items()}, len(alles[f]['anims']))
-# Q 1-12: de schijven van Jay (De Verre) zijn regenboog. Daarna opnieuw kleuren.
+# Q 1-12: de bokshandschoenen van De Snelle zijn goud. Daarna opnieuw kleuren (zwaai.png komt niet uit dit script).
 import subprocess, os
-subprocess.run(['python3', os.path.join(os.path.dirname(__file__), 'regenboog.py')] + [f'{UIT}/ver/{n}.png' for n in ['za', 'zg', 'zh', 'item']])
+subprocess.run(['python3', os.path.join(os.path.dirname(__file__), 'goud.py')] + [f'{UIT}/snel/{n}.png' for n in ['za', 'zg', 'zh', 'item']])

@@ -179,7 +179,7 @@ class Maatjes {
     geluid.effect('munt', { toon: 1.2, volume: 0.4 });
     if (lv.hartjes) lv.hartjes(x, y, 3);
     // Wie eruit gaat zegt nog even wat.
-    lv.time.delayedCall(500, () => { if (m.active) this.zeg(m, `Zet 'm op, ${FIGUREN[held.fig.id].roep}!`); });
+    lv.time.delayedCall(500, () => { if (m.active) this.zeg(m, 'Zet \'m op!'); });
   }
 
   zeg(a, tekst, kleur = '#ffffff') {
