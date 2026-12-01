@@ -113,15 +113,17 @@ export function bouwLevel(scene, level) {
           gesprekNr += 1;
           // level.praters: welk figuur er staat (bijv. 'markt_1'); anders persoon_1, persoon_2, ...
           const wie = (level.praters || [])[gesprekNr - 1];
-          const persoon = new Persoon(scene, x, onder, gesprek, wie && scene.textures.exists(wie) ? wie : `persoon_${gesprekNr}`);
+          // level.npcVloer: { nr: y in pixels } voor wie niet op een tegel staat (bijv. op het perrondek, Zuidoost 1).
+          const py = (level.npcVloer || {})[gesprekNr] ?? onder;
+          const persoon = new Persoon(scene, x, py, gesprek, wie && scene.textures.exists(wie) ? wie : `persoon_${gesprekNr}`);
           // level.vanzelfPraten: nummers (vanaf 1) van mensen die je zelf aanspreken als je langsloopt.
           persoon.vanzelf = (level.vanzelfPraten || []).includes(gesprekNr);
           // level.uitroep: mensen met een groot uitroepteken boven het hoofd (ze waarschuwen je ergens voor).
           if ((level.uitroep || []).includes(gesprekNr)) {
-            persoon.uitroep = scene.add.text(x, onder - 58, '!', {
+            persoon.uitroep = scene.add.text(x, py - 58, '!', {
               fontFamily: 'monospace', fontSize: '16px', fontStyle: 'bold', color: '#d64045', stroke: '#1a1423', strokeThickness: 3,
             }).setOrigin(0.5, 1).setDepth(20);
-            scene.tweens.add({ targets: persoon.uitroep, y: onder - 62, yoyo: true, repeat: -1, duration: 300 });
+            scene.tweens.add({ targets: persoon.uitroep, y: py - 62, yoyo: true, repeat: -1, duration: 300 });
           }
           uit.personen.push(persoon);
           break;
