@@ -58,7 +58,7 @@ class GrijzeWereld {
 
     // Hoeveel kleur is er al terug?
     let doel = 0;
-    if (o.kleurVan != null) doel = Phaser.Math.Clamp((tx - o.kleurVan) / (o.kleurTot - o.kleurVan), 0, 1);
+    if (o.kleurVan != null) doel = Phaser.Math.Clamp((tx - o.kleurVan) / (o.kleurTot - o.kleurVan), 0, 1) ** 2;   // lang grijs, pas bij de kerk echt kleur (Q 1-12)
     this.kleur += (doel - this.kleur) * Math.min(1, dt * 2);
 
     // Glitches: heel even kleur (en een schokje), vaker naarmate je verder komt.

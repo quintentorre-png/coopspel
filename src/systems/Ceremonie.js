@@ -2,8 +2,8 @@
 //
 // De wereldenparade: vijf waves in de kerk. Elke wave is een wereld die je al kent, in het grijs; de laatste is
 // de void zelf (pakmensen, Twijfels en een Grijze kopie van jezelf, en halverwege gaan de lichten uit).
-// Je hebt geen zwaard: je knuffelt (en knuffelduikt). Een geknuffelde vijand gaat in één knuffel om.
-// De hoopmeter bovenin: elke knuffel vult hem, word je geraakt dan loopt er een stukje uit. Vol = volgende wave.
+// Je hebt je zwaard gewoon bij je (Q 1-12 avond), en knuffelen mag ook: een geknuffelde vijand gaat in één knuffel om.
+// De hoopmeter bovenin: elke vijand die omgaat vult hem, word je geraakt dan loopt er een stukje uit. Vol = volgende wave.
 // Elke gehaalde wave geeft de kerk meer kleur terug. De bewoners staan op het balkon en moedigen je aan,
 // tussen de waves gooien ze je een hartje toe. Na wave 5: Radicale Hoop.
 // Ga je knock-out, dan begin je weer bij de wave waar je was.
@@ -52,7 +52,7 @@ class Ceremonie {
     const z = new URLSearchParams(location.search);
     const start = z.has('wave') ? Phaser.Math.Clamp(parseInt(z.get('wave'), 10) - 1 || 0, 0, WAVES.length - 1) : bewaardeWave;
     this.maakMeter();
-    // Zonder zwaard moet de knuffel hier iets sterker (wave-doc): hij reikt hoger, zodat je ook vogels en lobby's pakt.
+    // De knuffel reikt hier iets hoger (wave-doc), zodat je ook vogels en lobby's pakt.
     if (s.held && s.held.knuffelVlak) { s.held.knuffelVlak.width = 30; s.held.knuffelVlak.height = 48; }
     const bijKO = (v) => this.knuffelde(v);
     s.events.on('vijandKO', bijKO);
@@ -71,7 +71,7 @@ class Ceremonie {
     return [
       zeg('Welkom in de kerk. Kijk eens om je heen: alles grijs. De void lekt naar binnen.'),
       zeg('Alles wat je onderweg tegenkwam, komt nu terug. Grijs en leeg, zoals Status Quo ze hebben wil.'),
-      zeg('Je hebt geen zwaard nodig. Knuffel ze. Iedereen die je knuffelt, krijgt zijn kleur terug.'),
+      zeg('Pak je zwaard, of knuffel ze. Iedereen die omgaat, krijgt zijn kleur terug.'),
       zeg('Kijk naar de hoop bovenin. Vol? Dan komt de volgende golf. Wij helpen je, vanaf het balkon.'),
     ].map((r) => (r.portret ? r : { spreker: r.spreker, tekst: r.tekst }));
   }
@@ -117,10 +117,10 @@ class Ceremonie {
     const balkon = 6 * TEGEL;
     let x; let y;
     if (VLIEGERS.includes(naam)) {
-      x = Phaser.Math.Between(3, 21) * TEGEL; y = naam === 'Lobby' ? balkon + 34 : vloer;
+      x = Phaser.Math.Between(3, 26) * TEGEL; y = naam === 'Lobby' ? balkon + 34 : vloer;
       if (naam === 'Twijfel') y = Phaser.Math.Between(4, 9) * TEGEL + 60;
     } else {
-      const plekken = [[2.5 * TEGEL, vloer], [22.5 * TEGEL, vloer], [3 * TEGEL, balkon], [21.5 * TEGEL, balkon]]
+      const plekken = [[2.5 * TEGEL, vloer], [27.5 * TEGEL, vloer], [3 * TEGEL, balkon], [26.5 * TEGEL, balkon]]
         .filter(([px]) => Math.abs(px - s.held.x) > 4 * TEGEL);
       [x, y] = Phaser.Utils.Array.GetRandom(plekken);
     }

@@ -7,7 +7,11 @@
   "portret_poppenmaker": "portretten/portret_poppenmaker.png",
   "portret_muzikant": "portretten/portret_muzikant.png",
   "portret_tuinvrouw": "portretten/portret_tuinvrouw.png",
-  "portret_ceremoniemeester": "portretten/portret_ceremoniemeester.png"
+  "portret_ceremoniemeester": "portretten/portret_ceremoniemeester.png",
+  "ding_bus": "dingen/bus.png",
+  "ding_toren": "dingen/toren.png",
+  "ding_stro": "dingen/stro.png",
+  "ding_kampvuur": "dingen/kampvuur.png"
  },
  "stroken": {
   "rg_kunstenaar": {
@@ -113,14 +117,8 @@
   {
    "bestand": "dingen/kerk.png",
    "x": 116,
-   "y": 18,
+   "y": 18.75,
    "diepte": -5
-  },
-  {
-   "bestand": "dingen/kampvuur.png",
-   "x": 89,
-   "y": 18,
-   "diepte": -4
   }
  ]
 }
