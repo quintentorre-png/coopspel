@@ -6,6 +6,7 @@
 // Let op het gratis Supabase-plan: ongeveer 100 berichtjes per seconde voor alle kamers samen.
 // Daarom niet vaker dan 10 keer per seconde, en maar 1 keer per seconde als je stilstaat.
 import { kamer } from './Kamer.js';
+import { koppelVechten } from './SamenVechten.js';
 
 const ELKE_MS = 100;        // 10x per seconde als je beweegt
 const STIL_MS = 1000;       // 1x per seconde als er niets verandert
@@ -28,7 +29,16 @@ function zetBeeld(sprite, b) {
 }
 
 export function koppelSamen(scene) {
-  if (!kamer.aan) return;
+  if (!kamer.aan) {
+    // Nog geen kamer (je zit nog in het keuzescherm)? Dan koppelen zodra je in een kamer gaat.
+    if (!new URLSearchParams(location.search).has('samen')) return;
+    const uit = kamer.opWijziging(() => { if (kamer.aan) { uit(); koppelSamen(scene); } });
+    scene.events.once('shutdown', uit);
+    return;
+  }
+  // Samen kun je wel knock-out gaan (ook in de speeltuin), zodat een vriend je kan opknuffelen.
+  if (scene.lvl) scene.lvl.oneindigLeven = false;
+  koppelVechten(scene);
   const spoken = new Map();   // id -> { lijf, slag, naam }
   let vorige = '';
   let vorigeTijd = 0;
@@ -58,12 +68,13 @@ export function koppelSamen(scene) {
     const lijf = held.visible ? held : (held.saltoBeeld && held.saltoBeeld.visible ? held.saltoBeeld : held);
     const slag = held.slagBeeld && held.slagBeeld.visible ? beeldVan(held.slagBeeld) : null;
     const b = beeldVan(lijf);
-    const sleutel = JSON.stringify([scene.levelNaam, b, slag]);
+    const ko = scene.ko ? 1 : 0;
+    const sleutel = JSON.stringify([scene.levelNaam, b, slag, ko]);
     const nu = performance.now();
     if (sleutel === vorige && nu - vorigeTijd < STIL_MS) return;
     if (nu - vorigeTijd < ELKE_MS) return;
     vorige = sleutel; vorigeTijd = nu;
-    kamer.stuur('s', { id: kamer.ik.id, naam: kamer.ik.naam, sinds: kamer.ik.sinds, l: scene.levelNaam, b, sl: slag });
+    kamer.stuur('s', { id: kamer.ik.id, naam: kamer.ik.naam, sinds: kamer.ik.sinds, l: scene.levelNaam, b, sl: slag, ko });
   };
 
   // De anderen tekenen, iets achter de werkelijkheid, vloeiend tussen twee berichtjes in.
@@ -91,8 +102,10 @@ export function koppelSamen(scene) {
       spook.lijf.setPosition(x, y).setVisible(zichtbaar);
       if (nu.sl && zetBeeld(spook.slag, nu.sl)) spook.slag.setPosition(nu.sl[2] + (x - nu.b[2]), nu.sl[3] + (y - nu.b[3])).setVisible(true);
       else spook.slag.setVisible(false);
-      if (spook.naam.text !== speler.naam) spook.naam.setText(speler.naam);
-      spook.naam.setColor(kamer.kleurVan(id));
+      // Ligt hij knock-out? Dan vraagt hij om een knuffel (omlaag bij hem drukken).
+      const naamTekst = laatste.ko ? `${speler.naam}\nKnuffel mij!` : speler.naam;
+      if (spook.naam.text !== naamTekst) spook.naam.setText(naamTekst).setAlign('center');
+      spook.naam.setColor(laatste.ko ? '#ff8fc0' : kamer.kleurVan(id));
       spook.naam.setPosition(Math.round(x), Math.round(spook.lijf.getBounds().top) - 1).setVisible(zichtbaar);
     });
     spoken.forEach((s, id) => { if (!kamer.spelers.has(id)) weg(id); });
