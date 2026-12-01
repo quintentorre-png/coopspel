@@ -8,7 +8,7 @@ import { VOLGORDE, FIGUREN, VUIST, kiesAnim, huidigeFiguur } from './Figuren.js'
 import { geluid } from '../geluid/Geluid.js';
 
 const LOOP = 95;          // looptempo van de twee anderen (pixels per seconde)
-const AFSTAND = [34, 66]; // hoe ver ze achter je blijven staan
+const AFSTAND = [38, 80]; // hoe ver ze achter je blijven staan (Q 1-12: meer ruimte ertussen)
 
 // De voeten staan in elk beeld op dezelfde plek (64 breed: x 25, 96 breed met wapen: x 29). Daar zetten we het
 // ankerpunt, zodat iemand niet verspringt als hij iets in de hand krijgt.

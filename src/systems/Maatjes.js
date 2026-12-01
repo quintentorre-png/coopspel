@@ -1,18 +1,19 @@
 // Drie buren, samen op pad (Q 1-12, keuze A). De twee figuren die je nu niet speelt, zijn er echt: ze staan
-// aan het begin van elk deel op je te wachten (en in Ru Paré, waar jullie je spullen kregen). Loop naar een van
+// aan het begin van elk deel op je te wachten, zwaaien en roepen dat ze mee willen (en in Ru Paré, waar jullie je spullen kregen). Loop naar een van
 // hen toe en druk omhoog: een high five ("SAMEN!") en jullie ruilen. Wie eruit gaat, blijft daar staan.
 // Ze zeggen af en toe iets, en bij een baas komt er één keer iemand aanrennen met een hartje als je bijna op bent.
 // Niet bij samen spelen (dan zijn de andere spelers je maatjes). Gemaakt in LevelScene, voor elk level.
-import { FIGUREN, VOLGORDE, kiesAnim, bewaarFiguur } from './Figuren.js';
+import { FIGUREN, VOLGORDE, kiesAnim, zwaaiAnim, bewaarFiguur } from './Figuren.js';
 import { haalSchijvenTerug } from './Boemerang.js';
 import { voeten } from './Drietal.js';
 import { kamer } from '../samen/Kamer.js';
 import { geluid } from '../geluid/Geluid.js';
 
 const T = 16;
-const PLEK = [-18, -38];   // zo ver links van de start (achter je) staan ze; geen plek? dan rechts
+const PLEK = [44, 88];     // zo ver rechts van de start staan ze, met ruimte ertussen (Q 1-12)
 const BIJ = 14;            // zo dichtbij om in te tikken
-const PRAAT = 80;          // zo dichtbij zeggen ze iets
+const PRAAT = 110;         // zo dichtbij gaan ze zwaaien en roepen
+const ROEP_MS = 5000;      // zo vaak roepen ze (hoogstens 3 keer per deel)
 const WACHT_MS = 1000;     // na een wissel even niet opnieuw
 
 export function maakMaatjes(scene) {
@@ -55,7 +56,7 @@ class Maatjes {
   }
 
   speel(a, staat = 'stil') {
-    const k = kiesAnim(this.scene, a.fig, staat, true);
+    const k = staat === 'zwaai' ? (zwaaiAnim(this.scene, a.fig) || kiesAnim(this.scene, a.fig, 'stil', true)) : kiesAnim(this.scene, a.fig, staat, true);
     if (k && (!a.anims.currentAnim || a.anims.currentAnim.key !== k)) { a.play(k); voeten(a); }
   }
 
@@ -63,12 +64,19 @@ class Maatjes {
   plaats() {
     this.geplaatst = true;
     const s = this.scene; const held = s.held; const st = s.lvl.start;
-    const links = st.x + PLEK[1] >= 8 && PLEK.every((d) => this.vloer(st.x + d, st.y) !== null);
+    // Vlak voor je, met ruimte ertussen. Geen grond daar? Dan een stukje verder, of anders achter je.
+    // Niet bovenop iemand anders (zoals de bewoonster bij de metro in Oost).
+    const vrij = (x) => !s.lvl.personen.some((p) => Math.abs(p.x - x) < 30 && Math.abs(p.y - st.y) < 40);
+    const kan = (x) => x >= 8 && vrij(x) && this.vloer(x, st.y) !== null;
+    const plekken = [];
+    [...PLEK, 132, 176, 220, -40].forEach((d) => {
+      const x = st.x + d;
+      if (plekken.length < 2 && kan(x) && plekken.every((q) => Math.abs(q - x) >= 40)) plekken.push(x);
+    });
     VOLGORDE.filter((id) => id !== held.fig.id).forEach((id, i) => {
-      const x = st.x + (links ? PLEK[i] : 44 - PLEK[i]);
-      const y = this.vloer(x, st.y);
-      if (y === null) return;
-      this.maak(id, x, y);
+      const x = plekken[i];
+      if (x === undefined) return;
+      this.maak(id, x, this.vloer(x, st.y));
     });
   }
 
@@ -92,10 +100,18 @@ class Maatjes {
     this.lijst.forEach((a) => {
       a.pijl.setPosition(a.x, a.pijl.y).setVisible(a === naast && !s.inGesprek);
       if (!a.weg) a.setFlipX(held.x < a.x);
-      // Even iets zeggen als je eraan komt (één keer per deel per persoon).
-      if (!a.gezegd && Math.abs(held.x - a.x) < PRAAT && Math.abs(held.y - a.y) < 40 && !s.inGesprek) {
-        a.gezegd = true;
-        this.zeg(a, Phaser.Math.RND.pick(FIGUREN[a.fig].zinnen));
+      // Kom je eraan, dan zwaaien ze en roepen ze dat ze mee willen (Q 1-12). Wie net is uitgewisseld rust even.
+      const dichtbij = Math.abs(held.x - a.x) < PRAAT && Math.abs(held.y - a.y) < 48 && !s.inGesprek;
+      a.roepKlok = Math.max(0, (a.roepKlok || 0) - dt * 1000);
+      if (dichtbij && !a.rust) {
+        this.speel(a, 'zwaai');
+        if (a.roepKlok <= 0 && (a.geroepen || 0) < 3) {
+          a.geroepen = (a.geroepen || 0) + 1; a.roepKlok = ROEP_MS;
+          this.zeg(a, Phaser.Math.RND.pick(FIGUREN[a.fig].zinnen));
+        }
+      } else {
+        this.speel(a);
+        if (!dichtbij) a.rust = false;
       }
     });
     this.baas(dt);
@@ -139,7 +155,7 @@ class Maatjes {
     held.setPosition(m.x, held.y);
     m.x = hx;
     m.fig = oud.id;
-    m.gezegd = true;
+    m.rust = true; m.geroepen = 3;
     held.zetFiguur(nieuw.id);
     bewaarFiguur(lv, nieuw.id);
     this.speel(m);

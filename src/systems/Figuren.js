@@ -17,7 +17,7 @@ export const FIGUREN = {
     balk: { schade: 3, levens: 5, beweging: 2 },
     // Wie is het? (Q kan dit vrij aanpassen.)
     uitleg: 'Bram, klusser. Groot zwaard, veel hartjes.', kort: 'zwaard',
-    zinnen: ['Zullen we samen?', 'Ik draag wel de zware dingen.', 'Klaar voor het echte werk?'],
+    zinnen: ['Kom op, laat mij meedoen!', 'Hé! Mag ik er ook in?', 'Tik me in, ik draag de zware dingen!'],
     bliksem: { laad: 1, bereik: 1, kracht: 1, door: 3, schade: 1 },
   },
   snel: {
@@ -25,7 +25,7 @@ export const FIGUREN = {
     luchtDash: 2, schildWacht: 0.67, moeilijk: 3, kleur: '#c77dff',
     balk: { schade: 5, levens: 2, beweging: 5 },
     uitleg: 'Yasmina, kickbokser. Snel, hard, kort bereik.', kort: 'handschoenen',
-    zinnen: ['Tik me in, ik ben er klaar voor!', 'Snel erin, snel eruit!', 'Mijn handschoenen jeuken.'],
+    zinnen: ['Kom op, laat mij meedoen!', 'Tik me in, ik ben er klaar voor!', 'Mijn handschoenen jeuken!'],
     // Bliksemvuist: twee keer zo snel opgeladen, kort maar heel hard.
     bliksem: { laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
   },
@@ -34,7 +34,7 @@ export const FIGUREN = {
     luchtDash: 1, schildWacht: 1, moeilijk: 2, kleur: '#7ed957', werpt: true,
     balk: { schade: 2, levens: 4, beweging: 3 },
     uitleg: 'Jay (hen), zonnepanelen. Schijven komen terug.', kort: 'zonneschijven',
-    zinnen: ['Ik zie het van ver aankomen.', 'Zon erop, schijven klaar!', 'Samen staan we sterker.'],
+    zinnen: ['Kom op, laat mij meedoen!', 'Hé! Ik wil ook!', 'Zon erop, schijven klaar!'],
     // Bliksempijl: twee keer zo ver, harder, en door alle vijanden heen.
     bliksem: { laad: 1, bereik: 2, kracht: 1.5, door: 99, pijl: true, schade: 1.5 },
   },
@@ -68,6 +68,19 @@ export function laadFiguren(scene) {
     scene.load.image(`item_${id}`, `assets/figuren/${id}/item.png`);
   });
   scene.load.image('kop_sterk', 'assets/figuren/kop_sterk.png');
+  // Zwaaien (Q 1-12): de maatjes zwaaien naar je als je eraan komt. 9 beelden van 96x64, beeld 0 = stilstaan.
+  VOLGORDE.forEach((id) => scene.load.spritesheet(`zwaai_${id}`, `assets/figuren/${id}/zwaai.png`, { frameWidth: 96, frameHeight: 64 }));
+}
+
+// De zwaai-animatie van een figuur (kies_<id>_zwaai), of null als het blad er niet is.
+export function zwaaiAnim(scene, id) {
+  const sleutel = `kies_${id}_zwaai`;
+  if (scene.anims.exists(sleutel)) return sleutel;
+  if (!scene.textures.exists(`zwaai_${id}`)) return null;
+  scene.anims.create({
+    key: sleutel, frames: scene.anims.generateFrameNumbers(`zwaai_${id}`, { start: 1, end: 8 }), frameRate: 9, repeat: -1, repeatDelay: 250,
+  });
+  return sleutel;
 }
 
 // De schaal van de bladen (0,9, net als de held) in de artlijst zetten, zodat de held ze goed tekent.
