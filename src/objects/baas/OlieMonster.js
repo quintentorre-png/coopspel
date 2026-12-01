@@ -15,6 +15,7 @@
 // - Verslagen: hij krimpt tot een druppeltje dat terug de grond in glijdt. De bewoners planten er een boompje op.
 //   Beloning: de kracht van energiecoöperaties, het bliksemschot.
 import { Projectiel } from '../vijanden/Projectiel.js';
+import { toonBaasNaam } from '../../ui/BaasNaam.js';
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const Rect = Phaser.Geom.Rectangle;
@@ -199,9 +200,8 @@ export class OlieMonster {
 
   maakBalk() {
     const s = this.s;
-    this.balkNaam = s.add.text(200, 200, 'HET OLIE-MONSTER', {
-      fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', stroke: '#16130f', strokeThickness: 2,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(45);
+    if (this.balkNaam) this.balkNaam.destroy();
+    this.balkNaam = toonBaasNaam(s, 'olie_monster', 'HET OLIE-MONSTER', 210, 1);
     this.balk = s.add.graphics().setScrollFactor(0).setDepth(45);
     this.tekenBalk();
   }

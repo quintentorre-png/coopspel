@@ -16,6 +16,7 @@
 // - Verslagen: hij valt open en de oogst rolt eruit. De buren komen kijken. De Voedselpionier bedankt je en
 //   geeft je de Rankenhaak (systems/Rankenhaak.js). Daarna op naar de eindwereld.
 import { geefHaak } from '../../systems/Rankenhaak.js';
+import { toonBaasNaam } from '../../ui/BaasNaam.js';
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const Rect = Phaser.Geom.Rectangle;
@@ -182,9 +183,8 @@ export class GroteGrijper {
 
   maakBalk() {
     const s = this.s;
-    this.balkNaam = s.add.text(200, 200, 'DE GROTE GRIJPERS', {
-      fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 2,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(45);
+    if (this.balkNaam) this.balkNaam.destroy();
+    this.balkNaam = toonBaasNaam(s, 'grote_grijpers', 'DE GROTE GRIJPERS', 210, 1);
     this.balk = s.add.graphics().setScrollFactor(0).setDepth(45);
     this.tekenBalk();
   }

@@ -10,6 +10,7 @@
 // scene.events.emit('statusQuoVerslagen').
 import { TEGEL, HOOGTE } from '../../config.js';
 import { geluid } from '../../geluid/Geluid.js';
+import { toonBaasNaam } from '../../ui/BaasNaam.js';
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const VORM1 = 8;
@@ -49,9 +50,9 @@ class StatusQuo {
     this.beeld.setDepth(8);
     this.b = 30; this.h = this.gezicht ? 92 : 66;
     // Levensbalk bovenin (pas zichtbaar als het gevecht begint).
-    this.balk = scene.add.rectangle(100, 22, 200, 6, 0xd64045).setOrigin(0, 0.5).setScrollFactor(0).setDepth(44).setVisible(false);
-    this.balkRand = scene.add.rectangle(99, 22, 202, 8).setStrokeStyle(1, 0xffffff).setOrigin(0, 0.5).setScrollFactor(0).setDepth(44).setVisible(false);
-    this.naam = scene.add.text(200, 12, 'STATUS QUO', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' }).setOrigin(0.5).setScrollFactor(0).setDepth(44).setVisible(false);
+    this.balk = scene.add.rectangle(100, 32, 200, 6, 0xd64045).setOrigin(0, 0.5).setScrollFactor(0).setDepth(44).setVisible(false);
+    this.balkRand = scene.add.rectangle(99, 32, 202, 8).setStrokeStyle(1, 0xffffff).setOrigin(0, 0.5).setScrollFactor(0).setDepth(44).setVisible(false);
+    this.naam = null;   // epische naam komt bij de start (ui/BaasNaam.js)
     // Het hek dat achter je dichtgaat (zichtbaar, geen onzichtbare muur).
     this.hek = scene.add.rectangle(this.van, this.vloer, 10, 0, 0x2e2639).setOrigin(0.5, 1).setDepth(9).setStrokeStyle(1, 0x9a96a3);
     scene.physics.add.existing(this.hek, true);
@@ -69,7 +70,9 @@ class StatusQuo {
     // Hek omhoog, camera vast op het plein.
     s.tweens.add({ targets: this.hek, height: 7 * TEGEL, duration: 500, onUpdate: () => { this.hek.setSize(10, this.hek.height); this.hek.setOrigin(0.5, 1); this.hek.body.enable = true; this.hek.body.updateFromGameObject(); } });
     s.cameras.main.setBounds(this.van - 8, -400, this.tot - this.van + 8, s.lvl.hoogte + 400);
-    [this.balk, this.balkRand, this.naam].forEach((d) => d.setVisible(true));
+    [this.balk, this.balkRand].forEach((d) => d.setVisible(true));
+    if (this.naam) this.naam.destroy();
+    this.naam = toonBaasNaam(s, 'status_quo', 'STATUS QUO', 4, 0);
     s.startGesprek(s.levelData.baasIntro || [
       { spreker: 'Status Quo', portret: 'portret_status_quo', tekst: 'Zo. Je hebt het toch gehaald. Helemaal van Nieuw-West tot hier.' },
       { spreker: 'Status Quo', portret: 'portret_status_quo', tekst: 'Coöperaties, samen delen, samen beslissen... Wat een gedoe. Het is toch goed zoals het is?' },
@@ -209,7 +212,7 @@ class StatusQuo {
     const s = this.scene;
     this.over = true;
     this.vx = 0;
-    [this.balk, this.balkRand, this.naam].forEach((d) => d.setVisible(false));
+    [this.balk, this.balkRand, this.naam].forEach((d) => d && d.setVisible(false));
     this.munten.forEach((m) => m.destroy());
     s.cameras.main.flash(500, 255, 244, 176);
     s.tweens.add({ targets: [this.beeld, this.gezicht].filter(Boolean), alpha: 0, scaleX: 0.2, scaleY: 0.2, angle: 30, duration: 1400, ease: 'Quad.easeIn' });
