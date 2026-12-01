@@ -5,6 +5,8 @@
 // Los testen: ?level=nieuwwest&verlies (dan begin je met één hartje).
 // Zonder &verlies werkt het spel nog zoals eerst (meteen opnieuw), tot Q het goedkeurt.
 
+import { veiligBij } from './Verdrinken.js';
+
 export const KO_AAN = () => new URLSearchParams(location.search).has('verlies');
 
 // Een klein geel sterretje (getekend, als er geen plaatje voor is).
@@ -95,8 +97,8 @@ export function naKnockout(scene) {
   scene.registry.remove('koHerstart');
   const held = scene.held;
   if (k.checkpoint) {
-    scene.checkpoint = { ...k.checkpoint };
-    held.setPosition(k.checkpoint.x, k.checkpoint.y - 2);
+    scene.checkpoint = veiligBij(scene, { ...k.checkpoint }); // nooit boven water opstaan
+    held.setPosition(scene.checkpoint.x, scene.checkpoint.y - 2);
     scene.lvl.personen.forEach((p) => { if (p.x < k.checkpoint.x) p.alGesproken = true; });
   }
   // Overeind krabbelen.

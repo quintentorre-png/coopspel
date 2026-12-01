@@ -20,6 +20,40 @@ export function onthoudVeiligePlek(scene) {
   }
 }
 
+// Een plek op vaste grond (tegels) bij x,y: blijft dezelfde als daar al vaste grond is, anders de dichtstbijzijnde
+// kolom met vaste grond onder (en naast) je, nooit boven water of op een bootje (Q 1-12: steeds in het water
+// opnieuw beginnen). y = waar je voeten staan.
+export function veiligBij(scene, plek) {
+  const laag = scene.lvl.laag; const water = scene.lvl.water || new Set();
+  const H = laag.layer.height; const B = laag.layer.width;
+  const startRij = Math.max(0, Math.floor((plek.y - 1) / TEGEL));
+  const grondIn = (tx) => {
+    if (tx < 0 || tx >= B || water.has(tx)) return null;
+    for (let ty = startRij; ty < H; ty++) {
+      const t = laag.getTileAt(tx, ty);
+      if (t && t.collides) {
+        // er moet ruimte boven zijn (2 tegels) om te staan
+        const boven = [1, 2].every((d) => { const b = laag.getTileAt(tx, ty - d); return !b || !b.collides; });
+        return boven ? ty : null;
+      }
+    }
+    return null;
+  };
+  const kolom = (tx) => {
+    const r = grondIn(tx);
+    if (r === null || grondIn(tx - 1) !== r || grondIn(tx + 1) !== r) return null;
+    return r;
+  };
+  const tx0 = Math.floor(plek.x / TEGEL);
+  for (let d = 0; d < 60; d++) {
+    for (const tx of d ? [tx0 - d, tx0 + d] : [tx0]) {
+      const r = kolom(tx);
+      if (r !== null) return { x: d ? tx * TEGEL + TEGEL / 2 : plek.x, y: r * TEGEL };
+    }
+  }
+  return plek;
+}
+
 // Ligt hier water, en zakt de held erin?
 export function valtInWater(scene) {
   const { held, lvl } = scene;
@@ -109,7 +143,7 @@ export function startVerdrinken(scene, naAfloop) {
     const cam = scene.cameras.main;
     cam.fadeOut(160, 0, 0, 0);
     cam.once('camerafadeoutcomplete', () => {
-      const plek = scene.veiligePlek || scene.checkpoint;
+      const plek = scene.veiligePlek || veiligBij(scene, scene.checkpoint);
       held.body.enable = true;
       held.setPosition(plek.x, plek.y);
       held.setVelocity(0, 0);

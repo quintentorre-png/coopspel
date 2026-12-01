@@ -22,7 +22,7 @@ import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
-import { onthoudVeiligePlek, valtInWater, startVerdrinken } from '../systems/Verdrinken.js';
+import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij } from '../systems/Verdrinken.js';
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
 
 export class LevelScene extends Phaser.Scene {
@@ -613,6 +613,8 @@ export class LevelScene extends Phaser.Scene {
   naarCheckpoint() {
     this.kapotteBlokken.forEach(({ x, y }) => this.lvl.blokken.create(x, y, 'breekbaar'));
     this.kapotteBlokken = [];
+    // Nooit boven water terugkomen (Q 1-12): dan de dichtstbijzijnde vaste grond.
+    this.checkpoint = veiligBij(this, this.checkpoint);
     this.held.setPosition(this.checkpoint.x, this.checkpoint.y);
     this.held.setVelocity(0, 0);
     this.zetKamer(this.checkpoint.x);
