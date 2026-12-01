@@ -153,6 +153,8 @@ export const noord1 = {
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Aan de overkant telen buren samen hun eten: in moestuinen, op daken, bij NoordOogst. Ze koken samen en gooien niks weg.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Maar De Grote Grijpers pakken alles af. Ze grijpen de oogst en verkopen hem aan de grote ketens. De buurt houdt niks over.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Steek over met de pont, ga door Noord naar Het Groene Veld en laat hem alles teruggeven. Je schildstoot en je bliksem heb je nog. Gebruik ze!' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Pas op voor de kiloknallers: kleine bommetjes met een lontje, vol aanbiedingen. Ze stuiteren op je af en knallen. Sla ze voor het lontje op is.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'En de rijdende containers verliezen onderweg overal eten. Die kun je niet stoppen, maar je kunt er wel op meerijden. Gratis, dat dan weer wel.' },
     ],
     [ // 2 pontwachter (uitroepteken)
       { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Goeiemorgen! Jij moet naar Noord? De pont is gratis. Stap maar op het dek.' },

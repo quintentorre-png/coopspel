@@ -131,6 +131,8 @@ export const noord4 = {
     [ // 1 tuinman in het tuindorp
       { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'Welkom in Tuindorp Oostzaan! Deze huisjes zijn honderd jaar geleden gebouwd voor de werkers van de werven.' },
       { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'Iedereen had een tuintje. Groente uit eigen grond. Dat doen we nog steeds.' },
+      { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'Maar kijk uit voor de gifspuiten in de moestuinen. Ze pompen zich op en spuiten een boog gif. Ga niet in die plas staan, dan krijg je groene voeten.' },
+      { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'En hoor je een motor brullen? Dat is de Grondgrijper, een reuzenbulldozer. Die kun je niet verslaan. Rennen, jongen. Rennen!' },
     ],
     [ // 2 buurvrouw op het Zonneplein
       { spreker: 'Buurvrouw', portret: 'portret_nd_plein', tekst: 'Dit is het Zonneplein. Onder die poort door kom je in het hart van het dorp.' },
