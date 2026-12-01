@@ -117,7 +117,7 @@ const LIJST = [
     kreten: { gooien: ['Kuch!', 'Bluh!', 'Hoest!'], ko: ['Blub...'] },
     gedrag: [achtervolgen({ snelheid: 22, bereik: 190 }), gooienBoog({ pauze: 2700, bereik: 160, kracht: 1.1, kleur: 0x16130f, spat: 0x16130f, loslaten: 380 })] },
   // Datacentrale: hoppende koelkast vol servers; laadt op en schiet bliksemtranen in een kring.
-  { naam: 'Datacentrale', level: 'Zuidoost', b: 28, h: 34, kleur: 0x6a6e78, levens: 3, knuffel: 'ko', pogoBaar: true,
+  { naam: 'Datacentrale', level: 'Zuidoost', b: 28, h: 34, kleur: 0x6a6e78, levens: 4, knuffel: 'ko', pogoBaar: true,
     kreten: { ko: ['Storing...', '404...'] }, gedrag: [datacentrale()] },
   // Fossiele lobby: vliegend bureau dat met zijn bladen klappert. Komen in groepen en zitten je achterna.
   { naam: 'Lobby', level: 'Zuidoost', b: 32, h: 18, kleur: 0x5a3a24, levens: 2, knuffel: 'ko', pogoBaar: true, koOnderaan: true,
@@ -126,7 +126,7 @@ const LIJST = [
   { naam: 'Scooter', level: 'Zuidoost', b: 44, h: 44, kleur: 0x6a3a2a, levens: 1, onkwetsbaar: true, pogoBaar: false, knuffel: false,
     art: ['vijand_Scooter1', 'vijand_Scooter2', 'vijand_Scooter3'], gedrag: [scooterStroom()] },
   // Rendementdenker: brein in een pak, laadt op en stuurt een zigzaggende groene grafiekpijl op je af.
-  { naam: 'Rendementdenker', level: 'Zuidoost', b: 18, h: 34, kleur: 0xc43a6a, levens: 2, knuffel: 'ko', pogoBaar: true,
+  { naam: 'Rendementdenker', level: 'Zuidoost', b: 18, h: 34, kleur: 0xc43a6a, levens: 3, knuffel: 'ko', pogoBaar: true,
     kreten: { ko: ['Verlies...!', 'Dat stond niet in de spreadsheet!'] }, gedrag: [rendementdenker()] },
   // Mister Money: minibaas aan het eind van deel 1 (zie systems/MisterMoney.js).
   { naam: 'MisterMoney', level: 'Zuidoost', b: 34, h: 58, kleur: 0x4a8a4a, levens: 10, knuffel: false, pogoBaar: true, zwaar: true,

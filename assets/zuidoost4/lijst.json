@@ -98,6 +98,12 @@
    "b": 128,
    "h": 128,
    "schaal": 1
+  },
+  "fossiel_schedel": {
+   "bestand": "vijanden/fossiel_schedel.png",
+   "b": 128,
+   "h": 128,
+   "schaal": 1
   }
  },
  "anims": {
