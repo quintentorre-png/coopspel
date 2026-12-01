@@ -2,6 +2,7 @@
 // rechts de naam en de tekst, die letter voor letter verschijnt.
 import { BREEDTE, HOOGTE, GRIJS } from '../config.js';
 import { metNaam, sprekerNaam } from '../systems/Naam.js';
+import { praatLetter } from '../geluid/Praatgeluid.js';
 import { markeer, KLEUR } from '../systems/Markeer.js';
 
 const PANEEL_H = 76;
@@ -52,6 +53,7 @@ export class Dialoog {
 
   toonRegel() {
     const regel = this.regels[this.nr];
+    this.spreker = regel.spreker;
     this.naam.setText(sprekerNaam(regel.spreker));
     // Portret: eigen sleutel in de regel, anders 'portret_' + spreker (bijv. portret_cwb-man), anders grijs.
     const t = this.scene.textures;
@@ -91,7 +93,9 @@ export class Dialoog {
       this.getoond = Math.min(this.volledig.length, this.getoond + LETTERS_PER_SEC * dt);
     }
     const n = Math.floor(this.getoond);
-    if (n !== this.vorigeGetoond) { this.vorigeGetoond = n; this.teken(n); }
+    if (n !== this.vorigeGetoond) {
+      if (n > this.vorigeGetoond && n < this.volledig.length) praatLetter(this.spreker, this.volledig[n - 1]);   // tekstgeluidje
+      this.vorigeGetoond = n; this.teken(n); }
     this.pijltje.setVisible(this.getoond >= this.volledig.length);
   }
 
