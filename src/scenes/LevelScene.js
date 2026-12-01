@@ -376,7 +376,7 @@ export class LevelScene extends Phaser.Scene {
 
     // Checkpoints: voorbij een paaltje = daar begin je weer als je valt.
     this.lvl.checkpoints.forEach((c) => {
-      if (held.x > c.x && this.checkpoint.x < c.x) {
+      if (held.x > c.x && (!this.checkpoint || this.checkpoint.x < c.x)) {
         this.checkpoint = { x: c.x, y: c.y };
         if (c.paal.setFillStyle) c.paal.setFillStyle(0xffffff);
         else if (c.paal.texture.frameTotal > 2) c.paal.setFrame(1);
