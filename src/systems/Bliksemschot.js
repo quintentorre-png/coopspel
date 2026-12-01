@@ -10,7 +10,7 @@
 import { geluid } from '../geluid/Geluid.js';
 
 const SLEUTEL = 'coopspel_bliksem';
-export const BLIKSEM = { OPLADEN_MS: 500, SNELHEID: 520, BEREIK: 300, KRACHT: 2 };
+export const BLIKSEM = { OPLADEN_MS: 500, SNELHEID: 520, BEREIK: 300, KRACHT: 2, DOORBOREN: 3 };   // DOORBOREN: door tot 3 vijanden heen (Q 1-12)
 
 export function heeftBliksem(scene) {
   if (scene.registry.get('bliksem')) return true;
@@ -140,14 +140,18 @@ function beweeg(scene, f, dt) {
   teken(f, scene.time.now);
   f.vlak.setPosition(f.x - (f.kant > 0 ? f.vlak.width : 0), f.y - f.vlak.height / 2);
   // Vijanden die hij raakt (elke vijand één keer). Gedrag kan reageren via v.doorBliksem.
+  // Q (1-12): de bliksem gaat door tot 3 vijanden heen (piercing). Een vijand die hem tegenhoudt stopt hem meteen.
   scene.vijanden.lijst.forEach((v) => {
+    if (!f.actief) return;
     if (!v.active || !v.body.enable || v.ko || v.soort.vriendelijk || f.geraakt.has(v)) return;
     if (!Phaser.Geom.Intersects.RectangleToRectangle(f.vlak, v.getBounds())) return;
     f.geraakt.add(v);
     v.doorBliksem = scene.time.now;
     const blok = v.gedrag.some((g) => g.bijBliksem && g.bijBliksem(v) === false);
     if (!blok) v.raak(f.x - f.kant * 40, BLIKSEM.KRACHT);
-    if (!v.soort.doorBliksemHeen) stop(scene, f);
+    if (v.soort.doorBliksemHeen) return;
+    f.treffers = (f.treffers || 0) + 1;
+    if (blok || f.treffers >= BLIKSEM.DOORBOREN) stop(scene, f);
   });
   if (!f.actief) return;
   scene.vijanden.controleerSlag(f.vlak, f.x - f.kant * 40, BLIKSEM.KRACHT); // projectielen kapot
