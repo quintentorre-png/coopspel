@@ -131,7 +131,9 @@ function gameOver(scene) {
   scene.time.delayedCall(2200, () => {
     if (scene.koOpruimen) scene.koOpruimen();
     scene.ko = false;
-    scene.checkpoint = null;
+    // Niet op null zetten: update() loopt nog één beeld en leest het checkpoint (dat gaf een crash
+    // zodra je voorbij een checkpoint was, en dan bleef het spel hangen op GAME OVER; Q 1-12).
+    scene.checkpoint = { ...scene.lvl.start };
     scene.herstart();
   });
 }
