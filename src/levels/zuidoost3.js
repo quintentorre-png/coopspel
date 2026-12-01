@@ -17,7 +17,7 @@ export const zuidoost3 = {
   klaarTekst: 'De Groene Hub bereikt!',
   // Het level eindigt bij de voordeur van De Groene Hub: omhoog = naar binnen, naar deel 4.
   deurNaarLevel: { 0: 'zuidoost4' },
-  deurBreedte: { 0: [3944, 4008] },
+  deurBreedte: { 0: [3912, 3976] },
   randjes: true,
   olie: [[0, 262]], // vervuild water (Q 1-12: al het water in Reigersbos is olie)
   // Status Quo daagt je uit (Q 30-11): hij trekt de stekker eruit. Ronde 3 (Q 1-12): meteen als je uit metro
@@ -62,7 +62,7 @@ export const zuidoost3 = {
     { soort: 'uitkijktoren', x: 146 },
     { soort: 'zuil', poster: 'zon', x: 209 },
     { soort: 'holendrecht', x: 227 },
-    { soort: 'groenehub', x: 248 },
+    { soort: 'groenehub', x: 246 },
     { soort: 'zuil', poster: 'groenehub', x: 258 },
     { soort: 'steiger_6_10', x: 125 },
     { soort: 'steiger_5_40', x: 133 },
@@ -144,7 +144,7 @@ export const zuidoost3 = {
     "                                                                                                                                                                                o  o                                                                                  ",
     "                                                                                                                            o o o                                                                                                                                     ",
     "                                                                                                                                                                                                                                                                      ",
-    "   P                              N           C                              N                        C           N                                                                                         C                           C       N       D             ",
+    "   P                              N           C                              N                        C           N                                                                                         C                           C       N     D               ",
     "################################################         #########################           ###########################                                                                              ################################################################",
     "################################################         #########################           ###########################                                                                              ################################################################"
   ],
