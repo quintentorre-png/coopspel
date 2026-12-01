@@ -1,3 +1,4 @@
+import { vijandVerslagen } from '../../systems/Score.js';
 import { speel, raakvlakOnder, schaalVan } from '../../systems/Art.js';
 import { geluid } from '../../geluid/Geluid.js';
 
@@ -146,6 +147,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
   sterf() {
     this.gedrag.forEach((g) => g.bijDood && g.bijDood(this));
     this.ko = true;
+    vijandVerslagen(this.scene, this);   // punten (Q 1-12)
     geluid.effect('knockout');
     this.body.enable = false;
     this.scene.time.delayedCall(300, () => this.kreet('ko'));

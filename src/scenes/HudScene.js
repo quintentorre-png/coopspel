@@ -5,6 +5,7 @@ import { Aanraakknoppen } from '../ui/Aanraakknoppen.js';
 import { Uitleg } from '../ui/Uitleg.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { bliksemKlaar } from '../systems/Bliksemschot.js';
+import { totaal, uitslagTekst } from '../systems/Score.js';
 
 export class HudScene extends Phaser.Scene {
   constructor() { super('hud'); }
@@ -14,11 +15,15 @@ export class HudScene extends Phaser.Scene {
   create() {
     this.harten = Array.from({ length: this.level.maxLevens || HELD.LEVENS }, (_, i) => this.add.image(8 + i * 9, 8, 'hart').setOrigin(0));
     this.muntTekst = this.add.text(BREEDTE - 26, 6, '', { fontFamily: 'monospace', fontSize: '9px', color: '#ffffff' }).setOrigin(1, 0);
+    // Score (Q 1-12): bovenin het midden, met een donker randje zodat je hem overal kunt lezen.
+    this.scoreTekst = this.add.text(BREEDTE / 2, 4, '', {
+      fontFamily: 'monospace', fontSize: '9px', color: '#ffe14a', stroke: '#1a1423', strokeThickness: 3,
+    }).setOrigin(0.5, 0).setDepth(90);
     this.knoppen = new Aanraakknoppen(this);
     this.uitleg = new Uitleg(this, this.knoppen);
     this.dialoog = new Dialoog(this);
-    this.klaarTekst = this.add.text(BREEDTE / 2, HOOGTE / 2 - 20, '', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#ffffff', align: 'center',
+    this.klaarTekst = this.add.text(BREEDTE / 2, HOOGTE / 2, '', {
+      fontFamily: 'monospace', fontSize: '7px', color: '#ffffff', align: 'center', lineSpacing: -2,
       backgroundColor: '#000000', padding: { x: 8, y: 6 },
     }).setOrigin(0.5).setDepth(120).setVisible(false);
     // Op een telefoon: tik ergens op het scherm om het gesprek verder te lezen.
@@ -32,10 +37,26 @@ export class HudScene extends Phaser.Scene {
     const levens = this.level.held.levens;
     this.harten.forEach((h, i) => h.setTexture(i < levens ? 'hart' : 'hartLeeg'));
     this.muntTekst.setText(`munten ${this.level.munten}`);
+    this.scoreTekst.setText(`SCORE ${String(totaal(this.level)).padStart(6, '0')}`);
   }
 
-  toonKlaar(munten, titel = 'Level gehaald!') {
-    this.klaarTekst.setText(`${titel}\n${munten} munten\n\nspringen = ${this.level.vanKaart ? 'naar de kaart' : 'opnieuw'}`).setVisible(true);
+  toonKlaar(munten, titel = 'Level gehaald!', uitslag = null) {
+    const midden = uitslag ? uitslagTekst(uitslag) : `${munten} munten`;
+    if (this.uitleg && this.uitleg.tekst) this.uitleg.tekst.setVisible(false);
+    this.klaarTekst.setText(`${titel}\n\n${midden}\n\nspringen = ${this.level.vanKaart ? 'naar de kaart' : 'opnieuw'}`).setVisible(true);
+  }
+
+  // Uitslag tussen twee delen (Q 1-12): even in beeld, springen of tikken = meteen door.
+  toonUitslag(uitslag, verder) {
+    if (this.uitleg && this.uitleg.tekst) this.uitleg.tekst.setVisible(false);
+    this.klaarTekst.setText(`Deel gehaald!\n\n${uitslagTekst(uitslag)}\n\nspringen = verder`).setVisible(true);
+    let weg = false;
+    const door = () => { if (weg) return; weg = true; this.klaarTekst.setVisible(false); verder(); };
+    this.time.delayedCall(600, () => {
+      this.input.keyboard.once('keydown-SPACE', door);
+      this.input.once('pointerdown', door);
+    });
+    this.time.delayedCall(4000, door);
   }
 
   // Bliksemschot: een klein bliksemicoontje naast de hartjes. Tijdens het opladen (X vasthouden) loopt het balkje vol.
