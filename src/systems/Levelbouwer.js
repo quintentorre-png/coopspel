@@ -48,6 +48,8 @@ export function bouwLevel(scene, level) {
       waterKolommen.add(x);
       const w = scene.add.sprite(x * TEGEL, (hoogte - 2) * TEGEL, 'water').setOrigin(0).setDepth(12);
       if (scene.anims.exists('water_golf')) w.play({ key: 'water_golf', startFrame: x % 2 });
+      // Vervuild water (Zuidoost deel 3, Q 1-12): level.olie = [[van x, tot x], ...] in tegels. Donker met een oliewaas.
+      if ((level.olie || []).some(([a, b]) => x >= a && x <= b)) w.setTint(0x3a2e3e, 0x4a3a52, 0x1a1418, 0x221a20);
     }
   }
 

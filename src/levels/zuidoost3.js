@@ -19,6 +19,7 @@ export const zuidoost3 = {
   deurNaarLevel: { 0: 'zuidoost4' },
   deurBreedte: { 0: [3944, 4008] },
   randjes: true,
+  olie: [[48, 56], [82, 92], [168, 197]], // vervuild water (Q 1-12)
   // Status Quo daagt je uit (Q 30-11): hij trekt de stekker uit de zonnepanelen van de rijtjeshuizen.
   systemen: [statusQuoScene({
     x: 66, vloer: 34, doet: 'stekker',
@@ -52,7 +53,9 @@ export const zuidoost3 = {
     { soort: 'wilg_eiland', x: 166.4 },
     { soort: 'wilg_oever', x: 202 },
     { soort: 'riet0', x: 137 },
-    { soort: 'riet2', x: 187 },
+    { soort: 'riet2', x: 196 },
+    { soort: 'boorplatform', x: 186 },
+    { soort: 'pijp_115', x: 194.6 },
     { soort: 'uitkijktoren', x: 146 },
     { soort: 'zuil', poster: 'zon', x: 209 },
     { soort: 'holendrecht', x: 227 },
@@ -63,19 +66,17 @@ export const zuidoost3 = {
     { soort: 'steiger_9_10', x: 142.5 },
     { soort: 'steiger_8_64', x: 153 },
     { soort: 'steiger_5_36', x: 174.5 },
-    { soort: 'steiger_6_10', x: 183 },
-    { soort: 'steiger_5_28', x: 191 },
   ],
   ladders: [],
   vijanden: [
     // Reigersbos: olievaten van Fossiel & Co tussen de buren.
     { naam: 'Poortganger', x: 8, vloer: 34 }, { naam: 'Poortganger', x: 18, vloer: 34 }, { naam: 'Poortganger', x: 30, vloer: 34 },
-    { naam: 'Poortganger', x: 58, vloer: 34 }, { naam: 'Poortganger', x: 82, vloer: 34 },
-    { naam: 'Olievat', x: 34, vloer: 34 }, { naam: 'Olievat', x: 60, vloer: 34 }, { naam: 'Olievat', x: 92, vloer: 34 },
+    { naam: 'Poortganger', x: 58, vloer: 34 }, { naam: 'Poortganger', x: 74, vloer: 34 },
+    { naam: 'Olievat', x: 34, vloer: 34 }, { naam: 'Olievat', x: 60, vloer: 34 }, { naam: 'Olievat', x: 97, vloer: 34 },
     // Gaasperplas
     { naam: 'Rivierkreeft', x: 110, vloer: 34 }, { naam: 'Rivierkreeft', x: 116, vloer: 34 },
     { naam: 'Rivierkreeft', x: 125, vloer: 33.375 }, { naam: 'Rivierkreeft', x: 141, vloer: 33.375 }, { naam: 'Rivierkreeft', x: 164, vloer: 33.06 },
-    { naam: 'Rivierkreeft', x: 183, vloer: 33.375 },
+    { naam: 'Rivierkreeft', x: 183, vloer: 30.44 },
     { naam: 'Rivierkreeft', x: 202, vloer: 34 },
     { naam: 'Snoekbaars', x: 129.5, vloer: 35.5, fase: 0 }, { naam: 'Snoekbaars', x: 137, vloer: 35.5, fase: 0.5 },
     { naam: 'Snoekbaars', x: 151, vloer: 35.5, fase: 0.25 }, { naam: 'Snoekbaars', x: 161, vloer: 35.5, fase: 0.75 },
@@ -113,7 +114,7 @@ export const zuidoost3 = {
     "                                                                                                                                                                                                                                                                      ",
     "                                                                                                                                                                                                                                                                      ",
     "                                                                                                                                                                                                                                                                      ",
-    "                                                                                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                         ooo                                                                          ",
     "      o   o   o   o   o   o                                                                                                                                                                                                                                           ",
     "                                                                                                                                                                                                                                                                      ",
     "                                                                                                                                                  oo                                                                                                                  ",
@@ -122,12 +123,12 @@ export const zuidoost3 = {
     "          o   o   o                                                                                       o o o o                                                                                                                                                     ",
     "                                                                        o o o                                                                                                                                           o   o   o   o   o   o                         ",
     "                                                                                                                                                                                                                                                                      ",
-    "                                                                                                                                                                                o  o  o  o                                                                            ",
+    "                                                                                                                                                                                o  o                                                                                  ",
     "                                                                                                                            o o o                                                                                                                                     ",
     "                                                                                                                                                                                                                                                                      ",
     "   P                              N           C                              N                        C           N                                                                                         C                           C       N       D             ",
-    "########################################################################################################################                                                                              ################################################################",
-    "########################################################################################################################                                                                              ################################################################"
+    "################################################         #########################           ###########################                                                                              ################################################################",
+    "################################################         #########################           ###########################                                                                              ################################################################"
   ],
   bordjes: [
     { x: 30, y: 29, tekst: 'Reigersbosmarkt' },

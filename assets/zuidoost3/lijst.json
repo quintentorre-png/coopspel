@@ -7,10 +7,13 @@
   "tegels_park": "tegels/tegels_park.png",
   "portret_zo_markt3": "portretten/portret_zo_markt3.png",
   "portret_zo_tuinier": "portretten/portret_zo_tuinier.png",
+  "ding_boorplatform": "dingen/boorplatform.png",
   "ding_groenehub": "dingen/groenehub.png",
   "ding_holendrecht": "dingen/holendrecht.png",
   "ding_moestuin": "dingen/moestuin.png",
   "ding_reigersbos": "dingen/reigersbos.png",
+  "ding_riet0": "dingen/riet0.png",
+  "ding_riet2": "dingen/riet2.png",
   "ding_rijtjes": "dingen/rijtjes.png",
   "ding_rijtjes_b": "dingen/rijtjes_b.png",
   "ding_steiger_5_28": "dingen/steiger_5_28.png",
@@ -21,14 +24,14 @@
   "ding_steiger_9_10": "dingen/steiger_9_10.png",
   "ding_tjasker": "dingen/tjasker.png",
   "ding_uitkijktoren": "dingen/uitkijktoren.png",
+  "ding_watersport": "dingen/watersport.png",
+  "ding_wilg_eiland": "dingen/wilg_eiland.png",
+  "ding_wilg_oever": "dingen/wilg_oever.png",
   "ding_zuil_energiecafe": "dingen/zuil_energiecafe.png",
   "ding_zuil_moestuin": "dingen/zuil_moestuin.png",
   "ding_zuil_samenEten": "dingen/zuil_samenEten.png",
-  "ding_riet0": "dingen/riet0.png",
-  "ding_riet2": "dingen/riet2.png",
-  "ding_watersport": "dingen/watersport.png",
-  "ding_wilg_eiland": "dingen/wilg_eiland.png",
-  "ding_wilg_oever": "dingen/wilg_oever.png"
+  "ding_pijp_115": "dingen/pijp_115.png",
+  "ding_pijp_70": "dingen/pijp_70.png"
  },
  "stroken": {
   "zo_markt3": {
