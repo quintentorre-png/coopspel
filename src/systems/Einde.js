@@ -6,6 +6,7 @@
 import { TEGEL } from '../config.js';
 import { Persoon } from '../objects/Persoon.js';
 import { speel } from './Art.js';
+import { markeerGehaald } from '../kaart/plekken.js';
 
 export const einde = (o = {}) => (scene, level) => {
   const vloer = (o.vloer ?? 34) * TEGEL;
@@ -62,6 +63,8 @@ export const einde = (o = {}) => (scene, level) => {
       scene.cameras.main.fadeOut(1200, 0, 0, 0);
       scene.cameras.main.once('camerafadeoutcomplete', () => {
         scene.scene.stop('hud');
+        // Zuid gehaald: dan staat op de kaart alles op groen.
+        if (scene.vanKaart) { markeerGehaald(scene.vanKaart); markeerGehaald(scene.levelNaam); }
         scene.scene.start('aftiteling', { munten: scene.munten });
       });
     });

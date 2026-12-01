@@ -54,8 +54,10 @@ export const metroVertrek = (o = {}) => (scene) => {
         scene.time.delayedCall(1300, () => {
           scene.cameras.main.fadeOut(500, 0, 0, 0);
           scene.cameras.main.once('camerafadeoutcomplete', () => {
-            const volgende = scene.levelData.volgende;
-            location.search = scene.linkNaar(volgende);
+            // Via de kaart (Q 1-12): de jacht in Centrum is hier af, terug naar de kaart; daar ga je door naar Zuid.
+            // Los gespeeld (?level=centraal1) rijd je meteen door naar deel 2.
+            if (scene.vanKaart) { scene.doorDeur = false; scene.levelKlaar(scene.levelData.klaarTekst || 'Gehaald!'); return; }
+            location.search = scene.linkNaar(scene.levelData.volgende);
           });
         });
       });
@@ -132,7 +134,18 @@ export const metroRit = (o = {}) => (scene, level) => {
     scene.events.once('shutdown', () => scene.events.off('update', rijden));
   }
   // De voorste deur: daar stap je uit.
-  const deur = scene.add.rectangle(voorX, vloer, 22, vloer - plafond - 8, KLEUR.deur, 0.9).setOrigin(0.5, 1).setDepth(26);
+  // Twee schuifdeuren zoals bij de echte metro (Q 1-12: geen kaal rood blok): rood, met een raampje en een rubberen naad.
+  const dh = vloer - plafond - 8;
+  const vleugel = (kant) => {
+    const v = scene.add.container(voorX + kant * 6, vloer).setDepth(26);
+    v.add(scene.add.rectangle(0, 0, 12, dh, KLEUR.deur).setOrigin(0.5, 1).setStrokeStyle(1, 0x1a1423));
+    v.add(scene.add.rectangle(0, -dh + 8, 7, Math.round(dh * 0.4), KLEUR.raam).setOrigin(0.5, 0).setStrokeStyle(1, 0x4a4458));
+    v.add(scene.add.rectangle(-2, -dh + 10, 1, 6, 0xefeae0, 0.8).setOrigin(0));
+    v.add(scene.add.rectangle(kant * -5, -dh, 2, dh, 0x2e2639).setOrigin(0.5, 0));
+    return v;
+  };
+  const vleugels = [vleugel(-1), vleugel(1)];
+  scene.add.rectangle(voorX, vloer - dh - 3, 30, 4, 0x4a4458).setOrigin(0.5, 0).setDepth(26);
 
   // Omroep bovenin beeld.
   const omroep = scene.add.text(BREEDTE / 2, 8, '', {
@@ -174,7 +187,7 @@ export const metroRit = (o = {}) => (scene, level) => {
         uit = true;
         scene.doorDeur = true;
         scene.physics.pause();
-        scene.tweens.add({ targets: deur, scaleX: 0.05, duration: 250 });
+        vleugels.forEach((v, i) => scene.tweens.add({ targets: v, x: v.x + (i ? 11 : -11), duration: 250 }));
         geluid.effect('munt', { toon: 0.7 });
         scene.time.delayedCall(300, () => {
           scene.tweens.add({ targets: held, x: held.x + 40, y: held.y - 10, alpha: 0, duration: 400 });

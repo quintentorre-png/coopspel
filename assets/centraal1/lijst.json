@@ -449,14 +449,6 @@
    "fps": 9,
    "herhaal": false
   },
-  "vijand_Geldwolf_lopen": {
-   "strook": "vijand_Geldwolf",
-   "frames": [
-    1,
-    8
-   ],
-   "fps": 12
-  },
   "vijand_Jaknikker_lopen": {
    "strook": "vijand_Jaknikker",
    "frames": [
@@ -492,6 +484,14 @@
    ],
    "fps": 10,
    "herhaal": false
+  },
+  "vijand_Geldwolf_lopen": {
+   "strook": "vijand_Geldwolf",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 12
   }
  },
  "raakvlakken": {

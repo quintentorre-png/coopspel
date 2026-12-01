@@ -35,11 +35,18 @@ export const PLEKKEN = [
     tekst: ['Vandaag is de dag.', 'Met de pont naar Noord, waar buren samen eten verbouwen.'],
   },
   {
-    // De eindwereld (Q 30-11): met de rankenhaak over het IJ, de val bij Centraal, de metro naar Zuid, Status Quo.
-    id: 'centraal', level: 'ij', stadsdeel: 'A', naam: 'Centrum tot Zuid', plek: 'Amsterdam Centraal', sector: 'Status Quo',
+    // De eindwereld, deel 1 (Q 1-12): met de rankenhaak over het IJ, de val bij Centraal en de jacht tot metro Rokin.
+    id: 'centraal', level: 'ij', stadsdeel: 'A', naam: 'Centrum', plek: 'Centraal tot Rokin', sector: 'De val en de jacht',
     punt: [4.900, 52.379], lucht: '#4a4458', voertuig: 'pont', halte: 'Over het IJ, met de rankenhaak', pontVanaf: 0,
     route: [[4.935, 52.398], [4.902, 52.386], [4.900, 52.379]],
     tekst: ['Dit is het moment.', 'Status Quo wacht bij Centraal.', 'Samen zijn we sterker.'],
+  },
+  {
+    // De eindwereld, deel 2 (Q 1-12): de metro van Rokin naar Zuid, en op het plein bij station Zuid de eindbaas.
+    id: 'zuid', level: 'centraal2', stadsdeel: 'K', naam: 'Zuid', plek: 'Station Zuid', sector: 'Status Quo',
+    punt: [4.873, 52.339], lucht: '#3a3448', voertuig: 'metro', halte: 'Volgende halte: Zuid',
+    route: [[4.900, 52.379], [4.893, 52.369], [4.890, 52.360], [4.893, 52.353], [4.892, 52.342], [4.873, 52.339]],
+    tekst: ['Dit is het moment.', 'Status Quo wacht op het plein bij Zuid.', 'Samen zijn we sterker.'],
   },
 ];
 
