@@ -196,7 +196,9 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     this.setFlipX(kant > 0);
     const klein = this.soort.h < 30;   // een rat of meeuw til je op tot borsthoogte
     const naarX = held.x + kant * (klein ? 12 : 14);
-    const naarY = held.body.bottom - (klein ? 16 : 3);
+    // Bewoners en andere vriendelijke mensen blijven gewoon staan (Q, 1-12: ze vlogen de lucht in).
+    const blij = this.soort.knuffel === 'blij';
+    const naarY = blij ? this.y : held.body.bottom - (klein ? 16 : 3);
     const sx = this.scaleX; const sy = this.scaleY;
     this.setDepth(held.depth - 1);
     s.tweens.add({ targets: this, x: naarX, y: naarY, duration: 110, ease: 'Quad.out' });
@@ -208,8 +210,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
       if (!this.active) return;
       this.setScale(sx, sy);
       if (this.soort.knuffel === 'blij') {
-        // Weer neerzetten, even blij, dan verder.
-        this.y = held.body.bottom;
+        // Even blij, dan verder (ze stonden al op de grond).
         this.body.setAllowGravity(this.soort.zwaartekracht ?? true);
         this.setDepth(5);
         if (this.artSleutel && s.anims.exists(`${this.artSleutel}_blij`)) this.play(`${this.artSleutel}_blij`);
