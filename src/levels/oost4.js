@@ -59,22 +59,19 @@ export const oost4 = {
     { soort: 'lantaarn', x: 266 },
   ],
   ladders: [],
+  // Q 1-12: te veel vijanden. Een derde eruit, met rustpunten (vijver, Ringdijk, voor De Nieuwe Meent).
   vijanden: [
     // Middenweg: de eerste systeemverdedigers en een wurgcontract
     { naam: 'Wurgcontract', x: 29, vloer: 26 },
     { naam: 'Systeemverdediger', x: 38, vloer: 34 },
-    { naam: 'Systeemverdediger', x: 41, vloer: 34 },
     // Park Frankendael: wurgcontracten tussen de bomen
     { naam: 'Wurgcontract', x: 60, vloer: 25 },
     { naam: 'Systeemverdediger', x: 70, vloer: 34 },
     { naam: 'Systeemverdediger', x: 72, vloer: 34 },
-    { naam: 'Systeemverdediger', x: 75, vloer: 34 },
     { naam: 'Wurgcontract', x: 86, vloer: 24 },
-    { naam: 'Wurgcontract', x: 99, vloer: 22 },
     { naam: 'Systeemverdediger', x: 108, vloer: 34 },
     // Betondorp (Q 1-12: geen schimmelwoningen meer, ja-knikkers en wurgcontracten)
     { naam: 'Systeemverdediger', x: 126, vloer: 34 },
-    { naam: 'Systeemverdediger', x: 128, vloer: 34 },
     { naam: 'Wurgcontract', x: 133, vloer: 25 },        // boven het dak
     // Q 1-12: Betondorp was te lineair. Huizenbubbels boven de daken, en stuiterbubbels van het dak omhoog naar De Brink.
     { naam: 'Huizenbubbel', x: 124, vloer: 25 },
@@ -97,26 +94,18 @@ export const oost4 = {
     { naam: 'Stuiterbubbel', x: 201, vloer: 19.5 },
     { naam: 'Wurgcontract', x: 145, vloer: 20 },
     { naam: 'Systeemverdediger', x: 160, vloer: 34 },
-    { naam: 'Systeemverdediger', x: 168, vloer: 34 },
-    { naam: 'Wurgcontract', x: 172, vloer: 24 },
     // De horde: na De Brink komen ze van links achter je aan
     { naam: 'Horde', x: 178, vloer: 34 },
     { naam: 'Systeemverdediger', x: 190, vloer: 34 },
-    { naam: 'Systeemverdediger', x: 200, vloer: 34 },
-    { naam: 'Wurgcontract', x: 196, vloer: 25 },
     { naam: 'Wurgcontract', x: 210, vloer: 24 },
     { naam: 'Systeemverdediger', x: 217, vloer: 34 },
-    { naam: 'Systeemverdediger', x: 220, vloer: 34 },
     // Science Park: over de sloot, de steigers op. De laatste systeemverdedigers en wurgcontracten voor De Nieuwe Meent.
     { naam: 'Stuiterbubbel', x: 225.5, vloer: 30.5 },
     { naam: 'Huizenbubbel', x: 227, vloer: 25 },
     { naam: 'Systeemverdediger', x: 235, vloer: 34 },
     { naam: 'Systeemverdediger', x: 238, vloer: 34 },
-    { naam: 'Wurgcontract', x: 236.5, vloer: 25 },
     { naam: 'Wurgcontract', x: 241, vloer: 23 },        // boven de tweede steiger
     { naam: 'Systeemverdediger', x: 245, vloer: 34 },
-    { naam: 'Systeemverdediger', x: 247, vloer: 34 },
-    { naam: 'Wurgcontract', x: 249, vloer: 24 },
   ],
   // De buurvrouw spreekt je zelf aan (uitroepteken); bij de buurtwerker op De Brink praat je zelf (omhoog).
   vanzelfPraten: [1],
