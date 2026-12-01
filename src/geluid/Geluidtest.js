@@ -84,7 +84,7 @@ export function maakGeluidtest() {
   geluid.laadAlles(Object.keys(EFFECTEN));
 
   // Tekstgeluidje: een zin letter voor letter, zoals in het spel (45 letters per seconde).
-  const PRATERS = [['Jij', 'Kom op, samen krijgen we dit voor elkaar!'], ['Romée', 'Welkom in Nieuw-West! Fijn dat je er bent.'],
+  const PRATERS = [['Jij', 'Kom op, samen krijgen we dit voor elkaar!'], ['Coöperatievrouw', 'Welkom in Nieuw-West! Fijn dat je er bent.'],
     ['Community Wealth Building man', 'Neem dit zwaard. Gebruik het voor de buurt.'], ['Buurvrouw', 'Pas op voor de ratten bij de brug, schat.'],
     ['Buurman', 'Die zakenmensen kopen alles op hier.'], ['Mister Money', 'Geld maakt geld, beste kerel. Ha ha!'],
     ['Status Quo', 'Alles blijft zoals het is. Altijd.']];

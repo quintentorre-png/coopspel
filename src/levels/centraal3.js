@@ -193,8 +193,8 @@ export const centraal3 = {
     ] },
   ],
   eindRomee: { figuur: 'romee', gesprek: [
-    { spreker: 'Romée', portret: 'portret_romee', tekst: 'Daar ben je! Ik zei het toch, helemaal aan het begin: jij kunt dit.' },
-    { spreker: 'Romée', portret: 'portret_romee', tekst: 'Namens Meentcoop en alle coöperaties in de stad: dank je wel!' },
-    { spreker: 'Romée', portret: 'portret_romee', tekst: 'Gefeliciteerd! Van Nieuw-West tot Zuid: de hele stad doet weer mee. Samen!' },
+    { spreker: 'Coöperatievrouw', portret: 'portret_romee', tekst: 'Daar ben je! Ik zei het toch, helemaal aan het begin: jij kunt dit.' },
+    { spreker: 'Coöperatievrouw', portret: 'portret_romee', tekst: 'Namens Meentcoop en alle coöperaties in de stad: dank je wel!' },
+    { spreker: 'Coöperatievrouw', portret: 'portret_romee', tekst: 'Gefeliciteerd! Van Nieuw-West tot Zuid: de hele stad doet weer mee. Samen!' },
   ] },
 };
