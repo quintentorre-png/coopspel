@@ -148,3 +148,47 @@ export const horde = ({ naam = 'Systeemverdediger', aantal = 8, elkeMs = 650, ka
     if (z) { z.richting = -kant; v.over -= 1; }
   },
 });
+
+// Ja-knikker (Q 1-12, ontwerp C): de nieuwe systeemverdediger. Schuifelt op je af en knikt ja (zie schuifelen).
+// Geef je hem een klap, dan zwiept zijn hoofd op de veer eerst naar achteren en dan ver naar voren:
+// sta je dan nog vlak voor hem, dan krijg je dat hoofd tegen je aan. Slaan en meteen een stapje terug dus.
+// Af en toe mompelt er eentje iets (soort.kreten.mompel), nooit allemaal tegelijk.
+export const jaKnikken = ({ klapMs = 640, raakVan = 260, raakTot = 440, bereik = 36 } = {}) => () => {
+  const basis = schuifelen()();
+  return {
+    start(v) { basis.start(v); v.klapT = null; },
+    bijwerken(v, dt) {
+      const s = v.scene;
+      const nu = s.time.now;
+      if (v.klapT != null) {
+        const t = nu - v.klapT;
+        v.setVelocityX(0);
+        if (!v.klapRaakte && t >= raakVan && t <= raakTot) {
+          const h = v.held; const hb = h.body;
+          const voor = v.klapKant > 0 ? [v.x + 2, v.x + bereik] : [v.x - bereik, v.x - 2];
+          const kop = [v.body.top - 12, v.body.top + 18];
+          if (hb && hb.right > voor[0] && hb.left < voor[1] && hb.bottom > kop[0] && hb.top < kop[1]) {
+            v.klapRaakte = true;
+            if (h.raak(v.x)) { s.hud.werkBij(); s.zegIets(v, 'BOING!'); }
+          }
+        }
+        if (t >= klapMs) { v.klapT = null; v.staatExtra = null; }
+        return;
+      }
+      basis.bijwerken(v, dt);
+      // Mompelen: de hele groep deelt één klokje, dus nooit een koor.
+      if (nu > (s.mompelNa || 0) && Math.abs(v.held.x - v.x) < 190 && Phaser.Math.Between(0, 400) === 0) {
+        s.mompelNa = nu + 2600;
+        v.kreet('mompel');
+      }
+    },
+    bijRaak(v, vanX) {
+      if (v.ko || v.levens <= 1 || v.klapT != null) return undefined;   // de laatste klap: gewoon knock-out
+      v.klapT = v.scene.time.now; v.klapRaakte = false;
+      v.klapKant = vanX < v.x ? -1 : 1;        // het hoofd zwiept naar de held toe
+      v.richting = v.klapKant;
+      v.staatExtra = 'klap';
+      return undefined;
+    },
+  };
+};
