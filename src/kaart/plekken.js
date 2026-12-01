@@ -43,7 +43,7 @@ export const PLEKKEN = [
   },
   {
     // De eindwereld, deel 2 (Q 1-12): de metro van Rokin naar Zuid, en op het plein bij station Zuid de eindbaas.
-    id: 'zuid', level: 'centraal2', stadsdeel: 'K', naam: 'Zuid', plek: 'Station Zuid', sector: 'Status Quo',
+    id: 'zuid', level: 'centraal3', stadsdeel: 'K', naam: 'Zuid', plek: 'Station Zuid', sector: 'Status Quo',
     punt: [4.873, 52.339], lucht: '#3a3448', voertuig: 'metro', halte: 'Volgende halte: Zuid',
     route: [[4.900, 52.379], [4.893, 52.369], [4.890, 52.360], [4.893, 52.353], [4.892, 52.342], [4.873, 52.339]],
     tekst: ['Dit is het moment.', 'Status Quo wacht op het plein bij Zuid.', 'Samen zijn we sterker.'],

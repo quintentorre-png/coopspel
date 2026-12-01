@@ -21,7 +21,7 @@ export const centraal1 = {
   vaardigheden: { zwaard: true, schildstoot: true, bliksem: true, haak: true },
   volgende: 'centraal2',
   klaarTekst: 'De metro vertrekt!',
-  randjes: true,
+  randjes: false,   // Q 1-12: geen getekende lijntjes; je staat op balkons, luifels en daken zoals ze getekend zijn
   eigenDingen: CENTRAAL_DINGEN,
   kamers: [{ naam: 'buiten', vanX: 0, totX: 431 }],
   tegelsoorten: [
@@ -52,7 +52,8 @@ export const centraal1 = {
       const gr = scene.add.graphics().setDepth(-1);
       const vast = (tx, ty) => { const t = scene.lvl.laag.getTileAt(tx, ty); return t && t.index > 0; };
       const buis = (x, y0, y1) => { gr.fillStyle(0x1a1423).fillRect(x - 2, y0, 5, y1 - y0); gr.fillStyle(0x9aa3b5).fillRect(x - 1, y0, 3, y1 - y0); gr.fillStyle(0xd8dde6).fillRect(x - 1, y0, 1, y1 - y0); };
-      const kruis = (xa, xb, y0, y1) => { gr.lineStyle(3, 0x1a1423).lineBetween(xa, y0, xb, y1); gr.lineStyle(1, 0x9aa3b5).lineBetween(xa, y0, xb, y1); };
+      const paal = (x, y0, y1) => { gr.fillStyle(0x2e2639).fillRect(x - 1, y0, 4, y1 - y0); gr.fillStyle(0x8a93a5).fillRect(x, y0, 2, y1 - y0); gr.fillStyle(0xc8cfda).fillRect(x, y0, 1, y1 - y0); };
+      const kruis = (xa, xb, y0, y1) => { gr.lineStyle(3, 0x2e2639).lineBetween(xa, y0, xb, y1); gr.lineStyle(1, 0x8a93a5).lineBetween(xa, y0, xb, y1); };
       const plankje = (x, y, w) => { gr.fillStyle(0x1a1423).fillRect(x, y, w, 8); gr.fillStyle(0xb07a45).fillRect(x + 1, y + 1, w - 2, 3); gr.fillStyle(0x7a4a2a).fillRect(x + 1, y + 4, w - 2, 3);
         for (let i = x + 12; i < x + w - 4; i += 24) gr.fillStyle(0x1a1423).fillRect(i, y + 1, 1, 6); };
       [['schutting', 78, 80, 18, 31], ['plank', 74, 76, 29, 29], ['plank', 69, 72, 26, 26], ['plank', 74, 76, 23, 23], ['plank', 69, 72, 20, 20], ['plank', 81, 88, 18, 18], ['plank', 94, 100, 20, 20], ['kraan', 100, 123, 10, 10], ['plank', 122, 126, 22, 22], ['plank', 273, 275, 25, 25], ['kraan', 279, 296, 12, 12], ['toren', 306, 332, 0, 27], ['schutting', 336, 338, 23, 31], ['toren', 378, 431, 0, 31]].forEach(([soort, x0, x1, y0, y1]) => {
@@ -61,42 +62,41 @@ export const centraal1 = {
           // Steigerplanken zijn van onderen en opzij door te springen, je landt er alleen bovenop (Q 1-12: de held
           // hangt niet meer aan lage richels, dus geen planken waar je je hoofd tegen stoot).
           scene.lvl.laag.forEachTile((t) => t.setCollision(false, false, true, false), scene, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
-          // Buizen tot de eerste vaste grond eronder (of de bodem van de kuil).
-          const palen = [L + 3]; for (let x = L + 48; x < R - 12; x += 48) palen.push(x); palen.push(R - 4);
-          palen.forEach((x, i) => { let ty = y1 + 1; while (ty < 48 && !vast(Math.floor(x / 16), ty)) ty++; buis(x, T + 4, ty * 16);
-            if (i > 0) for (let y = T + 8; y + 32 <= ty * 16; y += 40) kruis(palen[i - 1], x, y, y + 32); });
-          plankje(L, T, w);
-          gr.fillStyle(0x1a1423).fillRect(L, T - 10, w, 2); gr.fillStyle(0xd64045).fillRect(L + 1, T - 10, w - 2, 1); // leuning
-          buis(L + 3, T - 12, T); buis(R - 4, T - 12, T);
+          // Q 1-12 avond: getekende steigerloopplank (PixelLab) met leuning, de staanders lopen door tot de grond.
+          const palen = []; for (let x = L + 2; x < R - 4; x += 30) palen.push(x); palen.push(R - 3);
+          palen.forEach((x, i) => { let ty = y1 + 1; while (ty < 48 && !vast(Math.floor(x / 16), ty)) ty++;
+            if (i % 2 === 0 || i === palen.length - 1) { paal(x, T + 20, ty * 16);
+              if (i > 1) for (let y = T + 26; y + 30 <= ty * 16; y += 36) kruis(palen[i - 2], x, y, y + 30); } });
+          scene.add.tileSprite(L, T - 8, w, 34, 'bouw_plank').setOrigin(0).setDepth(-1);
+          paal(R - 3, T - 6, T + 22);
         } else if (soort === 'schutting') {
-          // Q 1-12: een dichte houten bouwschutting (geen doorzichtig net), zodat je ziet dat je er niet door kunt,
-          // met rood-wit afzetlint en grote gele pijlen naar boven.
-          gr.fillStyle(0x1a1423).fillRect(L - 2, T - 2, w + 4, B - T + 2);
-          gr.fillStyle(0x3f5a43).fillRect(L, T, w, B - T);
-          for (let x = L + 8; x < R; x += 8) gr.fillStyle(0x334a37).fillRect(x, T, 1, B - T);
-          for (let y = T; y < B; y += 6) { gr.fillStyle(y % 12 ? 0xd64045 : 0xf4efe4).fillRect(L, y, w, 0); }
-          gr.fillStyle(0xf4efe4).fillRect(L, T, w, 4); for (let x = L; x < R; x += 8) gr.fillStyle(0xd64045).fillRect(x, T, 4, 4);
-          gr.fillStyle(0xf4efe4).fillRect(L, B - 6, w, 4); for (let x = L + 4; x < R; x += 8) gr.fillStyle(0xd64045).fillRect(x, B - 6, 4, 4);
-          const pijl = (cx, cy) => { gr.fillStyle(0x1a1423).fillTriangle(cx, cy - 11, cx - 10, cy + 1, cx + 10, cy + 1).fillRect(cx - 5, cy, 10, 12);
-            gr.fillStyle(0xf2d23d).fillTriangle(cx, cy - 8, cx - 7, cy, cx + 7, cy).fillRect(cx - 3, cy, 6, 10); };
-          for (let y = B - 40; y > T + 20; y -= 44) pijl(L + w / 2, y);
+          // Q 1-12 avond: een echte houten bouwschutting (PixelLab): palen, rood-witte banden, gele pijlen naar boven.
+          const sx = L + w / 2 - 32;
+          scene.add.tileSprite(sx, T + 19, 64, B - T - 19 - 40, 'sch_romp').setOrigin(0).setDepth(-1);
+          scene.add.image(sx, T - 10, 'sch_kop').setOrigin(0).setDepth(-1);
+          scene.add.image(sx, B - 46, 'sch_voet').setOrigin(0).setDepth(-1);
+          scene.add.image(sx + 42, B - 98, 'sch_sticker').setOrigin(0).setDepth(-1);
+          const pg = scene.add.graphics().setDepth(-0.9);
+          const pijl = (cx, cy) => { pg.fillStyle(0x1a1423).fillTriangle(cx, cy - 11, cx - 10, cy + 1, cx + 10, cy + 1).fillRect(cx - 5, cy, 10, 12);
+            pg.fillStyle(0xf2d23d).fillTriangle(cx, cy - 8, cx - 7, cy, cx + 7, cy).fillRect(cx - 3, cy, 6, 10); };
+          for (let y = B - 64; y > T + 40; y -= 52) pijl(L + w / 2 - 6, y);
           // Ook vóór de schutting, op de straat, een bordje met een pijl omhoog.
           const by = 32 * 16;
-          if (B >= by - 2) { gr.fillStyle(0x1a1423).fillRect(L - 34, by - 40, 3, 40); gr.fillStyle(0x1a1423).fillRect(L - 44, by - 52, 24, 20);
-            gr.fillStyle(0xf2d23d).fillRect(L - 42, by - 50, 20, 16); gr.fillStyle(0x1a1423).fillTriangle(L - 32, by - 48, L - 39, by - 40, L - 25, by - 40).fillRect(L - 34, by - 41, 5, 6); }
+          if (B >= by - 2) { pg.fillStyle(0x1a1423).fillRect(L - 34, by - 40, 3, 40); pg.fillStyle(0x1a1423).fillRect(L - 44, by - 52, 24, 20);
+            pg.fillStyle(0xf2d23d).fillRect(L - 42, by - 50, 20, 16); pg.fillStyle(0x1a1423).fillTriangle(L - 32, by - 48, L - 39, by - 40, L - 25, by - 40).fillRect(L - 34, by - 41, 5, 6); }
         } else if (soort === 'toren') {
-          // Bouwdoek met een opdruk, buizen en planken per verdieping.
-          // Bouwnet (Q 1-12: geen dichte grijze plaat): je ziet de gevels er half doorheen, zo hoort de steiger bij de straat.
-          gr.fillStyle(0x7d8aa0, 0.42).fillRect(L, T, w, B - T);
-          for (let y = T + 6; y < B - 4; y += 6) gr.fillStyle(0x4a4458, 0.25).fillRect(L, y, w, 2);
-          for (let x = L + 3; x <= R - 3; x += Math.max(24, Math.floor((w - 6) / Math.max(1, Math.round((w - 6) / 48))))) buis(x, T, B);
-          buis(R - 3, T, B);
-          for (let y = T; y < B - 6; y += 48) plankje(L, y, w);
-          plankje(L, B - 8, w);
+          // Q 1-12 avond: een getekende bouwsteiger (PixelLab) met groen bouwnet, buizen, schoren en oranje planken.
+          scene.add.tileSprite(L, T, w, B - T, 'bouw_steiger').setOrigin(0).setDepth(-1);
+          paal(R - 3, T, B);
           if (w >= 160) {
-            const mx = L + w / 2, my = B - 40;
-            gr.fillStyle(0x1a1423).fillRect(mx - 74, my - 14, 148, 30); gr.fillStyle(0xf4efe4).fillRect(mx - 72, my - 12, 144, 26);
-            scene.add.text(mx, my + 1, 'HIER BOUWT\nSTATUS QUO B.V.', { fontFamily: 'monospace', fontSize: '8px', fontStyle: 'bold', color: '#2d4f7c', align: 'center' }).setOrigin(0.5).setDepth(-1);
+            // Het bouwbord van Status Quo: een wit bord met rood-witte rand, aan de steiger geschroefd.
+            const mx = L + w / 2, my = B - 44;
+            const bg = scene.add.graphics().setDepth(-0.9);
+            bg.fillStyle(0x1a1423).fillRect(mx - 76, my - 20, 152, 40);
+            for (let x = mx - 74; x < mx + 74; x += 8) bg.fillStyle(((x - mx) / 8) % 2 ? 0xd64045 : 0xf4efe4).fillRect(x, my - 18, Math.min(8, mx + 74 - x), 5);
+            bg.fillStyle(0xf4efe4).fillRect(mx - 74, my - 12, 148, 30);
+            bg.fillStyle(0x9a96a3).fillRect(mx - 72, my - 10, 2, 2).fillRect(mx + 70, my - 10, 2, 2).fillRect(mx - 72, my + 14, 2, 2).fillRect(mx + 70, my + 14, 2, 2);
+            scene.add.text(mx, my + 3, 'HIER BOUWT\nSTATUS QUO B.V.', { fontFamily: 'monospace', fontSize: '8px', fontStyle: 'bold', color: '#2d4f7c', align: 'center' }).setOrigin(0.5).setDepth(-0.8);
           }
         } else {
           // De arm van een gele bouwkraan: vakwerk.
@@ -181,7 +181,7 @@ export const centraal1 = {
         { tekst: 'Wolven! Pak hem! Alles moet blijven zoals het is!' },
       ],
     }),
-    wolvenjacht({ vanX: 36, totX: 152, snelheid: 110, maxAchter: 200, drempels: [[66, 81]] }),
+    wolvenjacht({ vanX: 36, naKarton: true, totX: 370, snelheid: 100, maxAchter: 200 }),   // Q 1-12: non-stop, nooit wachten, tot de poortjes van de metro
     metroVertrek({ vanX: 398, totX: 426, vloer: 46 }),
   ],
   dingen: [
@@ -196,20 +196,20 @@ export const centraal1 = {
     { soort: 'monument', x: 161, y: 32, decor: true },
     { soort: 'lantaarn', x: 175, y: 32, decor: true },
     { soort: 'bijenkorf', x: 191, y: 32, decor: true },
-    { soort: 'gevel_gracht', x: 205, y: 32, decor: true },
+    { soort: 'gevel_gracht', x: 205, y: 32 },
     { soort: 'tramhokje', x: 214, y: 32 },
-    { soort: 'gevel_wit', x: 230, y: 32, decor: true },
+    { soort: 'gevel_wit', x: 230, y: 32 },
     { soort: 'lantaarn', x: 237, y: 32 },
     { soort: 'rokin', x: 247, y: 32, decor: true },
     { soort: 'kraam_rood', x: 243, y: 32 },
     { soort: 'kraam_blauw', x: 250, y: 32 },
     { soort: 'kraam_rood', x: 256, y: 32 },
-    { soort: 'gevel_cafe', x: 262, y: 32, decor: true },
+    { soort: 'gevel_cafe', x: 262, y: 32 },
     { soort: 'rokin', x: 282, y: 32, decor: true },
     { soort: 'gevel_wit', x: 304, y: 32, decor: true },
     { soort: 'rokin', x: 320, y: 32, decor: true },
-    { soort: 'gevel_gracht', x: 340, y: 32, decor: true },
-    { soort: 'gevel_cafe', x: 354, y: 32, decor: true },
+    { soort: 'gevel_gracht', x: 340, y: 32 },
+    { soort: 'gevel_cafe', x: 354, y: 32 },
     { soort: 'rokinpaviljoen', x: 366, y: 32, decor: true },
   ],
   haakpunten: [{ x: 106, y: 14 }, { x: 115, y: 14 }, { x: 281, y: 18 }, { x: 293, y: 19 }],
@@ -232,7 +232,7 @@ export const centraal1 = {
     { naam: 'Rat', x: 208, vloer: 32 },
     { naam: 'Speculant', x: 230, vloer: 32 },
     { naam: 'Meeuw', x: 240, vloer: 22 },
-    { naam: 'Deelscooter', x: 260, vloer: 32 },
+    { naam: 'Rat', x: 260, vloer: 32 },
   ],
   uitroep: [1],
   praters: ['nd_pont', 'zo_sjaal', 'nd_markt'],  // bestaande buurtbewoners
@@ -296,11 +296,11 @@ export const centraal1 = {
   gesprekken: [
     [ // 2 conducteur (uitroep: rennen!)
       { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Rennen! Die geldwolven stoppen nergens voor. Alleen bij de poortjes van de metro: ze hebben geen OV-kaart.' },
-      { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Het Damrak ligt helemaal open. Klim de steigers op: wolven kunnen niet klimmen!' },
+      { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Het Damrak ligt helemaal open. Klim snel de steigers op. Die wolven wachten niet!' },
       { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Onder de kraan hangt een sloopkogel. Wacht tot hij wegzwaait, dan je rankenhaak. Ga naar metro Rokin, en snel!' },
     ],
     [ // 3 op de Dam
-      { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Die wolven durven niet op de Dam, hier zijn te veel mensen. Maar kijk uit: op het Rokin lopen speculanten.' },
+      { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Niet blijven staan, die wolven houden nooit op! En op het Rokin lopen ook nog speculanten.' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Status Quo? Die zit niet hier. Die zit op de Zuidas, bij station Zuid, tussen de glazen torens.' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Neem de metro bij het Rokin. Die gaat in één keer naar Zuid!' },
     ],

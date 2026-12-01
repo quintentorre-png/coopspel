@@ -174,25 +174,32 @@ export const centraal3 = {
       { spreker: 'Koerier', portret: 'portret_nd_scooter', tekst: 'Klim via de luifels, balkons en daken van de torens, dan ontwijk je de meesten.' },
     ],
   ],
-  // Het einde (Q 30-11): de vier hoofdpersonen bedanken je, dan Romée, dan de aftiteling.
+  // Het einde (Q 30-11): de hoofdpersonen bedanken je, dan Romée, dan de aftiteling.
+  // Q 1-12: de RuParé-vrouw doet samen met de CWB-man het woord, Aman (initiatiefnemer) samen met de Energiepionier,
+  // en er juicht een bonte menigte uit de hele stad mee.
   eindPersonen: [
-    { figuur: 'persoon_missie', gesprek: [
-      { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Het is je gelukt! Weet je nog, in Nieuw-West, toen ik je dat zwaard gaf?' },
-      { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Rijkdom die in de buurt blijft, bij de mensen die er wonen. Dat is waar we voor vochten. Dank je wel.' },
+    { figuur: 'persoon_missie', samen: 'gonca', gesprek: [
+      { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Daar is onze held! Weet je nog, in RuParé? Toen je nog niet eens wist wat een coöp was.' },
+      { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Het is je gelukt. Rijkdom die in de buurt blijft, bij de mensen die er wonen. Dat is waar we voor vochten.' },
+      { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'En het zwaard is nog heel ook. Bijna.' },
+      { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Dank je wel, {naam}. Namens heel Nieuw-West.' },
     ] },
     { figuur: 'oost5_bewoonster', gesprek: [
       { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'Namens De Nieuwe Meent: bedankt! Ons huis blijft van ons allemaal.' },
       { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'En er komen er meer. Overal in de stad willen mensen samen wonen.' },
     ] },
-    { figuur: 'zo_pionier', gesprek: [
+    { figuur: 'zo_pionier', samen: 'zo_initiatiefnemer', gesprek: [
       { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'De Groene Hub draait weer. Zon op het dak, en de stroom is van de buurt.' },
+      { spreker: 'Initiatiefnemer', portret: 'portret_zo_initiatiefnemer', tekst: 'En de koffie in het energiecafé is weer warm. Op zonnestroom, natuurlijk.' },
       { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Zonder jou was het niet gelukt. Dank je, held!' },
+      { spreker: 'Initiatiefnemer', portret: 'portret_zo_initiatiefnemer', tekst: 'Kom langs in Zuidoost. Dan zetten we samen nog een paneel op het dak.' },
     ] },
     { figuur: 'nd_menno', gesprek: [
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'In Noord oogsten we weer samen. Er is genoeg voor iedereen, als we het delen.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Kom eens eten! Er staat altijd een bord voor je klaar.' },
     ] },
   ],
+  eindJuichers: ['zo_mens3', 'oost_student', 'zo_buurman', 'oost_koopvrouw', 'zo_mens2', 'oost_dynamo', 'nd_plein', 'zo_mens6', 'zo_buurvrouw', 'zo_mens5'],
   eindRomee: { figuur: 'romee', gesprek: [
     { spreker: 'Coöperatievrouw', portret: 'portret_romee', tekst: 'Daar ben je! Ik zei het toch, helemaal aan het begin: jij kunt dit.' },
     { spreker: 'Coöperatievrouw', portret: 'portret_romee', tekst: 'Namens Meentcoop en alle coöperaties in de stad: dank je wel!' },

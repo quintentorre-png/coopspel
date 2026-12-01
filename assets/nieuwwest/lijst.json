@@ -52,7 +52,8 @@
     "portret_prater_3": "portretten/portret_prater_3.png",
     "portret_prater_4": "portretten/portret_prater_4.png",
     "portret_romee": "portretten/portret_romee.png",
-    "ding_bbq": "dingen/bbq.png"
+    "ding_bbq": "dingen/bbq.png",
+    "portret_gonca": "portretten/portret_gonca.png"
   },
   "stroken": {
     "held_stil": {
@@ -751,6 +752,16 @@
       "b": 96,
       "h": 96,
       "schaal": 0.9
+    },
+    "gonca": {
+      "bestand": "personen/gonca.png",
+      "b": 64,
+      "h": 64
+    },
+    "gonca_zwaaien": {
+      "bestand": "personen/gonca_zwaaien.png",
+      "b": 64,
+      "h": 64
     }
   },
   "anims": {
@@ -1995,6 +2006,24 @@
       ],
       "fps": 24,
       "herhaal": false
+    },
+    "gonca_stil": {
+      "strook": "gonca",
+      "frames": [
+        0,
+        8
+      ],
+      "fps": 6,
+      "herhaal": true
+    },
+    "gonca_zwaai": {
+      "strook": "gonca_zwaaien",
+      "frames": [
+        0,
+        8
+      ],
+      "fps": 9,
+      "herhaal": true
     }
   },
   "lagen": [

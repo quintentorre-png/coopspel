@@ -42,7 +42,7 @@ export const nieuwwest = {
   uitgangRechts: true, // rechts het scherm uit = level gehaald
   naMissie: [
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Nu ga! Door de achterdeur naar buiten.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Oefen daar even met je zwaard, en dan op naar Zuidoost. Succes!' },
+    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Oefen daar even met je zwaard, en dan op naar Zuidoost. Succes! En neem een koekje mee.' },
   ],
   zwaardKlaarTekst: 'Je hebt het coöperatiezwaard! Ga door de achterdeur naar buiten.',
   tegelsoorten: [
@@ -205,16 +205,20 @@ export const nieuwwest = {
     ],
   },
   // Het gesprek bij M (teksten van het Verhaal-spoor). Daarna krijg je het zwaard en is het level klaar.
+  // Q 1-12: de RuParé-vrouw en de Community Wealth Building man geven je samen de missie en het zwaard, om en om.
+  missieNaast: { figuur: 'gonca', dx: -26 },
   missie: [
     { spreker: 'Jij', tekst: 'Ze zeiden dat ik me hier moest melden?' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Goed dat je er bent, {naam}.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Het gaat goed met de coöps in deze stad. Maar sommigen willen dat tegenhouden.' },
+    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Welkom in RuParé, {naam}! Kom binnen, er is koffie. Of thee. Of allebei, we zijn hier niet moeilijk.' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Goed dat je er bent. Het gaat goed met de coöps in deze stad. Maar sommigen willen dat tegenhouden.' },
     { spreker: 'Jij', tekst: 'Coöps? Wat is dat eigenlijk?' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Mensen die het zelf regelen. Samen eigenaar, samen beslissen.' },
+    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Mensen die het zelf regelen. Samen eigenaar, samen beslissen.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Samen goedkoper eten inkopen. Zelf stroom opwekken. Samen een huis bouwen.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'En wat het oplevert, blijft gewoon in de wijk.' },
+    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'En wat het oplevert, blijft gewoon in de wijk. Niet in een kluis op de Zuidas.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'In Zuidoost kopen ze nu de energiecoöps op. Daar moet jij heen.' },
+    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Maar niet met lege handen.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Neem dit mee. Het coöperatiezwaard. Het is van iedereen die meedoet.' },
+    { spreker: 'RuParé-vrouw', portret: 'portret_gonca', tekst: 'Dus ook een beetje van mij. Breng het heel terug, hè?' },
     { spreker: 'Jij', tekst: 'Komt goed. Samen.' },
   ],
 };

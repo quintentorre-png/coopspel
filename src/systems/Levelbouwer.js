@@ -106,6 +106,13 @@ export function bouwLevel(scene, level) {
           const p = new Persoon(scene, x, onder, level.missie, 'persoon_missie');
           p.eindigtLevel = true;
           uit.personen.push(p);
+          // level.missieNaast: { figuur, dx }: iemand die naast de missiegever staat en samen met hem het woord doet
+          // (Nieuw-West, Q 1-12: de RuParé-vrouw en de Community Wealth Building man).
+          if (level.missieNaast && scene.textures.exists(level.missieNaast.figuur)) {
+            const q = new Persoon(scene, x + (level.missieNaast.dx ?? -26), onder, level.missie, level.missieNaast.figuur);
+            q.eindigtLevel = true;
+            uit.personen.push(q);
+          }
           break;
         }
         case 'N': {

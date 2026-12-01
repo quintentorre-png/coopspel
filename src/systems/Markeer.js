@@ -16,7 +16,7 @@ const NAMEN = {
   o: ['Community Wealth Building', 'Meentcoop', 'RuParé', 'Ru Paré', 'De Nieuwe Meent', 'Nieuwe Meent', 'NoordOogst',
     'De Groene Hub', 'Groene Hub', 'Eureka!', 'Eureka', 'De Eester', 'Eester', 'Tuinen van West', 'Kaskantine',
     'PWA', 'Dynamo', 'Stadsdorp'],
-  p: ['Community Wealth Building man', 'CWB-man', 'Coöperatievrouw', 'Ian', 'Louisa', 'Lauri', 'Floor', 'Menno', 'Pauline'],
+  p: ['Community Wealth Building man', 'RuParé-vrouw', 'CWB-man', 'Coöperatievrouw', 'Ian', 'Louisa', 'Lauri', 'Floor', 'Menno', 'Pauline'],
 };
 // Vijanden als gewone woorden (ook met hoofdletter aan het begin van een zin).
 const VIJANDWOORDEN = ['makelaars?', 'ratten', 'rat', 'meeuwen', 'meeuw', 'zakenmensen', 'zakenman', 'zakenmannen',

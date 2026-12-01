@@ -9,7 +9,8 @@
   "ding_mahler4": "dingen/mahler4.png",
   "ding_terras": "dingen/terras.png",
   "ding_zuidboom": "dingen/zuidboom.png",
-  "ding_station_zuid": "dingen/station_zuid.png"
+  "ding_station_zuid": "dingen/station_zuid.png",
+  "portret_zo_initiatiefnemer": "../zuidoost4/portretten/portret_zo_initiatiefnemer.png"
  },
  "stroken": {
   "oost5_bewoonster": {
@@ -28,6 +29,36 @@
    "bestand": "personen/persoon_missie_zwaaien.png",
    "b": 64,
    "h": 64
+  },
+  "zo_initiatiefnemer": {
+   "bestand": "../zuidoost4/personen/zo_initiatiefnemer.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_koopvrouw": {
+   "bestand": "../oost2/personen/oost_koopvrouw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost_dynamo": {
+   "bestand": "../oost2/personen/oost_dynamo.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_plein": {
+   "bestand": "../noord4/personen/nd_plein.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_buurvrouw": {
+   "bestand": "../zuidoost2/personen/zo_buurvrouw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -46,6 +77,53 @@
     8
    ],
    "fps": 9,
+   "herhaal": true
+  },
+  "zo_initiatiefnemer_stil": {
+   "strook": "zo_initiatiefnemer",
+   "frames": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "fps": 4,
+   "herhaal": true
+  },
+  "oost_koopvrouw_stil": {
+   "strook": "oost_koopvrouw",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "oost_dynamo_stil": {
+   "strook": "oost_dynamo",
+   "frames": [
+    0,
+    11
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "nd_plein_stil": {
+   "strook": "nd_plein",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "zo_buurvrouw_stil": {
+   "strook": "zo_buurvrouw",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
    "herhaal": true
   }
  },

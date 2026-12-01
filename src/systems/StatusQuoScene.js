@@ -185,7 +185,8 @@ class Verschijning {
         }
         s.tweens.add({ targets: k, angle: 86 * kant, duration: 90, yoyo: true, repeat: 1 });
         this.kijkNaar(null, 500);
-        s.time.delayedCall(600, () => this.filmUit());
+        // Meteen daarna begint de wolvenjacht (Q 1-12): de val klapt dicht.
+        s.time.delayedCall(600, () => { this.filmUit(); s.events.emit('kartonOm'); });
       } });
     });
   }

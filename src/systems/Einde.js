@@ -26,14 +26,36 @@ export const einde = (o = {}) => (scene, level) => {
     const held = scene.held;
     held.setVelocity(0, 0);
     // Iedereen komt van links en rechts het plein op.
-    const plekken = [-90, -50, 50, 90];
+    // Q 1-12: wie samen met iemand het woord doet (w.samen), staat er vlak naast, iets verder naar buiten.
+    const plekken = [-76, -36, 44, 104];
     const mensen = wie.map((w, i) => {
       const start = midden + (plekken[i] < 0 ? -260 : 260);
       const p = new Persoon(scene, start, vloer, [], w.figuur);
       p.setFlipX(plekken[i] > 0);
       return p;
     });
-    await Promise.all(mensen.map((p, i) => loopBinnen(p, midden + plekken[i], 1400 + i * 200)));
+    const maatjes = wie.map((w, i) => {
+      if (!w.samen || !scene.textures.exists(w.samen)) return null;
+      const p = new Persoon(scene, midden + (plekken[i] < 0 ? -300 : 300), vloer, [], w.samen);
+      p.setFlipX(plekken[i] > 0);
+      p.doel = midden + plekken[i] + (plekken[i] < 0 ? -26 : 26);
+      return p;
+    });
+    // Q 1-12: en een juichende menigte uit de hele stad erachter (level.eindJuichers: figuren).
+    const juichers = (level.eindJuichers || []).filter((f) => scene.textures.exists(f)).map((f, i, alle) => {
+      const links = i % 2 === 0;
+      const doel = midden + (links ? -1 : 1) * (40 + Math.floor(i / 2) * 34) + (links ? -14 : 14) * ((i >> 1) % 2);
+      const p = new Persoon(scene, midden + (links ? -330 : 330), vloer - 6, [], f).setDepth(3);
+      p.setFlipX(!links);
+      p.anims.stop(); p.setFrame(0);
+      scene.tweens.add({ targets: p, y: p.y - Phaser.Math.Between(8, 14), duration: Phaser.Math.Between(220, 300), yoyo: true, repeat: -1, ease: 'Quad.out', delay: Phaser.Math.Between(0, 400) });
+      loopBinnen(p, doel, 1600 + i * 120).then(() => {
+        scene.time.addEvent({ delay: Phaser.Math.Between(900, 1600), loop: true, callback: () => scene.hartjes(p.x, p.y - 50, 1) });
+      });
+      return p;
+    });
+    await Promise.all([...mensen.map((p, i) => loopBinnen(p, midden + plekken[i], 1400 + i * 200)),
+      ...maatjes.filter(Boolean).map((p) => loopBinnen(p, p.doel, 1700))]);
     held.setPosition(midden, held.y);
     const praten = (regels) => new Promise((klaar) => {
       scene.inGesprek = true; scene.physics.pause();
@@ -45,8 +67,11 @@ export const einde = (o = {}) => (scene, level) => {
       scene.hartjes(mensen[i].x, mensen[i].y - 50, 5);
       const z = zwaai(mensen[i], wie[i].figuur);
       if (z) mensen[i].play(z);
+      const m = maatjes[i]; const zm = m && zwaai(m, wie[i].samen);
+      if (zm) m.play(zm);
       await praten(wie[i].gesprek);
       if (z) speel(mensen[i], wie[i].figuur, 'stil');
+      if (zm) speel(m, wie[i].samen, 'stil');
     }
     // Romée als laatste (Q): zij was ook de eerste die je sprak.
     if (romee) {
