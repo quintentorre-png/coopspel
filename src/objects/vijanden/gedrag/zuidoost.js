@@ -112,7 +112,7 @@ export const voetbalStroom = ({ snelheid = 38, gebied = 520, stuit = 470 } = {})
       if (!straatOp(v, x)) { verstop(v, 400); return; }
       const y = cam.y - 16;
       v.setPosition(x, y); v.body.reset(x, y);
-      v.weg = false; v.schade = 1; v.body.checkCollision.none = false; v.angle = 0;
+      v.weg = false; v.schade = 1; v.body.checkCollision.none = false; v.body.allowGravity = true; v.angle = 0;
       v.tempo = snelheid * (0.8 + Math.random() * 0.4);
       v.stuitKracht = stuit * (0.92 + Math.random() * 0.16);
       v.setVelocity(-v.tempo, 60);
@@ -121,7 +121,6 @@ export const voetbalStroom = ({ snelheid = 38, gebied = 520, stuit = 470 } = {})
     const b = v.body;
     if (v.weg) {
       v.schaduw.setVisible(false);
-      v.angle += 20;
       if (uitBeeld(v)) verstop(v, 2200 + Math.random() * 3000);
       return;
     }
@@ -149,12 +148,16 @@ export const voetbalStroom = ({ snelheid = 38, gebied = 520, stuit = 470 } = {})
   },
   bijRaak(v, vanX) {
     if (!v.inBeeld || v.weg) return false;
-    // Weggeschoten! Hoog terug, en hij doet niemand meer pijn.
+    // Weggeschoten! Kaarsrecht van je af (geen boog, geen draaien), en hij doet niemand meer pijn.
     v.weg = true;
     v.schade = 0;
     v.body.checkCollision.none = true;
+    v.body.allowGravity = false;
+    if (v.platTw) v.platTw.stop();
+    if (v.basis) v.setScale(v.basis[0], v.basis[1]);
+    v.angle = 0;
     const kant = v.x < vanX ? -1 : 1;
-    v.setVelocity(kant * 260, -320);
+    v.setVelocity(kant * 420, 0);
     return false;
   },
   bijAanraking(v) { return !v.inBeeld || v.weg; },

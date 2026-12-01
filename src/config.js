@@ -51,6 +51,7 @@ export const HELD = {
   SLAG3_PAUZE_MS: 460,
   SLAG3_KRACHT: 2.5,
   DASHSLAG_KRACHT: 2.5,
+  SCHILD_WACHT_MS: 2000, // schildstoot (wooncoöp-bash): pas na 2 sec weer (Q 1-12)
   DASHSLAG_VENSTER: 250, // zo lang na een dash telt slaan nog als dash-aanval
   DASHSLAG_MS: 320,      // zo lang duurt de dash-aanval
   DASHSLAG_SNELHEID: 330,

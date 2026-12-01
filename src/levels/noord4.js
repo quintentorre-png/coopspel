@@ -35,6 +35,7 @@ export const noord4 = {
     { soort: 'tuindorp_0_b', x: 30 },
     { soort: 'tuindorp_1_b', x: 39 },
     { soort: 'zonneplein', x: 58 },
+    { soort: 'boom', x: 69.5 },
     { soort: 'zonnehuis', x: 82 },
     { soort: 'badhuis', x: 99 },
     { soort: 'zuil', poster: 'moestuin', x: 105 },

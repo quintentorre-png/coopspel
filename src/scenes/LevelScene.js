@@ -142,10 +142,23 @@ export class LevelScene extends Phaser.Scene {
     this.physics.world.gravity.y = WERELD.ZWAARTEKRACHT;
 
     if (this.inGesprek) {
+      // Tijdens een gesprek staat iedereen stil: ook de loopanimatie stopt (Q 1-12).
+      if (!this.bevroren) {
+        this.bevroren = true;
+        this.vijanden.lijst.forEach((v) => {
+          if (!v.active || !v.anims) return;
+          const stil = v.artSleutel && `${v.artSleutel}_stil`;
+          if (stil && this.anims.exists(stil)) v.play(stil, true); else v.anims.pause();
+        });
+      }
       // filmBezig: een filmpje zonder tekstvak (bijv. Mister Money), dan doen de knoppen even niks.
       if (!this.filmBezig && (b.net('spring') || b.net('sla') || b.net('omhoog') || this.hud.getikt)) this.hud.dialoog.verder();
       this.hud.getikt = false;
       return;
+    }
+    if (this.bevroren) {
+      this.bevroren = false;
+      this.vijanden.lijst.forEach((v) => v.active && v.anims && v.anims.isPaused && v.anims.resume());
     }
     if (this.klaar) {
       if (b.net('spring')) this.herstart();
@@ -625,6 +638,8 @@ export class LevelScene extends Phaser.Scene {
     const erop = (a, k) => {
       const opVloer = a.body.bottom <= k.vloerY + 2 && a.body.bottom >= k.vloerY - 8;
       if (a === held) return opVloer && a.body.velocity.y >= 0;
+      // Zwevers en blokkers (bijv. de energieprijzen in ZO2) staan nooit op een balkon: altijd vóór de hekjes (Q 1-12).
+      if (a.soort && (a.soort.blokkeert || a.soort.zwaartekracht === false || a.soort.vliegt)) return false;
       return opVloer && (a.body.blocked.down || a.body.touching.down);
     };
     const per = new Map();
