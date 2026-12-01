@@ -203,7 +203,7 @@ export const metroAankomst = (o = {}) => (scene) => {
       wolven.forEach((w, i) => { w.y = vloer - 30 + Math.abs(Math.sin(t * 8 + i)) * -4; });
       if (!weg && t > (o.naSec ?? 2.2)) {
         weg = true;
-        scene.tweens.add({ targets: [stel.c, ...wolven], x: `+=${BREEDTE * 3}`, duration: 2600, ease: 'Quad.easeIn' });
+        scene.tweens.add({ targets: [stel.c, ...wolven], x: `-=${BREEDTE * 3}`, duration: 2600, ease: 'Quad.easeIn' });
         if (scene.zegIets && scene.held) scene.zegIets(scene.held, 'Dag wolven! Goede reis!');
       }
     },
