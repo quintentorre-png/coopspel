@@ -39,7 +39,10 @@ export const noord5 = {
   ladders: [],
   vijanden: [
     // Gekozen vijanden (Q 1-12), deel 5 = opwarmer voor de baas: een mini-supermarkt en kiloknallers op het Groene Veld.
-    { naam: 'Kiloknaller', x: 12, vloer: 34 }, { naam: 'Supermarkt', x: 30, vloer: 34 }, { naam: 'Kiloknaller', x: 33, vloer: 34 },
+    // Design-pass (1-12): de laatste proef voor de baas gebruikt alles van Noord: een kiloknaller op de kraam, een supermarkt
+    // die vers eten over de sloot smijt, en de pompoen die je er in één boog overheen stuitert.
+    { naam: 'Kiloknaller', x: 10, vloer: 27 }, { naam: 'Kiloknaller', x: 20, vloer: 34 }, { naam: 'Supermarkt', x: 39.5, vloer: 34 },
+    { naam: 'Kiloknaller', x: 31, vloer: 27 }, { naam: 'Pompoen', x: 33.5, vloer: 34 },
     { naam: 'Noorderling', x: 7, vloer: 34 }, { naam: 'Noorderling', x: 25, vloer: 34 },
   ],
   vanzelfPraten: [1],

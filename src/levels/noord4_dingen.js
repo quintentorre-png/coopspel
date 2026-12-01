@@ -3,6 +3,8 @@
 export const NOORD4_DINGEN = {
   tuindorp_0: {b: 128, h: 122, zak: 4, vlakken: [[2, 12, 46], [58, 70, 46], [116, 127, 46], [22, 48, 74], [80, 106, 74], [28, 41, 104], [87, 99, 104]]}, // dubbel huis tuindorp: daklijsten, bovenramen, de punten van de gevels
   tuindorp_0_b: {b: 128, h: 122, zak: 4, vlakken: [[115, 125, 46], [57, 69, 46], [0, 11, 46], [79, 105, 74], [21, 47, 74], [86, 99, 104], [28, 40, 104]]}, // dubbel huis tuindorp: daklijsten, bovenramen, de punten van de gevels
+  tuindorp_2: {b: 128, h: 122, zak: 4, vlakken: [[2, 12, 46], [58, 70, 46], [116, 127, 46], [22, 48, 74], [80, 106, 74], [28, 41, 104], [87, 99, 104]]}, // dubbel huis tuindorp, gepleisterd: daklijsten, bovenramen, de punten van de gevels
+  tuindorp_2_b: {b: 128, h: 122, zak: 4, vlakken: [[115, 125, 46], [57, 69, 46], [0, 11, 46], [79, 105, 74], [21, 47, 74], [86, 99, 104], [28, 40, 104]]}, // dubbel huis tuindorp, gepleisterd: daklijsten, bovenramen, de punten van de gevels
   tuindorp_1: {b: 128, h: 120, zak: 4, vlakken: [[5, 122, 54], [24, 50, 76], [60, 70, 86], [80, 112, 64], [30, 42, 106], [88, 98, 106]]}, // dubbel huis tuindorp: lange daklijst, dakkapel, de punten
   tuindorp_1_b: {b: 128, h: 120, zak: 4, vlakken: [[5, 122, 54], [77, 103, 76], [57, 67, 86], [15, 47, 64], [85, 97, 106], [29, 39, 106]]}, // dubbel huis tuindorp: lange daklijst, dakkapel, de punten
   zonneplein: {b: 344, h: 180, zak: 10, vlakken: [[105, 340, 153], [125, 155, 136], [205, 235, 136], [280, 312, 136], [100, 340, 112], [0, 12, 112], [33, 75, 86], [315, 344, 80], [147, 218, 68], [163, 192, 106], [50, 60, 163]], trappen: [[10, 112, 52, 163]]}, // Zonneplein: de poort, het erkertje, de daklijst, dakkapellen, de lange nok, de puntgevel

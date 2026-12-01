@@ -39,8 +39,9 @@ export const noord3 = {
     { soort: 'muur_a', x: 168 },
     { soort: 'muur_b', x: 175 },
     { soort: 'muur_c', x: 182 },
-    { soort: 'zuil', poster: 'werfoogst', x: 190 },
-    { soort: 'boom', x: 195 },
+    { soort: 'bonenrank_a', x: 189 },
+    { soort: 'zuil', poster: 'werfoogst', x: 193.5 },
+    { soort: 'boom', x: 198 },
   ],
   ladders: [],
   vijanden: [
@@ -48,9 +49,13 @@ export const noord3 = {
     // een horde eindeloze opschalers in de IJ-hallen (struikelen over elkaar), containers bij Pllek.
     { naam: 'Container', x: 30, vloer: 34 }, { naam: 'Kiloknaller', x: 39, vloer: 34 }, { naam: 'Kiloknaller', x: 86, vloer: 34 },
     { naam: 'Snoepmech', x: 118, vloer: 34 },
-    { naam: 'Opschaler', x: 132, vloer: 34 }, { naam: 'Opschaler', x: 135, vloer: 34 }, { naam: 'Opschaler', x: 138, vloer: 34 },
-    { naam: 'Opschaler', x: 144, vloer: 34 }, { naam: 'Opschaler', x: 147, vloer: 34 },
-    { naam: 'Snoepmech', x: 176, vloer: 34 }, { naam: 'Opschaler', x: 186, vloer: 34 }, { naam: 'Opschaler', x: 189, vloer: 34 },
+    // De IJ-hallen (design-pass 1-12): de horde opschalers zit op drie hoogtes (straat, luifels, dak). Een rijdende
+    // container dendert er dwars doorheen: spring erop en rij over ze heen.
+    { naam: 'Container', x: 127, vloer: 34 },
+    { naam: 'Opschaler', x: 133, vloer: 34 }, { naam: 'Opschaler', x: 137, vloer: 34 }, { naam: 'Opschaler', x: 141, vloer: 34 },
+    { naam: 'Opschaler', x: 146, vloer: 30 }, { naam: 'Opschaler', x: 138, vloer: 26 }, { naam: 'Opschaler', x: 147, vloer: 26 },
+    // De graffitimuren: een trap van drie muren met een snoepmech bovenop de hoogste. Klim terwijl hij afkoelt.
+    { naam: 'Snoepmech', x: 183, vloer: 27 }, { naam: 'Opschaler', x: 172, vloer: 34 }, { naam: 'Opschaler', x: 179, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 5, vloer: 34 }, { naam: 'Noorderling', x: 26, vloer: 34 }, { naam: 'Noorderling', x: 38, vloer: 34 },
     { naam: 'Noorderling', x: 108, vloer: 34 }, { naam: 'Noorderling', x: 140, vloer: 34 }, { naam: 'Noorderling', x: 186, vloer: 34 },
@@ -79,7 +84,7 @@ export const noord3 = {
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
-    "                                                                                                                                                                                                        ",
+    "                                                                                                                                                                                          o o o o o o o ",
     "                                                                                               o  o  o                                                                                                  ",
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
