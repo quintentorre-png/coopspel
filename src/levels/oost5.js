@@ -51,11 +51,11 @@ export const oost5 = {
     // Begane grond: de gang langs de fietsen en de keuken
     { naam: 'Systeemverdediger', x: 25, vloer: 51 },
     { naam: 'Systeemverdediger', x: 29, vloer: 51 },
-    { naam: 'Makelaar', x: 60, vloer: 51 },
+    { naam: 'Speculant', x: 60, vloer: 51 },
     { naam: 'Wurgcontract', x: 72, vloer: 47 },
     { naam: 'Melker', x: 78, vloer: 51 },
     // 1e verdieping
-    { naam: 'Makelaar', x: 80, vloer: 41 },
+    { naam: 'Speculant', x: 80, vloer: 41 },
     { naam: 'Huizenbubbel', x: 60, vloer: 34 },
     { naam: 'Systeemverdediger', x: 48, vloer: 41 },
     { naam: 'Systeemverdediger', x: 44, vloer: 41 },
@@ -63,14 +63,14 @@ export const oost5 = {
     { naam: 'Melker', x: 14, vloer: 41 },
     // 2e verdieping
     { naam: 'Wurgcontract', x: 20, vloer: 27 },
-    { naam: 'Makelaar', x: 34, vloer: 31 },
+    { naam: 'Speculant', x: 34, vloer: 31 },
     { naam: 'Huizenbubbel', x: 50, vloer: 27 },
     { naam: 'Systeemverdediger', x: 58, vloer: 31 },
     { naam: 'Systeemverdediger', x: 61, vloer: 31 },
     { naam: 'Systeemverdediger', x: 64, vloer: 31 },
     { naam: 'Melker', x: 74, vloer: 31 },
     // 3e verdieping
-    { naam: 'Makelaar', x: 76, vloer: 21 },
+    { naam: 'Speculant', x: 76, vloer: 21 },
     { naam: 'Wurgcontract', x: 62, vloer: 19 },
     { naam: 'Wurgcontract', x: 42, vloer: 19 },
     { naam: 'Huizenbubbel', x: 52, vloer: 17 },

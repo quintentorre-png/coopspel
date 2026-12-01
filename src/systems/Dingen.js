@@ -87,8 +87,8 @@ export const DINGEN = {
   oba: { b: 176, h: 176, zak: 14, vlakken: [[0, 175, 73], [11, 175, 105], [11, 175, 130], [0, 175, 163]] }, // OBA Linnaeusstraat: luifel, vensterbanken, dak
   boom: { b: 112, h: 176, zak: 3, vlakken: [[0, 30, 58], [66, 110, 78], [30, 85, 158]] }, // twee takken en de kruin
   // Oost deel 3: het Oostelijk Havengebied. trappen = meerdere trappen (zelfde als trap), bijv. een brug op en af.
-  javahuis_a: { b: 112, h: 224, zak: 17, vlakken: [[44, 66, 72], [44, 66, 110], [44, 66, 148], [13, 37, 112], [5, 102, 187]], hekjes: [[43, 68, 84, 73], [43, 68, 122, 111], [43, 68, 160, 149], [4, 104, 195, 188]] }, // balkons, erker, daktuin
-  javahuis_a_b: { b: 112, h: 224, zak: 17, vlakken: [[45, 67, 72], [45, 67, 110], [45, 67, 148], [74, 98, 112], [9, 106, 187]], hekjes: [[44, 69, 84, 73], [44, 69, 122, 111], [44, 69, 160, 149], [8, 108, 195, 188]] },
+  javahuis_a: { b: 112, h: 224, zak: 17, vlakken: [[44, 66, 72], [44, 66, 110], [44, 66, 148], [5, 102, 187]], hekjes: [[43, 68, 84, 73], [43, 68, 122, 111], [43, 68, 160, 149], [4, 104, 195, 188]] }, // balkons en daktuin (Q 1-12: geen platform meer onder de witte erker)
+  javahuis_a_b: { b: 112, h: 224, zak: 17, vlakken: [[45, 67, 72], [45, 67, 110], [45, 67, 148], [9, 106, 187]], hekjes: [[44, 69, 84, 73], [44, 69, 122, 111], [44, 69, 160, 149], [8, 108, 195, 188]] },
   javahuis_b: { b: 112, h: 224, zak: 16, vlakken: [[16, 68, 74], [16, 68, 112], [16, 68, 150], [12, 98, 193], [62, 94, 209]], hekjes: [[15, 70, 84, 75], [15, 70, 122, 113], [15, 70, 160, 151], [11, 100, 204, 194]] }, // drie balkons, dakterras, opbouw
   javahuis_b_b: { b: 112, h: 224, zak: 16, vlakken: [[43, 95, 74], [43, 95, 112], [43, 95, 150], [13, 99, 193], [17, 49, 209]], hekjes: [[42, 97, 84, 75], [42, 97, 122, 113], [42, 97, 160, 151], [12, 101, 204, 194]] },
   eester: { b: 176, h: 144, vlakken: [[40, 133, 66], [22, 154, 114], [38, 72, 139]], hekjes: [[21, 156, 126, 115]] }, // buurtcoöperatie De Eester: bord, daklijst, torentje

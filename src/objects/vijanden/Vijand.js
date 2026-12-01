@@ -123,6 +123,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     if (this.scene.hitStop) this.scene.hitStop(kracht >= 2 ? 90 : 45); // treffer voelen: heel even stilstaan
     this.setTintFill(0xffffff);
     this.scene.time.delayedCall(90, () => this.active && this.clearTint());
+    // Eerste verloren leven: een eigen kreet (bijv. de speculant, Q 1-12).
+    if (this.levens > 0 && !this.alGeraakt) { this.alGeraakt = true; this.kreet('geraakt'); }
     if (this.levens <= 0) {
       this.sterf();
       return true;

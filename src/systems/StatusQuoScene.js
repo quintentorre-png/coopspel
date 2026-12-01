@@ -13,6 +13,9 @@
 //                  'meten'    loopt rond met een rekenmachine, alles wordt grijs
 //     slachtoffers lijst { x, tekst }: bewoners die iets roepen (tekstwolkje) als hij bezig is
 //     van          zo dichtbij (pixels) moet je komen voor hij begint (standaard 170, dan staat hij in beeld)
+//     film         true: vanaf het moment dat hij verschijnt kun jij niks (zoals bij elk filmpje)
+//     weglopen     { duwX, zegt, roept }: na het gesprek loopt hij weg, duwt de persoon bij tegel duwX omver
+//                  (zegt: wat hij dan zegt, roept: wat die persoon roept) en verdwijnt verderop in rook
 import { TEGEL } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
 
@@ -71,8 +74,9 @@ class Verschijning {
   bijwerken() {
     const s = this.scene; const held = s.held;
     if (this.fase !== 'wacht') return;
-    if (Math.abs(held.x - this.x) > this.van || s.inGesprek) return;
+    if (Math.abs(held.x - this.x) > this.van || s.inGesprek || s.doorDeur) return;
     this.fase = 'bezig';
+    if (this.o.film) this.filmAan();
     // Verschijnen uit grijze rook.
     this.rook(this.x, this.vloer);
     geluid.effect('geraakt', { toon: 0.45 });
@@ -117,10 +121,34 @@ class Verschijning {
     } else klaar();
   }
 
+  // Filmpje: jij kunt niks, de wereld staat stil (de tweens van het filmpje lopen wel door).
+  filmAan() {
+    const s = this.scene;
+    s.inGesprek = true; s.filmBezig = true;
+    s.held.setVelocity(0, 0);
+    s.physics.pause();
+  }
+  filmUit() {
+    const s = this.scene;
+    s.inGesprek = false; s.filmBezig = false;
+    s.physics.resume();
+  }
+
+  // Camera even opzij schuiven zodat je ziet wat er gebeurt (0 = terug naar de held).
+  kijkNaar(x, duur = 600) {
+    const s = this.scene; const cam = s.cameras.main;
+    s.tweens.add({ targets: cam.followOffset, x: x == null ? 0 : s.held.x - x, duration: duur, ease: 'Sine.inOut' });
+  }
+
   praat() {
     const s = this.scene;
     const regels = (this.o.regels || [{ tekst: 'Alles blijft zoals het is.' }])
       .map((r) => ({ spreker: 'Status Quo', portret: PORTRET, ...r }));
+    if (this.o.weglopen) {
+      if (this.o.film) this.filmUit();
+      s.startGesprek(regels, false, () => this.wegEnDuwen());
+      return;
+    }
     s.startGesprek(regels);
     // Na het gesprek: weg in de rook.
     const kijk = () => {
@@ -130,5 +158,65 @@ class Verschijning {
       this.fase = 'weg';
     };
     s.time.delayedCall(200, kijk);
+  }
+
+  // Na het gesprek (Q 1-12): hij loopt weg, duwt iemand omver en verdwijnt. Jij kunt niks.
+  wegEnDuwen() {
+    const s = this.scene; const w = this.o.weglopen; const b = this.beeld;
+    this.filmAan();
+    const doelX = w.duwX * TEGEL + TEGEL / 2;
+    const slachtoffer = (s.lvl.personen || []).reduce((best, p) =>
+      (Math.abs(p.x - doelX) < 24 && (!best || Math.abs(p.x - doelX) < Math.abs(best.x - doelX)) ? p : best), null);
+    const tot = (slachtoffer ? slachtoffer.x : doelX) - 16;
+    this.kijkNaar((b.x + tot) / 2 + 40, 900);
+    b.setFlipX(false);
+    const zeg = (tekst) => {
+      const nep = { x: b.x, active: true, visible: true, body: { bottom: this.vloer, top: this.vloer - 62 } };
+      if (s.zegIets) s.zegIets(nep, tekst);
+    };
+    // Stijf en zelfvoldaan weglopen: een klein wiebeltje bij elke pas.
+    const loopDuur = Math.max(400, Math.abs(tot - b.x) * 14);
+    const wiebel = s.tweens.add({ targets: b, angle: { from: -3, to: 3 }, duration: 180, yoyo: true, repeat: -1 });
+    s.tweens.add({ targets: b, x: tot, duration: loopDuur, ease: 'Linear', onComplete: () => {
+      wiebel.stop(); b.setAngle(0);
+      // De duw: een korte uitval met de elleboog.
+      s.tweens.add({ targets: b, x: tot + 8, duration: 90, yoyo: true, onComplete: () => {
+        zeg(w.zegt || 'Opzij.');
+        if (slachtoffer) this.valOm(slachtoffer, w.roept);
+        s.time.delayedCall(1400, () => this.verdwijn());
+      } });
+    } });
+  }
+
+  // De geduwde persoon valt om, blijft even liggen en krabbelt weer op.
+  valOm(p, roept) {
+    const s = this.scene;
+    geluid.effect('geraakt', { toon: 0.8 });
+    s.cameras.main.shake(90, 0.003);
+    if (p.uitroep) p.uitroep.setVisible(false);
+    if (p.anims) p.anims.pause();
+    s.tweens.add({ targets: p, x: p.x + 14, angle: 80, duration: 260, ease: 'Quad.in', onComplete: () => {
+      s.cameras.main.shake(60, 0.002);
+      if (roept && s.zegIets) s.zegIets(p, roept);
+      p.gevallen = true;
+    } });
+  }
+
+  // Hij loopt nog een stukje door en lost op in grijze rook. Daarna krabbelt de geduwde op en kun jij weer.
+  verdwijn() {
+    const s = this.scene; const b = this.beeld;
+    s.tweens.add({ targets: b, x: b.x + 40, duration: 700, onComplete: () => {
+      this.rook(b.x, this.vloer, 18);
+      s.tweens.add({ targets: b, alpha: 0, scaleY: 0.2, duration: 350, onComplete: () => b.destroy() });
+      this.fase = 'weg';
+      const p = (s.lvl.personen || []).find((q) => q.gevallen);
+      s.time.delayedCall(700, () => {
+        if (p) s.tweens.add({ targets: p, angle: 0, x: p.x - 14, duration: 500, ease: 'Back.out', onComplete: () => {
+          p.gevallen = false; if (p.anims) p.anims.resume();
+        } });
+        this.kijkNaar(null, 700);
+        s.time.delayedCall(500, () => this.filmUit());
+      });
+    } });
   }
 }

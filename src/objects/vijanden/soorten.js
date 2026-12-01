@@ -147,11 +147,13 @@ const LIJST = [
     gedrag: [rails()] },
 
   // Wonen, Oost
-  // Makelaar (Q 30-11): frisbeet TE KOOP-bordjes in 8 richtingen, niet precies gericht, die als boemerang terugkomen.
-  { naam: 'Makelaar', level: 'Oost', b: 14, h: 37, kleur: 0xc0c0c0, levens: 2, knuffel: 'ko',
-    art: ['vijand_Makelaar', 'vijand_Makelaar2', 'vijand_Makelaar3', 'vijand_Makelaar4', 'vijand_Makelaar5'], vervanger: 'vijand_Zakenman',
+  // Speculant (Q 1-12, was makelaar; plaatjes heten nog vijand_Makelaar; de eerste in het blauwe pak vond Q niet mooi, die doet niet meer mee): frisbeet TE KOOP-bordjes in 8 richtingen, niet precies gericht, die als boemerang terugkomen.
+  { naam: 'Speculant', level: 'Oost', b: 14, h: 37, kleur: 0xc0c0c0, levens: 2, knuffel: 'ko',
+    art: ['vijand_Makelaar2', 'vijand_Makelaar3', 'vijand_Makelaar4', 'vijand_Makelaar5'], vervanger: 'vijand_Zakenman',
     // Kreten uit het vijandendoc (Teksten): bij elke worp een willekeurige, en één als hij knock-out gaat.
-    kreten: { gooien: ['Boven vraag!', 'Charmant opknappertje!', 'Bieden vanaf een ton!', 'Bezichtiging 5 minuten!'], ko: ['...onder voorbehoud...'] },
+    kreten: { gooien: ['Startbod acht ton!', 'Kopen, wachten, doorverkopen!', 'Over vijf jaar is dit het dubbele waard!', 'Leeg laten staan is ook rendement!',
+      'Dit wordt allemaal appartementjes!', 'Woningen zijn het nieuwe goud!', 'Ik heb er al twaalf, waarom niet dertien?', 'Verkocht! Aan mezelf, met winst!'],
+      geraakt: ['Hee, dat was mijn belegging!'], ko: ['...de markt... corrigeert...'] },
     gedrag: [afstandHouden({ thuis: 40 }), boemerang({ mikken: true, plaatje: (v) => `bordje_${v.artSleutel}`, reserveplaatje: 'bordje_tekoop', schaal: 0.9, pauze: 2400, bereik: 230, afstand: 170, snelheid: 160 })] },
   // Snoek (Q 30-11): springt in een vast ritme recht omhoog uit de gracht.
   { naam: 'Snoek', level: 'Oost', b: 30, h: 24, kleur: 0x6f8f5a, levens: 1, knuffel: 'ko',
