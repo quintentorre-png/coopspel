@@ -129,7 +129,7 @@ export class Vijandbeheer {
   // Een vriendelijk iemand (bewoner) binnen het knuffelvlak, om met omlaag te knuffelen.
   zoekVriend(vlak) {
     return this.lijst.find((v) => v.active && v.body.enable && !v.ko && !v.knuffelBezig
-      && v.soort.vriendelijk && v.soort.knuffel && raakt(vlak, v.body)) || null;
+      && (v.soort.vriendelijk || v.soort.knuffel === 'blij') && v.soort.knuffel && raakt(vlak, v.body)) || null;
   }
 
   // Knuffel: de eerste vijand of bewoner binnen het knuffelvlak. Geeft hem terug (of null).
