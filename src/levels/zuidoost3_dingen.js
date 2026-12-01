@@ -5,7 +5,6 @@ export const ZUIDOOST3_DINGEN = {
   'steiger_9_10': {b: 144, h: 38, zak: 24, vlakken: [[0, 143, 34]]}, // steiger in de Gaasperplas, 10 px boven het water
   'steiger_8_64': {b: 128, h: 92, zak: 24, vlakken: [[0, 127, 88]]}, // steiger in de Gaasperplas, 64 px boven het water
   'steiger_5_36': {b: 80, h: 64, zak: 24, vlakken: [[0, 79, 60]]}, // steiger in de Gaasperplas, 36 px boven het water
-  'steiger_5_28': {b: 80, h: 56, zak: 24, vlakken: [[0, 79, 52]]}, // steiger in de Gaasperplas, 28 px boven het water
   'uitkijktoren': {b: 48, h: 168, zak: 0, vlakken: [[0, 47, 132]], klim: [[24, 132, 0]]}, // uitkijktoren van de strandwacht: ladder op, bovenop staan
   'rijtjes': {b: 192, h: 128, zak: 9, vlakken: [[48, 63, 52], [112, 125, 52], [169, 183, 52], [0, 191, 100]]}, // rijtjeshuizen met zonnepanelen: luifels boven de deur, dak
   'rijtjes_b': {b: 192, h: 128, zak: 9, vlakken: [[128, 143, 52], [66, 79, 52], [8, 22, 52], [0, 191, 100]]}, // rijtjeshuizen met zonnepanelen: luifels boven de deur, dak
@@ -19,4 +18,7 @@ export const ZUIDOOST3_DINGEN = {
   'wilg_oever': {b: 140, h: 138, zak: 10, vlakken: [[10, 40, 90], [100, 135, 74], [50, 120, 130]]}, // knotwilg aan de oever: takken en kruin
   'riet0': {b: 115, h: 63, zak: 22, randje: false, vlakken: []}, // rietkraag in de plas (alleen decor)
   'riet2': {b: 116, h: 62, zak: 22, randje: false, vlakken: []}, // rietkraag in de plas (alleen decor)
+  'boorplatform': {b: 192, h: 256, zak: 36, vlakken: [[18, 172, 93], [15, 172, 124], [30, 125, 151], [33, 62, 171], [78, 112, 213]], klim: [[58, 124, 93], [95, 213, 151]]}, // boorplatform van Fossiel & Co in de Gaasperplas: drie dekken, kisten, ladders, boortoren
+  'pijp_115': {b: 128, h: 132, zak: 12, vlakken: [[0, 127, 127]]}, // olieleiding van Fossiel & Co op palen, 115 px hoog
+  'pijp_70': {b: 128, h: 87, zak: 12, vlakken: [[0, 127, 82]]}, // olieleiding van Fossiel & Co op palen, 70 px hoog
 };
