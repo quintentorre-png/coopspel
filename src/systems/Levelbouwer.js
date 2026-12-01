@@ -110,6 +110,14 @@ export function bouwLevel(scene, level) {
           const p = new Persoon(scene, x, onder, level.missie, 'persoon_missie');
           p.eindigtLevel = true;
           uit.personen.push(p);
+          // Iemand die naast de coöperatieman staat en meepraat (Nieuw-West: de Ru Paré-vrouw, Q 1-12).
+          const naast = level.missieNaast;
+          if (naast && scene.textures.exists(naast.figuur)) {
+            const q = new Persoon(scene, x + naast.dx * TEGEL, onder, level.missie, naast.figuur);
+            q.setFlipX(naast.dx < 0);   // de figuur kijkt naar rechts; links van hem kijkt ze naar de deur waar je binnenkomt
+            q.eindigtLevel = true;
+            uit.personen.push(q);
+          }
           break;
         }
         case 'N': {
