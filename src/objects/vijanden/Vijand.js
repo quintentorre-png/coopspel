@@ -2,6 +2,7 @@ import { vijandVerslagen } from '../../systems/Score.js';
 import { liefdeTreffer, verdwaasd } from '../../systems/Liefde.js';
 import { speel, raakvlakOnder, schaalVan } from '../../systems/Art.js';
 import { geluid } from '../../geluid/Geluid.js';
+import { doetMaskerAf, laadBuren, barst, maskerAf } from '../../systems/MaskerAf.js';
 
 // Basis voor elke vijand. Wat een vijand doet, komt uit losse bouwstenen
 // (zie gedrag/). Een soort (zie soorten.js) is een lijstje bouwstenen plus
@@ -63,6 +64,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
       this.artSleutel = artSleutel;
       speel(this, artSleutel, 'stil');
     }
+    // Masker af (Q 1-12, proef Oost 1): de buur die in deze vijand zit alvast laden.
+    if (doetMaskerAf(this)) laadBuren(scene);
 
     this.soort = soort;
     this.naam = soort.naam;
@@ -131,6 +134,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     this.scene.time.delayedCall(90, () => this.active && this.clearTint());
     liefdeTreffer(this, kracht);   // een liefdevolle treffer: roze plof en hartjes (Q 1-12)
     // Eerste verloren leven: een eigen kreet (bijv. de speculant, Q 1-12).
+    if (this.levens > 0) barst(this);   // masker af: een barst erbij (alleen waar dat aanstaat)
     if (this.levens > 0 && !this.alGeraakt) { this.alGeraakt = true; this.kreet('geraakt'); }
     if (this.levens <= 0) {
       this.sterf();
@@ -157,6 +161,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     this.scene.events.emit('vijandKO', this);   // punten (Q 1-12)
     geluid.effect('knockout');
     this.body.enable = false;
+    // Masker af (Q 1-12): geen knock-out, maar de buurtbewoner komt tevoorschijn.
+    if (maskerAf(this)) { if (this.label) this.label.destroy(); return; }
     this.scene.time.delayedCall(300, () => this.kreet('ko'));
     if (this.label) this.label.destroy();
     this.setDepth(3);
