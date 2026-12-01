@@ -16,6 +16,8 @@ const lees = (k) => { try { return localStorage.getItem(k) === '1'; } catch (e) 
 const zet = (k, aan) => { try { if (aan) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch (e) { /* alleen nu */ } };
 
 let nuVoid = null; let nuHoop = null;   // ook zonder opslag werkt het deze sessie
+// &geenhoop in de link: alles van dit hoofdstuk vergeten (ook in de opslag), om opnieuw te testen.
+if (zoek().has('geenhoop')) { try { localStorage.removeItem(VOID); localStorage.removeItem(HOOP); } catch (e) { /* */ } }
 
 export function heeftHoop() {
   const z = zoek();
