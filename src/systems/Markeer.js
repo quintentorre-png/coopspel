@@ -20,7 +20,7 @@ const NAMEN = {
 // Vijanden als gewone woorden (ook met hoofdletter aan het begin van een zin).
 const VIJANDWOORDEN = ['makelaars?', 'ratten', 'rat', 'meeuwen', 'meeuw', 'zakenmensen', 'zakenman', 'zakenmannen',
   'huisjeskoe(?:ien)?', 'huisjesmelkers?', 'geldwolven', 'geldwolf', 'wolven', 'geldgraaiers?', 'systeemverdedigers?',
-  'wurgcontracten', 'wurgcontract', 'beleggers?', 'speculanten', 'olievreters?', 'opkoopbrieven', 'huurverhogers?',
+  'wurgcontracten', 'wurgcontract', 'beleggers?', 'speculanten', 'speculant', 'ja-knikkers?', 'olievreters?', 'opkoopbrieven', 'huurverhogers?',
   'lobbypakken', 'leegstandsspoken', 'fatbikes?'];
 
 const ontsnap = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
