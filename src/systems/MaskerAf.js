@@ -87,6 +87,8 @@ const KNUFFEL = ['Aah, die had ik nodig!', 'Samen is beter, hè {naam}?', 'Zo vo
 
 const kies = (lijst) => Phaser.Utils.Array.GetRandom(lijst);
 
+const BUUR_SCHAAL = 0.9;   // zoals de speculanten en de bewoners
+
 export function doetMaskerAf(v) {
   return !!(v.scene && v.artSleutel && BUREN[v.artSleutel] && !(v.soort && v.soort.geenMaskerAf));
 }
@@ -175,6 +177,8 @@ export function maskerAf(v) {
       const voeten = v.getBounds().bottom;
       v.artSleutel = buur;
       v.setTexture(`${buur}_zwaai`, 0);
+      // Altijd op ware grootte (Q 1-12): een kleine vijand (opschaler 0.6) gaf anders een minimensje met dunne lijnen.
+      v.setScale(BUUR_SCHAAL);
       v.setAngle(0);
       speel(v, buur, 'stil');
       v.y += voeten - v.getBounds().bottom;
