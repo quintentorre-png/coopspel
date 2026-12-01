@@ -17,7 +17,11 @@ def n_frames(fig,anim):
 def frame(fig,anim,i):
   if anim=='vallen' and i==0 and fig.startswith('snel'): i=1   # spookbeeld eruit
   return Image.open(f'{S}/out/{fig}/{anim}_{i}.png').convert('RGBA')
-def att(fig,anim,i): return Image.open(f'{S}/att/{fig}_{anim}_{i}.png').convert('RGBA')
+def att(fig,anim,i):
+  for d in ['att2','att']:
+    p=f'{S}/{d}/{fig}_{anim}_{i}.png'
+    if os.path.exists(p): return Image.open(p).convert('RGBA')
+  raise FileNotFoundError(anim)
 class Blad:
   def __init__(s,b,h): s.b,s.h,s.fr=b,h,[]
   def voeg(s,im,x=0,y=0):
@@ -30,12 +34,15 @@ class Blad:
 def held_def(st):  # frames/fps van de held (zonder wapen) voor dezelfde beweging
   return A.get(f'held_{st}')
 EXTRA={
- 'snel':{'slaan':('a','slag1',range(5),22),'slag1':('a','slag1',range(5),22),'slag2':('a','slag1',range(5),26),
-         'slag3':('g','omhoogslaan',range(5),14),'bukslaan':('a','bukslaan',range(5),16),'omhoogslaan':('g','omhoogslaan',range(5),18),
+ # Q 1-12: rechts, links, rechts en dan een grote vierde (windmolen-stoot met regenboog). Dash-aanval = opstoot.
+ 'snel':{'slaan':('a','slag1',range(5),22),'slag1':('a','slag1',range(5),22),'slag2':('a','slag2b',range(5),24),
+         'slag3':('a','slag1',range(5),24),'slag4':('a','slag4',range(9),18),
+         'dashslag':('g','dashslag',range(1,9),20),'dubbelsprong':('g','dubbelsprong',range(1,9),19),'slide':('a','slide',range(1,5),11),'bukslaan':('a','bukslaan',range(5),16),'omhoogslaan':('g','omhoogslaan',range(5),18),
          'omhoog':('a','omhoog',range(5),8),'werpen':('g','werpen',range(9),24)},
  'ver':{'slaan':('a','slag',range(9),34),'slag1':('a','slag',range(9),34),'slag2':('a','slag',range(9),34),'slag3':('a','slag',range(9),30),
         'bukslaan':('a','bukslaan',range(5),18),'omhoogslaan':('g','omhoogslaan',range(5),18),
-        'omhoog':('a','omhoog',range(5),8),'werpen':('g','werpen',range(9),24)},
+        'omhoog':('a','omhoog',range(5),8),'werpen':('g','werpen',range(9),24),
+        'dashslag':('a','dashslag',range(1,9),20)},
 }
 SPEER={'snel':{'mikken':[3],'worp':[4,5,6]},'ver':{'mikken':[5],'worp':[6,7,8]}}
 alles={}
@@ -73,9 +80,7 @@ for fig in ['snel','ver']:
   speer={'mikken':[w+i for i in SPEER[fig]['mikken']],'worp':[w+i for i in SPEER[fig]['worp']]}
   for naam,blad in [('a',a),('h',h),('za',za),('zg',zg),('zh',zh)]:
     if blad.fr: bladen[f'fig_{fig}_{naam}']={'bestand':f'{fig}/{naam}.png','schaal':0.9,**blad.bewaar(f'{UIT}/{fig}/{naam}.png'),'n':len(blad.fr)}
-  Image.open(f'{S}/kop_{fig}.png').save(f'{UIT}/{fig}/kop.png')
   Image.open(f'{S}/bouw/item_{fig}.png').save(f'{UIT}/{fig}/item.png')
   alles[fig]={'stroken':bladen,'anims':anims,'speer':speer}
-Image.open(f'{S}/kop_sterk.png').save(f'{UIT}/kop_sterk.png')
 json.dump(alles,open(f'{UIT}/figuren.json','w'),indent=1)
 for f in alles: print(f,{k:v['n'] for k,v in alles[f]['stroken'].items()}, len(alles[f]['anims']))

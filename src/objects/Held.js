@@ -11,7 +11,7 @@ import { FIGUREN, huidigeFiguur, zetFiguurAnims } from '../systems/Figuren.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', speerworp: 'slaan', mikken: 'stil', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
+  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', slag4: 'slag3', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', speerworp: 'slaan', mikken: 'stil', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -695,6 +695,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.naDash = 0;
     this.body.setAllowGravity(true);
     this.stofWolkje();
+    // De Snelle (Q 1-12): haar dash-aanval is een opstoot (uppercut), ze komt een stukje los van de grond.
+    if (this.zwaard && this.fig.opstoot) this.setVelocityY(-this.fig.opstoot);
   }
 
   // De knuffelduik heeft iemand te pakken: stoppen en vasthouden.
@@ -728,10 +730,11 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       this.omhoogSlag = true;
     } else if (!this.bukSlag) {
       // Drieslag (Q, 30-11): snel achter elkaar slaan = slag 1, 2 en een grote derde.
-      const stap = this.comboTijd > 0 && this.vorigeStap < 3 ? this.vorigeStap + 1 : 1;
+      const n = this.fig.combo || 3;   // De Snelle: vier stoten, de vierde is de grote (Q 1-12)
+      const stap = this.comboTijd > 0 && this.vorigeStap < n ? this.vorigeStap + 1 : 1;
       this.comboStap = stap;
       this.vorigeStap = stap;
-      if (stap < 3) {
+      if (stap < n) {
         this.slagPauze = HELD.COMBO_PAUZE_MS;
         this.comboTijd = HELD.COMBO_PAUZE_MS + HELD.COMBO_VENSTER_MS;
       } else {
@@ -742,12 +745,11 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.slag3Sprong = this.fig.werpt ? 0 : 320; // een sprongetje vooruit (tijdens de beelden 2 en 3)
       }
     }
-    this.slagKracht *= this.fig.kracht;   // De Snelle: dubbele schade
     // De Verre gooit een zonneschijf (systems/Boemerang.js); de dash-aanval blijft een gewone duw.
     this.gooitNu = !!this.fig.werpt && this.dashSlagTijd <= 0;
     if (this.gooitNu) { this.scene.events.emit('gooi-schijf', this); return true; }
     if (this.scene.anims.exists('slag')) this.slagBeeld.play('slag');
-    liefdeZwaai(this, this.slagKracht >= 2 || this.comboStap === 3);   // het zwaard straalt liefde uit (Q 1-12)
+    liefdeZwaai(this, this.slagKracht >= 2 || this.grootsteStap);   // het zwaard straalt liefde uit (Q 1-12)
     return true;
   }
 
@@ -813,6 +815,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.pasRaakvlakAan();
   }
 
+  // De laatste, grote slag van de combo (3 bij het zwaard, 4 bij De Snelle).
+  get grootsteStap() { return !!this.comboStap && this.comboStap === (this.fig.combo || 3); }
+
   werkVlakkenBij() {
     const body = this.body;
     if (this.slaat && this.omhoogSlag) {
@@ -823,13 +828,13 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         .setAngle(-90).setScale(1.5, 1.5).setFlipX(false).setFlipY(this.kijkt < 0)
         .setVisible(!(this.zwaard && this.scene.anims.exists('heldz_omhoogslaan')));
     } else if (this.slaat) {
-      const groot = this.dashSlagTijd > 0 || this.comboStap === 3;
+      const groot = this.dashSlagTijd > 0 || this.grootsteStap;
       this.slagVlak.width = (groot ? 56 : 42) * (this.dashSlagTijd > 0 ? 1 : this.fig.bereik); // de dash-aanval en de derde slag reiken verder; De Snelle half zo ver
-      this.slagVlak.height = this.comboStap === 3 ? 34 : 24;
+      this.slagVlak.height = this.grootsteStap ? 34 : 24;
       const x = this.kijkt > 0 ? body.right : body.left - this.slagVlak.width;
       this.slagVlak.setPosition(x, this.bukSlag ? body.bottom - 30 : body.top + HELD.RAAK_H * 0.15);
       this.slagBeeld.setPosition(this.slagVlak.centerX, this.slagVlak.centerY)
-        .setAngle(0).setScale(groot ? 2.1 : this.bukSlag ? 1.7 : 1.5, this.bukSlag || this.dashSlagTijd > 0 ? 0.8 : this.comboStap === 3 ? 2 : 1.5)
+        .setAngle(0).setScale(groot ? 2.1 : this.bukSlag ? 1.7 : 1.5, this.bukSlag || this.dashSlagTijd > 0 ? 0.8 : this.grootsteStap ? 2 : 1.5)
         .setFlipX(this.kijkt < 0).setFlipY(this.comboStap === 2)
         .setVisible(!(this.zwaard && ((this.bukSlag && this.scene.anims.exists('heldz_bukslaan'))
           || (this.dashSlagTijd > 0 && this.scene.anims.exists('heldz_dashslag'))

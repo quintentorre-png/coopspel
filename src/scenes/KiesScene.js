@@ -1,7 +1,7 @@
 // Kies je figuur (Q 1-12): na je naam, vóór de kaart. Drie figuren naast elkaar, met hun wapen, balkjes voor
 // schade, levens en beweging, en hoe moeilijk ze zijn. Wie gekozen is loopt; de anderen staan stil.
 // Pijltjes links/rechts kiezen, spatie (of X, Enter) = deze. Telefoon: tik op een figuur, en nog een keer om te kiezen.
-// Je kunt later in het spel altijd wisselen met het knopje linksboven. Los testen: ?kies in de link.
+// Later wisselen kan aan het begin van elk deel, met het knopje linksboven (Wisselknop.js). Los testen: ?kies in de link.
 import { BREEDTE, HOOGTE } from '../config.js';
 import { FIGUREN, VOLGORDE, huidigeFiguur, bewaarFiguur, kiesAnim, zetFiguurAnims } from '../systems/Figuren.js';
 import { voeten } from '../systems/Drietal.js';
@@ -26,8 +26,8 @@ export class KiesScene extends Phaser.Scene {
       fontFamily: 'monospace', fontSize: '12px', color: '#ffe14a', stroke: '#1a1423', strokeThickness: 3,
     }).setOrigin(0.5, 0);
     const opTelefoon = this.sys.game.device.input.touch;
-    this.add.text(BREEDTE / 2, HOOGTE - 3, opTelefoon ? 'tik op een figuur, nog een keer = kiezen  ·  later wisselen kan altijd'
-      : '< >  kiezen   ·   SPATIE = deze   ·   later wisselen: C', {
+    this.add.text(BREEDTE / 2, HOOGTE - 3, opTelefoon ? 'tik op een figuur, nog een keer = kiezen  ·  wisselen: aan het begin van elk deel'
+      : '< >  kiezen   ·   SPATIE = deze   ·   wisselen (C): aan het begin van elk deel', {
       fontFamily: 'monospace', fontSize: '6px', color: '#b9b0c8',
     }).setOrigin(0.5, 1);
 

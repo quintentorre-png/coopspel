@@ -111,7 +111,9 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
   // Geeft true terug als de vijand hierdoor verslagen is.
   // kracht: 1 = gewone slag, 2,5 = derde slag van de combo of de dash-aanval
   // (meer terugslag en langer verdoofd, Q 30-11).
-  raak(vanX, kracht = 1) {
+  // schade (Q 1-12): hoeveel leven het kost. Zonder opgave: die van de figuur die je speelt
+  // (De Sterke 1, De Verre 0,75, De Snelle 1,5; zie systems/Figuren.js).
+  raak(vanX, kracht = 1, schade) {
     if (!this.active || !this.body.enable) return false;
     for (const g of this.gedrag) {
       if (g.bijRaak && g.bijRaak(this, vanX) === false) return false;
@@ -119,7 +121,9 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     const nu = this.scene.time.now;
     if (this.onkwetsbaar || this.knuffelBezig || nu < (this.raakSlot || 0)) return false;
     this.raakSlot = nu + 210; // één slag raakt maar één keer
-    this.levens -= 1;
+    const h = this.scene.held;
+    this.levens -= schade ?? (h && h.fig && h.fig.schade) ?? 1;
+    if (this.levens < 0.01) this.levens = 0;
     this.verdoofd = Math.max(this.verdoofd, 250 * kracht);
     if (kracht >= 2) this.scene.cameras.main.shake(90, 0.004);
     if (this.scene.hitStop) this.scene.hitStop(kracht >= 2 ? 90 : 45); // treffer voelen: heel even stilstaan
