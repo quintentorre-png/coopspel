@@ -82,18 +82,6 @@
    "b": 96,
    "h": 96,
    "schaal": 0.8
-  },
-  "statusquo_lopen": {
-   "bestand": "../centraal1/baas/statusquo_lopen.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.8
-  },
-  "statusquo_slaan": {
-   "bestand": "../centraal1/baas/statusquo_slaan.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.8
   }
  },
  "anims": {
@@ -200,26 +188,9 @@
    "strook": "statusquo",
    "frames": [
     0,
-    4
-   ],
-   "fps": 5
-  },
-  "statusquo_lopen": {
-   "strook": "statusquo_lopen",
-   "frames": [
-    1,
     8
    ],
-   "fps": 9
-  },
-  "statusquo_slaan": {
-   "strook": "statusquo_slaan",
-   "frames": [
-    1,
-    8
-   ],
-   "fps": 14,
-   "herhaal": false
+   "fps": 8
   }
  },
  "decor": [

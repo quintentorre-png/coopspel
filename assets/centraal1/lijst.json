@@ -17,6 +17,12 @@
   "portret_romee": "portretten/portret_romee.png",
   "portret_status_quo": "portretten/portret_status_quo.png",
   "vijand_Kraanlast": "vijanden/kraanlast.png",
+  "sch_kop": "dingen/sch_kop.png",
+  "sch_romp": "dingen/sch_romp.png",
+  "sch_voet": "dingen/sch_voet.png",
+  "sch_sticker": "dingen/sch_sticker.png",
+  "bouw_steiger": "dingen/bouw_steiger.png",
+  "bouw_plank": "dingen/bouw_plank.png",
   "vijand_Sloopkogel": "vijanden/sloopkogel.png"
  },
  "stroken": {
@@ -86,24 +92,6 @@
    "h": 96,
    "schaal": 0.8
   },
-  "statusquo_lopen": {
-   "bestand": "baas/statusquo_lopen.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.8
-  },
-  "statusquo_slaan": {
-   "bestand": "baas/statusquo_slaan.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.8
-  },
-  "baas_statusquo2": {
-   "bestand": "baas/statusquo2.png",
-   "b": 128,
-   "h": 128,
-   "schaal": 1.4
-  },
   "vijand_Rat": {
    "bestand": "vijanden/vijand_Rat.png",
    "b": 64,
@@ -134,42 +122,6 @@
    "h": 64,
    "schaal": 0.9
   },
-  "vijand_Systeemverdediger1": {
-   "bestand": "vijanden/vijand_Systeemverdediger1.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "vijand_Systeemverdediger1_ko": {
-   "bestand": "vijanden/vijand_Systeemverdediger1_ko.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "vijand_Systeemverdediger2": {
-   "bestand": "vijanden/vijand_Systeemverdediger2.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "vijand_Systeemverdediger2_ko": {
-   "bestand": "vijanden/vijand_Systeemverdediger2_ko.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "vijand_Systeemverdediger3": {
-   "bestand": "vijanden/vijand_Systeemverdediger3.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "vijand_Systeemverdediger3_ko": {
-   "bestand": "vijanden/vijand_Systeemverdediger3_ko.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
   "vijand_Jaknikker": {
    "bestand": "vijanden/vijand_Jaknikker.png",
    "b": 64,
@@ -184,6 +136,24 @@
   },
   "vijand_Jaknikker_ko": {
    "bestand": "vijanden/vijand_Jaknikker_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier1_ko": {
+   "bestand": "vijanden/vijand_Geldgraaier1_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier2_ko": {
+   "bestand": "vijanden/vijand_Geldgraaier2_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier3_ko": {
+   "bestand": "vijanden/vijand_Geldgraaier3_ko.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -261,34 +231,9 @@
    "strook": "statusquo",
    "frames": [
     0,
-    4
-   ],
-   "fps": 5
-  },
-  "statusquo_lopen": {
-   "strook": "statusquo_lopen",
-   "frames": [
-    1,
     8
    ],
-   "fps": 9
-  },
-  "statusquo_slaan": {
-   "strook": "statusquo_slaan",
-   "frames": [
-    1,
-    8
-   ],
-   "fps": 14,
-   "herhaal": false
-  },
-  "baas_statusquo2_lopen": {
-   "strook": "baas_statusquo2",
-   "frames": [
-    1,
-    8
-   ],
-   "fps": 7
+   "fps": 8
   },
   "ce_karton_stil": {
    "strook": "ce_karton",
@@ -368,87 +313,6 @@
    "fps": 12,
    "herhaal": false
   },
-  "vijand_Systeemverdediger1_lopen": {
-   "strook": "vijand_Systeemverdediger1",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 7,
-   "herhaal": true
-  },
-  "vijand_Systeemverdediger1_stil": {
-   "strook": "vijand_Systeemverdediger1",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 7,
-   "herhaal": true
-  },
-  "vijand_Systeemverdediger1_ko": {
-   "strook": "vijand_Systeemverdediger1_ko",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 9,
-   "herhaal": false
-  },
-  "vijand_Systeemverdediger2_lopen": {
-   "strook": "vijand_Systeemverdediger2",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 7,
-   "herhaal": true
-  },
-  "vijand_Systeemverdediger2_stil": {
-   "strook": "vijand_Systeemverdediger2",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 7,
-   "herhaal": true
-  },
-  "vijand_Systeemverdediger2_ko": {
-   "strook": "vijand_Systeemverdediger2_ko",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 9,
-   "herhaal": false
-  },
-  "vijand_Systeemverdediger3_lopen": {
-   "strook": "vijand_Systeemverdediger3",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 7,
-   "herhaal": true
-  },
-  "vijand_Systeemverdediger3_stil": {
-   "strook": "vijand_Systeemverdediger3",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 7,
-   "herhaal": true
-  },
-  "vijand_Systeemverdediger3_ko": {
-   "strook": "vijand_Systeemverdediger3_ko",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 9,
-   "herhaal": false
-  },
   "vijand_Jaknikker_lopen": {
    "strook": "vijand_Jaknikker",
    "frames": [
@@ -492,6 +356,33 @@
     8
    ],
    "fps": 12
+  },
+  "vijand_Geldgraaier1_ko": {
+   "strook": "vijand_Geldgraaier1_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Geldgraaier2_ko": {
+   "strook": "vijand_Geldgraaier2_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Geldgraaier3_ko": {
+   "strook": "vijand_Geldgraaier3_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
   }
  },
  "raakvlakken": {
