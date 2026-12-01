@@ -2,13 +2,13 @@
 // Gemaakt met project-map art/noord/stijlgids/level3.py (pas dat script aan en draai het opnieuw).
 //   0-21     De pontsteiger van de NDSM-werf (veer 906 vanaf Centraal).
 //   22-43    Pllek: restaurant van oude zeecontainers, stadsstrand. Over de containers.
-//   44-52    De oude hellingbaan: een brug van noppenfolie (knapt onder je weg; schildstoot!).
+//   44-52    De oude hellingbaan: over de meerpalen.
 //   53-75    De Kraanspoor: glazen kantoor op een oude kraanbaan. Trappenhuis op, over de baan, het dak op.
-//   76-93    Kraan Faralda: een prijsballon brengt je naar de arm. Daar zit een slechtvalk.
-//   94-99    Insteekhaven: noppenfolie en een prijsballon.
-//   100-127  De scheepsbouwloods: graffiti, het dak, nog een slechtvalk.
-//   128-153  De IJ-hallen: vlooienmarkt met rommelkisten (het deksel is een springplank naar het dak).
-//   154-160  Water: prijsballon.
+//   76-93    Kraan Faralda.
+//   94-99    Insteekhaven: over de meerpalen.
+//   100-127  De scheepsbouwloods: graffiti, het dak.
+//   128-153  De IJ-hallen: vlooienmarkt.
+//   154-160  Water: over een meerpaal.
 //   161-199  Graffitimuren aan de hellingbaan, naar Tuindorp Oostzaan. Rechts eruit.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
@@ -25,7 +25,9 @@ export const noord3 = {
   randjes: true,
   eigenDingen: { ...NOORD1_DINGEN, ...NOORD3_DINGEN },
   kamers: [{ naam: 'buiten', vanX: 0, totX: 199 }],
-  tegelsoorten: [],
+  tegelsoorten: [
+    { soort: 'school', vanY: 33, totY: 33 },   // meerpalen in het water (steen)
+  ],
   dingen: [
     { soort: 'ndsm_steiger', x: 11 },
     { soort: 'pllek', x: 33 },
@@ -42,26 +44,13 @@ export const noord3 = {
   ],
   ladders: [],
   vijanden: [
-    // Noppenfolie over de hellingbaan en de insteekhaven.
-    { naam: 'Noppenfolie', x: 45, vloer: 34 }, { naam: 'Noppenfolie', x: 47, vloer: 34 }, { naam: 'Noppenfolie', x: 49, vloer: 34 },
-    { naam: 'Noppenfolie', x: 51, vloer: 34 },
-    { naam: 'Noppenfolie', x: 95, vloer: 34 }, { naam: 'Noppenfolie', x: 97, vloer: 34 }, { naam: 'Noppenfolie', x: 99, vloer: 34 },
-    // Prijsballonnen: liften die bovenin knappen (bliksem = eerder knappen, munten).
-    { naam: 'Prijsballon', x: 79, vloer: 34, hoogte: 24, lift: 236 },
-    { naam: 'Prijsballon', x: 157, vloer: 34, hoogte: 30, lift: 110 },
-    // Slechtvalken: op de arm van de kraan, op de loods en op de IJ-hallen.
-    { naam: 'Slechtvalk', x: 84, vloer: 34, hoogte: 268 },
-    { naam: 'Slechtvalk', x: 118, vloer: 34, hoogte: 136 },
-    { naam: 'Slechtvalk', x: 147, vloer: 34, hoogte: 150 },
-    // Rommelkisten op de vlooienmarkt.
-    { naam: 'Rommelkist', x: 134, vloer: 34 }, { naam: 'Rommelkist', x: 148, vloer: 34 },
     { naam: 'Deelscooter', x: 64, vloer: 34 }, { naam: 'Deelscooter', x: 175, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 5, vloer: 34 }, { naam: 'Noorderling', x: 26, vloer: 34 }, { naam: 'Noorderling', x: 38, vloer: 34 },
     { naam: 'Noorderling', x: 108, vloer: 34 }, { naam: 'Noorderling', x: 140, vloer: 34 }, { naam: 'Noorderling', x: 186, vloer: 34 },
   ],
   vanzelfPraten: [],
-  uitroep: [2, 3, 5],
+  uitroep: [],
   praters: ['nd_veer', 'nd_pllek', 'nd_kraan', 'nd_graffiti', 'nd_vlooien'],
   knuffelZinnen: {
     Noorderling: ['Welkom op de werf!', 'Kom je kijken?', 'Mooi hè, al die kunst?', 'Wat een held!', 'Tot zo!'],
@@ -82,7 +71,7 @@ export const noord3 = {
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
-    "                                                                                  o o o                                                                                                                 ",
+    "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                                                                        ",
@@ -98,9 +87,9 @@ export const noord3 = {
     "                                                                                                                                                                                                        ",
     "                                                                                                                                                            o o                                         ",
     "                                                                                                                                                                                                        ",
-    "                                             o o o o                                                                                                                                                    ",
+    "                                             o   o  o                                                                                                                                                   ",
     "                                                                                                                                                                                                        ",
-    "  P      N          C         N                                             CN                       C  N                       C        N                          C                                   ",
+    "  P      N          C         N                ## #                         CN                  ##   C  N                       C        N                   #      C                                   ",
     "############################################         #########################################      ######################################################       #######################################",
     "############################################         #########################################      ######################################################       #######################################"
   ],
@@ -118,23 +107,21 @@ export const noord3 = {
       { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Welkom op de NDSM-werf! Hier bouwden ze vroeger schepen. Nu werken hier kunstenaars, makers en koks.' },
       { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'De werkplaatsen in de loods hebben we zelf opgeknapt. Samen, als vereniging.' },
     ],
-    [ // 2 kok bij Pllek (uitroep: noppenfolie)
-      { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Pas op bij de hellingbaan! Iemand heeft er een brug van noppenfolie overheen gelegd.' },
-      { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Blijf niet stilstaan, dan knapt het onder je weg. Met je schildstoot ben je er zo overheen.' },
+    [ // 2 kok bij Pllek
+      { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Over de hellingbaan? Spring over de oude meerpalen. Daar lagen vroeger de schepen aan vast.' },
       { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Wij koken hier met groente die de supermarkt niet wil hebben. Krom is ook lekker!' },
     ],
-    [ // 3 kraanmachinist (uitroep: prijsballonnen en de slechtvalk)
-      { spreker: 'Kraanmachinist', portret: 'portret_nd_kraan', tekst: 'Zie je die rode ballonnen? Prijsballonnen. Ga erop staan en ze stijgen, net als de prijzen.' },
-      { spreker: 'Kraanmachinist', portret: 'portret_nd_kraan', tekst: 'Bovenin knappen ze. Spring op tijd naar de arm van de kraan! Met je bliksem knallen ze eerder, dan regent het munten.' },
-      { spreker: 'Kraanmachinist', portret: 'portret_nd_kraan', tekst: 'En boven op de kraan woont een slechtvalk. Duikt hij mis, dan zit hij even versuft.' },
+    [ // 3 kraanmachinist
+      { spreker: 'Kraanmachinist', portret: 'portret_nd_kraan', tekst: 'Dit is kraan Faralda. Vroeger tilde hij scheepsdelen, nu zit er een hotel in.' },
+      { spreker: 'Kraanmachinist', portret: 'portret_nd_kraan', tekst: 'De werf is van de makers. Wij houden hem samen draaiende.' },
     ],
     [ // 4 graffitikunstenaar bij de loods
       { spreker: 'Graffitikunstenaar', portret: 'portret_nd_graffiti', tekst: 'Mooi hè? Deze muren zijn van iedereen. Ik schilder een lange tafel waar de hele buurt aan eet.' },
       { spreker: 'Graffitikunstenaar', portret: 'portret_nd_graffiti', tekst: 'Klim maar over het dak van de loods. Daarboven zie je de hele werf.' },
     ],
-    [ // 5 marktkoopman op de vlooienmarkt (uitroep: rommelkisten)
-      { spreker: 'Marktkoopman', portret: 'portret_nd_vlooien', tekst: 'Tweedehands is de beste hands! Maar let op die oude kisten. Ze lopen weg en bijten.' },
-      { spreker: 'Marktkoopman', portret: 'portret_nd_vlooien', tekst: 'Spring op het deksel. Dat werkt als een springplank, zo kom je op het dak van de hallen.' },
+    [ // 5 marktkoopman op de vlooienmarkt
+      { spreker: 'Marktkoopman', portret: 'portret_nd_vlooien', tekst: 'Tweedehands is de beste hands! Alles hier krijgt een tweede leven.' },
+      { spreker: 'Marktkoopman', portret: 'portret_nd_vlooien', tekst: 'Verderop ligt Tuindorp Oostzaan. Daar telen ze hun eigen groente.' },
     ],
   ],
 };
