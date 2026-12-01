@@ -613,10 +613,13 @@ export class LevelScene extends Phaser.Scene {
     if (!hekjes.length) return;
     const figuren = [held, ...this.vijanden.lijst.filter((v) => v.active && v.visible && v.body)];
     const overlapt = (a, k) => a.body.right > k.links && a.body.left < k.rechts && a.body.bottom > k.boven - 2 && a.body.top < k.onder;
+    // Alleen wie echt óp dit balkon staat of erop landt (voeten op de vloer van het balkon, niet omhoog springend):
+    // wie er van onderaf langs springt, of hoger op een ander balkon staat, blijft vóór dit hekje (Q 1-12).
+    // Vijanden tellen alleen als ze er echt op staan (dus vliegers nooit).
     const erop = (a, k) => {
-      if (a === held) return a.body.bottom <= k.vloerY + 2;
-      const staat = a.body.blocked.down || a.body.touching.down;
-      return staat && Math.abs(a.body.bottom - k.vloerY) <= 4;
+      const opVloer = a.body.bottom <= k.vloerY + 2 && a.body.bottom >= k.vloerY - 8;
+      if (a === held) return opVloer && a.body.velocity.y >= 0;
+      return opVloer && (a.body.blocked.down || a.body.touching.down);
     };
     const per = new Map();
     hekjes.forEach((k) => {
