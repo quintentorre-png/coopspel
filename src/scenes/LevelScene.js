@@ -1,4 +1,5 @@
 // Het speelbare level: held, grond, vijanden, munten, gesprekken.
+import { koppelSamen } from '../samen/Spoken.js';
 import { metNaam } from '../systems/Naam.js';
 import { HOOGTE, TEGEL, WERELD, HELD } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
@@ -177,6 +178,7 @@ export class LevelScene extends Phaser.Scene {
     this.scene.launch('hud', { level: this });
     muziekVoorLevel(this);   // muziek van dit level (spoor Geluid)
     this.hud = this.scene.get('hud');
+    koppelSamen(this);       // samen spelen: de andere spelers tekenen (src/samen)
   }
 
   update(tijd, deltaMs) {
