@@ -57,7 +57,7 @@ export const metroVertrek = (o = {}) => (scene) => {
             // Via de kaart (Q 1-12): de jacht in Centrum is hier af, terug naar de kaart; daar ga je door naar Zuid.
             // Los gespeeld (?level=centraal1) rijd je meteen door naar deel 2.
             if (scene.vanKaart) { scene.doorDeur = false; scene.levelKlaar(scene.levelData.klaarTekst || 'Gehaald!'); return; }
-            location.search = scene.linkNaar(scene.levelData.volgende);
+            scene.metUitslag(() => { location.search = scene.linkNaar(scene.levelData.volgende); });
           });
         });
       });
@@ -193,7 +193,7 @@ export const metroRit = (o = {}) => (scene, level) => {
           scene.tweens.add({ targets: held, x: held.x + 40, y: held.y - 10, alpha: 0, duration: 400 });
           scene.time.delayedCall(450, () => {
             cam.fadeOut(400, 255, 255, 255);
-            cam.once('camerafadeoutcomplete', () => { location.search = scene.linkNaar(scene.levelData.volgende); });
+            cam.once('camerafadeoutcomplete', () => scene.metUitslag(() => { location.search = scene.linkNaar(scene.levelData.volgende); }));
           });
         });
       }

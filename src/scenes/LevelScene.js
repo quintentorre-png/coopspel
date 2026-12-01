@@ -22,6 +22,7 @@ import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
+import { nieuweScore, telTijd, uitslag, baasVerslagen } from '../systems/Score.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij } from '../systems/Verdrinken.js';
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
 
@@ -60,6 +61,7 @@ export class LevelScene extends Phaser.Scene {
         .setOrigin(0.5, 1).setDepth(3);
     });
     this.munten = 0;
+    nieuweScore(this); // score van dit deel (Q 1-12)
     this.klaar = false;
     this.ko = false;
     this.hitStopBezig = false;
@@ -139,6 +141,7 @@ export class LevelScene extends Phaser.Scene {
 
   update(tijd, deltaMs) {
     const dt = Math.min(deltaMs / 1000, 1 / 30);
+    telTijd(this, deltaMs / 1000);
     const b = this.besturing;
     // Aanraakknoppen eerst uitlezen, anders reageert de telefoon een beeldje later dan het toetsenbord.
     if (this.hud && this.hud.knoppen) this.hud.knoppen.bijwerken();
@@ -183,7 +186,7 @@ export class LevelScene extends Phaser.Scene {
         this.doorDeur = true;
         this.physics.pause();
         this.cameras.main.fadeOut(300, 0, 0, 0);
-        this.cameras.main.once('camerafadeoutcomplete', () => { this.scene.stop('hud'); this.scene.restart({ level: volgende, vanKaart: this.vanKaart }); });
+        this.cameras.main.once('camerafadeoutcomplete', () => this.metUitslag(() => { this.scene.stop('hud'); this.scene.restart({ level: volgende, vanKaart: this.vanKaart }); }));
         return;
       }
       if (volgende && LEVELS[volgende]) {
@@ -191,7 +194,7 @@ export class LevelScene extends Phaser.Scene {
         this.doorDeur = true;
         this.physics.pause();
         this.cameras.main.fadeOut(300, 0, 0, 0);
-        this.cameras.main.once('camerafadeoutcomplete', () => { location.search = this.linkNaar(volgende); });
+        this.cameras.main.once('camerafadeoutcomplete', () => this.metUitslag(() => { location.search = this.linkNaar(volgende); }));
         return;
       }
       this.levelKlaar(this.levelData.klaarTekst || 'Nieuw-West gehaald!');
@@ -620,7 +623,7 @@ export class LevelScene extends Phaser.Scene {
         this.doorDeur = true;
         this.physics.pause();
         cam.fadeOut(300, 0, 0, 0);
-        cam.once('camerafadeoutcomplete', () => { location.search = this.linkNaar(deur.naarLevel); });
+        cam.once('camerafadeoutcomplete', () => this.metUitslag(() => { location.search = this.linkNaar(deur.naarLevel); }));
       } else this.levelKlaar(this.levelData.klaarTekst || 'Gehaald!');
       return;
     }
@@ -655,9 +658,18 @@ export class LevelScene extends Phaser.Scene {
 
   levelKlaar(titel) {
     if (this.klaar) return;
+    if (this.baas) baasVerslagen(this);
     this.klaar = true;
     this.physics.pause();
-    this.hud.toonKlaar(this.munten, titel);
+    this.hud.toonKlaar(this.munten, titel, uitslag(this));
+  }
+
+  // Score-uitslag van dit deel (Q 1-12) even laten zien voor je naar het volgende deel gaat.
+  metUitslag(verder) {
+    if (this.baas) baasVerslagen(this);
+    const u = uitslag(this);
+    if (!u || !this.hud || !this.hud.toonUitslag) { verder(); return; }
+    this.hud.toonUitslag(u, verder);
   }
 
   // Link naar een volgend deel. Kwam je via de kaart (het hele spel), dan onthoudt de link dat,
