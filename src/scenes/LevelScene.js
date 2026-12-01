@@ -77,6 +77,7 @@ export class LevelScene extends Phaser.Scene {
     this.maxLevens = HELD.LEVENS + (this.vanKaart ? extraHarten(this.vanKaart) : 0);
     this.held = new Held(this, this.lvl.start.x, this.lvl.start.y);
     this.held.levens = this.maxLevens;
+    this.herstelKlok = 0; this.vorigeLevens = undefined; this.baasHeling = false;
 
     const { laag, blokken, munten, vlag } = this.lvl;
     // Je mag boven het scherm uit (Q): de wereld loopt tot ver boven rij 0, de camera gaat mee.
@@ -264,6 +265,7 @@ export class LevelScene extends Phaser.Scene {
     this.vijanden.bijwerken(dt);
     if (this.baas) this.baas.bijwerken(dt);
     this.systemen.forEach((sys) => sys.bijwerken && sys.bijwerken(dt));
+    this.herstelLevens(held, dt);
 
     if (held.zwaard) {
       if (b.net('sla') && held.probeerSlag()) this.controleerSlag();
@@ -476,6 +478,32 @@ export class LevelScene extends Phaser.Scene {
     }).setOrigin(0.5).setDepth(40);
     this.tweens.add({ targets: pijl, x: x + 6, yoyo: true, repeat: -1, duration: 350 });
     this.uitgangOpen = true;
+  }
+
+  // Hartjes komen vanzelf terug (Q 1-12): één per 10 seconden, tot je maximum.
+  // Bovenaan de klim naar een baas, net als het gevecht begint: meteen 2 hartjes terug.
+  herstelLevens(held, dt) {
+    const max = this.maxLevens || HELD.LEVENS;
+    if (this.vorigeLevens !== undefined && held.levens < this.vorigeLevens) this.herstelKlok = 0;  // net geraakt: opnieuw tellen
+    if (held.levens > 0 && held.levens < max) {
+      this.herstelKlok = (this.herstelKlok || 0) + dt;
+      if (this.herstelKlok >= 10) { this.herstelKlok = 0; this.krijgLevens(held, 1); }
+    } else this.herstelKlok = 0;
+    if (this.baas && !this.baas.gestart) this.baasHeling = false;   // opnieuw geprobeerd: weer 2 erbij
+    if (this.baas && this.baas.gestart && !this.baasHeling) {
+      this.baasHeling = true;
+      this.krijgLevens(held, 2);
+    }
+    this.vorigeLevens = held.levens;
+  }
+
+  krijgLevens(held, n) {
+    const max = this.maxLevens || HELD.LEVENS;
+    const nieuw = Math.min(max, held.levens + n);
+    if (nieuw <= held.levens) return;
+    held.levens = nieuw;
+    this.hud.werkBij();
+    this.hartjes(held.x, held.body.top - 4, 2 + n);
   }
 
   // Hartjes die opstijgen (bij een knuffel).
