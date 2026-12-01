@@ -6,8 +6,8 @@
 // Zonder codes (of met &nep in de link) doet de ranglijst alsof, met verzonnen spelers, zodat je hem toch kunt bekijken.
 import { haalNaam } from './Naam.js';
 
-const URL = '';
-const SLEUTEL = '';
+const URL = 'https://ifvsqfeqopussnuwomfh.supabase.co';
+const SLEUTEL = 'sb_publishable_Cq09jFKQFhl8_rypsHQP2A_Z_6n-zbf';
 
 export const RANGLIJSTEN = [
   { id: 'nieuwwest', naam: 'NIEUW-WEST' },

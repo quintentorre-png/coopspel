@@ -67,7 +67,6 @@ export const oost4 = {
     // Park Frankendael: wurgcontracten tussen de bomen
     { naam: 'Wurgcontract', x: 60, vloer: 25 },
     { naam: 'Systeemverdediger', x: 70, vloer: 34 },
-    { naam: 'Systeemverdediger', x: 72, vloer: 34 },
     { naam: 'Wurgcontract', x: 86, vloer: 24 },
     { naam: 'Systeemverdediger', x: 108, vloer: 34 },
     // Betondorp (Q 1-12: geen schimmelwoningen meer, ja-knikkers en wurgcontracten)
@@ -75,7 +74,6 @@ export const oost4 = {
     { naam: 'Wurgcontract', x: 133, vloer: 25 },        // boven het dak
     // Q 1-12: Betondorp was te lineair. Huizenbubbels boven de daken, en stuiterbubbels van het dak omhoog naar De Brink.
     { naam: 'Huizenbubbel', x: 124, vloer: 25 },
-    { naam: 'Huizenbubbel', x: 160, vloer: 24 },
     { naam: 'Huizenbubbel', x: 170, vloer: 26 },
     { naam: 'Stuiterbubbel', x: 139, vloer: 25.5 },
     { naam: 'Stuiterbubbel', x: 142.5, vloer: 23.5 },
@@ -96,14 +94,11 @@ export const oost4 = {
     { naam: 'Systeemverdediger', x: 160, vloer: 34 },
     // De horde: na De Brink komen ze van links achter je aan
     { naam: 'Horde', x: 178, vloer: 34 },
-    { naam: 'Systeemverdediger', x: 190, vloer: 34 },
     { naam: 'Wurgcontract', x: 210, vloer: 24 },
     { naam: 'Systeemverdediger', x: 217, vloer: 34 },
     // Science Park: over de sloot, de steigers op. De laatste systeemverdedigers en wurgcontracten voor De Nieuwe Meent.
     { naam: 'Stuiterbubbel', x: 225.5, vloer: 30.5 },
-    { naam: 'Huizenbubbel', x: 227, vloer: 25 },
     { naam: 'Systeemverdediger', x: 235, vloer: 34 },
-    { naam: 'Systeemverdediger', x: 238, vloer: 34 },
     { naam: 'Wurgcontract', x: 241, vloer: 23 },        // boven de tweede steiger
     { naam: 'Systeemverdediger', x: 245, vloer: 34 },
   ],

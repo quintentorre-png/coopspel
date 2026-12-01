@@ -186,9 +186,11 @@ export const jaKnikken = ({ klapMs = 640, raakVan = 260, raakTot = 440, bereik =
       basis.bijwerken(v, dt);
       // Mompelen: de hele groep deelt één klokje, dus nooit een koor.
       // Q 1-12: veel vaker, ze knikken overal ja op.
-      if (nu > (s.mompelNa || 0) && Math.abs(v.held.x - v.x) < 220 && Phaser.Math.Between(0, 60) === 0) {
-        s.mompelNa = nu + 500 + Math.random() * 500;
-        v.kreet('mompel');
+      // Q 1-12 (later): iets minder wolkjes, en vaker gewoon "Ja!".
+      if (nu > (s.mompelNa || 0) && Math.abs(v.held.x - v.x) < 220 && Phaser.Math.Between(0, 90) === 0) {
+        s.mompelNa = nu + 1100 + Math.random() * 900;
+        if (Math.random() < 0.55) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Ja!', 'Ja.', 'Ja!']));
+        else v.kreet('mompel');
       }
     },
     bijRaak(v, vanX) {

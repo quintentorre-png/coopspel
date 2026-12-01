@@ -129,7 +129,7 @@ export class RanglijstScene extends Phaser.Scene {
       return;
     }
     if (!lijst.length) {
-      this.rijen.add(this.tekst(BREEDTE / 2, y0 + 60, 'nog niemand!\nhaal deze wereld als eerste', '8px', '#c8c4c8', { align: 'center' }).setOrigin(0.5));
+      this.rijen.add(this.tekst(BREEDTE / 2, y0 + 60, 'nog niemand!\nspeel een wereld uit en sta bovenaan', '8px', '#c8c4c8', { align: 'center' }).setOrigin(0.5));
     }
     let y = y0;
     let vorige = 0;

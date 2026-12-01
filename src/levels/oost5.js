@@ -53,7 +53,6 @@ export const oost5 = {
     { naam: 'Systeemverdediger', x: 29, vloer: 51 },
     { naam: 'Speculant', x: 60, vloer: 51 },
     { naam: 'Wurgcontract', x: 72, vloer: 47 },
-    { naam: 'Melker', x: 78, vloer: 51 },
     // 1e verdieping
     { naam: 'Speculant', x: 80, vloer: 41 },
     { naam: 'Huizenbubbel', x: 60, vloer: 34 },
@@ -74,9 +73,6 @@ export const oost5 = {
     { naam: 'Wurgcontract', x: 62, vloer: 19 },
     { naam: 'Wurgcontract', x: 42, vloer: 19 },
     { naam: 'Huizenbubbel', x: 52, vloer: 17 },
-    { naam: 'Systeemverdediger', x: 30, vloer: 21 },
-    { naam: 'Systeemverdediger', x: 26, vloer: 21 },
-    { naam: 'Melker', x: 14, vloer: 21 },
     // Q 30-11: bovenaan de trap naar De Oude Economie twee huisjeskoeien.
     { naam: 'Huisjeskoe', x: 70, vloer: 21 },
     { naam: 'Huisjeskoe', x: 38, vloer: 21 },

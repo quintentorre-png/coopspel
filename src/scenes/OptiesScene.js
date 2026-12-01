@@ -3,6 +3,7 @@
 import { BREEDTE, HOOGTE } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
 import { wisVoortgang } from '../kaart/plekken.js';
+import { kanVolScherm, isVolScherm, wisselVolScherm } from '../systems/App.js';
 
 const TEKST = { fontFamily: 'monospace', fontSize: '9px', color: '#efeae0' };
 
@@ -34,6 +35,8 @@ export class OptiesScene extends Phaser.Scene {
       ['Opnieuw beginnen', () => { wisVoortgang(); this.naar('kaart'); }],
       ['Naar het titelscherm', () => this.naar('titel')],
     ];
+    // Volledig scherm (Q 1-12): alleen waar het kan (niet op iPhone, en niet als het spel al als app draait).
+    if (kanVolScherm()) opties.splice(3, 0, [() => `Volledig scherm: ${isVolScherm() ? 'AAN' : 'UIT'}`, () => { wisselVolScherm(); this.time.delayedCall(300, () => this.vul()); }]);
     this.opties = opties;
 
     const b = 190; const h = 34 + opties.length * 20;

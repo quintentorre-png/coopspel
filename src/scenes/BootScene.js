@@ -7,6 +7,7 @@ import { laadArt, maakAnimaties } from '../systems/Art.js';
 import { kiesLevel } from '../levels/alle.js';
 import { laadKaartArt, maakKaartTexturen } from '../kaart/laadKaartArt.js';
 import { laadBaasNamen } from '../ui/BaasNaam.js';
+import { naLaden } from '../systems/Wissel.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('boot'); }
@@ -16,10 +17,13 @@ export class BootScene extends Phaser.Scene {
     laadArt(this, this.keuze.art);
     laadKaartArt(this);
     laadBaasNamen(this);
+    // Grote munt (10 munten waard), voor alle werelden: tools/algemeen/maak_grote_munt.py
+    this.load.spritesheet('munt_groot', 'assets/algemeen/munt_groot.png', { frameWidth: 16, frameHeight: 16 });
     geluid.laadAlles();   // effecten alvast klaarzetten, zodat het eerste geluid niet stil blijft
   }
 
   create() {
+    naLaden(this);   // na een wissel zonder herladen: oude plaatjes van het vorige deel weg (systems/Wissel.js)
     const g = this.add.graphics();
 
     // Alleen een grijs plaatje maken als er geen echte art voor is.

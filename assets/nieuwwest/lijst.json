@@ -52,6 +52,7 @@
     "portret_prater_3": "portretten/portret_prater_3.png",
     "portret_prater_4": "portretten/portret_prater_4.png",
     "portret_romee": "portretten/portret_romee.png",
+    "portret_ruparevrouw": "portretten/portret_ruparevrouw.png",
     "ding_bbq": "dingen/bbq.png"
   },
   "stroken": {
@@ -742,6 +743,12 @@
     },
     "romee": {
       "bestand": "personen/romee.png",
+      "b": 64,
+      "h": 64,
+      "schaal": 0.9
+    },
+    "ruparevrouw": {
+      "bestand": "personen/ruparevrouw.png",
       "b": 64,
       "h": 64,
       "schaal": 0.9
@@ -1980,6 +1987,15 @@
     },
     "romee_stil": {
       "strook": "romee",
+      "frames": [
+        0,
+        5
+      ],
+      "fps": 6,
+      "herhaal": true
+    },
+    "ruparevrouw_stil": {
+      "strook": "ruparevrouw",
       "frames": [
         0,
         5
