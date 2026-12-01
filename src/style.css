@@ -81,3 +81,10 @@ html, body {
   border: 3px solid #000;
   cursor: pointer;
 }
+
+/* Leesbaar pixellettertype voor alle tekst in het spel (zie src/systems/Lettertype.js). */
+@font-face {
+  font-family: 'VT323';
+  src: url('../lib/fonts/VT323-Regular.ttf') format('truetype');
+  font-display: block;
+}

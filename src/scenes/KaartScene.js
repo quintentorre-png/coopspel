@@ -174,12 +174,12 @@ export class KaartScene extends Phaser.Scene {
     this.kaartje = k;
     k.add(this.add.rectangle(x, 0, b + 2, HOOGTE, 0x1a1423).setOrigin(0));
     k.add(this.add.rectangle(x + 2, 2, b - 2, HOOGTE - 4, 0x2e2639).setOrigin(0).setStrokeStyle(1, 0x6e6a7c));
-    k.add(this.add.text(x + 7, 8, 'KIES JE\nBESTEMMING', { ...TEKST, fontStyle: 'bold', color: '#f2b33d' }));
+    k.add(this.add.text(x + 7, 5, 'KIES JE\nBESTEMMING', { ...TEKST, fontSize: '7px', lineSpacing: -3, color: '#f2b33d' }));
     this.band = this.add.rectangle(x + 6, 32, b - 10, 16, 0xffffff).setOrigin(0).setStrokeStyle(1, 0x1a1423);
     this.naam = this.add.text(x + 1 + b / 2, 40, '', { ...TEKST, fontSize: '9px', fontStyle: 'bold', color: '#1a1423' }).setOrigin(0.5);
     this.plaatje = this.add.image(x + 1 + b / 2, 76, 'icoon_F').setScale(2);
-    this.plek = this.add.text(x + 7, 102, '', { ...TEKST, color: '#efeae0', wordWrap: { width: b - 12 }, lineSpacing: 1 });
-    this.sector = this.add.text(x + 7, 126, '', { ...TEKST, color: '#c8c4c8', wordWrap: { width: b - 12 }, lineSpacing: 1 });
+    this.plek = this.add.text(x + 7, 98, '', { ...TEKST, fontSize: '7px', color: '#efeae0', wordWrap: { width: b - 12 }, lineSpacing: -3 });
+    this.sector = this.add.text(x + 7, 126, '', { ...TEKST, fontSize: '7px', color: '#c8c4c8', wordWrap: { width: b - 12 }, lineSpacing: -3 });
     this.status = this.add.text(x + 1 + b / 2, 160, '', { ...TEKST, fontStyle: 'bold', align: 'center', wordWrap: { width: b - 10 } }).setOrigin(0.5);
     this.knop = this.add.text(x + 1 + b / 2, 202, '', {
       ...TEKST, fontSize: '10px', fontStyle: 'bold', color: '#1a1423', backgroundColor: '#f2b33d', padding: { x: 7, y: 5 },

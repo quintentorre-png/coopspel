@@ -54,12 +54,12 @@ export class TitelScene extends Phaser.Scene {
     });
 
     const opTelefoon = this.sys.game.device.input.touch;
-    const start = this.add.text(BREEDTE - 80, HOOGTE - 22, opTelefoon ? 'TIK OM TE STARTEN' : 'DRUK OP SPATIE', {
+    const start = this.add.text(BREEDTE - 92, HOOGTE - 22, opTelefoon ? 'TIK OM TE STARTEN' : 'DRUK OP SPATIE', {
       fontFamily: 'monospace', fontSize: '10px', color: '#f2b33d', fontStyle: 'bold',
       backgroundColor: 'rgba(26,20,35,0.85)', padding: { x: 6, y: 3 },
     }).setOrigin(0.5).setAlpha(0);
-    this.add.text(BREEDTE - 80, HOOGTE - 40, 'Vecht voor een nieuwe economie', {
-      fontFamily: 'monospace', fontSize: '8px', color: '#efeae0', backgroundColor: 'rgba(26,20,35,0.7)', padding: { x: 4, y: 2 },
+    this.add.text(BREEDTE - 92, HOOGTE - 42, 'Vecht voor een nieuwe economie', {
+      fontFamily: 'monospace', fontSize: '7px', color: '#efeae0', backgroundColor: 'rgba(26,20,35,0.7)', padding: { x: 4, y: 2 },
     }).setOrigin(0.5);
     this.time.delayedCall(1600, () => this.tweens.add({ targets: start, alpha: { from: 1, to: 0.3 }, duration: 550, yoyo: true, repeat: -1 }));
 
