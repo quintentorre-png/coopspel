@@ -5,7 +5,7 @@
 // - Al het andere (code, plaatjes, geluid): meteen uit de opslag, en op de achtergrond kijken of er een nieuwere
 //   versie online staat. Is er iets veranderd, dan krijgt de pagina een seintje ('nieuwe-versie') en laadt het spel
 //   zich opnieuw (vlak na het starten), zodat je altijd de nieuwste versie ziet.
-const OPSLAG = 'coopspel-v1';
+const OPSLAG = 'coopspel-v1';   // (sw.js zelf aanpassen = browsers halen de nieuwe service worker op)
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
@@ -18,13 +18,18 @@ self.addEventListener('activate', (e) => {
 let bezig = 0;          // hoeveel achtergrondcontroles lopen er nog
 let veranderd = false;  // vond een van die controles een nieuwere versie?
 
-const zelfde = (a, b) => {
+// Is dit echt een andere versie? GitHub Pages geeft na elke publicatie alle bestanden een nieuwe etag,
+// ook als er niets aan veranderd is. Daarom kijken we bij code en lijsten (js, json, css, html) naar de inhoud.
+// Plaatjes en geluid tellen niet mee voor herladen: die worden wel vernieuwd in de opslag, en verschijnen
+// bij het volgende deel of de volgende start.
+const CODE = /\.(m?js|json|css|html?|webmanifest)$/i;
+const geenCode = (url) => !CODE.test(new URL(url).pathname) && !new URL(url).pathname.endsWith('/');
+async function zelfde(a, b, url) {
+  if (geenCode(url)) return true;
   const ea = a.headers.get('etag'); const eb = b.headers.get('etag');
-  if (ea && eb) return ea === eb;
-  const la = a.headers.get('last-modified'); const lb = b.headers.get('last-modified');
-  if (la && lb) return la === lb;
-  return true;
-};
+  if (ea && eb && ea === eb) return true;
+  try { return (await a.clone().text()) === (await b.clone().text()); } catch (e) { return true; }
+}
 
 async function meld() {
   if (bezig > 0 || !veranderd) return;
@@ -37,7 +42,7 @@ async function vernieuw(opslag, verzoek, oud) {
   try {
     const nieuw = await fetch(verzoek, { cache: 'no-cache' });
     if (nieuw && nieuw.ok && nieuw.type === 'basic') {
-      if (oud && !zelfde(oud, nieuw)) veranderd = true;
+      if (oud && !(await zelfde(oud, nieuw, verzoek.url))) veranderd = true;
       await opslag.put(verzoek, nieuw.clone());
     }
     return nieuw;
@@ -66,8 +71,9 @@ async function bestand(verzoek, e) {
   const opslag = await caches.open(OPSLAG);
   const oud = await opslag.match(verzoek);
   if (oud) {
+    // De pagina krijgt een kopie: het origineel bewaren we om de inhoud te vergelijken.
     e.waitUntil(vernieuw(opslag, verzoek, oud).catch(() => {}));
-    return oud;
+    return oud.clone();
   }
   try {
     const net = await fetch(verzoek);
