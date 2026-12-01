@@ -11,6 +11,7 @@
 // Alles wat via location.search werkt (zoals ?level=, &cp=, ?grijs) blijft werken: de link verandert mee.
 // Gaat er iets mis, dan valt het terug op de oude manier (pagina herladen).
 import { LEVELS } from '../levels/alle.js';
+import { isVolScherm } from './App.js';
 
 const handtekening = new Map();   // textuursleutel -> 'url|frames' van het bestand waar hij uit kwam
 let kandidaten = null;            // tijdens een wissel: sleutels die mogen blijven als het nieuwe deel ze ook laadt
@@ -51,7 +52,9 @@ export function gaNaar(spel, zoek) {
   const samen = new URLSearchParams(location.search).get('samen');
   if (samen && !/[?&]samen(=|&|$)/.test(link)) link += `&samen=${samen}`;
   const herlaad = () => { location.search = link; };
-  if (!spel || herladenBeter || bezig) { herlaad(); return; }
+  // Een nieuwe versie online? Dan liever herladen, behalve in volledig scherm: herladen haalt je daar uit
+  // volledig scherm (Q 1-12). De nieuwe versie komt dan de volgende keer dat je het spel opent.
+  if (!spel || bezig || (herladenBeter && !isVolScherm())) { herlaad(); return; }
   bezig = true;
   // Eerst het huidige beeld van Phaser laten afmaken: we worden vaak midden in een update aangeroepen
   // (aan het eind van een camera-overgang), en een scène die dan al stopt laat de rest struikelen.

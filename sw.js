@@ -5,7 +5,7 @@
 // - Al het andere (code, plaatjes, geluid): meteen uit de opslag, en op de achtergrond kijken of er een nieuwere
 //   versie online staat. Is er iets veranderd, dan krijgt de pagina een seintje ('nieuwe-versie') en laadt het spel
 //   zich opnieuw (vlak na het starten), zodat je altijd de nieuwste versie ziet.
-const OPSLAG = 'coopspel-v1';
+const OPSLAG = 'coopspel-v1';   // niet ophogen: dan moet iedereen alles opnieuw binnenhalen
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
@@ -18,13 +18,15 @@ self.addEventListener('activate', (e) => {
 let bezig = 0;          // hoeveel achtergrondcontroles lopen er nog
 let veranderd = false;  // vond een van die controles een nieuwere versie?
 
-const zelfde = (a, b) => {
-  const ea = a.headers.get('etag'); const eb = b.headers.get('etag');
-  if (ea && eb) return ea === eb;
-  const la = a.headers.get('last-modified'); const lb = b.headers.get('last-modified');
-  if (la && lb) return la === lb;
-  return true;
-};
+// Is het bestand echt anders? GitHub Pages geeft na ELKE publicatie alle bestanden een nieuwe etag en datum,
+// ook als er niets aan veranderd is. Daarom vergelijken we bij code de inhoud zelf (Q 1-12: het spel herlaadde
+// bij elk volgend deel, waardoor volledig scherm wegviel en het scherm even zwart werd).
+// Plaatjes en geluid tellen niet mee voor het seintje: die worden in de opslag vervangen en zijn er het volgende deel.
+const IS_CODE = /\.(m?js|json|css|html|webmanifest)$/i;
+async function anders(verzoek, a, b) {
+  if (!IS_CODE.test(new URL(verzoek.url).pathname)) return false;
+  try { return (await a.clone().text()) !== (await b.clone().text()); } catch (e) { return false; }
+}
 
 async function meld() {
   if (bezig > 0 || !veranderd) return;
@@ -37,7 +39,7 @@ async function vernieuw(opslag, verzoek, oud) {
   try {
     const nieuw = await fetch(verzoek, { cache: 'no-cache' });
     if (nieuw && nieuw.ok && nieuw.type === 'basic') {
-      if (oud && !zelfde(oud, nieuw)) veranderd = true;
+      if (oud && await anders(verzoek, oud, nieuw)) veranderd = true;
       await opslag.put(verzoek, nieuw.clone());
     }
     return nieuw;
