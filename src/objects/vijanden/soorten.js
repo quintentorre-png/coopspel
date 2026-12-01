@@ -255,6 +255,13 @@ const LIJST = [
     gedrag: [deelscooter()] },
   { naam: 'Gondel', level: 'Noord', b: 46, h: 6, kleur: 0x9a96a3, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift()] },
+  // Herontwerp deel 1 (Q 1-12): de schommel bovenop de A'DAM Toren slingert je over de bouwput van Overhoeks,
+  // en de schutboot in de Willem I-sluis gaat met het water op en neer (een lift, net als de glazenwassersbak).
+  { naam: 'Schommel', level: 'Noord', b: 40, h: 8, kleur: 0xd2122e, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+    zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false,
+    gedrag: [kraanSlinger({ lengte: 72, hoek: 62, tijd: 3.6, haak: 14 })] },
+  { naam: 'Sluisboot', level: 'Noord', b: 60, h: 8, kleur: 0x2f7a3a, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+    zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift({ snelheid: 40, wachtMs: 1600, kabels: false })] },
   // Deel 2, Van der Pekbuurt en Mosplein: het winkelwagentje (rolt je achterna; spring erin en hij lanceert je tegen
   // het Amsterdammertje omhoog) en de reuzenfles frisdrank met prikbubbels (trampolines die opstijgen, drie stuiters en knap).
   { naam: 'Winkelwagentje', level: 'Noord', b: 28, h: 18, kleur: 0xb0b0b8, levens: 99, knuffel: false, pogoBaar: false,
