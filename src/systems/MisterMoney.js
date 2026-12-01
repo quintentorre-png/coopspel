@@ -1,5 +1,8 @@
 // Mister Money (Q 1-12): het eind van Zuidoost deel 1, op het Anton de Komplein in de Amsterdamse Poort.
 // Eerst een filmpje: Mister Money verkoopt twee datacentrales aan twee rendementdenkers ("midden in Zuidoost!").
+// Q 1-12: een volwaardige cutscene (zwarte balken, camera schuift en zoomt in, de bossmuziek begint meteen),
+// daarna de epische naam en pas dan gaan de hekken dicht: zonder dat de camera of jij verspringt.
+// Burgers die tijdens het gevecht naar de arena lopen, rennen terug en kijken ook achter het hek toe.
 // Dan ziet hij jou, er komen hoge bouwhekken links en rechts (de camera zit ertussen vast), en vecht je tegen hem,
 // de twee datacentrales en de twee denkers. De mensen op het plein rennen weg en kijken achter de hekken toe.
 // Pas als Mister Money knock-out is gaan de hekken open en kun je verder.
@@ -10,6 +13,7 @@
 //     links, rechts  hekken (in tegels); x = waar Mister Money staat; vloer = rij waar ze op staan
 import { TEGEL } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
+import { toonBaasNaam } from '../ui/BaasNaam.js';
 
 export const misterMoney = (o = {}) => (scene) => new MisterMoneyGevecht(scene, o);
 
@@ -55,10 +59,12 @@ class MisterMoneyGevecht {
   bijwerken() {
     const s = this.scene; const h = s.held;
     if (this.fase === 'wacht' || this.fase === 'opnieuw') {
-      if (h.x < this.links + 20 || h.x > this.rechts || s.inGesprek) return;
+      if (h.x < this.links + 28 || h.x > this.rechts || s.inGesprek) return;
       if (this.fase === 'wacht') this.filmpje(); else this.gevecht();
       return;
     }
+    // Niemand loopt de arena meer in (Q 1-12): wie toch komt, rent terug en kijkt achter het hek toe.
+    if (this.fase === 'film' || this.fase === 'naam' || this.fase === 'gevecht') this.straatLeeg();
     if (this.fase === 'gevecht' && this.money && (this.money.ko || !this.money.active)) this.gewonnen();
   }
 
@@ -70,7 +76,7 @@ class MisterMoneyGevecht {
     this.toeschouwers = this.toeschouwers || [];
     const midden = (this.links + this.rechts) / 2;
     s.vijanden.lijst.forEach((v) => {
-      if (!v.active || v.ko || !v.visible || !['Supporter', 'Voetbal', 'Scooter', 'Poortganger'].includes(v.naam)) return;
+      if (!v.active || v.ko || !v.visible || v.weggerend || !['Supporter', 'Voetbal', 'Scooter', 'Poortganger'].includes(v.naam)) return;
       if (v.x < this.links - 4 || v.x > this.rechts + 4) return;
       const kant = v.x < midden ? -1 : 1;
       const doel = kant < 0 ? this.links - 14 - Math.random() * 70 : this.rechts + 14 + Math.random() * 70;
@@ -138,11 +144,13 @@ class MisterMoneyGevecht {
     s.inGesprek = true; s.filmBezig = true;
     s.physics.pause();
     h.setVelocity(0, 0);
-    this.zetHekken();
+    if (h.body) h.body.setVelocity(0, 0);
+    this.balken(true);
     // De camera schuift op naar het midden van de arena, zodat je de verkoop ziet.
     const cam = s.cameras.main;
     const midden = (this.links + this.rechts) / 2;
-    s.tweens.add({ targets: cam.followOffset, x: h.x - midden, duration: 700, ease: 'Sine.inOut' });
+    // Jij en Mister Money allebei in beeld.
+    s.tweens.add({ targets: cam.followOffset, x: h.x - Math.min(midden, (h.x + this.plek.money) / 2), duration: 700, ease: 'Sine.inOut' });
     // De verkoop: de denkers betalen (geld vliegt naar Mister Money), VERKOCHT op de kaartjes.
     const [d1, d2] = this.bDenkers;
     [d1, d2].forEach((d, i) => {
@@ -161,8 +169,22 @@ class MisterMoneyGevecht {
       this.kaartjes.forEach((k) => k.setText('VERKOCHT').setBackgroundColor('#d64045').setColor('#ffffff'));
       s.cameras.main.shake(80, 0.003);
     });
-    s.time.delayedCall(2100, () => {
-      if (this.bMoney) this.bMoney.setFlipX(h.x < this.bMoney.x);
+    // Mister Money ziet jou: hij draait zich om, springt op en het geld spat van hem af.
+    s.time.delayedCall(1900, () => {
+      const m = this.bMoney;
+      if (!m) return;
+      m.setFlipX(h.x < m.x);
+      s.tweens.add({ targets: m, y: m.y - 10, duration: 160, yoyo: true, ease: 'Quad.out' });
+      geluid.effect('munt', { toon: 0.7 });
+      s.cameras.main.shake(160, 0.006);
+      for (let k = 0; k < 10; k++) {
+        const briefje = s.add.rectangle(m.x, m.y - 30, 8, 5, k % 3 ? 0x6ac46a : 0xf2d23d).setStrokeStyle(1, 0x1e4a22).setDepth(7);
+        s.tweens.add({ targets: briefje, x: m.x + Phaser.Math.Between(-60, 60), y: m.y - Phaser.Math.Between(30, 70), angle: Phaser.Math.Between(-360, 360),
+          alpha: 0, duration: 800, ease: 'Quad.out', onComplete: () => briefje.destroy() });
+      }
+    });
+    s.time.delayedCall(2700, () => {
+      this.balken(false);
       const regels = [
         { spreker: 'Mister Money', portret: MONEY, tekst: 'Twee splinternieuwe datacentrales, heren. Midden in Zuidoost!' },
         { spreker: 'Rendementdenker', portret: DENKER, tekst: 'En de stroom? Daar is het net hier al te vol voor.' },
@@ -171,15 +193,15 @@ class MisterMoneyGevecht {
         { spreker: 'Mister Money', portret: MONEY, tekst: 'Hé, wie ben jij? Zo\'n coöperatieheld? Jongens, pak hem. Niemand verstoort mijn deal!' },
       ];
       s.inGesprek = false; s.filmBezig = false;
-      s.startGesprek(regels, false, () => this.gevecht());
+      s.startGesprek(regels, false, () => this.naamEnHekken());
     });
   }
 
   // Hoge bouwhekken van Fossiel & Co (Q 1-12: geen onzichtbare muur). Ze schuiven uit de grond omhoog,
   // en de camera blijft tussen de hekken.
-  zetHekken() {
+  zetHekken(klaar) {
     const s = this.scene;
-    if (this.hekken.length) return;
+    if (this.hekken.length) { if (klaar) klaar(); return; }
     const HOOG = 256;
     [this.links, this.rechts].forEach((x, i) => {
       const z = s.add.zone(x, this.vloer - HOOG / 2, 14, HOOG);
@@ -207,18 +229,57 @@ class MisterMoneyGevecht {
     });
     s.cameras.main.shake(100, 0.004);
     geluid.effect('klonk');
-    // De camera zit vast tussen de hekken.
+    // De camera zit vast tussen de hekken. Eerst rustig naar het midden schuiven, dan pas vastzetten:
+    // zo verspringt het beeld niet (Q 1-12: niet de arena in gebounced worden).
     const cam = s.cameras.main;
-    const b = cam.getBounds();
-    cam.setBounds(this.links - 32, b.y, this.rechts - this.links + 64, b.height);
+    const midden = (this.links + this.rechts) / 2;
+    s.tweens.add({
+      targets: cam.followOffset, x: s.held.x - midden, duration: 450, ease: 'Sine.inOut',
+      onComplete: () => {
+        const b = cam.getBounds();
+        cam.setBounds(this.links - 32, b.y, this.rechts - this.links + 64, b.height);
+        if (klaar) klaar();
+      },
+    });
+  }
+
+  // Zwarte filmbalken boven en onder (aan = erin schuiven, uit = weg).
+  balken(aan) {
+    const s = this.scene;
+    if (aan) {
+      if (this.balkG) return;
+      const hud = s.hud && s.hud.add ? s.hud : s;   // in de HUD-laag, dan staan ze altijd recht in beeld
+      this.balkG = [0, 1].map((i) => hud.add.rectangle(0, i ? 224 : 0, 400, 22, 0x000000).setOrigin(0, i ? 0 : 1).setScrollFactor(0).setDepth(44));
+      hud.tweens.add({ targets: this.balkG[0], y: 22, duration: 400, ease: 'Sine.out' });
+      hud.tweens.add({ targets: this.balkG[1], y: 202, duration: 400, ease: 'Sine.out' });
+    } else if (this.balkG) {
+      const [b1, b2] = this.balkG; this.balkG = null;
+      b1.scene.tweens.add({ targets: b1, y: 0, duration: 300, onComplete: () => b1.destroy() });
+      b2.scene.tweens.add({ targets: b2, y: 224, duration: 300, onComplete: () => b2.destroy() });
+    }
+  }
+
+  // Na het gesprek: de camera zoomt terug, de hekken komen omhoog en de naam knalt in beeld. Jij staat nog even stil.
+  naamEnHekken() {
+    const s = this.scene;
+    this.fase = 'naam';
+    s.inGesprek = true; s.filmBezig = true;
+    s.physics.pause();
+    this.zetHekken();
+    const naam = toonBaasNaam(s, 'mister_money', 'MISTER MONEY', 40, 0.5);
+    s.time.delayedCall(1350, () => {
+      s.tweens.add({ targets: naam, alpha: 0, duration: 250, onComplete: () => naam.destroy() });
+      s.inGesprek = false; s.filmBezig = false;
+      s.physics.resume();
+      this.gevecht();
+    });
   }
 
   gevecht() {
     const s = this.scene;
-    s.tweens.add({ targets: s.cameras.main.followOffset, x: 0, duration: 600, ease: 'Sine.inOut' });
     this.fase = 'gevecht';
     this.straatLeeg();
-    this.zetHekken();
+    this.zetHekken(() => s.tweens.add({ targets: s.cameras.main.followOffset, x: 0, duration: 600, ease: 'Sine.inOut' }));
     this.beelden.forEach((b) => b.destroy());
     this.beelden = [];
     this.kaartjes.forEach((k) => k.setVisible(false));
