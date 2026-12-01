@@ -3,6 +3,7 @@
 // even zweven bovenin, sneller vallen, slaan naar voren en stuiteren (omlaag in de lucht).
 // Extra's (aan/uit in config.js of de testomgeving): rennen, dubbelsprong, dash, muursprong.
 import { HELD, WERELD } from '../config.js';
+import { liefdeZwaai } from '../systems/Liefde.js';
 import { geluid } from '../geluid/Geluid.js';
 import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 import * as Beweging from './HeldBeweging.js';
@@ -732,6 +733,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       }
     }
     if (this.scene.anims.exists('slag')) this.slagBeeld.play('slag');
+    liefdeZwaai(this, this.slagKracht >= 2 || this.comboStap === 3);   // het zwaard straalt liefde uit (Q 1-12)
     return true;
   }
 

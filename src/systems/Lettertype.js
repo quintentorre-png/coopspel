@@ -3,6 +3,8 @@
 // ons kleine scherm veel scherper en rustiger leest dan het standaard monospace van de browser.
 // VT323 is smaller dan monospace, dus de letters worden groter gemaakt (ongeveer even breed, maar hoger en duidelijker).
 // Vet laten we weg: dat maakt pixelletters vlekkerig.
+import { SCHERP } from './Scherp.js';
+
 export const LETTER = 'VT323';
 
 export function groterLetter(px) {
@@ -14,8 +16,9 @@ export function groterLetter(px) {
 function omzetten(stijl) {
   if (!stijl || typeof stijl !== 'object') return stijl;
   const fam = stijl.fontFamily;
-  if (fam && !/monospace/i.test(fam)) return stijl;   // een eigen lettertype laten we staan
-  const uit = { ...stijl, fontFamily: `${LETTER}, monospace` };
+  // Alle tekst op de hoge resolutie van het tekenvlak (Scherp.js), dan is hij scherp.
+  if (fam && !/monospace/i.test(fam)) return { resolution: SCHERP, ...stijl };   // een eigen lettertype laten we staan
+  const uit = { ...stijl, resolution: SCHERP, fontFamily: `${LETTER}, monospace` };
   const m = /^(\d+(?:\.\d+)?)px$/.exec(stijl.fontSize || '');
   if (m) uit.fontSize = `${groterLetter(parseFloat(m[1]))}px`;
   else if (!stijl.fontSize) uit.fontSize = `${groterLetter(8)}px`;

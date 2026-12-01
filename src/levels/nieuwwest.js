@@ -24,6 +24,8 @@ export const nieuwwest = {
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
   vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
+  // Na de eerste zakenman die je met het zwaard neerhaalt (Q 1-12).
+  eersteKoZin: { soort: 'Zakenman', tekst: 'Wauw. Die moet even bijkomen van al die solidariteit!' },
   // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen niet bij de deur van de buurtkamer.
   veiligVanaf: 242,
   veiligTot: 286, // buiten achter de buurtkamer mag je weer vechten (oefenen met het zwaard)
@@ -138,13 +140,13 @@ export const nieuwwest = {
   gesprekken: [
     // Romée Smithuis van Meentcoop wacht je op bij de metro (Q, 30-11). Ze spreekt je zelf aan.
     [
-      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Hé {naam}, daar ben je! Welkom in Nieuw-West.' },
-      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Ik ben Romée, van Meentcoop. Dat is een vereniging van Amsterdamse coöperaties.' },
-      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Wij hebben een opdracht voor je, van Community Wealth Building in RuParé.' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Hé {naam}, daar ben je! Welkom in Nieuw-West.' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Ik ben van Meentcoop. Dat is een vereniging van Amsterdamse coöperaties.' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Wij hebben een opdracht voor je, van Community Wealth Building in RuParé.' },
       { spreker: 'Jij', tekst: 'RuParé? Waar is dat?' },
-      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Gewoon rechtdoor, door de wijk. Ga daarheen en kijk wat er speelt.' },
-      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Pas op voor die types in pak. En voor de meeuwen: bukken als ze duiken!' },
-      { spreker: 'Romée', portret: PORTRET_ROMEE, tekst: 'Succes!' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Gewoon rechtdoor, door de wijk. Ga daarheen en kijk wat er speelt.' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Pas op voor die types in pak. En voor de meeuwen: bukken als ze duiken!' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Succes!' },
     ],
     // Markt op het Osdorpplein: eten uit de hele wereld.
     [
