@@ -7,6 +7,7 @@ import { TEGEL } from '../config.js';
 import { Persoon } from '../objects/Persoon.js';
 import { speel } from './Art.js';
 import { markeerGehaald } from '../kaart/plekken.js';
+import { baasVerslagen } from './Score.js';
 
 export const einde = (o = {}) => (scene, level) => {
   const vloer = (o.vloer ?? 34) * TEGEL;
@@ -21,6 +22,7 @@ export const einde = (o = {}) => (scene, level) => {
 
   scene.events.once('statusQuoVerslagen', async () => {
     if (bezig) return; bezig = true;
+    baasVerslagen(scene);   // Status Quo telt als baas voor de score
     const held = scene.held;
     held.setVelocity(0, 0);
     // Iedereen komt van links en rechts het plein op.
@@ -59,7 +61,8 @@ export const einde = (o = {}) => (scene, level) => {
     }
     // Feest! Dan de aftiteling.
     for (let i = 0; i < 30; i++) scene.time.delayedCall(i * 60, () => scene.hartjes(midden + Phaser.Math.Between(-180, 180), vloer - Phaser.Math.Between(40, 140), 1));
-    scene.time.delayedCall(2200, () => {
+    // Eerst het scorerapport van de eindwereld (Q 1-12), dan de aftiteling.
+    scene.time.delayedCall(2200, () => scene.toonWereldRapport(() => {
       scene.cameras.main.fadeOut(1200, 0, 0, 0);
       scene.cameras.main.once('camerafadeoutcomplete', () => {
         scene.scene.stop('hud');
@@ -67,7 +70,7 @@ export const einde = (o = {}) => (scene, level) => {
         if (scene.vanKaart) { markeerGehaald(scene.vanKaart); markeerGehaald(scene.levelNaam); }
         scene.scene.start('aftiteling', { munten: scene.munten });
       });
-    });
+    }));
   });
   return {};
 };

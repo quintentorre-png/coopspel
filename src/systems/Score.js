@@ -77,6 +77,7 @@ export function uitslag(scene) {
     munten: scene.munten || 0, muntPunten: (scene.munten || 0) * PUNTEN.munt,
     tijd: `${Math.floor(tijd / 60)}:${String(tijd % 60).padStart(2, '0')}`, bonus, totaal: som, beste: Math.max(oud, som), nieuw: som > oud,
   };
+  bewaarDeel(scene, scene.score.uitslag);
   return scene.score.uitslag;
 }
 
@@ -91,4 +92,56 @@ export function uitslagTekst(u) {
     r('TOTAAL', u.totaal),
     u.nieuw ? 'nieuwe beste score!' : r('beste', u.beste),
   ].join('\n');
+}
+
+// Wereldrapport (Q 1-12): na de baas van een wereld een rapport over alle delen van die wereld.
+// De uitslag van elk deel bewaren we in sessionStorage, want tussen delen laadt de pagina soms opnieuw.
+export const WERELDEN = [
+  { id: 'nieuwwest', kop: 'NIEUW-WEST GEHAALD!', eerste: 'nieuwwest', delen: (n) => n === 'nieuwwest' },
+  { id: 'zuidoost', kop: 'ZUIDOOST BEVRIJD!', eerste: 'zuidoost1', delen: (n) => n.startsWith('zuidoost') },
+  { id: 'oost', kop: 'OOST BEVRIJD!', eerste: 'oost1', delen: (n) => n.startsWith('oost') },
+  { id: 'noord', kop: 'NOORD BEVRIJD!', eerste: 'noord1', delen: (n) => n.startsWith('noord') },
+  { id: 'centraal', kop: 'AMSTERDAM BEVRIJD!', eerste: 'ij', delen: (n) => n === 'ij' || n.startsWith('centraal') },
+];
+export const wereldVan = (naam) => WERELDEN.find((w) => w.delen(naam || '')) || null;
+const WSLEUTEL = 'coopfighter_wereld_';
+const leesDelen = (id) => { try { return JSON.parse(sessionStorage.getItem(WSLEUTEL + id)) || []; } catch (e) { return []; } };
+const schrijfDelen = (id, l) => { try { sessionStorage.setItem(WSLEUTEL + id, JSON.stringify(l)); } catch (e) { /* geen opslag */ } };
+
+// Korte naam van een deel: 'Oost 3: het Oostelijk Havengebied' wordt 'Oostelijk Havengebied'.
+function korteNaam(scene) {
+  let n = String((scene.levelData && scene.levelData.naam) || scene.levelNaam);
+  n = n.includes(':') ? n.split(':')[1] : n;
+  n = n.split(/,| en /)[0].trim().replace(/^(het|de) /, '');
+  n = n.charAt(0).toUpperCase() + n.slice(1);
+  return n.length > 22 ? `${n.slice(0, 21)}.` : n;
+}
+
+function bewaarDeel(scene, u) {
+  const w = wereldVan(scene.levelNaam); if (!w) return;
+  const lijst = scene.levelNaam === w.eerste ? [] : leesDelen(w.id).filter((d) => d.level !== scene.levelNaam);
+  lijst.push({ level: scene.levelNaam, naam: korteNaam(scene), vijanden: u.vijanden, tijd: u.tijd, bonus: u.bonus, punten: u.totaal });
+  schrijfDelen(w.id, lijst);
+}
+
+// Het rapport van de hele wereld (na de baas): alle delen, het totaal en de beste score van die wereld.
+export function wereldRapport(scene) {
+  const w = wereldVan(scene.levelNaam); if (!w) return null;
+  uitslag(scene);
+  const delen = leesDelen(w.id);
+  const som = delen.reduce((a, d) => a + d.punten, 0);
+  let oud = 0;
+  try { oud = parseInt(localStorage.getItem(`${SLEUTEL}wereld_${w.id}`), 10) || 0; } catch (e) { /* geen opslag */ }
+  if (som > oud) { try { localStorage.setItem(`${SLEUTEL}wereld_${w.id}`, String(som)); } catch (e) { /* geen opslag */ } }
+  return { kop: w.kop, delen, totaal: som, beste: Math.max(oud, som), nieuw: som > oud };
+}
+
+// Testlink ?level=...&rapport: nepcijfers voor de eerdere delen van deze wereld.
+export function proefRapport(scene, alle) {
+  const namen = Object.keys(alle);
+  const w = wereldVan(scene.levelNaam); if (!w) return;
+  const lijst = namen.filter((n) => n !== scene.levelNaam && w.delen(n)).map((n, i) => ({
+    level: n, naam: korteNaam({ levelData: alle[n], levelNaam: n }), vijanden: 8 + i * 3, tijd: `${2 + (i % 2)}:${String(10 + i * 7).padStart(2, '0')}`, bonus: 300 - i * 40, punten: 1800 + i * 450,
+  }));
+  schrijfDelen(w.id, lijst);
 }
