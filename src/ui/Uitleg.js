@@ -1,7 +1,6 @@
 // Uitleg van de besturing (Q 30-11): bij de start alleen de simpelste uitleg en alleen op de computer.
 // Op de telefoon geen uitleg bij de start. Hij verdwijnt als je een stukje gelopen hebt.
-// Met H of het vraagteken krijg je de hele lijst.
-import { HELD } from '../config.js';
+// Met H of het hulpknopje rechtsboven (?) krijg je de hele lijst.
 
 // Elke rij: [toets, wat het doet, alleen als (vaardigheid)]. 'aanval' wordt slaan of knuffelen.
 const TOETSEN = [
@@ -65,11 +64,17 @@ export class Uitleg {
       backgroundColor: 'rgba(0,0,0,0.8)', padding: { x: 8, y: 5 },
     }).setOrigin(0.5, 0).setDepth(80);
 
-    this.vraag = scene.add.text(12 + ((scene.level && scene.level.maxLevens) || HELD.LEVENS) * 9, 6, '?', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#ffffff',
-      backgroundColor: '#444444', padding: { x: 3, y: 0 },
-    }).setDepth(80).setInteractive();
-    this.vraag.on('pointerdown', () => this.wissel());
+    // Hulpknop (Q 1-12: het grijze vraagteken naast de hartjes was onduidelijk): een eigen rond knopje rechtsboven,
+    // naast munten en pauze, met op de laptop een klein H-toetsje erbij. Tikken of H = de besturing aan of uit.
+    const kx = 300, ky = 12;
+    this.knop = scene.add.container(kx, ky).setDepth(80);
+    const rond = scene.add.circle(0, 0, 7, 0x2e5a8a).setStrokeStyle(1, 0xefeae0);
+    this.vraag = scene.add.text(0, 0, '?', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5, 0.55);
+    this.toets = scene.add.text(-11, 0, 'H', {
+      fontFamily: 'monospace', fontSize: '6px', color: '#1a1423', backgroundColor: '#efeae0', padding: { x: 2, y: 0 },
+    }).setOrigin(1, 0.5);
+    this.knop.add([rond, this.vraag, this.toets]);
+    scene.add.zone(kx - 4, ky, 30, 22).setInteractive().setDepth(81).on('pointerdown', () => this.wissel());
     scene.input.keyboard.on('keydown-H', () => this.wissel());
 
     this.vulTekst();
@@ -82,6 +87,7 @@ export class Uitleg {
 
   vulTekst() {
     this.aanraak = this.knoppen.aan;
+    if (this.toets) this.toets.setVisible(!this.aanraak);   // H-toetsje alleen met toetsenbord
     const held = this.scene.level && this.scene.level.held;
     const kan = (held && held.vaardig) || {};
     const zwaard = !held || held.zwaard;

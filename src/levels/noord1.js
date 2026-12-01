@@ -73,10 +73,12 @@ export const noord1 = {
     // De pont (Q 1-12: groot, twee verdiepingen, zonder getekende mensen): vaart van de steiger achter Centraal naar de
     // pontsteiger aan de Buiksloterweg. Onderdek, trapbordessen, bovendek en de daken van de twee stuurhuizen: overal
     // kun je op staan en meevaren.
-    { naam: 'Pont', x: 50, vloer: 34, afstand: 17 },
-    { naam: 'Pontdek', x: 50, vloer: 34, dx: -149, dy: 48, b: 30 }, { naam: 'Pontdek', x: 50, vloer: 34, dx: 150, dy: 48, b: 30 },
-    { naam: 'Pontdek', x: 50, vloer: 34, dx: 0, dy: 67, b: 290 },
-    { naam: 'Pontdek', x: 50, vloer: 34, dx: -101, dy: 103, b: 76 }, { naam: 'Pontdek', x: 50, vloer: 34, dx: 109, dy: 103, b: 76 },
+    // Q (1-12): de pont lag te diep in het water (romp helemaal onder water). Nu 28 pixels hoger: je ziet de romp,
+    // en vanaf de steiger stap je met een klein sprongetje aan boord.
+    { naam: 'Pont', x: 50, vloer: 32.25, afstand: 17 },
+    { naam: 'Pontdek', x: 50, vloer: 32.25, dx: -149, dy: 48, b: 30 }, { naam: 'Pontdek', x: 50, vloer: 33.25, dx: 150, dy: 48, b: 30 },
+    { naam: 'Pontdek', x: 50, vloer: 32.25, dx: 0, dy: 67, b: 290 },
+    { naam: 'Pontdek', x: 50, vloer: 32.25, dx: -101, dy: 103, b: 76 }, { naam: 'Pontdek', x: 50, vloer: 33.25, dx: 109, dy: 103, b: 76 },
     // De glazenwassersbak aan de A'DAM Toren: gaat op en neer langs de gevel.
     { naam: 'Gondel', x: 131, vloer: 34, lift: 228 },
     // De schommel bovenop de A'DAM Toren ("over de rand"): slingert over de bouwput. Spring erop vanaf het uitkijkdek
