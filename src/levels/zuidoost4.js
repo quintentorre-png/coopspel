@@ -29,6 +29,7 @@ export const zuidoost4 = {
     { soort: 'platform', vanY: 33, totY: 39 }, { soort: 'platform', vanY: 43, totY: 49 },
   ],
   dingen: [
+    { soort: 'dakdecor', x: 13, y: 11 },
     { soort: 'zonnepaneel', x: 8, y: 11 },
     { soort: 'zonnepaneel', x: 13.5, y: 11 },
     { soort: 'zonnepaneel', x: 19, y: 11 },

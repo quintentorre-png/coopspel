@@ -405,6 +405,18 @@
    "b": 48,
    "h": 48,
    "schaal": 0.9
+  },
+  "vijand_Rendementdenker_lopen": {
+   "bestand": "vijanden/vijand_Rendementdenker_lopen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.75
+  },
+  "vijand_Rendementdenker_ko": {
+   "bestand": "vijanden/vijand_Rendementdenker_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.75
   }
  },
  "anims": {
@@ -1189,6 +1201,24 @@
     13
    ],
    "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Rendementdenker_lopen": {
+   "strook": "vijand_Rendementdenker_lopen",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Rendementdenker_ko": {
+   "strook": "vijand_Rendementdenker_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
    "herhaal": false
   }
  },

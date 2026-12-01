@@ -33,9 +33,12 @@ const STANDEN = {
   ko: { sleutel: 'baas_kop_ko', vlak: null },
   verslagen: { sleutel: 'baas_oliemonster_verslagen', vlak: null },
 };
-const WAARSCHUW = [800, 600, 400];
+const WAARSCHUW = [550, 450, 350];   // Q 1-12: sneller
+const PER_OPENING = 3;               // Q 1-12: meerdere klappen per opening, anders duurt het eindeloos
+// Hoeveel px het plaatje in de vloer zakt (Q 1-12: niet zweven, laag op het veld). Wat onder de vloer valt wordt weggeknipt.
+const ZAK = { vlek: 16, op: 8, bron: 14, geraakt: 14, woest: 16, kop: 8, spuug: 8, ko: 6, verslagen: 6 };
 const TEMPO = [1, 1.2, 1.4];
-const PER_FASE = 4;
+const PER_FASE = 6;
 const KRETEN = {
   intro: 'Groene stroom? Van de buurt zelf? Dat pompen wij wel weg!',
   fase2: 'Jullie krijgen mij nooit de grond in!',
@@ -104,6 +107,11 @@ export class OlieMonster {
     const st = STANDEN[stand];
     beeld.stand = stand;
     if (this.bestaat(st.sleutel)) beeld.setTexture(st.sleutel);
+    // In de vloer zakken: het ankerpunt hoger in het plaatje, en wat eronder valt wegknippen.
+    const h = beeld.frame.height; const w = beeld.frame.width;
+    const zak = Math.min(h * 0.4, (ZAK[stand] || 0) / SCHAAL);
+    beeld.setOrigin(0.5, (h - zak) / h);
+    beeld.setCrop(0, 0, w, h - zak);
     beeld.setFlipX(this.held.x > beeld.x);
   }
 
@@ -233,7 +241,7 @@ export class OlieMonster {
     // Als vlek glijdt hij achter de held aan (over de vloer, de panelen negeert hij).
     if (this.glijdt) {
       const doel = Phaser.Math.Clamp(held.x, this.links + 40, this.rechts - 40);
-      const v = 62 * this.k * dt;
+      const v = 150 * this.k * dt;   // Q 1-12: als vlek sneller
       this.lijf.x += Phaser.Math.Clamp(doel - this.lijf.x, -v, v);
       this.lijf.setFlipX(held.x > this.lijf.x);
       if (this.brandt && Math.random() < dt * 10) this.maakVuur(this.lijf.x + (Math.random() - 0.5) * 30);
@@ -302,7 +310,7 @@ export class OlieMonster {
 
   raakLijf() {
     if (this.lijf.onkw > 0) return;
-    this.lijf.onkw = 500;
+    this.lijf.onkw = 220;
     if (this.heet && !this.raakbaar) {
       // Fase 3: te heet, je zwaard ketst af.
       this.lijf.setTint(0xffb060);
@@ -332,10 +340,15 @@ export class OlieMonster {
       // Per keer water hooguit twee treffers: daarna schudt hij het water van zich af.
       this.waterTreffers = (this.waterTreffers || 0) + 1;
       this.praat(this.lijf, Phaser.Utils.Array.GetRandom(KRETEN.geraakt), 900);
-      if (this.waterTreffers >= 2) { this.raakbaar = false; this.token += 1; this.later(500, () => this.naWater()); }
+      if (this.waterTreffers >= PER_OPENING) { this.raakbaar = false; this.token += 1; this.later(500, () => this.naWater()); }
       return;
     }
     this.praat(this.lijf, Phaser.Utils.Array.GetRandom(KRETEN.geraakt), 1000);
+    // Q 1-12: per opening tot drie klappen; pas daarna duikt hij gekwetst weg.
+    this.openTreffers = (this.openTreffers || 0) + 1;
+    this.lijf.x += (this.held.x < this.lijf.x ? 3 : -3);
+    if (this.openTreffers < PER_OPENING) return;
+    this.openTreffers = 0;
     this.token += 1;
     this.raakbaar = false; this.gevaar = false; this.straal = null;
     this.zet(this.lijf, 'geraakt');
@@ -361,6 +374,7 @@ export class OlieMonster {
   // Onderduiken: wordt een vlek (niet te raken), en glijdt achter je aan.
   duik(daarna) {
     this.raakbaar = false; this.gevaar = false; this.straal = null; this.versuft = false;
+    this.openTreffers = 0;
     this.lijf.clearTint();
     this.zet(this.lijf, 'vlek');
     this.lijf.setScale(SCHAAL, SCHAAL * 0.3).setVisible(true);
@@ -402,18 +416,27 @@ export class OlieMonster {
     s.cameras.main.shake(140, 0.005);
     this.spetter(this.lijf.x, this.vloer - 6, 12);
     this.straal = new Rect(this.lijf.x - 22, this.vloer - 140, 44, 140);
-    this.later(420, () => {
+    this.later(260, () => {
       this.straal = null;
       if (naOp) naOp(); else this.kopStaat();
     });
   }
 
   // Na het opduiken: de kop zakt iets in en staat stil (1,5 s). Slaan!
-  kopStaat(ms = 1500) {
+  kopStaat(ms = 1500, daarna) {
     this.zet(this.lijf, this.brandt ? 'woest' : 'kop');
     if (this.brandt) this.lijf.setScale(SCHAAL * 0.7); else this.lijf.setScale(SCHAAL);
     this.raakbaar = !this.heet; this.gevaar = true;
-    this.later(ms, () => this.duik(() => this.volgende(300)));
+    this.later(ms, () => this.duik(daarna || (() => this.volgende(300))));
+  }
+
+  // Q 1-12: een paar keer snel achter elkaar opduiken, telkens onder de held. Na de laatste blijft hij langer staan: slaan!
+  reeks(n, glijMs = 450) {
+    this.opduikAanval(glijMs, () => {
+      this.straal = null;
+      if (n > 1) this.kopStaat(320, () => this.later(80, () => this.reeks(n - 1, glijMs)));
+      else this.kopStaat(1700);
+    }, true);
   }
 
   // Helemaal boven komen (bron of woest).
@@ -434,14 +457,14 @@ export class OlieMonster {
     const reeks = [
       ['glij', 'glij', 'spuug'],
       ['splits', 'spuugkoppen', 'regen'],
-      ['brand', 'dubbel', 'brand', 'water'],
+      ['brand', 'water', 'dubbel', 'water'],   // Q 1-12: vaker water, minder lang wachten
     ][this.fase];
     const aanval = reeks[this.stap % reeks.length];
     this.stap += 1;
     this[aanval]();
   }
 
-  glij() { this.opduikAanval(2000 / this.k); }
+  glij() { this.reeks(3); }
 
   spuug() {
     const x = Phaser.Math.Clamp(this.held.x < this.midden ? this.rechts - 70 : this.links + 70, this.links + 60, this.rechts - 60);
@@ -620,7 +643,7 @@ export class OlieMonster {
     this.vuur.push({ x, beeld, t: 3000 });
   }
 
-  brand() { this.opduikAanval(2200 / this.k); }
+  brand() { this.reeks(3, 380); }
 
   dubbel() {
     // Twee keer snel na elkaar: de tweede keer precies onder de held (ook als hij op een zonnepaneel staat).
