@@ -30,6 +30,9 @@ const KORT = [
   ['shift', 'dash'],
 ];
 
+// Alleen in het eerste deel van elke wereld komt de uitleg vanzelf in beeld (Q 1-12). Elders alleen met H of '?'.
+const EERSTE_DELEN = ['nieuwwest', 'oost1', 'zuidoost1', 'noord1', 'centraal1'];
+
 const AANRAAK = [
   ['< >', 'lopen'],
   ['A', 'springen (langer = hoger)'],
@@ -66,6 +69,8 @@ export class Uitleg {
 
     this.vulTekst();
     if (this.aanraak) this.verberg();   // telefoon: geen uitleg bij de start
+    const naam = scene.level && scene.level.levelNaam;
+    if (naam && !EERSTE_DELEN.includes(naam)) this.verberg();
   }
 
   verberg() { this.zelfDicht = true; this.kort = false; this.tekst.setVisible(false); }
