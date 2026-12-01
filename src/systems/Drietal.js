@@ -4,7 +4,7 @@
 // Jullie houden ze omhoog, een high five ("SAMEN!"), en de twee anderen blijven staan als maatjes (Maatjes.js).
 // Gebruik: in een level systemen: [maakDrietal] en drietal: { kamer: 'buurtkamer' }. LevelScene.krijgZwaard roept
 // scene.drietal.geefSpullen() en scene.drietal.samen() aan.
-import { VOLGORDE, FIGUREN, VUIST, kiesAnim, huidigeFiguur } from './Figuren.js';
+import { VOLGORDE, FIGUREN, VUIST, kiesAnim, huidigeFiguur, maakItem } from './Figuren.js';
 import { geluid } from '../geluid/Geluid.js';
 
 const LOOP = 95;          // looptempo van de twee anderen (pixels per seconde)
@@ -83,7 +83,7 @@ class Drietal {
         geluid.effect('springen', { toon: 0.8, volume: 0.3 });
         s.tweens.add({ targets: a, alpha: 1, duration: 220 });
         a.binnenGekomen = true;
-        this.zegHoi(a, i === 0 ? `${FIGUREN[id].roep}: Wacht op ons!` : `${FIGUREN[id].roep}: Wij doen ook mee!`);
+        this.zegHoi(a, i === 0 ? 'Wacht op ons!' : 'Wij doen ook mee!');
       });
     });
   }
@@ -113,11 +113,10 @@ class Drietal {
       } else { a.setFlipX(false); this.speel(a, 'stil'); }
     });
     this.anderen.forEach((a) => {
-      const item = FIGUREN[a.fig].id === 'sterk' ? 'zwaard' : `item_${a.fig}`;
       const v = VUIST[a.fig];
       const i = this.anderen.indexOf(a);
       const doelX = links - AFSTAND[i] - (gastvrouw <= s.held.x ? 6 : 0) + (v.x - 29.5) * 0.9; const doelY = a.y - (64 - v.y) * 0.9;
-      const ding = s.add.image(doelX, s.cameras.main.worldView.top - 20, s.textures.exists(item) ? item : 'munt').setDepth(30);
+      const ding = maakItem(s, a.fig, doelX, s.cameras.main.worldView.top - 20).setDepth(30);   // De Verre: twee schijven
       s.tweens.add({ targets: ding, angle: 720, duration: 1400, ease: 'Cubic.easeOut' });
       s.tweens.add({
         targets: ding, y: doelY, duration: 1400, ease: 'Cubic.easeOut',

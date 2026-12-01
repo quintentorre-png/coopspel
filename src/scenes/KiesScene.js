@@ -8,7 +8,7 @@ import { voeten } from '../systems/Drietal.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { geluid } from '../geluid/Geluid.js';
 
-const VAK = { b: 124, top: 26, onder: HOOGTE - 16 };
+const VAK = { b: 124, top: 30, onder: 196 };
 const BALKEN = [['schade', 'Schade', 0xe8574a], ['levens', 'Levens', 0xff6f9c], ['beweging', 'Beweging', 0x6fd3ff]];
 
 export class KiesScene extends Phaser.Scene {
@@ -25,12 +25,6 @@ export class KiesScene extends Phaser.Scene {
     this.add.text(BREEDTE / 2, 4, 'KIES JE FIGUUR', {
       fontFamily: 'monospace', fontSize: '12px', color: '#ffe14a', stroke: '#1a1423', strokeThickness: 3,
     }).setOrigin(0.5, 0);
-    const opTelefoon = this.sys.game.device.input.touch;
-    this.add.text(BREEDTE / 2, HOOGTE - 3, opTelefoon ? 'tik = kiezen, nog een keer = deze  ·  de andere twee gaan mee'
-      : '< >  kiezen  ·  SPATIE = deze  ·  de andere twee gaan mee', {
-      fontFamily: 'monospace', fontSize: '6px', color: '#b9b0c8',
-    }).setOrigin(0.5, 1);
-
     this.keuze = VOLGORDE.indexOf(huidigeFiguur(this));
     if (this.keuze < 0) this.keuze = 0;
     this.vakken = VOLGORDE.map((id, i) => this.maakVak(id, i));
@@ -53,19 +47,21 @@ export class KiesScene extends Phaser.Scene {
     // De figuur met wapen, iets groter dan in het spel.
     const sp = this.add.sprite(x, VAK.top + 70, kiesAnim(this, id, 'stil', true) || 'held').setScale(1.15);
     voeten(sp);
-    const naam = this.add.text(x, VAK.top + 74, f.roep, { fontFamily: 'monospace', fontSize: '9px', color: f.kleur }).setOrigin(0.5, 0);
-    const wapen = this.add.text(x, VAK.top + 88, `${f.naam} · ${f.kort || f.wapen}`, { fontFamily: 'monospace', fontSize: '6px', color: '#efeae0' }).setOrigin(0.5, 0);
+    // Alleen een beschrijvende naam in de eigen kleur (Q 1-12: geen eigennamen, weinig tekst).
+    const naam = this.add.text(x, VAK.top + 78, f.naam.toUpperCase(), {
+      fontFamily: 'monospace', fontSize: '11px', fontStyle: 'bold', color: f.kleur, stroke: '#1a1423', strokeThickness: 3,
+    }).setOrigin(0.5, 0);
     // Balkjes: 5 blokjes per eigenschap.
     const g = this.add.graphics();
     BALKEN.forEach(([sleutel, label, kleur], r) => {
-      const y = VAK.top + 104 + r * 11;
+      const y = VAK.top + 98 + r * 11;
       this.add.text(links + 6, y - 1, label, { fontFamily: 'monospace', fontSize: '5px', color: '#b9b0c8' }).setOrigin(0, 0);
       for (let b = 0; b < 5; b++) {
         g.fillStyle(b < f.balk[sleutel] ? kleur : 0x3e3350, 1).fillRect(links + 50 + b * 13, y + 1, 11, 6);
       }
     });
     // Moeilijkheid: drie sterretjes.
-    const ym = VAK.top + 104 + 3 * 11;
+    const ym = VAK.top + 98 + 3 * 11;
     this.add.text(links + 6, ym - 1, 'Moeilijk', { fontFamily: 'monospace', fontSize: '5px', color: '#b9b0c8' }).setOrigin(0, 0);
     const woord = ['', 'makkelijk', 'gemiddeld', 'pittig'][f.moeilijk];
     for (let b = 0; b < 3; b++) ster(g, links + 50 + b * 11, ym + 4, b < f.moeilijk ? 0xffe14a : 0x3e3350);
@@ -73,12 +69,9 @@ export class KiesScene extends Phaser.Scene {
     // Hartjes in het echt.
     const yh = ym + 13;
     for (let b = 0; b < f.levens; b++) this.add.image(links + 6 + b * 9, yh, 'hart').setOrigin(0);
-    const uitleg = this.add.text(x, yh + 11, f.uitleg, {
-      fontFamily: 'monospace', fontSize: '5px', color: '#efeae0', align: 'center', wordWrap: { width: VAK.b - 8 }, lineSpacing: -3,
-    }).setOrigin(0.5, 0);
     // Tikken: eerst kiezen, nog een keer = deze.
     rand.setInteractive().on('pointerdown', () => { if (this.keuze === i) this.kies(); else { this.keuze = i; this.toon(); } });
-    return { id, rand, sp, naam, wapen, uitleg };
+    return { id, rand, sp, naam };
   }
 
   ga(stap) {

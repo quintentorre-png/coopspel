@@ -1,5 +1,5 @@
 // Drie speelbare figuren (Q 1-12): De Sterke (de held met het zwaard), De Snelle (kickbokser met
-// regenboog-bokshandschoenen) en De Verre (energie-installateur met twee zonneschijf-boemerangs).
+// gouden bokshandschoenen (Q 1-12)) en De Verre (energie-installateur met twee zonneschijf-boemerangs).
 // Alle drie krijgen hun spullen in Ru Paré. Daarna wachten de twee anderen aan het begin van elk deel (Maatjes.js):
 // loop naar ze toe en druk omhoog om in te tikken (Q 1-12, keuze A: drie buren, samen op pad).
 //
@@ -12,28 +12,27 @@ import DATA from './figurenData.js';
 
 export const FIGUREN = {
   sterk: {
-    id: 'sterk', roep: 'Bram', naam: 'De Sterke', wapen: 'coöperatiezwaard', levens: 6, loop: 0.94, schade: 1, bereik: 1,
+    id: 'sterk', naam: 'De Sterke', wapen: 'coöperatiezwaard', levens: 6, loop: 0.94, schade: 1, bereik: 1,
     luchtDash: 1, schildWacht: 1, moeilijk: 1, kleur: '#f2b33d',
     balk: { schade: 3, levens: 5, beweging: 2 },
-    // Wie is het? (Q kan dit vrij aanpassen.)
-    uitleg: 'Bram, klusser. Groot zwaard, veel hartjes.', kort: 'zwaard',
+    uitleg: 'Groot zwaard en veel hartjes.',
     zinnen: ['Kom op, laat mij meedoen!', 'Hé! Mag ik er ook in?', 'Tik me in, ik draag de zware dingen!'],
     bliksem: { laad: 1, bereik: 1, kracht: 1, door: 3, schade: 1 },
   },
   snel: {
-    id: 'snel', roep: 'Yasmina', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.5, combo: 4, opstoot: 230,
+    id: 'snel', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.5, combo: 4, opstoot: 230,
     luchtDash: 2, schildWacht: 0.67, moeilijk: 3, kleur: '#c77dff',
     balk: { schade: 5, levens: 2, beweging: 5 },
-    uitleg: 'Yasmina, kickbokser. Snel, hard, kort bereik.', kort: 'handschoenen',
+    uitleg: 'Supersnel en slaat hard, maar kort bereik.',
     zinnen: ['Kom op, laat mij meedoen!', 'Tik me in, ik ben er klaar voor!', 'Mijn handschoenen jeuken!'],
     // Bliksemvuist: twee keer zo snel opgeladen, kort maar heel hard.
     bliksem: { laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
   },
   ver: {
-    id: 'ver', roep: 'Jay', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 5, loop: 1, schade: 0.75, bereik: 1,
+    id: 'ver', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 5, loop: 1, schade: 0.75, bereik: 1,
     luchtDash: 1, schildWacht: 1, moeilijk: 2, kleur: '#7ed957', werpt: true,
     balk: { schade: 2, levens: 4, beweging: 3 },
-    uitleg: 'Jay (hen), zonnepanelen. Schijven komen terug.', kort: 'zonneschijven',
+    uitleg: 'Gooit schijven die terugkomen.',
     zinnen: ['Kom op, laat mij meedoen!', 'Hé! Ik wil ook!', 'Zon erop, schijven klaar!'],
     // Bliksempijl: twee keer zo ver, harder, en door alle vijanden heen.
     bliksem: { laad: 1, bereik: 2, kracht: 1.5, door: 99, pijl: true, schade: 1.5 },
@@ -141,3 +140,14 @@ export function kiesAnim(scene, id, staat, metWapen = false) {
 
 // Waar de opgestoken hand zit in het laatste beeld van heldz_omhoog (96x64), per figuur.
 export const VUIST = { sterk: { x: 56, y: 9 }, snel: { x: 61, y: 4 }, ver: { x: 73, y: 6 } };
+
+// Wat er uit de lucht daalt als je je spullen krijgt: het zwaard, de handschoenen, of (De Verre) TWEE schijven.
+export function maakItem(scene, id, x, y) {
+  const sleutel = id === 'sterk' ? 'zwaard' : `item_${id}`;
+  const tex = scene.textures.exists(sleutel) ? sleutel : 'zwaard';
+  if (id !== 'ver') return scene.add.image(x, y, tex);
+  const c = scene.add.container(x, y, [scene.add.image(-5, -3, tex), scene.add.image(5, 3, tex)]);
+  c.setSize(24, 16);
+  c.setFlipX = () => c;   // zodat het net als een plaatje gebruikt kan worden
+  return c;
+}

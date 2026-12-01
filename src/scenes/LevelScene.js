@@ -24,7 +24,7 @@ import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
 import { maakBoemerang, werkBoemerangBij } from '../systems/Boemerang.js';
 import { maakMaatjes } from '../systems/Maatjes.js';
-import { FIGUREN, VUIST, huidigeFiguur } from '../systems/Figuren.js';
+import { FIGUREN, VUIST, huidigeFiguur, maakItem } from '../systems/Figuren.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, KO_TEST, startKnockout, naKnockout } from '../systems/Knockout.js';
@@ -517,13 +517,12 @@ export class LevelScene extends Phaser.Scene {
       const f = (held.flipX ? -1 : 1);
       return { x: held.x + (v.x - 96 * held.originX) * held.scaleX * f, y: held.y + (v.y - 64 * held.originY) * held.scaleY };
     };
-    const ding = fig.id === 'sterk' ? 'zwaard' : `item_${fig.id}`;
     // De twee anderen krijgen tegelijk hun spullen (systems/Drietal.js).
     if (this.drietal) this.drietal.geefSpullen();
     // Het zwaard daalt precies naar de plek waar je vuist het zo pakt.
     const doelX = vuist().x + (held.flipX ? -2 : 2);
     const doelY = vuist().y - 12;
-    const zwaard = this.add.image(doelX, this.cameras.main.worldView.top - 20, this.textures.exists(ding) ? ding : 'zwaard').setDepth(30).setAngle(0);
+    const zwaard = maakItem(this, fig.id, doelX, this.cameras.main.worldView.top - 20).setDepth(30).setAngle(0);   // De Verre: twee schijven
     const glans = this.add.circle(doelX, doelY, 5, 0xfff4b0, 0.8).setDepth(29).setAlpha(0);
     geluid.effect('munt');
     // Een spoor van glinsters achter het dalende zwaard.
