@@ -1,13 +1,15 @@
 // Wisselknopje linksboven (Q 1-12): het hoofd van de volgende figuur. Tik erop (laptop: C) en je wisselt:
 // De Sterke -> De Snelle -> De Verre -> De Sterke. Even een high five ("SAMEN!") met wie er uit gaat.
 // Je hartjes gaan naar verhouding mee (de helft vol blijft de helft vol). Daarna 3 seconden wachten.
-// Pas zichtbaar als je je spullen hebt (in Nieuw-West na Ru Paré).
+// Pas zichtbaar als je je spullen hebt (in Nieuw-West na Ru Paré), en alleen aan het begin van een deel (zie zichtbaar).
 import { FIGUREN, volgendeFiguur, bewaarFiguur, kiesAnim } from '../systems/Figuren.js';
 import { haalSchijvenTerug } from '../systems/Boemerang.js';
 import { voeten } from '../systems/Drietal.js';
 import { geluid } from '../geluid/Geluid.js';
 
 export const WISSEL_MS = 3000;
+const BEGIN_TEGELS = 8;        // zo ver van de start staat het knopje er nog
+const BIJ_CHECKPOINT = false;  // ook naast elke checkpointpaal wisselen?
 export const KNOP = { x: 12, y: 12, maat: 22 };
 
 export class Wisselknop {
@@ -32,9 +34,19 @@ export class Wisselknop {
     this.werkBij(0);
   }
 
+  // Waar mag je wisselen? (Q 1-12: midden in een level voelt niet logisch.) Alleen aan het begin van elk deel,
+  // in de testspeeltuin overal, en in een level dat een eigen wisselzone heeft (Nieuw-West: Ru Paré en het
+  // oefenveldje erachter, waar je je spullen net hebt). Zet BIJ_CHECKPOINT aan om het ook bij elke paal te mogen.
   get zichtbaar() {
-    const held = this.level.held;
-    return !!(held && held.zwaard && !this.level.lvl.geenWissel);
+    const lv = this.level; const held = lv.held;
+    if (!held || !held.zwaard || lv.lvl.geenWissel) return false;
+    if (lv.levelNaam === 'speeltuin' || lv.levelData.wisselOveral) return true;
+    const x = held.x; const T = 16;
+    if (Math.abs(x - lv.lvl.start.x) < BEGIN_TEGELS * T) return true;
+    const zone = lv.levelData.wisselZone;
+    if (zone && x >= zone.vanX * T && x <= (zone.totX + 1) * T) return true;
+    if (BIJ_CHECKPOINT && lv.lvl.checkpoints.some((c) => Math.abs(x - c.x) < 3 * T)) return true;
+    return false;
   }
 
   werkBij(dt) {

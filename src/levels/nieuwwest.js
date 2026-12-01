@@ -30,6 +30,7 @@ export const nieuwwest = {
   // hun spullen. Daarna kun je wisselen met het knopje linksboven (systems/Drietal.js, systems/Figuren.js).
   systemen: [maakDrietal],
   drietal: { kamer: 'buurtkamer' },
+  wisselZone: { vanX: 251, totX: 325 },   // hier mag je wisselen (Wisselknop.js)
   // Naast de coöperatieman (M) staat de Ru Paré-vrouw; zij praat mee (zelfde gesprek). dx in tegels.
   missieNaast: { figuur: 'ruparevrouw', dx: -2.5 },
   // Na de eerste zakenman die je met het zwaard neerhaalt (Q 1-12).

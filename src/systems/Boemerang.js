@@ -26,7 +26,7 @@ function gooi(scene, held) {
   const beeld = scene.add.image(x, y, scene.textures.exists('item_ver') ? 'item_ver' : 'munt').setDepth(14);
   const s = {
     beeld, x, y, rx: omhoog ? 0 : kant, ry: omhoog ? -1 : 0, weg: 0, max: omhoog ? HEEN.OMHOOG : HEEN.AFSTAND,
-    terug: false, tijd: 0, vlak: new Phaser.Geom.Rectangle(0, 0, 18, 12), kracht: held.fig ? held.fig.kracht : 1,
+    terug: false, tijd: 0, vlak: new Phaser.Geom.Rectangle(0, 0, 18, 12), kracht: 1,
   };
   scene.schijven.push(s);
   geluid.effect('dash', { toon: 1.6, volume: 0.5 });
