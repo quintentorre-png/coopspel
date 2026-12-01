@@ -1200,17 +1200,31 @@
   },
   {
    "bestand": "achtergrond/laag_1.png",
+   "factor": 0.08,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 280
+  },
+  {
+   "bestand": "achtergrond/laag_2.png",
    "factor": 0.2,
    "factorY": 1,
    "herhaal": false,
-   "y": 346
+   "y": 314
+  },
+  {
+   "bestand": "achtergrond/laag_3.png",
+   "factor": 0.45,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 322
   }
  ],
  "decor": [],
  "onzichtbaar": [],
  "raakvlakken": {
   "vijand_Olievreter": {
-   "onder": 6
+   "onder": 1
   },
   "vijand_Lobby": {
    "onder": 10

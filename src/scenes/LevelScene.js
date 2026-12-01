@@ -19,7 +19,7 @@ import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js'
 import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
 import { bouwDingen } from '../systems/Dingen.js';
-import { markeerGehaald, gehaald, plekVanLevel, extraHarten } from '../kaart/plekken.js';
+import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, startKnockout, naKnockout } from '../systems/Knockout.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken } from '../systems/Verdrinken.js';
 
@@ -74,7 +74,7 @@ export class LevelScene extends Phaser.Scene {
     this.werkAchtergrondBij = plaatsAchtergrond(this, grondY);
 
     // Hoeveel harten: het gewone aantal, plus één per wereld die je al gehaald hebt (alleen in het hele spel, via de kaart).
-    this.maxLevens = HELD.LEVENS + (this.vanKaart ? extraHarten() : 0);
+    this.maxLevens = HELD.LEVENS + (this.vanKaart ? extraHarten(this.vanKaart) : 0);
     this.held = new Held(this, this.lvl.start.x, this.lvl.start.y);
     this.held.levens = this.maxLevens;
 
@@ -593,7 +593,8 @@ export class LevelScene extends Phaser.Scene {
   herstart() {
     this.scene.stop('hud');
     if (this.klaar && this.vanKaart) {
-      const nieuw = !gehaald().includes(this.vanKaart) && !!plekVanLevel(this.vanKaart);
+      const plek = plekVanLevel(this.vanKaart);
+      const nieuw = !gehaald().includes(this.vanKaart) && !!plek && geeftHart(plek);
       markeerGehaald(this.vanKaart);
       markeerGehaald(this.levelNaam);
       this.scene.start('kaart', { vorige: this.vanKaart, nieuwHart: nieuw });
@@ -604,6 +605,9 @@ export class LevelScene extends Phaser.Scene {
 
   // Balkonhekjes (Q): een hekje komt alleen vóór wie op dát balkon staat (held of vijand).
   // Wie eronder of ervoor langs loopt (bijv. een makelaar op de stoep) komt er juist vóór, nooit erachter.
+  // Meerdere balkons boven elkaar (Q 1-12): elk hekje dat vóór komt krijgt een eigen diepte (lager balkon = verder
+  // naar voren). Wie op een balkon staat komt net achter dát hekje; wie langs andere hekjes zweeft of loopt komt
+  // ervoor. Vliegende vijanden (energieprijzen, kraaien) staan nooit "op" een balkon, dus die komen altijd vóór.
   zetHekjes(held) {
     const hekjes = this.hekjes || [];
     if (!hekjes.length) return;
@@ -611,18 +615,32 @@ export class LevelScene extends Phaser.Scene {
     const overlapt = (a, k) => a.body.right > k.links && a.body.left < k.rechts && a.body.bottom > k.boven - 2 && a.body.top < k.onder;
     // Alleen wie echt óp dit balkon staat of erop landt (voeten op de vloer van het balkon, niet omhoog springend):
     // wie er van onderaf langs springt, of hoger op een ander balkon staat, blijft vóór dit hekje (Q 1-12).
-    const erop = (a, k) => a.body.bottom <= k.vloerY + 2 && a.body.bottom >= k.vloerY - 8 && a.body.velocity.y >= 0;
-    const omhoog = new Set();
+    // Vijanden tellen alleen als ze er echt op staan (dus vliegers nooit).
+    const erop = (a, k) => {
+      const opVloer = a.body.bottom <= k.vloerY + 2 && a.body.bottom >= k.vloerY - 8;
+      if (a === held) return opVloer && a.body.velocity.y >= 0;
+      return opVloer && (a.body.blocked.down || a.body.touching.down);
+    };
+    const per = new Map();
     hekjes.forEach((k) => {
       const hier = figuren.filter((a) => overlapt(a, k));
-      const voor = hier.some((a) => erop(a, k));
-      k.beeld.setDepth(voor ? 26 : -1.5);
-      // Iemand die niet op dit balkon staat maar er wel achter zou vallen: die tekenen we boven het hekje.
-      if (voor) hier.filter((a) => !erop(a, k)).forEach((a) => omhoog.add(a));
+      const op = hier.filter((a) => erop(a, k));
+      const voor = op.length > 0;
+      k.voor = voor;
+      k.beeld.setDepth(voor ? 26 + k.vloerY / 100000 : -1.5);
+      if (!voor) return;
+      hier.forEach((a) => {
+        if (!per.has(a)) per.set(a, { eigen: [], anders: [] });
+        per.get(a)[op.includes(a) ? 'eigen' : 'anders'].push(k);
+      });
     });
     figuren.forEach((a) => {
-      if (omhoog.has(a)) { if (a.hekDiepte == null) { a.hekDiepte = a.depth; a.setDepth(27); } }
-      else if (a.hekDiepte != null) { a.setDepth(a.hekDiepte); a.hekDiepte = null; }
+      const p = per.get(a);
+      if (p) {
+        if (a.hekDiepte == null) a.hekDiepte = a.depth;
+        if (p.eigen.length) a.setDepth(Math.min(...p.eigen.map((k) => k.beeld.depth)) - 0.00001);
+        else a.setDepth(Math.max(...p.anders.map((k) => k.beeld.depth)) + 0.00001);
+      } else if (a.hekDiepte != null) { a.setDepth(a.hekDiepte); a.hekDiepte = null; }
     });
   }
 }

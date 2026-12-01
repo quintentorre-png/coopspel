@@ -1,7 +1,8 @@
-// Mister Money (Q 1-12): het eind van Zuidoost deel 1, voor de Johan Cruijff ArenA.
+// Mister Money (Q 1-12): het eind van Zuidoost deel 1, op het Anton de Komplein in de Amsterdamse Poort.
 // Eerst een filmpje: Mister Money verkoopt twee datacentrales aan twee rendementdenkers ("midden in Zuidoost!").
-// Dan ziet hij jou, er komen hekken links en rechts, en vecht je tegen hem, de twee datacentrales en
-// de twee denkers. Pas als Mister Money knock-out is gaan de hekken open en kun je verder.
+// Dan ziet hij jou, er komen hoge bouwhekken links en rechts (de camera zit ertussen vast), en vecht je tegen hem,
+// de twee datacentrales en de twee denkers. De mensen op het plein rennen weg en kijken achter de hekken toe.
+// Pas als Mister Money knock-out is gaan de hekken open en kun je verder.
 //
 // In een level:
 //   import { misterMoney } from '../systems/MisterMoney.js';
@@ -61,14 +62,73 @@ class MisterMoneyGevecht {
     if (this.fase === 'gevecht' && this.money && (this.money.ko || !this.money.active)) this.gewonnen();
   }
 
+  // Het plein wordt leeg (Q 1-12): niemand flitst weg. Wie op het plein staat rent naar het dichtstbijzijnde hek
+  // en kijkt daarachter toe (een los plaatje dat juicht). Voetballen stuiteren weg, scooters rijden weg.
   straatLeeg() {
     const s = this.scene;
     s.geenStroom = true;
-    // Supporters, voetballen en scooters die nog in de arena zijn: weg.
+    this.toeschouwers = this.toeschouwers || [];
+    const midden = (this.links + this.rechts) / 2;
     s.vijanden.lijst.forEach((v) => {
-      if (!v.active || v.ko || !['Supporter', 'Voetbal', 'Scooter'].includes(v.naam)) return;
-      if (v.x > this.links - 60 && v.x < this.rechts + 60) { if (v.zegt) v.zegt.destroy(); v.inBeeld = false; v.body.enable = false; v.setVisible(false); v.wacht = 1500; }
+      if (!v.active || v.ko || !v.visible || !['Supporter', 'Voetbal', 'Scooter', 'Poortganger'].includes(v.naam)) return;
+      if (v.x < this.links - 4 || v.x > this.rechts + 4) return;
+      const kant = v.x < midden ? -1 : 1;
+      const doel = kant < 0 ? this.links - 14 - Math.random() * 70 : this.rechts + 14 + Math.random() * 70;
+      const kloon = s.add.sprite(v.x, v.y, v.texture.key, v.frame.name)
+        .setOrigin(v.originX, v.originY).setScale(v.scaleX, v.scaleY).setDepth(v.naam === 'Scooter' ? 4 : 4 + Math.random())
+        .setFlipX(kant < 0);
+      const anim = v.anims && v.anims.currentAnim;
+      if (anim) kloon.play({ key: anim.key, timeScale: 1.8 });
+      if (v.zegt) v.zegt.destroy();
+      v.body.enable = false; v.setVisible(false); v.inBeeld = false; v.wacht = 1500; v.weggerend = kloon;
+      if (v.schaduw) v.schaduw.setVisible(false);
+      const duur = Math.abs(doel - v.x) / (v.naam === 'Scooter' ? 260 : 150) * 1000;
+      if (v.naam === 'Voetbal') {
+        // Een bal stuitert met een boog het plein af.
+        s.tweens.add({ targets: kloon, x: doel + kant * 200, duration: 900, ease: 'Linear', onComplete: () => kloon.destroy() });
+        s.tweens.add({ targets: kloon, y: kloon.y - 70, duration: 300, yoyo: true, repeat: 1, ease: 'Quad.out' });
+        return;
+      }
+      if (v.naam !== 'Scooter' && Math.random() < 0.5) s.time.delayedCall(Math.random() * 400, () => kloon.active && this.roep(kloon, ['Help!', 'Wegwezen!', 'Pas op!', 'Rennen!'][Math.floor(Math.random() * 4)]));
+      s.tweens.add({
+        targets: kloon, x: doel, duration: duur, ease: 'Sine.out',
+        onComplete: () => {
+          if (v.naam === 'Scooter') { kloon.destroy(); return; }
+          // Achter het hek: omdraaien, stilstaan en meekijken; af en toe een sprongetje.
+          kloon.setFlipX(kant > 0);
+          if (kloon.anims) kloon.anims.stop();
+          kloon.setFrame(0);
+          s.tweens.add({ targets: kloon, y: kloon.y - 3, duration: 160, yoyo: true, repeat: -1, repeatDelay: 600 + Math.random() * 1600, delay: Math.random() * 800 });
+        },
+      });
+      this.toeschouwers.push({ v, kloon });
     });
+  }
+
+  // Een kort kreetje boven iemand (zoals zegIets, maar voor een los plaatje).
+  roep(wie, tekst) {
+    const t = this.scene.add.text(wie.x, wie.y - 44, tekst, {
+      fontFamily: 'monospace', fontSize: '7px', color: '#1a1a1e', backgroundColor: '#ffffff', padding: { x: 2, y: 1 },
+    }).setOrigin(0.5, 1).setDepth(30);
+    this.scene.tweens.add({ targets: t, y: t.y - 8, alpha: 0, delay: 700, duration: 500, onComplete: () => t.destroy() });
+  }
+
+  // Na het gevecht: de toeschouwers juichen en lopen weer verder (de echte mensen komen terug).
+  pleinWeerVol(juich) {
+    const s = this.scene;
+    (this.toeschouwers || []).forEach(({ v, kloon }, i) => {
+      s.time.delayedCall(juich ? 200 + i * 40 : 0, () => {
+        if (juich && kloon.active) this.roep(kloon, ['Yes!', 'Held!', 'Wat goed!', 'Joepie!'][i % 4]);
+        s.time.delayedCall(juich ? 900 : 0, () => {
+          if (v.active && v.naam === 'Poortganger') {
+            v.setPosition(kloon.x, v.y); v.body.reset(kloon.x, v.y); v.body.enable = true; v.setVisible(true);
+          }
+          v.weggerend = null;
+          s.tweens.killTweensOf(kloon); kloon.destroy();
+        });
+      });
+    });
+    this.toeschouwers = [];
   }
 
   filmpje() {
@@ -115,23 +175,42 @@ class MisterMoneyGevecht {
     });
   }
 
+  // Hoge bouwhekken van Fossiel & Co (Q 1-12: geen onzichtbare muur). Ze schuiven uit de grond omhoog,
+  // en de camera blijft tussen de hekken.
   zetHekken() {
     const s = this.scene;
     if (this.hekken.length) return;
-    [this.links, this.rechts].forEach((x) => {
-      const z = s.add.zone(x, this.vloer - 120, 10, 240);
+    const HOOG = 256;
+    [this.links, this.rechts].forEach((x, i) => {
+      const z = s.add.zone(x, this.vloer - HOOG / 2, 14, HOOG);
       s.physics.add.existing(z, true);
       const botsing = s.physics.add.collider(s.held, z);
-      // Een dranghek van Fossiel & Co (zwart-oranje), schuift omhoog uit de grond.
-      const g = s.add.graphics().setDepth(6);
-      g.fillStyle(0x1a1a1e, 1).fillRect(-5, -72, 10, 72);
-      for (let y = -72; y < 0; y += 8) g.fillStyle(0xe07a2a, 1).fillRect(-5, y, 10, 4);
-      g.fillStyle(0x1a1a1e, 1).fillRect(-8, -2, 16, 2);
-      g.setPosition(x, this.vloer + 72);
-      s.tweens.add({ targets: g, y: this.vloer, duration: 300, ease: 'Back.out' });
-      this.hekken.push({ z, g, botsing });
+      const g = s.add.graphics().setDepth(27);
+      // Palen, gaas in vakken van 64 hoog, betonblokken onderaan, een oranje-zwart spandoek.
+      for (let y = -HOOG; y < 0; y += 64) {
+        g.fillStyle(0x9aa3ad, 0.35).fillRect(-6, y, 12, 64);
+        g.lineStyle(1, 0xc7ced6, 0.9);
+        for (let k = 4; k < 64; k += 6) g.lineBetween(-6, y + k, 6, y + k);
+        for (let k = -6; k <= 6; k += 4) g.lineBetween(k, y, k, y + 64);
+        g.fillStyle(0x5b636d, 1).fillRect(-7, y, 2, 64).fillRect(5, y, 2, 64).fillRect(-7, y, 14, 2);
+      }
+      g.fillStyle(0x6e6a64, 1).fillRect(-10, -6, 20, 6);
+      g.fillStyle(0x1a1a1e, 1).fillRect(-7, -60, 14, 34);
+      for (let y = -60; y < -26; y += 8) g.fillStyle(0xe07a2a, 1).fillRect(-7, y, 14, 4);
+      // knipperlicht bovenop
+      const licht = s.add.circle(x, this.vloer - HOOG - 3, 3, 0xff5a1f).setDepth(27);
+      s.tweens.add({ targets: licht, alpha: 0.2, duration: 300, yoyo: true, repeat: -1 });
+      g.setPosition(x, this.vloer + HOOG);
+      licht.y += HOOG;
+      s.tweens.add({ targets: [g, licht], y: `+=${-HOOG}`, duration: 450, delay: i * 120, ease: 'Back.out' });
+      this.hekken.push({ z, g, botsing, licht });
     });
     s.cameras.main.shake(100, 0.004);
+    geluid.effect('klonk');
+    // De camera zit vast tussen de hekken.
+    const cam = s.cameras.main;
+    const b = cam.getBounds();
+    cam.setBounds(this.links - 32, b.y, this.rechts - this.links + 64, b.height);
   }
 
   gevecht() {
@@ -158,15 +237,18 @@ class MisterMoneyGevecht {
     // Het geld vliegt in het rond (munten voor jou).
     if (s.strooiMunt) for (let i = 0; i < 6; i++) s.time.delayedCall(i * 90, () => s.strooiMunt(this.money.x, this.vloer - 30));
     s.time.delayedCall(900, () => this.hekkenWeg());
-    s.time.delayedCall(1200, () => { s.geenStroom = false; });
+    s.time.delayedCall(1100, () => this.pleinWeerVol(true));
+    s.time.delayedCall(2600, () => { s.geenStroom = false; });
   }
 
   hekkenWeg() {
     const s = this.scene;
-    this.hekken.forEach(({ z, g, botsing }) => {
+    this.hekken.forEach(({ z, g, botsing, licht }) => {
       botsing.destroy(); z.destroy();
-      s.tweens.add({ targets: g, y: this.vloer + 76, duration: 350, ease: 'Quad.in', onComplete: () => g.destroy() });
+      s.tweens.killTweensOf(licht);
+      s.tweens.add({ targets: [g, licht], y: '+=260', duration: 400, ease: 'Quad.in', onComplete: () => { g.destroy(); licht.destroy(); } });
     });
+    if (this.hekken.length) s.zetKamer(s.held.x);
     this.hekken = [];
   }
 
@@ -178,6 +260,7 @@ class MisterMoneyGevecht {
     this.helpers = [];
     this.money = null;
     this.hekkenWeg();
+    this.pleinWeerVol(false);
     s.geenStroom = false;
     this.fase = 'opnieuw';
   }

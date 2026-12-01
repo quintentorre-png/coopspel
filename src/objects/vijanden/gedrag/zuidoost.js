@@ -87,54 +87,64 @@ export const supporterStroom = ({ snelheid = 58, gebied = 520, wachtMin = 100, w
   bijAanraking() { return true; }, // geen duw, geen schade: je loopt er gewoon tussendoor
 });
 
-// Voetbal (Q 30-11, ronde 2): stuitert OP JE AF. Komt van rechts het beeld in, en bij elke stuit kiest hij
-// opnieuw jouw kant. Hoge en lage stuiters door elkaar: spring erover, ga eronderdoor, of schiet hem weg.
+// Voetbal (Q 1-12, ronde 3): valt VAN BOVEN het beeld in en stuitert dan hard op en neer, steeds even hoog,
+// terwijl hij langzaam naar links schuift. Geen gedraai: alleen platgedrukt bij elke stuit en iets uitgerekt
+// in de lucht, met een schaduwtje op de grond. Loop eronderdoor als hij hoog is, of sla hem weg.
 // Raakt hij je, dan kost dat een hartje.
-export const voetbalStroom = ({ snelheid = 105, gebied = 520, laag = 420, hoog = 520, vloerStuit = 300 } = {}) => () => ({
+export const voetbalStroom = ({ snelheid = 38, gebied = 520, stuit = 470 } = {}) => () => ({
   start(v) {
     v.wacht = 500 + Math.random() * 2500;
     verstop(v, v.wacht);
+    v.schaduw = v.scene.add.ellipse(0, 0, 12, 3, 0x000000, 0.28).setDepth(v.depth - 0.1).setVisible(false);
+    v.once('destroy', () => v.schaduw.destroy());
   },
   bijwerken(v, dt) {
+    const s = v.scene;
+    if (v.basis == null) v.basis = [v.scaleX, v.scaleY];
     if (!v.inBeeld) {
+      v.schaduw.setVisible(false);
       v.wacht -= dt * 1000;
-      if (v.wacht <= 0 && !komBinnen(v, gebied)) v.wacht = 400;
-      if (v.inBeeld) {
-        v.weg = false; v.schade = 1; v.body.checkCollision.none = false;
-        v.tempo = snelheid * (0.85 + Math.random() * 0.4);
-        v.richting = -1;
-        v.stuit = (Math.random() < 0.5 ? laag : hoog) * (0.95 + Math.random() * 0.15);
-        v.setVelocity(-v.tempo, -v.stuit * 0.6);
-      }
+      if (v.wacht > 0) return;
+      if (!komBinnen(v, gebied)) { v.wacht = 400; return; }
+      // Niet rechts het beeld in rollen, maar van boven in de rechterhelft van het beeld vallen.
+      const cam = s.cameras.main.worldView;
+      const x = cam.centerX + 40 + Math.random() * (cam.width / 2 - 60);
+      if (!straatOp(v, x)) { verstop(v, 400); return; }
+      const y = cam.y - 16;
+      v.setPosition(x, y); v.body.reset(x, y);
+      v.weg = false; v.schade = 1; v.body.checkCollision.none = false; v.angle = 0;
+      v.tempo = snelheid * (0.8 + Math.random() * 0.4);
+      v.stuitKracht = stuit * (0.92 + Math.random() * 0.16);
+      v.setVelocity(-v.tempo, 60);
       return;
     }
     const b = v.body;
     if (v.weg) {
-      v.angle += 24;
+      v.schaduw.setVisible(false);
+      v.angle += 20;
       if (uitBeeld(v)) verstop(v, 2200 + Math.random() * 3000);
       return;
     }
     if (b.blocked.down) {
-      // Echt stuiteren (Q 1-12): de bal houdt zijn richting en elke stuit is lager dan de vorige,
-      // tot hij uitrolt. Geen gemik op de held meer. Even platgedrukt bij elke stuit.
-      if (v.basis == null) v.basis = [v.scaleX, v.scaleY];
-      const op = Math.max((v.stuit || laag) * 0.85, vloerStuit);
-      if (op > 0) {
-        v.stuit = op;
-        if (v.platTw) v.platTw.stop();
-        v.setScale(v.basis[0] * 1.25, v.basis[1] * 0.7);
-        v.platTw = v.scene.tweens.add({ targets: v, scaleX: v.basis[0], scaleY: v.basis[1], duration: 140, ease: 'Back.out' });
-        v.setVelocity(v.richting * v.tempo, -op);
-      } else {
-        v.stuit = 0; // uitgestuiterd: rollen
-        v.setVelocity(v.richting * v.tempo * 0.9, 0);
+      // Elke stuit even hoog: hard omhoog, even platgedrukt.
+      if (v.platTw) v.platTw.stop();
+      v.setScale(v.basis[0] * 1.3, v.basis[1] * 0.65);
+      v.platTw = s.tweens.add({ targets: v, scaleX: v.basis[0], scaleY: v.basis[1], duration: 120, ease: 'Quad.out' });
+      v.setVelocity(-v.tempo, -v.stuitKracht);
+    } else {
+      if (b.blocked.left || b.blocked.right) v.tempo = -v.tempo; // tegen een muur: andere kant op
+      v.setVelocityX(-v.tempo);
+      // Snel omhoog of omlaag: een beetje uitgerekt (alleen als hij niet net plat is).
+      if (!v.platTw || !v.platTw.isPlaying()) {
+        const rek = Math.min(Math.abs(b.velocity.y) / v.stuitKracht, 1) * 0.12;
+        v.setScale(v.basis[0] * (1 - rek), v.basis[1] * (1 + rek));
       }
-    } else if (b.blocked.left || b.blocked.right) {
-      // Tegen een muur: terugkaatsen, net als een echte bal.
-      v.richting = b.blocked.left ? 1 : -1;
-      v.setVelocityX(v.richting * v.tempo * 0.8);
     }
-    v.angle += v.richting * v.tempo * 0.12;
+    // Schaduw op de straat: kleiner en lichter naarmate de bal hoger is.
+    const grondY = v.thuis.y + (v.body.height / 2);
+    const hoogte = Math.max(0, grondY - v.body.bottom);
+    const f = Math.max(0.35, 1 - hoogte / 140);
+    v.schaduw.setVisible(v.visible).setPosition(v.x, grondY + 1).setScale(f).setAlpha(f);
     if (uitBeeld(v)) verstop(v, 1200 + Math.random() * 2500);
   },
   bijRaak(v, vanX) {
@@ -578,7 +588,7 @@ function grafiekPijl(v, snelheid) {
   const spoor = [{ x: x0, y: y0 }];
   let zig = 1; let zigT = 0;
   const p = new Projectiel(s, x0, y0, {
-    b: 8, h: 8, kleur: 0x3ee05a, vx: dx * snelheid, vy: dy * snelheid, leeftijd: 2300, slaanbaar: true,
+    b: 8, h: 8, kleur: 0x3ee05a, vx: dx * snelheid, vy: dy * snelheid, leeftijd: 2300, slaanbaar: false, // niet weg te slaan (Q 1-12): ontwijken!
     bijwerken(q, t) {
       // Om de 0,12 seconde een knik, steeds een beetje naar boven (koers omhoog).
       zigT += t;
@@ -606,39 +616,37 @@ function grafiekPijl(v, snelheid) {
 // omhoog zweeft (volgt je niet). Je kunt erop stuiteren (omlaag in de lucht) om hoger te komen; ertegenaan
 // botsen doet pijn. Bovenaan verdwijnt hij, en onderaan komt er weer een. Niet kapot te slaan ("Prijs is prijs!").
 // Level-entry: lift (hoe hoog in pixels, standaard 120), fase (0-1: waar in de cyclus hij begint).
-export const energieprijs = ({ stijg = 24, wachtMs = 700 } = {}) => () => ({
+export const energieprijs = ({ stijg = 24 } = {}) => () => ({
+  // Ronde 3 (Q 1-12): doet geen schade meer, zit alleen in de weg (je botst ertegen en kunt erop staan).
+  // Hij verschijnt niet zomaar: hij komt van onder het scherm omhoog en stijgt door tot boven het scherm uit,
+  // en minstens "lift" pixels hoger dan waar hij begon. Daarna komt hij weer van onder.
   start(v) {
     v.body.setAllowGravity(false);
-    v.t = Math.random() * 6; v.hoog = v.soort.lift || 120; v.fase = 'stijgt';
-    v.basisSchaal = v.scaleX;
+    v.t = Math.random() * 6; v.hoog = v.soort.lift || 120;
+    v.schade = 0;
     const f = v.soort.fase ?? Math.random();
     v.body.reset(v.thuis.x, v.thuis.y - f * v.hoog);
     v.setDepth(6);
   },
   bijwerken(v, dt) {
-    const s = v.scene; const ms = dt * 1000;
+    const s = v.scene;
     v.body.setAllowGravity(false);
     v.t += dt;
-    if (v.fase === 'weg') {
-      v.wacht -= ms;
-      if (v.wacht <= 0) {
-        v.fase = 'stijgt'; v.body.reset(v.thuis.x, v.thuis.y); v.body.enable = true;
-        v.setVisible(true).setAlpha(0).setScale(v.basisSchaal * 0.4);
-        s.tweens.add({ targets: v, alpha: 1, scaleX: v.basisSchaal, scaleY: v.basisSchaal, duration: 380, ease: 'Back.out' });
-      }
-      return;
-    }
     // Rustig omhoog met een klein slingertje.
     v.setVelocity((v.thuis.x + Math.sin(v.t * 1.4) * 6 - v.x) * 3, -stijg);
-    if (v.thuis.y - v.y >= v.hoog) {
-      v.fase = 'weg'; v.wacht = wachtMs; v.setVelocity(0, 0);
-      s.tweens.add({ targets: v, alpha: 0, duration: 250, onComplete: () => { if (v.active) { v.setVisible(false); v.body.enable = false; } } });
+    const cam = s.cameras.main.worldView;
+    if (v.thuis.y - v.y >= v.hoog && v.body.bottom < cam.y - 8) {
+      // Boven het scherm uit: terug naar onder het scherm (of zijn beginplek, als die zelf al buiten beeld is).
+      const y = Math.max(v.thuis.y, cam.bottom + v.body.height + 8);
+      v.body.reset(v.thuis.x, y);
     }
   },
   bijRaak(v) {
     if (v.scene.time.now > (v.praatT || 0)) { v.praatT = v.scene.time.now + 1800; v.scene.zegIets(v, kies(['Prijs is prijs!', 'Omhoog!', '+20%!'])); }
     return false;
   },
+  // Geen schade, nooit: hij zit alleen in de weg.
+  bijAanraking() { return true; },
 });
 
 // Mister Money (Q 1-12): de minibaas van deel 1. Een stapel geld in een pak met hoge hoed en monocle.

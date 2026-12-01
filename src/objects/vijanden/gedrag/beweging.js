@@ -317,8 +317,11 @@ export const meeuwDuik = ({
 // Pas als je dichtbij én in beeld bent vliegt hij op, en dan duikt hij naar je zoals een meeuw.
 // paal (Q, deel 3, aalscholver): een los plaatje van de meerpaal waar hij op zat; die blijft staan als hij opvliegt.
 // aanval: een andere aanval na het opvliegen (bijv. steekDuik); anders duikt hij als een meeuw.
-export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, paal = null, aanval = null, ...duik } = {}) => () => {
+// alleenHoog (px): de vogel komt pas in actie als de held minstens zo hoog boven de straat is (Q 1-12: de kraaien
+// in Zuidoost pakken je alleen hoog in of boven op de flats). Ben je weer laag, dan blijft hij rustig hangen.
+export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, paal = null, aanval = null, alleenHoog = 0, ...duik } = {}) => () => {
   const d = (aanval || meeuwDuik)(duik)();
+  const hoogGenoeg = (v) => !alleenHoog || v.held.body.bottom < v.scene.lvl.hoogte - 2 * 16 - alleenHoog;
   return {
     start(v) { v.zit = true; v.staatExtra = 'zitten'; d.start(v); },
     bijwerken(v, dt) {
@@ -327,7 +330,7 @@ export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, paal = null
         v.setVelocity(0, 0);
         v.richting = v.richtingNaarHeld();
         const zicht = v.scene.cameras.main.worldView;
-        if (v.x > zicht.x + 30 && v.x < zicht.right - 30 && Math.abs(v.held.x - v.x) < dichtbij) {
+        if (v.x > zicht.x + 30 && v.x < zicht.right - 30 && Math.abs(v.held.x - v.x) < dichtbij && hoogGenoeg(v)) {
           v.zit = false; v.opT = 0; v.opVan = { x: v.x, y: v.y }; v.staatExtra = 'opvliegen';
           if (paal && v.scene.textures.exists(paal)) {
             v.paalBeeld = v.scene.add.image(v.x, v.y, paal).setOrigin(v.originX, v.originY)
@@ -342,6 +345,13 @@ export const opvliegen = ({ dichtbij = 110, hoogte = 80, opMs = 650, paal = null
         const f = Math.min(1, v.opT / opMs);
         v.body.reset(v.opVan.x - v.richting * 20 * f, v.opVan.y - hoogte * Math.sin(f * Math.PI / 2));
         if (f >= 1) { v.opT = null; v.staatExtra = null; v.thuis.x = v.x; v.thuis.y = v.y; v.duikWacht = 500; }
+        return;
+      }
+      if (!hoogGenoeg(v)) {
+        // Held is laag: terug naar zijn plek in de lucht en daar blijven fladderen.
+        const dx = v.thuis.x - v.x; const dy = v.thuis.y - v.y;
+        v.setVelocity(Phaser.Math.Clamp(dx * 3, -90, 90), Phaser.Math.Clamp(dy * 3, -90, 90));
+        v.richting = v.richtingNaarHeld();
         return;
       }
       d.bijwerken(v, dt);

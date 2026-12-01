@@ -85,6 +85,21 @@ export function randHulp(held, richting) {
   return false;
 }
 
+// Staat er onder de hangplek grond (tegel of vlak) binnen de lengte van de held? Dan is de richel zo laag dat je
+// er gewoon bij staat: niet hangen (Q 1-12). Anders kwamen je voeten in de grond en viel je bij loslaten het spel uit.
+function grondOnder(held, x, randY) {
+  const tot = randY + HANG_ONDER + 14;
+  for (let y = randY + 4; y <= tot; y += 4) if (vastOp(held, x, y)) return true;
+  const vlakken = held.scene.lvl && held.scene.lvl.dingVlakken;
+  if (vlakken) {
+    for (const v of vlakken.getChildren()) {
+      const vb = v.body;
+      if (vb.top > randY + 2 && vb.top <= tot && x >= vb.left && x <= vb.right) return true;
+    }
+  }
+  return false;
+}
+
 // 3. Aan een richel hangen: vallend tegen een muur met de handen bij de bovenkant ervan.
 // Werkt op tegels en op de vlakken van dingen (daken, balkons).
 export function zoekRichel(held, richting) {
@@ -101,7 +116,9 @@ export function zoekRichel(held, richting) {
       if (vastOp(held, zijX, randY + 1) && !vastOp(held, zijX, randY - 1)
         && !vastOp(held, zijX + richting * 10, randY - HELD.RAAK_H + 2)
         && !vastOp(held, b.centerX, randY - 1)) {
-        return { y: randY, x: richting > 0 ? b.right : b.left, kant: richting };
+        const randX = richting > 0 ? b.right : b.left;
+        if (grondOnder(held, randX - richting * (HELD.RAAK_B / 2), randY)) continue;
+        return { y: randY, x: randX, kant: richting };
       }
     }
   }
@@ -118,6 +135,7 @@ export function zoekRichel(held, richting) {
       const doorgaand = vlakken.getChildren().some((w) => w !== v && Math.abs(w.body.top - vb.top) < 3
         && w.body.left <= randX - richting * 3 && w.body.right >= randX - richting * 3);
       if (doorgaand) continue;
+      if (grondOnder(held, randX - richting * (HELD.RAAK_B / 2), vb.top)) continue;
       return { y: vb.top, x: randX, kant: richting };
     }
   }
@@ -144,6 +162,11 @@ export function laatLos(held, slot = 250) {
   held.hangSlot = slot;
   held.body.setAllowGravity(true);
   botsAan(held, true);
+  // Voor de zekerheid: zitten de voeten in de grond, dan eruit omhoog (nooit door de grond het spel uit).
+  const b = held.body;
+  let omhoog = 0;
+  while (omhoog < 48 && vastOp(held, b.center.x, b.bottom - 1 - omhoog)) omhoog += 1;
+  if (omhoog > 0 && omhoog < 48) { held.y -= omhoog; zet(held); }
 }
 
 // Elke frame tijdens hangen of optrekken. Geeft true terug zolang de held hangt.

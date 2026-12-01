@@ -32,7 +32,10 @@ export class Vijandbeheer {
       // Daken en balkons: een makelaar kan ook op een dak staan (Q). Alleen van boven.
       if (s.lvl.dingVlakken) s.physics.add.collider(v, s.lvl.dingVlakken, null, (vv, vlak) => vv.body.velocity.y >= 0 && vv.body.bottom <= vlak.body.top + 10);
     }
-    if (soort.draagbaar) {
+    if (soort.blokkeert) {
+      // Zit helemaal in de weg (van alle kanten), en erop staan kan ook (bijv. de stijgende energieprijs).
+      s.physics.add.collider(s.held, v, null, () => v.body.enable && !s.held.hangt);
+    } else if (soort.draagbaar) {
       // Erop staan kan: alleen van boven, als de held naar beneden beweegt.
       s.physics.add.collider(s.held, v, null,
         (h) => h.body.velocity.y >= 0 && h.body.bottom <= v.body.top + 6);
