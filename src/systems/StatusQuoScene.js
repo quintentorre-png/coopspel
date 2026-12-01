@@ -33,9 +33,19 @@ function laadArt(scene, klaar) {
   const L = scene.load; let nodig = false;
   if (!scene.textures.exists('statusquo')) { L.spritesheet('statusquo', MAP + 'baas/statusquo.png', { frameWidth: 96, frameHeight: 96 }); nodig = true; }
   if (!scene.textures.exists(PORTRET)) { L.image(PORTRET, MAP + 'portretten/portret_status_quo.png'); nodig = true; }
+  // Lopen en de duw met zijn aktetas (Q 1-12: een echte duw-animatie).
+  ['statusquo_lopen', 'statusquo_slaan'].forEach((k) => {
+    if (!scene.textures.exists(k)) { L.spritesheet(k, MAP + `baas/${k}.png`, { frameWidth: 96, frameHeight: 96 }); nodig = true; }
+  });
   const maakAnim = () => {
     if (scene.textures.exists('statusquo') && !scene.anims.exists('statusquo_stil')) {
       scene.anims.create({ key: 'statusquo_stil', frames: scene.anims.generateFrameNumbers('statusquo', { start: 0, end: 4 }), frameRate: 5, repeat: -1 });
+    }
+    if (scene.textures.exists('statusquo_lopen') && !scene.anims.exists('statusquo_lopen')) {
+      scene.anims.create({ key: 'statusquo_lopen', frames: scene.anims.generateFrameNumbers('statusquo_lopen', { start: 1, end: 8 }), frameRate: 9, repeat: -1 });
+    }
+    if (scene.textures.exists('statusquo_slaan') && !scene.anims.exists('statusquo_slaan')) {
+      scene.anims.create({ key: 'statusquo_slaan', frames: scene.anims.generateFrameNumbers('statusquo_slaan', { start: 1, end: 8 }), frameRate: 14, repeat: 0 });
     }
     klaar();
   };
@@ -95,7 +105,8 @@ class Verschijning {
         s.zegIets && s.zegIets(nep, sl.tekst);
       });
     });
-    s.time.delayedCall(600, () => this.doe(() => this.praat()));
+    // Q (1-12): eerst rustig zien verschijnen (rook, opbouw, even in beeld), pas dan doet hij iets en praat hij.
+    s.time.delayedCall(1500, () => this.doe(() => this.praat()));
   }
 
   // Wat hij doet voor hij praat.
@@ -181,46 +192,95 @@ class Verschijning {
       const nep = { x: b.x, active: true, visible: true, body: { bottom: this.vloer, top: this.vloer - 62 } };
       if (s.zegIets) s.zegIets(nep, tekst);
     };
-    // Stijf en zelfvoldaan weglopen: een klein wiebeltje bij elke pas.
+    // Stijf en zelfvoldaan weglopen (met zijn loopanimatie als die er is, anders een wiebeltje).
     const loopDuur = Math.max(400, Math.abs(tot - b.x) * 14);
-    const wiebel = s.tweens.add({ targets: b, angle: { from: -3, to: 3 }, duration: 180, yoyo: true, repeat: -1 });
+    const kanLopen = b.play && s.anims.exists('statusquo_lopen');
+    const wiebel = kanLopen ? null : s.tweens.add({ targets: b, angle: { from: -3, to: 3 }, duration: 180, yoyo: true, repeat: -1 });
+    if (kanLopen) b.play('statusquo_lopen');
     s.tweens.add({ targets: b, x: tot, duration: loopDuur, ease: 'Linear', onComplete: () => {
-      wiebel.stop(); b.setAngle(0);
-      // De duw: een korte uitval met de elleboog.
-      s.tweens.add({ targets: b, x: tot + 8, duration: 90, yoyo: true, onComplete: () => {
+      if (wiebel) { wiebel.stop(); b.setAngle(0); }
+      const duw = () => {
         zeg(w.zegt || 'Opzij.');
         if (slachtoffer) this.valOm(slachtoffer, w.roept);
         s.time.delayedCall(1400, () => this.verdwijn());
-      } });
+      };
+      if (b.play && s.anims.exists('statusquo_slaan')) {
+        // De duw: hij zwaait zijn aktetas opzij. Op het raakmoment (beeld 4) valt ze.
+        b.play('statusquo_slaan');
+        let geduwd = false;
+        b.on('animationupdate', (anim, beeld) => {
+          if (!geduwd && anim.key === 'statusquo_slaan' && beeld.index >= 4) { geduwd = true; duw(); }
+        });
+        b.once('animationcomplete', () => { if (!geduwd) { geduwd = true; duw(); } if (s.anims.exists('statusquo_stil')) b.play('statusquo_stil'); });
+      } else {
+        s.tweens.add({ targets: b, x: tot + 8, duration: 90, yoyo: true, onComplete: duw });
+      }
     } });
   }
 
-  // De geduwde persoon valt om, blijft even liggen en krabbelt weer op.
+  // De geduwde persoon valt om en blijft liggen tot jij haar overeind helpt (Q 1-12): omhoog of omlaag bij haar.
   valOm(p, roept) {
     const s = this.scene;
     geluid.effect('geraakt', { toon: 0.8 });
     s.cameras.main.shake(90, 0.003);
     if (p.uitroep) p.uitroep.setVisible(false);
-    if (p.anims) p.anims.pause();
-    s.tweens.add({ targets: p, x: p.x + 14, angle: 80, duration: 260, ease: 'Quad.in', onComplete: () => {
+    const valSleutel = `${p.texture.key}_val`;
+    const klaar = () => {
       s.cameras.main.shake(60, 0.002);
-      if (roept && s.zegIets) s.zegIets(p, roept);
-      p.gevallen = true;
-    } });
+      // Even wachten met roepen, anders valt haar wolkje over het zijne.
+      if (roept && s.zegIets) s.time.delayedCall(1100, () => s.zegIets(p, roept));
+      this.laatLiggen(p, valSleutel);
+    };
+    if (s.textures.exists(valSleutel)) {
+      if (!s.anims.exists(valSleutel)) {
+        s.anims.create({ key: valSleutel, frames: s.anims.generateFrameNumbers(valSleutel, {}), frameRate: 12, repeat: 0 });
+      }
+      p.play(valSleutel);
+      p.once('animationcomplete', klaar);
+    } else {
+      if (p.anims) p.anims.pause();
+      s.tweens.add({ targets: p, x: p.x + 14, angle: 80, duration: 260, ease: 'Quad.in', onComplete: klaar });
+    }
   }
 
-  // Hij loopt nog een stukje door en lost op in grijze rook. Daarna krabbelt de geduwde op en kun jij weer.
+  // Ze ligt op de grond. Praten (omhoog) of een knuffel (omlaag) = haar overeind helpen.
+  laatLiggen(p, valSleutel) {
+    const s = this.scene;
+    p.gevallen = true;
+    const oudKnuffel = p.geknuffeld.bind(p);
+    const help = (held) => {
+      if (!p.gevallen) return;
+      p.gevallen = false;
+      p.geknuffeld = oudKnuffel; delete p.bijPraten;
+      s.hartjes && s.hartjes(p.x, p.y - 20, 4);
+      const opgestaan = () => {
+        p.setAngle(0);
+        if (p.anims) p.anims.resume();
+        const stil = `${p.texture.key}_stil`;
+        if (s.anims.exists(stil)) p.play(stil);
+        if (s.zegIets) s.zegIets(p, this.o.weglopen && this.o.weglopen.bedankt || 'Dank je wel, {naam}! Wat een onbeschofte man, zeg.');
+      };
+      if (s.anims.exists(valSleutel)) {
+        // Overeind krabbelen: de val achterstevoren.
+        p.playReverse(valSleutel);
+        p.once('animationcomplete', () => { p.setTexture(p.texture.key.replace(/_val$/, '')); opgestaan(); });
+      } else {
+        s.tweens.add({ targets: p, angle: 0, x: p.x - 14, duration: 500, ease: 'Back.out', onComplete: opgestaan });
+      }
+    };
+    p.geknuffeld = help;
+    p.bijPraten = help;
+  }
+
+  // Hij loopt nog een stukje door en lost op in grijze rook. Daarna kun jij weer (de geduwde blijft liggen).
   verdwijn() {
     const s = this.scene; const b = this.beeld;
+    if (b.play && s.anims.exists('statusquo_lopen')) b.play('statusquo_lopen');
     s.tweens.add({ targets: b, x: b.x + 40, duration: 700, onComplete: () => {
       this.rook(b.x, this.vloer, 18);
       s.tweens.add({ targets: b, alpha: 0, scaleY: 0.2, duration: 350, onComplete: () => b.destroy() });
       this.fase = 'weg';
-      const p = (s.lvl.personen || []).find((q) => q.gevallen);
       s.time.delayedCall(700, () => {
-        if (p) s.tweens.add({ targets: p, angle: 0, x: p.x - 14, duration: 500, ease: 'Back.out', onComplete: () => {
-          p.gevallen = false; if (p.anims) p.anims.resume();
-        } });
         this.kijkNaar(null, 700);
         s.time.delayedCall(700, () => this.filmUit());
       });

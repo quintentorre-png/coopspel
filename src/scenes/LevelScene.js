@@ -218,6 +218,7 @@ export class LevelScene extends Phaser.Scene {
       : this.lvl.personen.find((p) => p.dichtbij(held) && held.opGrond);
     this.lvl.personen.forEach((p) => p.toonWolkje(p === persoon));
     // Praten alleen met omhoog (Q 30-11): springen en slaan bij iemand doen gewoon wat ze altijd doen.
+    if (persoon && b.net('omhoog') && persoon.bijPraten) { persoon.bijPraten(held); return; } // bijv. iemand overeind helpen
     if (persoon && b.net('omhoog')) {
       persoon.alGesproken = true; if (persoon.uitroep) persoon.uitroep.destroy();
       this.checkpoint = { x: persoon.x, y: persoon.y };
@@ -418,17 +419,17 @@ export class LevelScene extends Phaser.Scene {
     });
   }
 
-  // Het coöperatiezwaard: het zwaard komt naar je toe, je houdt het omhoog, en dan is het level klaar.
+  // Het coöperatiezwaard (Q 1-12): het zwaard daalt draaiend en glinsterend uit de lucht naar je toe. Pas als het
+  // er is pak je het en houd je het omhoog (geen slag vooraf), dan is het van jou.
   krijgZwaard() {
     const held = this.held;
     this.inGesprek = true;
     this.physics.pause();
     held.setVelocity(0, 0);
-    this.vaardigheden.zwaard = true;
-    held.vaardig.zwaard = true;
-    this.registry.set('zwaard', true);
-    held.omhoogHouden = true;
+    // Nog zonder zwaard stil staan terwijl het aankomt.
+    held.omhoogHouden = false;
     held.naloop();
+    if (this.anims.exists('held_stil')) held.play('held_stil', true);
     // Daarna zegt de coöperatieman alleen nog waar je heen moet (en geeft hij niet opnieuw een zwaard).
     const naMissie = this.levelData.naMissie || [
       { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Ga maar door de achterdeur. Oefen buiten even met je zwaard.' },
@@ -437,15 +438,43 @@ export class LevelScene extends Phaser.Scene {
       p.eindigtLevel = false;
       p.gesprek = naMissie;
     });
-    const zwaard = this.add.image(held.x + 60, held.body.top - 40, 'zwaard').setDepth(30).setAngle(-45).setAlpha(0);
-    const glans = this.add.circle(held.x, held.body.top - 14, 4, 0xfff4b0, 0.7).setDepth(29).setAlpha(0);
-    this.tweens.add({ targets: zwaard, alpha: 1, duration: 300 });
+    // Waar de opgestoken vuist zit in het laatste beeld van heldz_omhoog (96x64): (56, 9).
+    const vuist = () => {
+      const f = (held.flipX ? -1 : 1);
+      return { x: held.x + (56 - 96 * held.originX) * held.scaleX * f, y: held.y + (9 - 64 * held.originY) * held.scaleY };
+    };
+    // Het zwaard daalt precies naar de plek waar je vuist het zo pakt.
+    const doelX = vuist().x + (held.flipX ? -2 : 2);
+    const doelY = vuist().y - 12;
+    const zwaard = this.add.image(doelX, this.cameras.main.worldView.top - 20, 'zwaard').setDepth(30).setAngle(0);
+    const glans = this.add.circle(doelX, doelY, 5, 0xfff4b0, 0.8).setDepth(29).setAlpha(0);
+    geluid.effect('munt');
+    // Een spoor van glinsters achter het dalende zwaard.
+    const spoor = this.time.addEvent({ delay: 60, repeat: 22, callback: () => {
+      const g = this.add.rectangle(zwaard.x + Phaser.Math.Between(-6, 6), zwaard.y + Phaser.Math.Between(-6, 6), 2, 2,
+        Phaser.Math.RND.pick([0xfff4b0, 0xffffff, 0x9ee6ff, 0xffb3d9])).setDepth(29);
+      this.tweens.add({ targets: g, alpha: 0, y: g.y + 6, duration: 500, onComplete: () => g.destroy() });
+    } });
+    this.tweens.add({ targets: zwaard, angle: 720, duration: 1400, ease: 'Cubic.easeOut' });
     this.tweens.add({
-      targets: zwaard, x: held.x + held.kijkt * 2, y: held.body.top - 14, duration: 900, ease: 'Sine.easeInOut',
+      targets: zwaard, y: doelY, duration: 1400, ease: 'Cubic.easeOut',
       onComplete: () => {
+        spoor.remove();
+        // Nu pak je het: zwaard omhoog, het blijft in je vuist.
+        this.vaardigheden.zwaard = true;
+        held.vaardig.zwaard = true;
+        this.registry.set('zwaard', true);
+        if (this.anims.exists('heldz_omhoog')) {
+          held.play('heldz_omhoog');
+          const beelden = held.anims.currentAnim.frames;
+          held.anims.pause(beelden[beelden.length - 1]);
+        }
+        zwaard.setPosition(doelX, doelY).setAngle(held.flipX ? 45 : -45).setFlipX(held.flipX);
+        glans.setPosition(zwaard.x, zwaard.y);
+        this.cameras.main.flash(120, 255, 244, 176);
         this.tweens.add({ targets: glans, alpha: 0.9, scale: 9, duration: 500, yoyo: true });
         this.hartjes(held.x, held.body.top - 10, 6);
-        const tekst = this.add.text(held.x, held.body.top - 44, 'het coöperatiezwaard!', {
+        const tekst = this.add.text(held.x, held.body.top - 50, 'het coöperatiezwaard!', {
           fontFamily: 'monospace', fontSize: '9px', color: '#fff4b0', backgroundColor: 'rgba(0,0,0,0.6)', padding: { x: 4, y: 2 },
         }).setOrigin(0.5, 1).setDepth(31);
         this.tweens.add({ targets: tekst, y: tekst.y - 6, duration: 600 });
@@ -453,6 +482,7 @@ export class LevelScene extends Phaser.Scene {
         this.time.delayedCall(1500, () => {
           zwaard.destroy(); glans.destroy(); tekst.destroy();
           held.omhoogHouden = false;
+          held.anims.resume();
           held.naloop();
           this.inGesprek = false;
           const verder = () => {
