@@ -19,10 +19,17 @@ export const pontVaart = ({ snelheid = 60, wachtMs = 2600 } = {}) => () => ({
     v.tot = v.thuis.x + (v.soort.afstand || 40) * TEGEL;
     v.vaart = 1; v.wacht = wachtMs; v.setDepth(4);
     v.body.friction.x = 0; // meerijden regelt Vijandbeheer
+    // Q 1-12: je staat ACHTER het voorste hek, niet erop. Het loopvlak ligt daarom LOOPVLAK pixels lager in het
+    // plaatje (het plaatje zelf blijft op zijn plek), en het voorste hek komt als apart plaatje vóór de held.
+    const LOOPVLAK = v.soort.loopvlak || 0;
+    if (LOOPVLAK) { v.body.setOffset(v.body.offset.x, v.body.offset.y + LOOPVLAK); v.body.reset(v.x, v.y); }
+    if (v.scene.textures.exists('vijand_Pont_hek')) {
+      v.hek = v.scene.add.image(v.x, v.y, 'vijand_Pont_hek').setOrigin(v.originX, v.originY).setDepth(11);
+    }
   },
   bijwerken(v, dt) {
     if (v.wacht > 0) {
-      v.wacht -= dt * 1000; v.setVelocityX(0);
+      v.wacht -= dt * 1000; v.setVelocityX(0); if (v.hek) v.hek.setPosition(v.x, v.y);
       if (v.wacht <= 0 && v.held.x > v.van - 200 && v.held.x < v.tot + 200) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Toet toet!', 'De pont vertrekt!', 'Gratis overvaren!']));
       return;
     }
@@ -33,6 +40,7 @@ export const pontVaart = ({ snelheid = 60, wachtMs = 2600 } = {}) => () => ({
     v.setVelocityX(v.vaart * vaart);
     if (rest < 2) { v.x = doel; v.setVelocityX(0); v.vaart *= -1; v.wacht = wachtMs; }
     v.y = v.thuis.y + Math.sin(v.scene.time.now / 500) * 1; // deinen
+    if (v.hek) v.hek.setPosition(v.x, v.y);
   },
   bijRaak() { return false; },
   bijAanraking() { return true; },
@@ -53,6 +61,27 @@ export const pontDek = () => () => ({
   },
   bijRaak() { return false; },
   bijAanraking() { return true; },
+});
+
+// Mensen op de pont (Q 1-12): toeristen en Noorderlingen die meevaren. Geen vijanden: knuffelen mag.
+// soort.dx = pixels naast het midden van de pont, soort.dy = pixels boven het onderdek (0 = onderdek).
+export const pontGanger = () => () => ({
+  start(v) { v.body.moves = false; v.ouder = null; v.setDepth(5); v.zinT = 2000 + Math.random() * 6000; },
+  bijwerken(v, dt) {
+    if (!v.ouder || !v.ouder.active) {
+      v.ouder = (v.scene.vijanden.lijst || []).filter((o) => o.naam === 'Pont' && o.active)
+        .sort((a, b) => Math.abs(a.x - v.x) - Math.abs(b.x - v.x))[0];
+      if (!v.ouder) return;
+    }
+    const o = v.ouder; const x = o.x + (v.soort.dx || 0); const y = o.body.top - (v.soort.dy || 0);
+    v.setPosition(x, y); v.body.reset(x, y);
+    v.zinT -= dt * 1000;
+    if (v.zinT <= 0) {
+      v.zinT = 7000 + Math.random() * 9000;
+      if (Math.abs(v.held.x - v.x) < 160) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(v.soort.zinnen || ['Mooi uitzicht!']));
+    }
+  },
+  bijRaak() { return false; },
 });
 
 // Fuut (deel 1): duikt onder en komt op een andere plek boven. Op zijn rug kun je even staan,
@@ -167,11 +196,17 @@ export const gondelLift = ({ snelheid = 46, wachtMs = 1400, kabels = true } = {}
     v.onder = v.thuis.y; v.boven = v.thuis.y - (v.soort.lift || 160);
     v.richting = -1; v.wacht = wachtMs; v.setDepth(6);
     v.kabels = v.scene.add.graphics().setDepth(5);
+    // Het hekje van de bak vóór de held (Q 1-12: je staat IN de bak, achter de reling), als dat plaatje er is.
+    const hek = `${v.artSleutel || ''}_hek`;
+    if (v.artSleutel && v.scene.textures.exists(hek)) {
+      v.hek = v.scene.add.image(v.x, v.y, hek).setOrigin(v.originX, v.originY).setScale(v.scaleX, v.scaleY).setDepth(11);
+    }
   },
   bijwerken(v, dt) {
     v.body.setAllowGravity(false);
     const g = v.kabels; g.clear().lineStyle(1, 0x4a4458, 1);
-    if (kabels) [-20, 20].forEach((dx) => g.lineBetween(v.x + dx, v.boven - 40, v.x + dx, v.y - 14));
+    if (kabels) [-26, 26].forEach((dx) => g.lineBetween(v.x + dx, v.boven - 40, v.x + dx, v.y - 28));
+    if (v.hek) v.hek.setPosition(v.x, v.y);
     if (v.wacht > 0) { v.wacht -= dt * 1000; v.setVelocity(0, 0); return; }
     const doel = v.richting < 0 ? v.boven : v.onder;
     v.setVelocity(0, v.richting * snelheid);
@@ -617,9 +652,10 @@ export const kiloknaller = ({ zicht = 170, sprong = 190, snelheid = 70, pauze = 
   bijDood(v) { if (v.lont > 0) { v.lont = 0; v.clearTint(); } },
 });
 
-// Rijdende container: rijdt heen en weer (draait om bij muren en randen) en valt niet aan. Je kunt erop meerijden.
-// Onderweg valt er soms eten uit (steeds iets anders) en dat blijft liggen: zoveel eten wordt weggegooid.
-export const rijdendeContainer = ({ snelheid = 38, elkeMs = 2600, max = 10 } = {}) => () => ({
+// Rijdende container: rijdt flink heen en weer (draait om bij muren en randen). Je kunt erop meerijden, maar loop je
+// er van opzij tegenaan dan raakt hij je (Q 1-12). Onderweg valt er steeds eten uit (steeds iets anders) en dat blijft
+// liggen: zoveel eten wordt weggegooid. Het oudste eten verdwijnt als er te veel ligt.
+export const rijdendeContainer = ({ snelheid = 72, elkeMs = 1700, max = 14 } = {}) => () => ({
   start(v) { v.richting = 1; v.tot = elkeMs * (0.5 + Math.random()); v.gevallen = 0; v.body.friction.x = 0; },
   bijwerken(v, dt) {
     if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
@@ -631,18 +667,25 @@ export const rijdendeContainer = ({ snelheid = 38, elkeMs = 2600, max = 10 } = {
     v.setFlipX(v.richting < 0);
     v.y += Math.sin(v.scene.time.now / 90) * 0.15; // hobbelen
     v.tot -= dt * 1000;
-    if (v.tot <= 0 && v.gevallen < max && v.body.blocked.down) {
-      v.tot = elkeMs * (0.7 + Math.random() * 0.6); v.gevallen += 1;
+    if (v.tot <= 0) {
+      v.tot = elkeMs * (0.7 + Math.random() * 0.6);
+      v.eten = (v.eten || []).filter((e) => e.active);
+      if (v.eten.length >= max) { const oud = v.eten.shift(); v.scene.tweens.add({ targets: oud, alpha: 0, duration: 300, onComplete: () => oud.destroy() }); }
       const n = 1 + Math.floor(Math.random() * 9); const sleutel = `eten_${n}`;
       if (!v.scene.textures.exists(sleutel)) return;
       const e = v.scene.add.image(v.x - v.richting * v.body.width / 2, v.body.top + 6, sleutel).setOrigin(0.5, 1).setScale(0.55).setDepth(3);
       const vloer = v.body.bottom;
       v.scene.tweens.add({ targets: e, x: e.x - v.richting * 14, duration: 420 });
       v.scene.tweens.add({ targets: e, y: vloer, duration: 420, ease: 'Bounce.out' });
+      v.eten.push(e);
     }
   },
   bijRaak() { return false; },
-  bijAanraking() { return true; },
+  bijAanraking(v, held) {
+    if (held.body.bottom <= v.body.top + 8) return true; // erop staan: je rijdt mee
+    if (held.raak(v.x)) { held.levens -= 1; held.setVelocityX((held.x < v.x ? -1 : 1) * 220); v.scene.hud.werkBij(); }
+    return true;
+  },
 });
 
 // De Grondgrijper (deel 4): een onverwoestbare reuzenbulldozer. Zodra je voorbij zijn startplek bent, komt hij
@@ -700,8 +743,7 @@ function zorgVoorTextuur(s, sleutel, teken) {
 
 // Snoepautomaat-mech (deel 2 en 3): een snoepautomaat op robotpoten met een gatling die blikjes frisdrank afvuurt.
 // Ziet hij je, dan draait de loop warm en schiet hij een lang salvo recht vooruit (springen of bukken).
-// Tijdens het schieten ketsen klappen af op zijn kast. Daarna moet hij afkoelen: dan staat hij te stomen
-// en is hij kwetsbaar. Hij stapt langzaam heen en weer als hij niets ziet.
+// Daarna moet hij afkoelen: dan staat hij te stomen. Je kunt hem altijd raken, maar hij heeft wat meer levens. Hij stapt langzaam heen en weer als hij niets ziet.
 export const snoepmech = ({ zicht = 190, warmMs = 650, salvo = 9, tussenMs = 130, koelMs = 2200, snelheid = 22, loop = 18 } = {}) => () => ({
   start(v) {
     v.mfase = 'loop'; v.mT = 0; v.richting = -1; v.loopVan = v.thuis.x - loop * 2; v.loopTot = v.thuis.x + loop * 2;
@@ -750,13 +792,8 @@ export const snoepmech = ({ zicht = 190, warmMs = 650, salvo = 9, tussenMs = 130
     }
     if (v.mfase === 'koel' && v.mT <= 0) { v.mfase = 'loop'; v.clearTint(); }
   },
-  bijRaak(v) {
-    if (v.mfase === 'koel') return true;
-    // Tijdens het warmdraaien en schieten ketst je klap af op de stalen kast.
-    const s = v.scene; const k = s.add.circle(v.x, v.body.top + 10, 5, 0xffffff).setDepth(20);
-    s.tweens.add({ targets: k, alpha: 0, scale: 2, duration: 160, onComplete: () => k.destroy() });
-    return false;
-  },
+  // Q 1-12: je kunt hem altijd raken (hij heeft daarom wat meer levens, zie soorten.js).
+  bijRaak() { return true; },
   bijDood(v) { if (v.stoom) v.stoom.remove(); v.clearTint(); v.gooitTot = 0; },
 });
 

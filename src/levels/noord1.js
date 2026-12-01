@@ -7,10 +7,11 @@
 //   109-137  Het EYE en de A'DAM Toren: met de bak van de glazenwassers langs de gevel omhoog, het uitkijkdek op.
 //   138-150  Bouwhek en bouwput van Overhoeks (vol water): de schommel van de A'DAM Toren slingert je erover.
 //   151-168  Overhoeks: de golvende witte balkons af.
-//   169-207  De Tolhuistuin: paviljoen met rode luifel, moestuinbakken van de buurt.
-//   208-269  De Buiksloterweg: de weg hoog op de dijk, de dijkhuisjes laag aan de voet met slootjes ertussen. Iepen.
-//   270-279  De Willem I-sluis: de schutboot gaat op en neer in de kolk.
-//   280-291  De hoge kade met het sluiswachtershuisje. Rechts eruit: naar Noorderpark.
+//   169-196  De Tolhuistuin: paviljoen met rode luifel (snoepautomaat op de luifel).
+//   197-252  De Ceuvel: oude woonboten op het land, een sloot, Café de Ceuvel. De Ceuvelmaker vertelt erover.
+//   253-281  Buiksloterham: flat in de steigers. Steigerdoek en bouwcontainers blokkeren de stoep: de steiger op, omlaag aan de overkant.
+//   282-290  De Willem I-sluis: over de sluisdeur, de schutboot gaat op en neer in de kolk.
+//   291-305  De hoge kade met het sluiswachtershuisje. Rechts eruit: naar Noorderpark.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
 import { NOORD1_DINGEN } from './noord1_dingen.js';
@@ -25,15 +26,16 @@ export const noord1 = {
   klaarTekst: 'Je bent in Noord!',
   randjes: true,
   eigenDingen: NOORD1_DINGEN,
-  kamers: [{ naam: 'buiten', vanX: 0, totX: 291 }],
+  kamers: [{ naam: 'buiten', vanX: 0, totX: 305 }],
   tegelsoorten: [
     { soort: 'school', vanX: 0, totX: 25, vanY: 34 },          // de kade aan het IJ (natuursteen)
     { soort: 'school', vanX: 92, totX: 99, vanY: 34 },
     { soort: 'platform', vanX: 138, totX: 139, totY: 33 },    // het bouwhek (plaatje staat ervoor)
     { soort: 'markt', vanX: 125, totX: 168, vanY: 34 },             // A'DAM en Overhoeks: grijze klinkers
-    { soort: 'park', vanX: 169, totX: 207, vanY: 34 },              // de Tolhuistuin: gras
-    { soort: 'park', vanX: 208, totX: 269, vanY: 31 },              // de dijk van de Buiksloterweg en het lage land: gras
-    { soort: 'school', vanX: 280, totX: 291, vanY: 27 },            // de hoge kade van de sluis: natuursteen
+    { soort: 'park', vanX: 169, totX: 254, vanY: 34 },              // de Tolhuistuin en De Ceuvel: gras
+    { soort: 'markt', vanX: 255, totX: 281, vanY: 34 },             // de bouwplaats in Buiksloterham: klinkers
+    { soort: 'platform', vanX: 266, totX: 275, vanY: 25, totY: 33 }, // steigerdoek en bouwcontainers (plaatjes staan ervoor)
+    { soort: 'school', vanX: 291, totX: 305, vanY: 27 },            // de hoge kade van de sluis: natuursteen
   ],
   dingen: [
     { soort: 'cs_steiger', x: 12 },
@@ -43,21 +45,17 @@ export const noord1 = {
     { soort: 'overhoeks', x: 157 },
     { soort: 'tolhuis', x: 181 },
     { soort: 'zuil', poster: 'buurtmaaltijd', x: 168.5 },
-    { soort: 'moestuin', x: 193 },
-    { soort: 'bonenrank_a', x: 200.5 },
-    { soort: 'talud', x: 205.5 },
-    { soort: 'boom', x: 214, y: 31 },
-    { soort: 'beschoeiing', x: 219.56 },
-    { soort: 'dijkhuis_a', x: 226.5 },
-    { soort: 'talud_steil', x: 230 },
-    { soort: 'villa_a', x: 239, y: 31 },
-    { soort: 'talud_steil_b', x: 247 },
-    { soort: 'dijkhuis_b_b', x: 250.5 },
-    { soort: 'beschoeiing_b', x: 257.44 },
-    { soort: 'boom_b', x: 264, y: 31 },
-    { soort: 'sluisdeur', x: 270, y: 31 },
-    { soort: 'dijkhuis_a_b', x: 285, y: 27 },
-    { soort: 'zuil', poster: 'noordoogst', x: 290, y: 27 },
+    { soort: 'ceuvel_boot_a', x: 202 },
+    { soort: 'beschoeiing', x: 206.56 },
+    { soort: 'beschoeiing_b', x: 210.44 },
+    { soort: 'ceuvel_boot_b', x: 215 },
+    { soort: 'ceuvel_boot_d', x: 223.5 },
+    { soort: 'ceuvel_cafe', x: 239 },
+    { soort: 'flat_steiger', x: 266 },
+    { soort: 'steigerdoek', x: 268 },
+    { soort: 'sluisdeur', x: 282.44 },
+    { soort: 'dijkhuis_a_b', x: 297, y: 27 },
+    { soort: 'zuil', poster: 'noordoogst', x: 304, y: 27 },
   ],
   ladders: [],
   vijanden: [
@@ -65,84 +63,89 @@ export const noord1 = {
     // achterna tussen dijk en dijkhuisjes), een rijdende container in het laagland. Verder draait dit deel om de pont,
     // de toren en de schommel.
     // Q 1-12 (eigen verdeling): deel 1 = snoepautomaten, meeuwen van boven, veel fatbikes bij de pont en containers.
-    { naam: 'Snoepmech', x: 185, vloer: 29 },
-    // Tolhuistuin (design-pass 1-12): de reuzenpompoen in de moestuin stuitert je op de luifel; de bonenrank groeit tot boven
-    // de bomen (geheim muntenpad over de kruin van de iep). Zo leer je de twee voedselmechanieken van Noord.
-    { naam: 'Pompoen', x: 196.5, vloer: 34 },
-    { naam: 'Snoepmech', x: 241, vloer: 31 },
+    // Q 1-12: flink meer snoepautomaten (5 levens, overal te raken), geen pompoen en geen bonenstaken meer.
+    { naam: 'Snoepmech', x: 163, vloer: 34 },
+    { naam: 'Snoepmech', x: 185, vloer: 29 }, { naam: 'Snoepmech', x: 192, vloer: 34 },
+    // De Ceuvel: op het dak van de woonboot, tussen de boten, op het dakterras van het café
+    { naam: 'Snoepmech', x: 215, vloer: 30.4 }, { naam: 'Snoepmech', x: 221, vloer: 34 }, { naam: 'Snoepmech', x: 234, vloer: 28 },
+    // De flat in de steigers: op de tweede plank links, de derde plank rechts en op de bouwcontainers
+    { naam: 'Snoepmech', x: 258, vloer: 28.2 }, { naam: 'Snoepmech', x: 273, vloer: 25.3 }, { naam: 'Snoepmech', x: 274, vloer: 31 },
     // Fatbikes: de bestaande uit Nieuw-West (niet te verslaan, ontwijken). vloer 33.9: net boven de straat, anders rijdt hij niet weg.
     { naam: 'Fatbike', x: 100, vloer: 33.9 }, { naam: 'Fatbike', x: 116, vloer: 33.9 }, { naam: 'Fatbike', x: 128, vloer: 33.9 },
     { naam: 'Fatbike', x: 172, vloer: 33.9 },
-    { naam: 'Meeuw', x: 110, vloer: 34 }, { naam: 'Meeuw', x: 158, vloer: 34 }, { naam: 'Meeuw', x: 218, vloer: 31 },
-    { naam: 'Meeuw', x: 262, vloer: 31 },
+    { naam: 'Meeuw', x: 110, vloer: 34 }, { naam: 'Meeuw', x: 158, vloer: 34 }, { naam: 'Meeuw', x: 212, vloer: 34 },
+    { naam: 'Meeuw', x: 247, vloer: 34 }, { naam: 'Meeuw', x: 286, vloer: 34 },
     { naam: 'Container', x: 162, vloer: 34 },
-    { naam: 'Container', x: 249, vloer: 34 },
+    { naam: 'Container', x: 300, vloer: 27 },
     // De pont (Q 1-12: groot, twee verdiepingen, zonder getekende mensen): vaart van de steiger achter Centraal naar de
     // pontsteiger aan de Buiksloterweg. Onderdek, trapbordessen, bovendek en de daken van de twee stuurhuizen: overal
     // kun je op staan en meevaren.
     // Q (1-12): de pont lag te diep in het water (romp helemaal onder water). Nu 28 pixels hoger: je ziet de romp,
     // en vanaf de steiger stap je met een klein sprongetje aan boord.
     { naam: 'Pont', x: 50, vloer: 32.25, afstand: 17 },
-    { naam: 'Pontdek', x: 50, vloer: 32.25, dx: -149, dy: 48, b: 30 }, { naam: 'Pontdek', x: 50, vloer: 33.25, dx: 150, dy: 48, b: 30 },
-    { naam: 'Pontdek', x: 50, vloer: 32.25, dx: 0, dy: 67, b: 290 },
-    { naam: 'Pontdek', x: 50, vloer: 32.25, dx: -101, dy: 103, b: 76 }, { naam: 'Pontdek', x: 50, vloer: 33.25, dx: 109, dy: 103, b: 76 },
+    { naam: 'Pontdek', x: 50, vloer: 32.25, dx: -149, dy: 60, b: 30 }, { naam: 'Pontdek', x: 50, vloer: 33.25, dx: 150, dy: 60, b: 30 },
+    { naam: 'Pontdek', x: 50, vloer: 32.25, dx: 0, dy: 79, b: 290 },
+    { naam: 'Pontdek', x: 50, vloer: 32.25, dx: -101, dy: 115, b: 76 }, { naam: 'Pontdek', x: 50, vloer: 33.25, dx: 109, dy: 115, b: 76 },
+    // Q 1-12: mensen die meevaren (toeristen en buren, geen vijanden). Achter het hek op het onderdek, eentje boven.
+    { naam: 'Pontganger', x: 50, vloer: 32.25, dx: -70, dy: 0, art: 'nd_toerist_a' }, { naam: 'Pontganger', x: 50, vloer: 32.25, dx: 30, dy: 0, art: 'nd_fietser' },
+    { naam: 'Pontganger', x: 50, vloer: 32.25, dx: 150, dy: 0, art: 'nd_vader' }, { naam: 'Pontganger', x: 50, vloer: 32.25, dx: -30, dy: 79, art: 'nd_toerist_b' },
     // De glazenwassersbak aan de A'DAM Toren: gaat op en neer langs de gevel.
     { naam: 'Gondel', x: 131, vloer: 34, lift: 228 },
     // De schommel bovenop de A'DAM Toren ("over de rand"): slingert over de bouwput. Spring erop vanaf het uitkijkdek
     // en laat je los boven het dak van Overhoeks.
     { naam: 'Schommel', x: 140.5, vloer: 12.5, fase: 0 },
     // De schutboot in de Willem I-sluis: gaat met het water op en neer. Zo kom je op de hoge kade.
-    { naam: 'Sluisboot', x: 275, vloer: 34, lift: 116 },
+    { naam: 'Sluisboot', x: 287, vloer: 34, lift: 116 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 2, vloer: 34 }, { naam: 'Noorderling', x: 16, vloer: 34 }, { naam: 'Noorderling', x: 98, vloer: 34 },
-    { naam: 'Noorderling', x: 117, vloer: 34 }, { naam: 'Noorderling', x: 177, vloer: 34 }, { naam: 'Noorderling', x: 189, vloer: 34 },
-    { naam: 'Noorderling', x: 229, vloer: 34 }, { naam: 'Noorderling', x: 260, vloer: 31 },
+    { naam: 'Noorderling', x: 117, vloer: 34 }, { naam: 'Noorderling', x: 177, vloer: 34 }, { naam: 'Noorderling', x: 225, vloer: 34 },
+    { naam: 'Noorderling', x: 280, vloer: 34 },
   ],
   vanzelfPraten: [2, 3],
-  uitroep: [4],
-  praters: ['nd_visser', 'nd_fotograaf', 'nd_menno', 'nd_pont', 'nd_eye', 'nd_scooter', 'nd_tuin'],
+  uitroep: [4, 8],
+  praters: ['nd_visser', 'nd_fotograaf', 'nd_menno', 'nd_pont', 'nd_eye', 'nd_scooter', 'nd_tuin', 'nd_toon'],
   // Het tweetal van het fotoproject staat samen: de schrijver naast de fotograaf.
   praterNaast: { 2: { figuur: 'nd_schrijver', dx: 1.1 } },
   knuffelZinnen: {
     Noorderling: ['Goeiemorgen!', 'Ach, lief!', 'Welkom in Noord!', 'Ga je ook naar de markt?', 'Wat een held!'],
   },
   kaart: [
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                 o o o o                                                                                                                                                            ",
-    "                                                                                                                                                                                                    o o o o o o o o                                                                                 ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                           o o o o                                                                                                                                                  ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                                   o                                                                                                                                                        o o     ",
-    "                                                                                                                                                                                                                      o o                                                                           ",
-    "                                                                                                                                                                                                                                                                                                    ",
-    "                                                                                                                         o         o      ##          o  o  o  o             o o o                                                                                                                  ",
-    "                                                                                                                      o                   ##                                                                                                                                                        ",
-    "                                                o    o    o    o    o    o    o    o                               o                      ##                                                                                                                                    o o o               ",
-    "                                                                                                                o                  o      ##                                                                                 o   o   o         o          o   o                         ############",
-    "                                                                                                             o                            ##                                  o  o  o  o  o  o                                                                                          ############",
-    "                                                                                                     o o oo                               ##                                                                                                                                            ############",
-    "                                                                                                                                   o      ##                                                                     C                          N                         C                 ############",
-    "                                                                                      o o o                                               ##                                                                    ############            ##############            ############          ############",
-    "                                                                                                                                          ##                                                                    ############            ##############            ############          ############",
-    "    P  N  N  N      C                                                                           CN                            C           ##                              C  N                    N             ############            ##############            ############          ############",
-    "##########################                                                                  ########         ###############################           #####################################################################   ###############################    ############          ############",
-    "##########################                                                                  ########         ###############################           #####################################################################   ###############################    ############          ############"
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                 o o o o                                                                                                                              o  o  o  o  o                               ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                        o o o o o o o                             ",
+    "                                                                                                                                           o o o o                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                   o                                                                                                                            o o o o o o                            o o        ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                                                                                                                                                                                                                  ",
+    "                                                                                                                         o         o      ##          o  o  o  o             o o o                                                      o o o o                                                                   ",
+    "                                                                                                                      o                   ##                                                                                                                              ####                 o                  ",
+    "                                                o    o    o    o    o    o    o    o                               o                      ##                                                                                                     o o                      ####               o   o   N C          ",
+    "                                                                                                                o                  o      ##                                                                    oo                                                        ####                     ###############",
+    "                                                                                                             o                            ##                                  o  o  o  o  o  o                 o  o                                                       ####                     ###############",
+    "                                                                                                     o o oo                               ##                                                            o o o        o o o                                                ####                     ###############",
+    "                                                                                                                                   o      ##                                                                                                                              ####                     ###############",
+    "                                                                                      o o o                                               ##                                                                                                                              ##########               ###############",
+    "                                                                                                                                          ##                                                                                                                              ##########               ###############",
+    "    P  N  N  N      C                                                                           CN                            C           ##                              C  N                    N    C                                                   N C            ##########   C           ###############",
+    "##########################                                                                  ########         ###############################           ########################################################    #######################################################################         ###############",
+    "##########################                                                                  ########         ###############################           ########################################################    #######################################################################         ###############"
   ],
   bordjes: [
     { x: 3, y: 29, tekst: 'Steiger achter Centraal' },
@@ -152,9 +155,10 @@ export const noord1 = {
     { x: 126, y: 27, tekst: "A'DAM Toren" },
     { x: 145, y: 29, tekst: 'Bouwput Overhoeks' },
     { x: 170, y: 29, tekst: 'Tolhuistuin' },
-    { x: 209, y: 26, tekst: 'Buiksloterweg' },
-    { x: 266, y: 26, tekst: 'Willem I-sluis' },
-    { x: 288, y: 22, tekst: 'naar Noorderpark  >>' },
+    { x: 197, y: 29, tekst: 'De Ceuvel' },
+    { x: 254, y: 29, tekst: 'Buiksloterham' },
+    { x: 280, y: 29, tekst: 'Willem I-sluis' },
+    { x: 302, y: 22, tekst: 'naar Noorderpark  >>' },
   ],
   gesprekken: [
     [ // 1 visser op de Buiksloterweg
@@ -195,6 +199,14 @@ export const noord1 = {
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Welkom in de Tolhuistuin! Hier kweken buren samen sla, bonen en kruiden.' },
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Maar de laatste tijd verdwijnt onze oogst. Een enorme grijpmachine pakt alles, voor de grote ketens. Wij zien er niks meer van terug.' },
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Ze noemen ze De Grote Grijpers. Ze zitten bij Het Groene Veld, helemaal in het noorden. Bij NoordOogst weten ze meer.' },
+    ],
+    [ // 8 de Ceuvelmaker bij Café de Ceuvel (likeness, Q 1-12; geen naam in het spel)
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Hé {naam}! Welkom op De Ceuvel. Hier stond vroeger een scheepswerf. De grond zat vol gif.' },
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Wij hebben oude woonboten op het land gezet. Nu zijn het werkplaatsen en ateliers, met zonnepanelen en composttoiletten. En dit café.' },
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Al die planten om de boten? Die maken de grond langzaam weer schoon. Alles hier hebben we zelf gebouwd, met afgedankt materiaal.' },
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Maar ons contract loopt af. Dan moeten we weg en komen hier nieuwe woningen. Zie je die flat in de steigers? Zo gaat dat hier.' },
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Met de buren maken we een plan om De Ceuvel te houden. Want wat de buurt zelf bouwt, mag niet wijken.' },
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Wil je naar de sluis? De stoep langs de flat is dicht. Klim maar over de steiger, maar pas op voor die automaten.' },
     ],
   ],
 };

@@ -11,7 +11,7 @@ import { graaien } from './gedrag/zuid.js';
 import { twijfel, grijzeKopie } from './gedrag/ceremonie.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
-import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, pompoen, bonusfolder, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
+import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, pontGanger, pompoen, bonusfolder, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
@@ -252,10 +252,14 @@ const LIJST = [
   // Deel 1, het IJ: de pont (vaart, je rijdt mee), futen (stapstenen die onderduiken), palingen uit de kademuur,
   // weggelopen deelscooters, en de glazenwassersbak aan de A'DAM Toren (lift).
   { naam: 'Pont', level: 'Noord', b: 740, h: 8, kleur: 0x2d5fa8, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
-    zwaartekracht: false, botst: false, hoogte: -8, pogoBaar: false, knuffel: false, gedrag: [pontVaart()] },
+    zwaartekracht: false, botst: false, hoogte: -8, loopvlak: 12, pogoBaar: false, knuffel: false, gedrag: [pontVaart()] },
   // Bovendek, stuurhuisdaken en trapbordessen van de pont (Q 1-12: de pont is groot, twee verdiepingen).
   { naam: 'Pontdek', level: 'Noord', b: 290, h: 6, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [pontDek()] },
+  // Mensen die meevaren op de pont (Q 1-12): toeristen en buurtbewoners. Geen vijanden.
+  { naam: 'Pontganger', level: 'Noord', b: 18, h: 40, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij', vriendelijk: true,
+    zwaartekracht: false, botst: false, pogoBaar: false, art: ['nd_toerist_a', 'nd_toerist_b', 'nd_fietser', 'nd_vader'], gedrag: [pontGanger()],
+    zinnen: ['Wat een uitzicht!', 'Is dit echt gratis?', 'Zwaai eens naar het EYE!', 'Ik ga elke dag zo naar mijn werk.', 'Kijk, de A\'DAM Toren!', 'Foto! Foto!'] },
   { naam: 'Fuut', level: 'Noord', b: 24, h: 10, kleur: 0x8a5a3a, onkwetsbaar: false, vast: true, draagbaar: true, schade: 0, levens: 99,
     zwaartekracht: false, botst: false, pogoBaar: true, knuffel: false, gedrag: [fuutDuik()] },
   { naam: 'Paling', level: 'Noord', b: 30, h: 10, kleur: 0x5a6a2a, levens: 99, knuffel: false, pogoBaar: true,
@@ -269,7 +273,7 @@ const LIJST = [
   { naam: 'Schommel', level: 'Noord', b: 40, h: 8, kleur: 0xd2122e, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false,
     gedrag: [kraanSlinger({ lengte: 72, hoek: 62, tijd: 3.6, haak: 14 })] },
-  { naam: 'Sluisboot', level: 'Noord', b: 60, h: 8, kleur: 0x2f7a3a, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+  { naam: 'Sluisboot', level: 'Noord', b: 72, h: 8, kleur: 0x2f7a3a, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift({ snelheid: 40, wachtMs: 1600, kabels: false })] },
   // Bonusfolder (Q 1-12, deel 3): reclamefolder die naar je toe fladdert. Eén klap.
   { naam: 'Bonusfolder', level: 'Noord', b: 22, h: 20, kleur: 0xf2c230, levens: 1, knuffel: 'ko', schade: 1, pogoBaar: true,
@@ -288,7 +292,7 @@ const LIJST = [
   { naam: 'Grondgrijper', level: 'Noord', b: 136, h: 76, kleur: 0xd8a020, onkwetsbaar: true, vast: true, draagbaar: true, schade: 2,
     zwaartekracht: false, botst: false, knuffel: false, pogoBaar: true, gedrag: [grondgrijper()] },
   // Snoepautomaat-mech A/B/C (deel 2 en 3): gatling met blikjes, lang salvo, dan afkoelen en kwetsbaar.
-  { naam: 'Snoepmech', level: 'Noord', b: 34, h: 40, kleur: 0xb83a2a, levens: 3, knuffel: 'ko', schade: 1,
+  { naam: 'Snoepmech', level: 'Noord', b: 34, h: 40, kleur: 0xb83a2a, levens: 5, knuffel: 'ko', schade: 1,
     art: ['vijand_Snoepmech_a', 'vijand_Snoepmech_b', 'vijand_Snoepmech_c'], gedrag: [snoepmech()] },
   // Levende gifspuit B (deel 4, moestuinen): pompt zich op en spuit een boog gif die als plas blijft liggen.
   { naam: 'Gifspuit', level: 'Noord', b: 26, h: 38, kleur: 0xe8e4dc, levens: 2, knuffel: 'ko', schade: 1,

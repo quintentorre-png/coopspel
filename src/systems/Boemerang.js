@@ -59,6 +59,13 @@ export function werkBoemerangBij(scene, dt) {
     s.vlak.setPosition(s.x - s.vlak.width / 2, s.y - s.vlak.height / 2);
     const vanX = s.x - (s.rx || (s.terug ? -1 : 1)) * 40;
     scene.vijanden.controleerSlag(s.vlak, vanX, s.kracht);
+    // Onverwoestbare dingen (een fatbike, Q 1-12) kaatsen de schijf meteen terug.
+    if (!s.terug && scene.vijanden.lijst.some((v) => v.active && v.visible && v.body.enable && v.soort.onkwetsbaar && !v.soort.vriendelijk
+      && !v.soort.draagbaar && Phaser.Geom.Intersects.RectangleToRectangle(s.vlak, v.getBounds()))) {
+      s.terug = true; s.tijd = Math.max(s.tijd, 400);
+      const k = scene.add.circle(s.x, s.y, 4, 0xffffff).setDepth(20);
+      scene.tweens.add({ targets: k, alpha: 0, scale: 2.2, duration: 160, onComplete: () => k.destroy() });
+    }
     if (scene.baas) scene.baas.raakSlag(s.vlak);
     scene.lvl.blokken.getChildren().forEach((blok) => {
       if (blok.active && Phaser.Geom.Intersects.RectangleToRectangle(s.vlak, blok.getBounds())) scene.breekBlok(blok);
