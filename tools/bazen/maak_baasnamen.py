@@ -12,6 +12,7 @@ L = {
     'C': ["01111", "11000", "11000", "11000", "11000", "11000", "01111"],
     'D': ["11110", "11011", "11011", "11011", "11011", "11011", "11110"],
     'E': ["11111", "11000", "11000", "11110", "11000", "11000", "11111"],
+    'F': ["11111", "11000", "11000", "11110", "11000", "11000", "11000"],
     'G': ["01111", "11000", "11000", "11011", "11001", "11001", "01111"],
     'H': ["11011", "11011", "11011", "11111", "11011", "11011", "11011"],
     'I': ["1111", "0110", "0110", "0110", "0110", "0110", "1111"],
@@ -72,7 +73,7 @@ def naam(woord, verloop, S=2, gat=3, rand=3, gloed=None):
 GOUD = [CREME, GEEL, GEEL, GEEL, C('#e8a87c'), C('#cf7c56'), C('#a8543f')]
 for sleutel, tekst in [('oude_economie', 'DE OUDE ECONOMIE'), ('olie_monster', 'HET OLIE-MONSTER'),
                        ('grote_grijpers', 'DE GROTE GRIJPERS'), ('status_quo', 'STATUS QUO'),
-                       ('mister_money', 'MISTER MONEY')]:
+                       ('mister_money', 'MISTER MONEY'), ('fossiel', 'FOSSIEL')]:
     # Q 1-12: de voedselwereld krijgt een groene rand.
     im = naam(tekst, GOUD, gloed=C('#4fa03a') if sleutel == 'grote_grijpers' else None)
     im.save(UIT + f'naam_{sleutel}.png'); print(sleutel, im.size)
