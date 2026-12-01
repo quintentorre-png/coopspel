@@ -103,8 +103,15 @@ class Verschijning {
       slot.add(s.add.rectangle(0, 2, 12, 10, 0xf2b33d).setStrokeStyle(1, 0x7a3b33));
       s.tweens.add({ targets: slot, alpha: 1, y: slot.y + 4, duration: 300, onComplete: () => s.time.delayedCall(700, klaar) });
     } else if (d === 'stekker') {
-      const flits = s.add.rectangle(s.cameras.main.worldView.centerX, s.cameras.main.worldView.centerY, 400, 224, 0x1a1423, 0).setDepth(30);
-      s.tweens.add({ targets: flits, fillAlpha: 0.45, duration: 200, yoyo: true, hold: 900, onComplete: () => { flits.destroy(); klaar(); } });
+      // Hij trekt de stekker eruit: een paar vonken bij de stekker (Q 1-12: het scherm wordt niet meer donker).
+      const stekker = s.add.rectangle(x, this.vloer - 22, 6, 4, 0x2a2a30).setStrokeStyle(1, 0x9a96a3).setDepth(8);
+      for (let i = 0; i < 10; i++) {
+        const v = s.add.rectangle(x, this.vloer - 22, 2, 2, i % 2 ? 0xfff2a0 : 0xf2b33d).setDepth(8);
+        s.tweens.add({ targets: v, x: x + Phaser.Math.Between(-16, 16), y: v.y + Phaser.Math.Between(-14, 6), alpha: 0,
+          delay: i * 40, duration: 450, onComplete: () => v.destroy() });
+      }
+      s.tweens.add({ targets: stekker, x: x + (this.beeld.flipX ? -14 : 14), duration: 250, ease: 'Back.out',
+        onComplete: () => s.time.delayedCall(900, () => { stekker.destroy(); klaar(); }) });
     } else if (d === 'meten') {
       s.tweens.add({ targets: this.beeld, x: this.x + 30, duration: 700, yoyo: true, onComplete: klaar });
     } else klaar();
