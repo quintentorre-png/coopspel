@@ -46,6 +46,15 @@ function uitBeeld(v) {
 // Supporter (Q 30-11, ronde 2): duwt NIET. Het zijn er gewoon zo veel dat ze vóór je langs stromen
 // en je het overzicht kwijtraakt: ze lopen in de voorgrond (over de held heen) naar de metro.
 // Slaan doet niks ("Hé, rustig!"); een knuffel vinden ze prima.
+// Q 1-12: in de drukte bij de ArenA (supporters en scooters samen) staan er hooguit twee ballonnetjes tegelijk.
+function drukte(v, tekst) {
+  const s = v.scene; const nu = s.time.now;
+  s.zoBoos = (s.zoBoos || []).filter((t) => t > nu);
+  if (s.zoBoos.length >= 2 || nu < (s.zoBoosT || 0)) return false;
+  s.zoBoos.push(nu + 1800); s.zoBoosT = nu + 450;
+  s.zegIets(v, tekst);
+  return true;
+}
 const LIEDJES = ['Wij zijn Ajax!', 'Olé olé olé!', 'Kampioenen!', 'Wat een goal!', 'Ajax, Ajax!', 'Op naar de metro!', 'Drie-nul!'];
 export const supporterStroom = ({ snelheid = 58, gebied = 520, wachtMin = 100, wachtMax = 900 } = {}) => () => ({
   start(v) {
@@ -73,14 +82,15 @@ export const supporterStroom = ({ snelheid = 58, gebied = 520, wachtMin = 100, w
     // Niet iedereen tegelijk: hooguit één liedje per anderhalve seconde in de hele groep.
     if (!v.gezongen && v.x < cam.right - 40 && Math.random() < 0.01 && v.scene.time.now > (v.scene.zoLiedT || 0)) {
       v.gezongen = true; v.scene.zoLiedT = v.scene.time.now + 1500;
-      v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(LIEDJES));
+      drukte(v, Phaser.Utils.Array.GetRandom(LIEDJES));
     }
     if (uitBeeld(v)) verstop(v, wachtMin + Math.random() * (wachtMax - wachtMin));
   },
   bijRaak(v) {
+    // Q 1-12: als je in de drukte slaat reageren er hooguit twee tegelijk, niet de hele groep.
     if (v.inBeeld && v.scene.time.now > (v.boosT || 0)) {
       v.boosT = v.scene.time.now + 1500;
-      v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Hé, rustig!', 'Wij hebben gewonnen, man!', 'Doe normaal!']));
+      drukte(v, Phaser.Utils.Array.GetRandom(['Hé, rustig!', 'Wij hebben gewonnen, man!', 'Doe normaal!']));
     }
     return false;
   },
@@ -539,7 +549,7 @@ export const scooterStroom = ({ snelheid = 130, gebied = 520, wachtMin = 2600, w
     const cam = s.cameras.main.worldView;
     if (!v.getoeterd && v.x < cam.right - 10) {
       v.getoeterd = true;
-      if (Math.random() < 0.6) s.zegIets(v, kies(['Toet toet!', 'Opzij!', 'Bezorging!', 'Brrrm!']));
+      if (Math.random() < 0.6) drukte(v, kies(['Toet toet!', 'Opzij!', 'Bezorging!', 'Brrrm!']));
     }
     if (Math.random() < 0.3) {
       const w = s.add.circle(b.right + 2, b.bottom - 6, Phaser.Math.Between(2, 4), 0x5a5a5e, 0.7).setDepth(12.3);
@@ -548,11 +558,11 @@ export const scooterStroom = ({ snelheid = 130, gebied = 520, wachtMin = 2600, w
     if (uitBeeld(v)) verstop(v, wachtMin + Math.random() * (wachtMax - wachtMin));
   },
   bijRaak(v) {
-    if (v.inBeeld && v.scene.time.now > (v.boosT || 0)) { v.boosT = v.scene.time.now + 1500; v.scene.zegIets(v, 'Hé, mijn scooter!'); }
+    if (v.inBeeld && v.scene.time.now > (v.boosT || 0)) { v.boosT = v.scene.time.now + 1500; drukte(v, 'Hé, mijn scooter!'); }
     return false;
   },
   bijAanraking(v) { return !v.inBeeld; },
-  bijHeldGeraakt(v) { v.scene.zegIets(v, 'Kijk uit, man!'); },
+  bijHeldGeraakt(v) { drukte(v, 'Kijk uit, man!'); },
 });
 
 // Rendementdenker (Q 1-12): een groot brein in een pak. Slentert heen en weer, kijkt je aan, laadt op

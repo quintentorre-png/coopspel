@@ -36,6 +36,10 @@ const BEK = [112, 38];                // waar de olie en het vuur uit komen
 const BIJT = [92, 14, 140, 60];       // de kaken op het verste punt van de uitval
 const LIJF = [24, 34, 108, 124];
 const HELLING = 8;                    // graden voorover tijdens het hijgen
+// De staart (Q 1-12: "je hebt de T-rex zonder staart getekend"): het plaatje houdt bij de heup op, dus de rest van
+// de staart is een ketting kolenwervels die in code meezwaait. Dikte per wervel, van de heup naar het puntje.
+const WERVELS = [11, 10, 9, 8, 7, 6, 5, 4, 3];
+const WERVEL_AFSTAND = 6.5;
 const KRETEN = {
   intro: 'Groene stroom? Van de buurt zelf? Ik ben driehonderd miljoen jaar oud. Ik ben hier de baas!',
   fase2: 'Genoeg gespeeld! Fossiel & Co wint ALTIJD!',
@@ -65,10 +69,95 @@ export class Fossiel extends OlieMonster {
     this.bijtVlak = null;
     this.vuurtjes = [];
     this.pufT = 0;
+    this.maakStaart();
+    // De glanzende schedel (alleen tijdens het hijgen zichtbaar).
+    this.glans = scene.add.sprite(0, 0, 'fossiel_schedel', 0).setOrigin(0.5, 1).setScale(S).setDepth(8.1).setVisible(false);
     this.openTreffers = 0;
   }
 
   get k() { return TEMPO[this.fase]; }
+
+  // ---------- De staart
+  maakStaart() {
+    const s = this.s;
+    this.wervels = WERVELS.map((dik, i) => {
+      const sleutel = 'fossiel_wervel_' + dik;
+      if (!s.textures.exists(sleutel)) {
+        const b = dik + 4; const h = dik + 6;
+        const g = s.make.graphics({ x: 0, y: 0, add: false });
+        // donker kolenbot met een zwarte rand, een lichtere bovenkant, een stekel en een gloeiend puntje
+        g.fillStyle(0x0c0a09, 1).fillRoundedRect(0, 4, b, dik + 1, Math.min(3, dik / 2));
+        g.fillStyle(0x2a2420, 1).fillRoundedRect(1, 5, b - 2, dik - 1, Math.min(2, dik / 2 - 1));
+        g.fillStyle(0x4a4038, 1).fillRect(2, 5, b - 4, Math.max(1, Math.floor(dik / 4)));
+        g.fillStyle(0x0c0a09, 1).fillTriangle(b / 2 - 2, 5, b / 2 + 2, 5, b / 2 + 1, Math.max(0, 4 - dik / 3));
+        if (dik >= 6) g.fillStyle(0xf2a03d, 1).fillRect(Math.floor(b / 2), 5 + Math.floor(dik / 2), 1, 1);
+        g.fillStyle(0x16130f, 1).fillRect(b / 2 - 1, 4 + dik + 1, 2, 1);   // oliedruppel
+        g.generateTexture(sleutel, b, h);
+        g.destroy();
+      }
+      return s.add.image(0, 0, sleutel).setScale(S).setDepth(7.9 - i * 0.001).setVisible(false);
+    });
+    this.staartKnik = 0;   // extra zwaai (staartzwaai-aanval)
+    this.heupen = {};
+  }
+
+  // Waar de staart uit het plaatje komt: de linkerrand van het lijf (per beeld één keer opgezocht).
+  heup() {
+    const d = this.d; const f = d.frame;
+    const sleutel = f.texture.key + ':' + f.name;
+    if (!this.heupen[sleutel]) {
+      const tx = this.s.textures;
+      let gevonden = [2, 62];
+      for (let x = 0; x < 40 && gevonden[0] === 2; x++) {
+        const ys = [];
+        for (let y = 30; y < 124; y++) if (tx.getPixelAlpha(x, y, f.texture.key, f.name) > 0) ys.push(y);
+        if (ys.length >= 3) { gevonden = [x + 2, Math.round((ys[0] + ys[Math.min(ys.length - 1, 12)]) / 2)]; break; }
+      }
+      this.heupen[sleutel] = gevonden;
+    }
+    return this.heupen[sleutel];
+  }
+
+  staartBijwerken() {
+    const d = this.d;
+    const zie = d.visible && d.alpha > 0.02;
+    this.wervels.forEach((w) => w.setVisible(zie));
+    if (!zie) return;
+    const r = d.flipX ? 1 : -1;            // de staart wijst naar achteren
+    let p = this.punt(this.heup());
+    const ligt = d.stand === 'verslagen';
+    const t = this.tijd;
+    const tint = d.isTintFill ? null : d.tintTopLeft;
+    this.wervels.forEach((w, i) => {
+      const deel = i / this.wervels.length;
+      // licht omlaag bij de heup, het puntje krult omhoog; zwaait zachtjes, bij de staartzwaai flink
+      let hoek = 0.2 - deel * 0.55 + Math.sin(t * 3 - i * 0.55) * 0.12 * (0.4 + deel) + this.staartKnik * (0.4 + deel);
+      if (ligt) hoek = 0.35 - deel * 0.25;
+      hoek += r < 0 ? d.rotation : -d.rotation;
+      const stapX = Math.cos(hoek) * WERVEL_AFSTAND * S * r;
+      const stapY = Math.sin(hoek) * WERVEL_AFSTAND * S;
+      p = { x: p.x + stapX, y: Math.min(p.y + stapY, this.vloer + ZAK - 3) };
+      w.setPosition(p.x, p.y).setRotation(r < 0 ? -hoek : hoek).setAlpha(d.alpha);
+      if (d.isTintFill) w.setTintFill(0xffffff); else if (tint !== 0xffffff) w.setTint(tint); else w.clearTint();
+    });
+  }
+
+  // Een glinster op zijn schedel: hier moet je slaan.
+  sterretje(x, y) {
+    const st = this.s.add.star(x, y, 4, 1, 5, 0xffffff).setDepth(8.2);
+    this.s.tweens.add({ targets: st, scale: 0, angle: 90, duration: 380, onComplete: () => st.destroy() });
+  }
+
+  glansBijwerken() {
+    const d = this.d; const g = this.glans;
+    const aan = d.visible && this.raakbaar && d.stand === 'hijg' && !this.over;
+    g.setVisible(aan);
+    if (!aan) return;
+    const beeld = d.texture.key === 'fossiel_stil' ? d.frame.name : 0;
+    g.setFrame(beeld).setPosition(d.x, d.y).setFlipX(d.flipX).setAngle(d.angle);
+    g.setAlpha(0.5 + 0.45 * (0.5 + 0.5 * Math.sin(this.tijd * 10)));
+    if (this.tijd > (this.blinkT || 0)) { this.blinkT = this.tijd + 0.5; const k = this.punt([102, 18]); this.sterretje(k.x + (Math.random() - 0.5) * 16, k.y + (Math.random() - 0.5) * 10); }
+  }
 
   // 'hijg' is het rustige ademen, langzaam, met de kop voorover (zie hijg()).
   speel(naam, herstart = true) {
@@ -82,7 +171,9 @@ export class Fossiel extends OlieMonster {
   punt([px, py]) {
     const d = this.d;
     const x = d.flipX ? 128 - px : px;
-    return { x: d.x - 64 * S + x * S, y: d.y - 128 * S + py * S };
+    const dx = (x - 64) * S; const dy = (py - 128) * S;
+    const c = Math.cos(d.rotation); const sn = Math.sin(d.rotation);
+    return { x: d.x + dx * c - dy * sn, y: d.y + dx * sn + dy * c };
   }
 
   // Hij is zo groot dat een ballon boven zijn kop uit beeld valt: zijn ballon staat voor zijn bek,
@@ -190,6 +281,8 @@ export class Fossiel extends OlieMonster {
     }
     const ms = dt * 1000;
     this.tijd += dt;
+    this.staartBijwerken();
+    this.glansBijwerken();
     this.d.onkw = Math.max(0, this.d.onkw - ms);
     // Hijgen: stoomwolkjes uit zijn neus.
     if (this.d.stand === 'hijg' && this.tijd > this.pufT) { this.pufT = this.tijd + 0.4; this.puf(); }
@@ -510,6 +603,7 @@ export class Fossiel extends OlieMonster {
         s.tweens.add({ targets: veeg, scaleX: 1, duration: 160 });
         s.tweens.add({ targets: veeg, alpha: 0, delay: 260, duration: 250, onComplete: () => veeg.destroy() });
         s.cameras.main.shake(120, 0.005);
+        s.tweens.add({ targets: this, staartKnik: 0.9, duration: 120, yoyo: true, hold: 200 });
         this.later(380, () => { this.staartVlak = null; this.d.setFlipX(!this.d.flipX); });
       });
       this.later(1000 / this.k, () => this.hijg(1600));
