@@ -16,6 +16,8 @@ export class BootScene extends Phaser.Scene {
     laadArt(this, this.keuze.art);
     laadKaartArt(this);
     laadBaasNamen(this);
+    // Grote munt (10 munten waard), voor alle werelden: tools/algemeen/maak_grote_munt.py
+    this.load.spritesheet('munt_groot', 'assets/algemeen/munt_groot.png', { frameWidth: 16, frameHeight: 16 });
     geluid.laadAlles();   // effecten alvast klaarzetten, zodat het eerste geluid niet stil blijft
   }
 

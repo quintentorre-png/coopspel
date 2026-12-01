@@ -395,6 +395,13 @@
    "linksboven": true,
    "diepte": 1,
    "_waarom": "spoorviaduct Muiderpoort met bogen"
+  },
+  {
+   "bestand": "dingen/station_muiderpoort.png",
+   "x": 229,
+   "y": 22,
+   "diepte": -3,
+   "_waarom": "Q 1-12: stationsgebouw Muiderpoort op het perron"
   }
  ],
  "onzichtbaar": [

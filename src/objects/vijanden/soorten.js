@@ -194,7 +194,7 @@ const LIJST = [
     gedrag: [snoekSprong({ pauze: 2600, kracht: 360, zwaarte: 650 })] },
   // Aalscholver: zit op een meerpaal zijn vleugels te drogen, vliegt op als je dichtbij en in beeld bent.
   // Dan mikt hij, duikt schuin recht op je af en blijft even met zijn snavel in de grond steken (Q 30-11).
-  { naam: 'Aalscholver', level: 'Oost', b: 28, h: 14, kleur: 0x2e2639, levens: 1, knuffel: 'ko', koOnderaan: true,
+  { naam: 'Aalscholver', level: 'Oost', b: 22, h: 11, kleur: 0x2e2639, levens: 1, knuffel: 'ko', koOnderaan: true,
     zwaartekracht: false, botst: false, vervanger: 'vijand_Meeuw',
     gedrag: [opvliegen({ paal: 'aalscholver_paal', dichtbij: 130, hoogte: 70, aanval: steekDuik })] },
   // Huizenbubbel (Q: veel in dit verticale level): zweeft naar je toe, groeit, knalt vanzelf als je hem niet doorprikt.
@@ -234,7 +234,7 @@ const LIJST = [
       ko: ['...nee? Wacht eens even...', 'Huh? Waar ben ik?', 'Wacht, het kan ook anders?'] } },
   // Horde: onzichtbaar; als je voorbij bent komen er systeemverdedigers van links achter je aan.
   { naam: 'Horde', level: 'Oost', b: 8, h: 8, levens: 1, onkwetsbaar: true, schade: 0, verborgen: true,
-    zwaartekracht: false, botst: false, gedrag: [horde({ aantal: 5, elkeMs: 900 })] },   // Q 1-12: minder vijanden in Oost 4
+    zwaartekracht: false, botst: false, gedrag: [horde({ aantal: 4, elkeMs: 900 })] },   // Q 1-12: minder vijanden in Oost 4 (en later nog 0,7x)
   { naam: 'Huurverhoger', level: 'Oost', b: 18, h: 34, kleur: 0x989898, levens: 2,
     gedrag: [afstandHouden({ dichtbij: 100, ver: 180, snelheid: 25 }),
       gooienBoog({ pauze: 2200, bereik: 220, kracht: 1.1, steedsSneller: true, kleur: 0xffffff })] },

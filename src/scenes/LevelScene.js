@@ -297,7 +297,11 @@ export class LevelScene extends Phaser.Scene {
     // zodat je ziet waar je heen gaat.
     const cam = this.cameras.main;
     const kijkOp = b.vast('omhoog') || held.body.velocity.y < -40 || held.klimt;
-    const doel = kijkOp ? 70 : 24;
+    // Q 1-12: zit er boven je alleen lucht (geen grond, daken, munten of vijanden), dan kijkt de camera
+    // niet zo ver omhoog: daar heb je niets aan. Dan zie je meer van wat onder en naast je is.
+    this.bovenCheck = (this.bovenCheck || 0) - dt;
+    if (this.bovenCheck <= 0) { this.bovenCheck = 0.25; this.allesLeegBoven = this.leegBoven(held); }
+    const doel = this.allesLeegBoven ? (kijkOp ? 34 : 8) : (kijkOp ? 70 : 24);
     cam.followOffset.y += (doel - cam.followOffset.y) * Math.min(1, dt * (kijkOp ? 4 : 2));
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
     this.vijanden.bijwerken(dt);
@@ -419,9 +423,18 @@ export class LevelScene extends Phaser.Scene {
   zetVijandNeer(naam, x, y) { return this.vijanden.zetNeer(naam, x, y); }
 
   pakMunt(munt) {
+    const waarde = munt.waarde || 1;
+    if (waarde > 1) {
+      // Grote munt: hoger muntgeluid, even een glinstering en de waarde in beeld.
+      geluid.effect('munt', { toon: 1.5 });
+      this.time.delayedCall(90, () => geluid.effect('munt', { toon: 1.8 }));
+      const t = this.add.text(munt.x, munt.y - 8, `+${waarde}`, {
+        fontFamily: 'monospace', fontSize: '10px', fontStyle: 'bold', color: '#f2b33d', stroke: '#1a1423', strokeThickness: 3,
+      }).setOrigin(0.5, 1).setDepth(30);
+      this.tweens.add({ targets: t, y: t.y - 18, alpha: 0, duration: 900, onComplete: () => t.destroy() });
+    } else geluid.effect('munt');
     munt.destroy();
-    geluid.effect('munt');
-    this.munten += 1;
+    this.munten += waarde;
     this.hud.werkBij();
   }
 
@@ -633,6 +646,25 @@ export class LevelScene extends Phaser.Scene {
       fontFamily: 'monospace', fontSize: '10px', color: '#ffdd55', stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5, 1).setDepth(40);
     this.tweens.add({ targets: t, y: t.y - 6, alpha: 0, duration: 500, onComplete: () => t.destroy() });
+  }
+
+  // Is er boven de held (tot ruim een scherm hoog, een scherm breed) iets om naar te kijken of naartoe te gaan?
+  leegBoven(held) {
+    const x0 = held.x - 200; const x1 = held.x + 200;
+    const y1 = held.body.top - 20; const y0 = held.body.bottom - 220;
+    if (y1 <= y0) return false;
+    const binnen = (o) => o.active !== false && o.x >= x0 && o.x <= x1 && o.y >= y0 && o.y <= y1;
+    const laag = this.lvl.laag;
+    if (laag && laag.getTilesWithinWorldXY(x0, y0, x1 - x0, y1 - y0, { isNotEmpty: true }).length) return false;
+    const vlakken = this.lvl.dingVlakken ? this.lvl.dingVlakken.getChildren() : [];
+    if (vlakken.some((v) => v.x + v.width / 2 >= x0 && v.x - v.width / 2 <= x1 && v.y >= y0 && v.y <= y1)) return false;
+    if (this.lvl.munten.getChildren().some(binnen)) return false;
+    if (this.vijanden && this.vijanden.lijst.some((v) => !v.ko && binnen(v))) return false;
+    if ((this.lvl.personen || []).some(binnen)) return false;
+    // Een gebouw of toren als decor (bijv. station Muiderpoort) is ook de moeite van het bekijken waard.
+    if ((this.lvl.decorBeelden || []).some((d) => d.visible && d.getBounds().top < y1 - 24
+      && d.getBounds().bottom > y0 && d.getBounds().right > x0 && d.getBounds().left < x1)) return false;
+    return true;
   }
 
   // De camera blijft binnen de kamer (straat of binnen) waar x in ligt.
