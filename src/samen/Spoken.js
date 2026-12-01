@@ -1,0 +1,107 @@
+// Samen spelen (Q 1-12), stap 1: je ziet de andere spelers lopen, springen en slaan, met hun naam erboven.
+// Elke speler stuurt ongeveer 10 keer per seconde waar hij is en welk plaatje hij toont.
+// Wij tekenen de anderen een klein beetje 'achter' (VERTRAGING), zodat we tussen twee berichtjes
+// vloeiend kunnen schuiven. Zo zie je geen schokken, ook als er eens een berichtje laat is.
+//
+// Let op het gratis Supabase-plan: ongeveer 100 berichtjes per seconde voor alle kamers samen.
+// Daarom niet vaker dan 10 keer per seconde, en maar 1 keer per seconde als je stilstaat.
+import { kamer } from './Kamer.js';
+
+const ELKE_MS = 100;        // 10x per seconde als je beweegt
+const STIL_MS = 1000;       // 1x per seconde als er niets verandert
+const VERTRAGING = 150;     // zo ver 'achter' tekenen we de anderen
+
+const r1 = (n) => Math.round(n * 10) / 10;
+const r2 = (n) => Math.round(n * 100) / 100;
+
+// Wat we van een plaatje (held of zijn slag) doorsturen.
+function beeldVan(s) {
+  return [s.texture.key, s.frame.name, Math.round(s.x), Math.round(s.y), Math.round(s.angle),
+    s.flipX ? 1 : 0, s.flipY ? 1 : 0, r2(s.scaleX), r2(s.scaleY), r1(s.alpha), r2(s.originX), r2(s.originY)];
+}
+function zetBeeld(sprite, b) {
+  const [tex, frame, , , hoek, fx, fy, sx, sy, al, ox, oy] = b;
+  if (!sprite.scene.textures.exists(tex)) return false;
+  if (sprite.texture.key !== tex || sprite.frame.name !== frame) sprite.setTexture(tex, frame);
+  sprite.setAngle(hoek).setFlip(!!fx, !!fy).setScale(sx, sy).setAlpha(al * 0.92).setOrigin(ox, oy);
+  return true;
+}
+
+export function koppelSamen(scene) {
+  if (!kamer.aan) return;
+  const spoken = new Map();   // id -> { lijf, slag, naam }
+  let vorige = '';
+  let vorigeTijd = 0;
+
+  const maakSpook = (speler) => {
+    const lijf = scene.add.sprite(0, 0, scene.held.texture.key).setDepth(9).setVisible(false);
+    const slag = scene.add.sprite(0, 0, 'slag').setDepth(9).setVisible(false);
+    const naam = scene.add.text(0, 0, speler.naam, {
+      fontFamily: 'monospace', fontSize: '8px', color: kamer.kleurVan(speler.id), stroke: '#1a1423', strokeThickness: 3,
+    }).setOrigin(0.5, 1).setDepth(31).setVisible(false);
+    const spook = { lijf, slag, naam };
+    spoken.set(speler.id, spook);
+    return spook;
+  };
+  const weg = (id) => {
+    const s = spoken.get(id);
+    if (!s) return;
+    s.lijf.destroy(); s.slag.destroy(); s.naam.destroy();
+    spoken.delete(id);
+  };
+
+  // Mijn eigen stand doorsturen.
+  const stuurMij = () => {
+    const held = scene.held;
+    if (!held || !held.active) return;
+    // Bij een salto zonder eigen plaatjes is de held even onzichtbaar en draait een kopie (saltoBeeld).
+    const lijf = held.visible ? held : (held.saltoBeeld && held.saltoBeeld.visible ? held.saltoBeeld : held);
+    const slag = held.slagBeeld && held.slagBeeld.visible ? beeldVan(held.slagBeeld) : null;
+    const b = beeldVan(lijf);
+    const sleutel = JSON.stringify([scene.levelNaam, b, slag]);
+    const nu = performance.now();
+    if (sleutel === vorige && nu - vorigeTijd < STIL_MS) return;
+    if (nu - vorigeTijd < ELKE_MS) return;
+    vorige = sleutel; vorigeTijd = nu;
+    kamer.stuur('s', { id: kamer.ik.id, naam: kamer.ik.naam, sinds: kamer.ik.sinds, l: scene.levelNaam, b, sl: slag });
+  };
+
+  // De anderen tekenen, iets achter de werkelijkheid, vloeiend tussen twee berichtjes in.
+  const tekenAnderen = () => {
+    const tijd = performance.now() - VERTRAGING;
+    kamer.spelers.forEach((speler, id) => {
+      const snaps = speler.snaps;
+      const laatste = snaps[snaps.length - 1];
+      let spook = spoken.get(id);
+      // In een ander deel van het spel? Dan zie je hem niet.
+      if (!laatste || laatste.l !== scene.levelNaam) { if (spook) spook.lijf.setVisible(false), spook.slag.setVisible(false), spook.naam.setVisible(false); return; }
+      if (!spook) spook = maakSpook(speler);
+      // Twee berichtjes rond 'tijd' zoeken.
+      let a = snaps[0]; let b = laatste;
+      for (let i = snaps.length - 1; i > 0; i--) {
+        if (snaps[i - 1].ontvangen <= tijd) { a = snaps[i - 1]; b = snaps[i]; break; }
+      }
+      const t = b.ontvangen === a.ontvangen ? 1 : Phaser.Math.Clamp((tijd - a.ontvangen) / (b.ontvangen - a.ontvangen), 0, 1);
+      // Grote sprong (deur, checkpoint, terug op de kant)? Niet schuiven maar meteen erheen.
+      const ver = Math.abs(b.b[2] - a.b[2]) > 80 || Math.abs(b.b[3] - a.b[3]) > 80;
+      const x = ver ? b.b[2] : a.b[2] + (b.b[2] - a.b[2]) * t;
+      const y = ver ? b.b[3] : a.b[3] + (b.b[3] - a.b[3]) * t;
+      const nu = t < 1 ? a : b;
+      const zichtbaar = zetBeeld(spook.lijf, nu.b);
+      spook.lijf.setPosition(x, y).setVisible(zichtbaar);
+      if (nu.sl && zetBeeld(spook.slag, nu.sl)) spook.slag.setPosition(nu.sl[2] + (x - nu.b[2]), nu.sl[3] + (y - nu.b[3])).setVisible(true);
+      else spook.slag.setVisible(false);
+      if (spook.naam.text !== speler.naam) spook.naam.setText(speler.naam);
+      spook.naam.setColor(kamer.kleurVan(id));
+      spook.naam.setPosition(Math.round(x), Math.round(spook.lijf.getBounds().top) - 1).setVisible(zichtbaar);
+    });
+    spoken.forEach((s, id) => { if (!kamer.spelers.has(id)) weg(id); });
+  };
+
+  const elkBeeld = () => { stuurMij(); tekenAnderen(); };
+  scene.events.on('postupdate', elkBeeld);
+  scene.events.once('shutdown', () => {
+    scene.events.off('postupdate', elkBeeld);
+    [...spoken.keys()].forEach(weg);
+  });
+}

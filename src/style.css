@@ -88,3 +88,88 @@ html, body {
   src: url('../lib/fonts/VT323-Regular.ttf') format('truetype');
   font-display: block;
 }
+
+/* Samen spelen (src/samen/SamenMenu.js) */
+.samenscherm {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 6, 26, 0.6);
+  z-index: 20;
+  touch-action: auto;
+  -webkit-user-select: text;
+  user-select: text;
+  font-family: 'VT323', monospace;
+}
+.samenscherm form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  max-height: 92vh;
+  overflow: auto;
+  background: #1a1423;
+  border: 3px solid #f2b33d;
+  box-shadow: 0 0 0 3px #1a1423, 6px 6px 0 3px #000;
+}
+.samenscherm .kop { color: #f2b33d; font-size: 28px; letter-spacing: 2px; }
+.samenscherm label { color: #fff4b0; font-size: 20px; display: flex; gap: 8px; align-items: center; }
+.samenscherm .of { color: #b9aecb; font-size: 18px; }
+.samenscherm .rij { display: flex; gap: 8px; }
+.samenscherm input {
+  font: 22px 'VT323', monospace;
+  width: 8em;
+  padding: 3px 8px;
+  text-align: center;
+  color: #1a1423;
+  background: #efeae0;
+  border: 3px solid #000;
+  outline: none;
+}
+.samenscherm input.code { width: 4.5em; letter-spacing: 3px; text-transform: uppercase; }
+.samenscherm input.leeg { border-color: #d64045; }
+.samenscherm button {
+  font: 22px 'VT323', monospace;
+  padding: 2px 16px;
+  color: #1a1423;
+  background: #f2b33d;
+  border: 3px solid #000;
+  cursor: pointer;
+}
+.samenscherm button.alleen { background: none; border: none; color: #b9aecb; font-size: 18px; text-decoration: underline; }
+.samenscherm .melding { color: #ff8f8f; font-size: 18px; min-height: 1em; }
+
+#samenbord {
+  position: fixed;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  max-width: 70vw;
+  padding: 1px 6px;
+  background: rgba(26, 20, 35, 0.8);
+  border: 2px solid #000;
+  color: #efeae0;
+  font: 16px/1.1 'VT323', monospace;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#samenbord .tekst { overflow: hidden; text-overflow: ellipsis; }
+#samenbord b { font-weight: normal; }
+#samenbord .code { color: #fff; letter-spacing: 2px; }
+#samenbord i { color: #b9aecb; font-style: normal; }
+#samenbord button {
+  font: 16px 'VT323', monospace;
+  padding: 0 6px;
+  color: #1a1423;
+  background: #f2b33d;
+  border: 2px solid #000;
+  cursor: pointer;
+}
+#samenbord button.uit { background: #5a4a50; color: #efeae0; }
