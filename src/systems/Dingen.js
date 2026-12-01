@@ -15,7 +15,9 @@ export const DINGEN = {
   bushokje: { b: 57, h: 46, vlakken: [[0, 56, 45]] },
   container: { b: 64, h: 43, vlakken: [[2, 61, 41]] },
   lamp: { b: 20, h: 102, vlakken: [[0, 19, 97]], klim: [[10, 97, 0]] },
-  steiger: { b: 80, h: 139, vlakken: [[0, 79, 41], [0, 79, 79], [0, 79, 117]], klim: [[24, 117, 0]] },
+  steiger: { b: 80, h: 139, vlakken: [[0, 79, 41], [0, 79, 79], [0, 79, 117]], klim: [[24, 117, 0]],
+    // Leuning en kantbuizen per verdieping: alleen die van de vloer waar je op staat komt vóór je (Q).
+    hekjesUitPlaatje: true, hekjes: [[0, 64, 135, 118], [0, 64, 86, 79], [0, 64, 49, 43]] },
   vrachtwagen: { b: 159, h: 84, vlakken: [[2, 117, 83], [118, 146, 67]] },
   flat: { b: 118, h: 131, vlakken: [[41, 73, 46], [33, 81, 59], [33, 81, 90], [0, 117, 125]] },
   kraam_rood: { b: 39, h: 45, vlakken: [[0, 38, 43]] },
@@ -128,18 +130,20 @@ export function bouwDingen(scene, level, vloerY) {
       // Een voorkant (bijv. de leuning van de roltrap) komt vóór de held: dan loop je er echt in.
       // Hekjes van balkons (soort.hekjes = [x0, x1, hoogte boven, hoogte onder]): alleen het hek van het balkon
       // waar je op staat (of boven bent) komt vóór je; hekjes van balkons boven je blijven achter je (Q).
-      if (scene.textures.exists(`${sleutel}_voor`)) {
+      // soort.hekjesUitPlaatje: het hek zit al in het plaatje zelf (bijv. de steiger), dan knippen we het daaruit.
+      const voorBeeld = scene.textures.exists(`${sleutel}_voor`) ? `${sleutel}_voor` : (soort.hekjesUitPlaatje ? sleutel : null);
+      if (voorBeeld) {
         if (soort.hekjes && d.decor) {
           // Decor (geen balkons om op te staan): de hekjes horen gewoon bij de gevel, altijd achter iedereen.
-          scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(-1.5);
+          if (voorBeeld !== sleutel) scene.add.image(links, onder, voorBeeld).setOrigin(0, 1).setDepth(-1.5);
         } else if (soort.hekjes) {
-          const h = scene.textures.get(`${sleutel}_voor`).getSourceImage().height;
+          const h = scene.textures.get(voorBeeld).getSourceImage().height;
           soort.hekjes.forEach(([x0, x1, boven, onderkant]) => {
-            const beeld = scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(-1.5)
+            const beeld = scene.add.image(links, onder, voorBeeld).setOrigin(0, 1).setDepth(-1.5)
               .setCrop(x0, h - boven, x1 - x0, boven - onderkant);
             hekjes.push({ beeld, vloerY: onder - (onderkant - 1), links: links + x0, rechts: links + x1, boven: onder - boven, onder: onder - onderkant });
           });
-        } else scene.add.image(links, onder, `${sleutel}_voor`).setOrigin(0, 1).setDepth(26);
+        } else scene.add.image(links, onder, voorBeeld).setOrigin(0, 1).setDepth(26);
       }
     } else {
       // Grijs: een kader in de maat van het plaatje, en de vlakken iets lichter.
