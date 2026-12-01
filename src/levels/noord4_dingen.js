@@ -9,4 +9,11 @@ export const NOORD4_DINGEN = {
   zonnehuis: {b: 344, h: 184, zak: 6, vlakken: [[10, 182, 77], [30, 180, 137], [220, 262, 56], [220, 262, 112], [220, 262, 160], [182, 336, 182], [25, 45, 32], [115, 130, 32]], trappen: [[258, 4, 336, 37]]}, // Zonnehuis: de trap, vensterbanken, de goot, de nok, het hoge dak
   badhuis: {b: 128, h: 120, zak: 4, vlakken: [[2, 118, 32], [62, 100, 94], [22, 36, 97]], trappen: [[10, 34, 60, 92]]}, // oud badhuis: de luifel, het schuine dak op, de nok, de schoorsteen
   noordoogst: {b: 344, h: 157, zak: 11, vlakken: [[14, 92, 78], [30, 80, 22], [125, 210, 58], [212, 236, 46], [240, 290, 79], [245, 288, 48], [250, 285, 111], [295, 336, 54]], klim: [[262, 111, 0]]}, // NoordOogst: bijenkasten, boomkruinen, schuur met grasdak, uitkijktoren (ladder), pergola
+  kas: {b: 204, h: 118, vlakken: [[56, 148, 116], [24, 44, 82], [160, 184, 84]]}, // kas van NoordOogst: dak en dakgoten
+  bonen: {b: 110, h: 60, vlakken: [[2, 107, 11]]}, // NoordOogst: bonen
+  bonen_b: {b: 110, h: 60, vlakken: [[2, 107, 11]]}, // NoordOogst: bonen
+  bijen_a: {b: 55, h: 54, vlakken: [[16, 40, 54], [3, 15, 29], [41, 52, 29]]}, // NoordOogst: bijen_a
+  bijen_a_b: {b: 55, h: 54, vlakken: [[14, 38, 54], [39, 51, 29], [2, 13, 29]]}, // NoordOogst: bijen_a
+  bijen_b: {b: 61, h: 56, vlakken: [[4, 57, 45]]}, // NoordOogst: bijen_b
+  bijen_b_b: {b: 61, h: 56, vlakken: [[3, 56, 45]]}, // NoordOogst: bijen_b
 };
