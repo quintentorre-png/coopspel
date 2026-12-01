@@ -2,6 +2,7 @@
 // je ziet knoppen om muziek en effecten (versie A en B) te beluisteren.
 import { geluid } from './Geluid.js';
 import { MUZIEK, EFFECTEN } from './lijst.js';
+import { praatLetter } from './Praatgeluid.js';
 
 // Zelf gecomponeerde nummers (noten, geen bestanden): alles uit lijst.js, met de naam die erbij staat.
 const NUMMERS = Object.keys(MUZIEK).filter((k) => MUZIEK[k].chip).map((k) => ({ naam: k, titel: MUZIEK[k].chip.naam }));
@@ -47,7 +48,8 @@ export function maakGeluidtest() {
     <h2>Muziek (zelf gecomponeerd)</h2><div id="muziek"></div>
     <p id="deel">&nbsp;</p>
     <div class="rij"><button id="stop">Muziek stoppen</button></div>
-    <h2>Effecten (nieuw, zachter)</h2><div id="effecten"></div>`;
+    <h2>Effecten (nieuw, zachter)</h2><div id="effecten"></div>
+    <h2>Tekstgeluidje (per personage)</h2><div id="praten"></div><p id="praatzin">&nbsp;</p>`;
   document.body.appendChild(doos);
 
   const muziekKnoppen = [];
@@ -80,6 +82,23 @@ export function maakGeluidtest() {
     eDoos.appendChild(rij);
   }
   geluid.laadAlles(Object.keys(EFFECTEN));
+
+  // Tekstgeluidje: een zin letter voor letter, zoals in het spel (45 letters per seconde).
+  const PRATERS = [['Jij', 'Kom op, samen krijgen we dit voor elkaar!'], ['Romée', 'Welkom in Nieuw-West! Fijn dat je er bent.'],
+    ['Community Wealth Building man', 'Neem dit zwaard. Gebruik het voor de buurt.'], ['Buurvrouw', 'Pas op voor de ratten bij de brug, schat.'],
+    ['Buurman', 'Die zakenmensen kopen alles op hier.'], ['Mister Money', 'Geld maakt geld, beste kerel. Ha ha!'],
+    ['Status Quo', 'Alles blijft zoals het is. Altijd.']];
+  const zin = doos.querySelector('#praatzin'); let praatTimer = null;
+  for (const [wie, tekst] of PRATERS) {
+    const rij = document.createElement('div'); rij.className = 'rij';
+    rij.innerHTML = `<span>${wie}</span>`;
+    const k = document.createElement('button'); k.textContent = 'Praat';
+    k.onclick = () => {
+      geluid.ontgrendel(); clearInterval(praatTimer); let i = 0;
+      praatTimer = setInterval(() => { i++; zin.textContent = tekst.slice(0, i); praatLetter(wie, tekst[i - 1]); if (i >= tekst.length) clearInterval(praatTimer); }, 1000 / 45);
+    };
+    rij.appendChild(k); doos.querySelector('#praten').appendChild(rij);
+  }
 
   const uit = doos.querySelector('#uit');
   const toonUit = () => { uit.textContent = geluid.uit ? '🔇 Effecten uit' : '🔊 Effecten aan'; };
