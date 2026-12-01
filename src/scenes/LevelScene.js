@@ -189,7 +189,8 @@ export class LevelScene extends Phaser.Scene {
       if (!this.bevroren) {
         this.bevroren = true;
         this.vijanden.lijst.forEach((v) => {
-          if (!v.active || !v.anims) return;
+          // Wie knock-out ligt, blijft liggen (Q 1-12: in Oost 1 stonden ze na een gesprek weer rechtop).
+          if (!v.active || !v.anims || v.ko) return;
           const stil = v.artSleutel && `${v.artSleutel}_stil`;
           if (stil && this.anims.exists(stil)) v.play(stil, true); else v.anims.pause();
         });
