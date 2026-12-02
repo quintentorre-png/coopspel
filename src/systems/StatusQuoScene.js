@@ -35,7 +35,7 @@ function laadArt(scene, klaar) {
   if (!scene.textures.exists(PORTRET)) { L.image(PORTRET, MAP + 'portretten/portret_status_quo.png'); nodig = true; }
   // Lopen en de duw met zijn aktetas (Q 1-12: een echte duw-animatie). Nieuwe vorm (De Grijze Glimlach): zolang die
   // plaatjes er niet zijn, wiebelt hij bij het lopen en duwt hij met een rukje.
-  [].forEach((k) => {   // ['statusquo_lopen', 'statusquo_slaan'] zodra er nieuwe plaatjes zijn
+  ['statusquo_lopen'].forEach((k) => {   // Q 2-12: loopanimatie (PixelLab, art/centraal/statusquo_anim/normaal_lopen); 'statusquo_slaan' zodra die er is
     if (!scene.textures.exists(k)) { L.spritesheet(k, MAP + `baas/${k}.png`, { frameWidth: 96, frameHeight: 96 }); nodig = true; }
   });
   const maakAnim = () => {
@@ -231,6 +231,7 @@ class Verschijning {
     if (kanLopen) b.play('statusquo_lopen');
     s.tweens.add({ targets: b, x: tot, duration: loopDuur, ease: 'Linear', onComplete: () => {
       if (wiebel) { wiebel.stop(); b.setAngle(0); }
+      if (kanLopen && s.anims.exists('statusquo_stil')) b.play('statusquo_stil');   // stilstaan voor de duw
       const duw = () => {
         zeg(w.zegt || 'Opzij.');
         if (slachtoffer) this.valOm(slachtoffer, w.roept);
