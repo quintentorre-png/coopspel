@@ -79,20 +79,21 @@ export const arena_westerpark = basis('Westerpark', 'arena_westerpark', 40, 20, 
 // boven het water: erop springen = stuiteren, ertegenaan = au (gevaren/pontsteiger.js).
 export const arena_pontsteiger = basis('Pontsteiger', 'arena_pontsteiger', 40, 20, {
   gevaren: pontsteigerGevaren,
-  spawns: [[2.5, 17], [10.2, 17], [22.3, 14.9]],
+  spawns: [[2.5, 17], [8.7, 17], [22.3, 14.9]],
 }, {
   kaart: kaart(40, 20, 3, [[0, 5]]),
   eigenDingen: {
-    steiger: { b: 150, h: 45, vlakken: [[0, 149, 37]] },
+    steiger: { b: 118, h: 45, vlakken: [[0, 117, 37]] },
     wachthokje: { b: 60, h: 45, vlakken: [[0, 59, 44]] },
-    kraan: { b: 238, h: 192, vlakken: [[5, 232, 34], [18, 88, 68], [70, 112, 133], [8, 37, 163], [40, 95, 162], [95, 150, 170], [150, 210, 179]] },
+    // Ronde 3 (Q): de giek schuiner, je loopt er schuin op (trappen).
+    kraan: { b: 238, h: 220, vlakken: [[5, 232, 34], [18, 88, 68], [70, 112, 133]], trappen: [[8, 147, 96, 163], [98, 165, 218, 203]] },
   },
   dingen: [
-    { soort: 'steiger', x: 10.2, y: 19.3125 },
+    { soort: 'steiger', x: 8.7, y: 19.3125 },
     { soort: 'wachthokje', x: 2.3, y: 17 },
     { soort: 'kraan', x: 22.3, y: 19.125 },
   ],
-  haakpunten: [{ x: 28.9, y: 11.2, stijl: 'kraanhaak', kabelTot: 7.8 }],
+  haakpunten: [{ x: 28.75, y: 8.6, stijl: 'kraanhaak', kabelTot: 6.1 }],   // Q: hoger, anders val je steeds het water in
 });
 
 // Station Sloterdijk, 560 x 320 (de eerste schets): drie verdiepingen. Beneden de hal (288) met incheckpalen,

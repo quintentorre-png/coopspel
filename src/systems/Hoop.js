@@ -59,8 +59,10 @@ export function zetKleur(fx, kleur) {
 
 // Met Radicale Hoop slaan alle figuren 1,33x zo hard (Q 2-12): de slag, de flurry en de bliksem.
 export const HOOP_KRACHT = 1.33;
+// In de PvP-arena's van West vecht iedereen zonder Radicale Hoop (Q 2-12): gelijke kansen.
+export const inArena = () => !!zoek().get('arena');
 export function metHoop(fig) {
-  if (!fig || !heeftHoop()) return fig;
+  if (!fig || !heeftHoop() || inArena()) return fig;
   const x = (o) => (o && o.schade != null ? { ...o, schade: o.schade * HOOP_KRACHT } : o);
   return { ...fig, schade: (fig.schade ?? 1) * HOOP_KRACHT, flurry: x(fig.flurry), bliksem: x(fig.bliksem) };
 }

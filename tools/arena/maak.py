@@ -287,13 +287,27 @@ def pontsteiger():
             bg.putpixel((x, y), c)
     L = lijst(A, 'Arena West: Pontsteiger (Houthavens).')
     st = trim(laad('steiger'))
-    ding(L, A, st.crop((st.width - 150, 0, st.width, st.height)), 'steiger')
+    ding(L, A, st.crop((st.width - 118, 0, st.width, st.height)), 'steiger')   # Q 2-12: nog wat korter
     ding(L, A, trim(laad('wachthokje')), 'wachthokje')
     # De haak van de kraan gummen we uit: daar komt een echte haak (Rankenhaak) aan een ketting.
     kr = trim(laad('kraan'))
     for x in range(212, kr.width):
         for y in range(30, 130):
             kr.putpixel((x, y), (0, 0, 0, 0))
+    # Q 2-12 (ronde 3): de giek iets schuiner omhoog. We draaien de giek met het contragewicht om het draaipunt
+    # boven op de kraan (het huisje blijft staan) en maken het plaatje bovenaan wat hoger.
+    HOGER = 28; HOEK = 9; DX, DY = 88, 42
+    K2 = Image.new('RGBA', (kr.width, kr.height + HOGER)); K2.alpha_composite(kr, (0, HOGER))
+    giek = Image.new('RGBA', K2.size)
+    for x in range(kr.width):
+        for y in range(kr.height):
+            if (x < 62 and y <= 64) or (x > 98 and y <= 50):
+                c = kr.getpixel((x, y))
+                if c[3]:
+                    giek.putpixel((x, y + HOGER), c); K2.putpixel((x, y + HOGER), (0, 0, 0, 0))
+    giek = giek.rotate(HOEK, resample=Image.NEAREST, center=(DX, DY + HOGER))
+    K3 = Image.new('RGBA', K2.size); K3.alpha_composite(giek); K3.alpha_composite(K2)
+    kr = K3
     ding(L, A, kr, 'kraan')
     L['plaatjes']['ding_pont'] = '../ij/dingen/pont.png'
     leen(L, 'oost3', ['vijand_Huizenbubbel'])

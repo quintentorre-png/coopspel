@@ -5,7 +5,7 @@
 // Hoe: de beelden worden na het laden (BootScene) één keer overgeschilderd. Per figuur een regel welke pixels bij het
 // wapen horen (kleur), en bij De Sterke tellen kleuren die ook in zijn beelden zonder zwaard (held_*) zitten niet mee
 // (zijn spijkerbroek, zijn huid). Testen: ?hoop in de link (ook ?hoop&figuur=snel).
-import { heeftHoop } from './Hoop.js';
+import { heeftHoop, inArena } from './Hoop.js';
 
 const hsv = (r, g, b) => {
   const max = Math.max(r, g, b); const min = Math.min(r, g, b); const d = max - min;
@@ -80,7 +80,7 @@ function schilder(scene, sleutel, regel, lichaam, donkerRand = false) {
 }
 
 export function hoopWapens(scene) {
-  if (!heeftHoop()) return;
+  if (!heeftHoop() || inArena()) return;
   const tm = scene.textures;
   const sleutels = tm.getTextureKeys();
   const lichaam = palet(scene, sleutels.filter((k) => /^held_/.test(k)));
