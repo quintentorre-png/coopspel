@@ -71,10 +71,11 @@ export const noord1 = {
     { naam: 'Bonusfolder', x: 179, vloer: 28 }, { naam: 'Bonusfolder', x: 218, vloer: 30 }, { naam: 'Bonusfolder', x: 236, vloer: 24 },
     { naam: 'Bonusfolder', x: 252, vloer: 34 }, { naam: 'Bonusfolder', x: 260, vloer: 30 }, { naam: 'Bonusfolder', x: 275, vloer: 27 },
     // Fatbikes: de bestaande uit Nieuw-West (niet te verslaan, ontwijken). vloer 33.9: net boven de straat, anders rijdt hij niet weg.
-    { naam: 'Fatbike', x: 100, vloer: 33.9 }, { naam: 'Fatbike', x: 116, vloer: 33.9 }, { naam: 'Fatbike', x: 128, vloer: 33.9 },
+    // Q 2-12: na de pont twee fatbikes (niet drie), bij Overhoeks en de Tolhuistuin nog maar één.
+    { naam: 'Fatbike', x: 100, vloer: 33.9 }, { naam: 'Fatbike', x: 116, vloer: 33.9 },
     { naam: 'Fatbike', x: 172, vloer: 33.9 },
-    { naam: 'Meeuw', x: 110, vloer: 34 }, { naam: 'Meeuw', x: 160, vloer: 34 }, { naam: 'Meeuw', x: 210, vloer: 34 },
-    { naam: 'Meeuw', x: 222, vloer: 34 }, { naam: 'Meeuw', x: 262, vloer: 34 },
+    // Q 2-12: meeuwen alleen boven het IJ, niet meer vanaf het EYE.
+    { naam: 'Meeuw', x: 40, vloer: 34 }, { naam: 'Meeuw', x: 62, vloer: 34 }, { naam: 'Meeuw', x: 85, vloer: 34 },
     // De pont (Q 1-12: groot, twee verdiepingen, zonder getekende mensen): vaart van de steiger achter Centraal naar de
     // pontsteiger aan de Buiksloterweg. Onderdek, trapbordessen, bovendek en de daken van de twee stuurhuizen: overal
     // kun je op staan en meevaren.
