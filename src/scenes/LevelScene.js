@@ -105,7 +105,7 @@ export class LevelScene extends Phaser.Scene {
     this.werkAchtergrondBij = plaatsAchtergrond(this, grondY);
 
     // Hoeveel harten: het gewone aantal, plus één per wereld die je al gehaald hebt (alleen in het hele spel, via de kaart).
-    // Elke figuur heeft eigen hartjes (Q 1-12): De Sterke 6, De Verre 5, De Snelle 4.
+    // Elke figuur heeft eigen hartjes, van begin tot eind (Q 2-12): De Sterke 8, De Snelle 4, De Verre 6.
     this.maxLevens = FIGUREN[huidigeFiguur(this)].levens + (this.vanKaart ? extraHarten(this.vanKaart) : 0);
     this.held = new Held(this, this.lvl.start.x, this.lvl.start.y);
     this.held.levens = this.maxLevens;
