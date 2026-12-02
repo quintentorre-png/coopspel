@@ -29,7 +29,11 @@
   "portret_oost_koopvrouw": "portretten/portret_oost_koopvrouw.png",
   "portret_oost_dynamo": "portretten/portret_oost_dynamo.png",
   "portret_oost_visboer": "portretten/portret_oost_visboer.png",
-  "vijand_melkfles": "vijanden/melkfles.png"
+  "vijand_melkfles": "vijanden/melkfles.png",
+  "portret_oost2_waarschuwer": "portretten/portret_oost2_waarschuwer.png",
+  "portret_oost2_afvalpaleis": "portretten/portret_oost2_afvalpaleis.png",
+  "ding_afvalpaleis": "dingen/afvalpaleis.png",
+  "ding_afvalpaleis_voor": "dingen/afvalpaleis_voor.png"
  },
  "stroken": {
   "water": {
@@ -150,6 +154,18 @@
    "b": 64,
    "h": 64,
    "schaal": 0.7
+  },
+  "oost2_waarschuwer": {
+   "bestand": "personen/oost2_waarschuwer.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost2_afvalpaleis": {
+   "bestand": "personen/oost2_afvalpaleis.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -350,6 +366,24 @@
    ],
    "fps": 8,
    "herhaal": false
+  },
+  "oost2_waarschuwer_stil": {
+   "strook": "oost2_waarschuwer",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "oost2_afvalpaleis_stil": {
+   "strook": "oost2_afvalpaleis",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
   }
  },
  "lagen": [
