@@ -56,7 +56,7 @@ export const noord2 = {
     { soort: 'toren_b', x: 273 },
     { soort: 'zuil', poster: 'cooperatiefnoord', x: 282.5 },
     { soort: 'bol', x: 297 },
-    { soort: 'metronoord', x: 326.4 },
+    { soort: 'metronoord', x: 325.7 },
   ],
   ladders: [],
   vijanden: [

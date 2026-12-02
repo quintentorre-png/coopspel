@@ -33,7 +33,7 @@ export const noord3 = {
     { soort: 'pllek', x: 33 },
     { soort: 'faralda_b', x: 56 },
     { soort: 'loods', x: 81 },
-    { soort: 'zuil', poster: 'verbroederij', x: 94, diepte: -1.9 }, // vóór de boom, zodat de poster leesbaar blijft
+    { soort: 'zuil', poster: 'langetafel', x: 94 },
     { soort: 'boom', x: 98 },
     { soort: 'boom', x: 103 },
     { soort: 'tuindorp_0', x: 112 },
@@ -44,14 +44,14 @@ export const noord3 = {
     { soort: 'boom', x: 169.5 },
     { soort: 'zonnehuis', x: 182 },
     { soort: 'badhuis', x: 199 },
-    { soort: 'zuil', poster: 'meentcoop', x: 202.5, diepte: -1.9 },
+    { soort: 'zuil', poster: 'moestuin', x: 205 },
     { soort: 'boom', x: 208 },
   ],
   ladders: [],
   vijanden: [
     // De werf: een groepje eindeloze opschalers bij Pllek en de loods, bonusfolders waar je springt, een pompoen voor de loods.
     // Q 2-12: veel meer eindeloze opschalers, en meer bonusfolders.
-    { naam: 'Opschaler', x: 14, vloer: 34 }, { naam: 'Opschaler', x: 17, vloer: 34 },
+    { naam: 'Opschaler', x: 28, vloer: 34 }, { naam: 'Opschaler', x: 31, vloer: 34 },   // Q 2-12: pas na de uitleg van de werfbewoner in beeld
     { naam: 'Opschaler', x: 36, vloer: 34 }, { naam: 'Opschaler', x: 39, vloer: 34 }, { naam: 'Opschaler', x: 41, vloer: 34 }, { naam: 'Opschaler', x: 43, vloer: 34 },
     { naam: 'Opschaler', x: 52, vloer: 34 }, { naam: 'Opschaler', x: 55, vloer: 34 },
     { naam: 'Opschaler', x: 76, vloer: 34 }, { naam: 'Opschaler', x: 80, vloer: 34 }, { naam: 'Opschaler', x: 83, vloer: 34 }, { naam: 'Opschaler', x: 85, vloer: 34 },

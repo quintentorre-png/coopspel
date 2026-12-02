@@ -42,6 +42,9 @@ export const noord5 = {
     { soort: 'muur_a', x: 108 },
     { soort: 'eetcafe', x: 122 },
     { soort: 'stronk', x: 135.5 },
+    { soort: 'boom', x: 46.3, decor: true },
+    { soort: 'boom', x: 56.6, decor: true },
+    { soort: 'boom', x: 76.4, decor: true },
     { soort: 'kisten_trap', x: 144 },
     { soort: 'kisten_pallet', x: 155 },
     { soort: 'kisten_9', x: 160 },
@@ -61,8 +64,8 @@ export const noord5 = {
     { naam: 'Noorderling', x: 33, vloer: 34 }, { naam: 'Noorderling', x: 64, vloer: 34 },
     { naam: 'Noorderling', x: 115, vloer: 34 }, { naam: 'Noorderling', x: 119, vloer: 34 },
   ],
-  vanzelfPraten: [1, 4],   // 1 = boerin aan het begin legt de gifspuiten uit (Q 2-12)
-  uitroep: [1, 4],
+  vanzelfPraten: [4],
+  uitroep: [4],
   praters: ['nd_oogst', 'nd_elz', 'nd_poort', 'nd_veld'],
   knuffelZinnen: {
     Noorderling: ['Zet hem op!', 'Haal onze oogst terug!', 'Samen!', 'Proost, straks op het terras!', 'Welkom op het veld!'],
@@ -112,8 +115,6 @@ export const noord5 = {
   gesprekken: [
     [ // 1 NoordOogst
       { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Je bent er bijna! Dit is NoordOogst: een boomgaard, bijen en groente, van en voor de buurt.' },
-      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Maar kijk uit: tussen de bedden staan [v:gifspuiten]. Die sproeien alles wat groeit, onkruid of sla. Voor de grote ketens moet elke krop er hetzelfde uitzien.' },
-      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Wij telen zonder gif. Onze appels hebben soms een vlekje, en er woont weleens een wurm in. Beter keurmerk bestaat niet.' },
       { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'De Grote Graaiers zitten op Het Groene Veld. Loop door de wijk, dan zie je de poort vanzelf.' },
     ],
     [ // 2 Elzenhagen-Noord

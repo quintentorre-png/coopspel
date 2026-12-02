@@ -25,5 +25,5 @@ export const NOORD2_DINGEN = {
   bowling: {b: 344, h: 191, zak: 2, vlakken: [[88, 330, 135], [88, 330, 78], [160, 262, 160]]}, // De Bowling: blauwe rand, dak, de letters
   mode: {b: 344, h: 192, zak: 2, vlakken: [[44, 340, 163], [42, 345, 62], [150, 192, 36], [56, 100, 89], [150, 192, 89], [242, 284, 89], [56, 100, 113], [150, 192, 113], [242, 284, 113], [56, 100, 137], [150, 192, 137], [242, 284, 137]], hekjes: [[56, 100, 100, 89], [150, 192, 100, 89], [242, 284, 100, 89], [56, 100, 124, 113], [150, 192, 124, 113], [242, 284, 124, 113], [56, 100, 148, 137], [150, 192, 148, 137], [242, 284, 148, 137]]}, // Modestraat: parasol, luifel, drie balkons (achter de reling), dak
   bol: {b: 344, h: 191, zak: 2, vlakken: [[30, 325, 170], [118, 262, 128], [40, 72, 111], [92, 128, 111], [80, 132, 32]]}, // De Bol: bank, vensterbanken, witte gevel, dak
-  metronoord: {b: 458, h: 223, zak: 2, vlakken: [[0, 458, 93], [215, 458, 187]], trap: [2, 97, 120, 4]}, // metro Noord: de trap op, het perron, het glazen dak
+  metronoord: {b: 481, h: 223, zak: 2, vlakken: [[0, 481, 93], [238, 481, 187]], trap: [25, 97, 143, 4]}, // metro Noord: de trap op, het perron, het glazen dak
 };
