@@ -128,7 +128,7 @@ export class LevelScene extends Phaser.Scene {
     maakMaatjes(this);     // de twee andere figuren wachten aan het begin van elk deel
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
     // Eindbaas (Zuidoost deel 4): Fossiel (was het Olie-Monster) op het groene dak van De Groene Hub.
-    // Eindbaas (Noord deel 5): De Grote Grijpers boven Het Groene Veld.
+    // Eindbaas (Noord deel 5): De Grote Graaiers boven Het Groene Veld.
     const BAZEN = { handschoenen: Handschoenen, oliemonster: OlieMonster, grotegrijper: GroteGrijper, fossiel: Fossiel };
     this.baas = BAZEN[this.levelData.baas] ? new BAZEN[this.levelData.baas](this, this.levelData.arena) : null;
     this.lvl.vijandPlekken.forEach((p) => this.vijanden.zetNeer(p.naam, p.x, p.y, p.extra));

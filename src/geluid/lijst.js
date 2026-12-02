@@ -67,7 +67,7 @@ export const MUZIEK = {
   baas_mistermoney:  { chip: mistermoney, volume: 1.2 },
   baas_oliemonster:  { chip: oliemonster, volume: 0.58 },
   baas_fossiel:      { chip: oliemonster, volume: 0.58 },   // Q 1-12: Fossiel vervangt het Olie-Monster, zelfde nummer
-  baas_grotegrijper: { chip: { ...baas, naam: 'Baas: De Grote Grijpers (Noord)' }, volume: 0.65 },
+  baas_grotegrijper: { chip: { ...baas, naam: 'Baas: De Grote Graaiers (Noord)' }, volume: 0.65 },
   eindbaas:   { chip: eindbaas, volume: 0.65 },
   einde:      { chip: einde, volume: 0.7 },
   statusquo:  { chip: statusquo, volume: 0.54 },   // als hij verschijnt (cutscene)

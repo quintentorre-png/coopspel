@@ -1,7 +1,7 @@
-// Bazen (Handschoenen, Olie-Monster, Grote Grijpers, Mister Money): stevig en spannend, E mineur.
+// Bazen (Handschoenen, Olie-Monster, Grote Graaiers, Mister Money): stevig en spannend, E mineur.
 // Elke baas krijgt een eigen toonhoogte en tempo (zie lijst.js).
 export const baas = {
-  naam: 'Baasgevecht (Grote Grijpers)',
+  naam: 'Baasgevecht (Grote Graaiers)',
   tempo: 156,
   delen: {
     intro: {

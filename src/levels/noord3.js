@@ -166,7 +166,7 @@ export const noord3 = {
     ],
     [ // 8 bewoonster bij het badhuis
       { spreker: 'Bewoonster', portret: 'portret_nd_badhuis', tekst: 'Vroeger ging het hele dorp hier in bad. Nu wonen en werken er mensen.' },
-      { spreker: 'Bewoonster', portret: 'portret_nd_badhuis', tekst: 'Verderop ligt NoordOogst, en daarachter Het Groene Veld. Daar staan De Grote Grijpers. Ze willen ons veld hebben.' },
+      { spreker: 'Bewoonster', portret: 'portret_nd_badhuis', tekst: 'Verderop ligt NoordOogst, en daarachter Het Groene Veld. Daar staan De Grote Graaiers. Ze willen ons veld hebben.' },
     ],
   ],
 };

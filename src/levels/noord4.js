@@ -71,7 +71,7 @@ export const noord4 = {
     regels: [
       { spreker: 'Status Quo', tekst: 'Hmm. Appels, bonen, bijen. Alles door vrijwilligers. Geen winst.' },
       { spreker: 'Status Quo', tekst: 'Niet rendabel. Dit veld wordt een parkeerplaats. Zo gaat dat nu eenmaal.' },
-      { spreker: 'Status Quo', tekst: 'De Grote Grijpers halen de oogst wel op. Alles blijft zoals het is.' },
+      { spreker: 'Status Quo', tekst: 'De Grote Graaiers halen de oogst wel op. Alles blijft zoals het is.' },
     ],
     slachtoffers: [{ x: 147, tekst: 'Hé! Dat is onze moestuin!' }],
   })],
@@ -148,7 +148,7 @@ export const noord4 = {
     ],
     [ // 5 boerin van NoordOogst
       { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Dit is NoordOogst: een boomgaard, bijen en groente, van en voor de buurt. Iedereen mag meehelpen en meeoogsten.' },
-      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Maar De Grote Grijpers willen ons veld hebben. Ze staan op Het Groene Veld, verderop.' },
+      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Maar De Grote Graaiers willen ons veld hebben. Ze staan op Het Groene Veld, verderop.' },
     ],
   ],
 };
