@@ -7,7 +7,7 @@
 //            via de rode trap naar beneden. Daarna de tuinstad: klimrek op zand, wit bruggetje over de sloot.
 //   70-149   Osdorpplein, markt: klinkers, marktbezoekers met winkelwagens, zakenmensen. Van kraam naar kraam,
 //            en op het dak van de muurschildering.
-//   150-239  Sloterpark en Sloterplas: gras, water met bootjes, parkgangers, fatbikes, meeuwen. De grote letters.
+//   150-239  Sloterpark en Sloterplas: gras, water met bootjes, parkgangers, fatbikes, meeuwen. 
 //   240-289  RuParé en de buurtkamer.
 // Klimmen alleen op dingen op mensmaat (halte, lantaarnpaal, kraam, vrachtwagen, steiger, letters).
 // Grote gebouwen staan alleen op de achtergrond.
@@ -104,7 +104,7 @@ export const nieuwwest = {
     { soort: 'viaduct_lelylaan_achter', x: 20.25, diepte: -4 },
     { soort: 'viaduct_lelylaan', x: 20.25 },
     // De tuinstad van Van Eesteren (Q 2-12, fotoverslag 2a, 2b): klimrek op het zand en een wit bruggetje over de sloot.
-    { soort: 'zuil', poster: 'cwb', x: 36 },                 // CWB 1 van 3 (posterplan ronde 3)
+    { soort: 'zuil', poster: 'cwb', x: 37.5 },                 // CWB 1 van 3 (posterplan ronde 3)
     { soort: 'lamp', x: 41 },
     { soort: 'zuil', poster: 'debundel', x: 43.5 }, // De Bundel (Q 1-12), met de NPC ernaast
     { soort: 'klimrek', x: 51 },
@@ -126,7 +126,6 @@ export const nieuwwest = {
     { soort: 'kraam_rood', x: 141 },
     { soort: 'lamp', x: 146 },
     // Sloterpark en Sloterplas
-    { soort: 'zuil', poster: 'tuinenvanwest', x: 151.5 },
     { soort: 'ylamp', x: 155 },
     { soort: 'zuil', poster: 'desering', x: 158 },            // De Sering (posterplan ronde 3, Q 2-12)
     { soort: 'boot', x: 164.5, y: 12.95 },
@@ -134,9 +133,11 @@ export const nieuwwest = {
     { soort: 'ylamp', x: 196 },
     { soort: 'boot', x: 203, y: 12.95 },
     { soort: 'boot', x: 209.5, y: 12.95 },
-    // De grote letters aan de Sloterplas (Q 2-12, fotoverslag 4a): elke letter is een platform.
-    { soort: 'iamsterdam', x: 223, diepte: -2.5 },
+    // Q 2-12: geen grote letters hier; dit stuk weer zoals het was.
+    { soort: 'ylamp', x: 218 },
+    { soort: 'zuil', poster: 'tuinenvanwest', x: 221.5 },
     { soort: 'bbq', x: 226 },                       // de barbecue van de buurman (Q 30-11)
+    { soort: 'zuil', poster: 'rupare', x: 229 },
     // RuParé (Q 1-12): groot gebouw, met de stalen trap omhoog naar de ingang op het bordes (tools/rupare).
     { soort: 'rupare', x: 241.6875 },
     // Buiten achter de buurtkamer: oefenen met het zwaard
@@ -171,7 +172,7 @@ export const nieuwwest = {
     "#                                                                                                                                ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                                                                                    ",
     "#                                                                                                                                                                                                                                                 D        ##                      ###########                                                                                                        ",
     "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
-    "#                   a         N      C    a   N   a              r m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z        z      z  m        C    N                                                        ",
+    "#                   a         N      C    a   N   a                m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z        z      z  m        C    N                                                        ",
     "#################################   ######################     #################################################################################################         ###############################             #################################################################################################################################################################################",
     "#################################   ######################     #################################################################################################         ###############################             #################################################################################################################################################################################",
   ],
