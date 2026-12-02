@@ -155,9 +155,9 @@ function naarKaart(scene) {
 function kiesNaGameOver(scene, laag, doek, tekst) {
   const KEUZES = [['OPNIEUW', () => opnieuw(scene)], ['TERUG NAAR DE KAART', () => naarKaart(scene)]];
   let keuze = 0; let klaar = false;
-  tekst.setY(84);
+  tekst.setY(80);
   const knoppen = KEUZES.map(([t], i) => {
-    const k = laag.add.text(200, 120 + i * 22, t, {
+    const k = laag.add.text(200, 114 + i * 32, t, { // Q 2-12: knoppen verder uit elkaar, ze overlapten
       fontFamily: 'monospace', fontSize: '10px', fontStyle: 'bold', color: '#efeae0',
       backgroundColor: '#1a1423', padding: { x: 8, y: 4 },
     }).setOrigin(0.5).setScrollFactor(0).setDepth(92).setAlpha(0).setInteractive({ useHandCursor: true });
