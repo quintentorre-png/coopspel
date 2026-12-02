@@ -206,7 +206,7 @@
    "bestand": "vijanden/vijand_Supermarkt_a.png",
    "b": 96,
    "h": 96,
-   "schaal": 0.75
+   "schaal": 0.6
   },
   "vijand_Opschaler_a": {
    "bestand": "vijanden/vijand_Opschaler_a.png",
@@ -230,7 +230,7 @@
    "bestand": "vijanden/vijand_Supermarkt_b.png",
    "b": 96,
    "h": 96,
-   "schaal": 0.75
+   "schaal": 0.6
   },
   "vijand_Opschaler_b": {
    "bestand": "vijanden/vijand_Opschaler_b.png",
@@ -254,7 +254,7 @@
    "bestand": "vijanden/vijand_Supermarkt_c.png",
    "b": 96,
    "h": 96,
-   "schaal": 0.75
+   "schaal": 0.6
   },
   "vijand_Opschaler_c": {
    "bestand": "vijanden/vijand_Opschaler_c.png",
