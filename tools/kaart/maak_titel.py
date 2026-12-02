@@ -193,10 +193,10 @@ def logo_regel(woord, S, gat, verloop):
 
 GOUD = [CREME, GEEL, GEEL, GEEL, C('#e8a87c'), C('#cf7c56'), C('#a8543f')]
 STAAL = [CREME, C('#c8c4c8'), C('#c8c4c8'), C('#9a96a3'), C('#9a96a3'), C('#6e6a7c'), C('#4a4458')]
-# Q 2-12: "Amsterdam Coöp Fighter": AMSTERDAM klein erboven, COÖP groot met puntjes, FIGHTER eronder.
+# Q 2-12: "Amsterdam Coöp Fighter": AMSTERDAM klein erboven, COOP groot (Q 2-12: zonder puntjes), FIGHTER eronder.
 ROODG = [CREME, C('#f4a7a3'), C('#e8706c'), ROOD, ROOD, C('#a8303a'), C('#7a2230')]
 stad_ = logo_regel('AMSTERDAM', 3, 3, ROODG)
-boven_ = logo_regel('COÖP', 6, 9, GOUD)
+boven_ = logo_regel('COOP', 6, 9, GOUD)
 onder_ = logo_regel('FIGHTER', 4, 6, STAAL)
 logo = Image.new('RGBA', (max(stad_.width, boven_.width, onder_.width) + 4,
                           stad_.height + boven_.height + onder_.height - 4), (0, 0, 0, 0))
