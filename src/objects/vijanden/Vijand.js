@@ -123,9 +123,9 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     }
     const nu = this.scene.time.now;
     if (this.onkwetsbaar || this.knuffelBezig || nu < (this.raakSlot || 0)) return false;
-    this.raakSlot = nu + 210; // één slag raakt maar één keer
     const h = this.scene.held;
-    this.levens -= schade ?? (h && h.fig && h.fig.schade) ?? 1;
+    this.raakSlot = nu + (h && h.inFlurry ? 110 : 210); // één slag raakt maar één keer (de flurry: elke stoot)
+    this.levens -= schade ?? (h && h.inFlurry ? h.fig.flurry.schade : undefined) ?? (h && h.fig && h.fig.schade) ?? 1;
     if (this.levens < 0.01) this.levens = 0;
     this.verdoofd = Math.max(this.verdoofd, 250 * kracht);
     if (kracht >= 2) this.scene.cameras.main.shake(90, 0.004);

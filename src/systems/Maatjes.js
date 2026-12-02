@@ -105,7 +105,7 @@ class Maatjes {
       a.roepKlok = Math.max(0, (a.roepKlok || 0) - dt * 1000);
       if (dichtbij && !a.rust) {
         this.speel(a, 'zwaai');
-        if (a.roepKlok <= 0 && (a.geroepen || 0) < 3) {
+        if (a.roepKlok <= 0 && (a.geroepen || 0) < 3 && !this.lijst.some((b) => b !== a && b.wolk)) {   // om de beurt praten
           a.geroepen = (a.geroepen || 0) + 1; a.roepKlok = ROEP_MS;
           this.zeg(a, Phaser.Math.RND.pick(FIGUREN[a.fig].zinnen));
         }
