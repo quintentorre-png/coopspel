@@ -26,7 +26,8 @@
  ],
  "plaatjes": {
   "ding_speakers": "dingen/speakers.png",
-  "ding_altaar": "dingen/altaar.png"
+  "ding_altaar": "dingen/altaar.png",
+  "kracht_hoop": "dingen/hoop.png"
  },
  "onzichtbaar": [
   {

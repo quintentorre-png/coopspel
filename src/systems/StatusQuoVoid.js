@@ -17,9 +17,9 @@ const LACH = ['HAHAHA!', 'Mis!', 'Hihi. Nee.', 'Kietelt!', 'Is dat alles?'];
 const PORTRET = (s) => (s.textures.exists('portret_statusquo_gg') ? 'portret_statusquo_gg' : 'portret_status_quo');
 
 // Moet er nog een voorfase komen, of meteen het echte gevecht?
-// Zolang de ceremonie in Ruigoord nog niet af is, staat dit hoofdstuk alleen aan met &hoofdstuk in de link
-// (Q: nieuwe onderdelen eerst los testbaar). Daarna HOOFDSTUK_AAN = true, dan zit het in het gewone spel.
-const HOOFDSTUK_AAN = false;
+// Het hoofdstuk zit sinds Q 2-12 in het gewone spel (eerst alleen met &hoofdstuk in de link).
+// Zet HOOFDSTUK_AAN op false om het weer alleen met &hoofdstuk te laten werken.
+const HOOFDSTUK_AAN = true;
 export function voorfaseNodig(sq) {
   if (!HOOFDSTUK_AAN && !new URLSearchParams(location.search).has('hoofdstuk')) return false;
   return !sq.voorfaseKlaar;

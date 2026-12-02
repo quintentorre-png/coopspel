@@ -9,6 +9,7 @@ import { laadKaartArt, maakKaartTexturen } from '../kaart/laadKaartArt.js';
 import { laadBaasNamen } from '../ui/BaasNaam.js';
 import { laadHaakBeelden } from '../systems/Rankenhaak.js';
 import { naLaden } from '../systems/Wissel.js';
+import { hoopWapens } from '../systems/HoopWapens.js';
 import { laadFiguren, zetFiguurAnims, huidigeFiguur } from '../systems/Figuren.js';
 
 export class BootScene extends Phaser.Scene {
@@ -28,6 +29,7 @@ export class BootScene extends Phaser.Scene {
 
   create() {
     naLaden(this);   // na een wissel zonder herladen: oude plaatjes van het vorige deel weg (systems/Wissel.js)
+    hoopWapens(this);   // met Radicale Hoop: alle wapens zwart-wit (systems/HoopWapens.js)
     const g = this.add.graphics();
 
     // Alleen een grijs plaatje maken als er geen echte art voor is.

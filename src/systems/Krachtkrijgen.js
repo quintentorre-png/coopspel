@@ -12,8 +12,9 @@ export const KRACHTEN = {
   schild: { naam: 'SCHILDSTOOT!', kracht: 'de kracht van wooncoöperaties', uitleg: 'dashen = erdoorheen beuken', kleur: 0xf2b33d },
   bliksem: { naam: 'BLIKSEMSCHOT!', kracht: 'de kracht van energiecoöperaties', uitleg: 'slaan vasthouden, loslaten = bliksem', kleur: 0xf2d23d },
   haak: { naam: 'RANKENHAAK!', kracht: 'de kracht van voedselcoöperaties', uitleg: 'D vasthouden bij een bonenknoop', kleur: 0x6fbf4a },
-  // Na de ceremonie in Ruigoord (Q 1-12): je zwaard komt terug, zwart-wit. Nu kun je Status Quo raken.
-  hoop: { naam: 'RADICALE HOOP!', kracht: 'de kracht van radicale hoop', uitleg: 'nu kun je Status Quo raken', kleur: 0xffffff },
+  // Na de ceremonie in Ruigoord (Q 1-12): een vlam met witte kern, zwarte vlammen en witte rand (Q 2-12, plaatje
+  // kracht_hoop in assets/ceremonie). Daarna zijn alle wapens zwart-wit (HoopWapens.js) en slaan ze 1,33x harder.
+  hoop: { naam: 'RADICALE HOOP!', kracht: 'de kracht van radicale hoop', uitleg: 'je slagen 1,33x sterker, nu kun je Status Quo raken', kleur: 0xffffff },
 };
 
 // De plaatjes van de krachten (getekend, 16x16).
@@ -69,7 +70,9 @@ export function krijgKracht(scene, soort, verder) {
   const doelX = held.x + (56 - 96 * held.originX) * held.scaleX * f;
   const doelY = held.y + (9 - 64 * held.originY) * held.scaleY - 12;
   const cam = scene.cameras.main;
-  const ding = scene.add.image(doelX, cam.worldView.top - 20, `kracht_${soort}`).setDepth(30).setScale(1.5);
+  const ding = scene.add.image(doelX, cam.worldView.top - 20, `kracht_${soort}`).setDepth(30);
+  const basis = 24 / Math.max(16, ding.width);   // 16x16 getekend = 1,5x; de hoopvlam is 32x32
+  ding.setScale(basis);
   const glans = scene.add.circle(doelX, doelY, 6, 0x9ee6ff, 0.8).setDepth(29).setAlpha(0);
   geluid.effect('munt');
   const spoor = scene.time.addEvent({ delay: 60, repeat: 22, callback: () => {
@@ -90,7 +93,7 @@ export function krijgKracht(scene, soort, verder) {
         held.anims.pause(beelden[beelden.length - 1]);
       }
       ding.setAngle(0);
-      scene.tweens.add({ targets: ding, scale: 2, duration: 300, yoyo: true, repeat: 2, ease: 'Sine.easeInOut' });
+      scene.tweens.add({ targets: ding, scale: basis * 4 / 3, duration: 300, yoyo: true, repeat: 2, ease: 'Sine.easeInOut' });
       cam.flash(160, 158, 230, 255);
       cam.shake(160, 0.005);
       scene.tweens.add({ targets: glans, alpha: 0.9, scale: 10, duration: 500, yoyo: true });

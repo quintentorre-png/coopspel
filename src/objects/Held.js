@@ -8,6 +8,7 @@ import { geluid } from '../geluid/Geluid.js';
 import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 import * as Beweging from './HeldBeweging.js';
 import { FIGUREN, huidigeFiguur, zetFiguurAnims } from '../systems/Figuren.js';
+import { metHoop } from '../systems/Hoop.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
@@ -26,7 +27,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
     this.setOrigin(0.5, 1);
     // Welke figuur speel je (De Sterke, De Snelle of De Verre)? Zie systems/Figuren.js.
-    this.fig = FIGUREN[huidigeFiguur(scene)];
+    this.fig = metHoop(FIGUREN[huidigeFiguur(scene)]);   // met Radicale Hoop 1,33x schade
     this.pasRaakvlakAan();
     this.setDepth(10);
 
@@ -814,7 +815,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   // Wisselen van figuur (bij een maatje omhoog, systems/Maatjes.js): andere beelden, snelheid en kracht.
   zetFiguur(id) {
-    this.fig = FIGUREN[id];
+    this.fig = metHoop(FIGUREN[id]);
     zetFiguurAnims(this.scene, id);
     const k = this.anims.currentAnim && this.anims.currentAnim.key;
     this.anims.stop();
