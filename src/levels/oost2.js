@@ -85,7 +85,7 @@ export const oost2 = {
   // Praten doe je met omhoog.
   vanzelfPraten: [2],
   uitroep: [2],
-  praters: ['oost_3', 'oost2_waarschuwer', 'oost_4', 'oost_visboer', 'oost2_afvalpaleis', 'oost_dynamo', 'oost_5'],
+  praters: ['oost_3', 'oost2_mauritskade', 'oost_4', 'oost_visboer', 'oost2_afvalpaleis', 'oost_dynamo', 'oost2_waarschuwer'],
   kaart: [
     "                                                                                                                                                                                                                                                          ",
     "                                                                                                                                                                                                                                                          ",
@@ -138,12 +138,12 @@ export const oost2 = {
       { spreker: 'Reiziger', portret: 'portret_oost_3', tekst: 'Station Muiderpoort. Kijk die klokkentoren eens!' },
       { spreker: 'Reiziger', portret: 'portret_oost_3', tekst: 'Verder naar het Oostelijk Havengebied? Aan het eind van het perron naar beneden.' },
     ],
-    [ // 2 Mauritskade (praat zelf, uitroepteken): waarschuwt voor de huisjesmelkers (Q). Figuur naar een echt mens (Q 2-12).
-      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_waarschuwer', tekst: 'Hé, jij daar! Pas op, hier lopen huisjesmelkers rond!' },
-      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_waarschuwer', tekst: 'Een huisjesmelker verhuurt piepkleine kamertjes voor de hoofdprijs. Schimmel gratis erbij, reparaties nooit.' },
-      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_waarschuwer', tekst: 'Mijn kamer is zo klein dat ik moet uitademen voor de deur dicht kan. Achthonderd euro per maand. Exclusief uitademen.' },
-      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_waarschuwer', tekst: 'Die daar op het dak heeft een huisjeskoe. Die melkt hij elke maand leeg: huur, servicekosten, administratiekosten, kostenkosten...' },
-      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_waarschuwer', tekst: 'En de melker zelf? Die zit lekker op het dak met zijn flessen. Melk en honing voor hem, schimmel en lekkage voor ons.' },
+    [ // 2 Mauritskade (praat zelf, uitroepteken): waarschuwt voor de huisjesmelkers (Q). Figuur naar een echt mens (Q 2-12, tweede keuze: meer oranjerood haar).
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'Hé, jij daar! Pas op, hier lopen huisjesmelkers rond!' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'Een huisjesmelker verhuurt piepkleine kamertjes voor de hoofdprijs. Schimmel gratis erbij, reparaties nooit.' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'Mijn kamer is zo klein dat ik moet uitademen voor de deur dicht kan. Achthonderd euro per maand. Exclusief uitademen.' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'Die daar op het dak heeft een huisjeskoe. Die melkt hij elke maand leeg: huur, servicekosten, administratiekosten, kostenkosten...' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'En de melker zelf? Die zit lekker op het dak met zijn flessen. Melk en honing voor hem, schimmel en lekkage voor ons.' },
     ],
     [ // 3 Oosterpark, bij het monument
       { spreker: 'Parkbezoekster', portret: 'portret_oost_4', tekst: 'Daar achter staat het Nationaal Monument Slavernijverleden.' },
@@ -163,8 +163,8 @@ export const oost2 = {
       { spreker: 'Buurtwerker', portret: 'portret_oost_dynamo', tekst: 'Elke week een buurtmaaltijd: samen koken, samen eten. Kijk maar op het prikbord.' },
     ],
     [ // 7 voor de OBA
-      { spreker: 'Bibliothecaris', portret: 'portret_oost_5', tekst: 'Dit is de OBA Linnaeusstraat. Hier mag iedereen gewoon binnen zitten.' },
-      { spreker: 'Bibliothecaris', portret: 'portret_oost_5', tekst: 'Maar de stoep verderop is dicht, ze zijn aan het verbouwen. Over ons dak dan maar!' },
+      { spreker: 'Bibliothecaris', portret: 'portret_oost2_waarschuwer', tekst: 'Dit is de OBA Linnaeusstraat. Hier mag iedereen gewoon binnen zitten.' },
+      { spreker: 'Bibliothecaris', portret: 'portret_oost2_waarschuwer', tekst: 'Maar de stoep verderop is dicht, ze zijn aan het verbouwen. Over ons dak dan maar!' },
     ],
   ],
 };

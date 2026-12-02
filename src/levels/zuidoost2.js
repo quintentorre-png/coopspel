@@ -92,7 +92,7 @@ export const zuidoost2 = {
   ],
   vanzelfPraten: [2],
   uitroep: [2],
-  praters: ['zo_vrijwilliger', 'zo_buurvrouw', 'zo_buurman2'],
+  praters: ['zo_vrijwilliger', 'zo_buurvrouw', 'zo2_buurtgenoot'],   // 3 = figuur naar een echt mens (Q 2-12, die/hen)
   knuffelZinnen: {
     Poortganger: ['Ach, lief van je!', 'Welkom in de K-buurt!', 'Jij bent hier nieuw, hè?', 'Kom je ook naar het buurtfeest?'],
   },
@@ -160,9 +160,9 @@ export const zuidoost2 = {
       { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'O, en de kraaien op de lantaarnpalen gooien met walnoten. Persoonlijk vind ik dat nog het vriendelijkste wat hier rondvliegt.' },
     ],
     [ // 3 buurman bij het buurthuis
-      { spreker: 'Buurman', portret: 'portret_zo_buurman2', tekst: 'Op ons buurthuis liggen al zonnepanelen. De opbrengst gaat naar de rekening van iedereen in de K-buurt.' },
-      { spreker: 'Buurman', portret: 'portret_zo_buurman2', tekst: 'Fossiel & Co stuurt brieven met mooie beloftes. Maar wat van de buurt is, blijft van de buurt.' },
-      { spreker: 'Buurman', portret: 'portret_zo_buurman2', tekst: 'Ga door naar Gaasperdam. Daar zijn ze ook bezig.' },
+      { spreker: 'Buurtgenoot', portret: 'portret_zo2_buurtgenoot', tekst: 'Op ons buurthuis liggen al zonnepanelen. De opbrengst gaat naar de rekening van iedereen in de K-buurt.' },
+      { spreker: 'Buurtgenoot', portret: 'portret_zo2_buurtgenoot', tekst: 'Fossiel & Co stuurt brieven met mooie beloftes. Maar wat van de buurt is, blijft van de buurt.' },
+      { spreker: 'Buurtgenoot', portret: 'portret_zo2_buurtgenoot', tekst: 'Ga door naar Gaasperdam. Daar zijn ze ook bezig.' },
     ],
   ],
 };

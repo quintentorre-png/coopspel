@@ -66,7 +66,7 @@ export const noord5 = {
   ],
   vanzelfPraten: [4],
   uitroep: [4],
-  praters: ['nd_oogst', 'nd_elz', 'nd_poort', 'nd_veld'],
+  praters: ['nd_menno', 'nd_elz', 'nd_poort', 'nd_oogst'],   // Q 2-12: de voedselpionier staat bij NoordOogst, de boerin waarschuwt bij de wei
   knuffelZinnen: {
     Noorderling: ['Zet hem op!', 'Haal onze oogst terug!', 'Samen!', 'Proost, straks op het terras!', 'Welkom op het veld!'],
   },
@@ -114,8 +114,8 @@ export const noord5 = {
   ],
   gesprekken: [
     [ // 1 NoordOogst
-      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Je bent er bijna! Dit is NoordOogst: een boomgaard, bijen en groente, van en voor de buurt.' },
-      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'De Grote Graaiers zitten op Het Groene Veld. Loop door de wijk, dan zie je de poort vanzelf.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Je bent er bijna! Dit is NoordOogst: een boomgaard, bijen en groente, van en voor de buurt.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'De Grote Graaiers zitten op Het Groene Veld. Loop door de wijk, dan zie je de poort vanzelf.' },
     ],
     [ // 2 Elzenhagen-Noord
       { spreker: 'Buurtvrouw', portret: 'portret_nd_elz', tekst: 'Al die nieuwe huizen hier, en geen buurtwinkel. Dus komen de kiloknallers langs met hun megapakken.' },
@@ -126,9 +126,9 @@ export const noord5 = {
       { spreker: 'Veldbewoner', portret: 'portret_nd_poort', tekst: 'Het wagendorp, de koepel, het eetcafe, de kunst. Alles zelf gebouwd. Dat willen de Graaiers inpikken.' },
     ],
     [ // 4 voor de wei (spreekt je zelf aan: de waarschuwing voor de baas)
-      { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'Daar ben je! Kijk, boven de wei tussen de silo’s. De Grote Graaiers. Ze graaien alles weg wat wij samen telen.' },
-      { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'Onze kolen, onze pompoenen. Ze verkopen ze straks terug in de supermarkt, voor het dubbele. In plastic.' },
-      { spreker: 'Boer', portret: 'portret_nd_veld', tekst: 'We hebben kisten opgestapeld op de wei. Wij staan achter je!' },
+      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Daar ben je! Kijk, boven de wei tussen de silo’s. De Grote Graaiers. Ze graaien alles weg wat wij samen telen.' },
+      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Onze kolen, onze pompoenen. Ze verkopen ze straks terug in de supermarkt, voor het dubbele. In plastic.' },
+      { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'We hebben kisten opgestapeld op de wei. Wij staan achter je!' },
     ],
   ],
 };

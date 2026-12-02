@@ -21,7 +21,8 @@
   "ding_station_kz": "dingen/station_kz.png",
   "ding_zuil_bewoners": "dingen/zuil_bewoners.png",
   "ding_zuil_zon": "dingen/zuil_zon.png",
-  "ding_perronbrug": "dingen/perronbrug.png"
+  "ding_perronbrug": "dingen/perronbrug.png",
+  "portret_zo2_buurtgenoot": "portretten/portret_zo2_buurtgenoot.png"
  },
  "stroken": {
   "zo_buurman2": {
@@ -38,6 +39,12 @@
   },
   "zo_vrijwilliger": {
    "bestand": "personen/zo_vrijwilliger.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo2_buurtgenoot": {
+   "bestand": "personen/zo2_buurtgenoot.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -64,6 +71,15 @@
   },
   "zo_vrijwilliger_stil": {
    "strook": "zo_vrijwilliger",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "zo2_buurtgenoot_stil": {
+   "strook": "zo2_buurtgenoot",
    "frames": [
     0,
     8

@@ -33,7 +33,8 @@
   "portret_oost2_waarschuwer": "portretten/portret_oost2_waarschuwer.png",
   "portret_oost2_afvalpaleis": "portretten/portret_oost2_afvalpaleis.png",
   "ding_afvalpaleis": "dingen/afvalpaleis.png",
-  "ding_afvalpaleis_voor": "dingen/afvalpaleis_voor.png"
+  "ding_afvalpaleis_voor": "dingen/afvalpaleis_voor.png",
+  "portret_oost2_mauritskade": "portretten/portret_oost2_mauritskade.png"
  },
  "stroken": {
   "water": {
@@ -163,6 +164,12 @@
   },
   "oost2_afvalpaleis": {
    "bestand": "personen/oost2_afvalpaleis.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost2_mauritskade": {
+   "bestand": "personen/oost2_mauritskade.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -378,6 +385,15 @@
   },
   "oost2_afvalpaleis_stil": {
    "strook": "oost2_afvalpaleis",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "oost2_mauritskade_stil": {
+   "strook": "oost2_mauritskade",
    "frames": [
     0,
     8
