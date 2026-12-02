@@ -11,6 +11,7 @@ const GOUD = '#f2b33d';
 const DONKER = 0x1a1423;
 const MEDAILLE = ['#f2b33d', '#d8dde6', '#d98b4a'];
 const STAP = 12.5;        // hoogte van een rij
+const TEAMS = ['SOLO', 'DUO', 'TRIO'];
 
 export class RanglijstScene extends Phaser.Scene {
   constructor() { super('ranglijst'); }
@@ -20,6 +21,7 @@ export class RanglijstScene extends Phaser.Scene {
     this.melding = data && data.melding;
     const i = RANGLIJSTEN.findIndex((r) => r.id === (data && data.wereld));
     this.keuze = i >= 0 ? i : RANGLIJSTEN.length - 1;
+    this.team = [1, 2, 3].includes(data && data.team) ? data.team : 1;   // 1 = solo, 2 = duo, 3 = trio (Q 2-12)
     this.weg = false;
     this.cache = {};
   }
@@ -50,6 +52,14 @@ export class RanglijstScene extends Phaser.Scene {
     // Puntjes: welke van de zes lijsten.
     this.puntjes = RANGLIJSTEN.map((r, i) => this.add.circle(BREEDTE / 2 - 25 + i * 10, T + 44, 1.5, 0xffffff, 0.3));
     paneel.add(this.puntjes);
+    // Solo, duo, trio: een aparte lijst per teamgrootte (Q 2-12). Links naast de naam van de lijst.
+    this.tabs = TEAMS.map((naam, i) => {
+      const x = L + 10 + i * 24;
+      const vak = this.add.rectangle(x - 2, T + 29, 22, 11, 0xf2b33d, 0).setOrigin(0).setStrokeStyle(1, 0xf2b33d, 0.5);
+      const t = tekst(x + 9, T + 34.5, naam, '6px', '#f2b33d').setOrigin(0.5);
+      paneel.add([vak, t]);
+      return { vak, t, x0: x - 2, x1: x + 20, y0: T + 27, y1: T + 42 };
+    });
 
     this.rijen = this.add.container(0, 0);
     paneel.add(this.rijen);
@@ -59,7 +69,7 @@ export class RanglijstScene extends Phaser.Scene {
 
     // Onderaan: wat je kunt doen.
     const opTelefoon = this.sys.game.device.input.touch;
-    this.hint = tekst(BREEDTE / 2, T + H - 8, opTelefoon ? 'veeg = scrollen   pijltjes = andere lijst   tik = verder' : '< > andere lijst   ^ v scrollen   springen = verder', '6px', '#9a96a3').setOrigin(0.5);
+    this.hint = tekst(BREEDTE / 2, T + H - 8, opTelefoon ? 'veeg = scrollen   tik op SOLO/DUO/TRIO   tik = verder' : '< > lijst   ^ v scrollen   1 2 3 spelers   springen = verder', '6px', '#9a96a3').setOrigin(0.5);
     paneel.add(this.hint);
 
     this.toon();
@@ -70,6 +80,8 @@ export class RanglijstScene extends Phaser.Scene {
       kb.on('keydown', (e) => {
         if (e.code === 'ArrowUp' || e.code === 'ArrowDown') { this.scroll(e.code === 'ArrowUp' ? -1 : 1); return; }
         if (e.repeat) return;
+        if (['Digit1', 'Digit2', 'Digit3', 'Numpad1', 'Numpad2', 'Numpad3'].includes(e.code)) { this.kiesTeam(Number(e.code.slice(-1))); return; }
+        if (e.code === 'Tab') { e.preventDefault && e.preventDefault(); this.kiesTeam((this.team % 3) + 1); return; }
         if (e.code === 'ArrowLeft') this.wissel(-1);
         else if (e.code === 'ArrowRight') this.wissel(1);
         else if (['Space', 'Enter', 'KeyX', 'Escape'].includes(e.code)) this.sluit();
@@ -93,6 +105,8 @@ export class RanglijstScene extends Phaser.Scene {
           if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) this.wissel(dx < 0 ? 1 : -1);
           return;
         }
+        const tab = this.tabs.findIndex((b) => p.x >= b.x0 && p.x <= b.x1 && p.y >= b.y0 && p.y <= b.y1);
+        if (tab >= 0) { this.kiesTeam(tab + 1); return; }
         const dx = p.x - BREEDTE / 2, dy = p.y - (T + 34);
         if (Math.abs(dy) < 18 && Math.abs(Math.abs(dx) - 70) < 30) this.wissel(dx < 0 ? -1 : 1);
         else this.sluit();
@@ -123,19 +137,33 @@ export class RanglijstScene extends Phaser.Scene {
     this.toon();
   }
 
+  kiesTeam(n) {
+    if (this.weg || n === this.team) return;
+    this.team = n;
+    this.toon();
+  }
+
   async toon() {
     const r = RANGLIJSTEN[this.keuze];
     this.lijstNaam.setText(r.naam);
+    this.tabs.forEach((b, i) => {
+      const aan = i + 1 === this.team;
+      b.vak.setFillStyle(0xf2b33d, aan ? 1 : 0);
+      b.t.setColor(aan ? '#1a1423' : '#f2b33d');
+    });
+    const sleutel = `${r.id}_${this.team}`;
+    const team = this.team;
     this.puntjes.forEach((p, i) => p.setFillStyle(0xffffff, i === this.keuze ? 1 : 0.3).setRadius(i === this.keuze ? 2 : 1.5));
     const mijn = this.keuze;
-    if (!this.cache[r.id]) {
+    const zelfde = () => mijn === this.keuze && team === this.team && !this.weg;
+    if (!this.cache[sleutel]) {
       this.vulRijen(null, 'laden...');
-      try { this.cache[r.id] = await haalRanglijst(r.id); } catch (e) {
-        if (mijn === this.keuze && !this.weg) this.vulRijen(null, 'geen verbinding\nprobeer het straks nog eens');
+      try { this.cache[sleutel] = await haalRanglijst(r.id, team); } catch (e) {
+        if (zelfde()) this.vulRijen(null, 'geen verbinding\nprobeer het straks nog eens');
         return;
       }
     }
-    if (mijn === this.keuze && !this.weg && this.sys.isActive()) this.vulRijen(this.cache[r.id]);
+    if (zelfde() && this.sys.isActive()) this.vulRijen(this.cache[sleutel]);
   }
 
   // De lijst: top 50 om doorheen te scrollen (Q 2-12). Jouw eigen plek staat er altijd bij: in de lijst roze,
@@ -156,7 +184,8 @@ export class RanglijstScene extends Phaser.Scene {
       return;
     }
     if (!lijst.length) {
-      this.rijen.add(this.tekst(BREEDTE / 2, y0 + 60, 'nog niemand!\nspeel een wereld uit en sta bovenaan', '8px', '#c8c4c8', { align: 'center' }).setOrigin(0.5));
+      const leeg = this.team > 1 ? `nog geen teams van ${this.team}!\nspeel samen een wereld uit en sta bovenaan` : 'nog niemand!\nspeel een wereld uit en sta bovenaan';
+      this.rijen.add(this.tekst(BREEDTE / 2, y0 + 60, leeg, '8px', '#c8c4c8', { align: 'center' }).setOrigin(0.5));
     }
     const rij = (d, i, y) => {
       const c = this.add.container(0, y);
@@ -200,9 +229,9 @@ export class RanglijstScene extends Phaser.Scene {
     }
     this.scrollNaar(0);
     const ikErop = !!ik;
-    const onder = this.melding || (!ikErop && lijst.length ? 'speel een hele wereld uit om erop te komen' : '');
+    const onder = this.melding || (!ikErop && lijst.length ? (this.team > 1 ? `speel samen met ${this.team} een hele wereld uit om erop te komen` : 'speel een hele wereld uit om erop te komen') : '');
     if (onder) this.rijen.add(this.tekst(BREEDTE / 2, T + H - 19, onder, '6px', '#8fd16a').setOrigin(0.5));
-    if (isNep()) this.rijen.add(this.tekst(L + 8, T + 28, 'PROEF', '6px', '#ff5d8f'));
+    if (isNep()) this.rijen.add(this.tekst(L + B - 8, T + 30, 'PROEF', '6px', '#ff5d8f').setOrigin(1, 0));
   }
 
   scroll(k) { this.scrollNaar((this.boven || 0) + k); }
@@ -239,12 +268,12 @@ export class RanglijstScene extends Phaser.Scene {
 }
 
 // De ranglijst openen boven een scene. Die scene ligt zolang stil (zodat toetsen niet ook daar iets doen).
-export function openRanglijst(scene, { wereld = 'totaal', melding, verder } = {}) {
+export function openRanglijst(scene, { wereld = 'totaal', team = 1, melding, verder } = {}) {
   if (!ranglijstAan()) { if (verder) verder(); return; }
   if (scene.scene.isActive('ranglijst')) return;
   const naam = scene.scene.key;
   scene.scene.launch('ranglijst', {
-    wereld, melding,
+    wereld, team, melding,
     verder: () => { scene.scene.resume(naam); if (verder) verder(); },
   });
   scene.scene.bringToTop('ranglijst');

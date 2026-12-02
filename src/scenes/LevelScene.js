@@ -31,7 +31,7 @@ import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, KO_TEST, startKnockout, naKnockout } from '../systems/Knockout.js';
 import { nieuweScore, telTijd, uitslag, baasVerslagen, wereldRapport, proefRapport, wereldVan } from '../systems/Score.js';
-import { stuurScore } from '../systems/Ranglijst.js';
+import { stuurWereldScore, teamGrootte } from '../samen/Teamscore.js';
 import { openRanglijst } from './RanglijstScene.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij } from '../systems/Verdrinken.js';
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
@@ -821,17 +821,24 @@ export class LevelScene extends Phaser.Scene {
     this.rapportBezig = true;
     if (this.hud && this.hud.uitleg && this.hud.uitleg.tekst) this.hud.uitleg.tekst.setVisible(false);
     // Daarna de online ranglijst van deze wereld (Q 1-12). De score gaat er alleen op als je de hele wereld speelde.
+    // Samen gespeeld (Q 2-12): dan op de lijst voor teams van 2 of 3, met de punten van het hele team (samen/Teamscore.js).
+    const w = wereldVan(this.levelNaam);
+    const zoek = new URLSearchParams(location.search);
+    const proef = ['test', 'rapport', 'alles', 'cp'].some((k) => zoek.has(k));
+    const delen = Object.keys(LEVELS).filter((n) => w && w.delen(n) && !['wonen', 'voedsel'].includes(n)).length;
+    const heel = r.delen.length >= delen;
+    const team = teamGrootte();
+    // Meteen beginnen (tijdens het rapport): bij een team wachten we even op de scores van de anderen.
+    const verstuurd = w && heel && !proef ? stuurWereldScore(w.id, r.totaal).catch(() => {}) : Promise.resolve();
     const ranglijst = () => {
-      const w = wereldVan(this.levelNaam);
-      const zoek = new URLSearchParams(location.search);
-      const proef = ['test', 'rapport', 'alles', 'cp'].some((k) => zoek.has(k));
-      const delen = Object.keys(LEVELS).filter((n) => w && w.delen(n) && !['wonen', 'voedsel'].includes(n)).length;
-      const heel = r.delen.length >= delen;
-      if (w && heel && !proef) stuurScore(w.id, r.totaal).catch(() => {});
       const melding = !w ? '' : proef ? 'proefrun: deze score telt niet mee' : heel ? '' : 'speel de hele wereld vanaf deel 1 om erop te komen';
       if (!w) { this.rapportBezig = false; verder(); return; }
-      // Even wachten, zodat je eigen score al binnen is als de lijst laadt.
-      this.time.delayedCall(300, () => openRanglijst(this, { wereld: w.id, melding, verder: () => { this.rapportBezig = false; verder(); } }));
+      // Even wachten, zodat je eigen score al binnen is als de lijst laadt (hooguit 6 tellen).
+      const open = () => openRanglijst(this, { wereld: w.id, team, melding, verder: () => { this.rapportBezig = false; verder(); } });
+      let al = false;
+      const eenmaal = () => { if (!al) { al = true; this.time.delayedCall(300, open); } };
+      verstuurd.then(eenmaal);
+      this.time.delayedCall(6000, eenmaal);
     };
     this.scene.launch('rapport', { rapport: r, verder: ranglijst });
     this.scene.bringToTop('rapport');
