@@ -1,5 +1,5 @@
 // Arena West (Q 2-12): na het uitspelen vecht je in West tegen elkaar, altijd met z'n drieën.
-// Met twee spelers doet er een bot mee, en elk figuur (De Sterke, De Snelle, De Verre) zit er precies één keer in.
+// Met twee spelers doet er een bot mee, en elk figuur (De Sterke, De Snelle, De Schutter) zit er precies één keer in.
 //
 // Spelvorm: laatste die staat. Iedereen 6 hartjes. Klappen duwen je weg, en hoe minder hartjes je hebt, hoe verder
 // je vliegt. Gevaren van de arena (auto's, vissen, de sneltrein...) kosten ook een hartje. Wie het eerst twee
@@ -31,8 +31,8 @@ import { gaNaar } from '../systems/Wissel.js';
 import { Stand } from './Stand.js';
 import { TEGEL } from '../config.js';
 
-// Hartjes in de arena (Q 2-12): 1,5x de vaste hartjes van het figuur, dus De Sterke 12, De Verre 9, De Snelle 6.
-// Q 2-12: in PvP 1,5x en daarna nog eens 1,5x (2,25x): De Sterke 18, De Verre 14, De Snelle 9.
+// Hartjes in de arena (Q 2-12): 1,5x de vaste hartjes van het figuur, dus De Sterke 12, De Schutter 9, De Snelle 6.
+// Q 2-12: in PvP 1,5x en daarna nog eens 1,5x (2,25x): De Sterke 18, De Schutter 14, De Snelle 9.
 export const arenaLevens = (fig) => Math.round(((FIGUREN[fig] && FIGUREN[fig].levens) || 4) * 2.25);
 // Hoe ver je wegvliegt hangt af van welk deel van je hartjes al weg is (op een schaal van 0 tot 6, zoals eerst).
 export const weg6 = (lev, max) => ((max - Math.max(0, lev)) / max) * 6;

@@ -26,7 +26,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     scene.physics.add.existing(this);
 
     this.setOrigin(0.5, 1);
-    // Welke figuur speel je (De Sterke, De Snelle of De Verre)? Zie systems/Figuren.js.
+    // Welke figuur speel je (De Sterke, De Snelle of De Schutter)? Zie systems/Figuren.js.
     this.fig = metHoop(FIGUREN[huidigeFiguur(scene)]);   // met Radicale Hoop 1,33x schade
     this.pasRaakvlakAan();
     this.setDepth(10);
@@ -710,7 +710,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   probeerSlag() {
     if (this.slagPauze > 0 || this.pogo) return false;
-    // De Verre: beide zonneschijven onderweg? Dan eerst wachten tot er een terug is (behalve de dash-aanval).
+    // De Schutter: beide zonneschijven onderweg? Dan eerst wachten tot er een terug is (behalve de dash-aanval).
     if (this.fig.werpt && (this.schijvenUit || 0) >= 2 && !this.magDashSlag()) return false;
     this.slagTijd = HELD.SLAG_MS;
     this.slagPauze = HELD.SLAG_PAUZE_MS;
@@ -754,12 +754,12 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.slag3Sprong = this.fig.werpt ? 0 : 320; // een sprongetje vooruit (tijdens de beelden 2 en 3)
       }
     }
-    // Aanvalstempo per figuur (De Verre 0,8x, Q 2-12): slag en pauze duren langer.
+    // Aanvalstempo per figuur (De Schutter 0,8x, Q 2-12): slag en pauze duren langer.
     if (this.fig.tempo && this.fig.tempo !== 1) {
       this.slagTijd /= this.fig.tempo; this.slagPauze /= this.fig.tempo;
       if (this.comboTijd > 0) this.comboTijd = this.slagPauze + HELD.COMBO_VENSTER_MS;
     }
-    // De Verre gooit een zonneschijf (systems/Boemerang.js); de dash-aanval blijft een gewone duw.
+    // De Schutter gooit een zonneschijf (systems/Boemerang.js); de dash-aanval blijft een gewone duw.
     this.gooitNu = !!this.fig.werpt && this.dashSlagTijd <= 0;
     if (this.gooitNu) { this.scene.events.emit('gooi-schijf', this); return true; }
     if (this.scene.anims.exists('slag')) this.slagBeeld.play('slag');

@@ -9,12 +9,13 @@ const PANEEL_H = 76;
 const RAND = 4;
 const LETTERS_PER_SEC = 45;
 // Niet oneindig snel doorklikken (Q 2-12): anders mis je zo het hele coöperatieverhaal.
-// Een vakje kun je pas na even afmaken, en de volgende komt pas als het hele vakje een tijdje in beeld stond
-// (langer bij meer tekst, maar nooit lang). Het pijltje verschijnt pas als je verder mag.
-const AFMAKEN_NA = 0.25;          // seconden na het begin van een vakje voor je de rest in één keer kunt tonen
-const LEZEN_MIN = 0.45;           // zo lang staat een vol vakje minstens in beeld
-const LEZEN_PER_LETTER = 0.008;   // plus een beetje per letter
-const LEZEN_MAX = 1.3;
+// Drukken terwijl de tekst verschijnt maakt het schrijven sneller, maar slaat het niet over: je ziet elk vakje
+// helemaal uitgeschreven. Daarna blijft het vol vakje even staan (langer bij meer tekst) voor je verder kunt.
+// Het pijltje verschijnt pas als je verder mag.
+const SNEL_LETTERS_PER_SEC = 110; // na een druk tijdens het schrijven
+const LEZEN_MIN = 0.7;            // zo lang staat een vol vakje minstens in beeld
+const LEZEN_PER_LETTER = 0.01;    // plus een beetje per letter
+const LEZEN_MAX = 1.6;
 
 export class Dialoog {
   constructor(scene) {
@@ -60,7 +61,7 @@ export class Dialoog {
 
   get magVerder() { return this.getoond >= this.bladGrenzen()[1] && this.volSinds >= this.leesTijd(); }
 
-  nieuwBlad() { this.sinds = 0; this.volSinds = 0; }
+  nieuwBlad() { this.sinds = 0; this.volSinds = 0; this.snel = false; }
 
   get open_() { return this.groep.visible; }
 
@@ -104,7 +105,7 @@ export class Dialoog {
   verder() {
     const [, eind] = this.bladGrenzen();
     if (this.getoond < eind) {
-      if (this.sinds >= AFMAKEN_NA) this.getoond = eind;
+      this.snel = true;
       return;
     }
     if (!this.magVerder) return;
@@ -131,7 +132,7 @@ export class Dialoog {
     this.sinds += dt;
     if (this.getoond >= this.bladGrenzen()[1]) this.volSinds += dt;
     if (this.getoond < this.volledig.length) {
-      this.getoond = Math.min(this.volledig.length, this.getoond + LETTERS_PER_SEC * dt);
+      this.getoond = Math.min(this.volledig.length, this.getoond + (this.snel ? SNEL_LETTERS_PER_SEC : LETTERS_PER_SEC) * dt);
     }
     const n = Math.floor(this.getoond);
     if (n !== this.vorigeGetoond) {

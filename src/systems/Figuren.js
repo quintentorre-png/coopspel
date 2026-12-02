@@ -1,5 +1,5 @@
 // Drie speelbare figuren (Q 1-12): De Sterke (de held met het zwaard), De Snelle (kickbokser met
-// gouden bokshandschoenen (Q 1-12)) en De Verre (energie-installateur met twee zonneschijf-boemerangs).
+// gouden bokshandschoenen (Q 1-12)) en De Schutter (energie-installateur met twee zonneschijf-boemerangs).
 // Alle drie krijgen hun spullen in Ru Paré. Daarna wachten de twee anderen aan het begin van elk deel (Maatjes.js):
 // loop naar ze toe en druk omhoog om in te tikken (Q 1-12, keuze A: drie buren, samen op pad).
 //
@@ -32,7 +32,7 @@ export const FIGUREN = {
     bliksem: { laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
   },
   ver: {
-    id: 'ver', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 6, loop: 1, schade: 0.75, bereik: 1,
+    id: 'ver', naam: 'De Schutter', wapen: 'twee zonneschijven', levens: 6, loop: 1, schade: 0.75, bereik: 1,
     luchtDash: 1, schildWacht: 1, moeilijk: 2, kleur: '#7ed957', werpt: true,
     // Q 2-12 (hele spel): 0,8x zo snel aanvallen en de schijven vliegen 0,8x zo snel.
     tempo: 0.8, worp: 0.8,
@@ -149,7 +149,7 @@ export function kiesAnim(scene, id, staat, metWapen = false) {
 // Waar de opgestoken hand zit in het laatste beeld van heldz_omhoog (96x64), per figuur.
 export const VUIST = { sterk: { x: 56, y: 9 }, snel: { x: 61, y: 4 }, ver: { x: 73, y: 6 } };
 
-// Wat er uit de lucht daalt als je je spullen krijgt: het zwaard, de handschoenen, of (De Verre) TWEE schijven.
+// Wat er uit de lucht daalt als je je spullen krijgt: het zwaard, de handschoenen, of (De Schutter) TWEE schijven.
 export function maakItem(scene, id, x, y) {
   const sleutel = id === 'sterk' ? 'zwaard' : `item_${id}`;
   const tex = scene.textures.exists(sleutel) ? sleutel : 'zwaard';

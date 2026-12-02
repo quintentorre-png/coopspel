@@ -1,6 +1,6 @@
 // Zwart-witte wapens (Q 2-12): met Radicale Hoop krijgen de wapens van alle figuren de kleur van de hoopvlam.
 // Zwart, met witte glans en een witte rand eromheen. Het zwaard van De Sterke, de handschoenen van De Snelle en
-// de schijven van De Verre.
+// de schijven van De Schutter.
 //
 // Hoe: de beelden worden na het laden (BootScene) één keer overgeschilderd. Per figuur een regel welke pixels bij het
 // wapen horen (kleur), en bij De Sterke tellen kleuren die ook in zijn beelden zonder zwaard (held_*) zitten niet mee

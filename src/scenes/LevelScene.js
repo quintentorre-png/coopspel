@@ -111,7 +111,7 @@ export class LevelScene extends Phaser.Scene {
     this.werkAchtergrondBij = plaatsAchtergrond(this, grondY);
 
     // Hoeveel harten: het gewone aantal, plus één per wereld die je al gehaald hebt (alleen in het hele spel, via de kaart).
-    // Elke figuur heeft eigen hartjes, van begin tot eind (Q 2-12): De Sterke 8, De Snelle 4, De Verre 6.
+    // Elke figuur heeft eigen hartjes, van begin tot eind (Q 2-12): De Sterke 8, De Snelle 4, De Schutter 6.
     this.maxLevens = FIGUREN[huidigeFiguur(this)].levens + (this.vanKaart ? extraHarten(this.vanKaart) : 0);
     this.held = new Held(this, this.lvl.start.x, this.lvl.start.y);
     this.held.levens = this.maxLevens;
@@ -130,7 +130,7 @@ export class LevelScene extends Phaser.Scene {
     this.physics.add.collider(this.held, this.lvl.dingVlakken, null,
       (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + (vlak.trede ? 20 : 10));
     this.vijanden = new Vijandbeheer(this);
-    maakBoemerang(this);   // de zonneschijven van De Verre
+    maakBoemerang(this);   // de zonneschijven van De Schutter
     maakMaatjes(this);     // de twee andere figuren wachten aan het begin van elk deel
     // Eindbaas (Oost deel 5): De Witte Handschoenen op het dak.
     // Eindbaas (Zuidoost deel 4): Fossiel (was het Olie-Monster) op het groene dak van De Groene Hub.
@@ -363,7 +363,7 @@ export class LevelScene extends Phaser.Scene {
     this.herstelLevens(held, dt);
 
     if (held.zwaard) {
-      // De Verre slaat niet zelf: de zonneschijf raakt (systems/Boemerang.js).
+      // De Schutter slaat niet zelf: de zonneschijf raakt (systems/Boemerang.js).
       if (b.net('sla') && held.probeerSlag() && !held.gooitNu) this.controleerSlag();
       else if (held.slaat && !held.gooitNu) this.controleerSlag();
     } else if (b.net('sla') && held.probeerKnuffel() && held.dashSlagTijd <= 0) {
@@ -553,7 +553,7 @@ export class LevelScene extends Phaser.Scene {
     // Het zwaard daalt precies naar de plek waar je vuist het zo pakt.
     const doelX = vuist().x + (held.flipX ? -2 : 2);
     const doelY = vuist().y - 12;
-    const zwaard = maakItem(this, fig.id, doelX, this.cameras.main.worldView.top - 20).setDepth(30).setAngle(0);   // De Verre: twee schijven
+    const zwaard = maakItem(this, fig.id, doelX, this.cameras.main.worldView.top - 20).setDepth(30).setAngle(0);   // De Schutter: twee schijven
     const glans = this.add.circle(doelX, doelY, 5, 0xfff4b0, 0.8).setDepth(29).setAlpha(0);
     geluid.effect('munt');
     // Een spoor van glinsters achter het dalende zwaard.
