@@ -38,6 +38,10 @@ export function startSamen(opties = {}) {
 // Vanaf het titelscherm: het schermpje openen.
 export function openSamen(opties) { startSamen({ ...opties, altijdKeuze: true }); }
 
+// Ook voor uitnodigingen (Lobby): een kamer in gaan zonder schermpje.
+export function gaKamer(code, naam) { maakBordje(); zetVolgenAan(); opKlaar = null; ga(code, naam); }
+export { nieuweCode };
+
 function ga(code, naam) {
   bewaarNaam(naam);
   kamer.ga(code, naam);
