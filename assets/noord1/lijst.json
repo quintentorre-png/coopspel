@@ -194,7 +194,7 @@
    "bestand": "vijanden/vijand_Kiloknaller_a.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.55
+   "schaal": 0.5
   },
   "vijand_Snoepmech_a": {
    "bestand": "vijanden/vijand_Snoepmech_a.png",
@@ -206,7 +206,7 @@
    "bestand": "vijanden/vijand_Supermarkt_a.png",
    "b": 96,
    "h": 96,
-   "schaal": 0.6
+   "schaal": 0.5
   },
   "vijand_Opschaler_a": {
    "bestand": "vijanden/vijand_Opschaler_a.png",
@@ -218,7 +218,7 @@
    "bestand": "vijanden/vijand_Kiloknaller_b.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.55
+   "schaal": 0.5
   },
   "vijand_Snoepmech_b": {
    "bestand": "vijanden/vijand_Snoepmech_b.png",
@@ -230,7 +230,7 @@
    "bestand": "vijanden/vijand_Supermarkt_b.png",
    "b": 96,
    "h": 96,
-   "schaal": 0.6
+   "schaal": 0.5
   },
   "vijand_Opschaler_b": {
    "bestand": "vijanden/vijand_Opschaler_b.png",
@@ -242,7 +242,7 @@
    "bestand": "vijanden/vijand_Kiloknaller_c.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.55
+   "schaal": 0.5
   },
   "vijand_Snoepmech_c": {
    "bestand": "vijanden/vijand_Snoepmech_c.png",
@@ -254,7 +254,7 @@
    "bestand": "vijanden/vijand_Supermarkt_c.png",
    "b": 96,
    "h": 96,
-   "schaal": 0.6
+   "schaal": 0.5
   },
   "vijand_Opschaler_c": {
    "bestand": "vijanden/vijand_Opschaler_c.png",
@@ -276,9 +276,9 @@
   },
   "vijand_Grondgrijper": {
    "bestand": "vijanden/vijand_Grondgrijper.png",
-   "b": 128,
-   "h": 128,
-   "schaal": 1.2
+   "b": 160,
+   "h": 160,
+   "schaal": 1.0
   }
  },
  "anims": {
@@ -867,7 +867,7 @@
    "onder": 2
   },
   "vijand_Grondgrijper": {
-   "onder": 14
+   "onder": 11
   }
  },
  "lagen": [
