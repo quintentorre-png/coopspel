@@ -261,6 +261,44 @@ export function bouwLevel(scene, level) {
     const q = new Persoon(scene, o.x * TEGEL + TEGEL / 2, o.vloer * TEGEL, [regel], o.figuur);
     if (o.spiegel) q.setFlipX(true);
     q.omstander = true;
+    // Niet in de maat zwaaien (Q 2-12): stilstaan op het eerste beeld, en elk op eigen tempo iets doen.
+    q.anims.stop(); q.setFrame(0);
+    const rnd = () => Phaser.Math.Between(1800, 5200);
+    const bezig = o.bezig;
+    if (bezig === 'telefoon' || bezig === 'krant') {
+      // Een schermpje of krant bij de hand; af en toe kijkt hij op (draait even om).
+      const kant = () => (q.flipX ? -1 : 1);
+      const ding = bezig === 'telefoon'
+        ? scene.add.rectangle(0, 0, 3, 4, 0x9fe3ff).setDepth(q.depth + 0.1)
+        : scene.add.rectangle(0, 0, 8, 6, 0xefeae0).setStrokeStyle(1, 0x8a8478).setDepth(q.depth + 0.1);
+      const zet = () => ding.setPosition(q.x + kant() * 5, q.y - q.displayHeight * 0.52);
+      zet();
+      if (bezig === 'telefoon') scene.tweens.add({ targets: ding, alpha: 0.55, yoyo: true, repeat: -1, duration: Phaser.Math.Between(500, 900) });
+      const opkijken = () => {
+        if (!q.active) return;
+        q.setFlipX(!q.flipX); zet();
+        scene.time.delayedCall(Phaser.Math.Between(700, 1400), () => { if (q.active) { q.setFlipX(!q.flipX); zet(); } });
+        scene.time.delayedCall(rnd() + 1500, opkijken);
+      };
+      scene.time.delayedCall(rnd(), opkijken);
+    } else if (bezig === 'vegen') {
+      // Heen en weer schuifelen met de bezem.
+      const bezem = scene.add.rectangle(0, 0, 1, 18, 0x8a5a3a).setOrigin(0.5, 1).setDepth(q.depth + 0.1);
+      const kop = scene.add.rectangle(0, 0, 7, 2, 0x4a4458).setDepth(q.depth + 0.1);
+      const x0 = q.x;
+      scene.tweens.add({ targets: q, x: x0 + 14, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.inOut', delay: Phaser.Math.Between(0, 900),
+        onYoyo: () => q.setFlipX(true), onRepeat: () => q.setFlipX(false) });
+      scene.events.on('update', () => {
+        if (!q.active) return;
+        const k = q.flipX ? -1 : 1;
+        const zwaai = Math.sin(scene.time.now / 180) * 3;
+        bezem.setPosition(q.x + k * 8 + zwaai, q.y - 1).setAngle(k * 20);
+        kop.setPosition(q.x + k * 12 + zwaai, q.y - 1);
+      });
+    } else {
+      const draai = () => { if (!q.active) return; q.setFlipX(!q.flipX); scene.time.delayedCall(rnd(), draai); };
+      scene.time.delayedCall(rnd(), draai);
+    }
     uit.personen.push(q);
   });
 
