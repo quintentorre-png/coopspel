@@ -16,7 +16,6 @@ import { statusQuoScene } from '../systems/StatusQuoScene.js';
 export const oost1 = {
   naam: 'Oost 1: Weesperplein en de Plantage',
   art: 'oost1', // plaatjes in assets/oost1/ (erft de held en de mensen van Nieuw-West)
-  geenMaatjes: true,  // Q 2-12: in Oost pas wisselen vanaf deel 3 (daar legt de econoom het uit)
   vaardigheden: { zwaard: true }, // het zwaard kreeg je in Nieuw-West
   deurBreedte: { 0: [506, 594] },  // metro-uitgang: het hele donkere vlak van de doorgang (Q)
   uitgangOpen: true,   // rechts het scherm uit = naar deel 2
