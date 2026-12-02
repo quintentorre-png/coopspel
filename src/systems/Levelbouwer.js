@@ -251,6 +251,19 @@ export function bouwLevel(scene, level) {
     }
   });
 
+  // Omstanders (Q 2-12: "in het echt is het daar heel druk"): gewone mensen zonder nummer, dus de gesprekken en
+  // vanzelfPraten van de N's in de kaart schuiven niet op. level.omstanders = [{ x, vloer, figuur, spiegel, zegt, wie }]
+  // (x en vloer in tegels). Je kunt ze knuffelen, en met omhoog zeggen ze één zinnetje.
+  (level.omstanders || []).forEach((o) => {
+    if (!scene.textures.exists(o.figuur)) return;
+    const regel = { spreker: o.wie || 'Reiziger', tekst: o.zegt || 'Druk hè? Hier is het altijd druk.' };
+    if (scene.textures.exists(`portret_${o.figuur}`)) regel.portret = `portret_${o.figuur}`;
+    const q = new Persoon(scene, o.x * TEGEL + TEGEL / 2, o.vloer * TEGEL, [regel], o.figuur);
+    if (o.spiegel) q.setFlipX(true);
+    q.omstander = true;
+    uit.personen.push(q);
+  });
+
   return uit;
 }
 
