@@ -76,22 +76,43 @@ function donkerAan(sq) {
   sq.donkerA = 0; sq.oogKlok = 0; sq.handKlok = 1.5;
 }
 
-// Een oog dat opengaat in het donker, je even aankijkt en weer dichtgaat.
+// Een oog dat opengaat in het donker, je even aankijkt (en je volgt), soms knippert of boos knijpt, en weer dichtgaat.
+// Q 2-12 ronde 2: getekende oog-animatie (sq_oog, art/centraal/sqr2/teken.py) in plaats van ellipsen.
 function oog(sq) {
   const s = sq.scene; const cam = s.cameras.main; const W = s.scale.width, H = s.scale.height;
-  const hx = sq.held.x - cam.worldView.x, hy = sq.held.body.center.y - cam.worldView.y;
+  const heldOpScherm = () => [sq.held.x - cam.worldView.x, sq.held.body.center.y - cam.worldView.y];
+  const [hx, hy] = heldOpScherm();
+  // niet over de leegte zelf heen (die heeft zijn eigen ogen)
+  const b = sq.beeld; const bx = b ? b.x - cam.worldView.x : -999, bt = b ? b.y - cam.worldView.y - 150 : 0;
+  const vlakBijBaas = (x, y) => Math.abs(x - bx) < 75 && y > bt;
   let x, y, n = 0;
-  do { x = Phaser.Math.Between(12, W - 12); y = Phaser.Math.Between(30, H - 40); n++; } while (Math.hypot(x - hx, y - hy) < 80 && n < 12);
+  do { x = Phaser.Math.Between(16, W - 16); y = Phaser.Math.Between(44, H - 100); n++; }   // hoog in het donker: laag bij de vloer betekent een oog dat een piek aankondigt
+  while ((Math.hypot(x - hx, y - hy) < 80 || vlakBijBaas(x, y)) && n < 16);
+  if (!s.anims.exists('sq_oog_open')) return;
   const groot = Math.random() < 0.25 ? 2 : 1;
-  const g = s.add.graphics().setScrollFactor(0).setDepth(DIEP).setPosition(x, y).setScale(groot, 0);
-  const kijk = Phaser.Math.Clamp((hx - x) / 80, -1, 1) * 2;
   const paar = Math.random() < 0.6;
-  [paar ? -7 : 0, paar ? 7 : null].filter((v) => v !== null).forEach((dx) => {
-    g.fillStyle(0xe8e4f0, 1).fillEllipse(dx, 0, 10, 5);
-    g.fillStyle(0x07040d, 1).fillCircle(dx + kijk, 0, 2);
-    g.lineStyle(1, 0x6a3a9a, 1).strokeEllipse(dx, 0, 11, 6);
+  const ogen = (paar ? [-13 * groot, 13 * groot] : [0]).map((dx) => s.add.sprite(x + dx, y + (paar && dx > 0 ? Phaser.Math.Between(-1, 1) : 0), 'sq_oog', 0)
+    .setScrollFactor(0).setDepth(DIEP).setScale(groot).play('sq_oog_open'));
+  const boos = Math.random() < 0.3;
+  let open = false;
+  const kijk = () => {
+    if (!open) return;
+    const [hx2] = heldOpScherm(); const d = hx2 - x;
+    ogen.forEach((o) => o.setFrame(boos && Math.abs(d) < 120 ? 7 : d < -40 ? 5 : d > 40 ? 6 : 4));
+  };
+  ogen[0].once('animationcomplete', () => { open = true; kijk(); });
+  const volg = s.time.addEvent({ delay: 120, loop: true, callback: kijk });
+  const hold = Phaser.Math.Between(900, 1700);
+  // soms één keer knipperen
+  if (Math.random() < 0.45) s.time.delayedCall(hold * 0.35, () => {
+    open = false; ogen.forEach((o) => o.play('sq_oog_dicht'));
+    ogen[0].once('animationcomplete', () => { ogen.forEach((o) => o.play('sq_oog_open')); ogen[0].once('animationcomplete', () => { open = true; kijk(); }); });
   });
-  s.tweens.add({ targets: g, scaleY: groot, duration: 140, yoyo: true, hold: Phaser.Math.Between(700, 1500), onComplete: () => g.destroy() });
+  s.time.delayedCall(hold, () => {
+    open = false; volg.remove();
+    ogen.forEach((o) => o.play('sq_oog_dicht'));
+    ogen[0].once('animationcomplete', () => ogen.forEach((o) => o.destroy()));
+  });
 }
 
 // Een schaduwhand die onderaan het beeld omhoog grijpt en weer wegzakt.
