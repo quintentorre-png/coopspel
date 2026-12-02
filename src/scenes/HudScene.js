@@ -45,13 +45,16 @@ export class HudScene extends Phaser.Scene {
     const x0 = 8;
     this.hartX = x0;
     // Meer dan 8 (in de arena 1,5x zoveel, Q 2-12): twee rijtjes, anders lopen ze onder de namen door.
-    const n = this.level.maxLevens || HELD.LEVENS;
+    const n = this.aantalHarten();
     this.hartRij = n > 8 ? Math.ceil(n / 2) : n;
     this.harten = Array.from({ length: n }, (_, i) => this.add.image(x0 + (i % this.hartRij) * 9, 8 + Math.floor(i / this.hartRij) * 9, 'hart').setOrigin(0));
   }
 
+  // In de PvP-arena geen hartjes linksboven: daar staan de levensbalken bij de namen (Q 2-12).
+  aantalHarten() { return this.level.levelData && this.level.levelData.pvp ? 0 : (this.level.maxLevens || HELD.LEVENS); }
+
   werkBij() {
-    if (this.harten.length !== (this.level.maxLevens || HELD.LEVENS)) this.maakHarten();
+    if (this.harten.length !== this.aantalHarten()) this.maakHarten();
     const levens = this.level.held.levens;
     this.harten.forEach((h, i) => h.setTexture(i < levens ? 'hart' : 'hartLeeg'));
     this.muntTekst.setText(`munten ${this.level.munten}`);
