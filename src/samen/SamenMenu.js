@@ -4,6 +4,7 @@ import { kamer, MAX_SPELERS, nieuweCode, netteCode } from './Kamer.js';
 import { haalNaam, bewaarNaam } from '../systems/Naam.js';
 import { zetVolgenAan } from './Volgen.js';
 import { zetGehaaldAan } from './Gehaald.js';
+import { zetTeamscoreAan } from './Teamscore.js';
 
 // De link voor vrienden: het gewone spel (titelscherm), en meteen in jouw kamer.
 const deelLink = (code) => `${location.origin}${location.pathname}?spel&samen=${code}`;
@@ -30,6 +31,7 @@ export function startSamen(opties = {}) {
   maakBordje();
   zetVolgenAan();
   zetGehaaldAan();
+  zetTeamscoreAan();
   opKlaar = opties.opKlaar || null;
   opTerug = opties.opTerug || null;
   const code = netteCode(new URLSearchParams(location.search).get('samen'));
@@ -41,7 +43,7 @@ export function startSamen(opties = {}) {
 export function openSamen(opties) { startSamen({ ...opties, altijdKeuze: true }); }
 
 // Ook voor uitnodigingen (Lobby): een kamer in gaan zonder schermpje.
-export function gaKamer(code, naam) { maakBordje(); zetVolgenAan(); zetGehaaldAan(); opKlaar = null; ga(code, naam); }
+export function gaKamer(code, naam) { maakBordje(); zetVolgenAan(); zetGehaaldAan(); zetTeamscoreAan(); opKlaar = null; ga(code, naam); }
 export { nieuweCode };
 
 function ga(code, naam) {

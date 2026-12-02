@@ -53,6 +53,11 @@ async function rpc(functie, args) {
   } finally { clearTimeout(klok); }
 }
 
+// De teamcode van je laatste team van 2 of 3 (om dat team roze te maken in de teamlijst).
+const TEAM = 'coopfighter_team_';
+export function onthoudTeam(n, id) { try { localStorage.setItem(TEAM + n, id); } catch (e) { /* geen opslag */ } }
+function laatsteTeam(n) { try { return localStorage.getItem(TEAM + n); } catch (e) { return null; } }
+
 // Scores die nog niet verstuurd zijn (geen internet): de volgende keer opnieuw proberen.
 const WACHT = 'coopfighter_ranglijst_wacht';
 const leesWacht = () => { try { return JSON.parse(localStorage.getItem(WACHT)) || {}; } catch (e) { return {}; } };
@@ -64,33 +69,43 @@ const NEPNAMEN = ['Fatima', 'Jayden', 'Noor', 'Sem', 'Priya', 'Daan', 'Yara', 'M
 // Met &veel in de link: 70 verzonnen spelers, om het scrollen en je vastgepinde plek onderaan te proberen.
 const veelNep = () => zoek.has('veel');
 const nepNamen = () => (veelNep() ? Array.from({ length: 70 }, (_, i) => `${NEPNAMEN[i % NEPNAMEN.length]}${i >= NEPNAMEN.length ? i : ''}`) : NEPNAMEN);
-function nepLijst(wereld) {
+function nepLijst(lijst) {
   let eigen = {};
   try { eigen = JSON.parse(localStorage.getItem(NEPSCORES)) || {}; } catch (e) { /* niks */ }
-  const ids = wereld === 'totaal' ? RANGLIJSTEN.slice(0, 5).map((r) => r.id) : [wereld];
+  const [wereld, t] = lijst.split('_');
+  const team = Number(t) || 1;
+  const achter = team > 1 ? `_${team}` : '';
+  const ids = (wereld === 'totaal' ? RANGLIJSTEN.slice(0, 5).map((r) => r.id) : [wereld]).map((id) => id + achter);
   const zaad = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
-  const rijen = nepNamen().map((naam) => ({ naam, punten: ids.reduce((a, id) => a + (zaad(naam + id) % 9) * 900 + 1200, 0), ik: false }));
+  const namen = nepNamen();
+  // Teams: twee of drie namen achter elkaar, zoals 'Noor & Sem'.
+  const teamNaam = (i) => Array.from({ length: team }, (_, k) => namen[(i * 3 + k * 5) % namen.length]).join(' & ');
+  const rijen = namen.map((naam, i) => ({ naam: team > 1 ? teamNaam(i) : naam, punten: team * ids.reduce((a, id) => a + (zaad(naam + id) % 9) * 900 + 1200, 0), ik: false }));
   let mijn = ids.reduce((a, id) => a + (eigen[id] || 0), 0);
-  if (!mijn && veelNep()) mijn = 2500 * ids.length;   // om je eigen plek ver onderaan te zien
-  if (mijn) rijen.push({ naam: haalNaam() || 'buurtgenoot', punten: mijn, ik: true });
+  if (!mijn && veelNep()) mijn = 2500 * ids.length * team;   // om je eigen plek ver onderaan te zien
+  const ikNaam = haalNaam() || 'buurtgenoot';
+  if (mijn) rijen.push({ naam: team > 1 ? [ikNaam, 'Bart', 'Noor'].slice(0, team).join(' & ') : ikNaam, punten: mijn, ik: true });
   rijen.sort((a, b) => b.punten - a.punten);
   rijen.forEach((r, i) => { r.plek = i + 1; });
   return rijen.filter((r) => r.plek <= TOP || r.ik);
 }
 
 // Score van een hele wereld insturen. Bewaart alleen je beste. Mislukt het, dan later opnieuw.
-export async function stuurScore(wereld, punten) {
+// Voor een team (Teamscore.js): opties { speler: teamcode, naam: 'Q & Bart' }.
+export async function stuurScore(wereld, punten, opties = null) {
   punten = Math.max(0, Math.round(punten || 0));
   if (!punten) return false;
   if (nep()) {
     let eigen = {};
     try { eigen = JSON.parse(localStorage.getItem(NEPSCORES)) || {}; } catch (e) { /* niks */ }
-    eigen[wereld] = Math.max(eigen[wereld] || 0, punten);
+    eigen[wereld] = Math.max(eigen[wereld] || 0, punten);   // ook 'oost_2' voor een team
     try { localStorage.setItem(NEPSCORES, JSON.stringify(eigen)); } catch (e) { /* niks */ }
     return true;
   }
   const w = leesWacht();
-  w[wereld] = Math.max(w[wereld] || 0, punten);
+  const oud = w[wereld];
+  const oudPunten = typeof oud === 'object' && oud ? oud.punten : (oud || 0);
+  w[wereld] = opties ? { punten: Math.max(oudPunten, punten), ...opties } : Math.max(oudPunten, punten);
   schrijfWacht(w);
   return verstuurWachtend();
 }
@@ -102,9 +117,13 @@ export function verstuurWachtend() {
   bezig = (async () => {
     const w = leesWacht();
     let gelukt = true;
-    for (const [wereld, punten] of Object.entries(w)) {
+    for (const [wereld, waarde] of Object.entries(w)) {
+      const team = typeof waarde === 'object' && waarde ? waarde : null;
       try {
-        await rpc('stuur_score', { p_speler: spelerCode(), p_naam: haalNaam() || 'buurtgenoot', p_wereld: wereld, p_punten: punten });
+        await rpc('stuur_score', {
+          p_speler: team ? team.speler : spelerCode(), p_naam: team ? team.naam : (haalNaam() || 'buurtgenoot'),
+          p_wereld: wereld, p_punten: team ? team.punten : waarde,
+        });
         delete w[wereld];
       } catch (e) {
         gelukt = false;
@@ -119,15 +138,18 @@ export function verstuurWachtend() {
 }
 
 // Top 50 plus je eigen plek. Geeft [{ plek, naam, punten, ik }] of gooit een fout (geen verbinding).
-export async function haalRanglijst(wereld) {
+// team = 1 (solo), 2 of 3: dan de lijst 'oost_2', 'totaal_3' enz., met jouw laatste team als 'ik'.
+export async function haalRanglijst(wereld, team = 1) {
+  if (team > 1) wereld = `${wereld}_${team}`;
   if (nep()) { await new Promise((r) => setTimeout(r, 350)); return nepLijst(wereld); }
   await verstuurWachtend().catch(() => {});
   let rijen;
   try {
-    rijen = await rpc('ranglijst_lang', { p_wereld: wereld, p_speler: spelerCode(), p_aantal: TOP });
+    rijen = await rpc('ranglijst_lang', { p_wereld: wereld, p_speler: team > 1 ? (laatsteTeam(team) || null) : spelerCode(), p_aantal: TOP });
   } catch (e) {
     // Staat de nieuwe functie (tools/ranglijst/supabase_top50.sql) nog niet in Supabase? Dan de oude top 10.
     if (e.message !== '404' && !/ranglijst_lang|PGRST202/.test(e.tekst || '')) throw e;
+    if (team > 1) return [];
     rijen = await rpc('ranglijst', { p_wereld: wereld, p_speler: spelerCode() });
   }
   return (rijen || []).map((r) => ({ plek: Number(r.plek), naam: r.naam, punten: Number(r.punten), ik: !!r.ik }));

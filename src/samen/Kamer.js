@@ -2,10 +2,11 @@
 // Hier staat wie er in de kamer zit, wie de baas is (de eerste die erin kwam) en wat we sturen.
 //
 // Berichtjes:
-//   hallo  { id, naam, sinds, antwoord }  ik ben er (antwoord = ik zat er al, terug-groet)
+//   hallo  { id, naam, sinds, code, antwoord }  ik ben er (antwoord = ik zat er al, terug-groet)
 //   s      { id, l, x, y, ... }           waar ik ben en hoe ik eruitzie (zie Spoken.js)
 //   dag    { id }                         ik ga weg
 import { Verbinding } from './Verbinding.js';
+import { spelerCode } from '../systems/Ranglijst.js';
 
 export const MAX_SPELERS = 3;             // Q kiest nog: 2, 3 of 4
 const WEG_NA = 6000;                       // zo lang niets gehoord = weg
@@ -89,7 +90,8 @@ class KamerStaat {
     this.meld();
   }
 
-  ikKort() { return { id: this.ik.id, naam: this.ik.naam, sinds: this.ik.sinds }; }
+  // code = vaste spelercode van dit apparaat, voor de teamranglijst (src/samen/Teamscore.js).
+  ikKort() { return { id: this.ik.id, naam: this.ik.naam, sinds: this.ik.sinds, code: spelerCode() }; }
 
   stuur(soort, inhoud) { return this.lijn ? this.lijn.stuur(soort, inhoud) : false; }
 
@@ -107,6 +109,7 @@ class KamerStaat {
     if (soort === 'hallo') {
       s.naam = m.naam || s.naam;
       s.sinds = m.sinds || s.sinds;
+      if (m.code) s.code = m.code;
       // Nieuwkomer: terug-groeten, zodat die weet dat wij er al zijn.
       if (!m.antwoord) this.stuur('hallo', { ...this.ikKort(), antwoord: true });
       this.kijkOfVol();
