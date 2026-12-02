@@ -30,7 +30,8 @@ import { Stand } from './Stand.js';
 import { TEGEL } from '../config.js';
 
 // Hartjes in de arena (Q 2-12): 1,5x de vaste hartjes van het figuur, dus De Sterke 12, De Verre 9, De Snelle 6.
-export const arenaLevens = (fig) => Math.round(((FIGUREN[fig] && FIGUREN[fig].levens) || 4) * 1.5);
+// Q 2-12: in PvP 1,5x en daarna nog eens 1,5x (2,25x): De Sterke 18, De Verre 14, De Snelle 9.
+export const arenaLevens = (fig) => Math.round(((FIGUREN[fig] && FIGUREN[fig].levens) || 4) * 2.25);
 // Hoe ver je wegvliegt hangt af van welk deel van je hartjes al weg is (op een schaal van 0 tot 6, zoals eerst).
 export const weg6 = (lev, max) => ((max - Math.max(0, lev)) / max) * 6;
 const AFTEL_S = 3;
