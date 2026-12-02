@@ -31,7 +31,7 @@ const WAVES = [
     juich: 'Kijk, de ramen krijgen kleur!' },
   { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 1], ['Supermarkt', 1]], tegelijk: 5, doel: 10, pauze: 1,
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
-  { naam: 'De void', soorten: [['Twijfel', 3], ['Systeemverdediger', 3]], tegelijk: 6, doel: 12, pauze: 0.9,
+  { naam: 'De Angst', soorten: [['Twijfel', 3], ['Systeemverdediger', 3]], tegelijk: 6, doel: 12, pauze: 0.9,
     kopie: true, donker: true, schaduwen: true },   // Q 2-12: als laatste je twee buren als schaduw (Schaduwmaatjes.js)
 ];
 const VLIEGERS = ['Meeuw', 'Lobby', 'Twijfel', 'Technocraat'];
@@ -75,7 +75,7 @@ class Ceremonie {
   uitleg() {
     const zeg = (tekst) => ({ spreker: 'Ceremoniemeester', portret: this.s.textures.exists('portret_rg_ceremoniemeester') ? 'portret_rg_ceremoniemeester' : undefined, tekst });
     return [
-      zeg('Welkom in de kerk. Kijk eens om je heen: alles grijs. De void lekt naar binnen.'),
+      zeg('Welkom in de kerk. Kijk eens om je heen: alles grijs. De Angst lekt naar binnen.'),
       zeg('Alles wat je onderweg tegenkwam, komt nu terug. Grijs en leeg, zoals Status Quo ze hebben wil.'),
       zeg('Pak je zwaard, of knuffel ze. Iedereen die omgaat, krijgt zijn kleur terug.'),
       zeg('Kijk naar de hoop bovenin. Vol? Dan komt de volgende golf. Wij helpen je, vanaf het balkon.'),
@@ -196,7 +196,7 @@ class Ceremonie {
     this.banier('...JE BUREN?');
     const zeg = (tekst) => ({ spreker: 'Ceremoniemeester', tekst });
     s.time.delayedCall(1200, () => s.startGesprek([
-      zeg('Pas op! De void maakt schaduwen van wie je het liefst hebt.'),
+      zeg('Pas op! De Angst maakt schaduwen van wie je het liefst hebt.'),
       zeg('Dat zijn je buren niet echt. Laat die schaduwen zien dat jullie samen sterker zijn.'),
     ], false, () => {
       this.schaduw = schaduwmaatjes(s, () => { this.schaduw = null; this.bezig = true; this.waveKlaar(); });
