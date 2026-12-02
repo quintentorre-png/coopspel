@@ -123,7 +123,7 @@ export function zoekHaakpunt(scene) {
   scene.haakpunten.forEach((p) => {
     if (p === scene.haakVorige && scene.time.now < scene.haakVorigeTot) return; // net losgelaten: liever de volgende
     const d = Phaser.Math.Distance.Between(h.x, cy, p.x, p.y);
-    if (d > HAAK.BEREIK || p.y > cy + 24) return;
+    if (d > ((scene.levelData && scene.levelData.haakBereik) || HAAK.BEREIK) || p.y > cy + 24) return;
     let s = d;
     if (Math.sign(p.x - h.x) === h.kijkt) s -= 40;   // liever vooruit
     if (p.y < cy - 20) s -= 20;                       // liever boven je
