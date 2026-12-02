@@ -326,6 +326,7 @@ export class LevelScene extends Phaser.Scene {
     }
 
     this.zetHekjes(held);
+    (this.voorlagen || []).forEach((v) => { const voor = held.x > v.grens; if (v.beelden[0].visible !== voor) v.beelden.forEach((b) => b.setVisible(voor)); });
 
     // Mensen kijken naar je (ook de coöperatieman).
     this.lvl.personen.forEach((p) => p.setFlipX(held.x < p.x));

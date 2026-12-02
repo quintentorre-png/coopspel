@@ -4,7 +4,7 @@ export const NOORD5_DINGEN = {
   elzenhagen: {b: 344, h: 172, zak: 22, vlakken: [[93, 163, 100], [118, 140, 73], [188, 220, 62], [272, 305, 62], [163, 200, 93], [290, 325, 93], [177, 195, 109], [293, 312, 109]]}, // Elzenhagen-Noord: houten huizen en bakstenen rijtjes; luifels, balkon, kroonlijst, dakkapellen
   elzenhagen_b: {b: 344, h: 172, zak: 22, vlakken: [[180, 250, 100], [203, 225, 73], [123, 155, 62], [38, 71, 62], [143, 180, 93], [18, 53, 93], [148, 166, 109], [31, 50, 109]]}, // Elzenhagen-Noord: houten huizen en bakstenen rijtjes; luifels, balkon, kroonlijst, dakkapellen
   brug: {b: 116, h: 29, zak: 12, vlakken: [[0, 115, 13]]}, // wit houten bruggetje van Elzenhagen over het grachtje
-  poort: {b: 137, h: 99, zak: 2, vlakken: []}, // de poort van Het Groene Veld: blauwgroene hekken en WELKOM
+  poort: {b: 137, h: 99, zak: 2, vlakken: [], voorlaag: {grens: 45, stukken: [[42, 26, 49, 99], [86, 27, 98, 99], [98, 0, 137, 99]]}}, // de poort van Het Groene Veld: blauwgroene hekken en WELKOM
   vogel: {b: 63, h: 103, zak: 2, vlakken: []}, // de roestige vogel bij de poort
   raket: {b: 70, h: 120, zak: 2, vlakken: []}, // de rood-witte raket op pootjes (foto Q)
   stronk: {b: 92, h: 161, zak: 2, vlakken: [[2, 89, 9]]}, // de boomstronk aan kettingen op de roestige paal (foto Q): de sokkel

@@ -10,7 +10,7 @@ export const NOORD4_DINGEN = {
   zonneplein: {b: 344, h: 180, zak: 10, vlakken: [[105, 340, 153], [125, 155, 136], [205, 235, 136], [280, 312, 136], [100, 340, 112], [33, 75, 82], [315, 344, 80], [147, 218, 68]]}, // Zonneplein (Q 2-12: logischer): balkon, bord, de poort, de daklijst, dakkapellen, de lange nok
   zonnehuis: {b: 344, h: 184, zak: 6, vlakken: [[10, 182, 77], [30, 180, 132], [182, 336, 182], [25, 45, 32], [115, 130, 32]]}, // Zonnehuis: vensterbanken, de goot, de nok, het hoge dak
   badhuis: {b: 128, h: 120, zak: 4, vlakken: [[2, 118, 32], [62, 100, 94], [22, 36, 97]], trappen: [[10, 34, 60, 92]]}, // oud badhuis: de luifel, het schuine dak op, de nok, de schoorsteen
-  noordoogst: {b: 344, h: 157, zak: 11, vlakken: [[125, 210, 58], [212, 236, 46], [245, 288, 48], [250, 285, 111]], klim: [[262, 111, 0]]}, // NoordOogst: bijenkasten, boomkruinen, schuur met grasdak, uitkijktoren (ladder), pergola
+  noordoogst: {b: 344, h: 157, zak: 11, vlakken: [[125, 210, 58], [212, 236, 46], [244, 300, 57], [246, 297, 90]], hekjes: [[244, 300, 69, 58], [246, 297, 103, 91]], klim: [[247, 90, 0]]}, // NoordOogst: bijenkasten, boomkruinen, schuur met grasdak, uitkijktoren (ladder), pergola
   kas: {b: 204, h: 118, vlakken: [[56, 148, 116], [24, 44, 82], [160, 184, 84]]}, // kas van NoordOogst: dak en dakgoten
   bonen: {b: 110, h: 60, vlakken: [[2, 107, 11]]}, // NoordOogst: bonen
   bonen_b: {b: 110, h: 60, vlakken: [[2, 107, 11]]}, // NoordOogst: bonen
