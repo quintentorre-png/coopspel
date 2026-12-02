@@ -45,7 +45,7 @@ export class KiesScene extends Phaser.Scene {
     const h = VAK.onder - VAK.top;
     const rand = this.add.rectangle(x, VAK.top + h / 2, VAK.b, h, 0x2a2038, 0.92).setStrokeStyle(1, 0x5a4a6e);
     // De figuur met wapen, iets groter dan in het spel.
-    const sp = this.add.sprite(x, VAK.top + 70, kiesAnim(this, id, 'stil', true) || 'held').setScale(1.15);
+    const sp = this.add.sprite(x, VAK.top + 70, kiesAnim(this, id, 'stil', true) || 'held').setScale(1.15).setDepth(5);   // vóór de vakken ernaast (zwaardpunt, Q 2-12)
     voeten(sp);
     // Alleen een beschrijvende naam in de eigen kleur (Q 1-12: geen eigennamen, weinig tekst).
     const naam = this.add.text(x, VAK.top + 78, f.naam.toUpperCase(), {
