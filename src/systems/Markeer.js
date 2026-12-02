@@ -15,7 +15,8 @@ const NAMEN = {
     'De Grote Grijpers', 'Grote Grijpers', 'De Grote Grijper', 'Grote Grijper', 'Mister Money', 'Het Lege Pak'],
   o: ['Community Wealth Building', 'Meentcoop', 'De Bundel', 'Vrouw aan het IJ', 'RuParé', 'Ru Paré', 'De Nieuwe Meent', 'Nieuwe Meent', 'NoordOogst',
     'De Groene Hub', 'Groene Hub', 'Eureka!', 'Eureka', 'De Eester', 'Eester', 'Tuinen van West', 'Kaskantine',
-    'PWA', 'Dynamo', 'Stadsdorp', 'Wat Niet Mag Wijken', 'De Ceuvel'],
+    'PWA', 'Dynamo', 'Stadsdorp', 'Wat Niet Mag Wijken', 'De Ceuvel',
+    'Red Amsterdam Noord', 'Coöperatief Noord', 'De Bol', 'Modestraat', 'De Bowling', 'Boven \'t Y'],
   p: ['Community Wealth Building man', 'CWB-man', 'Coöperatievrouw', 'Ru Paré-vrouw', 'Ian', 'Louisa', 'Lauri', 'Floor', 'Menno', 'Pauline', 'Voedselpionier', 'Ceuvelmaker'],
 };
 // Vijanden als gewone woorden (ook met hoofdletter aan het begin van een zin).

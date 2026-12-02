@@ -1,11 +1,15 @@
 {
- "_uitleg": "Art van Noord deel 2: metro Noorderpark, Noorderparkbad, Van der Pekbuurt, Mosveld, Mosplein (middag). erft: noord1. Script: project-map art/noord/stijlgids/maak2.py.",
+ "_uitleg": "Art van Noord deel 2: metro Noorderpark, Noorderparkbad, Van der Pekbuurt, Buikslotermeerplein, metro Noord (middag). erft: noord1. Script: project-map art/noord/stijlgids/maak2.py.",
  "erft": "noord1",
  "lucht": "#a6cfec",
  "plaatjes": {
   "tegels_platform": "tegels/tegels_platform.png",
   "ding_bad": "dingen/bad.png",
+  "ding_bol": "dingen/bol.png",
   "ding_bouwsteiger": "dingen/bouwsteiger.png",
+  "ding_boventy": "dingen/boventy.png",
+  "ding_boventy_voor": "dingen/boventy_voor.png",
+  "ding_bowling": "dingen/bowling.png",
   "ding_duiktoren": "dingen/duiktoren.png",
   "ding_kraam_a": "dingen/kraam_a.png",
   "ding_kraam_b": "dingen/kraam_b.png",
@@ -13,6 +17,9 @@
   "ding_krattenmuur": "dingen/krattenmuur.png",
   "ding_metro": "dingen/metro.png",
   "ding_metro_voor": "dingen/metro_voor.png",
+  "ding_metronoord": "dingen/metronoord.png",
+  "ding_mode": "dingen/mode.png",
+  "ding_mode_voor": "dingen/mode_voor.png",
   "ding_mos": "dingen/mos.png",
   "ding_mos_voor": "dingen/mos_voor.png",
   "ding_pek_a": "dingen/pek_a.png",
@@ -23,14 +30,22 @@
   "ding_pek_c_b": "dingen/pek_c_b.png",
   "ding_pek_d": "dingen/pek_d.png",
   "ding_pek_d_b": "dingen/pek_d_b.png",
+  "ding_toren": "dingen/toren.png",
+  "ding_toren_b": "dingen/toren_b.png",
+  "ding_toren_b_voor": "dingen/toren_b_voor.png",
+  "ding_toren_voor": "dingen/toren_voor.png",
   "ding_winkels": "dingen/winkels.png",
+  "ding_zuil_cooperatiefnoord": "dingen/zuil_cooperatiefnoord.png",
   "ding_zuil_marktmaaltijd": "dingen/zuil_marktmaaltijd.png",
   "ding_zuil_voedselbank": "dingen/zuil_voedselbank.png",
   "portret_nd_metro": "portretten/portret_nd_metro.png",
   "portret_nd_bad": "portretten/portret_nd_bad.png",
   "portret_nd_pek": "portretten/portret_nd_pek.png",
   "portret_nd_markt": "portretten/portret_nd_markt.png",
-  "portret_nd_mos": "portretten/portret_nd_mos.png"
+  "portret_nd_eva": "portretten/portret_nd_eva.png",
+  "portret_nd_mode": "portretten/portret_nd_mode.png",
+  "portret_nd_hans": "portretten/portret_nd_hans.png",
+  "portret_nd_gabriel": "portretten/portret_nd_gabriel.png"
  },
  "stroken": {
   "nd_metro": {
@@ -57,8 +72,26 @@
    "h": 64,
    "schaal": 0.9
   },
-  "nd_mos": {
-   "bestand": "personen/nd_mos.png",
+  "nd_eva": {
+   "bestand": "personen/nd_eva.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_mode": {
+   "bestand": "personen/nd_mode.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_hans": {
+   "bestand": "personen/nd_hans.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_gabriel": {
+   "bestand": "personen/nd_gabriel.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -116,13 +149,40 @@
    "fps": 1.5,
    "herhaal": true
   },
-  "nd_mos_stil": {
-   "strook": "nd_mos",
+  "nd_eva_stil": {
+   "strook": "nd_eva",
    "frames": [
     0,
-    1
+    5
    ],
-   "fps": 1.5,
+   "fps": 3,
+   "herhaal": true
+  },
+  "nd_mode_stil": {
+   "strook": "nd_mode",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "nd_hans_stil": {
+   "strook": "nd_hans",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "nd_gabriel_stil": {
+   "strook": "nd_gabriel",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
    "herhaal": true
   },
   "vijand_Winkelwagentje_stil": {
@@ -180,16 +240,6 @@
    "herhaal": true
   }
  },
- "decor": [
-  {
-   "bestand": "dingen/krattenmuur.png",
-   "x": 168,
-   "y": 25.5,
-   "linksboven": true,
-   "diepte": 1,
-   "_waarom": "krattenmuur van de markt"
-  }
- ],
  "raakvlakken": {
   "vijand_Winkelwagentje": {
    "onder": 4
