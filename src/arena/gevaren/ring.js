@@ -8,11 +8,16 @@ const VLOER = 208;          // bovenkant van de weg (rij 13)
 const W = 480;
 const SLOT = 3.1;           // elke 3,1 seconde een nieuwe auto
 const FILE_ELKE = 48; const FILE_START = 26; const FILE_DUUR = 8;
+// b x h = maat van het plaatje; dak = [van, tot, hoogte] waar je op kunt staan (in pixels van het plaatje).
 const SOORTEN = {
-  auto: { b: 60, h: 24, v: 340, beeld: ['ring_auto_rood', 'ring_auto_blauw', 'ring_auto_wit'] },
-  bus: { b: 116, h: 44, v: 230, beeld: ['ring_vrachtwagen'] },
-  scooter: { b: 32, h: 28, v: 270, beeld: ['ring_scooter'] },
+  auto: { b: 79, h: 29, v: 340, beeld: ['ring_auto_rood'], dak: [14, 46, 28] },
+  stationwagen: { b: 85, h: 28, v: 330, beeld: ['ring_auto_blauw'], dak: [14, 44, 27] },
+  busje: { b: 59, h: 29, v: 300, beeld: ['ring_busje'], dak: [6, 46, 28] },
+  bus: { b: 147, h: 45, v: 230, beeld: ['ring_vrachtwagen'], dak: [4, 120, 43] },
+  scooter: { b: 30, h: 29, v: 270, beeld: ['ring_scooter'], dak: null },
 };
+
+const S_DAK = (d) => (SOORTEN[d.soort].dak ? SOORTEN[d.soort].dak[2] : 0);
 
 export function ringGevaren(s, arena) { return new Ring(s, arena); }
 
@@ -43,7 +48,7 @@ class Ring {
       const t0 = k * SLOT + toeval(k, 1) * 1.3;
       if (bezig && t0 > f0 - 5 && t0 < f0 + FILE_DUUR + 2) continue;   // tijdens file geen gewone auto's
       const r = toeval(k, 2);
-      const soort = r < 0.55 ? 'auto' : r < 0.78 ? 'bus' : 'scooter';
+      const soort = r < 0.22 ? 'auto' : r < 0.4 ? 'stationwagen' : r < 0.55 ? 'busje' : r < 0.78 ? 'bus' : 'scooter';
       const S = SOORTEN[soort];
       const dir = toeval(k, 3) < 0.5 ? 1 : -1;
       const v = S.v * (0.9 + toeval(k, 4) * 0.25);
@@ -54,7 +59,7 @@ class Ring {
     }
     if (bezig) {
       // File: van links rijden ze binnen, remmen af, staan stil, en rijden dan weer weg.
-      [[90, 'auto', 0], [236, 'bus', 1], [392, 'auto', 2]].forEach(([plek, soort, i]) => {
+      [[84, 'stationwagen', 0], [236, 'bus', 1], [394, 'busje', 2]].forEach(([plek, soort, i]) => {
         const S = SOORTEN[soort];
         let x; let v;
         if (t < f0) { const u = zacht((t - (f0 - 4)) / 4); x = plek - (1 - u) * (plek + 140 + i * 80); v = (1 - u) * 300; }
@@ -82,8 +87,12 @@ class Ring {
       w.beeld.setPosition(Math.round(d.x), VLOER).setFlipX(d.dir < 0).setVisible(d.v > 0 || d.file || d.t0 === undefined || t >= d.t0);
       // Wielen draaien: een klein schokje op en neer.
       if (d.v > 0) w.beeld.y += Math.floor(t * 14 + i) % 2 ? 0 : -1;
-      if (w.vlak.width !== S.b - 8) { w.vlak.setSize(S.b - 8, 6); w.vlak.body.setSize(S.b - 8, 6); }
-      if (w.beeld.visible) schuif(w.vlak, d.x, VLOER - S.h + 2, dt); else zetUit(w.vlak);
+      // Het dak (gespiegeld als hij naar links rijdt).
+      if (!S.dak || !w.beeld.visible) { zetUit(w.vlak); return; }
+      const [a, b, hoog] = S.dak; const breed = b - a;
+      if (w.vlak.width !== breed) { w.vlak.setSize(breed, 6); w.vlak.body.setSize(breed, 6); }
+      const mid = d.dir > 0 ? d.x - S.b / 2 + (a + b) / 2 : d.x + S.b / 2 - (a + b) / 2;
+      schuif(w.vlak, mid, VLOER - hoog, dt);
     });
     // Koplampen aan de rand: wat komt er binnen een seconde aan?
     const cam = s.cameras.main.worldView;
@@ -116,7 +125,7 @@ class Ring {
       if (d.v < 40) continue;
       const vak = this.rijdendVak(d);
       if (!raakt(vak, lijf)) continue;
-      if (lijf.bottom <= vak.top + 6) continue;
+      if (S_DAK(d) && lijf.bottom <= VLOER - S_DAK(d) + 6) continue;
       return { x: d.x - d.dir * 200, k: 3 };   // je vliegt mee in de rijrichting
     }
     return null;

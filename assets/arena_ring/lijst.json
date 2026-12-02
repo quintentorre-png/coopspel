@@ -1,8 +1,27 @@
 {
  "_uitleg": "Arena West: De Ring (A10). Gemaakt met tools/arena/maak.py.",
  "erft": "nieuwwest",
- "lucht": "#2b2a4a",
- "plaatjes": {},
+ "lucht": "#21193a",
+ "plaatjes": {
+  "ring_auto_rood": "dingen/ring_auto_rood.png",
+  "ring_auto_blauw": "dingen/ring_auto_blauw.png",
+  "ring_busje": "dingen/ring_busje.png",
+  "ring_vrachtwagen": "dingen/ring_vrachtwagen.png",
+  "ring_scooter": "dingen/ring_scooter.png",
+  "ding_portaal": "dingen/portaal.png",
+  "ding_routebord": "dingen/routebord.png",
+  "ding_ringlamp": "dingen/ringlamp.png",
+  "ding_ringlamp_r": "dingen/ringlamp_r.png"
+ },
  "stroken": {},
- "anims": {}
+ "anims": {},
+ "lagen": [
+  {
+   "bestand": "achtergrond.png",
+   "factor": 1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 0
+  }
+ ]
 }

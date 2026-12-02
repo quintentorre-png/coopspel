@@ -1,0 +1,113 @@
+{
+ "_uitleg": "Arena West: Pontsteiger (Houthavens). Gemaakt met tools/arena/maak.py.",
+ "erft": "nieuwwest",
+ "lucht": "#505e79",
+ "plaatjes": {
+  "ding_pontsteiger": "dingen/pontsteiger.png",
+  "ding_wachthokje": "dingen/wachthokje.png",
+  "ding_havenkraan": "dingen/havenkraan.png",
+  "ding_pont": "../ij/dingen/pont.png"
+ },
+ "stroken": {
+  "vijand_Huizenbubbel": {
+   "bestand": "../oost3/vijanden/vijand_Huizenbubbel.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Huizenbubbel_ko": {
+   "bestand": "../oost3/vijanden/vijand_Huizenbubbel_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Snoek": {
+   "bestand": "../oost1/vijanden/vijand_Snoek.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Snoek_ko": {
+   "bestand": "../oost1/vijanden/vijand_Snoek_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Snoek_gemormel": {
+   "bestand": "../oost1/vijanden/vijand_Snoek_gemormel.png",
+   "b": 48,
+   "h": 32,
+   "schaal": 0.8
+  },
+  "water": {
+   "bestand": "water.png",
+   "b": 16,
+   "h": 32
+  }
+ },
+ "anims": {
+  "vijand_Huizenbubbel_stil": {
+   "strook": "vijand_Huizenbubbel",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Huizenbubbel_ko": {
+   "strook": "vijand_Huizenbubbel_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Snoek_stil": {
+   "strook": "vijand_Snoek",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Snoek_ko": {
+   "strook": "vijand_Snoek_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Snoek_gemormel_stil": {
+   "strook": "vijand_Snoek_gemormel",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "water_golf": {
+   "strook": "water",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 3,
+   "herhaal": true
+  }
+ },
+ "lagen": [
+  {
+   "bestand": "achtergrond.png",
+   "factor": 1,
+   "factorY": 1,
+   "herhaal": false,
+   "y": 0
+  }
+ ]
+}

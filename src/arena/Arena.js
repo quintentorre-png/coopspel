@@ -56,7 +56,7 @@ class Arena {
     this.bots = [];            // alleen bij de scheidsrechter: echte bots
     this.botSpoken = new Map();// bij de anderen: de bots zoals de scheidsrechter ze stuurt
     this.wacht = new Map();    // `${doel}` -> tijd tot weer raken mag
-    this.klokVerschil = 0;     // mijn klok - klok van de scheidsrechter
+    this.klokVerschil = -(+(new URLSearchParams(location.search).get('klok')) || 0) * 1000;   // mijn klok - klok van de scheidsrechter (&klok=N: testen vanaf seconde N)
     this.faseBegin = performance.now();
     this.zoek = new URLSearchParams(location.search);
     this.botNiveau = ({ makkelijk: 0, normaal: 1, pittig: 2 })[this.zoek.get('bot')] ?? 1;
@@ -309,7 +309,9 @@ class Arena {
       cam.setBounds(-200, -200, lvl.breedte + 400, lvl.hoogte + 400);
       const z = Math.min(400 / lvl.breedte, 224 / (lvl.hoogte - 8));
       cam.zoomTo(z, 350);
-      cam.pan(lvl.breedte / 2, lvl.hoogte / 2 - 4, 350, 'Sine.easeInOut');
+      // Onderkant van de arena onderaan het beeld; wat over is komt boven (lucht), niet onder de vloer.
+      const zichtH = 224 / z;
+      cam.pan(lvl.breedte / 2, lvl.hoogte - zichtH / 2, 350, 'Sine.easeInOut');
     } else {
       cam.zoomTo(1, 250);
       this.s.zetKamer && this.s.zetKamer(this.s.held.x);
@@ -408,9 +410,15 @@ class Arena {
     if (this.gevaren && this.fase === 'vecht') {
       if (!this.uit && !s.verdrinkt) {
         const g = this.gevaren.raakt(s.held.raakVak, s.held);
-        if (g) this.geraakt(g.x, g.k || 2, g.schade || 1);
+        // duw = een mensenmassa die je opzij duwt (geen hartje), anders een echte klap.
+        if (g && g.duw) s.held.x += g.duw * dt;
+        else if (g) this.geraakt(g.x, g.k || 2, g.schade || 1);
       }
-      if (kamer.ikBenBaas) this.bots.forEach((b) => { if (!b.uit) { const g = this.gevaren.raakt(b.lijf, b); if (g) b.raak(g.x, g.k || 2); } });
+      if (kamer.ikBenBaas) this.bots.forEach((b) => {
+        if (b.uit) return;
+        const g = this.gevaren.raakt(b.lijf, b);
+        if (g && g.duw) b.x += g.duw * dt; else if (g) b.raak(g.x, g.k || 2);
+      });
     }
     // Uit de arena gevallen (onder de wereld): een hartje kwijt en terug.
     const h = s.held;
