@@ -7,6 +7,8 @@ import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 import { maakBekerknop, openRanglijst } from './RanglijstScene.js';
 import { maakVolschermKnop } from '../ui/Volschermknop.js';
 import { kamer } from '../samen/Kamer.js';
+import { wisOpslag } from '../systems/Ontgrendel.js';
+import { toonVraag } from '../ui/Vraag.js';
 
 export class TitelScene extends Phaser.Scene {
   constructor() { super('titel'); }
@@ -75,13 +77,38 @@ export class TitelScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-UP', () => openRanglijst(this));
     if (new URLSearchParams(location.search).has('ranglijst')) this.time.delayedCall(1800, () => openRanglijst(this));
 
+    this.maakWisknop();
+
     luisterNaarToetsen(this, { doorgaan: () => this.verder() });
     this.input.on('pointerdown', (p, dingen) => { if (!dingen || !dingen.length) this.verder(); });
     this.weg = false;
   }
 
+  // Voortgang wissen (Q 2-12): knopje linksonder, eerst een waarschuwing.
+  maakWisknop() {
+    const knop = this.add.text(8, HOOGTE - 8, 'VOORTGANG WISSEN', {
+      fontFamily: 'monospace', fontSize: '6px', color: '#ff8a7a', backgroundColor: 'rgba(26,20,35,0.8)', padding: { x: 4, y: 2 },
+    }).setOrigin(0, 1).setDepth(90).setInteractive({ useHandCursor: true });
+    knop.on('pointerover', () => knop.setColor('#ffffff'));
+    knop.on('pointerout', () => knop.setColor('#ff8a7a'));
+    knop.on('pointerdown', (p, lx, ly, e) => {
+      if (e && e.stopPropagation) e.stopPropagation();   // niet ook het spel starten
+      if (this.vraag || this.weg) return;
+      toonVraag(this, 'VOORTGANG WISSEN?',
+        'Al je voortgang, krachten en scores op dit apparaat gaan weg. Je begint weer helemaal opnieuw.',
+        'Ja, wissen', () => { wisOpslag(this.game); this.melding('Voortgang gewist'); });
+    });
+  }
+
+  melding(t) {
+    const m = this.add.text(BREEDTE / 2, HOOGTE / 2, t, {
+      fontFamily: 'monospace', fontSize: '10px', fontStyle: 'bold', color: '#1a1423', backgroundColor: '#f2b33d', padding: { x: 8, y: 4 },
+    }).setOrigin(0.5).setDepth(95);
+    this.tweens.add({ targets: m, alpha: 0, delay: 1400, duration: 500, onComplete: () => m.destroy() });
+  }
+
   verder() {
-    if (this.weg) return;
+    if (this.weg || this.vraag) return;
     this.weg = true;
     // Eerst je naam (Q, 1-12), dan kies je je figuur (Q 1-12), dan naar de kaart.
     // Zit je al in een kamer (link van een vriend), dan weten we je naam al.
