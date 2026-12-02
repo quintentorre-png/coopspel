@@ -636,6 +636,13 @@ export const kiloknaller = ({ zicht = 170, sprong = 190, snelheid = 70, pauze = 
     }
   },
   boem(v) {
+    this.knal(v);
+    v.ontploft = true;
+    v.lont = 0; v.clearTint(); v.setTint(0x4a4448);
+    v.sterf();
+  },
+  // De knal zelf: ring, vonken, schudden, en een hartje kwijt als je te dichtbij staat.
+  knal(v) {
     const s = v.scene;
     const ring = s.add.circle(v.x, v.y - 12, 6, 0xffd24a).setDepth(20).setStrokeStyle(3, 0xd2122e);
     s.tweens.add({ targets: ring, radius: straal, alpha: 0, duration: 320, ease: 'Quad.out', onComplete: () => ring.destroy() });
@@ -646,10 +653,27 @@ export const kiloknaller = ({ zicht = 170, sprong = 190, snelheid = 70, pauze = 
     s.cameras.main.shake(140, 0.006);
     const h = v.held;
     if (Phaser.Math.Distance.Between(h.x, h.y - 20, v.x, v.y - 12) < straal + 14 && h.raak(v.x)) s.hud.werkBij();
-    v.lont = 0; v.clearTint(); v.setTint(0x4a4448);
-    v.sterf();
   },
-  bijDood(v) { if (v.lont > 0) { v.lont = 0; v.clearTint(); } },
+  // Geslagen (Q 2-12): net als een bom-omb gaat hij dan nog even later af. Hij ligt, sist en knippert
+  // steeds sneller, en dan BOEM. Dus: slaan en wegwezen.
+  bijDood(v) {
+    if (v.ontploft) return;
+    v.ontploft = true; v.lont = 0;
+    const s = v.scene; const tot = 1300; const begin = s.time.now;
+    if (Math.random() < 0.5) s.time.delayedCall(200, () => v.active && s.zegIets(v, Phaser.Utils.Array.GetRandom(['Sssss...', 'Laatste kans!', 'Op = op!'])));
+    const klok = s.time.addEvent({ delay: 40, loop: true, callback: () => {
+      if (!v.active) { klok.remove(); return; }
+      const rest = tot - (s.time.now - begin);
+      if (rest <= 0) {
+        klok.remove();
+        this.knal(v);
+        v.clearTint(); v.setTint(0x4a4448);
+        return;
+      }
+      const tik = Math.max(60, rest / 5);
+      if (Math.floor(rest / tik) % 2 === 0) v.setTint(0xff6a4a); else v.clearTint();
+    } });
+  },
 });
 
 // Rijdende container: rijdt flink heen en weer (draait om bij muren en randen). Je kunt erop meerijden, maar loop je
@@ -899,30 +923,55 @@ export const miniSupermarkt = ({ zicht = 180, pauze = 2600, openMs = 1500, worpe
   },
 });
 
-// Eindeloze opschaler: een klein, onhandig pakje met een glazen kom als hoofd. Ze waggelen in groepjes op je af,
-// zwalkend als een dronken tekenfilmfiguur, en struikelen soms (dan liggen ze even). Eén klap en ze gaan knock-out.
-export const opschaler = ({ zicht = 220, snelheid = 46, struikel = 0.0016, ligMs = 1100 } = {}) => () => ({
-  start(v) { v.fase0 = Math.random() * 6; v.ligt = 0; v.richting = -1; },
+// Eindeloze opschaler: een pakje met een glazen kom als hoofd. Ze lopen in groepjes op je af, licht zwalkend.
+// Aanval (Q 2-12: niet meer omvallen, een echte aanval): dichtbij zakt hij even door de knieën en trekt zijn
+// vuisten in (dat zie je aankomen), dan ramt hij met zijn kom vooruit. Daarna staat hij even uit te hijgen.
+// Eén klap en ze gaan knock-out.
+export const opschaler = ({ zicht = 220, snelheid = 46, afstand = 64, aanloopMs = 380, stootMs = 300, stoot = 200, herstelMs = 450, wachtMs = 1500 } = {}) => () => ({
+  start(v) { v.fase0 = Math.random() * 6; v.richting = -1; v.aanval = null; v.aanvalWacht = Math.random() * 800; },
   bijwerken(v, dt) {
-    const h = v.held; const dx = h.x - v.x; const t = v.scene.time.now / 1000;
-    if (v.ligt > 0) {
-      v.ligt -= dt * 1000; v.setVelocityX(0);
-      if (v.ligt <= 0) { v.scene.tweens.add({ targets: v, angle: 0, duration: 200 }); }
+    const h = v.held; const dx = h.x - v.x; const t = v.scene.time.now / 1000; const nu = v.scene.time.now;
+    if (v.verdoofd > 0) { v.aanval = null; v.staatExtra = null; v.setAngle(0); return; }
+    if (v.aanval) {
+      const a = v.aanval; const verstreken = nu - a.begin;
+      v.setAngle(0);
+      if (a.fase === 'aanloop') {
+        v.setVelocityX(-v.richting * 12);   // klein stapje terug: hij neemt aanloop
+        if (verstreken >= aanloopMs) { a.fase = 'stoot'; a.begin = nu; v.setVelocityX(v.richting * stoot); this.streepjes(v); }
+      } else if (a.fase === 'stoot') {
+        v.setVelocityX(v.richting * stoot);
+        if (verstreken >= stootMs || v.body.blocked.left || v.body.blocked.right) { a.fase = 'herstel'; a.begin = nu; }
+      } else {
+        v.setVelocityX(v.body.velocity.x * 0.8);
+        if (verstreken >= herstelMs) { v.aanval = null; v.staatExtra = null; v.aanvalWacht = nu + wachtMs; }
+      }
       return;
     }
-    if (Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 90) v.richting = Math.sign(dx) || 1;
+    const ziet = Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 90;
+    if (ziet) v.richting = Math.sign(dx) || 1;
     else if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
-    // waggelen: snelheid en scheefstand golven
+    if (ziet && v.body.blocked.down && Math.abs(dx) < afstand && Math.abs(h.y - v.y) < 30 && nu > (v.aanvalWacht || 0)) {
+      v.aanval = { fase: 'aanloop', begin: nu }; v.staatExtra = 'aanval';
+      v.setVelocityX(0);
+      if (Math.random() < 0.35) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Opschalen!', 'Groter!', 'Meer!', 'Groeien!']));
+      return;
+    }
+    // lopen: licht zwalkend, maar hij blijft op de been
     const golf = Math.sin(t * 5 + v.fase0);
-    v.setVelocityX(v.richting * snelheid * (0.55 + 0.45 * Math.abs(golf)));
-    v.setAngle(golf * 9);
-    if (v.body.blocked.down && Math.random() < struikel * dt * 60) {
-      v.ligt = ligMs; v.setVelocityX(0);
-      v.scene.tweens.add({ targets: v, angle: v.richting * 80, duration: 160 });
-      if (Math.random() < 0.4) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Hupsakee...', 'Meer! Groter!', 'Oeps.', 'Opschalen!']));
+    v.setVelocityX(v.richting * snelheid * (0.7 + 0.3 * Math.abs(golf)));
+    v.setAngle(golf * 3);
+  },
+  // Snelheidsstreepjes achter hem tijdens de stoot.
+  streepjes(v) {
+    const s = v.scene;
+    for (let i = 0; i < 3; i++) {
+      const y = v.body.top + 6 + i * 8;
+      const l = s.add.rectangle(v.x - v.richting * 10, y, 10, 2, 0xffffff, 0.8).setDepth(v.depth - 1);
+      s.tweens.add({ targets: l, x: l.x - v.richting * 18, alpha: 0, duration: 260, delay: i * 30, onComplete: () => l.destroy() });
     }
   },
-  bijDood(v) { v.setAngle(0); },
+  bijRaak(v) { v.aanval = null; v.staatExtra = null; },
+  bijDood(v) { v.setAngle(0); v.aanval = null; v.staatExtra = null; },
 });
 
 // Reuzenpompoen (design-pass 1-12): een stuiterkussen uit de moestuin. Land erop en je springt hoog (soort.kracht).

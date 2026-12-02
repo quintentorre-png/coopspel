@@ -269,6 +269,24 @@
    "b": 128,
    "h": 128,
    "schaal": 1.2
+  },
+  "vijand_Opschaler_a_aanvalstrook": {
+   "bestand": "vijanden/vijand_Opschaler_a_aanval.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Opschaler_b_aanvalstrook": {
+   "bestand": "vijanden/vijand_Opschaler_b_aanval.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Opschaler_c_aanvalstrook": {
+   "bestand": "vijanden/vijand_Opschaler_c_aanval.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
   }
  },
  "anims": {
@@ -820,6 +838,33 @@
    ],
    "fps": 10,
    "herhaal": true
+  },
+  "vijand_Opschaler_a_aanval": {
+   "strook": "vijand_Opschaler_a_aanvalstrook",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 8,
+   "herhaal": false
+  },
+  "vijand_Opschaler_b_aanval": {
+   "strook": "vijand_Opschaler_b_aanvalstrook",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 8,
+   "herhaal": false
+  },
+  "vijand_Opschaler_c_aanval": {
+   "strook": "vijand_Opschaler_c_aanvalstrook",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 8,
+   "herhaal": false
   }
  },
  "raakvlakken": {
