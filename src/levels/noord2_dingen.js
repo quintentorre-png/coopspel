@@ -1,7 +1,7 @@
 // Gemaakt door project-map art/noord/stijlgids/maak2.py: gebouwen van Noord met hun platforms.
 // Zelfde velden als DINGEN in src/systems/Dingen.js (b, h, zak, vlakken, hekjes, klim, trap). Gebruikt via level.eigenDingen.
 export const NOORD2_DINGEN = {
-  metro: {b: 344, h: 192, zak: 20, vlakken: [[30, 276, 74], [276, 298, 72], [16, 328, 140]], hekjes: [[32, 112, 87, 74]], trappen: [[26, 22, 110, 74], [298, 72, 343, 20]]}, // metro Noorderpark (opnieuw, naar foto): trap links omhoog, het perron met de metro, het ovale dak
+  metro: {b: 344, h: 192, zak: 20, vlakken: [[30, 276, 74], [276, 298, 72], [16, 328, 140]], hekjes: [[32, 112, 87, 74]], trappen: [[298, 72, 343, 20]]}, // metro Noorderpark (opnieuw, naar foto): trap links omhoog, het perron met de metro, het ovale dak
   bad: {b: 344, h: 157, zak: 11, vlakken: [[36, 168, 47], [72, 296, 77], [236, 314, 55]]}, // Noorderparkbad: lage dak, hoge dak, schuine dak rechts
   winkels: {b: 344, h: 191, zak: 6, vlakken: [[30, 315, 165], [35, 128, 55], [252, 310, 55], [135, 190, 47], [197, 250, 47], [33, 122, 98]]}, // Van der Pekstraat: dak, reclameborden, luifels, de bakstenen band
   pek_a: {b: 128, h: 120, zak: 2, vlakken: [[6, 40, 52], [22, 42, 72], [92, 112, 72], [92, 121, 52]]}, // Van der Pekbuurt: witte dakgoten, dakkapellen
@@ -17,13 +17,13 @@ export const NOORD2_DINGEN = {
   kraam_c: {b: 128, h: 123, zak: 4, vlakken: [[16, 110, 98]]}, // marktkraam met kruiden: het luifeldak
   iep_n2: {b: 160, h: 150, zak: 0, vlakken: [[22, 48, 54], [22, 60, 120], [76, 122, 133]]}, // iep: lage tak, twee kruinen
   iep_n2b: {b: 160, h: 149, zak: 0, vlakken: [[96, 140, 45], [36, 76, 123]]}, // andere iep: lage tak, kruin
-  duiktoren: {b: 128, h: 147, zak: 13, vlakken: [[22, 103, 127], [52, 107, 82], [17, 40, 62], [67, 112, 25]], klim: [[25, 127, 13]]}, // duiktoren van het buitenbad: hoge plank, middelste plank, bordes, lage plank, ladder
+  duiktoren: {b: 128, h: 147, zak: 13, vlakken: [[22, 103, 115], [52, 107, 73], [17, 40, 51], [67, 112, 14]], klim: [[25, 127, 13]]}, // duiktoren van het buitenbad: hoge plank, middelste plank, bordes, lage plank, ladder
   bouwsteiger: {b: 256, h: 160, zak: 0, vlakken: [[0, 128, 124], [0, 128, 80], [0, 125, 42], [128, 256, 124], [128, 256, 80]], klim: [[95, 42, 0], [70, 80, 42], [112, 124, 80]]}, // bouwsteiger van de renovatie: planken en ladders
   boventy: {b: 458, h: 229, zak: 2, vlakken: [[2, 44, 85], [122, 456, 85], [125, 456, 104], [290, 346, 149], [200, 292, 20], [366, 440, 24]], hekjes: [[120, 458, 114, 104]]}, // Boven 't Y: glazen overkapping, parkeerdak (achter de reling), trappenhuis, groentekisten, container
   toren: {b: 192, h: 344, zak: 2, vlakken: [[10, 182, 309], [14, 180, 58], [12, 180, 95], [12, 180, 142], [12, 180, 189], [12, 180, 236], [12, 180, 283]], hekjes: [[10, 182, 104, 95], [10, 182, 151, 142], [10, 182, 198, 189], [10, 182, 245, 236], [10, 182, 292, 283]]}, // woontoren met discountwinkel: luifel, vijf galerijen (achter de reling), dak
   toren_b: {b: 192, h: 344, zak: 2, vlakken: [[9, 181, 309], [11, 177, 58], [11, 179, 95], [11, 179, 142], [11, 179, 189], [11, 179, 236], [11, 179, 283]], hekjes: [[9, 181, 104, 95], [9, 181, 151, 142], [9, 181, 198, 189], [9, 181, 245, 236], [9, 181, 292, 283]]}, // woontoren met discountwinkel: luifel, vijf galerijen (achter de reling), dak
-  bowling: {b: 344, h: 191, zak: 2, vlakken: [[88, 330, 135], [88, 330, 78], [160, 262, 160]]}, // De Bowling: blauwe rand, dak, de letters
-  mode: {b: 344, h: 192, zak: 2, vlakken: [[44, 340, 163], [42, 345, 62], [150, 192, 36], [56, 100, 89], [150, 192, 89], [242, 284, 89], [56, 100, 113], [150, 192, 113], [242, 284, 113], [56, 100, 137], [150, 192, 137], [242, 284, 137]], hekjes: [[56, 100, 100, 89], [150, 192, 100, 89], [242, 284, 100, 89], [56, 100, 124, 113], [150, 192, 124, 113], [242, 284, 124, 113], [56, 100, 148, 137], [150, 192, 148, 137], [242, 284, 148, 137]]}, // Modestraat: parasol, luifel, drie balkons (achter de reling), dak
+  bowling: {b: 344, h: 191, zak: 2, vlakken: [[88, 330, 135], [88, 330, 78]]}, // De Bowling: blauwe rand, dak, de letters
+  mode: {b: 344, h: 192, zak: 2, vlakken: [[24, 322, 163], [20, 343, 62], [56, 100, 89], [150, 192, 89], [242, 284, 89], [56, 100, 113], [150, 192, 113], [242, 284, 113], [56, 100, 137], [150, 192, 137], [242, 284, 137]], hekjes: [[56, 100, 100, 89], [150, 192, 100, 89], [242, 284, 100, 89], [56, 100, 124, 113], [150, 192, 124, 113], [242, 284, 124, 113], [56, 100, 148, 137], [150, 192, 148, 137], [242, 284, 148, 137]]}, // Modestraat: parasol, luifel, drie balkons (achter de reling), dak
   bol: {b: 344, h: 191, zak: 2, vlakken: [[30, 325, 170], [118, 262, 128], [40, 72, 111], [92, 128, 111], [80, 132, 32]]}, // De Bol: bank, vensterbanken, witte gevel, dak
   metronoord: {b: 481, h: 223, zak: 2, vlakken: [[0, 481, 93], [238, 481, 187]], trap: [25, 97, 143, 4]}, // metro Noord: de trap op, het perron, het glazen dak
 };
