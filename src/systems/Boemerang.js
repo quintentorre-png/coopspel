@@ -10,14 +10,21 @@ const WACHT_MS = 70;   // de arm zwaait eerst, dan pas los
 
 export function maakBoemerang(scene) {
   scene.schijven = [];
-  scene.events.on('gooi-schijf', (held) => {
+  // Q 2-12: De Verre had soms maar één schijf. Oorzaak: bij elke herstart (dood, checkpoint, volgend deel) kwam er
+  // nóg een luisteraar bij, zodat één worp als twee telde. Nu gaat de luisteraar bij het afsluiten weer weg.
+  const opGooi = (held) => {
     held.schijvenUit = (held.schijvenUit || 0) + 1;
-    scene.time.delayedCall(WACHT_MS / ((held.fig && held.fig.worp) || 1), () => gooi(scene, held));
-  });
+    const ronde = held.schijfRonde || 0;
+    scene.time.delayedCall(WACHT_MS / ((held.fig && held.fig.worp) || 1), () => gooi(scene, held, ronde));
+  };
+  scene.events.on('gooi-schijf', opGooi);
+  scene.events.once('shutdown', () => scene.events.off('gooi-schijf', opGooi));
 }
 
-function gooi(scene, held) {
-  if (!held.active) return;
+function gooi(scene, held, ronde) {
+  // Ging de worp toch niet door (held weg, of alle schijven net teruggehaald)? Dan telt hij ook niet mee.
+  if ((held.schijfRonde || 0) !== ronde) return;   // teller is al op nul gezet
+  if (!held.active) { held.schijvenUit = Math.max(0, (held.schijvenUit || 0) - 1); return; }
   const omhoog = held.omhoogSlag; const laag = held.bukSlag;
   const kant = held.kijkt;
   const b = held.body;
@@ -92,5 +99,5 @@ function spoor(scene, s) {
 export function haalSchijvenTerug(scene) {
   (scene.schijven || []).forEach((s) => { if (!s.klaar) { s.klaar = true; s.beeld.destroy(); } });
   scene.schijven = [];
-  if (scene.held) scene.held.schijvenUit = 0;
+  if (scene.held) { scene.held.schijvenUit = 0; scene.held.schijfRonde = (scene.held.schijfRonde || 0) + 1; }
 }

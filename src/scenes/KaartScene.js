@@ -12,6 +12,7 @@ import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { kamer } from '../samen/Kamer.js';
 import { openSamen } from '../samen/SamenMenu.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
+import { maakVolschermKnop } from '../ui/Volschermknop.js';
 import { maakBekerknop } from './RanglijstScene.js';
 import { geluid } from '../geluid/Geluid.js';
 import { wereldRecord } from '../systems/Score.js';
@@ -114,7 +115,8 @@ export class KaartScene extends Phaser.Scene {
 
     this.maakKaartje();
     maakPauzeknop(this, 'kaart');
-    maakBekerknop(this, BREEDTE - 32, 11);   // ranglijst (Q 1-12)
+    const beker = maakBekerknop(this, BREEDTE - 32, 11);   // ranglijst (Q 1-12)
+    maakVolschermKnop(this, BREEDTE - (beker ? 52 : 32), 11, true);   // volledig scherm (Q 2-12)
 
     const n = this.knoppen.length;
     luisterNaarToetsen(this, {

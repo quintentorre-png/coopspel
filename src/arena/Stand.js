@@ -1,6 +1,7 @@
 // De stand in de arena (Q 2-12): bovenin de drie vechters (kopje, naam, hartjes, gewonnen rondes),
 // in het midden het aftellen (3, 2, 1, VECHT!) en wie de ronde of het gevecht wint.
 import { FIGUREN } from '../systems/Figuren.js';
+import { arenaLevens } from './Arena.js';
 import { BREEDTE, HOOGTE } from '../config.js';
 import { kamer } from '../samen/Kamer.js';
 
@@ -47,11 +48,16 @@ export class Stand {
       const kop = s.add.image(x + 12, 14, s.textures.exists(`kop_${v.fig}`) ? `kop_${v.fig}` : 'hart').setDepth(D + 1);
       const naam = s.add.text(x + 24, 4, v.naam.slice(0, 9), { fontFamily: 'monospace', fontSize: '8px', color: v.bot ? '#b9add0' : (kamer.kleurVan(v.id) || kleur) })
         .setDepth(D + 1);
-      // Een blokje per hartje (12, 9 of 6, zie arenaLevens).
-      const harten = Array.from({ length: v.max }, (_, j) => s.add.rectangle(x + 25 + j * 4, 18, 3, 4, 0xe0446b).setDepth(D + 1));
+      // Een levensbalk (Q 2-12: geen hartjes, alleen balken). Hoe meer levens het figuur heeft, hoe langer de
+      // balk (De Sterke het langst), zodat je de verschillen blijft zien.
+      const lang = Math.round(46 * v.max / arenaLevens('sterk'));
+      const bak = s.add.rectangle(x + 25, 16, lang + 2, 6, 0x0e0a16).setOrigin(0).setStrokeStyle(1, 0x4a3d66).setDepth(D + 1);
+      const vul = s.add.rectangle(x + 26, 17, lang, 4, 0xe0446b).setOrigin(0).setDepth(D + 1);
+      vul.lang = lang;
+      const harten = [bak, vul];
       const kronen = Array.from({ length: 2 }, (_, j) => s.add.text(x + B - 14 - j * 7, 4, '♛', { fontFamily: 'monospace', fontSize: '8px', color: '#f2b33d' })
         .setDepth(D + 1));
-      rand.aantal = v.max;
+      rand.aantal = harten.length;
       return [rand, kop, naam, ...harten, ...kronen];
     });
   }
@@ -66,7 +72,9 @@ export class Stand {
       const k = this.kaarten[i]; if (!k) return;
       const [rand, kop, naam, ...rest] = k;
       const harten = rest.slice(0, rand.aantal); const kronen = rest.slice(rand.aantal);
-      harten.forEach((h, j) => h.setFillStyle(j < Math.ceil(v.lev) ? 0xe0446b : 0x4a3d66));
+      const vul = harten[1]; const deel = Math.max(0, Math.min(1, v.lev / v.max));
+      vul.width = Math.max(0, Math.round(vul.lang * deel));
+      vul.setFillStyle(deel > 0.5 ? 0xe0446b : deel > 0.25 ? 0xf2a03d : 0xff5533);
       kronen.forEach((c, j) => c.setAlpha(j < v.wins ? 1 : 0.18));
       [rand, kop, naam].forEach((o) => o.setAlpha(v.uit ? 0.45 : 1));
     });
