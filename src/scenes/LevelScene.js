@@ -625,7 +625,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.vorigeLevens !== undefined && held.levens < this.vorigeLevens) this.herstelKlok = 0;  // net geraakt: opnieuw tellen
     if (held.levens > 0 && held.levens < max) {
       this.herstelKlok = (this.herstelKlok || 0) + dt;
-      if (this.herstelKlok >= 10) { this.herstelKlok = 0; this.krijgLevens(held, 1); }
+      if (this.herstelKlok >= ((held.fig && held.fig.herstel) || 10)) { this.herstelKlok = 0; this.krijgLevens(held, 1); }
     } else this.herstelKlok = 0;
     if (this.baas && !this.baas.gestart) this.baasHeling = false;   // opnieuw geprobeerd: weer 2 erbij
     if (this.baas && this.baas.gestart && !this.baasHeling) {
