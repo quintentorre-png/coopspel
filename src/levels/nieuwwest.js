@@ -194,15 +194,13 @@ export const nieuwwest = {
   // Gesprekken met buurtbewoners, in volgorde van de N's in de kaart.
   gesprekken: [
     // Romée Smithuis van Meentcoop wacht je op bij de metro (Q, 30-11). Ze spreekt je zelf aan.
+    // Q 2-12: kort, en niet over de vijanden.
     [
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Hé {naam}, daar ben je! Welkom in Nieuw-West.' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Ik ben van Meentcoop. Dat is een vereniging van Amsterdamse coöperaties.' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Wij hebben een opdracht voor je, van Community Wealth Building in RuParé.' },
       { spreker: 'Jij', tekst: 'RuParé? Waar is dat?' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Gewoon rechtdoor, door de wijk. Ga daarheen en kijk wat er speelt.' },
-      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Pas op voor die types in pak. Die duwen iedereen opzij, behalve hun eigen aandeelhouders.' },
-      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'En de meeuwen willen je broodje. Ze vragen het niet netjes, net als de huisjesmelkers.' },
-      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'O, en de fatbikes hier rijden overal doorheen. Zelfs dwars door de bestemmingsplannen.' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Succes!' },
     ],
     // De Bundel (Q 1-12): wooncoöperatie in Nieuw-West, 132 woningen, minstens de helft voor mensen uit de buurt.
