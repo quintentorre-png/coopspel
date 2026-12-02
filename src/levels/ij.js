@@ -50,11 +50,12 @@ export const ij = {
     {soort: 'platbodem', x: 346, y: 34.4},
     {soort: 'cs_ij_b', x: 398},
     {soort: 'cs_ij', x: 414},
-    {soort: 'busdak_begin', x: 385.6},
+    {soort: 'busdak', x: 385.6},
     {soort: 'busdak', x: 395.85},
     {soort: 'busdak', x: 406.1},
     {soort: 'busdak', x: 416.35},
-    {soort: 'busdak', x: 426.6}
+    {soort: 'busdak', x: 426.6},
+    {soort: 'busdak_kop', x: 379.7563}
   ],
   ladders: [],
   vijanden: [],

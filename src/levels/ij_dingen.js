@@ -9,7 +9,7 @@ export const IJ_DINGEN = {
   platbodem: {b: 247, h: 193, randje: false, vlakken: [[18, 150, 41], [154, 213, 47], [214, 228, 41]]}, // platbodem: het dolboord, het dak van de roef; haakpunt in de mast
   pont: {b: 242, h: 99, randje: false, vlakken: [[8, 236, 35], [80, 162, 54], [86, 148, 77]]}, // de stilgelegde pont: het dek, de loopbrug en het dak van de brug
   busdak: {b: 164, h: 108, randje: false, vlakken: [[0, 7, 102], [8, 15, 100], [16, 23, 98], [24, 31, 97], [32, 39, 96], [40, 47, 97], [48, 55, 97], [56, 63, 99], [64, 71, 101], [72, 79, 102], [80, 87, 104], [88, 95, 105], [96, 103, 106], [104, 111, 106], [112, 119, 107], [120, 127, 107], [128, 135, 107], [136, 143, 106], [144, 151, 105], [152, 159, 105], [160, 163, 103]], zak: 28}, // busstation IJ-zijde: het golvende glazen dak (per 8 pixels de echte hoogte)
-  busdak_begin: {b: 164, h: 108, randje: false, vlakken: [[0, 7, 102], [8, 15, 100], [16, 23, 98], [24, 31, 97], [32, 39, 96], [40, 47, 97], [48, 55, 97], [56, 63, 99], [64, 71, 101], [72, 79, 102], [80, 87, 104], [88, 95, 105], [96, 103, 106], [104, 111, 106], [112, 119, 107], [120, 127, 107], [128, 135, 107], [136, 143, 106], [144, 151, 105], [152, 159, 105], [160, 163, 103]], zak: 28}, // busdak, het eerste stuk: links rond afgewerkt
+  busdak_kop: {b: 23, h: 108, randje: false, vlakken: [], zak: 28}, // het ronde eindje links aan het busdak (decor)
   cs_ij: {b: 256, h: 229, randje: false, vlakken: [], zak: 4}, // Centraal Station van achteren (decor)
   cs_ij_b: {b: 256, h: 229, randje: false, vlakken: [], zak: 4}, // Centraal Station van achteren, gespiegeld (decor)
 };
