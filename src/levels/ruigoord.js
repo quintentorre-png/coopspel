@@ -6,7 +6,7 @@
 //   101-131  De kerk: na de ceremoniemeester ga je naar binnen, naar de ceremonie (levels/ceremonie.js).
 // Testen: ?level=ruigoord   (met &hoopnu krijg je bij de kerk meteen Radicale Hoop); de ceremonie zelf: ?level=ceremonie
 import { grijzeWereld } from '../systems/Grijs.js';
-import { startCeremonie } from '../systems/Ceremonie.js';
+import { vraagOfKlaar } from '../systems/Ceremonie.js';
 
 export const ruigoord = {
   naam: 'Ruigoord',
@@ -17,7 +17,8 @@ export const ruigoord = {
   kamers: [{ naam: 'ruigoord', vanX: 0, totX: 131 }],
   tegelsoorten: [{ soort: 'park', vanX: 41 }],
   systemen: [grijzeWereld({ depri: true, glitchVanaf: 0, kleurVan: 50, kleurTot: 112 })],
-  naMissieDoe: (scene) => startCeremonie(scene),   // na het praten met de ceremoniemeester
+  naMissieDoe: (scene) => vraagOfKlaar(scene),   // na het praten met de ceremoniemeester: "Ben je er klaar voor?" (Q 2-12)
+  maatjesPlek: [108, 111],                        // je buren staan bij de kerkdeur; binnen kun je niet ruilen (Q 2-12)
   praters: ['rg_kunstenaar', 'rg_poppenmaker', 'rg_muzikant', 'rg_tuinvrouw'],
   missieFiguur: 'rg_ceremoniemeester',   // niet de CWB-man (persoon_missie)
   vanzelfPraten: [1],

@@ -4,9 +4,9 @@
 //   0-40     Het kantoor: twee verdiepingen, je begint boven aan je bureau. Alleen pakmensen. Geen zwaard:
 //            knuffelen = je wordt weggeduwd. Iedereen zegt dat dit normaal is. Je gaat naar beneden en naar buiten.
 //   41-99    Een kort stukje haven (containers, een olietank), dan de weg naar Ruigoord. De kleur glitcht steeds vaker.
-// Fase 1: grijze blokjes. Art komt na het fotovel (Q eerst laten kiezen).
-// Tekens: # muur/vloer, P start, N iemand om mee te praten, C checkpoint, o munt.
+// Tekens: # muur/vloer, P start, N iemand om mee te praten, C checkpoint, o munt, O grote munt (10).
 import { grijzeWereld } from '../systems/Grijs.js';
+import { kantoorMail } from '../systems/KantoorMail.js';
 
 export const westpoort = {
   naam: 'Westpoort',
@@ -23,13 +23,17 @@ export const westpoort = {
     glitchVanaf: 44,
     duwers: [2, 3, 5, 6],
     lopers: { 2: [12, 28], 5: [20, 37] },
-  })],
+  }),
+  // Q 2-12: je computer met tien ongelezen mails (gebrabbel). Minstens drie openen, anders stuurt de collega je terug.
+  kantoorMail({ x: 5, y: 13, nodig: 3, collega: 9 })],
   // Q 1-12 avond: geen losse blokken, alles om op te staan is getekend (vlakken in pixels van het plaatje).
   eigenDingen: {
     kast: { b: 62, h: 57, vlakken: [[0, 24, 56], [28, 60, 49]] },        // archiefkast + kopieerapparaat
     containers: { b: 99, h: 74, vlakken: [[1, 97, 72]] },                // twee containers op elkaar
     tank: { b: 108, h: 88, vlakken: [[2, 105, 84]], klim: [[24, 84, 0]] }, // olietank met ladder
   },
+  // Het kantoor is getekend (assets/westpoort kantoorgebouw.png): de tegels eronder nooit laten zien.
+  onzichtbaar: Array.from({ length: 20 }, (_, y) => ({ vanX: 0, totX: 40, y })),
   dingen: [
     { soort: 'kast', x: 17, y: 13 }, { soort: 'kast', x: 27, y: 13 },
     { soort: 'containers', x: 51 }, { soort: 'container', x: 57 },
@@ -61,7 +65,7 @@ export const westpoort = {
     "#                                       #          o                                                ",
     "#                                       #                                                           ",
     "#                                       #                o                                          ",
-    "#                                                                                                   ",
+    "#    O                                                                                              ",
     "#                                                                                                   ",
     "#         N                   N                             C               N         N             ",
     "####################################################################################################",
@@ -69,7 +73,7 @@ export const westpoort = {
   ],
   gesprekken: [
     [ // 1 collega aan het bureau naast je (spreekt je zelf aan)
-      { spreker: 'Collega', tekst: 'Goedemorgen. Weer een dag. Koffie staat bij het raam. Mail staat aan.' },
+      { spreker: 'Collega', tekst: 'Goedemorgen. Weer een dag. Je hebt tien ongelezen mails. Lees er eerst maar een paar, aan je bureau.' },
       { spreker: 'Collega', tekst: 'Een zwaard? Buren? Coöperaties? Ach. Dat dachten we allemaal een keer.' },
       { spreker: 'Collega', tekst: 'Dit is normaal. Zo gaat het nou eenmaal.' },
     ],

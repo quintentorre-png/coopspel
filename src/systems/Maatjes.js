@@ -69,7 +69,9 @@ class Maatjes {
     const vrij = (x) => !s.lvl.personen.some((p) => Math.abs(p.x - x) < 30 && Math.abs(p.y - st.y) < 40);
     const kan = (x) => x >= 8 && vrij(x) && this.vloer(x, st.y) !== null;
     const plekken = [];
-    [...PLEK, 132, 176, 220, -40].forEach((d) => {
+    // Een level kan zelf zeggen waar ze staan (tegels), bijv. Ruigoord: bij de kerkdeur, voor de ceremonie (Q 2-12).
+    if (s.levelData.maatjesPlek) s.levelData.maatjesPlek.forEach((tx) => plekken.push(tx * T + T / 2));
+    else [...PLEK, 132, 176, 220, -40].forEach((d) => {
       const x = st.x + d;
       if (plekken.length < 2 && kan(x) && plekken.every((q) => Math.abs(q - x) >= 40)) plekken.push(x);
     });
@@ -95,7 +97,7 @@ class Maatjes {
     const s = this.scene; const held = s.held;
     if (!held || this.uit) return;
     this.wacht = Math.max(0, this.wacht - dt * 1000);
-    if (!this.geplaatst && held.zwaard && held.fig && !s.drietal) this.plaats();
+    if (!this.geplaatst && (held.zwaard || s.levelData.maatjesPlek) && held.fig && !s.drietal) this.plaats();
     const naast = this.naast();
     this.lijst.forEach((a) => {
       a.pijl.setPosition(a.x, a.pijl.y).setVisible(a === naast && !s.inGesprek);
@@ -120,7 +122,7 @@ class Maatjes {
   // Wie staat er vlak naast je (en is niet verder dan iemand met wie je kunt praten)?
   naast() {
     const s = this.scene; const held = s.held;
-    if (!held.zwaard || !held.opGrond || this.wacht > 0) return null;
+    if (!(held.zwaard || s.levelData.maatjesPlek) || !held.opGrond || this.wacht > 0) return null;
     const m = this.lijst.find((a) => Math.abs(held.x - a.x) < BIJ && Math.abs(held.y - a.y) < 20);
     if (!m) return null;
     const p = s.lvl.personen.find((q) => q.dichtbij(held));
