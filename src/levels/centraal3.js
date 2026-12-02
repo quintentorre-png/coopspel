@@ -6,9 +6,33 @@
 //            Een knuffel geeft ze hun kleur terug.
 //   153-183  Het plein bij station Zuid: het gevecht met Status Quo (luifels, koersbord, ranken). Daarna de bedankjes en de aftiteling.
 import { metroAankomst } from '../systems/Metrorit.js';
+import { heeftHoop } from '../systems/Hoop.js';
 import { statusQuo } from '../objects/baas/StatusQuo.js';
 import { einde } from '../systems/Einde.js';
 import { CENTRAAL_DINGEN } from './centraal_dingen.js';
+
+const GESPREKKEN = [
+    [ // 1 reiziger op het perron (praat zelf)
+      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Wauw, jij sprong net uit die metro vol geldwolven! Gaat het?' },
+      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Pas op: hier op de Zuidas heerst de Status Quo. Hij zit op het plein, vlak bij het station.' },
+      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'En overal lopen geldgraaiers. Ze lijken misschien eng, maar eigenlijk hebben ze gewoon liefde nodig.' },
+    ],
+    [ // 2 schoonmaker (uitroep: geldgraaiers)
+      { spreker: 'Schoonmaker', portret: 'portret_zo_sjaal', tekst: 'Pas op voor de geldgraaiers. Ze kijken alleen nog naar geld. Ze sissen naar iedereen.' },
+      { spreker: 'Schoonmaker', portret: 'portret_zo_sjaal', tekst: 'Ik maak hier al twintig jaar schoon. Niemand zegt ooit goedemorgen. Weet je wat ze echt nodig hebben? Gewoon een knuffel.' },
+    ],
+    [ // 3 fietskoerier
+      { spreker: 'Koerier', portret: 'portret_nd_scooter', tekst: 'Klim via de luifels, balkons en daken van de torens, dan ontwijk je de meesten.' },
+    ],
+  ];
+
+// Q 2-12: na de ceremonie in Ruigoord, op het perron van Zuid.
+const MOED = [
+  { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daar ben je! We hoorden hoe je laatste aanvaring met de Status Quo ging. Ai.' },
+  { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Maar we zijn hier om je moed in te spreken. Je staat er niet alleen voor.' },
+  { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Met deze coöperatieve beweging kunnen we echt het verschil maken.' },
+  { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Wonen, werk en energie weer in handen van de mensen zelf. Ga, {naam}. Wij geloven in je.' },
+];
 
 export const centraal3 = {
   naam: 'Centraal 3: Zuid en Status Quo',
@@ -126,7 +150,11 @@ export const centraal3 = {
   ],
   vanzelfPraten: [1],
   uitroep: [2],
-  praters: ['nd_metro', 'zo_sjaal', 'nd_scooter'],  // bestaande buurtbewoners (Q 1-12: geen grijze blokken),
+  // Q 2-12: na Ruigoord (Radicale Hoop) wachten de Ru Paré-vrouw en de CWB-man je op het perron op, in plaats van de reiziger.
+  get praters() { return heeftHoop() ? ['ruparevrouw', 'zo_sjaal', 'nd_scooter'] : ['nd_metro', 'zo_sjaal', 'nd_scooter']; },
+  get praterNaast() { return heeftHoop() ? { 1: { figuur: 'persoon_missie', dx: 1.6, spiegel: true } } : {}; },
+  get gesprekken() { return heeftHoop() ? [MOED, ...GESPREKKEN.slice(1)] : GESPREKKEN; },
+  // zonder hoop: bestaande buurtbewoners (Q 1-12: geen grijze blokken)
   kaart: [
     "                                                                                                                                                                                       #",
     "                                                                                                                                                                                       #",
@@ -169,20 +197,6 @@ export const centraal3 = {
     { x: 8, y: 22 - 4, tekst: 'Amsterdam Zuid' },
     { x: 60, y: 34 - 4, tekst: 'Zuidas' },
     { x: 210, y: 34 - 4, tekst: 'Zuidplein' },
-  ],
-  gesprekken: [
-    [ // 1 reiziger op het perron (praat zelf)
-      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Wauw, jij sprong net uit die metro vol geldwolven! Gaat het?' },
-      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Pas op: hier op de Zuidas heerst de Status Quo. Hij zit op het plein, vlak bij het station.' },
-      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'En overal lopen geldgraaiers. Ze lijken misschien eng, maar eigenlijk hebben ze gewoon liefde nodig.' },
-    ],
-    [ // 2 schoonmaker (uitroep: geldgraaiers)
-      { spreker: 'Schoonmaker', portret: 'portret_zo_sjaal', tekst: 'Pas op voor de geldgraaiers. Ze kijken alleen nog naar geld. Ze sissen naar iedereen.' },
-      { spreker: 'Schoonmaker', portret: 'portret_zo_sjaal', tekst: 'Ik maak hier al twintig jaar schoon. Niemand zegt ooit goedemorgen. Weet je wat ze echt nodig hebben? Gewoon een knuffel.' },
-    ],
-    [ // 3 fietskoerier
-      { spreker: 'Koerier', portret: 'portret_nd_scooter', tekst: 'Klim via de luifels, balkons en daken van de torens, dan ontwijk je de meesten.' },
-    ],
   ],
   // Het einde (Q 30-11): de hoofdpersonen bedanken je, dan Romée, dan de aftiteling.
   // Q 1-12: de RuParé-vrouw doet samen met de CWB-man het woord, Aman (initiatiefnemer) samen met de Energiepionier,

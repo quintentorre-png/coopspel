@@ -6,6 +6,7 @@
 import { TEGEL, HOOGTE, BREEDTE } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
 import { gaNaar } from './Wissel.js';
+import { heeftHoop } from './Hoop.js';
 
 const T = TEGEL;
 const KLEUR = { romp: 0xc8c4c8, rand: 0x4a4458, raam: 0x1c2c4c, deur: 0xd64045, binnen: 0xefeae0, vloer: 0x6e6a7c };
@@ -212,9 +213,10 @@ export const metroAankomst = (o = {}) => (scene) => {
   const van = (o.vanX ?? 0) * T;
   const tot = (o.totX ?? 30) * T;
   const stel = tekenStel(scene, van, tot, vloer, -3);
-  // Wolven achter de ramen: ze zitten nog in de metro.
+  // Wolven achter de ramen: ze zitten nog in de metro. Q 2-12: met Radicale Hoop (na Ruigoord) is de metro leeg.
+  const hoop = heeftHoop();
   const wolven = [];
-  for (let x = van + 40; x < tot - 30; x += 70) {
+  for (let x = van + 40; !hoop && x < tot - 30; x += 70) {
     const w = scene.textures.exists('vijand_Geldwolf')
       ? scene.add.sprite(x, vloer - 22, 'vijand_Geldwolf').setScale(0.6)
       : scene.add.ellipse(x, vloer - 30, 20, 10, 0x6e6a7c);
@@ -228,7 +230,7 @@ export const metroAankomst = (o = {}) => (scene) => {
       if (!weg && t > (o.naSec ?? 2.2)) {
         weg = true;
         scene.tweens.add({ targets: [stel.c, ...wolven], x: `-=${BREEDTE * 3}`, duration: 2600, ease: 'Quad.easeIn' });
-        if (scene.zegIets && scene.held) scene.zegIets(scene.held, 'Dag geldwolven! Goede reis!');
+        if (!hoop && scene.zegIets && scene.held) scene.zegIets(scene.held, 'Dag geldwolven! Goede reis!');
       }
     },
   };
