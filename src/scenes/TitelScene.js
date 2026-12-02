@@ -41,7 +41,8 @@ export class TitelScene extends Phaser.Scene {
     }
 
     // Het logo knalt erin: groot en doorzichtig, dan BAM.
-    const logo = this.add.image(12 + 120, 8 + 43, 'kaart_titel_logo').setScale(3).setAlpha(0);
+    const lb = this.textures.get('kaart_titel_logo').getSourceImage();
+    const logo = this.add.image(12 + Math.round(lb.width / 2), 6 + Math.round(lb.height / 2), 'kaart_titel_logo').setScale(3).setAlpha(0);
     this.tweens.add({
       targets: logo, scale: 1, alpha: 1, duration: 320, delay: 600, ease: 'Quad.easeIn',
       onComplete: () => {

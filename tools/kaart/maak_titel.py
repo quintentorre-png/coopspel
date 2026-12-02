@@ -116,11 +116,17 @@ L = {
     'T': ["11111", "01100", "01100", "01100", "01100", "01100", "01100"],
     'E': ["11111", "11000", "11000", "11110", "11000", "11000", "11111"],
     'R': ["11110", "11011", "11011", "11110", "11100", "11011", "11011"],
+    'A': ["01110", "11011", "11011", "11111", "11011", "11011", "11011"],
+    'M': ["1100011", "1110111", "1111111", "1101011", "1100011", "1100011", "1100011"],
+    'S': ["01111", "11000", "11000", "01110", "00011", "00011", "11110"],
+    'D': ["11110", "11011", "11011", "11011", "11011", "11011", "11110"],
 }
+L['Ö'] = L['O']
 BREED = {
     'C': ["011111", "110000", "110000", "110000", "110000", "110000", "011111"],
     'O': ["011110", "110011", "110011", "110011", "110011", "110011", "011110"],
     'P': ["111110", "110011", "110011", "111110", "110000", "110000", "110000"],
+    'Ö': ["011110", "110011", "110011", "110011", "110011", "110011", "011110"],
     # Streepje wordt niet meer gebruikt: Q wil COOP FIGHTER zonder streepje.
     '-': ["0000000", "0000000", "0111110", "0111110", "0000000", "0000000", "0000000"],
 }
@@ -132,17 +138,22 @@ def woordmasker(woord, S, gat):
 
 def _woordmasker(woord, S, gat, L):
     b = sum((len(L[c][0]) * S + gat) for c in woord) - gat
-    m = Image.new('L', (b + 40, 7 * S), 0)
+    top = 2 * S if 'Ö' in woord else 0          # ruimte voor de puntjes van de Ö (Coöp, Q 2-12)
+    m = Image.new('L', (b + 40, 7 * S + top), 0)
     md = ImageDraw.Draw(m)
     x = 0
     for c in woord:
         for ry, rij in enumerate(L[c]):
             for rx, bit in enumerate(rij):
                 if bit == '1':
-                    md.rectangle([x + rx * S, ry * S, x + rx * S + S - 1, ry * S + S - 1], fill=255)
+                    md.rectangle([x + rx * S, top + ry * S, x + rx * S + S - 1, top + ry * S + S - 1], fill=255)
+        if c == 'Ö':
+            w = len(L[c][0])
+            for rx in (1, w - 2):
+                md.rectangle([x + rx * S, 0, x + rx * S + S - 1, S - 1], fill=255)
         x += len(L[c][0]) * S + gat
     # schuin trekken: bovenkant schuift naar rechts (vaart erin)
-    hoog = 7 * S
+    hoog = 7 * S + top
     uit = Image.new('L', m.size, 0)
     for y in range(hoog):
         rij = m.crop((0, y, m.width, y + 1))
@@ -182,11 +193,16 @@ def logo_regel(woord, S, gat, verloop):
 
 GOUD = [CREME, GEEL, GEEL, GEEL, C('#e8a87c'), C('#cf7c56'), C('#a8543f')]
 STAAL = [CREME, C('#c8c4c8'), C('#c8c4c8'), C('#9a96a3'), C('#9a96a3'), C('#6e6a7c'), C('#4a4458')]
-boven_ = logo_regel('COOP', 6, 9, GOUD)
+# Q 2-12: "Amsterdam Coöp Fighter": AMSTERDAM klein erboven, COÖP groot met puntjes, FIGHTER eronder.
+ROODG = [CREME, C('#f4a7a3'), C('#e8706c'), ROOD, ROOD, C('#a8303a'), C('#7a2230')]
+stad_ = logo_regel('AMSTERDAM', 3, 3, ROODG)
+boven_ = logo_regel('COÖP', 6, 9, GOUD)
 onder_ = logo_regel('FIGHTER', 4, 6, STAAL)
-logo = Image.new('RGBA', (max(boven_.width, onder_.width) + 4, boven_.height + onder_.height - 4), (0, 0, 0, 0))
-logo.alpha_composite(boven_, ((logo.width - boven_.width) // 2, 0))
-logo.alpha_composite(onder_, ((logo.width - onder_.width) // 2 + 4, boven_.height - 4))
+logo = Image.new('RGBA', (max(stad_.width, boven_.width, onder_.width) + 4,
+                          stad_.height + boven_.height + onder_.height - 4), (0, 0, 0, 0))
+logo.alpha_composite(boven_, ((logo.width - boven_.width) // 2, stad_.height))
+logo.alpha_composite(onder_, ((logo.width - onder_.width) // 2 + 4, stad_.height + boven_.height - 4))
+logo.alpha_composite(stad_, ((logo.width - stad_.width) // 2 + 6, 0))
 logo.save(UIT + 'titel_logo.png')
 
 # voorbeeld
