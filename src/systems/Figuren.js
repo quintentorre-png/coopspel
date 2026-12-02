@@ -21,6 +21,7 @@ export const FIGUREN = {
   },
   snel: {
     id: 'snel', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.5, combo: 4, opstoot: 230,
+    herstel: 5,   // Q 2-12: hartje terug elke 5 s (de andere twee 10 s). Bewust nergens in het spel genoemd.
     // Combo (Q 2-12): rechts, links, rechts, en dan een flurry (een regen van snelle stoten, elke stoot raakt).
     flurry: { ms: 640, pauze: 720, kracht: 0.5, schade: 0.5, beelden: [128, 129, 134, 135, 128, 129, 134, 135, 139, 135, 129, 134, 140, 141, 142] },
     luchtDash: 2, schildWacht: 0.67, moeilijk: 3, kleur: '#c77dff',
