@@ -3,6 +3,7 @@ import { liefdeTreffer, verdwaasd } from '../../systems/Liefde.js';
 import { speel, raakvlakOnder, schaalVan } from '../../systems/Art.js';
 import { geluid } from '../../geluid/Geluid.js';
 import { doetMaskerAf, laadBuren, barst, maskerAf } from '../../systems/MaskerAf.js';
+import { heeftHoop } from '../../systems/Hoop.js';
 
 // Basis voor elke vijand. Wat een vijand doet, komt uit losse bouwstenen
 // (zie gedrag/). Een soort (zie soorten.js) is een lijstje bouwstenen plus
@@ -72,7 +73,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
 
     this.soort = soort;
     this.naam = soort.naam;
-    this.levens = soort.levens ?? 2;
+    this.levens = (soort.levensHoop && heeftHoop()) ? soort.levensHoop : (soort.levens ?? 2);
     this.schade = soort.schade ?? 1;
     this.onkwetsbaar = !!soort.onkwetsbaar;
     this.pogoBaar = soort.pogoBaar ?? true;

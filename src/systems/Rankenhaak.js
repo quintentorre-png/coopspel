@@ -60,7 +60,7 @@ export function maakHaakpunten(scene, level) {
 // anker = het punt in het plaatje waar je aanhaakt (de ring of haak), in pixels; kop = waar de kabel begint.
 export const HAAK_BEELD = {
   gondel: { key: 'haak_cabine', anker: [15, 56], kop: 0 },
-  lamp: { key: 'haak_lamp', anker: [20, 37], kop: 0, op: 25 },
+  lamp: { key: 'haak_lamp', anker: [20, 37], kop: 0, op: 25, schaal: 0.75 },   // Q 2-12: 0,75x zo groot
   kraanhaak: { key: 'haak_kraan', anker: [9, 40], kop: 0 },
   lus: { key: 'haak_lus', anker: [13, 31] },
   mast: { key: 'haak_mast', anker: [12, 5] },
@@ -73,9 +73,10 @@ function tekenPunt(scene, p, stijl) {
   const b = HAAK_BEELD[stijl] || HAAK_BEELD.kraanhaak;
   if (!scene.textures.exists(b.key)) return null;
   const tex = scene.textures.get(b.key).getSourceImage();
-  const img = scene.add.image(p.x, p.y, b.key).setOrigin(b.anker[0] / tex.width, b.anker[1] / tex.height).setDepth(2);
+  const sch = b.schaal || 1;
+  const img = scene.add.image(p.x, p.y, b.key).setOrigin(b.anker[0] / tex.width, b.anker[1] / tex.height).setDepth(2).setScale(sch);
   if (b.kop == null || stijl === 'gondel') return img;      // de kabelbaan tekent zijn kabel apart
-  const top = p.boven ?? p.y - 420; const eind = p.y - b.anker[1] + 1;
+  const top = p.boven ?? p.y - 420; const eind = p.y - Math.round(b.anker[1] * sch) + 1;
   if (eind <= top) return img;
   const g = scene.add.graphics().setDepth(1.95);
   if (stijl === 'kraanhaak') {

@@ -28,7 +28,7 @@ export const CENTRAAL_DINGEN = {
   kantoortoren: { b: 160, h: 320, vlakken: [[0, 159, 64], [16, 144, 120], [0, 159, 176], [16, 144, 232], [8, 152, 312]] },
   glastoren: { b: 128, h: 384, vlakken: [[0, 127, 80], [0, 63, 160], [64, 127, 240], [8, 120, 376]] },
   // Slanke straatboom op de Zuidas (alleen decor).
-  zuidboom: { b: 31, h: 124, vlakken: [] },
+  zuidboom: { b: 31, h: 120, zak: 6, vlakken: [] },   // Q 2-12: plat rooster, staat echt in de stoep
   // Station Zuid: de hal met de grote overkapping, achter het plein van het baasgevecht (alleen decor).
   station_zuid: { b: 211, h: 126, vlakken: [] },   // Q 2-12: 0,8x, randen weggewerkt (stijlgids/maakzuidplein.py)
   // Bankje in de metro: bovenop staan.
