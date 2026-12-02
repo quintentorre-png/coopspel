@@ -737,6 +737,14 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       if (stap < n) {
         this.slagPauze = HELD.COMBO_PAUZE_MS;
         this.comboTijd = HELD.COMBO_PAUZE_MS + HELD.COMBO_VENSTER_MS;
+      } else if (this.fig.flurry) {
+        // De Snelle (Q 2-12): de vierde is een flurry. Langer slaan met kleine duwtjes, zodat elke stoot raakt.
+        const fl = this.fig.flurry;
+        this.slagTijd = fl.ms;
+        this.slagPauze = fl.pauze;
+        this.slagKracht = fl.kracht;
+        this.comboTijd = 0;
+        this.slag3Sprong = 110;
       } else {
         this.slagTijd = HELD.SLAG3_MS;
         this.slagPauze = HELD.SLAG3_PAUZE_MS;
@@ -817,6 +825,8 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   // De laatste, grote slag van de combo (3 bij het zwaard, 4 bij De Snelle).
   get grootsteStap() { return !!this.comboStap && this.comboStap === (this.fig.combo || 3); }
+  // Midden in de flurry van De Snelle: elke stoot doet minder schade (fig.flurry.schade), maar het zijn er veel.
+  get inFlurry() { return !!this.fig.flurry && this.grootsteStap && this.slaat; }
 
   werkVlakkenBij() {
     const body = this.body;

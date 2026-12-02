@@ -12,26 +12,28 @@ import DATA from './figurenData.js';
 
 export const FIGUREN = {
   sterk: {
-    id: 'sterk', naam: 'De Sterke', wapen: 'coöperatiezwaard', levens: 6, loop: 0.94, schade: 1, bereik: 1,
+    id: 'sterk', naam: 'De Sterke', wapen: 'coöperatiezwaard', levens: 8, loop: 0.94, schade: 1, bereik: 1,
     luchtDash: 1, schildWacht: 1, moeilijk: 1, kleur: '#f2b33d',
-    balk: { schade: 3, levens: 5, beweging: 2 },
+    balk: { schade: 3, levens: 5, beweging: 2 },   // Q 2-12: 8 hartjes, van begin tot eind
     uitleg: 'Groot zwaard en veel hartjes.',
     zinnen: ['Kom op, laat mij meedoen!', 'Hé! Mag ik er ook in?', 'Tik me in, ik draag de zware dingen!'],
     bliksem: { laad: 1, bereik: 1, kracht: 1, door: 3, schade: 1 },
   },
   snel: {
     id: 'snel', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.5, combo: 4, opstoot: 230,
+    // Combo (Q 2-12): rechts, links, rechts, en dan een flurry (een regen van snelle stoten, elke stoot raakt).
+    flurry: { ms: 640, pauze: 720, kracht: 0.5, schade: 0.5, beelden: [128, 129, 134, 135, 128, 129, 134, 135, 139, 135, 129, 134, 140, 141, 142] },
     luchtDash: 2, schildWacht: 0.67, moeilijk: 3, kleur: '#c77dff',
-    balk: { schade: 5, levens: 2, beweging: 5 },
+    balk: { schade: 5, levens: 3, beweging: 5 },
     uitleg: 'Supersnel en slaat hard, maar kort bereik.',
     zinnen: ['Kom op, laat mij meedoen!', 'Tik me in, ik ben er klaar voor!', 'Mijn handschoenen jeuken!'],
     // Bliksemvuist: twee keer zo snel opgeladen, kort maar heel hard.
     bliksem: { laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
   },
   ver: {
-    id: 'ver', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 5, loop: 1, schade: 0.75, bereik: 1,
+    id: 'ver', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 4, loop: 1, schade: 0.75, bereik: 1,
     luchtDash: 1, schildWacht: 1, moeilijk: 2, kleur: '#7ed957', werpt: true,
-    balk: { schade: 2, levens: 4, beweging: 3 },
+    balk: { schade: 2, levens: 3, beweging: 3 },
     uitleg: 'Gooit schijven die terugkomen.',
     zinnen: ['Kom op, laat mij meedoen!', 'Hé! Ik wil ook!', 'Zon erop, schijven klaar!'],
     // Bliksempijl: twee keer zo ver, harder, en door alle vijanden heen.
@@ -120,6 +122,9 @@ export function zetFiguurAnims(scene, id) {
   // Bliksem: mikken en de worp (zie Bliksemschot.js). De held gebruikt beeld 8 tot 10 van heldz_werpen.
   const werp = definitie(art, id, 'heldz_werpen');
   const speer = id !== 'sterk' && DATA[id] ? DATA[id].speer : { mikken: [8], worp: [8, 9, 10] };
+  // De flurry van De Snelle: de vierde stoot van de combo (Q 2-12).
+  const fl = FIGUREN[id] && FIGUREN[id].flurry;
+  if (fl && DATA[id]) maak(scene, 'heldz_slag4', { strook: `fig_${id}_za`, frames: [0], fps: Math.round(fl.beelden.length / (fl.ms / 1000)), herhaal: false }, fl.beelden);
   if (werp) {
     maak(scene, 'heldz_mikken', { ...werp, fps: 1, herhaal: true }, speer.mikken);
     maak(scene, 'heldz_speerworp', { ...werp, fps: 18, herhaal: false }, speer.worp);

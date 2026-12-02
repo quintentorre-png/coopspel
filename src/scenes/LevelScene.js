@@ -319,6 +319,7 @@ export class LevelScene extends Phaser.Scene {
     this.lvl.personen.forEach((p) => p.setFlipX(held.x < p.x));
 
     held.bijwerken(b, dt);
+    if (held.inFlurry) this.flurrySpoor(held, dt);   // De Snelle: snelheidsstreepjes bij de flurry (Q 2-12)
     // Omhoog (springen, klimmen of pijl omhoog vasthouden): de camera kijkt verder naar boven,
     // zodat je ziet waar je heen gaat.
     const cam = this.cameras.main;
@@ -621,6 +622,17 @@ export class LevelScene extends Phaser.Scene {
     held.levens = nieuw;
     this.hud.werkBij();
     this.hartjes(held.x, held.body.top - 4, 2 + n);
+  }
+
+  // Korte witte en gouden streepjes voor de vuisten, zodat de flurry er echt snel uitziet.
+  flurrySpoor(held, dt) {
+    this.flurryKlok = (this.flurryKlok || 0) - dt;
+    if (this.flurryKlok > 0) return;
+    this.flurryKlok = 0.045;
+    const k = held.kijkt; const y = held.body.top + Phaser.Math.Between(8, 18);
+    const x = held.x + k * Phaser.Math.Between(16, 26);
+    const st = this.add.rectangle(x, y, Phaser.Math.Between(6, 11), 1, Phaser.Math.RND.pick([0xffffff, 0xffe14a, 0xffd34a])).setDepth(26);
+    this.tweens.add({ targets: st, x: x + k * 8, alpha: 0, duration: 140, onComplete: () => st.destroy() });
   }
 
   // Hartjes die opstijgen (bij een knuffel).

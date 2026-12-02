@@ -75,7 +75,9 @@ export function gehaald() {
 // Elke verslagen wereld geeft blijvend een hartje extra (Q, 30-11). Nieuw-West is het begin, geen wereld met een baas,
 // dus die telt niet. Met `tot` (een level of plek-id) tellen alleen de werelden die vóór die wereld komen:
 // in Zuidoost na Oost heb je dus 7 hartjes, ook als je Zuidoost of Noord al eens gehaald had.
-export const geeftHart = (p) => p.id !== 'nieuwwest';
+// Q 2-12: geen extra hartje meer per gehaalde wereld. Elke figuur houdt van begin tot eind zijn eigen hartjes
+// (De Sterke 8, De Snelle 4, De Verre 4; systems/Figuren.js).
+export const geeftHart = () => false;
 export function extraHarten(tot) {
   const lijst = gehaald();
   let werelden = PLEKKEN;
