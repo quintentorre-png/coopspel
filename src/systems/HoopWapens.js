@@ -23,6 +23,10 @@ const REGELS = {
   ver: (h, s, v) => h >= 0.49 && h <= 0.66 && s >= 0.3 && v >= 0.7,   // blauwe zonneschijven
 };
 
+// Huid, lippen, haar en spijkerbroek van De Sterke in de zwaardbeelden.
+const LIJF_STERK = [[77, 129, 180], [52, 82, 128], [131, 62, 45], [198, 123, 87], [221, 154, 112], [162, 100, 71], [220, 130, 80]]
+  .map(([r, g, b]) => (r << 16) | (g << 8) | b);
+
 const pixels = (tex) => {
   const img = tex.getSourceImage();
   const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
@@ -84,6 +88,9 @@ export function hoopWapens(scene) {
   const tm = scene.textures;
   const sleutels = tm.getTextureKeys();
   const lichaam = palet(scene, sleutels.filter((k) => /^held_/.test(k)));
+  // De zwaardbeelden (heldz_*) hebben andere tinten huid, haar en spijkerbroek dan held_*: die nooit zwart-wit maken
+  // (Q 2-12: anders werd de mond van De Sterke raar zwart).
+  LIJF_STERK.forEach((c) => lichaam.add(c));
   sleutels.filter((k) => /^heldz_/.test(k)).concat(['zwaard']).forEach((k) => schilder(scene, k, REGELS.sterk, lichaam));
   ['snel', 'ver'].forEach((id) => {
     [`fig_${id}_za`, `fig_${id}_zg`, `fig_${id}_zh`, `item_${id}`].forEach((k) => schilder(scene, k, REGELS[id], null, true));

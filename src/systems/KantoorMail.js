@@ -1,44 +1,41 @@
 // Je computer in het kantoor van Westpoort (Q 2-12). Bij je bureau druk je omhoog: tien ongelezen mails, allemaal
-// onleesbaar gebrabbel. Je moet er minstens drie openen. De collega die uitlegt hoe het kantoorleven gaat, stuurt je
+// heel saai (koffieautomaat, urenregistratie, declaraties). Je moet ze allemaal openen (Q 2-12; was drie). De collega die uitlegt hoe het kantoorleven gaat, stuurt je
 // terug naar je bureau als je dat nog niet gedaan hebt.
 //
 //   kantoorMail({ x, y, nodig, collega })
 //     x, y     je bureau (tegels; y = de vloer waar je op staat)
-//     nodig    zoveel mails moet je openen (3)
+//     nodig    zoveel mails moet je openen (10 = allemaal)
 //     collega  tegel-x van de collega: voorbij haar (op dezelfde verdieping) mag je pas als je je mail hebt gedaan
 import { kiesUit } from '../ui/Schermkeuze.js';
 import { geluid } from '../geluid/Geluid.js';
 
 const T = 16;
-const LETTERS = 'bdfgklmnprstvwz';
-const KLINKERS = 'aeiouy';
 
-// Gebrabbel: woorden die op woorden lijken, maar niks betekenen. Altijd hetzelfde (vaste zaadjes).
-function brabbel(zaad, woorden) {
-  let z = zaad * 9301 + 49297;
-  const r = () => { z = (z * 9301 + 49297) % 233280; return z / 233280; };
-  const uit = [];
-  for (let w = 0; w < woorden; w++) {
-    let woord = '';
-    const lettergrepen = 1 + Math.floor(r() * 3);
-    for (let l = 0; l < lettergrepen; l++) {
-      woord += LETTERS[Math.floor(r() * LETTERS.length)] + KLINKERS[Math.floor(r() * KLINKERS.length)];
-      if (r() < 0.4) woord += LETTERS[Math.floor(r() * LETTERS.length)];
-    }
-    uit.push(w === 0 ? woord[0].toUpperCase() + woord.slice(1) : woord);
-  }
-  return uit.join(' ');
-}
+// Tien heel saaie mails (Q 2-12: geen gebrabbel meer, maar saaie business en administratie).
+const MAILS = [
+  { van: 'Facilitair', onderwerp: 'Koffieautomaat 3e verdieping',
+    tekst: ['Beste collega\'s,', '', 'De koffieautomaat op de 3e verdieping is', 'morgen tussen 10:00 en 10:15 buiten gebruik', 'wegens periodiek onderhoud.', '', 'Met vriendelijke groet,', 'Team Facilitair'] },
+  { van: 'HR', onderwerp: 'Herinnering: urenregistratie week 48',
+    tekst: ['Beste medewerker,', '', 'Uit onze gegevens blijkt dat je uren voor', 'week 48 nog niet volledig zijn ingevuld.', 'Graag vóór vrijdag 12:00 aanvullen in het', 'systeem, onder kostenplaats 4410-B.', '', 'Met vriendelijke groet,', 'HR'] },
+  { van: 'Planning', onderwerp: 'RE: RE: FW: Overleg verplaatst',
+    tekst: ['Hoi allemaal,', '', 'Het overleg over het overleg van dinsdag', 'is verplaatst naar woensdag, zelfde tijd.', 'De agenda volgt na het vooroverleg.', '', 'Groet,', 'Planning'] },
+  { van: 'Financiën', onderwerp: 'Declaraties Q4',
+    tekst: ['Beste collega\'s,', '', 'Declaraties voor Q4 graag uiterlijk de 15e', 'indienen, inclusief bonnetje (pdf, max 2 MB).', 'Declaraties zonder grootboekcode worden', 'retour gestuurd.', '', 'Met vriendelijke groet,', 'Financiën'] },
+  { van: 'IT-servicedesk', onderwerp: 'Uw wachtwoord verloopt over 3 dagen',
+    tekst: ['Geachte gebruiker,', '', 'Uw wachtwoord verloopt over 3 dagen.', 'Het nieuwe wachtwoord moet minimaal 14 tekens', 'bevatten en mag niet lijken op uw vorige', '12 wachtwoorden.', '', 'IT-servicedesk'] },
+  { van: 'Management', onderwerp: 'Kwartaalcijfers (bijlage)',
+    tekst: ['Team,', '', 'In de bijlage de kwartaalcijfers. De omzet', 'is 0,3% hoger dan het vorige kwartaal en', '0,2% lager dan begroot. We blijven sturen', 'op de KPI\'s.', '', 'Bijlage: kwartaal_def_v7_DEF2.xlsx'] },
+  { van: 'Facilitair', onderwerp: 'Gevonden voorwerp: blauwe paraplu',
+    tekst: ['Beste collega\'s,', '', 'Bij de receptie ligt een blauwe paraplu.', 'Is hij van jou? Meld je bij de receptie.', 'Na vrijdag gaat hij naar het magazijn.', '', 'Team Facilitair'] },
+  { van: 'Compliance', onderwerp: 'Verplichte e-learning: printerbeleid',
+    tekst: ['Beste medewerker,', '', 'Je hebt de verplichte e-learning', '"Verantwoord printen (module 1 t/m 6)" nog', 'niet afgerond. Duur: ca. 45 minuten.', 'Na afloop volgt een toets van 30 vragen.', '', 'Compliance'] },
+  { van: 'Planning', onderwerp: 'Uitnodiging: afstemming over afstemming',
+    tekst: ['Je bent uitgenodigd voor:', '', 'Afstemming over afstemming (tweewekelijks)', 'Locatie: vergaderruimte De Polder', 'Duur: 60 minuten', 'Agenda: volgt', '', 'Accepteren / Weigeren / Misschien'] },
+  { van: 'HR', onderwerp: 'Nieuw formulier verlofaanvraag',
+    tekst: ['Beste collega\'s,', '', 'Per 1 januari gebruiken we formulier', 'VA-2b in plaats van VA-2a. Het oude', 'formulier blijft geldig tot 1 januari.', 'Het nieuwe formulier staat op het intranet.', '', 'Met vriendelijke groet,', 'HR'] },
+].map((m) => ({ ...m, tekst: m.tekst.join('\n') }));
 
-const VAN = ['Mngmt', 'HR-tm', 'Plnng', 'Dr. Kwrtl', 'Fclts', 'Cmplnc', 'Sls-tm', 'IT-dsk', 'Bstr', 'Ctrlng'];
-const KOP = ['RE: RE: FW: ', 'FW: ', 'RE: ', 'URGENT: ', '', 'RE: FW: ', 'Herinnering: ', '', 'RE: ', 'FW: FW: '];
-const MAILS = VAN.map((van, i) => ({
-  van,
-  onderwerp: KOP[i] + brabbel(i + 3, 3),
-  tekst: [brabbel(i + 20, 9), brabbel(i + 40, 8), brabbel(i + 60, 7), '', 'Mvg,', van].join('\n'),
-}));
-
-export const kantoorMail = ({ x = 5, y = 13, nodig = 3, collega = 9 } = {}) => (scene) => {
+export const kantoorMail = ({ x = 5, y = 13, nodig = 10, collega = 9 } = {}) => (scene) => {
   const s = scene;
   const plekX = x * T + T / 2; const vloer = y * T;
   const gelezen = new Set();
@@ -105,7 +102,7 @@ export const kantoorMail = ({ x = 5, y = 13, nodig = 3, collega = 9 } = {}) => (
         const nog = nodig - gelezen.size;
         s.startGesprek([
           { spreker: 'Collega', tekst: gelezen.size === 0
-            ? 'Ho, ho. Waar ga jij heen? Eerst je mail. Minstens drie. Zo gaat dat hier.'
+            ? 'Ho, ho. Waar ga jij heen? Eerst je mail. Allemaal. Zo gaat dat hier.'
             : `Nog ${nog} ${nog === 1 ? 'mail' : 'mails'}. Daarna mag je koffie halen. Dat is normaal.` },
         ]);
       }

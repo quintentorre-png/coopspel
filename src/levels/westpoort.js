@@ -24,8 +24,8 @@ export const westpoort = {
     duwers: [2, 3, 5, 6],
     lopers: { 2: [12, 28], 5: [20, 37] },
   }),
-  // Q 2-12: je computer met tien ongelezen mails (gebrabbel). Minstens drie openen, anders stuurt de collega je terug.
-  kantoorMail({ x: 5, y: 13, nodig: 3, collega: 9 })],
+  // Q 2-12: je computer met tien ongelezen saaie mails. Allemaal openen (Q 2-12), anders stuurt de collega je terug.
+  kantoorMail({ x: 5, y: 13, nodig: 10, collega: 9 })],
   // Q 1-12 avond: geen losse blokken, alles om op te staan is getekend (vlakken in pixels van het plaatje).
   eigenDingen: {
     kast: { b: 62, h: 57, vlakken: [[0, 24, 56], [28, 60, 49]] },        // archiefkast + kopieerapparaat
@@ -73,7 +73,7 @@ export const westpoort = {
   ],
   gesprekken: [
     [ // 1 collega aan het bureau naast je (spreekt je zelf aan)
-      { spreker: 'Collega', tekst: 'Goedemorgen. Weer een dag. Je hebt tien ongelezen mails. Lees er eerst maar een paar, aan je bureau.' },
+      { spreker: 'Collega', tekst: 'Goedemorgen. Weer een dag. Je hebt tien ongelezen mails. Die moet je eerst allemaal wegwerken, aan je bureau.' },
       { spreker: 'Collega', tekst: 'Een zwaard? Buren? Coöperaties? Ach. Dat dachten we allemaal een keer.' },
       { spreker: 'Collega', tekst: 'Dit is normaal. Zo gaat het nou eenmaal.' },
     ],
