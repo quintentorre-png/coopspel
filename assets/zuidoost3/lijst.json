@@ -32,7 +32,8 @@
   "ding_zuil_samenEten": "dingen/zuil_samenEten.png",
   "ding_pijp_115": "dingen/pijp_115.png",
   "ding_pijp_70": "dingen/pijp_70.png",
-  "ding_uitkijktoren_voor": "dingen/uitkijktoren_voor.png"
+  "ding_uitkijktoren_voor": "dingen/uitkijktoren_voor.png",
+  "portret_zo3_buurtgenoot": "portretten/portret_zo3_buurtgenoot.png"
  },
  "stroken": {
   "zo_markt3": {
@@ -64,6 +65,12 @@
    "b": 64,
    "h": 64,
    "schaal": 0.8
+  },
+  "zo3_buurtgenoot": {
+   "bestand": "personen/zo3_buurtgenoot.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -78,6 +85,15 @@
   },
   "zo_tuinier_stil": {
    "strook": "zo_tuinier",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "zo3_buurtgenoot_stil": {
+   "strook": "zo3_buurtgenoot",
    "frames": [
     0,
     8

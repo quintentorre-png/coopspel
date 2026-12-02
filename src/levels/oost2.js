@@ -47,7 +47,7 @@ export const oost2 = {
     { soort: 'pand_b_b', x: 146 },
     { soort: 'krattenmuur', x: 140.5, decor: true },
     { soort: 'kraam_2', x: 153 },
-    { soort: 'pand_a_b', x: 159.5 },
+    { soort: 'afvalpaleis', x: 159.5 },   // Q 2-12: het echte Afvalpaleis zit hier op de Dappermarkt (Dapperstraat 76-82)
     { soort: 'zuil', poster: 'afvalpaleis', x: 166 },
     // Linnaeusstraat
     { soort: 'lantaarn', x: 175 },
@@ -85,7 +85,7 @@ export const oost2 = {
   // Praten doe je met omhoog.
   vanzelfPraten: [2],
   uitroep: [2],
-  praters: ['oost_3', 'oost_2', 'oost_4', 'oost_visboer', 'oost_dynamo', 'oost_5'],
+  praters: ['oost_3', 'oost2_waarschuwer', 'oost_4', 'oost_visboer', 'oost2_afvalpaleis', 'oost_dynamo', 'oost_5'],
   kaart: [
     "                                                                                                                                                                                                                                                          ",
     "                                                                                                                                                                                                                                                          ",
@@ -120,7 +120,7 @@ export const oost2 = {
     "                                                                                                                                            ##                                                ####                     o##########################        ",
     "                                                                                                                                            ##                                                ####                    ############################        ",
     "                                                                                                                                            ##                                                ####                    ############################        ",
-    "   P    N                           C                                  N                        C                        N                  ##                          N C           N       ####                C   ############################        ",
+    "   P    N                           C                                  N                        C                        N                  ##                    N     N C           N       ####                C   ############################        ",
     "##################################################       ####       ######################################################################################################################################################################################",
     "##################################################       ####       ######################################################################################################################################################################################"
   ],
@@ -138,12 +138,12 @@ export const oost2 = {
       { spreker: 'Reiziger', portret: 'portret_oost_3', tekst: 'Station Muiderpoort. Kijk die klokkentoren eens!' },
       { spreker: 'Reiziger', portret: 'portret_oost_3', tekst: 'Verder naar het Oostelijk Havengebied? Aan het eind van het perron naar beneden.' },
     ],
-    [ // 2 Mauritskade (praat zelf, uitroepteken): waarschuwt voor de huisjesmelkers (Q)
-      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Hé, jij daar! Pas op, hier lopen huisjesmelkers rond!' },
-      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Een huisjesmelker verhuurt piepkleine kamertjes voor de hoofdprijs. Schimmel gratis erbij, reparaties nooit.' },
-      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Mijn kamer is zo klein dat ik moet uitademen voor de deur dicht kan. Achthonderd euro per maand. Exclusief uitademen.' },
-      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Die daar op het dak heeft een huisjeskoe. Die melkt hij elke maand leeg: huur, servicekosten, administratiekosten, kostenkosten...' },
-      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'En de melker zelf? Die zit lekker op het dak met zijn flessen. Melk en honing voor hem, schimmel en lekkage voor ons.' },
+    [ // 2 Mauritskade (praat zelf, uitroepteken): waarschuwt voor de huisjesmelkers (Q). Figuur naar een echt mens (Q 2-12).
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_waarschuwer', tekst: 'Hé, jij daar! Pas op, hier lopen huisjesmelkers rond!' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_waarschuwer', tekst: 'Een huisjesmelker verhuurt piepkleine kamertjes voor de hoofdprijs. Schimmel gratis erbij, reparaties nooit.' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_waarschuwer', tekst: 'Mijn kamer is zo klein dat ik moet uitademen voor de deur dicht kan. Achthonderd euro per maand. Exclusief uitademen.' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_waarschuwer', tekst: 'Die daar op het dak heeft een huisjeskoe. Die melkt hij elke maand leeg: huur, servicekosten, administratiekosten, kostenkosten...' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_waarschuwer', tekst: 'En de melker zelf? Die zit lekker op het dak met zijn flessen. Melk en honing voor hem, schimmel en lekkage voor ons.' },
     ],
     [ // 3 Oosterpark, bij het monument
       { spreker: 'Parkbezoekster', portret: 'portret_oost_4', tekst: 'Daar achter staat het Nationaal Monument Slavernijverleden.' },
@@ -152,11 +152,17 @@ export const oost2 = {
     [ // 4 bij de visbus
       { spreker: 'Visboer', portret: 'portret_oost_visboer', tekst: 'Hollandse nieuwe! Tenminste, als die reigers er wat van overlaten.' },
     ],
-    [ // 5 Dynamo, bij het prikbord
+    [ // 5 voor het Afvalpaleis (Q 2-12): de coördinator, figuur naar een echt mens (geen naam in het spel). Alleen decor plus praatje, zoals Eureka in Nieuw-West.
+      { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Hoi {naam}! Welkom bij het Afvalpaleis. Hier gooien we niks weg, we geven het door.' },
+      { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Neem maar mee wat je nodig hebt. Vijf dingen per keer, voor een kleine gift. Iemands oude koffer is jouw nieuwe vakantie.' },
+      { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Broodrooster kapot? Woensdag maken we hem samen weer heel in het Repair Café. Een scheur in je broek? Donderdag.' },
+      { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Het pand lenen we van de gemeente. Zestig buren houden het samen open. Van iedereen, voor iedereen.' },
+    ],
+    [ // 6 Dynamo, bij het prikbord
       { spreker: 'Buurtwerker', portret: 'portret_oost_dynamo', tekst: 'Ik ben van Dynamo, het buurtwerk hier in Oost.' },
       { spreker: 'Buurtwerker', portret: 'portret_oost_dynamo', tekst: 'Elke week een buurtmaaltijd: samen koken, samen eten. Kijk maar op het prikbord.' },
     ],
-    [ // 6 voor de OBA
+    [ // 7 voor de OBA
       { spreker: 'Bibliothecaris', portret: 'portret_oost_5', tekst: 'Dit is de OBA Linnaeusstraat. Hier mag iedereen gewoon binnen zitten.' },
       { spreker: 'Bibliothecaris', portret: 'portret_oost_5', tekst: 'Maar de stoep verderop is dicht, ze zijn aan het verbouwen. Over ons dak dan maar!' },
     ],
