@@ -9,7 +9,7 @@ export const CENTRAAL_DINGEN = {
   // Beurs van Berlage: boven de bogen, het dak, de klokkentoren.
   beurs: { b: 256, h: 191, vlakken: [[8, 250, 56], [8, 212, 120], [212, 250, 132], [220, 240, 162]] },
   // Nationaal Monument op de Dam: de treden, het beeldenstuk en de top van de zuil.
-  monument: { b: 127, h: 185, vlakken: [[8, 118, 50], [46, 82, 116], [56, 72, 176]] },
+  monument: { b: 127, h: 185, zak: 9, vlakken: [[8, 118, 50], [46, 82, 116], [56, 72, 176]] }, // Q 2-12: de ronde voet zakt in de stoep (zweefde)
   // De Bijenkorf: het bord boven de etalages, halverwege en de dakrand met vlaggen.
   bijenkorf: { b: 256, h: 192, vlakken: [[8, 248, 50], [8, 248, 104], [8, 248, 158]] },
   // Rokin: winkels met luifels, vensterbanken, dakranden.

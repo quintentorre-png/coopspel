@@ -219,6 +219,7 @@ export function koppelVechten(scene) {
     wacht = null;
     scene.samenKijkt = false;
   };
+  scene.samenStopWacht = stopWacht;   // level gehaald door een vriend (Gehaald.js): niet meer meekijken
 
   const opgeknuffeld = (doorWie) => {
     if (!wacht || !scene.ko) return;
