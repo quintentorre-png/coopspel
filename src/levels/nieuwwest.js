@@ -19,7 +19,7 @@
 
 // Romée Smithuis (Meentcoop), getekend naar een foto (Q, 30-11).
 import { maakDrietal } from '../systems/Drietal.js';
-import { maakOefenplein } from '../systems/Oefenplein.js';
+import { maakWisselfilm } from '../systems/Wisselfilm.js';
 import { maakMetroVertrek, maakTramLaan } from '../systems/MetroVertrek.js';
 import { maakAankomst } from '../systems/Aankomst.js';
 
@@ -31,15 +31,17 @@ export const nieuwwest = {
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
   // Wisselen van figuur (Q 2-12, nieuwste): pas op het oefenplein helemaal rechts. Daar legt de Ru Paré-vrouw het uit
   // en staan de twee anderen klaar (systems/Maatjes.js). Eerder in het level kan het nog niet.
+  // Q 2-12 (later): de twee anderen dicht bij elkaar, achter de Ru Paré-vrouw (niet vóór haar).
   wisselVanaf: 326,
-  maatjesPlek: [343, 349],
-  // Op het oefenplein komen steeds weer zakenmensen aanlopen, nooit vlak bij jou (systems/Oefenplein.js).
-  oefenplein: { vanX: 326, totX: 389, startX: 338, soort: 'Zakenman', max: 2, elke: 2200 },
+  maatjesPlek: [337.5, 339.5],
+  // Na haar gesprek ("probeer maar!") rent de volgende van het drietal naar je toe en ruilen jullie, met een grote
+  // onthulling van wie je nu bent (systems/Wisselfilm.js). Daarna staan er vier zakenmensen om het uit te proberen.
+  wisselFilm: { prater: 6 },
   vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
   // Met z'n vijven in Ru Paré (Q 1-12): de twee andere speelbare figuren komen na jou binnen en krijgen tegelijk
   // hun spullen. Daarna blijven de twee anderen als maatjes staan (systems/Drietal.js, systems/Maatjes.js).
-  systemen: [maakDrietal, maakOefenplein, maakMetroVertrek, maakTramLaan, maakAankomst],
+  systemen: [maakDrietal, maakWisselfilm, maakMetroVertrek, maakTramLaan, maakAankomst],
   // Q 2-12: de Coöperatievrouw staat op het perron en loopt meteen naar je toe (filmpje, niet over te slaan).
   aankomst: { prater: 1, afstand: 34, wacht: 900 },
   // Binnenkomst (Q 2-12, fotoverslag A): je stapt uit metro 50 op het perron van Lelylaan, en hij rijdt weg.
@@ -175,7 +177,7 @@ export const nieuwwest = {
     "#                                                                                                                                ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                                                                                    ",
     "#                                                                                                                                                                                                                                                 D        ##                      ###########                                                                                                        ",
     "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
-    "#                   a                   C a   N   a                m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z        z      z  m        C    N                                                        ",
+    "#                   a                   C a   N   a                m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z        z      z  m        C    N                  z       z       z       z             ",
     "#################################   ######################     #################################################################################################         ###############################             #################################################################################################################################################################################",
     "#################################   ######################     #################################################################################################         ###############################             #################################################################################################################################################################################",
   ],
@@ -233,12 +235,12 @@ export const nieuwwest = {
       { spreker: 'Buurman', portret: 'portret_prater_4', tekst: 'Zondag barbecueën we hier met de hele flat. Kom je ook?' },
       { spreker: 'Buurman', portret: 'portret_prater_4', tekst: 'Iedereen neemt iets mee. Zo eet niemand alleen. En ik doe de saus, want mijn saus is legendarisch.' },
     ],
-    // Oefenplein (Q 2-12): de Ru Paré-vrouw legt uit dat je kunt wisselen.
+    // Oefenplein (Q 2-12): de Ru Paré-vrouw legt uit dat je kunt wisselen. Na "probeer maar" volgt het wisselfilmpje.
     [
       { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Hé {naam}, wacht even! Je hoeft het niet alleen te doen.' },
       { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Jullie zijn met z\'n drieën, en iedereen kan iets anders.' },
-      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Loop naar een van de anderen toe en druk omhoog. High five, en jullie wisselen!' },
-      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Kijk, daar komen weer zakenmensen aan. Probeer maar!' },
+      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Ruilen gaat met een high five: loop naar een ander en druk omhoog.' },
+      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Probeer maar!' },
     ],
   ],
   // Wat iemand zegt na een knuffel (teksten van het Verhaal-spoor).

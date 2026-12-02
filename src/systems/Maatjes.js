@@ -161,9 +161,10 @@ class Maatjes {
     return this.wissel(m);
   }
 
-  wissel(m) {
+  // film = true: vanuit een filmpje (Wisselfilm.js), dan mag het ook tijdens het stilstaan van een gesprek.
+  wissel(m, film = false) {
     const lv = this.scene; const held = lv.held;
-    if (lv.inGesprek || lv.ko || lv.verdrinkt || lv.doorDeur || lv.klaar) return false;
+    if ((lv.inGesprek && !film) || lv.ko || lv.verdrinkt || lv.doorDeur || lv.klaar) return false;
     if (held.levens <= 0 || held.aanHaak || held.hangt || held.neerTijd > 0 || held.opstaan > 0) return false;
     const oud = held.fig;
     const nieuw = FIGUREN[m.fig];
