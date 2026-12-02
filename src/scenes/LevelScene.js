@@ -36,6 +36,9 @@ import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij } from '../
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
 import { gaNaar, laadVooruit, volgendeDelen } from '../systems/Wissel.js';
 
+// Besturing zonder knoppen (Arena West: tijdens het aftellen).
+const Arenaloos = { net: () => false, vast: () => false, los: () => false };
+
 export class LevelScene extends Phaser.Scene {
   constructor() { super('level'); }
 
@@ -231,6 +234,14 @@ export class LevelScene extends Phaser.Scene {
     const held = this.held;
 
     if (this.doorDeur) return;
+    // Arena West (src/arena): tijdens aftellen, uitslag of als je uit bent staat de held stil.
+    if (this.arena && this.arena.houdtHeldVast()) {
+      // Geen knoppen: de held staat stil (of ligt, als hij uit is), maar valt en landt gewoon.
+      if (!this.arena.uit) held.bijwerken(Arenaloos, dt);
+      else if (held.opGrond) held.setVelocityX(0);
+      this.werkAchtergrondBij(this.cameras.main);
+      return;
+    }
 
     // Rechts het scherm uit (als de uitgang open is): level gehaald.
     if (this.uitgangOpen && held.body.right >= this.lvl.breedte - 2) {
@@ -407,7 +418,7 @@ export class LevelScene extends Phaser.Scene {
       this.naarCheckpoint();
     }
     if (this.lvl.oneindigLeven && held.levens < 1) { held.levens = this.maxLevens; this.hud.werkBij(); }
-    if (held.levens <= 0) { if (KO_AAN()) { this.hud.werkBij(); startKnockout(this); } else this.herstart(); }
+    if (this.arena) { if (held.levens <= 0) this.arena.ikUit(); } else if (held.levens <= 0) { if (KO_AAN()) { this.hud.werkBij(); startKnockout(this); } else this.herstart(); }
 
     this.werkAchtergrondBij(this.cameras.main);
   }
@@ -609,6 +620,7 @@ export class LevelScene extends Phaser.Scene {
   // Hartjes komen vanzelf terug (Q 1-12): één per 10 seconden, tot je maximum.
   // Bovenaan de klim naar een baas, net als het gevecht begint: meteen 2 hartjes terug.
   herstelLevens(held, dt) {
+    if (this.levelData.geenHerstel) return;   // Arena West: geen hartjes terug vanzelf
     const max = this.maxLevens || HELD.LEVENS;
     if (this.vorigeLevens !== undefined && held.levens < this.vorigeLevens) this.herstelKlok = 0;  // net geraakt: opnieuw tellen
     if (held.levens > 0 && held.levens < max) {

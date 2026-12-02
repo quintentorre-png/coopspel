@@ -25,6 +25,7 @@ import { zuidoost4 } from './zuidoost4.js';
 import { westpoort } from './westpoort.js';
 import { ruigoord } from './ruigoord.js';
 import { ceremonieLevel } from './ceremonie.js';
+import { ARENAS } from '../arena/levels.js';
 
 // Oost deel 1 (Q, 30-11). 'wonen' blijft de sleutel die de kaart gebruikt voor Oost.
 export const LEVELS = { nieuwwest, testlevel, speeltuin, oost1, oost2, oost3, oost4, oost5, wonen: oost1, zuidoost1, zuidoost2, zuidoost3, zuidoost4, centraal1, centraal2, centraal3 };
@@ -41,11 +42,13 @@ Object.assign(LEVELS, { westpoort, ruigoord, ceremonie: ceremonieLevel }); // de
 export function kiesLevel() {
   const zoek = new URLSearchParams(location.search);
   // Samen spelen (?samen) zonder level: de speeltuin, met de plaatjes van Nieuw-West.
-  const samenTuin = zoek.has('samen') && !zoek.get('level') && !zoek.has('spel');
-  let naam = zoek.has('test') || samenTuin ? 'speeltuin' : (zoek.get('level') || 'nieuwwest');
+  const samenTuin = zoek.has('samen') && !zoek.get('level') && !zoek.get('arena') && !zoek.has('spel');
+  let naam = zoek.has('test') || samenTuin ? 'speeltuin' : (zoek.get('level') || (zoek.get('arena') ? `arena_${zoek.get('arena')}` : 'nieuwwest'));
   if (!LEVELS[naam]) naam = 'nieuwwest';
   // In de speeltuin kun je met ?test&art=nieuwwest de art van een level uitproberen.
   const art = zoek.has('grijs') ? null : (zoek.get('art') || LEVELS[naam].art || (samenTuin ? 'nieuwwest' : null));
   return { naam, art };
 }
 Object.assign(LEVELS, { ij }); // met de rankenhaak over het IJ terug naar Centraal (?level=ij), na Noord 5
+// Arena West (Q 2-12): ?arena=ring, westerpark, pontsteiger, sloterdijk, hallen (src/arena).
+Object.assign(LEVELS, ARENAS);
