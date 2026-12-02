@@ -2,7 +2,10 @@
  "_uitleg": "De kerk van Ruigoord: de ceremonie. Gemaakt met project-map art/westpoort/stijlgids/maak_ceremonie.py.",
  "erft": "ruigoord",
  "lucht": "#2a2233",
- "plaatjes": {},
+ "plaatjes": {
+  "ding_speakers": "dingen/speakers.png",
+  "ding_altaar": "dingen/altaar.png"
+ },
  "stroken": {
   "vijand_Rat": {
    "bestand": "../nieuwwest/vijanden/vijand_Rat.png",
@@ -949,24 +952,6 @@
    "x": 20.5,
    "y": 4.25,
    "linksboven": true,
-   "diepte": -3
-  },
-  {
-   "bestand": "dingen/speakers.png",
-   "x": 7.5,
-   "y": 13,
-   "diepte": -3
-  },
-  {
-   "bestand": "dingen/speakers.png",
-   "x": 21.5,
-   "y": 13,
-   "diepte": -3
-  },
-  {
-   "bestand": "dingen/altaar.png",
-   "x": 14.5,
-   "y": 13,
    "diepte": -3
   }
  ],

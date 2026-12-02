@@ -15,6 +15,7 @@ import { markeerGehaald } from '../kaart/plekken.js';
 import { gaNaar } from './Wissel.js';
 import { geluid } from '../geluid/Geluid.js';
 import { TEGEL } from '../config.js';
+import { kiesUit } from '../ui/Schermkeuze.js';
 
 const WAVES = [
   { naam: 'Nieuw-West', soorten: [['Rat', 3], ['Zakenman', 2], ['Meeuw', 1]], tegelijk: 4, doel: 7, pauze: 1.3,
@@ -295,6 +296,20 @@ export function geefHoop(scene) {
 }
 
 // Ruigoord: na het praten met de ceremoniemeester bij de kerkdeur naar binnen, naar de ceremonie.
+// Voor je naar binnen gaat vraagt de ceremoniemeester of je er klaar voor bent (Q 2-12). Binnen kun je niet meer
+// van figuur wisselen; je buren staan buiten bij de deur (Ruigoord: maatjesPlek). Nee = nog even wisselen.
+export function vraagOfKlaar(scene) {
+  if (new URLSearchParams(location.search).has('hoopnu')) { geefHoop(scene); return; }
+  kiesUit(scene, {
+    titel: 'Ceremoniemeester', kopregel: 'Ben je er klaar voor? Binnen kun je niet meer ruilen met je buren.',
+    regels: [{ tekst: 'Ja, ik ben er klaar voor.' }, { tekst: 'Nee, nog niet.' }],
+    breed: 260, hoog: 88, y: 140, regelHoogte: 13,
+  }, (i) => {
+    if (i === 0) { startCeremonie(scene); return; }
+    scene.startGesprek([{ spreker: 'Ceremoniemeester', tekst: 'Neem je tijd. Je buren staan hier bij de deur. Wil een van hen het doen? Ruil dan maar.' }]);
+  });
+}
+
 export function startCeremonie(scene) {
   if (new URLSearchParams(location.search).has('hoopnu')) { geefHoop(scene); return; }
   scene.inGesprek = true;

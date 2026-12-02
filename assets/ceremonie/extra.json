@@ -22,26 +22,12 @@
    "y": 4.25,
    "linksboven": true,
    "diepte": -3
-  },
-  {
-   "bestand": "dingen/speakers.png",
-   "x": 7.5,
-   "y": 13,
-   "diepte": -3
-  },
-  {
-   "bestand": "dingen/speakers.png",
-   "x": 21.5,
-   "y": 13,
-   "diepte": -3
-  },
-  {
-   "bestand": "dingen/altaar.png",
-   "x": 14.5,
-   "y": 13,
-   "diepte": -3
   }
  ],
+ "plaatjes": {
+  "ding_speakers": "dingen/speakers.png",
+  "ding_altaar": "dingen/altaar.png"
+ },
  "onzichtbaar": [
   {
    "vanX": 0,
