@@ -1,8 +1,8 @@
 // Gemaakt door project-map art/noord/stijlgids/maak5.py: gebouwen van Noord met hun platforms.
 // Zelfde velden als DINGEN in src/systems/Dingen.js (b, h, zak, vlakken, hekjes, klim, trap). Gebruikt via level.eigenDingen.
 export const NOORD5_DINGEN = {
-  elzenhagen: {b: 344, h: 172, zak: 22, vlakken: [[93, 163, 100], [118, 140, 73], [188, 220, 62], [272, 305, 62], [163, 200, 93], [290, 325, 93], [177, 195, 109], [293, 312, 109]]}, // Elzenhagen-Noord: houten huizen en bakstenen rijtjes; luifels, balkon, kroonlijst, dakkapellen
-  elzenhagen_b: {b: 344, h: 172, zak: 22, vlakken: [[180, 250, 100], [203, 225, 73], [123, 155, 62], [38, 71, 62], [143, 180, 93], [18, 53, 93], [148, 166, 109], [31, 50, 109]]}, // Elzenhagen-Noord: houten huizen en bakstenen rijtjes; luifels, balkon, kroonlijst, dakkapellen
+  elzenhagen: {b: 330, h: 172, zak: 22, vlakken: [[79, 149, 100], [104, 126, 73], [174, 206, 62], [258, 291, 62], [149, 186, 93], [276, 311, 93], [163, 181, 109], [279, 298, 109]]}, // Elzenhagen-Noord: houten huizen en bakstenen rijtjes; luifels, balkon, kroonlijst, dakkapellen
+  elzenhagen_2: {b: 344, h: 172, zak: 22, vlakken: [[60, 88, 60], [115, 148, 59], [164, 328, 91], [229, 260, 114]]}, // Elzenhagen-Noord, tweede straatje: erker, houten gevels, daklijst, dakkapel
   brug: {b: 116, h: 29, zak: 12, vlakken: [[0, 115, 13]]}, // wit houten bruggetje van Elzenhagen over het grachtje
   poort: {b: 137, h: 99, zak: 2, vlakken: [], voorlaag: {grens: 45, stukken: [[42, 26, 49, 99], [86, 27, 98, 99], [98, 0, 137, 99]]}}, // de poort van Het Groene Veld: blauwgroene hekken en WELKOM
   vogel: {b: 63, h: 103, zak: 2, vlakken: []}, // de roestige vogel bij de poort
