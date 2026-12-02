@@ -69,9 +69,9 @@ export class KaartScene extends Phaser.Scene {
 
     // De stadsdelen, van noord naar zuid (zodat de zijkanten goed over elkaar vallen).
     this.delen = {};
-    // Westpoort en West als laatste (Q 2-12): anders vallen hun zijkanten weg onder Nieuw-West en Zuid en zien ze er
-    // platter uit dan de andere stadsdelen.
-    const volgorde = [...data.volgorde.filter((c) => c !== 'B' && c !== 'E'), 'B', 'E'];
+    // Alle stadsdelen dezelfde 3D (Q 2-12): van zuid naar noord tekenen, zodat elk blok zijn zijkant laat zien
+    // (ook West, Westpoort en Centrum, die anders helemaal tussen de buren wegvallen).
+    const volgorde = [...data.volgorde].reverse();
     volgorde.forEach((c, i) => {
       const k = perDeel[c];
       const blok = this.add.image(0, 0, `stadsdeel_${c}`).setOrigin(0).setDepth(10 + i);
