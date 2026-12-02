@@ -84,6 +84,8 @@ export class Vijandbeheer {
 
     // Projectielen die de held raken.
     [...s.projectielen].forEach((p) => {
+      // Sommige projectielen doen geen pijn maar iets anders (bijv. de zucht van de Twijfel: traag).
+      if (p.active && p.opties.bijHeld && !p.teruggeslagen && raakt(p.getBounds(), held.raakVak)) { p.opties.bijHeld(p, held); return; }
       if (p.active && !p.teruggeslagen && raakt(p.getBounds(), held.raakVak) && held.raak(p.x)) {
         s.hud.werkBij();
         if (!p.opties.blijft) p.weg();
