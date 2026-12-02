@@ -107,7 +107,7 @@ export const zuidoost3 = {
   ],
   vanzelfPraten: [1, 4],
   uitroep: [1, 4],
-  praters: ['zo3_buurtgenoot', 'zo_markt3', 'zo_tuinier', 'zo_steward', 'zo_bewoonster'],
+  praters: ['zo3_buurman', 'zo_markt3', 'zo_tuinier', 'zo_steward', 'zo_bewoonster'],
   knuffelZinnen: {
     Poortganger: ['Ach, lief van je!', 'Kom je vrijdag mee-eten?', 'Mooie avond, hè?', 'Welkom in Reigersbos!'],
   },
@@ -157,12 +157,12 @@ export const zuidoost3 = {
     { x: 238, y: 29, tekst: 'De Groene Hub' },
   ],
   gesprekken: [
-    [ // 1 buurtgenoot vlak na Status Quo (x28, praat zelf, uitroepteken; Q 2-12; figuur naar een echt mens, Q 2-12, die/hen): legt de fossiele lobby en de olievaten uit
-      { spreker: 'Buurtgenoot', portret: 'portret_zo3_buurtgenoot', tekst: 'Zag je hem? Die man in dat lege pak trekt overal de stekker eruit. En kijk eens omhoog: die vliegende bureaus, dat is de [v:fossiele lobby].' },
-      { spreker: 'Buurtgenoot', portret: 'portret_zo3_buurtgenoot', tekst: 'Ze fladderen elk gemeentehuis in en uit. "Nog heel even olie, het is maar tijdelijk." Dat zeggen ze al vijftig jaar.' },
-      { spreker: 'Buurtgenoot', portret: 'portret_zo3_buurtgenoot', tekst: 'En die [v:olievaten] heeft [v:Fossiel & Co] gewoon tussen onze huizen gezet. Ze huppen rond alsof ze hier wonen. Huur betalen ze niet.' },
-      { spreker: 'Buurtgenoot', portret: 'portret_zo3_buurtgenoot', tekst: 'Ondertussen zitten mensen hier in de winter met een trui aan binnen, omdat de energierekening te hoog is. Energiearmoede heet dat.' },
-      { spreker: 'Buurtgenoot', portret: 'portret_zo3_buurtgenoot', tekst: 'Wij willen zonnepanelen van de buurt zelf. Maar zolang die lobby aan elk bureau zit, praat niemand met ons.' },
+    [ // 1 buurman vlak na Status Quo (x28, praat zelf, uitroepteken; Q 2-12; figuur naar een echt mens, Q 2-12): legt de fossiele lobby en de olievaten uit
+      { spreker: 'Buurman', portret: 'portret_zo3_buurman', tekst: 'Zag je hem? Die man in dat lege pak trekt overal de stekker eruit. En kijk eens omhoog: die vliegende bureaus, dat is de [v:fossiele lobby].' },
+      { spreker: 'Buurman', portret: 'portret_zo3_buurman', tekst: 'Ze fladderen elk gemeentehuis in en uit. "Nog heel even olie, het is maar tijdelijk." Dat zeggen ze al vijftig jaar.' },
+      { spreker: 'Buurman', portret: 'portret_zo3_buurman', tekst: 'En die [v:olievaten] heeft [v:Fossiel & Co] gewoon tussen onze huizen gezet. Ze huppen rond alsof ze hier wonen. Huur betalen ze niet.' },
+      { spreker: 'Buurman', portret: 'portret_zo3_buurman', tekst: 'Ondertussen zitten mensen hier in de winter met een trui aan binnen, omdat de energierekening te hoog is. Energiearmoede heet dat.' },
+      { spreker: 'Buurman', portret: 'portret_zo3_buurman', tekst: 'Wij willen zonnepanelen van de buurt zelf. Maar zolang die lobby aan elk bureau zit, praat niemand met ons.' },
     ],
     [ // 1 marktkoopman
       { spreker: 'Marktkoopman', portret: 'portret_zo_markt3', tekst: 'Goedenavond! Laatste kans voor verse groente. Wat over blijft, gaat vrijdag naar de buurtmaaltijd.' },

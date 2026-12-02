@@ -137,12 +137,12 @@ export const noord3 = {
     { x: 208, y: 29, tekst: 'naar het Groene Veld  >>' },
   ],
   gesprekken: [
-    [ // 1 werfbewoonster bij de pont
-      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Welkom op de NDSM-werf! Hier bouwden ze vroeger schepen. Nu werken hier kunstenaars, makers en koks.' },
-      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Zie je die wankele mannetjes in pak, met een glazen kom als hoofd? Dat zijn eindeloze opschalers.' },
-      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Ze willen maar één ding: groeien. Meer filialen, grotere hallen, meer winst. Het is nooit genoeg.' },
-      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Een buurtzaak die precies goed is zoals hij is? Die kopen ze op en blazen ze op tot een keten. Tot ze over hun eigen groeicijfers struikelen.' },
-      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Wij doen het hier anders: klein, samen, en groot genoeg.' },
+    [ // 1 werfbewoonster bij de pont (figuur naar een echt mens, Q 2-12)
+      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Welkom op de NDSM-werf! Hier bouwden ze vroeger schepen. Nu werken hier kunstenaars, makers en koks.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Zie je die wankele mannetjes in pak, met een glazen kom als hoofd? Dat zijn eindeloze opschalers.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Ze willen maar één ding: groeien. Meer filialen, grotere hallen, meer winst. Het is nooit genoeg.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Een buurtzaak die precies goed is zoals hij is? Die kopen ze op en blazen ze op tot een keten. Tot ze over hun eigen groeicijfers struikelen.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Wij doen het hier anders: klein, samen, en groot genoeg.' },
     ],
     [ // 2 kok bij Pllek
       { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Wij koken hier met groente die de supermarkt niet wil hebben. Krom is ook lekker!' },
