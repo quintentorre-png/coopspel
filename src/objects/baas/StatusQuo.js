@@ -9,8 +9,8 @@
 //                                vingerknip: geldgraaiers komen het plein op.
 //   Fase 2 "Vijandige Overname"  de das als zweep (laag en ver: spring, bukken of ga omhoog), stormen tot hij suf
 //                                tegen de muur knalt.
-//   Fase 3 "Het Masker valt"     zweeft; grijnsmaskers vliegen naar je toe (slaan kan), en de vloer wordt grijs en
-//                                gevaarlijk: naar de luifels, het middenplatform of de ranken. Vanaf het midden raak je hem.
+//   Fase 3 "Het Pak gaat uit"   (Q 2-12) rokende void-bol met schedels; maskers vliegen naar je toe, grondaanval met pieken en
+//                                waarschuwing (sqLeegte.js). Fase 4 "De Leegte": licht uit, klauwen, handen, schedels. Zie sqVormen.js.
 //
 // In het level: systemen: [statusQuo({ vanX, totX, vloer })]  (tegels). Na de overwinning: scene.events.emit('statusQuoVerslagen').
 // Art: assets/centraal3/statusquo/ (128x128, voeten onderaan, kijkt naar rechts). Ontbreekt iets: grijze plekhouder.
@@ -18,21 +18,56 @@ import { TEGEL } from '../../config.js';
 import { geluid } from '../../geluid/Geluid.js';
 import { toonBaasNaam } from '../../ui/BaasNaam.js';
 import { startVoorfase, voorfaseNodig } from '../../systems/StatusQuoVoid.js';
+import { laadVormen, naarBol, naarLeegte, werkDonkerBij, ligNeer, werkAfmakenBij, afmaakSlag, afmaakBliksem } from './sqVormen.js';
+import { startLeegte, aanvalLeegte, werkLeegteBij, naLeegte, startGrond, aanvalGrond, werkGrondBij, naGrond } from './sqLeegte.js';
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const MAP = 'assets/centraal3/statusquo/';
-const TREFFERS = [0, 7, 7, 8];
+// Q 2-12: elke fase 1,5x zoveel treffers, en een vierde fase (De Leegte).
+const TREFFERS = [0, 11, 11, 12, 14];
+// Q 2-12: in fase 1 springt en slaat hij ook; in fase 2 en 3 komen de geldgraaiers vanzelf (geen oproep meer nodig).
 const VOLGORDE = {
-  1: ['loop', 'koffer', 'loop', 'koffer', 'oproepen'],
-  2: ['loop', 'zweep', 'loop', 'storm', 'loop', 'zweep', 'oproepen'],
-  3: ['zweef', 'maskers', 'zweef', 'grijs', 'maskers', 'oproepen'],
+  1: ['loop', 'koffer', 'loop', 'sprong', 'slaan', 'loop', 'koffer', 'oproepen', 'loop', 'sprong'],
+  2: ['loop', 'zweep', 'loop', 'storm', 'zweep', 'loop', 'zweep', 'storm'],
+  3: ['zweef', 'maskers', 'zweef', 'grijs', 'maskers', 'zweef', 'maskers'],
+  4: ['zweef4', 'klauw', 'handen', 'zweef4', 'schedels', 'klauw', 'handen', 'schedels'],
 };
-const NAAM = { 1: 'De Pitch', 2: 'Vijandige Overname', 3: 'Het Masker valt' };
+const NAAM = { 1: 'De Pitch', 2: 'Vijandige Overname', 3: 'Het Pak gaat uit', 4: 'De Leegte' };
 const ZEGT = {
   1: 'Kijk eens wat ik heb laten maken: ik. Maar dan beter.',
   2: 'Genoeg gepraat. Tijd voor een vijandige overname!',
-  3: 'Jullie willen weten wat erachter zit? NIETS. Alles blijft zoals het is!',
+  3: 'Dit pak? Dat had ik nooit nodig. Ik ben wat overblijft als niemand iets verandert!',
+  4: 'Je wilde zien wat erachter zit? KIJK DAN.',
 };
+
+// Q 2-12: de stropdas als zweep. Hij schiet golvend uit (de golf loopt naar de punt), blijft even hangen en
+// trekt terug. Getekend als een echte das: donkere rand, rood vlak, schuine strepen, glimlijn en de punt erop.
+const DAS_LANG = 196;
+function tekenDas(s, d) {
+  const p = 1 - d.t / d.duur;
+  const lang = DAS_LANG * (p < 0.3 ? Phaser.Math.Easing.Back.Out(p / 0.3) : p < 0.55 ? 1 : 1 - Phaser.Math.Easing.Quadratic.In((p - 0.55) / 0.45));
+  const g = d.beeld; g.clear(); d.punten = [];
+  const n = Math.max(2, Math.floor(lang / 4));
+  const golf = 10 * (1 - p * 0.6);
+  for (let i = 0; i <= n; i++) {
+    const u = i / n; const afst = lang * u;
+    const y = d.y + Math.sin(u * 7 - p * 22) * golf * u - u * u * 6 * Math.sin(p * Math.PI);
+    d.punten.push([d.x0 + d.k * afst, y]);
+  }
+  const lijn = (dik, kleur) => { g.lineStyle(dik, kleur, 1).beginPath(); g.moveTo(d.punten[0][0], d.punten[0][1]); d.punten.forEach(([x, y]) => g.lineTo(x, y)); g.strokePath(); };
+  lijn(9, 0x1a1423); lijn(6, 0xc8303a);
+  g.lineStyle(1, 0xf2707a, 1).beginPath(); g.moveTo(d.punten[0][0], d.punten[0][1] - 2); d.punten.forEach(([x, y]) => g.lineTo(x, y - 2)); g.strokePath();
+  for (let i = 2; i < d.punten.length - 1; i += 3) {           // schuine strepen van het dassenpatroon
+    const [x, y] = d.punten[i];
+    g.lineStyle(2, 0x7a1a24, 1).lineBetween(x - 2 * d.k, y + 3, x + 2 * d.k, y - 3);
+  }
+  g.fillStyle(0x1a1423, 1).fillCircle(d.punten[0][0], d.punten[0][1], 5);       // de knoop
+  g.fillStyle(0xa8222c, 1).fillCircle(d.punten[0][0], d.punten[0][1], 3);
+  if (d.punt) {
+    const [xa, ya] = d.punten[d.punten.length - 2]; const [xb, yb] = d.punten[d.punten.length - 1];
+    d.punt.setPosition(xb, yb).setRotation(Math.atan2(yb - ya, xb - xa)).setFlipY(d.k < 0).setVisible(lang > 8);
+  }
+}
 
 export const statusQuo = (o = {}) => (scene) => {
   const b = new StatusQuo(scene, o);
@@ -53,6 +88,7 @@ function laad(scene, klaar) {
   ['statusquo_f1_koffer', 'statusquo_f1_knip', 'statusquo_f2_zweep', 'statusquo_f2_storm', 'statusquo_f3_maskers'].forEach((k) => strook(k));
   // Projectielen (getekend, met dikke rand, zodat altijd duidelijk is wat je raakt).
   los('sq_masker'); los('sq_das'); los('sq_daspunt'); los('sq_muur');
+  if (laadVormen(scene, MAP)) nodig = true;
   if (!scene.textures.exists('sq_golf')) { L.spritesheet('sq_golf', `${MAP}sq_golf.png`, { frameWidth: 28, frameHeight: 22 }); nodig = true; }
   strook('statusquo_normaal_taunt', 96);
   ['overgang_normaal_f1', 'overgang_f1_f2', 'overgang_f2_f3', 'verslagen'].forEach((k) => strook(`statusquo_${k}`));
@@ -66,12 +102,16 @@ function laad(scene, klaar) {
     maak('sq_naar2', 'statusquo_overgang_f1_f2', 9, 0);
     maak('sq_naar3', 'statusquo_overgang_f2_f3', 9, 0);
     maak('sq_verslagen', 'statusquo_verslagen', 9, 0);
-    maak('sq_f1_koffer', 'statusquo_f1_koffer', 11, 0);
-    maak('sq_f1_knip', 'statusquo_f1_knip', 16, 0);
-    maak('sq_f2_zweep', 'statusquo_f2_zweep', 14, 0);
+    maak('sq_f1_koffer', 'statusquo_f1_koffer', 14, 0);
+    maak('sq_f1_knip', 'statusquo_f1_knip', 20, 0);
+    maak('sq_f2_zweep', 'statusquo_f2_zweep', 19, 0);
     maak('sq_f2_storm', 'statusquo_f2_storm', 16, -1);
-    maak('sq_f3_maskers', 'statusquo_f3_maskers', 11, 0);
+    maak('sq_f3_maskers', 'statusquo_f3_maskers', 14, 0);
     maak('sq_golf', 'sq_golf', 12, -1);
+    maak('sq_bol', 'sq_bol', 10, -1);
+    maak('sq_void', 'sq_void', 8, -1);
+    maak('sq_void_klauw', 'sq_void_klauw', 16, 0);
+    maak('sq_piek', 'sq_piek', 12, -1);
     klaar();
   };
   if (!nodig) { anims(); return; }
@@ -148,14 +188,21 @@ class StatusQuo {
   // Raakvlak: het figuur zit niet precies midden in het plaatje (kijkt naar rechts, iets naar links geschoven).
   get vlak() {
     // Q 1-12: het raakvlak past precies om het lijf (Q 2-12: fase 1 is 1,3x groter dan eerst).
-    const b = [0, 39, 56, 46][this.fase]; const h = [0, 78, 98, 100][this.fase];
-    const cx = this.beeld.x - (this.sprite ? (this.beeld.flipX ? -1 : 1) * (this.fase === 1 ? 6 : 8) : 0);
-    const onder = this.beeld.y;
+    if (this.ligt) return new Phaser.Geom.Rectangle(this.beeld.x - 56, this.beeld.y - 26, 112, 26);
+    const b = [0, 39, 56, 58, 50][this.fase]; const h = [0, 78, 98, 58, 112][this.fase];
+    // Fase 3 (de rokende bol) en 4 (de leegte) zijn niet in pak: het raakvlak zit om de bol / het lijf.
+    const cx = this.beeld.x - (this.sprite && this.fase < 3 ? (this.beeld.flipX ? -1 : 1) * (this.fase === 1 ? 6 : 8) : 0);
+    const onder = this.beeld.y - [0, 0, 0, 36, 14][this.fase] * (this.nieuweVorm ? 1 : 0);
     return new Phaser.Geom.Rectangle(cx - b / 2, onder - h, b, h);
   }
 
   toon(sleutel, anim) {
     if (!this.sprite) return;
+    if (this.fase >= 3 && this.nieuweVorm) {
+      const k = this.fase === 3 ? 'sq_bol' : (anim === 'sq_void_klauw' ? anim : 'sq_void');
+      if (this.scene.anims.exists(k) && (!this.beeld.anims.currentAnim || this.beeld.anims.currentAnim.key !== k || !this.beeld.anims.isPlaying)) this.beeld.play(k);
+      return;
+    }
     if (anim && this.scene.anims.exists(anim)) { if (!this.beeld.anims.currentAnim || this.beeld.anims.currentAnim.key !== anim || !this.beeld.anims.isPlaying) this.beeld.play(anim); return; }
     if (sleutel && this.scene.textures.exists(sleutel)) { this.beeld.stop(); this.beeld.setTexture(sleutel, 0); }
   }
@@ -227,7 +274,7 @@ class StatusQuo {
   // ---------------------------------------------------------------- het gevecht
   bijwerken(dt) {
     const s = this.scene; const held = this.held;
-    if (this.over) { this.werkDingenBij(dt); return; }
+    if (this.over) { this.werkDingenBij(dt); werkDonkerBij(this, dt); werkAfmakenBij(this, dt); return; }
     // Q 1-12: de eerste keer is hij onverslaanbaar en trekt hij je de void in (Westpoort en Ruigoord), de tweede keer
     // (met Radicale Hoop) is hij geschokt dat je hem raakt. Zie systems/StatusQuoVoid.js.
     if (!this.gestart) {
@@ -235,9 +282,10 @@ class StatusQuo {
       if (held.x > this.van + 3 * TEGEL && held.opGrond && !s.inGesprek) { if (voorfaseNodig(this)) startVoorfase(this); else this.start(); }
       return;
     }
+    werkDonkerBij(this, dt);
     if (s.inGesprek || !this.vecht) return;
     this.knipper = Math.max(0, this.knipper - dt);
-    this.beeld.setAlpha(this.knipper > 0 && Math.floor(this.knipper * 20) % 2 ? 0.45 : 1);
+    if (!this.weg) this.beeld.setAlpha(this.knipper > 0 && Math.floor(this.knipper * 20) % 2 ? 0.45 : 1);
     this.t -= dt;
 
     // Bewegen.
@@ -247,7 +295,7 @@ class StatusQuo {
     } else {
       this.vy += 900 * dt;
       this.beeld.x += this.vx * dt; this.beeld.y += this.vy * dt;
-      if (this.beeld.y >= this.vloer) { this.beeld.y = this.vloer; this.vy = 0; }
+      if (this.beeld.y >= this.vloer) { this.beeld.y = this.vloer; if (this.inSprong && this.vy > 0) this.landt(); this.vy = 0; }
     }
     const minX = this.van + 30, maxX = this.tot - 30;
     if (this.beeld.x < minX || this.beeld.x > maxX) {
@@ -256,8 +304,19 @@ class StatusQuo {
     }
     if (this.beeld.setFlipX) this.beeld.setFlipX(this.richting < 0);
 
+    // Aankondiging in fase 3 en 4: hij licht rood op (de bol en de leegte hebben geen pose om op te letten).
+    if (this.fase >= 3 && this.beeld.setTint) {
+      if (this.deel === 'tele') this.beeld.setTint(Math.floor(s.time.now / 70) % 2 ? 0xff5050 : 0xffffff); else this.beeld.clearTint();
+    }
+    // Q 2-12: in fase 2 en 3 komen er vanzelf geldgraaiers het plein op.
+    if (this.fase === 2 || this.fase === 3) {
+      this.graaierKlok = (this.graaierKlok ?? 3) - dt;
+      if (this.graaierKlok <= 0) { this.graaierKlok = 6.5; this.graaierErbij(); }
+    }
     this.werkActieBij(dt);
     this.werkDingenBij(dt);
+    if (this.fase === 4) werkLeegteBij(this, dt);
+    if (this.actie === 'grijs') werkGrondBij(this, dt);
 
     // Aanraken kost een hartje; op zijn hoofd springen (pogo) raakt hem.
     const v = this.vlak;
@@ -285,49 +344,70 @@ class StatusQuo {
     if (a === 'loop') {
       this.kijk();
       const ver = Math.abs(this.held.x - this.beeld.x) > 44;
-      this.vx = ver ? this.richting * (this.fase === 1 ? 46 : 70) : 0;
+      this.vx = ver ? this.richting * (this.fase === 1 ? 62 : 92) : 0;
       this.toon(null, ver ? `sq_f${this.fase}_lopen` : `sq_f${this.fase}_stil`);
-      if (this.t <= 0) this.volgende(0.15);
-    } else if (a === 'zweef') {
+      if (this.t <= 0 || !ver) this.volgende(0.05);
+    } else if (a === 'zweef' || a === 'zweef4') {
       this.kijk();
-      const doelX = Phaser.Math.Clamp(this.held.x - this.richting * 70, this.van + 40, this.tot - 40);
-      this.vx = Phaser.Math.Clamp((doelX - this.beeld.x) * 1.2, -60, 60);
-      if (this.t <= 0) this.volgende(0.1);
+      const doelX = Phaser.Math.Clamp(this.held.x - this.richting * (a === 'zweef4' ? 90 : 70), this.van + 40, this.tot - 40);
+      this.vx = Phaser.Math.Clamp((doelX - this.beeld.x) * 1.6, -110, 110);
+      if (this.t <= 0) this.volgende(0.05);
+    } else if (a === 'slaan' && this.deel === 'tele') {
+      // Hij stormt een stukje op je af en haalt uit.
+      this.kijk(); this.vx = Math.abs(this.held.x - this.beeld.x) > 40 ? this.richting * 170 : 0;
+      if (this.t <= 0) this.aanval();
+    } else if (this.deel === 'aanval' && a === 'sprong') {
+      // wacht op de landing (landt)
     } else if (this.deel === 'tele' && this.t <= 0) this.aanval();
     else if (this.deel === 'aanval' && this.t <= 0 && a !== 'storm') { this.deel = 'herstel'; this.t = this.herstelTijd(); this.naAanval(); }
-    else if (this.deel === 'herstel' && this.t <= 0) this.volgende(0.2);
+    else if (this.deel === 'herstel' && this.t <= 0) this.volgende(0.08);
     if (a === 'storm' && this.deel === 'aanval' && this.t <= -3) this.suf();   // nooit eeuwig doorstormen
   }
 
-  herstelTijd() { return { koffer: 1.4, oproepen: 0.8, zweep: 1.2, maskers: 1.5, grijs: 1.0 }[this.actie] || 1; }
+  // Q 2-12: minder pauze tussen de aanvallen (de rustmomenten blijven: dan kun je hem raken).
+  herstelTijd() { return { koffer: 0.75, oproepen: 0.45, zweep: 0.65, maskers: 0.8, grijs: 1.1, slaan: 0.6, sprong: 0.7, klauw: 0.85, handen: 0.5, schedels: 0.6 }[this.actie] || 0.6; }
 
   startActie() {
     const s = this.scene; const a = this.actie;
     this.kijk();
-    if (a === 'loop') { this.deel = 'bezig'; this.t = 1.5; return; }
-    if (a === 'zweef') { this.zweef(true, this.vloer - 36); this.deel = 'bezig'; this.t = 1.6; this.toon(null, 'sq_f3_stil'); return; }
+    if (a === 'loop') { this.deel = 'bezig'; this.t = 1.0; return; }
+    if (a === 'zweef') { this.zweef(true, this.vloer + 12); this.deel = 'bezig'; this.t = 1.0; this.toon(null, 'sq_f3_stil'); return; }
+    if (a === 'zweef4') { this.deel = 'bezig'; this.t = 0.8; return; }
+    if (this.fase === 4) { this.deel = 'tele'; this.vx = 0; this.roep(); startLeegte(this, a); return; }
     if (a === 'oproepen' && this.graaiers.filter((g) => g.active && !g.ko).length >= (this.fase === 3 ? 2 : 3)) { this.volgende(0.1); return; }
     this.deel = 'tele'; this.vx = 0;
     this.roep();
     geluid.effect('dash', { toon: 0.6 });
     // Q 1-12: elke aanval is een echte animatie (opzwaaien, toeslaan); het laatste frame valt samen met de klap.
-    if (a === 'koffer') { this.t = 0.8; this.toon('statusquo_f1_telegraph', 'sq_f1_koffer'); }
-    else if (a === 'oproepen') { this.t = 0.55; if (this.fase === 1) this.toon('statusquo_f1_oproepen', 'sq_f1_knip'); else this.toon(`statusquo_f${this.fase}_telegraph`); }
-    else if (a === 'zweep') { this.t = 0.65; this.toon('statusquo_f2_telegraph', 'sq_f2_zweep'); }
-    else if (a === 'storm') { this.t = 0.7; this.toon('statusquo_f2_telegraph'); }
-    else if (a === 'maskers') { this.t = 0.85; this.zweef(true, this.vloer - 36); this.toon('statusquo_f3_telegraph', 'sq_f3_maskers'); }
-    else if (a === 'grijs') {
-      // Hij zweeft naar het middenplatform; de vloer begint te roken (waarschuwing).
-      this.t = 1.1; this.toon('statusquo_f3_telegraph');
-      this.zweef(true, this.middenY); this.beeld.x = this.beeld.x; this.doelX = this.midden + (this.held.x < this.midden ? 46 : -46);
-      s.tweens.add({ targets: this.beeld, x: this.doelX, duration: 900, ease: 'Sine.inOut' });
-      this.grijsT = 0;
-    }
+    if (a === 'koffer') { this.t = 0.62; this.toon('statusquo_f1_telegraph', 'sq_f1_koffer'); }
+    else if (a === 'sprong') { this.t = 0.4; this.toon('statusquo_f1_telegraph'); this.beeld.setScale && s.tweens.add({ targets: this.beeld, scaleY: this.beeld.scaleY * 0.88, duration: 180, yoyo: true }); }
+    else if (a === 'slaan') { this.t = 0.42; this.toon('statusquo_f1_telegraph'); }
+    else if (a === 'oproepen') { this.t = 0.45; if (this.fase === 1) this.toon('statusquo_f1_oproepen', 'sq_f1_knip'); else this.toon(`statusquo_f${this.fase}_telegraph`); }
+    else if (a === 'zweep') { this.t = 0.5; this.toon('statusquo_f2_telegraph', 'sq_f2_zweep'); }
+    else if (a === 'storm') { this.t = 0.52; this.toon('statusquo_f2_telegraph'); }
+    else if (a === 'maskers') { this.t = 0.6; this.zweef(true, this.vloer + 12); this.toon('statusquo_f3_telegraph', 'sq_f3_maskers'); }
+    else if (a === 'grijs') startGrond(this);   // Q 2-12: de grondaanval van fase 3 met echte waarschuwing (sqLeegte.js)
   }
 
   aanval() {
     const s = this.scene; const a = this.actie;
     this.deel = 'aanval';
+    if (this.fase === 4) { aanvalLeegte(this, a); return; }
+    if (a === 'sprong') {
+      // Q 2-12: in fase 1 springt hij soms op je af en landt met een klap (schokgolfjes naar twee kanten).
+      this.kijk(); this.t = 9; this.inSprong = true;
+      this.vy = -430; this.vx = Phaser.Math.Clamp((this.held.x - this.beeld.x) / 0.95, -230, 230);
+      this.toon('statusquo_f1_aanval'); geluid.effect('springen', { toon: 0.5 });
+      return;
+    }
+    if (a === 'slaan') {
+      // Q 2-12: en hij slaat: een brede uithaal vlak voor hem (spring over hem heen of blijf weg).
+      this.vx = 0; this.t = 0.22; this.toon('statusquo_f1_aanval'); geluid.effect('dash', { toon: 0.8 });
+      const x0 = this.vlak.centerX; const k = this.richting;
+      const g = s.add.graphics().setDepth(9);
+      this.dingen.push({ soort: 'slag', x0, k, t: 0.22, duur: 0.22, beeld: g, y: this.vloer - 34 });
+      return;
+    }
     if (a === 'koffer') {
       this.t = 0.3; if (!s.anims.exists('sq_f1_koffer')) this.toon('statusquo_f1_aanval');
       s.cameras.main.shake(200, 0.009); geluid.effect('geraakt', { toon: 0.4 });
@@ -355,18 +435,15 @@ class StatusQuo {
       this.t = 0.35; if (!s.anims.exists('sq_f2_zweep')) this.toon('statusquo_f2_aanval');
       geluid.effect('dash', { toon: 1.6 });
       // Laag en ver: op borsthoogte van de held. Bukken, springen of hoger staan. De das schiet uit en trekt terug.
+      // Q 2-12: geen rechte lijn meer: een echte das die als een zweep golvend uitschiet, met strepen en een punt.
       const x0 = this.vlak.centerX + this.richting * 20;
-      const z = { soort: 'zweep', x0, x1: x0 + this.richting * 190, y0: this.vloer - 37, y1: this.vloer - 29, t: 0.34 };
-      const c = s.add.container(x0, (z.y0 + z.y1) / 2).setDepth(9);
-      const band = s.add.tileSprite(0, 0, 4, 8, 'sq_das').setOrigin(this.richting > 0 ? 0 : 1, 0.5);
-      const punt = s.add.image(0, 0, 'sq_daspunt').setFlipX(this.richting < 0);
-      c.add([band, punt]); z.beeld = c;
-      s.tweens.add({ targets: band, width: 190, duration: 110, ease: 'Quad.out', yoyo: true, hold: 120,
-        onUpdate: () => punt.setX(this.richting * band.width) });
+      const z = { soort: 'zweep', x0, k: this.richting, y: this.vloer - 33, t: 0.46, duur: 0.46, punten: [] };
+      z.beeld = s.add.graphics().setDepth(9);
+      z.punt = s.textures.exists('sq_daspunt') ? s.add.image(x0, z.y, 'sq_daspunt').setDepth(9) : null;
       this.dingen.push(z);
     } else if (a === 'storm') {
       this.t = 0; this.toon(null, s.anims.exists('sq_f2_storm') ? 'sq_f2_storm' : 'sq_f2_lopen');
-      this.vx = this.richting * 300;
+      this.vx = this.richting * 340;
     } else if (a === 'maskers') {
       this.t = 0.4; if (!s.anims.exists('sq_f3_maskers')) this.toon('statusquo_f3_aanval');
       const bx = this.vlak.centerX + this.richting * 24, by = this.vlak.top + 24;
@@ -380,16 +457,40 @@ class StatusQuo {
           this.dingen.push({ soort: 'masker', beeld: m, vx: Math.cos(hoek) * 135, vy: Math.sin(hoek) * 135, t: 4 });
         });
       });
-    } else if (a === 'grijs') {
-      this.t = 2.6; this.grijsAan = true;
-      s.cameras.main.shake(150, 0.004);
-    }
+    } else if (a === 'grijs') aanvalGrond(this);
+  }
+
+  // Na een sprong: de klap op de grond.
+  landt() {
+    const s = this.scene;
+    this.inSprong = false; this.vx = 0;
+    s.cameras.main.shake(260, 0.012); geluid.effect('geraakt', { toon: 0.35 });
+    this.rook(this.beeld.x, this.vloer, 8);
+    [-1, 1].forEach((k) => {
+      const beeld = s.textures.exists('sq_golf')
+        ? s.add.sprite(0, this.vloer, 'sq_golf').setOrigin(0.5, 1).setDepth(9).setFlipX(k < 0).play('sq_golf')
+        : s.add.rectangle(0, this.vloer, 14, 14, 0xf4efe4).setOrigin(0.5, 1).setDepth(9);
+      this.dingen.push({ soort: 'golf', x: this.beeld.x + k * 18, k, t: 0.9, beeld });
+    });
+    this.toon('statusquo_f1_geraakt');
+    this.deel = 'herstel'; this.t = this.herstelTijd();
+  }
+
+  // Een geldgraaier komt van de rand het plein op (fase 2 en 3).
+  graaierErbij() {
+    const s = this.scene;
+    if (this.over || this.graaiers.filter((g) => g.active && !g.ko).length >= 2) return;
+    const x = this.held.x < (this.van + this.tot) / 2 ? this.tot - 50 : this.van + 50;
+    this.munten(x, this.vloer - 20);
+    const g = s.vijanden && s.vijanden.zetNeer('Geldgraaier', x, this.vloer);
+    if (g) this.graaiers.push(g);
   }
 
   naAanval() {
     const a = this.actie;
-    if (a === 'grijs') { this.grijsAan = false; this.grijsT = 0; this.grijs.clear(); }
-    if (a === 'maskers' || a === 'grijs') { this.zweef(false); this.toon('statusquo_f3_geraakt'); }   // hij zakt even uitgeput naar de grond
+    if (this.fase === 4) { naLeegte(this, a); return; }
+    if (a === 'grijs') naGrond(this);
+    if (a === 'maskers') { this.zweef(true, this.vloer + 24); this.toon('statusquo_f3_geraakt'); }   // hij zakt even uitgeput omlaag
   }
 
   zweef(aan, y) {
@@ -418,9 +519,19 @@ class StatusQuo {
         if (!this.over && opVloer && Math.abs(held.x - d.x) < 11 && held.raak(d.x - d.k * 20)) s.hud.werkBij();
         if (d.t <= 0 || d.x < this.van || d.x > this.tot) { d.beeld.destroy(); return false; }
       } else if (d.soort === 'zweep') {
-        const r = new Phaser.Geom.Rectangle(Math.min(d.x0, d.x1), d.y0, Math.abs(d.x1 - d.x0), d.y1 - d.y0);
+        if (d.t <= 0) { d.beeld.destroy(); if (d.punt) d.punt.destroy(); return false; }
+        tekenDas(s, d);
+        const hv = held.raakVak;
+        if (!this.over && d.punten.some(([x, y]) => hv.contains(x, y)) && held.raak(this.beeld.x)) s.hud.werkBij();
+      } else if (d.soort === 'slag') {
+        // Een brede uithaal: een witte boog voor hem langs, met raakvlak.
+        const p = 1 - d.t / d.duur; const g = d.beeld; g.clear();
+        if (d.t <= 0) { g.destroy(); return false; }
+        const cx = d.x0 + d.k * 14, cy = d.y; const a0 = d.k > 0 ? -1.9 : Math.PI + 1.9; const a1 = a0 + d.k * 2.6 * Math.min(1, p * 1.6);
+        g.lineStyle(9, 0x1a1423, 0.9).beginPath().arc(cx, cy, 40, Math.min(a0, a1), Math.max(a0, a1)).strokePath();
+        g.lineStyle(5, 0xf4efe4, 1 - p * 0.6).beginPath().arc(cx, cy, 40, Math.min(a0, a1), Math.max(a0, a1)).strokePath();
+        const r = new Phaser.Geom.Rectangle(d.k > 0 ? d.x0 : d.x0 - 56, this.vloer - 66, 56, 66);
         if (!this.over && raakt(r, held.raakVak) && held.raak(this.beeld.x)) s.hud.werkBij();
-        if (d.t <= 0) { d.beeld.destroy(); return false; }
       } else if (d.soort === 'masker') {
         d.beeld.x += d.vx * dt; d.beeld.y += d.vy * dt; d.beeld.angle = Math.sin(d.t * 14) * 12;
         d.rook = (d.rook || 0) - dt;
@@ -433,16 +544,6 @@ class StatusQuo {
       }
       return true;
     });
-    // De grijze vloer: eerst rook als waarschuwing, dan gevaarlijk.
-    if (this.actie === 'grijs' && !this.over && (this.deel === 'tele' || this.grijsAan)) {
-      this.grijsT = (this.grijsT || 0) + dt;
-      const g = this.grijs; g.clear();
-      const a = this.grijsAan ? 0.85 : Math.min(0.5, this.grijsT * 0.5);
-      const hoog = this.grijsAan ? 14 : 6;
-      g.fillStyle(0x6e6a7c, a).fillRect(this.van, this.vloer - hoog, this.tot - this.van, hoog);
-      for (let x = this.van; x < this.tot; x += 12) g.fillStyle(0x9a96a3, a).fillCircle(x + (s.time.now / 20 + x) % 12, this.vloer - hoog, 5 + (x % 3));
-      if (this.grijsAan && opVloer && held.raak(held.x - 1)) s.hud.werkBij();
-    }
   }
 
   munten(x, y, n = 6) {
@@ -462,8 +563,8 @@ class StatusQuo {
   }
 
   // ---------------------------------------------------------------- geraakt worden
-  raakSlag(vlak) { if (this.voorfase) { this.voorfase.raak(vlak); return; } if (this.vecht && !this.over && raakt(vlak, this.vlak)) this.raak(); }
-  raakBliksem(vlak) { if (this.voorfase) return this.voorfase.raak(vlak); if (this.vecht && !this.over && raakt(vlak, this.vlak)) { this.raak(); return true; } return false; }
+  raakSlag(vlak) { if (this.voorfase) { this.voorfase.raak(vlak); return; } if (this.ligt) { if (raakt(vlak, this.vlak)) afmaakSlag(this); return; } if (this.vecht && !this.over && !this.weg && raakt(vlak, this.vlak)) this.raak(); }
+  raakBliksem(vlak) { if (this.voorfase) return this.voorfase.raak(vlak); if (this.ligt) { if (raakt(vlak, this.vlak)) { afmaakBliksem(this); return true; } return false; } if (this.vecht && !this.over && !this.weg && raakt(vlak, this.vlak)) { this.raak(); return true; } return false; }
 
   raak() {
     if (this.knipper > 0 || this.over || !this.vecht) return;
@@ -475,26 +576,32 @@ class StatusQuo {
     const max = TREFFERS[this.fase];
     this.balk.width = 200 * (1 - this.treffers / max);
     if (this.treffers < max) return;
-    if (this.fase < 3) this.nieuweFase(); else this.verslagen();
+    if (this.fase < 4) this.nieuweFase(); else this.verslagen();
   }
+
+  ruimDingen() { this.dingen.forEach((d) => { if (d.beeld) d.beeld.destroy(); if (d.punt) d.punt.destroy(); }); this.dingen = []; }
 
   nieuweFase() {
     const s = this.scene;
     this.vecht = false;
-    this.dingen.forEach((d) => d.beeld.destroy()); this.dingen = [];
-    this.grijs.clear(); this.grijsAan = false;
-    this.fase += 1; this.treffers = 0; this.stap = -1; this.vx = 0;
-    this.zweef(this.fase === 3, this.vloer - 36);
-    if (this.fase === 3) this.beeld.y = this.vloer;
-    s.cameras.main.flash(300, 255, 255, 255);
+    this.ruimDingen();
+    if (this.actie === 'grijs') naGrond(this, true);
+    this.inSprong = false; this.beeld.clearTint && this.beeld.clearTint(); this.beeld.setAlpha(1);
+    this.fase += 1; this.treffers = 0; this.stap = -1; this.vx = 0; this.vy = 0;
     s.cameras.main.shake(800, 0.008);
-    this.rook(this.beeld.x, this.vloer, 20);
-    s.zegIets && s.zegIets(this.beeld, ZEGT[this.fase]);
     const klaar = () => {
       this.balk.width = 200;
       this.faseTekst.setText(`fase ${this.fase}: ${NAAM[this.fase]}`);
-      this.stil(); this.knipper = 0.8; this.vecht = true; this.volgende(0.8);
+      this.stil(); this.knipper = 0.8; this.vecht = true; this.volgende(0.5);
     };
+    // Q 2-12: fase 3 laat hij zijn pak achter en wordt een rokende bol met schedels; fase 4 gaat het licht uit
+    // en wordt hij de echte leegte. Beide met een eigen overgang (sqVormen.js).
+    if (this.fase === 3) { naarBol(this, () => { s.zegIets && s.zegIets(this.beeld, ZEGT[3]); klaar(); }); return; }
+    if (this.fase === 4) { naarLeegte(this, () => { s.zegIets && s.zegIets(this.beeld, ZEGT[4]); klaar(); }); return; }
+    this.zweef(false);
+    s.cameras.main.flash(300, 255, 255, 255);
+    this.rook(this.beeld.x, this.vloer, 20);
+    s.zegIets && s.zegIets(this.beeld, ZEGT[this.fase]);
     const anim = `sq_naar${this.fase}`;
     if (this.sprite && s.anims.exists(anim)) {
       // De overgang naar fase 2 is op ware grootte getekend: hij groeit van 0,6 naar 1 tijdens het oppompen.
@@ -508,15 +615,11 @@ class StatusQuo {
     const s = this.scene;
     this.over = true; this.vecht = false; this.vx = 0;
     [this.balk, this.balkRand, this.naam, this.faseTekst].forEach((d) => d && d.setVisible(false));
-    this.dingen.forEach((d) => d.beeld.destroy()); this.dingen = [];
-    this.grijs.clear();
+    this.ruimDingen();
+    naLeegte(this, null, true);
     // De geldgraaiers op het plein krijgen hun kleur terug.
     this.graaiers.forEach((g) => { if (g.active && !g.ko) { s.hartjes && s.hartjes(g.x, g.y - 20, 4); g.ruimOp(); } });
-    s.cameras.main.flash(500, 255, 244, 176);
-    s.tweens.add({ targets: this.beeld, y: this.vloer, duration: 400 });
-    const weg = () => s.time.delayedCall(500, () => s.events.emit('statusQuoVerslagen'));
-    if (this.sprite && s.anims.exists('sq_verslagen')) { this.beeld.play('sq_verslagen'); this.beeld.once('animationcomplete', weg); }
-    else { s.tweens.add({ targets: this.beeld, alpha: 0, scaleX: 0.2, scaleY: 0.2, duration: 1400 }); s.time.delayedCall(1400, weg); }
-    s.hartjes && s.hartjes(this.beeld.x, this.beeld.y - 60, 12);
+    // Q 2-12: hij blijft liggen (terug in zijn lege pak) en jij maakt hem af zoals je wilt (sqVormen.js).
+    ligNeer(this, () => s.events.emit('statusQuoVerslagen'));
   }
 }
