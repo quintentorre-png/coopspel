@@ -127,7 +127,7 @@ export function bouwDingen(scene, level, vloerY) {
     const naam = d.poster ? `ding_${d.soort}_${d.poster}` : `ding_${d.soort}`;
     const sleutel = scene.textures.exists(naam) ? naam : null;
     if (sleutel) {
-      scene.add.image(links, onder, sleutel).setOrigin(0, 1).setDepth(d.voor ? 25 : -2);
+      scene.add.image(links, onder, sleutel).setOrigin(0, 1).setDepth(d.diepte ?? (d.voor ? 25 : -2));   // diepte: bijv. een muur achter een deur
       // Een voorkant (bijv. de leuning van de roltrap) komt vóór de held: dan loop je er echt in.
       // Hekjes van balkons (soort.hekjes = [x0, x1, hoogte boven, hoogte onder]): alleen het hek van het balkon
       // waar je op staat (of boven bent) komt vóór je; hekjes van balkons boven je blijven achter je (Q).

@@ -17,6 +17,7 @@
 
 // Romée Smithuis (Meentcoop), getekend naar een foto (Q, 30-11).
 import { maakDrietal } from '../systems/Drietal.js';
+import { maakOefenplein } from '../systems/Oefenplein.js';
 
 const FIGUUR_ROMEE = 'romee';
 const PORTRET_ROMEE = 'portret_romee';
@@ -24,12 +25,17 @@ const PORTRET_ROMEE = 'portret_romee';
 export const nieuwwest = {
   naam: 'Nieuw-West',
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
-  geenMaatjes: true,  // Q 2-12: wisselen van figuur pas vanaf Oost 3 (daar legt de econoom het uit)
+  // Wisselen van figuur (Q 2-12, nieuwste): pas op het oefenplein helemaal rechts. Daar legt de Ru Paré-vrouw het uit
+  // en staan de twee anderen klaar (systems/Maatjes.js). Eerder in het level kan het nog niet.
+  wisselVanaf: 326,
+  maatjesPlek: [343, 349],
+  // Op het oefenplein komen steeds weer zakenmensen aanlopen, nooit vlak bij jou (systems/Oefenplein.js).
+  oefenplein: { vanX: 326, totX: 389, startX: 338, soort: 'Zakenman', max: 2, elke: 2200 },
   vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
   // Met z'n vijven in Ru Paré (Q 1-12): de twee andere speelbare figuren komen na jou binnen en krijgen tegelijk
   // hun spullen. Daarna blijven de twee anderen als maatjes staan (systems/Drietal.js, systems/Maatjes.js).
-  systemen: [maakDrietal],
+  systemen: [maakDrietal, maakOefenplein],
   drietal: { kamer: 'buurtkamer' },
   // Naast de coöperatieman (M) staat de Ru Paré-vrouw; zij praat mee (zelfde gesprek). dx in tegels.
   missieNaast: { figuur: 'ruparevrouw', dx: -2.5 },
@@ -46,7 +52,7 @@ export const nieuwwest = {
   kamers: [
     { naam: 'straat', vanX: 0, totX: 250, boven: 96 }, // boven: zo ver mag de camera boven het scherm komen (laag, Q: geen gaten zien)
     { naam: 'buurtkamer', vanX: 251, totX: 285 },
-    { naam: 'buiten', vanX: 286, totX: 325, boven: 96 },
+    { naam: 'buiten', vanX: 286, totX: 389, boven: 96 }, // achter Ru Paré, daarna het oefenplein (326-389)
   ],
   gevel: { vanX: 236, totX: 250, vanY: 4 },
   // Ru Paré binnen (Q 1-12, naar foto's): de oude gymzaal, dubbel hoog. De tussenverdieping met de kassen is getekend,
@@ -66,12 +72,15 @@ export const nieuwwest = {
     { soort: 'platform', totY: 11 },
     { soort: 'markt', vanX: 70, totX: 149 },
     { soort: 'park', vanX: 150, totX: 234 }, // daarna het pleintje voor RuParé
+    { soort: 'park', vanX: 326, totX: 389 }, // het oefenplein
   ],
   // RuParé: de trap (treetjes) loopt van de stoep naar het bordes voor de glazen puien, 2 tegels hoog.
   // Daar zit de ingang (de D op rij 9). Het hek van het bordes komt vóór je als je erop staat.
   eigenDingen: {
     rupare: { b: 282, h: 134, zak: 7, randje: false, vlakken: [[74, 204, 39]], trap: [18, 7, 74, 39], trapAlleenHeld: true, // de jogger liep de trap op en kwam vast te zitten (Q 1-12)
       hekjesUitPlaatje: true, hekjes: [[74, 205, 51, 40]] },
+    // De achterkant van Ru Paré rond de achterdeur (Q 2-12: geen deur meer die los in de lucht staat). Achter de deur.
+    rupare_achter: { b: 80, h: 134, zak: 7, vlakken: [] },
   },
   // Dingen om op te klimmen (zie src/systems/Dingen.js): x = midden in tegels.
   dingen: [
@@ -111,34 +120,40 @@ export const nieuwwest = {
     // RuParé (Q 1-12): groot gebouw, met de stalen trap omhoog naar de ingang op het bordes (tools/rupare).
     { soort: 'rupare', x: 241.6875 },
     // Buiten achter de buurtkamer: oefenen met het zwaard
+    { soort: 'rupare_achter', x: 288, diepte: -4 },
     { soort: 'zuil', poster: 'cwb', x: 301 },
     { soort: 'lamp', x: 312 },
+    // Het oefenplein: wisselen van figuur en oefenen op zakenmensen (Q 2-12).
+    { soort: 'ylamp', x: 330 },
+    { soort: 'zuil', poster: 'vrouwaanhetij', x: 357 },
+    { soort: 'ylamp', x: 366 },
+    { soort: 'zuil', poster: 'debundel', x: 377 },
   ],
   // Losse ladders: x = midden in tegels, van = bovenkant, tot = onderkant (in tegels).
   ladders: [],
   // Wie er staat bij de N's (in volgorde): echte figuren in plaats van grijze blokjes (Q, 30-11).
-  vanzelfPraten: [1], // Romée bij de metro spreekt je zelf aan
-  praters: [FIGUUR_ROMEE, 'debundel', 'prater_2', 'eureka_han', 'prater_4'],
+  vanzelfPraten: [1, 6], // de Coöperatievrouw bij de metro en de Ru Paré-vrouw op het oefenplein spreken je zelf aan
+  praters: [FIGUUR_ROMEE, 'debundel', 'prater_2', 'eureka_han', 'prater_4', 'ruparevrouw'],
   // Munten die hoger liggen dan de kaart (boven het scherm): x en y in tegels.
   extraMunten: [
     { x: 56, y: -1 },
     { x: 121, y: -2 }, { x: 122, y: -2.5 }, { x: 123, y: -2.7 }, { x: 124, y: -2.5 }, { x: 125, y: -2 },
   ],
   kaart: [
-    "#                                                                                                                                                                                                                                                          ###################################                                        ",
-    "#                                                                                                                                                                                                                                                          ##                      ###########                                        ",
-    "#                                                                                                                                                                                                                                                          ##                      ###########                                        ",
-    "#                                                                                                                                                                                                                                                          ##                      ###########                                        ",
-    "#                                                                                                                                                                                                                                                          ##                      ###########                                        ",
-    "#                                                       o                                                                                                                                                                                                  ##                      ###########                                        ",
-    "#                                                                               oooooo                                                                                                                                                                     #########               ###########                                        ",
-    "#                                                                                                                                                                                                                                                          ##                      ###########                                        ",
-    "#                    ooooo                                                                      oooooooooooooooo                 ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                    ",
-    "#                                                                                                                                                                                                                                                 D        ##                      ###########                             B          ",
-    "#                                                                                                                                                                                                                                                          ##                      ###########            B                B          ",
-    "#  P     N          a                C    a   N   a         r      m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C    BB z        z    BBz  m      ",
-    "###############################   ##############################################################################################################################         ###############################             #################################################################################################################",
-    "###############################   ##############################################################################################################################         ###############################             #################################################################################################################",
+    "#                                                                                                                                                                                                                                                          ###################################                                                                                                        ",
+    "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
+    "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
+    "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
+    "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
+    "#                                                       o                                                                                                                                                                                                  ##                      ###########                                                                                                        ",
+    "#                                                                               oooooo                                                                                                                                                                     #########               ###########                                                                                                        ",
+    "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
+    "#                    ooooo                                                                      oooooooooooooooo                 ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                                                                                    ",
+    "#                                                                                                                                                                                                                                                 D        ##                      ###########                                                                                                        ",
+    "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
+    "#  P     N          a                C    a   N   a         r      m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z        z      z  m        C    N                                                        ",
+    "###############################   ##############################################################################################################################         ###############################             #################################################################################################################################################################################",
+    "###############################   ##############################################################################################################################         ###############################             #################################################################################################################################################################################",
   ],
   bordjes: [
     { x: 6, y: 8, tekst: 'station Lelylaan' },
@@ -150,7 +165,8 @@ export const nieuwwest = {
     { x: 151, y: 8, tekst: 'Sloterpark' },
     { x: 172, y: 9, tekst: 'pas op: fatbikes!' },
     { x: 185, y: 3.5, tekst: 'wooncoöperatie Eureka!' },
-    { x: 322, y: 8, tekst: 'naar het volgende level  >>' },
+    { x: 324, y: 8, tekst: 'oefenplein: samen oefenen' },
+    { x: 385, y: 8, tekst: 'naar het volgende level  >>' },
     { x: 263, y: 2.6, tekst: 'de buurtkamer' },
   ],
   // Gesprekken met buurtbewoners, in volgorde van de N's in de kaart.
@@ -196,6 +212,13 @@ export const nieuwwest = {
     [
       { spreker: 'Buurman', portret: 'portret_prater_4', tekst: 'Zondag barbecueën we hier met de hele flat. Kom je ook?' },
       { spreker: 'Buurman', portret: 'portret_prater_4', tekst: 'Iedereen neemt iets mee. Zo eet niemand alleen. En ik doe de saus, want mijn saus is legendarisch.' },
+    ],
+    // Oefenplein (Q 2-12): de Ru Paré-vrouw legt uit dat je kunt wisselen.
+    [
+      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Hé {naam}, wacht even! Je hoeft het niet alleen te doen.' },
+      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Jullie zijn met z\'n drieën, en iedereen kan iets anders.' },
+      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Loop naar een van de anderen toe en druk omhoog. High five, en jullie wisselen!' },
+      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Kijk, daar komen weer zakenmensen aan. Probeer maar!' },
     ],
   ],
   // Wat iemand zegt na een knuffel (teksten van het Verhaal-spoor).
