@@ -15,6 +15,7 @@ const BIJ = 14;            // zo dichtbij om in te tikken
 const PRAAT = 110;         // zo dichtbij gaan ze zwaaien en roepen
 const ROEP_MS = 5000;      // zo vaak roepen ze (hoogstens 3 keer per deel)
 const WACHT_MS = 1000;     // na een wissel even niet opnieuw
+const VRIJ = 56;           // zo ver blijven ze van mensen in het level, zodat ze nooit vóór de buurtbewoner staan die het deel uitlegt (Q 2-12)
 
 export function maakMaatjes(scene) {
   scene.maatjes = new Maatjes(scene);
@@ -88,12 +89,13 @@ class Maatjes {
     const s = this.scene; const held = s.held; const st = s.lvl.start;
     // Vlak voor je, met ruimte ertussen. Geen grond daar? Dan een stukje verder, of anders achter je.
     // Niet bovenop iemand anders (zoals de bewoonster bij de metro in Oost).
-    const vrij = (x) => !s.lvl.personen.some((p) => Math.abs(p.x - x) < 30 && Math.abs(p.y - st.y) < 40);
-    const kan = (x) => x >= 8 && vrij(x) && this.vloer(x, st.y) !== null;
+    // Ook niet vlak naast iemand: dan staan ze ervoor en zie je de buurtbewoner die het deel uitlegt niet (Q 2-12).
+    const vrij = (x, y) => !s.lvl.personen.some((p) => Math.abs(p.x - x) < VRIJ && Math.abs(p.y - y) < 40);
+    const kan = (x) => { const y = this.vloer(x, st.y); return x >= 8 && y !== null && vrij(x, y); };
     const plekken = [];
     // Een level kan zelf zeggen waar ze staan (tegels), bijv. Ruigoord: bij de kerkdeur, voor de ceremonie (Q 2-12).
     if (s.levelData.maatjesPlek) s.levelData.maatjesPlek.forEach((tx) => plekken.push(tx * T + T / 2));
-    else [...PLEK, 132, 176, 220, -40].forEach((d) => {
+    else [...PLEK, 132, 176, 220, 264, 308, 352, -40].forEach((d) => {
       const x = st.x + d;
       if (plekken.length < 2 && kan(x) && plekken.every((q) => Math.abs(q - x) >= 40)) plekken.push(x);
     });
@@ -161,9 +163,10 @@ class Maatjes {
     return this.wissel(m);
   }
 
-  wissel(m) {
+  // film = true: vanuit een filmpje (Wisselfilm.js), dan mag het ook tijdens het stilstaan van een gesprek.
+  wissel(m, film = false) {
     const lv = this.scene; const held = lv.held;
-    if (lv.inGesprek || lv.ko || lv.verdrinkt || lv.doorDeur || lv.klaar) return false;
+    if ((lv.inGesprek && !film) || lv.ko || lv.verdrinkt || lv.doorDeur || lv.klaar) return false;
     if (held.levens <= 0 || held.aanHaak || held.hangt || held.neerTijd > 0 || held.opstaan > 0) return false;
     const oud = held.fig;
     const nieuw = FIGUREN[m.fig];

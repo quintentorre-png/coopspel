@@ -12,6 +12,7 @@ import { LEVELS } from '../levels/alle.js';
 import { krijgKracht } from '../systems/Krachtkrijgen.js';
 
 import { bouwLevel } from '../systems/Levelbouwer.js';
+import { zetSterklaar, gesprekMetSter } from '../systems/Sterren.js';
 import { Vijandbeheer } from '../systems/Vijandbeheer.js';
 import { plaatsAchtergrond } from '../systems/Parallax.js';
 import { Besturing } from '../systems/Besturing.js';
@@ -81,6 +82,7 @@ export class LevelScene extends Phaser.Scene {
       if (heeftHaak(this)) this.vaardigheden.haak = true;
     }
     this.lvl = bouwLevel(this, level);
+    zetSterklaar(this, this.lvl.personen);   // wie bij een bijzondere plek een ster geeft (Q 2-12)
     this.lvl.dingVlakken = bouwDingen(this, level, this.lvl.hoogte - 2 * TEGEL);
     maakHaakpunten(this, level);
     (level.bordjes || []).forEach((b) => {
@@ -295,7 +297,8 @@ export class LevelScene extends Phaser.Scene {
     if (persoon && b.net('omhoog')) {
       persoon.alGesproken = true; if (persoon.uitroep) persoon.uitroep.destroy();
       this.checkpoint = { x: persoon.x, y: persoon.y };
-      this.startGesprek(persoon.gesprek, persoon.eindigtLevel);
+      const mg = gesprekMetSter(this, persoon, this.lvl.munten);
+      this.startGesprek(mg.gesprek, persoon.eindigtLevel, mg.naAfloop);
       return;
     }
 
@@ -306,7 +309,8 @@ export class LevelScene extends Phaser.Scene {
       if (aanspreker) {
         aanspreker.alGesproken = true; if (aanspreker.uitroep) aanspreker.uitroep.destroy();
         this.checkpoint = { x: aanspreker.x, y: aanspreker.y };
-        this.startGesprek(aanspreker.gesprek, aanspreker.eindigtLevel);
+        const mg = gesprekMetSter(this, aanspreker, this.lvl.munten);
+        this.startGesprek(mg.gesprek, aanspreker.eindigtLevel, mg.naAfloop);
         return;
       }
     }

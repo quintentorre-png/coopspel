@@ -30,6 +30,31 @@ export function startApp() {
   if (document.readyState === 'complete') meld(); else window.addEventListener('load', meld);
 }
 
+// ---- Als app installeren (Q 2-12) ----
+// Android/Chrome: de browser geeft een 'beforeinstallprompt'; die vangt index.html op in window.coopInstalleer.
+// iPhone/iPad: er is geen installatievraag, alleen Delen > Zet op beginscherm (uitleg in ui/Appvraag.js).
+
+export function opIPhone() {
+  const ua = navigator.userAgent || '';
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+export function kanInstallerenMetKnop() {
+  return !!window.coopInstalleer;
+}
+
+// Toont de echte installatievraag van Android. Geeft true terug als de speler 'installeren' koos.
+export async function installeer() {
+  const e = window.coopInstalleer;
+  if (!e) return false;
+  window.coopInstalleer = null;   // kan maar één keer
+  try {
+    e.prompt();
+    const k = await e.userChoice;
+    return !!k && k.outcome === 'accepted';
+  } catch (f) { return false; }
+}
+
 // ---- Volledig scherm ----
 
 const doc = document;

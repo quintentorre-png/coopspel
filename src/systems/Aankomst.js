@@ -11,6 +11,8 @@ export function maakAankomst(scene, levelData) {
   if (!wie) return {};
   wie.alGesproken = true;   // niet nog een keer vanzelf aanspreken
   const held = scene.held;
+  // Begin je verderop (testlink &cp=N), dan geen filmpje.
+  if (parseInt(new URLSearchParams(location.search).get('cp'), 10) > 0) return {};
   // Eén tel wachten tot de held echt staat (zijn eerste beeld krijgt hij pas in de eerste frames), dan alles stil.
   scene.filmBezig = true;
   scene.time.delayedCall(120, () => { scene.inGesprek = true; scene.physics.pause(); held.setVelocity(0, 0); });

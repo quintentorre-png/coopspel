@@ -8,6 +8,13 @@ import { markeer, KLEUR } from '../systems/Markeer.js';
 const PANEEL_H = 76;
 const RAND = 4;
 const LETTERS_PER_SEC = 45;
+// Niet oneindig snel doorklikken (Q 2-12): anders mis je zo het hele coöperatieverhaal.
+// Een vakje kun je pas na even afmaken, en de volgende komt pas als het hele vakje een tijdje in beeld stond
+// (langer bij meer tekst, maar nooit lang). Het pijltje verschijnt pas als je verder mag.
+const AFMAKEN_NA = 0.25;          // seconden na het begin van een vakje voor je de rest in één keer kunt tonen
+const LEZEN_MIN = 0.45;           // zo lang staat een vol vakje minstens in beeld
+const LEZEN_PER_LETTER = 0.008;   // plus een beetje per letter
+const LEZEN_MAX = 1.3;
 
 export class Dialoog {
   constructor(scene) {
@@ -41,7 +48,19 @@ export class Dialoog {
     this.nr = 0;
     this.getoond = 0;
     this.klaar = null;
+    this.sinds = 0;      // hoe lang dit vakje (bladzijde) al open is
+    this.volSinds = 0;   // hoe lang het hele vakje al in beeld staat
   }
+
+  // Hoe lang een vol vakje moet blijven staan voor je verder kunt.
+  leesTijd() {
+    const [van, tot] = this.bladGrenzen();
+    return Math.min(LEZEN_MAX, LEZEN_MIN + (tot - van) * LEZEN_PER_LETTER);
+  }
+
+  get magVerder() { return this.getoond >= this.bladGrenzen()[1] && this.volSinds >= this.leesTijd(); }
+
+  nieuwBlad() { this.sinds = 0; this.volSinds = 0; }
 
   get open_() { return this.groep.visible; }
 
@@ -71,6 +90,7 @@ export class Dialoog {
     this.vorigeGetoond = -1;
     this.tekst.setText('');
     this.pijltje.setVisible(false);
+    this.nieuwBlad();
   }
 
   // Knop ingedrukt: eerst de hele zin tonen, daarna naar de volgende.
@@ -84,13 +104,15 @@ export class Dialoog {
   verder() {
     const [, eind] = this.bladGrenzen();
     if (this.getoond < eind) {
-      this.getoond = eind;
+      if (this.sinds >= AFMAKEN_NA) this.getoond = eind;
       return;
     }
+    if (!this.magVerder) return;
     if ((this.blad + 1) * this.perBlad < this.regelsTekst.length) {
       this.blad += 1;
       this.getoond = this.bladGrenzen()[0];
       this.vorigeGetoond = -1;
+      this.nieuwBlad();
       return;
     }
     this.nr += 1;
@@ -106,6 +128,8 @@ export class Dialoog {
 
   bijwerken(dt) {
     if (!this.groep.visible) return;
+    this.sinds += dt;
+    if (this.getoond >= this.bladGrenzen()[1]) this.volSinds += dt;
     if (this.getoond < this.volledig.length) {
       this.getoond = Math.min(this.volledig.length, this.getoond + LETTERS_PER_SEC * dt);
     }
@@ -113,7 +137,7 @@ export class Dialoog {
     if (n !== this.vorigeGetoond) {
       if (n > this.vorigeGetoond && n < this.volledig.length) praatLetter(this.spreker, this.volledig[n - 1]);   // tekstgeluidje
       this.vorigeGetoond = n; this.teken(n); }
-    this.pijltje.setVisible(this.getoond >= this.volledig.length);
+    this.pijltje.setVisible(this.magVerder);
   }
 
   // Woorden over regels verdelen: elke regel = [begin, eind] in de tekst.
