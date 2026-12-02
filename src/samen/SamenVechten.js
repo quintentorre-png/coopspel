@@ -119,14 +119,14 @@ export function koppelVechten(scene) {
     if (kamer.ikBenBaas) {
       if (kamer.spelers.size && nu - vorigeVijandTijd > VIJAND_MS) {
         vorigeVijandTijd = nu;
-        const e = lijst.filter((v) => v.active && !v.ko && v.samenNr !== undefined)
+        const e = lijst.filter((v) => v.active && !v.ko && !v.soort.vriendelijk && v.samenNr !== undefined)
           .map((v) => [v.samenNr, Math.round(v.x), Math.round(v.y)]);
         if (e.length) kamer.stuur('v', { id: kamer.ik.id, l: scene.levelNaam, e });
       }
     } else {
       doel.forEach((d, nr) => {
         const v = vijandMet(nr);
-        if (!v || !v.active || v.ko || !v.body || !v.body.enable) return;
+        if (!v || !v.active || v.ko || v.soort.vriendelijk || !v.body || !v.body.enable) return;
         const dx = d.x - v.x; const dy = d.y - v.y;
         if (Math.abs(dx) > 120 || Math.abs(dy) > 120) { v.setPosition(d.x, d.y); return; }
         if (Math.abs(dx) > TE_VER) v.x += dx * 0.08;

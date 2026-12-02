@@ -95,8 +95,11 @@ export function doetMaskerAf(v) {
 
 // Alle buren alvast laden zodra er een vijand met een buur in het level staat (klein, gaat snel).
 export function laadBuren(scene) {
+  // Eén keer per keer dat de scène draait. Bij herstarten (volgend deel zonder herladen) opnieuw kijken:
+  // werd het laden toen onderbroken, dan halen we de ontbrekende plaatjes nu alsnog op.
   if (scene.burenLaden) return;
   scene.burenLaden = true;
+  scene.events.once('shutdown', () => { scene.burenLaden = false; });
   const namen = [...new Set(Object.values(BUREN).flatMap((b) => b.slice(1)))];
   let iets = false;
   namen.forEach((b) => ['zwaai', 'lopen'].forEach((st) => {
@@ -104,7 +107,14 @@ export function laadBuren(scene) {
     scene.load.spritesheet(`${b}_${st}`, `assets/buren/${b}_${st}.png`, { frameWidth: 64, frameHeight: 64 });
     iets = true;
   }));
-  const maak = () => namen.forEach((b) => {
+  const maak = () => maakAnims(scene, namen);
+  if (!iets) { maak(); return; }
+  scene.load.once('complete', maak);
+  scene.load.start();
+}
+
+function maakAnims(scene, namen) {
+  namen.forEach((b) => {
     if (!scene.textures.exists(`${b}_zwaai`)) return;
     const a = scene.anims;
     const fr = (k, van, tot) => a.generateFrameNumbers(k, { start: van, end: tot });
@@ -113,9 +123,6 @@ export function laadBuren(scene) {
     if (!a.exists(`${b}_blij`)) a.create({ key: `${b}_blij`, frames: fr(`${b}_zwaai`, 0, 8), frameRate: 10, repeat: 0 });
     if (scene.textures.exists(`${b}_lopen`) && !a.exists(`${b}_lopen`)) a.create({ key: `${b}_lopen`, frames: fr(`${b}_lopen`, 1, 8), frameRate: 10, repeat: -1 });
   });
-  if (!iets) { maak(); return; }
-  scene.load.once('complete', maak);
-  scene.load.start();
 }
 
 // Een barst over het pak, die meeloopt met de vijand. Bij elke klap een stukje erbij.
@@ -172,9 +179,29 @@ export function maskerAf(v) {
     s.time.delayedCall(60, () => v.active && v.clearTint());
     if (v.barstBeeld) { v.barstBeeld.destroy(); v.barstBeeld = null; }
     snippers(v, kleuren);
-    // De buur eronder: zelfde voeten, gewone mens.
-    if (s.textures.exists(`${buur}_zwaai`)) {
-      const voeten = v.getBounds().bottom;
+    // De buur eronder: zelfde voeten, gewone mens. Is zijn plaatje nog niet binnen (traag netwerk),
+    // dan blijft hij even staan en wisselt hij zodra het er is.
+    wissel(v, buur);
+    v.richting = v.held && v.held.x < v.x ? -1 : 1;
+    v.setFlipX(v.richting < 0);
+    wordtBuur(v);
+  });
+  s.time.delayedCall(560, () => v.active && vraagteken(v));
+  return maskerAfRest(v, familie);
+}
+
+// Het plaatje van de vijand vervangen door dat van de buur (meteen, of zodra het geladen is).
+function wissel(v, buur, poging = 0) {
+  const s = v.scene;
+  if (!v.active || !s) return;
+  if (!s.textures.exists(`${buur}_zwaai`)) {
+    if (poging === 0) laadBuren(s);
+    if (poging < 60) s.time.delayedCall(100, () => wissel(v, buur, poging + 1));
+    return;
+  }
+  if (!s.anims.exists(`${buur}_stil`)) maakAnims(s, [buur]);
+  {
+    const voeten = v.getBounds().bottom;
       v.artSleutel = buur;
       v.setTexture(`${buur}_zwaai`, 0);
       // Altijd op ware grootte (Q 1-12): een kleine vijand (opschaler 0.6) gaf anders een minimensje met dunne lijnen.
@@ -182,13 +209,11 @@ export function maskerAf(v) {
       v.setAngle(0);
       speel(v, buur, 'stil');
       v.y += voeten - v.getBounds().bottom;
-    }
-    v.richting = v.held && v.held.x < v.x ? -1 : 1;
-    v.setFlipX(v.richting < 0);
-    wordtBuur(v);
-  });
-  s.time.delayedCall(560, () => v.active && vraagteken(v));
+  }
+}
 
+function maskerAfRest(v, familie) {
+  const s = v.scene;
   // Wat zegt de buur? Soms niks (Q), soms één zin, soms twee.
   const r = Math.random();
   const eerste = r < 0.2 ? null : kies(Math.random() < 0.55 && PER_FAMILIE[familie] ? PER_FAMILIE[familie] : VERBAASD);
