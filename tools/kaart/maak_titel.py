@@ -101,7 +101,7 @@ while x < B:
         sd.rectangle([x + s * 2, top - (s + 1) * 2, x + b - s * 2, top], fill=S2)
         sd.line([x + s * 2, top - (s + 1) * 2, x + b - s * 2, top - (s + 1) * 2], fill=RAND)
     x += b + 1
-stad.save(UIT + 'titel_stad.png')
+# titel_stad.png komt nu uit tools/kaart/maak_titel_stad.py (Amsterdamse skyline)
 
 # ---------- Logo: COOP boven (Q 30-11: zonder streepje), FIGHTER eronder, schuin, goud met rode gloed ----------
 L = {
