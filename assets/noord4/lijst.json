@@ -125,9 +125,9 @@
    "strook": "nd_oogst",
    "frames": [
     0,
-    1
+    5
    ],
-   "fps": 1.5,
+   "fps": 4,
    "herhaal": true
   },
   "vijand_Opgeklopt_stil": {
