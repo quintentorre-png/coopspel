@@ -17,9 +17,9 @@ const GESPREKKEN = [
       { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Pas op: hier op de Zuidas heerst de Status Quo. Hij zit op het plein, vlak bij het station.' },
       { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'En overal lopen geldgraaiers. Ze lijken misschien eng, maar eigenlijk hebben ze gewoon liefde nodig.' },
     ],
-    [ // 2 schoonmaker (uitroep: geldgraaiers)
-      { spreker: 'Schoonmaker', portret: 'portret_zo_sjaal', tekst: 'Pas op voor de geldgraaiers. Ze kijken alleen nog naar geld. Ze sissen naar iedereen.' },
-      { spreker: 'Schoonmaker', portret: 'portret_zo_sjaal', tekst: 'Ik maak hier al twintig jaar schoon. Niemand zegt ooit goedemorgen. Weet je wat ze echt nodig hebben? Gewoon een knuffel.' },
+    [ // 2 buurtvrouw van de Zuidas (uitroep: geldgraaiers). Q 2-12: getekend naar een echte persoon, naam nooit in het spel.
+      { spreker: 'Buurtvrouw', portret: 'portret_zuid_buurtvrouw', tekst: 'Pas op voor de geldgraaiers. Ze kijken alleen nog naar geld. Ze sissen naar iedereen.' },
+      { spreker: 'Buurtvrouw', portret: 'portret_zuid_buurtvrouw', tekst: 'Ik loop hier al twintig jaar elke dag langs. Niemand zegt ooit goedemorgen. Weet je wat ze echt nodig hebben? Gewoon een knuffel.' },
     ],
     [ // 3 fietskoerier
       { spreker: 'Koerier', portret: 'portret_nd_scooter', tekst: 'Klim via de luifels, balkons en daken van de torens, dan ontwijk je de meesten.' },
@@ -180,7 +180,7 @@ export const centraal3 = {
   vanzelfPraten: [1],
   uitroep: [2],
   // Q 2-12: na Ruigoord (Radicale Hoop) wachten de Ru Paré-vrouw en de CWB-man je op het perron op, in plaats van de reiziger.
-  get praters() { return heeftHoop() ? ['ruparevrouw', 'zo_sjaal', 'nd_scooter'] : ['nd_metro', 'zo_sjaal', 'nd_scooter']; },
+  get praters() { return heeftHoop() ? ['ruparevrouw', 'zuid_buurtvrouw', 'nd_scooter'] : ['nd_metro', 'zuid_buurtvrouw', 'nd_scooter']; },
   get praterNaast() { return heeftHoop() ? { 1: { figuur: 'persoon_missie', dx: 1.6, spiegel: true } } : {}; },
   get gesprekken() { return heeftHoop() ? [MOED, ...GESPREKKEN.slice(1)] : GESPREKKEN; },
   // zonder hoop: bestaande buurtbewoners (Q 1-12: geen grijze blokken)
@@ -224,7 +224,7 @@ export const centraal3 = {
   ],
   bordjes: [
     { x: 8, y: 22 - 4, tekst: 'Amsterdam Zuid' },
-    { x: 60, y: 34 - 4, tekst: 'Zuidas' },
+    { x: 53, y: 34 - 4, tekst: 'Zuidas' },   // Q 2-12: niet achter het uitroepteken van de buurtvrouw
     { x: 210, y: 34 - 4, tekst: 'Zuidplein' },
   ],
   // Het einde (Q 30-11): de hoofdpersonen bedanken je, dan Romée, dan de aftiteling.
