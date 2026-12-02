@@ -50,9 +50,9 @@
    "strook": "rg_kunstenaar",
    "frames": [
     0,
-    5
+    8
    ],
-   "fps": 4,
+   "fps": 6,
    "herhaal": true
   },
   "rg_poppenmaker_stil": {
@@ -77,9 +77,9 @@
    "strook": "rg_tuinvrouw",
    "frames": [
     0,
-    5
+    8
    ],
-   "fps": 4,
+   "fps": 6,
    "herhaal": true
   },
   "rg_ceremoniemeester_stil": {

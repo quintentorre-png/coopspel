@@ -1,6 +1,7 @@
 // Leest een level uit tekst (zie src/levels/) en zet alles in de scène.
 import { TEGEL } from '../config.js';
 import { Persoon } from '../objects/Persoon.js';
+import { speel } from './Art.js';
 import { GROTE_MUNTEN } from '../levels/grote_munten.js';
 
 // Letters in de kaart die een vijandsoort neerzetten.
@@ -282,19 +283,20 @@ export function bouwLevel(scene, level) {
       };
       scene.time.delayedCall(rnd(), opkijken);
     } else if (bezig === 'vegen') {
-      // Heen en weer schuifelen met de bezem.
-      const bezem = scene.add.rectangle(0, 0, 1, 18, 0x8a5a3a).setOrigin(0.5, 1).setDepth(q.depth + 0.1);
-      const kop = scene.add.rectangle(0, 0, 7, 2, 0x4a4458).setDepth(q.depth + 0.1);
+      // Echt vegen (Q 2-12): de figuur heeft zelf een bezem en een veeg-animatie; hij schuifelt langzaam heen en weer.
+      speel(q, o.figuur, 'stil');
       const x0 = q.x;
-      scene.tweens.add({ targets: q, x: x0 + 14, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.inOut', delay: Phaser.Math.Between(0, 900),
+      scene.tweens.add({ targets: q, x: x0 + 16, duration: 5200, yoyo: true, repeat: -1, ease: 'Sine.inOut', delay: Phaser.Math.Between(0, 900),
         onYoyo: () => q.setFlipX(true), onRepeat: () => q.setFlipX(false) });
-      scene.events.on('update', () => {
+    } else if (bezig === 'eigen') {
+      // Eigen bezigheid uit de eigen animatie (bijv. een slokje koffie), af en toe en niet in de maat met anderen.
+      const doe = () => {
         if (!q.active) return;
-        const k = q.flipX ? -1 : 1;
-        const zwaai = Math.sin(scene.time.now / 180) * 3;
-        bezem.setPosition(q.x + k * 8 + zwaai, q.y - 1).setAngle(k * 20);
-        kop.setPosition(q.x + k * 12 + zwaai, q.y - 1);
-      });
+        q.play(`${o.figuur}_stil`);
+        q.once('animationcomplete', () => { if (q.active) { q.anims.stop(); q.setFrame(0); } });
+        scene.time.delayedCall(rnd() + 1200, doe);
+      };
+      scene.time.delayedCall(rnd(), doe);
     } else {
       const draai = () => { if (!q.active) return; q.setFlipX(!q.flipX); scene.time.delayedCall(rnd(), draai); };
       scene.time.delayedCall(rnd(), draai);

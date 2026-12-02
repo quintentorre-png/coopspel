@@ -502,18 +502,18 @@
    "strook": "zo_markt",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 6,
    "herhaal": true
   },
   "zo_dj_stil": {
    "strook": "zo_dj",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 6,
    "herhaal": true
   },
   "zo_mens1_lopen": {
@@ -1042,7 +1042,7 @@
    "strook": "zo_pionier",
    "frames": [
     0,
-    5
+    8
    ],
    "fps": 6,
    "herhaal": true
@@ -1053,7 +1053,7 @@
     0,
     8
    ],
-   "fps": 10,
+   "fps": 6,
    "herhaal": true
   },
   "vijand_Olievat_rolt": {

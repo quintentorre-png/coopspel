@@ -71,18 +71,18 @@
    "strook": "zo_markt3",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 6,
    "herhaal": true
   },
   "zo_tuinier_stil": {
    "strook": "zo_tuinier",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 6,
    "herhaal": true
   }
  },

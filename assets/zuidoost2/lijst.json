@@ -48,27 +48,27 @@
    "strook": "zo_buurman2",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 6,
    "herhaal": true
   },
   "zo_buurvrouw_stil": {
    "strook": "zo_buurvrouw",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 6,
    "herhaal": true
   },
   "zo_vrijwilliger_stil": {
    "strook": "zo_vrijwilliger",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 6,
    "herhaal": true
   }
  },

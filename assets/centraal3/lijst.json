@@ -68,9 +68,10 @@
    "strook": "oost5_bewoonster",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1
+   "fps": 6,
+   "herhaal": true
   },
   "persoon_missie_zwaai": {
    "strook": "persoon_missie_zwaaien",
@@ -85,11 +86,9 @@
    "strook": "zo_initiatiefnemer",
    "frames": [
     0,
-    1,
-    2,
-    1
+    8
    ],
-   "fps": 4,
+   "fps": 6,
    "herhaal": true
   },
   "oost_koopvrouw_stil": {
@@ -105,7 +104,7 @@
    "strook": "oost_dynamo",
    "frames": [
     0,
-    11
+    8
    ],
    "fps": 6,
    "herhaal": true
@@ -114,18 +113,18 @@
    "strook": "nd_plein",
    "frames": [
     0,
-    1
+    8
    ],
-   "fps": 1.5,
+   "fps": 6,
    "herhaal": true
   },
   "zo_buurvrouw_stil": {
    "strook": "zo_buurvrouw",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 6,
    "herhaal": true
   }
  },

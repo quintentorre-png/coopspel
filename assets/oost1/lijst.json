@@ -65,7 +65,7 @@
    "bestand": "personen/oost_2.png",
    "b": 64,
    "h": 64,
-   "schaal": 0.9
+   "schaal": 1.0
   },
   "oost_3": {
    "bestand": "personen/oost_3.png",
@@ -663,7 +663,7 @@
    "strook": "oost_schoonmaker",
    "frames": [
     0,
-    11
+    8
    ],
    "fps": 6,
    "herhaal": true,
@@ -703,17 +703,17 @@
    "strook": "oost_badjas",
    "frames": [
     0,
-    11
+    8
    ],
    "fps": 6,
-   "herhaal": true,
+   "herhaal": false,
    "_waarom": "zwaait naar je en wacht even"
   },
   "oost_louisa_stil": {
    "strook": "oost_louisa",
    "frames": [
     0,
-    11
+    8
    ],
    "fps": 6,
    "herhaal": true,
