@@ -1,0 +1,333 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:VT;src:url(../../lib/fonts/VT323-Regular.ttf)}body{margin:0;background:#000}</style></head>
+<body><canvas id="c" width="1200" height="672"></canvas>
+<script>
+const W = 400, H = 224, S = 3;
+const laad = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+const nieuw = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; };
+const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+
+// Palet (zelfde tinten als het spel: donker #1a1423, goud #f2b33d, geel #ffe14a, crème #efeae0)
+const P = { inkt: '#1a1423', paars: '#2a1d3a', paars2: '#3b2a52', goud: '#f2b33d', geel: '#ffe14a', oranje: '#e0782a', bruin: '#8a4a1c', creme: '#efeae0', rood: '#d8312f', donkerrood: '#7a1420', grijs: '#6e6a7a', amber: '#ffb12a', amberdim: '#3a2410' };
+
+// Tekst als scherpe pixels (masker): alleen pixels met genoeg dekking tellen.
+function masker(tekst, px, spatie = 0) {
+  const [c, x] = nieuw(tekst.length * px + 20, px + 10);
+  x.font = `${px}px VT`; x.fillStyle = '#fff'; x.textBaseline = 'top';
+  let cx = 2; for (const ch of tekst) { x.fillText(ch, cx, 2); cx += x.measureText(ch).width + spatie; }
+  const d = x.getImageData(0, 0, c.width, c.height).data;
+  let minx = 1e9, maxx = -1, miny = 1e9, maxy = -1; const m = [];
+  for (let y = 0; y < c.height; y++) for (let xx = 0; xx < c.width; xx++) { const a = d[(y * c.width + xx) * 4 + 3] > 110; if (a) { minx = Math.min(minx, xx); maxx = Math.max(maxx, xx); miny = Math.min(miny, y); maxy = Math.max(maxy, y); } }
+  const w = maxx - minx + 1, h = maxy - miny + 1;
+  for (let y = 0; y < h; y++) { m.push([]); for (let xx = 0; xx < w; xx++) m[y].push(d[((y + miny) * c.width + xx + minx) * 4 + 3] > 110); }
+  return { w, h, m };
+}
+// Dik pixel-opschrift: vulling in banden, lichtrand boven, donkere rand en schaduw.
+function titel(x, cx, cy, tekst, px, banden, rand = P.inkt, schaduw = 2, dik = 1) {
+  const k = masker(tekst, px, 1);
+  const ox = Math.round(cx - k.w / 2), oy = Math.round(cy - k.h / 2);
+  const zet = (xx, yy, kleur) => { x.fillStyle = kleur; x.fillRect(ox + xx, oy + yy, 1, 1); };
+  const vol = (xx, yy) => yy >= 0 && yy < k.h && xx >= 0 && xx < k.w && k.m[yy][xx];
+  // schaduw + rand
+  for (let yy = -dik - 1; yy < k.h + dik + schaduw + 1; yy++) for (let xx = -dik - 1; xx < k.w + dik + 1; xx++) {
+    let r = false, s = false;
+    for (let dy = -dik; dy <= dik; dy++) for (let dx = -dik; dx <= dik; dx++) { if (vol(xx + dx, yy + dy)) r = true; if (vol(xx + dx, yy + dy - schaduw)) s = true; }
+    if (s && !r) zet(xx, yy, 'rgba(0,0,0,0.7)');
+    if (r) zet(xx, yy, rand);
+  }
+  for (let yy = 0; yy < k.h; yy++) for (let xx = 0; xx < k.w; xx++) if (vol(xx, yy)) {
+    const b = banden[Math.min(banden.length - 1, Math.floor(yy / k.h * banden.length))];
+    zet(xx, yy, !vol(xx, yy - 1) ? '#fff6c8' : b);
+  }
+  return { x: ox, y: oy, w: k.w, h: k.h };
+}
+const RIJ = [];
+function tekst(x, t, px, kleur, cx, cy, rand = null, links = false) {
+  RIJ.push({ t, px, kleur, cx, cy, rand, links });
+  const c = document.createElement('canvas').getContext('2d'); c.font = `${px}px VT`; return c.measureText(t).width;
+}
+function tekenTeksten(ctx) {
+  ctx.textBaseline = 'middle';
+  for (const r of RIJ.splice(0)) {
+    ctx.font = `${r.px * S}px VT`; ctx.textAlign = r.links ? 'left' : 'center';
+    if (r.rand) { ctx.lineJoin = 'round'; ctx.strokeStyle = r.rand; ctx.lineWidth = 3 * S / 1.5; ctx.strokeText(r.t, r.cx * S, r.cy * S + S); }
+    ctx.fillStyle = r.kleur; ctx.fillText(r.t, r.cx * S, r.cy * S + S);
+  }
+}
+// 5x7 lettertje voor het led-bord
+const F5 = {
+A:'01110100011000111111100011000110001',B:'11110100011000111110100011000111110',C:'01110100011000010000100001000101110',D:'11100100101000110001100011001011100',E:'11111100001000011110100001000011111',F:'11111100001000011110100001000010000',G:'01110100011000010111100011000101111',H:'10001100011000111111100011000110001',I:'01110001000010000100001000010001110',J:'00111000100001000010000101001001100',K:'10001100101010011000101001001010001',L:'10000100001000010000100001000011111',M:'10001110111010110101100011000110001',N:'10001100011100110101100111000110001',O:'01110100011000110001100011000101110',P:'11110100011000111110100001000010000',R:'11110100011000111110101001001010001',S:'01111100001000001110000010000111110',T:'11111001000010000100001000010000100',U:'10001100011000110001100011000101110',V:'10001100011000110001100010101000100',W:'10001100011000110101101011010101010',Z:'11111000010001000100010001000011111',Y:'10001100010101000100001000010000100',
+'0':'01110100011001110101110011000101110','1':'00100011000010000100001000010001110','2':'01110100010000100010001000100011111','3':'11111000100010000010000011000101110','9':'01110100011000101111000010001001100',
+':':'00000011000110000000011000110000000','-':'00000000000000011111000000000000000','.':'00000000000000000000000000110001100','*':'00000001001010100100101010010000000',' ':'00000000000000000000000000000000000','>':'10000010000010000010001000100010000'};
+function led5(x, t, gx, gy, kleur, pitch = 2, glans = true) {
+  let cx = gx;
+  for (const ch of t.toUpperCase()) { const g = F5[ch] || F5[' '];
+    for (let r = 0; r < 7; r++) for (let k = 0; k < 5; k++) if (g[r * 5 + k] === '1') { x.fillStyle = kleur; const d = pitch >= 3 ? 2 : 1; x.fillRect(cx + k * pitch, gy + r * pitch, d, d); if (glans) { x.fillStyle = 'rgba(255,150,40,0.28)'; x.fillRect(cx + k * pitch + 1, gy + r * pitch, 1, 1); x.fillRect(cx + k * pitch, gy + r * pitch + 1, 1, 1); } }
+    cx += 6 * pitch; }
+  return cx - gx - pitch;
+}
+const led5w = (t, pitch = 2) => t.length * 6 * pitch - pitch;
+// Andreaskruis (XXX van Amsterdam), 7x7
+function kruis(x, cx, cy, kleur = P.rood) {
+  const pts = []; for (let i = -3; i <= 3; i++) { pts.push([i, i], [i, -i]); }
+  x.fillStyle = P.inkt; for (const [a, b] of pts) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) x.fillRect(cx + a + dx, cy + b + dy, 1, 1);
+  x.fillStyle = kleur; for (const [a, b] of pts) x.fillRect(cx + a, cy + b, 1, 1);
+}
+function ster(x, cx, cy, kleur = P.geel) {
+  x.fillStyle = P.inkt; [[0, -3], [0, 3], [-3, 0], [3, 0], [-1, -2], [1, -2], [-2, -1], [2, -1], [-2, 1], [2, 1], [-1, 2], [1, 2]].forEach(([a, b]) => x.fillRect(cx + a, cy + b, 1, 1));
+  x.fillStyle = kleur; [[0, -2], [0, 2], [-2, 0], [2, 0], [0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => x.fillRect(cx + a, cy + b, 1, 1));
+  x.fillStyle = '#fff'; x.fillRect(cx - 1, cy - 1, 1, 1);
+}
+function kader(x, x0, y0, w, h, binnen, randL = P.goud, randD = P.bruin) {
+  x.fillStyle = P.inkt; x.fillRect(x0 - 1, y0 - 1, w + 2, h + 2);
+  x.fillStyle = randD; x.fillRect(x0, y0, w, h);
+  x.fillStyle = randL; x.fillRect(x0, y0, w - 1, h - 1);
+  x.fillStyle = P.geel; x.fillRect(x0 + 1, y0 + 1, w - 3, 1); x.fillRect(x0 + 1, y0 + 1, 1, h - 3);
+  x.fillStyle = randD; x.fillRect(x0 + 2, y0 + 2, w - 4, h - 4);
+  x.fillStyle = P.inkt; x.fillRect(x0 + 3, y0 + 3, w - 6, h - 6);
+  x.fillStyle = binnen; x.fillRect(x0 + 4, y0 + 4, w - 8, h - 8);
+}
+// Plaatjes van het spel: achtergrond op hoge resolutie, effecten per pixel.
+function bewerkAchtergrond(ctx, img, f) {
+  ctx.drawImage(img, 0, 0, 1200, 672);
+  const d = ctx.getImageData(0, 0, 1200, 672);
+  for (let i = 0; i < d.data.length; i += 4) { const r = f(d.data[i], d.data[i + 1], d.data[i + 2], (i / 4) % 1200, Math.floor(i / 4 / 1200)); d.data[i] = r[0]; d.data[i + 1] = r[1]; d.data[i + 2] = r[2]; }
+  ctx.putImageData(d, 0, 0);
+}
+
+// ============ A: SCHIJNWERPER ============
+async function ontwerpA(stap, keuze = 0) {
+  const ctx = document.getElementById('c').getContext('2d'); ctx.imageSmoothingEnabled = false;
+  const bg = await laad('oost2_ligt.png');
+  const hx = 190, hy = 152;                       // held (logisch)
+  const straal = [999, 78, 54][stap];
+  bewerkAchtergrond(ctx, bg, (r, g, b, px, py) => {
+    const lx = Math.floor(px / S), ly = Math.floor(py / S);
+    const d = Math.hypot(lx - hx, (ly - hy) * 1.15);
+    const grijs = 0.3 * r + 0.59 * g + 0.11 * b;
+    const t = stap === 0 ? 0.35 : 0.55;           // hoeveel kleur eruit
+    let R = r + (grijs - r) * t, G = g + (grijs - g) * t, B = b + (grijs - b) * t;
+    const warm = Math.max(0, 1 - d / straal);      // warm in het midden van de bundel
+    R = R * (0.72 + warm * 0.35) + 8 * warm; G = G * (0.72 + warm * 0.22); B = B * 0.8 + 16 * (1 - warm);
+    if (d > straal) return [8, 5, 14];
+    if (d > straal - 3) return [R * 0.35, G * 0.35, B * 0.45];
+    return [R, G, B];
+  });
+  const [l, x] = nieuw(W, H);
+  if (stap >= 1) {
+    // stofjes in de lichtbundel
+    x.fillStyle = 'rgba(255,240,190,0.55)';
+    [[180, 130], [205, 120], [170, 148], [214, 140], [190, 112], [226, 158]].forEach(([a, b]) => x.fillRect(a, b, 1, 1));
+  }
+  if (stap === 2) {
+    const t = titel(x, 200, 34, 'GAME OVER', 34, [P.geel, P.goud, P.goud, P.oranje, '#b8521c'], P.inkt, 3, 1);
+    // lijn met drie Andreaskruisen
+    const ly = t.y + t.h + 9;
+    x.fillStyle = P.goud; x.fillRect(128, ly, 54, 1); x.fillRect(218, ly, 54, 1);
+    x.fillStyle = P.bruin; x.fillRect(128, ly + 1, 54, 1); x.fillRect(218, ly + 1, 54, 1);
+    kruis(x, 189, ly); kruis(x, 200, ly); kruis(x, 211, ly);
+    tekst(x, 'Oost  ·  Dapperbuurt', 16, '#c9c0d9', 200, ly + 14, P.inkt);
+    // knoppen links en rechts van de lichtcirkel
+    const knop = (cx, cy, t, aan) => {
+      const w = 88, h = 18, x0 = cx - w / 2, y0 = cy - h / 2;
+      if (aan) {
+        // Amsterdamse vlag: rood-zwart-rood, met kruisjes
+        x.fillStyle = P.inkt; x.fillRect(x0 - 1, y0 - 1, w + 2, h + 2);
+        x.fillStyle = P.rood; x.fillRect(x0, y0, w, h);
+        x.fillStyle = '#ff6b55'; x.fillRect(x0, y0, w, 1);
+        x.fillStyle = '#141018'; x.fillRect(x0, y0 + 5, w, 8);
+        x.fillStyle = P.donkerrood; x.fillRect(x0, y0 + h - 1, w, 1);
+        tekst(x, t, 16, P.creme, cx, cy, null);
+        // pijltje
+        x.fillStyle = P.geel; for (let i = 0; i < 4; i++) x.fillRect(x0 - 8 + i, cy - 3 + i, 1, 7 - 2 * i);
+      } else {
+        x.fillStyle = P.inkt; x.fillRect(x0 - 1, y0 - 1, w + 2, h + 2);
+        x.fillStyle = '#241b30'; x.fillRect(x0, y0, w, h);
+        x.fillStyle = '#3a2d4a'; x.fillRect(x0, y0, w, 1);
+        tekst(x, t, 16, '#9c93ad', cx, cy, null);
+      }
+    };
+    knop(76, 150, 'OPNIEUW', keuze === 0);
+    knop(324, 150, 'NAAR DE KAART', keuze === 1);
+    tekst(x, 'SCORE 003090', 15, P.goud, 200, 214, P.inkt);
+  }
+  ctx.drawImage(l, 0, 0, 1200, 672);
+  tekenTeksten(ctx);
+}
+
+// ============ B: PANEEL ============
+async function ontwerpB(stap, keuze = 0) {
+  const ctx = document.getElementById('c').getContext('2d'); ctx.imageSmoothingEnabled = false;
+  const bg = await laad('noord2_ligt.png'); const kop = await laad('kop_sterk.png');
+  bewerkAchtergrond(ctx, bg, (r, g, b, px, py) => {
+    const lx = Math.floor(px / S), ly = Math.floor(py / S);
+    const k = stap === 0 ? 0.55 : 0.3;
+    const rand = Math.max(0, Math.hypot((lx - 200) / 200, (ly - 112) / 112) - 0.6);
+    const f = k * (1 - rand * 1.2);
+    return [r * f * 0.8 + 6, g * f * 0.7 + 3, b * f + 14];
+  });
+  const [l, x] = nieuw(W, H);
+  const pw = 236, ph = 156, px0 = 200 - pw / 2, py0 = stap === 0 ? 224 : 40;
+  if (stap >= 1) {
+    kader(x, px0, py0, pw, ph, P.paars);
+    // baksteenpatroon heel zacht in het paneel
+    x.fillStyle = '#31233f';
+    for (let yy = py0 + 6; yy < py0 + ph - 6; yy += 6) for (let xx = px0 + 6 + ((yy / 6) % 2) * 6; xx < px0 + pw - 10; xx += 12) x.fillRect(xx, yy, 10, 1);
+    // hoeken met kruisjes
+    [[px0 + 2, py0 + 2], [px0 + pw - 9, py0 + 2], [px0 + 2, py0 + ph - 9], [px0 + pw - 9, py0 + ph - 9]].forEach(([a, b]) => { x.fillStyle = P.inkt; x.fillRect(a - 1, b - 1, 9, 9); x.fillStyle = P.goud; x.fillRect(a, b, 7, 7); x.fillStyle = P.bruin; x.fillRect(a + 1, b + 1, 5, 5); x.fillStyle = P.rood; x.fillRect(a + 2, b + 2, 1, 1); x.fillRect(a + 4, b + 2, 1, 1); x.fillRect(a + 3, b + 3, 1, 1); x.fillRect(a + 2, b + 4, 1, 1); x.fillRect(a + 4, b + 4, 1, 1); });
+    // lint bovenaan
+    const ly = py0 - 6, lw = 200, lx0 = 200 - lw / 2;
+    x.fillStyle = P.inkt; x.fillRect(lx0 - 15, ly + 5, 18, 24); x.fillRect(lx0 + lw - 3, ly + 5, 18, 24);
+    x.fillStyle = P.donkerrood; x.fillRect(lx0 - 14, ly + 6, 16, 22); x.fillRect(lx0 + lw - 2, ly + 6, 16, 22);
+    // inkeping aan de uiteinden
+    x.fillStyle = 'rgba(0,0,0,0)';
+    for (let i = 0; i < 6; i++) { x.clearRect(lx0 - 15, ly + 11 + i, 6 - i, 1); x.clearRect(lx0 - 15, ly + 22 - i, 6 - i, 1); x.clearRect(lx0 + lw + 10 + i, ly + 11 + i, 6 - i, 1); x.clearRect(lx0 + lw + 10 + i, ly + 22 - i, 6 - i, 1); }
+    x.fillStyle = P.inkt; x.fillRect(lx0 - 1, ly - 1, lw + 2, 30);
+    x.fillStyle = P.rood; x.fillRect(lx0, ly, lw, 28);
+    x.fillStyle = '#ff6b55'; x.fillRect(lx0, ly + 1, lw, 1);
+    x.fillStyle = P.donkerrood; x.fillRect(lx0, ly + 25, lw, 3);
+    titel(x, 200, ly + 13, 'GAME OVER', 26, [P.geel, P.goud, P.oranje], P.inkt, 2, 1);
+  }
+  if (stap === 2) {
+    const ty = py0 + 34;
+    // portret met grijze tint en sterretjes
+    const [pc, pxx] = nieuw(20, 20); pxx.drawImage(kop, 0, 0);
+    const d = pxx.getImageData(0, 0, 20, 20);
+    for (let i = 0; i < d.data.length; i += 4) { const g = 0.3 * d.data[i] + 0.59 * d.data[i + 1] + 0.11 * d.data[i + 2]; d.data[i] = g * 0.75 + d.data[i] * 0.25; d.data[i + 1] = g * 0.75 + d.data[i + 1] * 0.25; d.data[i + 2] = g * 0.8 + d.data[i + 2] * 0.2 + 10; }
+    pxx.putImageData(d, 0, 0);
+    kader(x, px0 + 14, ty, 52, 52, '#1c1426');
+    x.drawImage(pc, px0 + 20, ty + 6, 40, 40);
+    ster(x, px0 + 24, ty + 9); ster(x, px0 + 56, ty + 12); ster(x, px0 + 40, ty + 5, P.creme);
+    // gegevens rechts
+    const rx = px0 + 80;
+    tekst(x, 'Noord', 16, P.goud, rx, ty + 6, P.inkt, true);
+    tekst(x, 'Noorderpark', 16, P.creme, rx, ty + 18, P.inkt, true);
+    const rij = (yy, a, b) => { tekst(x, a, 15, '#a49bb5', rx, yy, null, true); const w = tekst(x, b, 15, P.creme, px0 + pw - 16, yy, null, true); RIJ[RIJ.length - 1].cx -= w; x.fillStyle = '#5a4a6e'; for (let i = rx + 36; i < px0 + pw - 20 - w; i += 2) x.fillRect(i, yy + 3, 1, 1); };
+    rij(ty + 32, 'score', '003090'); rij(ty + 44, 'munten', '24'); rij(ty + 56, 'tijd', '3:12');
+    // knoppen met icoon
+    const by = py0 + ph - 32;
+    const knop = (cx, t, aan, icoon) => {
+      const w = 96, h = 20, x0 = cx - w / 2;
+      if (aan) kader(x, x0, by, w, h, '#4b2a1c'); else { x.fillStyle = P.inkt; x.fillRect(x0 - 1, by - 1, w + 2, h + 2); x.fillStyle = '#2b2038'; x.fillRect(x0, by, w, h); x.fillStyle = '#3d2f50'; x.fillRect(x0, by, w, 1); }
+      icoon(x0 + 9, by + 5, aan ? P.geel : '#9c93ad');
+      tekst(x, t, 16, aan ? P.geel : '#9c93ad', x0 + 27, by + 10, aan ? P.inkt : null, true);
+    };
+    const pijlRond = (a, b, k) => {
+      const pts = []; for (let i = 0; i < 40; i++) { const h = (i / 40) * Math.PI * 2; if (h > 5.1) continue; pts.push([Math.round(4.5 + Math.cos(h - 1.2) * 4.5), Math.round(4.5 + Math.sin(h - 1.2) * 4.5)]); }
+      x.fillStyle = P.inkt; pts.forEach(([c, d]) => x.fillRect(a + c - 1, b + d - 1, 3, 3));
+      x.fillStyle = k; pts.forEach(([c, d]) => x.fillRect(a + c, b + d, 2, 2));
+      // pijlpunt
+      x.fillStyle = P.inkt; x.fillRect(a + 4, b - 2, 6, 6); x.fillStyle = k; x.fillRect(a + 5, b - 1, 4, 1); x.fillRect(a + 6, b, 3, 1); x.fillRect(a + 7, b + 1, 2, 1); x.fillRect(a + 8, b + 2, 1, 1);
+    };
+    const kaartje = (a, b, k) => {
+      x.fillStyle = P.inkt; x.fillRect(a - 1, b - 1, 13, 12);
+      [[0, '#cfc39a', 0], [4, '#a89a72', 1], [8, '#cfc39a', 0]].forEach(([o, kl, s]) => { x.fillStyle = k === P.geel ? kl : '#8a8298'; x.fillRect(a + o, b + s, 4, 10 - s); });
+      x.fillStyle = '#5a8a4a'; if (k === P.geel) { x.fillRect(a + 1, b + 2, 2, 2); x.fillRect(a + 9, b + 6, 2, 2); }
+      x.fillStyle = P.rood; [[1, 7], [3, 6], [5, 5], [7, 4], [9, 3]].forEach(([c, d]) => x.fillRect(a + c, b + d, 1, 1));
+    };
+    knop(px0 + 62, 'OPNIEUW', keuze === 0, pijlRond);
+    knop(px0 + pw - 62, 'KAART', keuze === 1, kaartje);
+  }
+  ctx.drawImage(l, 0, 0, 1200, 672);
+  tekenTeksten(ctx);
+}
+
+// ============ C: REISBORD ============
+async function ontwerpC(stap, keuze = 0) {
+  const ctx = document.getElementById('c').getContext('2d'); ctx.imageSmoothingEnabled = false;
+  const bg = await laad('zuidoost1_ligt.png');
+  const hx = 182, hy = 128;
+  bewerkAchtergrond(ctx, bg, (r, g, b, px, py) => {
+    const lx = px / S, ly = py / S;
+    const nacht = stap === 0 ? 0.6 : 0.34;
+    let R = r * nacht * 0.75, G = g * nacht * 0.82, B = b * nacht + 22;
+    // warm licht van het bord op de held
+    const d = Math.hypot(lx - hx, (ly - hy) * 1.4);
+    if (stap >= 1 && d < 70) { const f = (1 - d / 70) * 0.9; R += r * f * 0.9 + 30 * f; G += g * f * 0.6 + 10 * f; B += b * f * 0.2; }
+    return [R, G, B];
+  });
+  const [l, x] = nieuw(W, H);
+  // regen
+  const rnd = (s) => { let v = s; return () => (v = (v * 9301 + 49297) % 233280) / 233280; };
+  const r = rnd(7);
+  for (let i = 0; i < 90; i++) { const a = Math.floor(r() * W), b = Math.floor(r() * H), len = 4 + Math.floor(r() * 4); x.fillStyle = 'rgba(150,170,220,0.35)'; for (let j = 0; j < len; j++) x.fillRect(a - Math.floor(j / 3), b + j, 1, 1); }
+  if (stap >= 1) {
+    const bw = 232, bh = stap === 1 ? 44 : 108, bx = 200 - bw / 2, by = 10;
+    // ophangstangen
+    x.fillStyle = P.inkt; x.fillRect(bx + 30, 0, 4, by); x.fillRect(bx + bw - 34, 0, 4, by);
+    x.fillStyle = '#5a5866'; x.fillRect(bx + 31, 0, 2, by); x.fillRect(bx + bw - 33, 0, 2, by);
+    // kast
+    x.fillStyle = P.inkt; x.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
+    x.fillStyle = '#3e3d48'; x.fillRect(bx, by, bw, bh);
+    x.fillStyle = '#6a6876'; x.fillRect(bx, by, bw, 1); x.fillRect(bx, by, 1, bh);
+    x.fillStyle = '#26252e'; x.fillRect(bx, by + bh - 1, bw, 1);
+    // schroefjes
+    x.fillStyle = '#8b8996'; [[bx + 3, by + 3], [bx + bw - 4, by + 3], [bx + 3, by + bh - 4], [bx + bw - 4, by + bh - 4]].forEach(([a, b]) => x.fillRect(a, b, 1, 1));
+    // scherm
+    const sx = bx + 6, sy = by + 6, sw = bw - 12, sh = bh - 12;
+    x.fillStyle = '#0c0806'; x.fillRect(sx, sy, sw, sh);
+    // led-raster (uit) en tekst (aan)
+    for (let yy = sy + 1; yy < sy + sh - 1; yy += 2) for (let xx = sx + 1; xx < sx + sw - 1; xx += 2) { x.fillStyle = P.amberdim; x.fillRect(xx, yy, 1, 1); }
+    // kop: GAME OVER groot (pitch 3)
+    const kw = led5w('GAME OVER', 3);
+    led5(x, 'GAME OVER', Math.round(200 - kw / 2), sy + 4, '#ffd04a', 3);
+    if (stap === 2) {
+      x.fillStyle = '#5a3a10'; x.fillRect(sx + 2, sy + 28, sw - 4, 1);
+      const kol = (yy, nr, t, rechts, aan) => {
+        const kl = aan ? '#ffe68a' : '#a8701c';
+        if (aan) led5(x, '>', sx + 5, yy, '#ffe68a', 2, true);
+        led5(x, nr, sx + 19, yy, kl, 2, aan);
+        led5(x, t, sx + 37, yy, kl, 2, aan);
+        led5(x, rechts, sx + sw - 7 - led5w(rechts), yy, kl, 2, aan);
+      };
+      kol(sy + 34, '1', 'OPNIEUW', 'NU', keuze === 0);
+      kol(sy + 54, '2', 'KAART', 'NU', keuze === 1);
+      x.fillStyle = '#5a3a10'; x.fillRect(sx + 2, sy + sh - 15, sw - 4, 1);
+      // looptekst onderaan (fijner raster), schuift in het spel van rechts naar links
+      led5(x, 'BIJLMER ARENA  *  SCORE 003090', sx + 6, sy + sh - 11, '#c98a24', 1, false);
+    }
+    // gloed onder het bord
+    x.fillStyle = 'rgba(255,170,60,0.10)'; x.fillRect(bx - 6, by + bh + 1, bw + 12, 3);
+  }
+  ctx.drawImage(l, 0, 0, 1200, 672);
+  tekenTeksten(ctx);
+}
+
+// ============ Minimaal: zoals nu, plus één extraatje ============
+async function minimaal(variant, keuze = 0) {
+  const ctx = document.getElementById('c').getContext('2d'); ctx.imageSmoothingEnabled = false;
+  const bg = await laad('noord2_ligt.png');
+  bewerkAchtergrond(ctx, bg, (r, g, b) => {
+    if (variant === 2) { const gr = 0.3 * r + 0.59 * g + 0.11 * b; r = gr; g = gr; b = gr; }
+    return [r * 0.15, g * 0.15, b * 0.15 + (variant === 2 ? 4 : 0)];   // zelfde zwarte waas als nu (0,85)
+  });
+  const [l, x] = nieuw(W, H);
+  if (variant === 1) {
+    // 1: GAME OVER in gouden pixelletters, verder alles als nu
+    titel(x, 200, 82, 'GAME OVER', 30, [P.geel, P.goud, P.goud, P.oranje], P.inkt, 2, 1);
+  } else if (variant === 2) {
+    // 2: witte letters als nu, met drie rode Andreaskruisjes eronder
+    tekst(x, 'GAME OVER', 30, P.creme, 200, 80, P.inkt);
+    kruis(x, 189, 98); kruis(x, 200, 98); kruis(x, 211, 98);
+  } else {
+    // 3: witte letters als nu, dunne gouden lijntjes ernaast en de plek eronder
+    tekst(x, 'GAME OVER', 30, P.creme, 200, 80, P.inkt);
+    x.fillStyle = P.goud; x.fillRect(96, 82, 38, 1); x.fillRect(266, 82, 38, 1);
+    x.fillStyle = P.goud; x.fillRect(136, 81, 3, 3); x.fillRect(261, 81, 3, 3);
+    tekst(x, 'Noorderpark', 15, '#9c93ad', 200, 97, null);
+  }
+  // knoppen zoals nu: goud = gekozen, donker = niet gekozen; alleen een pijltje erbij
+  const knop = (cy, t, aan) => {
+    const w = Math.ceil(tekst(x, t, 16, aan ? P.inkt : P.creme, 200, cy, null)) + 16, h = 15, x0 = Math.round(200 - w / 2), y0 = cy - 7;
+    x.fillStyle = aan ? P.goud : P.inkt; x.fillRect(x0, y0, w, h);
+    if (aan) { x.fillStyle = P.goud; for (let i = 0; i < 4; i++) x.fillRect(x0 - 9 + i, cy - 3 + i, 1, 7 - 2 * i); }
+  };
+  knop(120, 'OPNIEUW', keuze === 0);
+  knop(142, 'TERUG NAAR DE KAART', keuze === 1);
+  ctx.drawImage(l, 0, 0, 1200, 672);
+  tekenTeksten(ctx);
+}
+window.MINIMAAL = minimaal;
+
+window.ONTWERP = { A: ontwerpA, B: ontwerpB, C: ontwerpC };
+</script></body></html>
