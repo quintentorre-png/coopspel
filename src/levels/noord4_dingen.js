@@ -7,6 +7,11 @@ export const NOORD4_DINGEN = {
   tuindorp_2_b: {b: 128, h: 122, zak: 4, vlakken: [[115, 125, 46], [57, 69, 46], [0, 11, 46]]}, // dubbel huis tuindorp, gepleisterd: daklijsten en dakkapellen
   tuindorp_1: {b: 128, h: 120, zak: 4, vlakken: [[5, 122, 54], [24, 50, 76]]}, // dubbel huis tuindorp: lange daklijst en twee dakkapellen
   tuindorp_1_b: {b: 128, h: 120, zak: 4, vlakken: [[5, 122, 54], [77, 103, 76]]}, // dubbel huis tuindorp: lange daklijst en twee dakkapellen
+  td_rij: {b: 317, h: 158, zak: 3, vlakken: [[8, 309, 52], [57, 128, 78], [190, 261, 78], [52, 267, 108], [29, 48, 40], [273, 292, 40]]}, // rij van vier (tuindorp): daklijst, dakkapellen, platte nok, luifels
+  td_klok: {b: 206, h: 159, zak: 3, vlakken: [[14, 41, 52], [165, 191, 52], [27, 45, 74], [161, 177, 74], [77, 129, 44]]}, // twee klokgevels (tuindorp): daklijsten, dakkapellen, luifel
+  td_klok_2: {b: 206, h: 159, zak: 3, vlakken: [[14, 41, 52], [165, 191, 52], [27, 45, 74], [161, 177, 74], [77, 129, 44]]}, // twee klokgevels, gepleisterd
+  td_eind: {b: 309, h: 176, zak: 7, vlakken: [[13, 101, 108], [45, 88, 125], [120, 187, 108], [97, 224, 69]]}, // eindhuis (tuindorp): houten bovenverdieping, dakkapellen, daklijst
+  td_eind_b: {b: 309, h: 176, zak: 7, vlakken: [[207, 295, 108], [220, 263, 125], [121, 188, 108], [84, 211, 69]]}, // eindhuis (tuindorp): houten bovenverdieping, dakkapellen, daklijst
   zonneplein: {b: 344, h: 180, zak: 10, vlakken: [[105, 340, 153], [125, 155, 136], [205, 235, 136], [280, 312, 136], [100, 340, 112], [33, 75, 82], [315, 344, 80], [147, 218, 68]]}, // Zonneplein (Q 2-12: logischer): balkon, bord, de poort, de daklijst, dakkapellen, de lange nok
   zonnehuis: {b: 344, h: 184, zak: 6, vlakken: [[10, 182, 77], [30, 180, 132], [182, 336, 182], [25, 45, 32], [115, 130, 32]]}, // Zonnehuis: vensterbanken, de goot, de nok, het hoge dak
   badhuis: {b: 128, h: 120, zak: 4, vlakken: [[2, 118, 32], [62, 100, 94], [22, 36, 97]], trappen: [[10, 34, 60, 92]]}, // oud badhuis: de luifel, het schuine dak op, de nok, de schoorsteen
