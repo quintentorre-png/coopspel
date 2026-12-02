@@ -164,7 +164,7 @@ export const noord1 = {
     ],
     [ // 2 de voedselpionier aan het begin (Q 2-12: korter, niets over de fatbikes). Likeness, geen naam in het spel.
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Hé {naam}, daar ben je! Wist je dat een derde van al het eten nooit wordt opgegeten? En wat in de winkel ligt, is vaak goedkoop en ongezond.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Aan de overkant telen buren samen hun eten en gooien ze niks weg. Maar De Grote Grijpers pakken alles af voor de grote ketens.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Aan de overkant telen buren samen hun eten en gooien ze niks weg. Maar De Grote Graaiers pakken alles af voor de grote ketens.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Steek over met de pont en laat ze alles teruggeven. Pas op voor de snoepautomaten en de bonusfolders. Succes!' },
     ],
     [ // 3 pontwachter (uitroepteken, oranje hesje, Q 2-12)
@@ -183,7 +183,7 @@ export const noord1 = {
     [ // 6 tuinier bij de moestuinbakken van de Tolhuistuin
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Welkom in de Tolhuistuin! Hier kweken buren samen sla, bonen en kruiden.' },
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Maar de laatste tijd verdwijnt onze oogst. Een enorme grijpmachine pakt alles, voor de grote ketens. Wij zien er niks meer van terug.' },
-      { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Ze noemen ze De Grote Grijpers. Ze zitten bij Het Groene Veld, helemaal in het noorden. Bij NoordOogst weten ze meer.' },
+      { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Ze noemen ze De Grote Graaiers. Ze zitten bij Het Groene Veld, helemaal in het noorden. Bij NoordOogst weten ze meer.' },
     ],
     [ // 7 de Ceuvelmaker bij Café de Ceuvel (likeness, Q 1-12; geen naam in het spel)
       { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Hé {naam}! Welkom op De Ceuvel. Hier stond vroeger een scheepswerf. De grond zat vol gif.' },

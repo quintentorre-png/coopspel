@@ -5,9 +5,9 @@
 //   44-62    Kraan Faralda: de ladder in de toren op, over de arm naar rechts.
 //   63-72    Het water voor de loods: vanaf de punt van de arm spring je naar de hoge kop van de loods.
 //   69-96    De scheepsbouwloods: graffiti, het dak. Dan de dijk over, naar het tuindorp.
-//   100-144  Tuindorp Oostzaan: dubbele arbeidershuizen met puntgevels (1920). De Grondgrijper zit je op de hielen.
+//   100-144  Tuindorp Oostzaan: dubbele arbeidershuizen met puntgevels (1920). De Grondgraaier zit je op de hielen.
 //   145-170  Het Zonneplein: de poort onder het lange dak. Daken op, de nok over.
-//   171-194  Het Zonnehuis: buurthuis en theater. Daar loopt de Grondgrijper vast.
+//   171-194  Het Zonnehuis: buurthuis en theater. Daar loopt de Grondgraaier vast.
 //   195-211  Het oude badhuis (nu wonen en werken). Rechts eruit, naar NoordOogst en Het Groene Veld.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
@@ -50,26 +50,35 @@ export const noord3 = {
   ladders: [],
   vijanden: [
     // De werf: een groepje eindeloze opschalers bij Pllek en de loods, bonusfolders waar je springt, een pompoen voor de loods.
-    { naam: 'Opschaler', x: 36, vloer: 34 }, { naam: 'Opschaler', x: 39, vloer: 34 }, { naam: 'Opschaler', x: 41, vloer: 34 },
-    { naam: 'Opschaler', x: 76, vloer: 34 }, { naam: 'Opschaler', x: 80, vloer: 34 }, { naam: 'Opschaler', x: 85, vloer: 34 },
+    // Q 2-12: veel meer eindeloze opschalers, en meer bonusfolders.
+    { naam: 'Opschaler', x: 14, vloer: 34 }, { naam: 'Opschaler', x: 17, vloer: 34 },
+    { naam: 'Opschaler', x: 36, vloer: 34 }, { naam: 'Opschaler', x: 39, vloer: 34 }, { naam: 'Opschaler', x: 41, vloer: 34 }, { naam: 'Opschaler', x: 43, vloer: 34 },
+    { naam: 'Opschaler', x: 52, vloer: 34 }, { naam: 'Opschaler', x: 55, vloer: 34 },
+    { naam: 'Opschaler', x: 76, vloer: 34 }, { naam: 'Opschaler', x: 80, vloer: 34 }, { naam: 'Opschaler', x: 83, vloer: 34 }, { naam: 'Opschaler', x: 85, vloer: 34 },
+    { naam: 'Opschaler', x: 91, vloer: 34 }, { naam: 'Opschaler', x: 95, vloer: 34 },
     { naam: 'Pompoen', x: 73, vloer: 34 },
-    { naam: 'Bonusfolder', x: 67, vloer: 30 }, { naam: 'Bonusfolder', x: 93, vloer: 30 },
+    { naam: 'Bonusfolder', x: 22, vloer: 30 }, { naam: 'Bonusfolder', x: 48, vloer: 29 }, { naam: 'Bonusfolder', x: 67, vloer: 30 },
+    { naam: 'Bonusfolder', x: 88, vloer: 28 }, { naam: 'Bonusfolder', x: 93, vloer: 30 },
     { naam: 'Meeuw', x: 24, vloer: 34 }, { naam: 'Meeuw', x: 51, vloer: 34 },
     { naam: 'Snoek', x: 67, vloer: 34 },
-    // Het tuindorp: de Grondgrijper komt achter je aan tot hij vastloopt voor het Zonnehuis. Een paar opschalers in de weg.
+    // Het tuindorp: De Grondgraaier (Q 2-12: zo heet hij in het spel) komt met een cutscene en jaagt je op tot hij vastloopt
+    // voor het Zonnehuis. Onderweg (Q 2-12) staan overal eindeloze opschalers in de weg, en bonusfolders waaien rond.
     { naam: 'Grondgrijper', x: 103, vloer: 34, eind: 176, vastTekst: 'Een buurthuis vol buren?! Daar kom ik niet langs!' },
-    { naam: 'Opschaler', x: 152, vloer: 34 }, { naam: 'Opschaler', x: 155, vloer: 34 }, { naam: 'Opschaler', x: 188, vloer: 34 },
-    { naam: 'Bonusfolder', x: 164, vloer: 28 },
-    // Q 2-12: aan het eind, bij de moestuinen achter het badhuis, de levende gifspuiten.
-    { naam: 'Gifspuit', x: 194, vloer: 34 }, { naam: 'Gifspuit', x: 201, vloer: 34 }, { naam: 'Gifspuit', x: 207, vloer: 34 },
+    { naam: 'Opschaler', x: 112, vloer: 34 }, { naam: 'Opschaler', x: 115, vloer: 34 }, { naam: 'Opschaler', x: 119, vloer: 34 }, { naam: 'Opschaler', x: 123, vloer: 34 },
+    { naam: 'Opschaler', x: 129, vloer: 34 }, { naam: 'Opschaler', x: 133, vloer: 34 }, { naam: 'Opschaler', x: 137, vloer: 34 }, { naam: 'Opschaler', x: 142, vloer: 34 },
+    { naam: 'Opschaler', x: 149, vloer: 34 }, { naam: 'Opschaler', x: 152, vloer: 34 }, { naam: 'Opschaler', x: 155, vloer: 34 }, { naam: 'Opschaler', x: 160, vloer: 34 },
+    { naam: 'Opschaler', x: 164, vloer: 34 }, { naam: 'Opschaler', x: 168, vloer: 34 }, { naam: 'Opschaler', x: 172, vloer: 34 }, { naam: 'Opschaler', x: 188, vloer: 34 },
+    { naam: 'Opschaler', x: 193, vloer: 34 }, { naam: 'Opschaler', x: 197, vloer: 34 },
+    { naam: 'Bonusfolder', x: 164, vloer: 28 }, { naam: 'Bonusfolder', x: 126, vloer: 27 }, { naam: 'Bonusfolder', x: 144, vloer: 28 },
+    { naam: 'Bonusfolder', x: 199, vloer: 26 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 5, vloer: 34 }, { naam: 'Noorderling', x: 26, vloer: 34 }, { naam: 'Noorderling', x: 38, vloer: 34 },
     { naam: 'Noorderling', x: 77, vloer: 34 },
     { naam: 'Noorderling', x: 108, vloer: 34 }, { naam: 'Noorderling', x: 127, vloer: 34 }, { naam: 'Noorderling', x: 162, vloer: 34 },
     { naam: 'Noorderling', x: 186, vloer: 34 }, { naam: 'Noorderling', x: 202, vloer: 34 },
   ],
-  vanzelfPraten: [],
-  uitroep: [],
+  vanzelfPraten: [1],
+  uitroep: [1],
   praters: ['nd_veer', 'nd_pllek', 'nd_kraan', 'nd_graffiti', 'nd_tuindorp', 'nd_plein', 'nd_zonnehuis', 'nd_badhuis'],
   knuffelZinnen: {
     Noorderling: ['Welkom in Noord!', 'Kom je kijken?', 'Mooi hè, al die kunst?', 'Wat een held!', 'Goeiemorgen!', 'Mooi dorp hè?', 'Tot bij de oogst!'],
@@ -108,7 +117,7 @@ export const noord3 = {
     "                                                                                                                                                                                                                    ",
     "                                                                                                                                                                                                                    ",
     "                                                                                                                                                                                                                    ",
-    "  P      N          C         N              CN                       C  N                               N               C                        N C                       C                N                N     ",
+    " P   N              C         N              CN                       C  N                               N               C                        N C                       C                N                N     ",
     "###############################################################          ###########################################################################################################################################",
     "###############################################################          ###########################################################################################################################################"
   ],
@@ -125,8 +134,10 @@ export const noord3 = {
   gesprekken: [
     [ // 1 werfbewoonster bij de pont
       { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Welkom op de NDSM-werf! Hier bouwden ze vroeger schepen. Nu werken hier kunstenaars, makers en koks.' },
-      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Zie je die wankele mannetjes in pak? Eindeloze opschalers. Alles moet groter, sneller, meer. Ze struikelen over hun eigen groeicijfers.' },
-      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Eén tikje en ze liggen. En pas op voor de bonusfolders, die waaien je zo in je gezicht.' },
+      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Zie je die wankele mannetjes in pak, met een glazen kom als hoofd? Dat zijn eindeloze opschalers.' },
+      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Ze willen maar één ding: groeien. Meer filialen, grotere hallen, meer winst. Het is nooit genoeg.' },
+      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Een buurtzaak die precies goed is zoals hij is? Die kopen ze op en blazen ze op tot een keten. Tot ze over hun eigen groeicijfers struikelen.' },
+      { spreker: 'Werfbewoner', portret: 'portret_nd_veer', tekst: 'Wij doen het hier anders: klein, samen, en groot genoeg.' },
     ],
     [ // 2 kok bij Pllek
       { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Wij koken hier met groente die de supermarkt niet wil hebben. Krom is ook lekker!' },
@@ -143,7 +154,7 @@ export const noord3 = {
     [ // 5 buurman in het tuindorp
       { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'Welkom in Tuindorp Oostzaan! Deze huisjes zijn honderd jaar geleden gebouwd voor de werkers van de werven.' },
       { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'Iedereen had een tuintje. Groente uit eigen grond. Dat doen we nog steeds.' },
-      { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'Maar hoor je een motor brullen? Dat is de Grondgrijper, een reuzenbulldozer. Die kun je niet verslaan. Rennen! Tot aan het Zonnehuis.' },
+      { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'Maar hoor je een motor brullen? Dat is de Grondgraaier, een reuzenbulldozer. Hij wil het hele dorp platgooien voor bouwgrond.' },
     ],
     [ // 6 buurvrouw op het Zonneplein
       { spreker: 'Buurvrouw', portret: 'portret_nd_plein', tekst: 'Dit is het Zonneplein. Onder die poort door kom je in het hart van het dorp.' },
@@ -155,7 +166,7 @@ export const noord3 = {
     ],
     [ // 8 bewoonster bij het badhuis
       { spreker: 'Bewoonster', portret: 'portret_nd_badhuis', tekst: 'Vroeger ging het hele dorp hier in bad. Nu wonen en werken er mensen.' },
-      { spreker: 'Bewoonster', portret: 'portret_nd_badhuis', tekst: 'Verderop ligt NoordOogst, en daarachter Het Groene Veld. Daar staan De Grote Grijpers. Ze willen ons veld hebben.' },
+      { spreker: 'Bewoonster', portret: 'portret_nd_badhuis', tekst: 'Verderop ligt NoordOogst, en daarachter Het Groene Veld. Daar staan De Grote Graaiers. Ze willen ons veld hebben.' },
     ],
   ],
 };

@@ -12,7 +12,7 @@ export const KLEUR = { v: '#ff6b6b', o: '#f2b33d', p: '#7fe08a', k: '#7cc8ff' };
 // Eigennamen: hoofdletters precies zo. Langste eerst wint vanzelf.
 const NAMEN = {
   v: ['Status Quo', 'Fossiel & Co', 'De Oude Economie', 'Oude Economie', 'Het Olie-Monster', 'Olie-Monster',
-    'De Grote Grijpers', 'Grote Grijpers', 'De Grote Grijper', 'Grote Grijper', 'Mister Money', 'Het Lege Pak'],
+    'De Grote Graaiers', 'Grote Graaiers', 'De Grote Graaier', 'Grote Graaier', 'Mister Money', 'Het Lege Pak'],
   o: ['Community Wealth Building', 'Meentcoop', 'De Bundel', 'Vrouw aan het IJ', 'RuParé', 'Ru Paré', 'De Nieuwe Meent', 'Nieuwe Meent', 'NoordOogst',
     'De Groene Hub', 'Groene Hub', 'Eureka!', 'Eureka', 'De Eester', 'Eester', 'Tuinen van West', 'Kaskantine',
     'PWA', 'Dynamo', 'Stadsdorp', 'Wat Niet Mag Wijken', 'De Ceuvel',
@@ -23,7 +23,7 @@ const NAMEN = {
 const VIJANDWOORDEN = ['makelaars?', 'ratten', 'rat', 'meeuwen', 'meeuw', 'zakenmensen', 'zakenman', 'zakenmannen',
   'huisjeskoe(?:ien)?', 'huisjesmelkers?', 'geldwolven', 'geldwolf', 'wolven', 'geldgraaiers?', 'systeemverdedigers?',
   'wurgcontracten', 'wurgcontract', 'beleggers?', 'speculanten', 'speculant', 'ja-knikkers?', 'olievreters?', 'opkoopbrieven', 'huurverhogers?',
-  'lobbypakken', 'leegstandsspoken', 'fatbikes?', 'kiloknallers?', 'grondgrijpers?', 'snoepmechs?', 'gifspuiten', 'gifspuit', 'opschalers?',
+  'lobbypakken', 'leegstandsspoken', 'fatbikes?', 'kiloknallers?', 'grondgrijpers?', 'Grondgraaier', 'grondgraaier', 'eindeloze opschalers', 'bonusfolders?', 'snoepmechs?', 'gifspuiten', 'gifspuit', 'opschalers?',
   // Zuidoost (Q 1-12)
   'rendementdenkers?', 'datacentrales?', 'olievaten', 'olievat', 'energieprijzen', 'energieprijs', 'kraaien', 'kauwen', 'lobby\'s'];
 

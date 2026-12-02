@@ -89,18 +89,18 @@
    "strook": "nd_tuindorp",
    "frames": [
     0,
-    1
+    8
    ],
-   "fps": 1.5,
+   "fps": 6,
    "herhaal": true
   },
   "nd_plein_stil": {
    "strook": "nd_plein",
    "frames": [
     0,
-    1
+    8
    ],
-   "fps": 1.5,
+   "fps": 6,
    "herhaal": true
   },
   "nd_zonnehuis_stil": {

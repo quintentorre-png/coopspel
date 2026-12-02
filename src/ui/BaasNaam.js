@@ -1,6 +1,6 @@
 // Epische baasnaam (Q 1-12: groter, leesbaarder, epischer). Plaatjes uit tools/bazen/maak_baasnamen.py.
 // Bij het begin van het gevecht knalt de naam groot midden in beeld, en schuift dan naar zijn plek bij de levensbalk.
-export const BAASNAMEN = ['oude_economie', 'olie_monster', 'grote_grijpers', 'status_quo', 'mister_money', 'fossiel'];
+export const BAASNAMEN = ['oude_economie', 'olie_monster', 'grote_grijpers', 'status_quo', 'mister_money', 'fossiel', 'grondgraaier'];
 
 export function laadBaasNamen(scene) {
   BAASNAMEN.forEach((k) => scene.load.image(`baasnaam_${k}`, `assets/bazen/naam_${k}.png`));

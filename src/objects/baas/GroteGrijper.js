@@ -1,4 +1,4 @@
-// Eindbaas van de voedselwereld Noord (deel 5, Het Groene Veld): De Grote Grijpers (meervoud, Q 1-12).
+// Eindbaas van de voedselwereld Noord (deel 5, Het Groene Veld): De Grote Graaiers (meervoud, Q 1-12).
 // Reuzengrijpers uit een grijpautomaat, van de grote ketens. Ze grijpen de oogst van de buurt weg.
 // Hij hangt aan een staalkabel boven het veld (de kraan zelf zit hoog boven het scherm).
 //
@@ -29,13 +29,13 @@ const PER_FASE = 4;
 const WAARSCHUW = [800, 650, 500];
 const AFSTAND = 112;          // Q 1-12: zoveel ruimte tussen de plekken waar de twee omlaag klappen
 const KRETEN = {
-  intro: 'Wat een mooie oogst! Die neem ik mee. Voor de schappen. Voor de winst!',
+  intro: 'Wat een oogst! Die graai ik mee!',
   fase2: 'Je krijgt me niet te pakken! Ik hang hier boven alles. En ik heb een collega!',
   tweede: 'Grijpen? Daar ben ik ook goed in!',
   fase3: 'Genoeg! Dan sloop ik het hele veld! En dit eten? Weg ermee!',
   spuw: ['Weg ermee!', 'Over de datum!', 'Te krom!', 'Niet mooi genoeg!'],
   geraakt: ['Au! Mijn marge!', 'Kraak!', 'Dat staat niet in het contract!', 'Hé! Afblijven!'],
-  grijp: ['GRIJP!', 'Hebbes!', 'Alles is van mij!'],
+  grijp: ['GRAAI!', 'Hebbes!', 'Alles is van mij!'],
   gooi: ['Vang!', 'Aanbieding!', 'Op is op!'],
   verslagen: 'Mijn... oogst... mijn... winst...',
 };
@@ -143,24 +143,75 @@ export class GroteGrijper {
   }
 
   // ---------- Begin van het gevecht
+  // Q 2-12: niet het gevecht in gezogen worden, maar een filmpje: je wandelt rustig de wei op,
+  // de camera schuift mee, en dan komen ze: eerst de grote, en zijn collega gluurt alvast even mee.
   start() {
     this.gestart = true;
-    const s = this.s; const a = this.a;
+    const s = this.s; const a = this.a; const h = this.held; const cam = s.cameras.main;
     s.vijanden.allesWeg();
-    s.cameras.main.setBounds(a.van * 16, this.vloer + 32 - 224, 400, 224);
-    s.cameras.main.shake(300, 0.006);
-    // Links schuift een muur van kisten dicht (zichtbaar, geen onzichtbare muur). Rechts staat er al een.
-    this.muur(a.van * 16 + 8, true);
-    this.muur(a.tot * 16 - 8, false);
-    this.maakBewoners();
-    // Hij zakt aan zijn kabel het beeld in.
-    this.lijf.setVisible(true);
-    this.kx = this.midden; this.ky = this.boven - 110;
-    s.tweens.add({ targets: this, ky: this.vloer - 190, duration: 1200, ease: 'Back.out' });
-    this.later(900, () => this.praat(this.lijf, KRETEN.intro, 3000));
-    this.maakBalk();
-    this.later(3400, () => this.tip('Kijk uit! Als hij trilt, klapt hij omlaag. Mist hij, sla dan op zijn kop!'));
-    this.later(3600, () => this.volg());
+    s.inGesprek = true; s.filmBezig = true;
+    this.balken(true);
+    // De held wandelt zelf de wei op (natuurkunde loopt door, de knoppen doen even niks).
+    const doelX = this.links + 5 * 16;
+    h.kijkt = 1;
+    const loop = () => {
+      if (!h.body) return;
+      const klaar = h.x >= doelX;
+      h.setVelocityX(klaar ? 0 : 95);
+      if (h.naloop) h.naloop();
+      // Het spel staat in filmstand, dus de baas zelf hier bijwerken.
+      if (this.lijf.visible) { this.lijf.setPosition(this.kx, this.ky); this.tekenKabel(); }
+    };
+    s.events.on('update', loop);
+    // De camera schuift rustig naar de wei (geen sprong).
+    cam.stopFollow();
+    s.tweens.add({
+      targets: cam, scrollX: a.van * 16, scrollY: this.vloer + 32 - 224, duration: 1300, ease: 'Sine.inOut',
+      onComplete: () => { cam.setBounds(a.van * 16, this.vloer + 32 - 224, 400, 224); cam.startFollow(h, true, 1, 0.15, 0, 24); },
+    });
+    this.later(900, () => { this.muur(a.van * 16 + 8, true); this.muur(a.tot * 16 - 8, false); this.maakBewoners(); });
+    // Even stil. Dan rommelt het boven de wei, en zakt hij aan zijn kabel het beeld in.
+    this.later(1700, () => cam.shake(260, 0.005));
+    this.later(2000, () => {
+      this.lijf.setVisible(true);
+      this.kx = this.midden; this.ky = this.boven - 110;
+      s.tweens.add({ targets: this, ky: this.vloer - 190, duration: 1200, ease: 'Back.out' });
+      cam.shake(300, 0.006);
+    });
+    this.later(2900, () => this.praat(this.lijf, KRETEN.intro, 2600));
+    // Zijn collega gluurt van boven het beeld in, en trekt zich weer terug: die komt later.
+    this.later(3400, () => {
+      const sl = this.bestaat('baas_grijper') ? 'baas_grijper' : '__WHITE';
+      const c = s.add.image(this.rechts - 70, this.boven - 80, sl).setOrigin(0.5, 0).setScale(SCHAAL * 0.75).setDepth(7);
+      const kabel = s.add.rectangle(c.x, this.boven - 400, 2, 400, 0x2b2b33).setOrigin(0.5, 0).setDepth(7);
+      const zet = () => { kabel.height = Math.max(0, c.y - kabel.y); kabel.setSize(2, kabel.height); };
+      s.tweens.add({ targets: c, y: this.vloer - 175, duration: 600, ease: 'Back.out', onUpdate: zet, onComplete: () => {
+        this.praat({ x: c.x, y: c.y + c.displayHeight, displayHeight: c.displayHeight, visible: true }, 'Ik kom zo!', 1300);
+        s.tweens.add({ targets: c, y: this.boven - 140, delay: 1400, duration: 500, ease: 'Back.in', onUpdate: zet,
+          onComplete: () => { c.destroy(); kabel.destroy(); } });
+      } });
+    });
+    this.later(5700, () => { this.balken(false); this.maakBalk(); });
+    this.later(6300, () => {
+      s.events.off('update', loop);
+      s.inGesprek = false; s.filmBezig = false;
+      this.tip('Wij staan achter je!');
+    });
+    this.later(6600, () => this.volg());
+  }
+
+  balken(aan) {
+    const s = this.s;
+    const hud = s.hud && s.hud.add ? s.hud : s;
+    if (aan) {
+      if (this.balkG) return;
+      this.balkG = [0, 1].map((i) => hud.add.rectangle(0, i ? 224 : 0, 400, 22, 0x000000).setOrigin(0, i ? 0 : 1).setScrollFactor(0).setDepth(44));
+      hud.tweens.add({ targets: this.balkG[0], y: 22, duration: 400 });
+      hud.tweens.add({ targets: this.balkG[1], y: 202, duration: 400 });
+    } else if (this.balkG) {
+      this.balkG.forEach((b, i) => b.scene.tweens.add({ targets: b, y: i ? 224 : 0, duration: 300, onComplete: () => b.destroy() }));
+      this.balkG = null;
+    }
   }
 
   muur(x, schuift) {
@@ -189,7 +240,7 @@ export class GroteGrijper {
   maakBalk() {
     const s = this.s;
     if (this.balkNaam) this.balkNaam.destroy();
-    this.balkNaam = toonBaasNaam(s, 'grote_grijpers', 'DE GROTE GRIJPERS', 210, 1);
+    this.balkNaam = toonBaasNaam(s, 'grote_grijpers', 'DE GROTE GRAAIERS', 210, 1);
     this.balk = s.add.graphics().setScrollFactor(0).setDepth(45);
     this.tekenBalk();
   }
@@ -318,7 +369,7 @@ export class GroteGrijper {
   bijwerken(dt) {
     const held = this.held;
     if (!this.gestart) {
-      if (held.x > this.a.start * 16 && held.body.bottom <= this.vloer + 2) this.start();
+      if (held.x > this.links + 20 && held.body.bottom <= this.vloer + 2 && held.body.blocked.down) this.start();
       return;
     }
     if (this.over) { this.tekenKabel(); return; }
@@ -529,7 +580,7 @@ export class GroteGrijper {
       this.praat(this.lijf, KRETEN.fase2, 2600);
       this.kabelHeel = true;
       this.omhoog(() => {}, this.vloer - 150);
-      this.later(1600, () => this.tip('Hij hangt te hoog! Klim op de kisten en raak zijn kabel. Met je bliksem gaat het makkelijkst!', 1));
+      this.later(1600, () => this.tip('Hij durft niet meer naar beneden!', 1));
       this.later(2400, () => this.fase2Lus());
       // Niet via later(): een geknapte kabel zou deze afspraak anders annuleren.
       this.s.time.delayedCall(2600, () => { if (!this.over && this.fase === 1 && !this.hulp) this.hulp = new Hulpgrijper(this); });
@@ -539,7 +590,7 @@ export class GroteGrijper {
       this.kabelHeel = true;
       this.praat(this.lijf, KRETEN.fase3, 2600);
       this.omhoog(() => {}, this.vloer - 160);
-      this.later(1500, () => this.tip('Zijn hart zit op de kabel! Spring op zijn kop, rijd mee en sla het hart!', 0));
+      this.later(1500, () => this.tip('Nu wordt hij boos. Zet hem op!', 0));
       this.later(1900, () => this.slinger());
     }
   }
@@ -594,7 +645,7 @@ export class GroteGrijper {
     const P = (tekst) => ({ spreker: 'Voedselpionier', portret: portret('portret_nd_menno'), tekst });
     const B = (tekst) => ({ spreker: 'Boerin', portret: portret('portret_nd_oogst'), tekst });
     const gesprek = [
-      P('Het is je gelukt! De Grote Grijpers zijn weg. En kijk: alle oogst rolt terug het veld op.'),
+      P('Het is je gelukt! De Grote Graaiers zijn weg. En kijk: alle oogst rolt terug het veld op.'),
       B('Onze kolen, onze pompoenen, onze appels. Die gaan naar de buurtmaaltijd, de voedselbank en de markt.'),
       P('Eten is van ons allemaal. Als we samen telen, samen koken en samen delen, heeft niemand grijpers nodig.'),
       P('Neem dit mee: een rank van onze bonen. De Rankenhaak. Houd D vast bij een knoop van bonenrank, en slinger!'),
