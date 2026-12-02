@@ -8,7 +8,9 @@
 // tussen de waves gooien ze je een hartje toe. Na wave 5: Radicale Hoop.
 // Ga je knock-out, dan begin je weer bij de wave waar je was.
 //
-// Testen: ?level=ceremonie   (&wave=3 = meteen bij wave 3; &hoopnu = meteen Radicale Hoop)
+// Na de laatste golf (Q 2-12): je twee buren vallen je aan als schaduw van zichzelf (Schaduwmaatjes.js).
+//
+// Testen: ?level=ceremonie   (&wave=3 = meteen bij wave 3; &hoopnu = meteen Radicale Hoop; &wave=5&schaduw = meteen de schaduwen)
 import { krijgKracht } from './Krachtkrijgen.js';
 import { hoopWapens } from './HoopWapens.js';
 import { zetHoop, maakZwartWit, zetKleur } from './Hoop.js';
@@ -17,6 +19,7 @@ import { gaNaar } from './Wissel.js';
 import { geluid } from '../geluid/Geluid.js';
 import { TEGEL } from '../config.js';
 import { kiesUit } from '../ui/Schermkeuze.js';
+import { schaduwmaatjes } from './Schaduwmaatjes.js';
 
 // Q 2-12: elke golf eigen wezens (niks dubbel), dieren alleen bij Nieuw-West, en veel vijanden die schieten.
 const WAVES = [
@@ -29,7 +32,7 @@ const WAVES = [
   { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 1], ['Supermarkt', 1]], tegelijk: 5, doel: 10, pauze: 1,
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
   { naam: 'De void', soorten: [['Twijfel', 3], ['Systeemverdediger', 3]], tegelijk: 6, doel: 12, pauze: 0.9,
-    kopie: true, donker: true },
+    kopie: true, donker: true, schaduwen: true },   // Q 2-12: als laatste je twee buren als schaduw (Schaduwmaatjes.js)
 ];
 const VLIEGERS = ['Meeuw', 'Lobby', 'Twijfel', 'Technocraat'];
 const AANMOEDIGING = ['Hoop!', 'Samen!', 'Ja!', 'Dóórgaan!', 'Knuffel ze!', 'Wij zijn er nog!'];
@@ -60,7 +63,7 @@ class Ceremonie {
     const bijKO = (v) => this.knuffelde(v);
     s.events.on('vijandKO', bijKO);
     // De scène wordt hergebruikt voor het volgende level: dan niets van de kerk meenemen.
-    s.events.once('shutdown', () => { s.events.off('vijandKO', bijKO); s.ceremonie = null; s.traagTot = 0; s.muziek = null; });
+    s.events.once('shutdown', () => { if (this.schaduw) this.schaduw.weg(); s.events.off('vijandKO', bijKO); s.ceremonie = null; s.traagTot = 0; s.muziek = null; });
     if (z.has('hoopnu')) { s.time.delayedCall(300, () => geefHoop(s)); return; }
     // De eerste keer: de ceremoniemeester legt het uit. Na een knock-out: meteen verder.
     s.time.delayedCall(600, () => {
@@ -104,6 +107,7 @@ class Ceremonie {
     this.meter.tekst.setText(`HOOP  ·  ${i + 1}/${WAVES.length}  ${this.w.naam.toUpperCase()}`);
     this.banier(`GOLF ${i + 1}: ${this.w.naam.toUpperCase()}`);
     geluid.effect('munt', { toon: 0.6 });
+    if (this.w.schaduwen && new URLSearchParams(location.search).has('schaduw')) s.time.delayedCall(800, () => this.startSchaduwen());
   }
 
   banier(tekst) {
@@ -166,7 +170,7 @@ class Ceremonie {
       if (!v.active) return;
       s.tweens.add({ targets: v, alpha: 0, duration: 500, onComplete: () => v.active && v.ruimOp() });
     });
-    if (this.hoop >= 1) this.waveKlaar();
+    if (this.hoop >= 1) { if (this.w.schaduwen) this.startSchaduwen(); else this.waveKlaar(); }
   }
 
   // Een wolkje gekleurde snippers (kleur van het feest).
@@ -178,6 +182,25 @@ class Ceremonie {
       const hoek = Math.random() * Math.PI * 2; const r = 14 + Math.random() * 18;
       s.tweens.add({ targets: d, x: x + Math.cos(hoek) * r, y: y + Math.sin(hoek) * r - 8, alpha: 0, duration: 600, onComplete: () => d.destroy() });
     }
+  }
+
+  // Het slot van de laatste golf: de vijanden lossen op, en dan komen je buren. Als schaduw.
+  startSchaduwen() {
+    const s = this.s;
+    if (this.schaduw || !this.bezig) return;
+    this.bezig = false;
+    [...this.mijn].forEach((v) => { if (v.active && !v.ko) { this.rook(v.x, v.y - 10); v.ruimOp(); } });
+    this.mijn.clear();
+    s.donkerte = 0.35;
+    this.meter.tekst.setText('JE BUREN?!');
+    this.banier('...JE BUREN?');
+    const zeg = (tekst) => ({ spreker: 'Ceremoniemeester', tekst });
+    s.time.delayedCall(1200, () => s.startGesprek([
+      zeg('Pas op! De void maakt schaduwen van wie je het liefst hebt.'),
+      zeg('Dat zijn je buren niet echt. Laat die schaduwen zien dat jullie samen sterker zijn.'),
+    ], false, () => {
+      this.schaduw = schaduwmaatjes(s, () => { this.schaduw = null; this.bezig = true; this.waveKlaar(); });
+    }));
   }
 
   waveKlaar() {
@@ -232,6 +255,7 @@ class Ceremonie {
     // De hoopmeter.
     const m = this.meter;
     m.vul.width += (m.B * this.hoop - m.vul.width) * Math.min(1, dt * 8);
+    if (this.schaduw && !s.inGesprek) this.schaduw.bijwerken(dt);
     if (!this.bezig || s.inGesprek) { this.vorigeLevens = held.levens; return; }
     // Geraakt? Dan loopt er hoop uit.
     if (this.vorigeLevens != null && held.levens < this.vorigeLevens) {
