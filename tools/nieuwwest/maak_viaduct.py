@@ -120,9 +120,6 @@ def voorkant():
     for x in range(hx0 + 8, hx1 - 4, 22): d.vlak(x, hy0 + 2, x + 10, hy0 + 3, k(255, 252, 230))  # tl-balken
     # achterwand in de hal met blauwe borden
     d.vlak(hx0 + 4, hy0 + 10, hx1 - 4, hy0 + 22, k(196, 188, 170))
-    for bx, s in ((hx0 + 14, 'METRO 50 51'), (hx0 + 116, 'UITGANG')):
-        w = breedte(s, F3) + 6
-        d.vlak(bx, hy0 + 12, bx + w, hy0 + 20, BLAUW); tekst(d, s, bx + 3, hy0 + 14, WIT, F3)
     # poortjes (OV-chippalen) en automaten
     for x in range(hx0 + 18, hx1 - 40, 16):
         d.vlak(x, STRAAT - 24, x + 4, STRAAT - 1, k(90, 92, 104)); d.vlak(x, STRAAT - 24, x + 4, STRAAT - 22, k(236, 196, 40))
@@ -141,6 +138,9 @@ def voorkant():
     for x in range(hx0 + 3, hx1, 28):
         for i in range(14): d.zet(x + i, hy0 + 40 + i, mix(d.haal(x + i, hy0 + 40 + i), WIT, 0.5))
     d.rand(hx0 - 1, hy0 - 1, hx1 + 1, STRAAT + 3)
+    for bx, s in ((hx0 + 14, 'METRO 50 51'), (hx0 + 122, 'UITGANG')):
+        w = breedte(s, F3) + 6
+        d.vlak(bx, hy0 + 12, bx + w, hy0 + 20, BLAUW); tekst(d, s, bx + 3, hy0 + 14, WIT, F3)
     # groot M-bord boven de ingang
     d.vlak(hx0 + 112, hy0 - 12, hx0 + 156, hy0 - 3, BLAUW); d.rand(hx0 + 111, hy0 - 13, hx0 + 157, hy0 - 2)
     d.vlak(hx0 + 114, hy0 - 11, hx0 + 122, hy0 - 4, WIT); tekst(d, 'M', hx0 + 116, hy0 - 11, BLAUW, F3)
