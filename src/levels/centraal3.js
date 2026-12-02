@@ -100,7 +100,7 @@ export const centraal3 = {
       // De rechterrand van het plein: geen kale muur, die tegels zijn onzichtbaar (de camera stopt daar toch).
       scene.lvl.laag.forEachTile((t) => { t.alpha = 0; }, scene, 183, 0, 1, S);
       // De platforms in de arena: alleen van boven (erdoor springen kan), getekend als glazen luifel en een koersbord.
-      [[151, 155, 30, 'luifel'], [176, 180, 30, 'luifel'], [164, 167, 27, 'koersbord']].forEach(([x0, x1, y, soort]) => {
+      [[157, 161, 30, 'luifel'], [175, 179, 30, 'luifel'], [164, 167, 27, 'koersbord']].forEach(([x0, x1, y, soort]) => {
         scene.lvl.laag.forEachTile((t) => { t.alpha = 0; t.setCollision(false, false, true, false); }, scene, x0, y, x1 - x0 + 1, 1);
         const L = x0 * T, R = (x1 + 1) * T, Y = y * T;
         // Q 2-12: getekend (PixelLab): een glazen bushokje en een AEX-koersbord op twee poten. Bovenkant = waar je staat.
@@ -186,7 +186,7 @@ export const centraal3 = {
     "########################################                                                                                                                            ####               #",
     "#########################################                             o  o  o  o  o  o  o                                                                                              #",
     "##########################################                                                                                                                                             #",
-    "###########################################                                                                                                            #####                    #####  #",
+    "###########################################                                                                                                                  #####             #####   #",
     "############################################                                                                                                                                           #",
     "#############################################                                                                                                                                          #",
     "##############################################      C       N                                       C                   N                            C                                 #",

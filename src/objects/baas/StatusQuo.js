@@ -52,7 +52,7 @@ function laad(scene, klaar) {
   los('statusquo_f1_oproepen'); los('statusquo_normaal');
   ['statusquo_f1_koffer', 'statusquo_f1_knip', 'statusquo_f2_zweep', 'statusquo_f2_storm', 'statusquo_f3_maskers'].forEach((k) => strook(k));
   // Projectielen (getekend, met dikke rand, zodat altijd duidelijk is wat je raakt).
-  los('sq_masker'); los('sq_das'); los('sq_daspunt');
+  los('sq_masker'); los('sq_das'); los('sq_daspunt'); los('sq_muur');
   if (!scene.textures.exists('sq_golf')) { L.spritesheet('sq_golf', `${MAP}sq_golf.png`, { frameWidth: 28, frameHeight: 22 }); nodig = true; }
   strook('statusquo_normaal_taunt', 96);
   ['overgang_normaal_f1', 'overgang_f1_f2', 'overgang_f2_f3', 'verslagen'].forEach((k) => strook(`statusquo_${k}`));
@@ -112,12 +112,35 @@ class StatusQuo {
     this.faseTekst = scene.add.text(8, 24, '', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 2 })
       .setOrigin(0, 0).setScrollFactor(0).setDepth(44).setVisible(false);
     this.naam = null;
-    // Het hek dat achter je dichtgaat (zichtbaar, geen onzichtbare muur).
-    this.hek = scene.add.rectangle(this.van, this.vloer, 10, 0, 0x2e2639).setOrigin(0.5, 1).setDepth(9).setStrokeStyle(1, 0x9a96a3);
+    // Q 2-12: de muren van de arena gaan helemaal naar boven en zijn getekend (archiefkasten met rood lint).
+    // Rechts staat hij er altijd (einde van het plein), links schuift hij omhoog als het gevecht begint.
+    // De botsvlakken zijn onzichtbaar; de plaatjes (tileSprites) komen erbovenop zodra ze geladen zijn.
+    this.muurB = 34; this.muurH = this.vloer + 420;
+    this.hek = scene.add.rectangle(this.van, this.vloer, this.muurB - 4, 0).setOrigin(0.5, 1);
     scene.physics.add.existing(this.hek, true);
     this.hek.body.enable = false;
     scene.physics.add.collider(scene.held, this.hek);
+    this.rechts = scene.add.rectangle(this.tot - this.muurB / 2, this.vloer, this.muurB - 4, this.muurH).setOrigin(0.5, 1);
+    scene.physics.add.existing(this.rechts, true);
+    scene.physics.add.collider(scene.held, this.rechts);
+    this.muurL = null; this.muurR = null;
+    laad(scene, () => {
+      if (!scene.textures.exists('sq_muur')) return;
+      this.muurL = scene.add.tileSprite(this.van, this.vloer, 35, Math.max(1, this.hek.height), 'sq_muur').setOrigin(0.5, 1).setDepth(9).setVisible(this.hek.height > 0);
+      this.muurR = scene.add.tileSprite(this.tot, this.vloer, 35, this.muurH, 'sq_muur').setOrigin(1, 1).setDepth(9).setFlipX(true);
+    });
     this.grijs = scene.add.graphics().setDepth(7);
+  }
+
+  // De linkermuur schuift uit de grond omhoog tot boven het beeld; de camera blijft binnen de twee muren.
+  sluitHek() {
+    const s = this.scene; const h = { v: this.hek.height };
+    s.tweens.add({ targets: h, v: this.muurH, duration: 700, ease: 'Cubic.out', onUpdate: () => {
+      this.hek.setSize(this.muurB - 4, h.v); this.hek.setOrigin(0.5, 1); this.hek.body.enable = true; this.hek.body.updateFromGameObject();
+      if (this.muurL) this.muurL.setVisible(true).setSize(35, Math.max(1, h.v));
+    } });
+    if (s.cameras.main.shake) s.cameras.main.shake(250, 0.004);
+    s.cameras.main.setBounds(this.van - 18, -400, this.tot - this.van + 18, s.lvl.hoogte + 400);
   }
 
   get sprite() { return !!this.beeld.anims; }
@@ -152,13 +175,11 @@ class StatusQuo {
     this.filmAan();
     if (opties.zonderPraten) {
       // Na de voorfase (systems/StatusQuoVoid.js): hij staat er al en het praten is gedaan. Hek dicht en opladen.
-      s.tweens.add({ targets: this.hek, height: 7 * TEGEL, duration: 500, onUpdate: () => { this.hek.setSize(10, this.hek.height); this.hek.setOrigin(0.5, 1); this.hek.body.enable = true; this.hek.body.updateFromGameObject(); } });
-      s.cameras.main.setBounds(this.van - 8, -400, this.tot - this.van + 8, s.lvl.hoogte + 400);
+      this.sluitHek();
       this.powerUp();
       return;
     }
-    s.tweens.add({ targets: this.hek, height: 7 * TEGEL, duration: 500, onUpdate: () => { this.hek.setSize(10, this.hek.height); this.hek.setOrigin(0.5, 1); this.hek.body.enable = true; this.hek.body.updateFromGameObject(); } });
-    s.cameras.main.setBounds(this.van - 8, -400, this.tot - this.van + 8, s.lvl.hoogte + 400);
+    this.sluitHek();
     this.beeld.setVisible(true).setAlpha(0);
     this.kijkNaar((this.held.x + this.beeld.x) / 2);   // jullie allebei in beeld
     this.rook(this.beeld.x, this.vloer, 16);
