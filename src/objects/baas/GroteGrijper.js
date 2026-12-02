@@ -226,7 +226,8 @@ export class GroteGrijper {
   }
 
   maakBewoners() {
-    const wie = ['nd_oogst', 'nd_tuindorp'].filter((k) => this.bestaat(k));
+    // Q 2-12: de boerin en een oudere buurman met een plantje (figuur naar een echt mens, geen naam in het spel).
+    const wie = ['nd_oogst', 'nd_veldbuur'].filter((k) => this.bestaat(k));
     wie.forEach((sleutel, i) => {
       const x = this.links + 26 + i * 16;
       const b = this.s.add.sprite(x, this.vloer + 40, sleutel).setOrigin(0.5, 1).setScale(0.9).setDepth(2);
