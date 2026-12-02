@@ -18,10 +18,15 @@ import { geluid } from '../geluid/Geluid.js';
 import { wereldRecord } from '../systems/Score.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 import { gaNaar } from '../systems/Wissel.js';
-import { westOpen, maakWest } from '../kaart/ArenaKeuze.js';
+import { westOpen, openLobby } from '../kaart/ArenaKeuze.js';
 
 const TEKST = { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' };
 const KLEUR = { F: '#3fa39b', E: '#e8a87c', B: '#9a96a3', A: '#d64045', N: '#8bbd5a', K: '#7fb4d9', M: '#8a5ab5', T: '#f2b33d' };
+// West (Q 2-12): geen verhaal-plek maar de online ladder met de vijf arena's (src/arena, kaart/ArenaKeuze.js).
+const WEST = {
+  id: 'west', stadsdeel: 'E', naam: 'West', plek: "Arena's van West", sector: 'Online vechten',
+  punt: [4.851, 52.379], route: [], arena: true,
+};
 const KAART_X = 300;   // rechts daarvan staat het kaartje met uitleg
 const OP = 3;          // zo ver komt het gekozen stadsdeel omhoog
 
@@ -54,6 +59,9 @@ export class KaartScene extends Phaser.Scene {
       const dichtTekst = void_ && !p.geheim ? 'Alles is grijs.' : null;
       return { p, bestaat, open, gedaan: klaar.includes(p.level) || (p.geheim && heeftHoop()), vorigeNaam, dichtTekst };
     });
+    // West (Q 2-12): gewoon een stadsdeel om te kiezen, na het uitspelen. Daar is de online ladder (de arena's).
+    this.knoppen.push({ p: WEST, bestaat: true, open: !void_ && westOpen(klaar, alles), gedaan: false, vorigeNaam: 'Zuid',
+      dichtTekst: void_ ? 'Alles is grijs.' : null });
     const perDeel = Object.fromEntries(this.knoppen.map((k) => [k.p.stadsdeel, k]));
 
     // De stadsdelen, van noord naar zuid (zodat de zijkanten goed over elkaar vallen).
@@ -77,7 +85,7 @@ export class KaartScene extends Phaser.Scene {
     // Routes als stippelpad (metro) of golfjes (pont), alleen naar plekken die open zijn.
     const pad = this.add.graphics().setDepth(42);
     this.knoppen.forEach(({ p, open }, i) => {
-      if (i === 0 || !open) return;
+      if (i === 0 || !open || !p.route.length) return;
       const pt = p.route.map((q) => this.naarKaart(q));
       let tel = 0;
       for (let s = 1; s < pt.length; s++) {
@@ -105,8 +113,8 @@ export class KaartScene extends Phaser.Scene {
     });
 
     this.maakNamen(data);
-    // West (Q 2-12): na het uitspelen de arena (alleen samen), anders nog op slot.
-    if (westOpen(klaar, alles)) maakWest(this, data, this.delen); else this.maakDlc(data);
+    // West nog dicht: op slot met "DLC" (Q 1-12).
+    if (!this.knoppen.find((k) => k.p === WEST).open) this.maakDlc(data);
     this.maakWolken();
 
     // Pijltje boven de gekozen plek.
@@ -208,6 +216,7 @@ export class KaartScene extends Phaser.Scene {
     const stijl = { fontFamily: 'VT323', fontSize: '10px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 3 };
     // Waar de spelden zitten, met ruimte voor het vinkje (rechtsboven) en het pijltje erboven.
     const bezet = this.knoppen.map(({ x, y }) => new Phaser.Geom.Rectangle(x - 7, y - 19, 18, 26));
+    bezet.push(new Phaser.Geom.Rectangle(0, 0, 48, 16));   // het knopje 'wie is er online' linksboven (HalMenu.js)
     const geplaatst = [];
     Object.entries(data.stadsdelen).forEach(([c, d]) => {
       const [ix, iy] = d.icoon;
@@ -233,7 +242,8 @@ export class KaartScene extends Phaser.Scene {
     this.kaartje = k;
     k.add(this.add.rectangle(x, 0, b + 2, HOOGTE, 0x1a1423).setOrigin(0));
     k.add(this.add.rectangle(x + 2, 2, b - 2, HOOGTE - 4, 0x2e2639).setOrigin(0).setStrokeStyle(1, 0x6e6a7c));
-    k.add(this.add.text(x + 7, 5, 'KIES JE\nBESTEMMING', { ...TEKST, fontSize: '7px', lineSpacing: -3, color: '#f2b33d' }));
+    // Bovenin staan de knoppen (volledig scherm, ranglijst, pauze): de kop eronder, op één regel (Q 2-12).
+    k.add(this.add.text(x + 1 + b / 2, 22, 'KIES JE BESTEMMING', { ...TEKST, fontSize: '6px', color: '#f2b33d' }).setOrigin(0.5));
     this.band = this.add.rectangle(x + 6, 32, b - 10, 16, 0xffffff).setOrigin(0).setStrokeStyle(1, 0x1a1423);
     this.naam = this.add.text(x + 1 + b / 2, 40, '', { ...TEKST, fontSize: '9px', fontStyle: 'bold', color: '#1a1423' }).setOrigin(0.5);
     this.plaatje = this.add.image(x + 1 + b / 2, 76, 'icoon_F').setScale(2);
@@ -263,7 +273,7 @@ export class KaartScene extends Phaser.Scene {
   samen() {
     const k = this.knoppen[this.keuze];
     if (this.onderweg || this.samenOpen || this.arenaPaneel) return;
-    if (!k.open) { this.instappen(); return; }   // dicht: zelfde schudje als bij instappen
+    if (!k.open || k.p.arena) { this.instappen(); return; }   // dicht: zelfde schudje als bij instappen
     if (kamer.aan) { this.instappen(); return; }
     this.samenOpen = true;
     this.input.keyboard.enabled = false;
@@ -302,11 +312,13 @@ export class KaartScene extends Phaser.Scene {
     this.sector.setY(this.plek.y + this.plek.height + 4);
     let onder = this.sector.y + this.sector.height + 4;
     if (st[0]) { this.status.setY(onder + this.status.height / 2); onder += this.status.height; }
-    const record = wereldRecord(p.id);
-    this.record.setVisible(bestaat).setText(record ? `Highscore ${record.toLocaleString('nl-NL')}` : 'Nog geen score')
+    const record = p.arena ? 0 : wereldRecord(p.id);
+    this.record.setVisible(bestaat && !p.arena).setText(record ? `Highscore ${record.toLocaleString('nl-NL')}` : 'Nog geen score')
       .setColor(record ? '#ffe14a' : '#8a8690');
     this.record.setY(Math.min(onder + 2 + this.record.height / 2, 174 - this.record.height / 2));
-    this.knop.setText(open ? 'INSTAPPEN' : 'DICHT').setBackgroundColor(open ? '#f2b33d' : '#4a4458');
+    this.knop.setText(!open ? 'DICHT' : p.arena ? 'ZOEK SPELERS' : 'INSTAPPEN').setBackgroundColor(open ? '#f2b33d' : '#4a4458');
+    // In West speel je altijd online (de ladder), dus geen aparte samen-knop.
+    this.samenKnop.setVisible(!p.arena);
   }
 
   zak(c) {
@@ -324,6 +336,7 @@ export class KaartScene extends Phaser.Scene {
       this.tweens.add({ targets: this.knop, x: this.knop.x + 3, duration: 50, yoyo: true, repeat: 2 });
       return;
     }
+    if (k.p.arena) { openLobby(this); return; }
     geluid.effect('dubbelsprong');
     this.onderweg = true;
     this.pijl.setVisible(false);
