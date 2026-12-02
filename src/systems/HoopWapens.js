@@ -42,7 +42,7 @@ function palet(scene, sleutels) {
   return p;
 }
 
-function schilder(scene, sleutel, regel, lichaam) {
+function schilder(scene, sleutel, regel, lichaam, donkerRand = false) {
   if (!scene.textures.exists(sleutel)) return;
   const tex = scene.textures.get(sleutel);
   if (tex.hoopZw) return;
@@ -61,11 +61,13 @@ function schilder(scene, sleutel, regel, lichaam) {
     d[i] = d[i + 1] = d[i + 2] = k; d[i + 3] = 255;
     wapen[n] = 1;
   }
-  // Een witte rand om het wapen heen (alleen waar het leeg is), zoals om de hoopvlam.
+  // Een witte rand om het wapen heen, zoals om de hoopvlam. Bij de handschoenen en de schijven (Q 2-12: frisbees
+  // houden een wit randje) wordt ook hun donkere omlijning wit, anders zie je de rand niet.
+  const donker = (n) => d[n * 4 + 3] >= 30 && Math.max(d[n * 4], d[n * 4 + 1], d[n * 4 + 2]) < 80;
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < B; x++) {
       const n = y * B + x;
-      if (wapen[n] || d[n * 4 + 3] >= 30) continue;
+      if (wapen[n] || (d[n * 4 + 3] >= 30 && !(donkerRand && donker(n)))) continue;
       if ((x > 0 && wapen[n - 1]) || (x < B - 1 && wapen[n + 1]) || (y > 0 && wapen[n - B]) || (y < H - 1 && wapen[n + B])) {
         d[n * 4] = d[n * 4 + 1] = d[n * 4 + 2] = 255; d[n * 4 + 3] = 255;
       }
@@ -84,6 +86,6 @@ export function hoopWapens(scene) {
   const lichaam = palet(scene, sleutels.filter((k) => /^held_/.test(k)));
   sleutels.filter((k) => /^heldz_/.test(k)).concat(['zwaard']).forEach((k) => schilder(scene, k, REGELS.sterk, lichaam));
   ['snel', 'ver'].forEach((id) => {
-    [`fig_${id}_za`, `fig_${id}_zg`, `fig_${id}_zh`, `item_${id}`].forEach((k) => schilder(scene, k, REGELS[id]));
+    [`fig_${id}_za`, `fig_${id}_zg`, `fig_${id}_zh`, `item_${id}`].forEach((k) => schilder(scene, k, REGELS[id], null, true));
   });
 }
