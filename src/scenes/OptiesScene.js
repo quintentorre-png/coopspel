@@ -5,6 +5,7 @@ import { geluid } from '../geluid/Geluid.js';
 import { wisVoortgang } from '../kaart/plekken.js';
 import { kanVolScherm, isVolScherm, wisselVolScherm } from '../systems/App.js';
 import { isOntgrendeld, ontgrendelAlles, wisOpslag } from '../systems/Ontgrendel.js';
+import { toonVraag, sluitVraag } from '../ui/Vraag.js';
 
 const TEKST = { fontFamily: 'monospace', fontSize: '9px', color: '#efeae0' };
 
@@ -131,47 +132,8 @@ export class OptiesScene extends Phaser.Scene {
     }
   }
 
-  // Een vraag met JA en NEE. Pijltjes links/rechts en spatie, of tikken. Esc = nee.
-  toonVraag(kop, tekst, ja, doeJa) {
-    this.vraag = this.add.container(0, 0).setDepth(50);
-    const b = 250; const h = 112; const x = (BREEDTE - b) / 2; const y = (HOOGTE - h) / 2;
-    this.vraag.add(this.add.rectangle(0, 0, BREEDTE, HOOGTE, 0x000000, 0.55).setOrigin(0).setInteractive());
-    this.vraag.add(this.add.rectangle(x, y, b, h, 0x2e2639).setOrigin(0).setStrokeStyle(2, 0xff8a7a));
-    this.vraag.add(this.add.text(BREEDTE / 2, y + 12, kop, { ...TEKST, fontSize: '11px', fontStyle: 'bold', color: '#ff8a7a' }).setOrigin(0.5));
-    this.vraag.add(this.add.text(BREEDTE / 2, y + 26, tekst, { ...TEKST, align: 'center', wordWrap: { width: b - 24 }, lineSpacing: 2 }).setOrigin(0.5, 0));
-    const knoppen = [[ja, doeJa], ['Nee', () => this.sluitVraag()]].map(([t, f], i) => {
-      const kx = BREEDTE / 2 + (i === 0 ? -58 : 58); const ky = y + h - 16;
-      const r = this.add.rectangle(kx, ky, 100, 18, 0x1a1423).setStrokeStyle(1, 0xc8c4c8).setInteractive({ useHandCursor: true });
-      const l = this.add.text(kx, ky, t, { ...TEKST, fontStyle: 'bold' }).setOrigin(0.5);
-      r.on('pointerover', () => kies(i));
-      r.on('pointerdown', () => { kies(i); doe(); });
-      this.vraag.add([r, l]);
-      return { r, l, f };
-    });
-    let keuze = 1;   // standaard op NEE, zodat je het niet per ongeluk doet
-    const kies = (i) => {
-      keuze = i;
-      knoppen.forEach((k, j) => { k.r.setStrokeStyle(j === i ? 2 : 1, j === i ? 0xf2b33d : 0xc8c4c8); k.l.setColor(j === i ? '#ffffff' : '#c8c4c8'); });
-    };
-    const doe = () => { const f = knoppen[keuze].f; if (keuze === 0) this.sluitVraag(); f(); };
-    kies(1);
-    this.vraagToets = (e) => {
-      if (e.repeat) return;
-      if (['ArrowLeft', 'ArrowRight'].includes(e.code)) kies(1 - keuze);
-      else if (['Space', 'Enter', 'KeyX'].includes(e.code)) doe();
-      else if (['Escape', 'KeyP'].includes(e.code)) this.sluitVraag();
-    };
-    // Pas een tel later luisteren, anders telt de toets waarmee je hier kwam al mee.
-    this.time.delayedCall(60, () => this.vraagToets && this.input.keyboard.on('keydown', this.vraagToets));
-  }
-
-  sluitVraag() {
-    if (this.vraagToets) this.input.keyboard.off('keydown', this.vraagToets);
-    this.vraagToets = null;
-    if (this.vraag) this.vraag.destroy();
-    // Even wachten, zodat dezelfde toets niet ook nog een regel in het menu kiest.
-    this.time.delayedCall(60, () => { this.vraag = null; });
-  }
+  toonVraag(kop, tekst, ja, doeJa) { toonVraag(this, kop, tekst, ja, doeJa); }
+  sluitVraag() { sluitVraag(this); }
 
   melding(t) {
     const m = this.add.text(BREEDTE / 2, HOOGTE - 18, t, {
