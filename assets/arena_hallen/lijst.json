@@ -1,11 +1,12 @@
 {
  "_uitleg": "Arena West: De Hallen (oude tramremise). Gemaakt met tools/arena/maak.py.",
  "erft": "nieuwwest",
- "lucht": "#201118",
+ "lucht": "#24191a",
  "plaatjes": {
-  "ding_kraam_brood": "dingen/kraam_brood.png",
-  "ding_kraam_koffie": "dingen/kraam_koffie.png",
-  "ding_oudetram": "dingen/oudetram.png",
+  "ding_wok": "dingen/wok.png",
+  "ding_pannenkoek": "dingen/pannenkoek.png",
+  "ding_tram": "dingen/tram.png",
+  "ding_tafel": "dingen/tafel.png",
   "ding_galerij_l": "dingen/galerij_l.png",
   "ding_galerij_r": "dingen/galerij_r.png"
  },
@@ -17,7 +18,7 @@
    "factor": 1,
    "factorY": 1,
    "herhaal": false,
-   "y": 0
+   "y": 64
   }
  ]
 }

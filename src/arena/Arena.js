@@ -410,14 +410,15 @@ class Arena {
     if (this.gevaren && this.fase === 'vecht') {
       if (!this.uit && !s.verdrinkt) {
         const g = this.gevaren.raakt(s.held.raakVak, s.held);
-        // duw = een mensenmassa die je opzij duwt (geen hartje), anders een echte klap.
+        // duw = een mensenmassa die je opzij duwt (geen hartje), stuiter = van een huizenbubbel omhoog, anders een klap.
         if (g && g.duw) s.held.x += g.duw * dt;
+        else if (g && g.stuiter) { s.held.body.setVelocityY(-g.stuiter); s.held.luchtSprongen = Math.max(s.held.luchtSprongen || 0, 1); }
         else if (g) this.geraakt(g.x, g.k || 2, g.schade || 1);
       }
       if (kamer.ikBenBaas) this.bots.forEach((b) => {
         if (b.uit) return;
         const g = this.gevaren.raakt(b.lijf, b);
-        if (g && g.duw) b.x += g.duw * dt; else if (g) b.raak(g.x, g.k || 2);
+        if (g && g.duw) b.x += g.duw * dt; else if (g && g.stuiter) b.body.setVelocityY(-g.stuiter); else if (g) b.raak(g.x, g.k || 2);
       });
     }
     // Uit de arena gevallen (onder de wereld): een hartje kwijt en terug.

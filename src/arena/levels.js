@@ -1,136 +1,145 @@
-// De arena's in West (Q 2-12). Elk is 30 tegels breed en 15 hoog (480 x 240): iets breder dan het scherm.
-// Alles wat je ziet is getekend (assets/arena_<naam>/); de tegels zijn onzichtbaar, platforms zijn dingen
-// (dingen: alleen van boven, eigenDingen met vlakken in pixels van het plaatje).
-// Testen: ?arena=ring (westerpark, pontsteiger, sloterdijk, hallen). Zie src/arena/Arena.js.
+// De arena's in West (Q 2-12, ronde 2 na de kritiek van Q): groter dan het scherm, met veel hoogte.
+// Alles wat je ziet is getekend (assets/arena_<naam>/, gemaakt met tools/arena/maak.py); de tegels zijn
+// onzichtbaar, platforms zijn dingen (eigenDingen met vlakken in pixels van het plaatje: [van x, tot x, hoogte]).
+// Plaatsen: x = midden in tegels (pixel = x * 16 + 8), y = onderkant in tegels (pixel = y * 16).
+// Testen: ?arena=ring (westerpark, pontsteiger, sloterdijk, hallen), &overzicht = alles in beeld. Zie Arena.js.
 import { arena } from './Arena.js';
 import { ringGevaren } from './gevaren/ring.js';
 import { westerparkGevaren } from './gevaren/westerpark.js';
 import { pontsteigerGevaren } from './gevaren/pontsteiger.js';
 import { sloterdijkGevaren } from './gevaren/sloterdijk.js';
 
-const VOL = '##############################';
-const LEEG = '                              ';
-const leeg = (n) => Array.from({ length: n }, () => LEEG);
-// Een rij met vaste grond op de plekken van 'stukken' ([van, tot] in tegels), de rest leeg (water).
-const rij = (stukken) => Array.from({ length: 30 }, (_, x) => (stukken.some(([a, b]) => x >= a && x <= b) ? '#' : ' ')).join('');
+// Een kaart van b x h tegels: onderin 'vloer' rijen met grond op de plekken van 'stukken' ([van, tot] in
+// tegels; zonder stukken overal grond). Waar geen grond is, is water.
+function kaart(b, h, vloer, stukken = [[0, b - 1]]) {
+  const leeg = ' '.repeat(b);
+  const rij = Array.from({ length: b }, (_, x) => (stukken.some(([a, c]) => x >= a && x <= c) ? '#' : ' ')).join('');
+  const rijen = Array.from({ length: h - vloer }, () => leeg);
+  rijen[h - vloer - 1] = '  P' + leeg.slice(3);
+  return [...rijen, ...Array.from({ length: vloer }, () => rij)];
+}
 
-function basis(naam, art, opzet, extra) {
+function basis(naam, art, b, h, opzet, extra) {
   return {
     naam, art, pvp: true, geenHerstel: true, geenMaatjes: true, toonNamen: false,
     vaardigheden: { zwaard: true, dubbelsprong: true, schildstoot: true, bliksem: true, haak: true },
-    kamers: [{ naam: 'arena', vanX: 0, totX: 29 }],
+    kamers: [{ naam: 'arena', vanX: 0, totX: b - 1 }],
     tegelsoorten: [{ soort: 'vloer' }],
-    onzichtbaar: Array.from({ length: 15 }, (_, y) => ({ vanX: 0, totX: 29, y })),
+    onzichtbaar: Array.from({ length: h }, (_, y) => ({ vanX: 0, totX: b - 1, y })),
     systemen: [arena(opzet)],
     ...extra,
   };
 }
 
-// De Ring (A10 West): de weg is de vloer. Een portaal met twee blauwe borden (loopbrug erop, ladders in de poten),
-// twee routebordjes op palen, en lantaarnpalen langs de weg om aan te haken.
-export const arena_ring = basis('De Ring', 'arena_ring', {
+// De Ring (A10 West), 720 x 320: de weg is de vloer (288). Twee portalen op verschillende hoogte met een gat
+// ertussen (ladders in de poten), routebordjes op palen, en hoge lantaarnpalen aan de randen (arm om op te staan). Auto's, busjes, vrachtwagens en scooters op echte maat (gevaren/ring.js).
+export const arena_ring = basis('De Ring', 'arena_ring', 45, 20, {
   gevaren: ringGevaren,
-  spawns: [[4, 13], [25, 13], [15, 5]],
+  spawns: [[5, 18], [40, 18], [12.6, 6.9]],
 }, {
-  kaart: [...leeg(12), '  P                           ', VOL, VOL],
+  kaart: kaart(45, 20, 2),
   eigenDingen: {
-    portaal: { b: 304, h: 128, vlakken: [[0, 303, 120]], klim: [[7, 120, 0], [296, 120, 0]] },
-    routebord: { b: 19, h: 64, vlakken: [[0, 18, 63]] },
-    ringlamp: { b: 31, h: 107, vlakken: [[8, 30, 105]] },
-    ringlamp_r: { b: 31, h: 107, vlakken: [[0, 22, 105]] },
+    portaal_l: { b: 220, h: 178, vlakken: [[0, 219, 177]], klim: [[9, 177, 0], [211, 177, 0]] },
+    portaal_r: { b: 220, h: 152, vlakken: [[0, 219, 99], [12, 106, 150], [114, 208, 150]], klim: [[9, 99, 0], [211, 99, 0]] },
+    routebord: { b: 19, h: 70, vlakken: [[0, 18, 69]] },
+    ringlamp: { b: 51, h: 176, vlakken: [[0, 50, 172]], klim: [[8, 172, 0]] },
+    ringlamp_r: { b: 51, h: 176, vlakken: [[0, 50, 172]], klim: [[42, 172, 0]] },
   },
   dingen: [
-    { soort: 'portaal', x: 14.5 }, { soort: 'routebord', x: 8 }, { soort: 'routebord', x: 21 },
-    { soort: 'ringlamp', x: 1 }, { soort: 'ringlamp_r', x: 28 },
-  ],
-  haakpunten: [
-    { x: 1.8, y: 7.4, stijl: 'lamp', kabelTot: 6.2 }, { x: 26.7, y: 7.4, stijl: 'lamp', kabelTot: 6.2 },
-    { x: 14.5, y: 1.6, stijl: 'lamp' },
+    { soort: 'ringlamp', x: 1.5, y: 18 }, { soort: 'ringlamp_r', x: 42.5, y: 18 },
+    { soort: 'routebord', x: 4.4, y: 18 }, { soort: 'routebord', x: 40.1, y: 18 },
+    { soort: 'portaal_l', x: 12.6, y: 18 }, { soort: 'portaal_r', x: 31.4, y: 18 },
   ],
 });
 
-// Westerpark: links de oever met de grote plataan (twee takken en de kruin om op te staan), rechts het café van
-// de Westergasfabriek (terras en dak). In het midden de vijver met een rieteilandje waar de reiger staat.
-export const arena_westerpark = basis('Westerpark', 'arena_westerpark', {
+// Westerpark, 640 x 320: links de oever met de grote plataan, rechts de treurwilg, allebei met takken om op
+// te staan. In het midden de vijver met een houten boogbrug. De reiger staat op de brug of in het ondiepe water.
+export const arena_westerpark = basis('Westerpark', 'arena_westerpark', 40, 20, {
   gevaren: westerparkGevaren,
-  spawns: [[3, 13], [26, 13], [6.5, 8.2]],
+  spawns: [[3, 18], [37, 18], [20.75, 16]],
 }, {
-  kaart: [...leeg(12), '  P                           ', rij([[0, 8], [14, 15], [22, 29]]), rij([[0, 8], [14, 15], [22, 29]])],
+  kaart: kaart(40, 20, 2, [[0, 11], [31, 39]]),
   eigenDingen: {
-    plataan: { b: 123, h: 131, vlakken: [[96, 121, 89], [98, 122, 51], [24, 80, 127]] },
-    gascafe: { b: 109, h: 107, vlakken: [[0, 26, 52], [28, 64, 94]] },
-    rieteiland: { b: 47, h: 32, vlakken: [] },
+    plataan: { b: 205, h: 230, vlakken: [[0, 54, 76], [0, 54, 141], [142, 204, 110], [148, 204, 181], [44, 172, 221]] },
+    wilg: { b: 205, h: 240, vlakken: [[0, 50, 197], [0, 100, 136], [112, 195, 99], [128, 204, 153], [56, 150, 234]] },
+    brug: { b: 150, h: 43, vlakken: [[0, 24, 22], [24, 50, 28], [50, 100, 32], [100, 126, 28], [126, 150, 22]] },
   },
   dingen: [
-    { soort: 'plataan', x: 3.4 }, { soort: 'gascafe', x: 25.6 },
-    { soort: 'rieteiland', x: 14.5, y: 13.6, decor: true, diepte: 13 },
+    { soort: 'plataan', x: 5.75, y: 18 }, { soort: 'wilg', x: 33.75, y: 18 },
+    { soort: 'brug', x: 20.75, y: 18.25 },
   ],
-  haakpunten: [{ x: 23.2, y: 6.6, stijl: 'lamp', kabelTot: 6.1 }],
 });
 
-// Pontsteiger (Houthavens): de kade met het wachthokje en een oude havenkraan, een brede houten steiger het IJ op.
-// De pont legt aan het eind van de steiger aan (zie gevaren/pontsteiger.js).
-export const arena_pontsteiger = basis('Pontsteiger', 'arena_pontsteiger', {
+// Pontsteiger (Houthavens), 640 x 320: de kade met het wachthokje, een houten steiger, en in het midden een
+// drijvende havenkraan (dek, machinehuis, cabine, giek en haak). Rechts legt de pont aan. Huizenbubbels zweven
+// boven het water: erop springen = stuiteren, ertegenaan = au (gevaren/pontsteiger.js).
+export const arena_pontsteiger = basis('Pontsteiger', 'arena_pontsteiger', 40, 20, {
   gevaren: pontsteigerGevaren,
-  spawns: [[1.5, 12], [15, 12], [3.3, 9.2]],
+  spawns: [[2.5, 17], [10.2, 17], [22.3, 14.9]],
 }, {
-  kaart: [...leeg(11), '  P                           ', rij([[0, 6]]), rij([[0, 6]]), rij([[0, 6]])],
+  kaart: kaart(40, 20, 3, [[0, 5]]),
   eigenDingen: {
-    pontsteiger: { b: 187, h: 45, vlakken: [[0, 186, 37]] },
+    steiger: { b: 150, h: 45, vlakken: [[0, 149, 37]] },
     wachthokje: { b: 60, h: 45, vlakken: [[0, 59, 44]] },
-    havenkraan: { b: 118, h: 176, vlakken: [] },
+    kraan: { b: 238, h: 192, vlakken: [[5, 232, 34], [18, 88, 68], [70, 112, 133], [8, 37, 163], [40, 95, 162], [95, 150, 170], [150, 210, 179]] },
   },
   dingen: [
-    { soort: 'havenkraan', x: 3.2, y: 12, decor: true, diepte: -3 },
-    { soort: 'pontsteiger', x: 12.34, y: 14.3125 },
-    { soort: 'wachthokje', x: 3.3, y: 12 },
-    { soort: 'lamp', x: 17.2, y: 12 },
+    { soort: 'steiger', x: 10.2, y: 19.3125 },
+    { soort: 'wachthokje', x: 2.3, y: 17 },
+    { soort: 'kraan', x: 22.3, y: 19.125 },
   ],
-  haakpunten: [{ x: 6.4, y: 6, stijl: 'kraanhaak', kabelTot: 1.4 }],
+  haakpunten: [{ x: 28.9, y: 11.2, stijl: 'kraanhaak', kabelTot: 7.8 }],
 });
 
-// Station Sloterdijk: drie verdiepingen. Beneden de hal (incheckpalen), in het midden twee perrons met roltrappen
-// ertussen, bovenin het hoge perron langs het spoor (zie gevaren/sloterdijk.js).
-export const arena_sloterdijk = basis('Station Sloterdijk', 'arena_sloterdijk', {
+// Station Sloterdijk, 560 x 320 (de eerste schets): drie verdiepingen. Beneden de hal (288) met incheckpalen,
+// in het midden twee perrons (224) met roltrappen, bovenin het hoge perron langs het spoor (144) en het blauwe
+// NS-bord ertussen. Op het spoor: eerst het waarschuwingslicht, dan een trein die voorbij raast of rustig stopt
+// (gevaren/sloterdijk.js). Op de trein kun je niet staan.
+export const arena_sloterdijk = basis('Station Sloterdijk', 'arena_sloterdijk', 35, 20, {
   gevaren: sloterdijkGevaren,
-  spawns: [[3, 13], [26, 13], [15, 5.5]],
+  spawns: [[3, 18], [32, 18], [17.5, 9]],
 }, {
-  kaart: [...leeg(12), '  P                           ', VOL, VOL],
+  kaart: kaart(35, 20, 2),
   eigenDingen: {
-    perron_m: { b: 153, h: 10, vlakken: [[0, 152, 9]] },
-    perron_b: { b: 480, h: 12, vlakken: [[0, 479, 11]] },
+    perron_m: { b: 176, h: 12, vlakken: [[0, 175, 11]] },
+    perron_b: { b: 560, h: 14, vlakken: [[0, 559, 10]] },
     roltrap_l: { b: 74, h: 59, vlakken: [], trap: [14, 64, 74, 2] },
     roltrap_r: { b: 74, h: 59, vlakken: [], trap: [0, 2, 60, 64] },
     incheckpaal: { b: 10, h: 26, vlakken: [[0, 9, 25]] },
+    nsbord: { b: 46, h: 61, vlakken: [[2, 44, 16]] },
   },
   dingen: [
-    { soort: 'perron_m', x: 4.28, y: 9.625 }, { soort: 'perron_m', x: 24.78, y: 9.625 },
-    { soort: 'perron_b', x: 14.5, y: 6.25 },
-    { soort: 'roltrap_l', x: 10.94 }, { soort: 'roltrap_r', x: 18.56 },
-    { soort: 'incheckpaal', x: 4 }, { soort: 'incheckpaal', x: 25 },
+    { soort: 'perron_m', x: 5, y: 14.75 }, { soort: 'perron_m', x: 29, y: 14.75 },
+    { soort: 'perron_b', x: 17, y: 9.625 },
+    { soort: 'roltrap_l', x: 12.8, y: 18 }, { soort: 'roltrap_r', x: 21.2, y: 18 },
+    { soort: 'incheckpaal', x: 3.5, y: 18 }, { soort: 'incheckpaal', x: 30.5, y: 18 },
+    { soort: 'nsbord', x: 17, y: 13.44 },
   ],
-  haakpunten: [{ x: 9.5, y: 1.4, stijl: 'lamp' }, { x: 19.5, y: 1.4, stijl: 'lamp' }],
+  haakpunten: [{ x: 8.5, y: 5, stijl: 'lamp' }, { x: 25.5, y: 5, stijl: 'lamp' }],
 });
 
-// De Hallen (oude tramremise, Q 2-12: 'prima zoals het vorige ontwerp', geen gimmick): twee kraampjes,
-// galerijen langs de muren, een oude tram als decor (het dak is een platform) en hanglampen om aan te haken.
-export const arena_hallen = basis('De Hallen', 'arena_hallen', {
-  spawns: [[3, 13], [26, 13], [15, 9]],
+// De Hallen (oude tramremise), 560 x 288, zoals de eerste schets: links de WOK-kraam met vuur, rechts de
+// PANNENKOEK-kraam, in het midden de oude rode tram, lange tafels vooraan en galerijen hoog langs de muren.
+// Hanglampen om aan te haken. Geen gimmick (Q 2-12).
+export const arena_hallen = basis('De Hallen', 'arena_hallen', 35, 18, {
+  spawns: [[2, 16], [33, 16], [17, 9.35]],
 }, {
-  kaart: [...leeg(12), '  P                           ', VOL, VOL],
+  kaart: kaart(35, 18, 2),
   eigenDingen: {
+    wok: { b: 193, h: 112, vlakken: [[8, 185, 110]] },
+    pannenkoek: { b: 210, h: 117, vlakken: [[10, 200, 112]] },
+    tram: { b: 243, h: 116, vlakken: [[12, 232, 84]] },
+    tafel: { b: 246, h: 70, vlakken: [[2, 244, 52], [18, 118, 28], [128, 228, 28]] },
     galerij_l: { b: 106, h: 39, vlakken: [[0, 105, 28]] },
     galerij_r: { b: 106, h: 39, vlakken: [[0, 105, 28]] },
-    kraam_brood: { b: 75, h: 62, vlakken: [[8, 68, 61]] },
-    kraam_koffie: { b: 72, h: 67, vlakken: [[8, 66, 66]] },
-    oudetram: { b: 177, h: 66, vlakken: [[14, 164, 48]] },
   },
   dingen: [
-    { soort: 'oudetram', x: 14.5, diepte: -2.5 },
-    { soort: 'kraam_brood', x: 4.2 }, { soort: 'kraam_koffie', x: 24.8 },
-    { soort: 'galerij_l', x: 2.8, y: 8.4 }, { soort: 'galerij_r', x: 26.2, y: 8.4 },
+    { soort: 'tram', x: 17, y: 14.6, diepte: -2.5 },   // achterin, iets hoger (op de oude remise-sporen achter de tafels)
+    { soort: 'wok', x: 5.75, y: 16 }, { soort: 'pannenkoek', x: 27.94, y: 16 },
+    { soort: 'tafel', x: 17, y: 16 },
+    { soort: 'galerij_l', x: 2.8, y: 7.3 }, { soort: 'galerij_r', x: 31.2, y: 5.7 },
   ],
-  haakpunten: [{ x: 8.5, y: 3.2, stijl: 'lamp' }, { x: 20.5, y: 3.2, stijl: 'lamp' }],
+  haakpunten: [{ x: 11, y: 5.5, stijl: 'lamp' }, { x: 23, y: 5.5, stijl: 'lamp' }],
 });
 
 export const ARENAS = { arena_ring, arena_westerpark, arena_pontsteiger, arena_sloterdijk, arena_hallen };

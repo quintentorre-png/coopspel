@@ -1,11 +1,11 @@
 {
  "_uitleg": "Arena West: Pontsteiger (Houthavens). Gemaakt met tools/arena/maak.py.",
  "erft": "nieuwwest",
- "lucht": "#505e79",
+ "lucht": "#465570",
  "plaatjes": {
-  "ding_pontsteiger": "dingen/pontsteiger.png",
+  "ding_steiger": "dingen/steiger.png",
   "ding_wachthokje": "dingen/wachthokje.png",
-  "ding_havenkraan": "dingen/havenkraan.png",
+  "ding_kraan": "dingen/kraan.png",
   "ding_pont": "../ij/dingen/pont.png"
  },
  "stroken": {
@@ -107,7 +107,7 @@
    "factor": 1,
    "factorY": 1,
    "herhaal": false,
-   "y": 0
+   "y": 96
   }
  ]
 }
