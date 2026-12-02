@@ -37,6 +37,7 @@ function zetExtraNeer(scene, aantal, nieuw) {
 }
 
 export function koppelVechten(scene) {
+  if (scene.levelData && scene.levelData.pvp) return;   // Arena West regelt het vechten zelf (src/arena)
   const lijst = scene.vijanden.lijst;
   scene.samenExtraGehad = new Set();
   // Hoeveel spelers zitten er nu in de kamer? (Hoogstens 3.)

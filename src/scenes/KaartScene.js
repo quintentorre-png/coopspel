@@ -17,6 +17,7 @@ import { geluid } from '../geluid/Geluid.js';
 import { wereldRecord } from '../systems/Score.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 import { gaNaar } from '../systems/Wissel.js';
+import { westOpen, maakWest } from '../kaart/ArenaKeuze.js';
 
 const TEKST = { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' };
 const KLEUR = { F: '#3fa39b', E: '#e8a87c', B: '#9a96a3', A: '#d64045', N: '#8bbd5a', K: '#7fb4d9', M: '#8a5ab5', T: '#f2b33d' };
@@ -103,7 +104,8 @@ export class KaartScene extends Phaser.Scene {
     });
 
     this.maakNamen(data);
-    this.maakDlc(data);
+    // West (Q 2-12): na het uitspelen de arena (alleen samen), anders nog op slot.
+    if (westOpen(klaar, alles)) maakWest(this, data, this.delen); else this.maakDlc(data);
     this.maakWolken();
 
     // Pijltje boven de gekozen plek.
@@ -183,7 +185,7 @@ export class KaartScene extends Phaser.Scene {
     });
   }
 
-  // West (Q 1-12): voorlopig op slot met "DLC". Later komt daar een PvP-arena die je vrijspeelt na het uitspelen.
+  // West (Q 1-12): op slot met "DLC" tot je het spel uitgespeeld hebt (dan de arena, zie kaart/ArenaKeuze.js).
   maakDlc(data) {
     const d = data.stadsdelen.E; if (!d || !this.delen.E) return;
     this.grijs([this.delen.E.blok, this.delen.E.icoon]);
@@ -258,7 +260,7 @@ export class KaartScene extends Phaser.Scene {
   // Samen spelen: nog geen kamer? Eerst kamer maken of code invullen, daarna samen dit deel in.
   samen() {
     const k = this.knoppen[this.keuze];
-    if (this.onderweg || this.samenOpen) return;
+    if (this.onderweg || this.samenOpen || this.arenaPaneel) return;
     if (!k.open) { this.instappen(); return; }   // dicht: zelfde schudje als bij instappen
     if (kamer.aan) { this.instappen(); return; }
     this.samenOpen = true;
@@ -272,7 +274,7 @@ export class KaartScene extends Phaser.Scene {
   tik(i) { if (this.keuze === i) this.instappen(); else this.kies(i); }
 
   kies(i, stil) {
-    if (this.onderweg) return;
+    if (this.onderweg || this.arenaPaneel) return;
     if (!stil) geluid.effect('munt', { toon: 1.4, volume: 0.5 });
     const oud = this.knoppen[this.keuze];
     if (oud) this.zak(oud.p.stadsdeel);
@@ -314,7 +316,7 @@ export class KaartScene extends Phaser.Scene {
 
   instappen() {
     const k = this.knoppen[this.keuze];
-    if (this.onderweg || this.samenOpen) return;
+    if (this.onderweg || this.samenOpen || this.arenaPaneel) return;
     if (!k.open) {
       geluid.effect('geraakt', { volume: 0.4 });
       this.tweens.add({ targets: this.knop, x: this.knop.x + 3, duration: 50, yoyo: true, repeat: 2 });
