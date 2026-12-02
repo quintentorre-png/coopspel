@@ -25,10 +25,14 @@ import { FIGUREN, VOLGORDE, huidigeFiguur } from '../systems/Figuren.js';
 import { geluid } from '../geluid/Geluid.js';
 import { Bot } from './Bot.js';
 import { BotSpook } from './BotSpook.js';
+import { arenaLagen } from './Diepte.js';
 import { Stand } from './Stand.js';
 import { TEGEL } from '../config.js';
 
-export const ARENA_LEVENS = 6;
+// Hartjes in de arena (Q 2-12): 1,5x de vaste hartjes van het figuur, dus De Sterke 12, De Verre 9, De Snelle 6.
+export const arenaLevens = (fig) => Math.round(((FIGUREN[fig] && FIGUREN[fig].levens) || 4) * 1.5);
+// Hoe ver je wegvliegt hangt af van welk deel van je hartjes al weg is (op een schaal van 0 tot 6, zoals eerst).
+export const weg6 = (lev, max) => ((max - Math.max(0, lev)) / max) * 6;
 const AFTEL_S = 3;
 const RONDE_UIT_S = 2.6;
 const WINNAAR_S = 6;
@@ -64,13 +68,14 @@ class Arena {
     // Altijd samen: zonder kamer (los getest) maken we er zelf een.
     if (!kamer.aan) gaKamer(this.zoek.get('samen') && this.zoek.get('samen').length === 4 ? this.zoek.get('samen') : nieuweCode(), haalNaam() || 'Speler');
 
-    // Geen hartjes terug vanzelf; vast 6 hartjes voor iedereen.
-    s.maxLevens = ARENA_LEVENS;
-    if (s.held) s.held.levens = ARENA_LEVENS;
+    // Geen hartjes terug vanzelf; vast aantal per figuur (arenaLevens).
     this.wil = huidigeFiguur(s);
     this.fig = this.wil;
+    s.maxLevens = arenaLevens(this.fig);
+    if (s.held) s.held.levens = s.maxLevens;
 
     this.stand_ = new Stand(s, this);
+    this.diepte = arenaLagen(s);
     this.gevaren = opzet.gevaren ? opzet.gevaren(s, this) : null;
 
     // Elke aanval van de held gaat langs vijanden.controleerSlag (zwaard, slide, schildstoot, bliksem, schijf).
@@ -256,8 +261,8 @@ class Arena {
       h.body.reset(p.x, p.y);
       h.neerTijd = 0; h.valtNeer = false; h.onkwetsbaar = 0;
       h.kijkt = p.x < s.lvl.breedte / 2 ? 1 : -1; h.setFlipX(h.kijkt < 0);
-      h.levens = ARENA_LEVENS;
-      s.maxLevens = ARENA_LEVENS;
+      s.maxLevens = arenaLevens(this.fig);
+      h.levens = s.maxLevens;
       s.zetKamer && s.zetKamer(p.x);
       s.hud && s.hud.werkBij();
       this.stuurMijn();
@@ -363,9 +368,10 @@ class Arena {
     h.levens -= schade;
     geluid.effect('geraakt');
     // Hoe minder hartjes, hoe verder je vliegt.
-    const zwak = 1 + (ARENA_LEVENS - Math.max(0, h.levens)) * 0.17;
+    const kwijt = weg6(h.levens, arenaLevens(this.fig));
+    const zwak = 1 + kwijt * 0.17;
     const harder = k >= 2 ? 1.35 : 1;
-    h.omver(vanX, 150 * zwak * harder, -(170 + 22 * (ARENA_LEVENS - h.levens)) * (k >= 2 ? 1.15 : 1));
+    h.omver(vanX, 150 * zwak * harder, -(170 + 22 * kwijt) * (k >= 2 ? 1.15 : 1));
     h.onkwetsbaar = 650;
     s.hitStop && s.hitStop(45);
     s.cameras.main.shake(90, 0.004);
@@ -389,6 +395,7 @@ class Arena {
   // ---------------------------------------------------------------- elk beeld
   bijwerken(dt) {
     const s = this.s;
+    this.diepte();
     if (!s.held || !s.held.active) return;
     if (kamer.ikBenBaas) {
       if (this.fase === 'wacht') this.nieuwGevecht();
@@ -410,15 +417,14 @@ class Arena {
     if (this.gevaren && this.fase === 'vecht') {
       if (!this.uit && !s.verdrinkt) {
         const g = this.gevaren.raakt(s.held.raakVak, s.held);
-        // duw = een mensenmassa die je opzij duwt (geen hartje), stuiter = van een huizenbubbel omhoog, anders een klap.
+        // duw = een mensenmassa die je opzij duwt (geen hartje), anders een echte klap.
         if (g && g.duw) s.held.x += g.duw * dt;
-        else if (g && g.stuiter) { s.held.body.setVelocityY(-g.stuiter); s.held.luchtSprongen = Math.max(s.held.luchtSprongen || 0, 1); }
         else if (g) this.geraakt(g.x, g.k || 2, g.schade || 1);
       }
       if (kamer.ikBenBaas) this.bots.forEach((b) => {
         if (b.uit) return;
         const g = this.gevaren.raakt(b.lijf, b);
-        if (g && g.duw) b.x += g.duw * dt; else if (g && g.stuiter) b.body.setVelocityY(-g.stuiter); else if (g) b.raak(g.x, g.k || 2);
+        if (g && g.duw) b.x += g.duw * dt; else if (g) b.raak(g.x, g.k || 2);
       });
     }
     // Uit de arena gevallen (onder de wereld): een hartje kwijt en terug.
@@ -443,13 +449,13 @@ class Arena {
       let naam; let lev; let uit;
       if (bot) {
         const b = kamer.ikBenBaas ? this.bots.find((x) => x.id === id) : this.botSpoken.get(id);
-        naam = 'BOT'; lev = b ? b.levens : ARENA_LEVENS; uit = b ? b.uit : false;
+        naam = 'BOT'; lev = b ? b.levens : arenaLevens(fig); uit = b ? b.uit : false;
       } else if (id === this.ikId) { naam = kamer.ik.naam || 'Ik'; lev = Math.max(0, this.s.held.levens); uit = this.uit; }
       else {
         const sp = kamer.spelers.get(id); const a = this.anderen.get(id) || {};
-        naam = sp ? sp.naam : '...'; lev = a.lev ?? ARENA_LEVENS; uit = !!a.uit;
+        naam = sp ? sp.naam : '...'; lev = a.lev ?? arenaLevens(fig); uit = !!a.uit;
       }
-      return { id, fig, bot: !!bot, naam, lev, uit, wins: this.stand[id] || 0, ik: id === this.ikId };
+      return { id, fig, bot: !!bot, naam, lev, max: arenaLevens(fig), uit, wins: this.stand[id] || 0, ik: id === this.ikId };
     });
   }
 

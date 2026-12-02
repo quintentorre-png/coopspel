@@ -3,11 +3,13 @@
 // - Elke 40 seconden komt de pont aan (rechts). Het dek, de loopbrug en het dak van de brug zijn platforms (je
 //   vaart mee). Er stapt een massa reizigers af die over de kraanponton en de steiger naar de kade loopt en het
 //   scherm uit: ze duwen je opzij.
-// - Huizenbubbels zweven boven het water. Je kunt er NIET op staan (Q): spring je er van boven op, dan stuiter je
-//   hoog op en knapt hij. Raak je hem van opzij of van onder, dan kost dat een hartje. Later komt hij terug.
+// - Huizenbubbels dobberen boven het water, precies als de stuiterbubbels in het hoofdspel (Q 2-12): je kunt er niet
+//   op staan en ze doen geen pijn. In stuiterhouding (omlaag in de lucht) stuiter je erop: hoger, je dubbelsprong
+//   terug, en hij knapt. Na even groeit er een nieuwe.
 // - Vissen springen uit het IJ.
 import { toeval, raakt, zacht, maakVlak, schuif, zetUit, koppelVlakken } from '../hulp.js';
 import { Menigte } from './menigte.js';
+import { borrel } from './westerpark.js';
 import { kamer } from '../../samen/Kamer.js';
 
 export const KADE = 272;           // bovenkant van kade, steiger, kraandek en pontdek
@@ -18,9 +20,9 @@ const PONT_ONDER = 307;            // onderkant van het plaatje (ligt diep in he
 const PONT_VLAKKEN = [[8, 236, 35], [80, 162, 54], [86, 148, 77]];   // zie src/levels/ij_dingen.js
 // Vier bubbels: boven de steiger, tussen steiger en cabine, boven de giek en boven het open water rechts.
 const BUBBELS = [[150, 196], [226, 170], [420, 84], [575, 196]];
-const BUBBEL_R = 14;               // straal van het raakvlak
-const STUITER = 480;               // zo hard stuiter je omhoog
-const BUBBEL_TERUG = 5;
+const BUBBEL_R = 15;               // straal van het raakvlak (30 x 30, zoals de Stuiterbubbel)
+const STUITER = 420;               // stuiterKracht van de Stuiterbubbel (src/objects/vijanden/soorten.js)
+const BUBBEL_TERUG = 2.2;          // terugMs 2200, zoals in het hoofdspel
 const MENSEN = 8;
 
 export function pontsteigerGevaren(s, arena) { return new Pontsteiger(s, arena); }
@@ -42,7 +44,7 @@ class Pontsteiger {
       return { x, y, i, beeld, weg: 0, nu: y };
     });
     this.vis = s.add.sprite(-999, -999, s.textures.exists('vijand_Snoek') ? 'vijand_Snoek' : '__WHITE').setScale(0.7).setDepth(13);
-    this.kring = s.add.ellipse(0, 0, 18, 4).setStrokeStyle(1, 0xd8f0ff, 0.9).setDepth(13).setVisible(false);
+    this.kring = borrel(s, 'vijand_Snoek');
     this.visVak = null;
     koppelVlakken(s, s.held, this.vlakken);
   }
@@ -82,10 +84,11 @@ class Pontsteiger {
     // Waar de pont ligt springt niks; dan onder de steiger.
     const x0 = p0 ? 110 + toeval(k, 51) * 120 : 500 + toeval(k, 51) * 120;
     const dir = toeval(k, 52) < 0.5 ? -1 : 1;
-    if (u < 0.7) return { kring: true, x: x0 };
-    const p = (u - 0.7) / 1.1;
+    // Net als in het hoofdspel: eerst borrelt het water, dan schiet hij recht omhoog en valt terug.
+    if (u < 0.9) return { kring: true, x: x0 };
+    const p = (u - 0.9) / 1.2;
     if (p > 1) return null;
-    return { x: x0 + dir * 26 * p, y: WATER - 2 - (90 + toeval(k, 53) * 40) * 4 * p * (1 - p), dir, hoek: (p - 0.5) * 2 * dir };
+    return { x: x0, y: WATER - 2 - (90 + toeval(k, 53) * 40) * 4 * p * (1 - p), dir, hoek: p < 0.5 ? -1.4 * dir : 1.4 * dir };
   }
 
   bijwerken(dt, t) {
@@ -106,13 +109,18 @@ class Pontsteiger {
     const nu = performance.now() / 1000;
     this.bubbels.forEach((b) => {
       const weg = b.weg > nu;
-      b.nu = b.y + Math.sin(t * 1.6 + b.i * 2) * 3;
+      b.nu = b.y + Math.sin(t * 2 + b.i * 2) * 5;          // deinen 5, zoals stuiterBubbel()
+      if (b.wasWeg && !weg) {                                 // een nieuwe groeit
+        b.beeld.setScale(0.24);
+        s.tweens.add({ targets: b.beeld, scaleX: 0.8, scaleY: 0.8, duration: 450, ease: 'Back.out' });
+      }
+      b.wasWeg = weg;
       b.beeld.setVisible(!weg).setPosition(b.x, b.nu);
     });
     // vis
     const v = this.visOp(t);
     this.kring.setVisible(!!(v && v.kring));
-    if (v && v.kring) this.kring.setPosition(v.x, WATER + 2).setScale(1 + ((t * 3) % 1)).setAlpha(1 - ((t * 3) % 1) * 0.7);
+    if (v && v.kring) this.kring.setPosition(v.x, WATER + 6);
     const vliegt = v && !v.kring;
     this.vis.setVisible(!!vliegt);
     if (vliegt) {
@@ -136,21 +144,21 @@ class Pontsteiger {
 
   knapVanAnder(i) { this.knap(i); }
 
-  // wie = de sprite (ik, of bij de scheidsrechter een bot).
+  // wie = de sprite (ik, of bij de scheidsrechter een bot). Bubbels doen nooit pijn; alleen wie in
+  // stuiterhouding (held.pogo) van boven komt, stuitert (zelfde regel als Vijandbeheer.controleerAanraking).
   raakt(lijf, wie) {
     const nu = performance.now() / 1000;
-    for (const b of this.bubbels) {
-      if (b.weg > nu) continue;
-      const vak = new Phaser.Geom.Rectangle(b.x - BUBBEL_R, b.nu - BUBBEL_R, BUBBEL_R * 2, BUBBEL_R * 2);
-      if (!raakt(vak, lijf)) continue;
-      // Van boven erop (vallend, voeten in de bovenste helft): stuiteren en knappen. Anders: au.
-      const valt = wie && wie.body && wie.body.velocity.y > 0;
-      if (valt && lijf.bottom < b.nu + 2) {
-        this.knap(b.i);
-        kamer.stuur('ap', { id: kamer.ik.id, l: this.s.levelNaam, i: b.i });
-        return { stuiter: STUITER };
+    if (wie && wie.pogo && wie.pogoVlak && wie.stuiter && wie.body.velocity.y > -20) {
+      for (const b of this.bubbels) {
+        if (b.weg > nu) continue;
+        const vak = new Phaser.Geom.Rectangle(b.x - BUBBEL_R, b.nu - BUBBEL_R, BUBBEL_R * 2, BUBBEL_R * 2);
+        if (wie.body.bottom < vak.bottom && raakt(wie.pogoVlak, vak)) {
+          this.knap(b.i);
+          kamer.stuur('ap', { id: kamer.ik.id, l: this.s.levelNaam, i: b.i });
+          wie.stuiter(STUITER);
+          return null;
+        }
       }
-      return { x: b.x, k: 2 };
     }
     if (this.visVak && raakt(this.visVak, lijf)) return { x: this.visVak.centerX, k: 2 };
     return this.menigte.duwt(lijf);
@@ -158,7 +166,6 @@ class Pontsteiger {
 
   dreigt(lijf) {
     if (this.visVak && Math.abs(this.visVak.centerX - lijf.centerX) < 40) return true;
-    const nu = performance.now() / 1000;
-    return this.bubbels.some((b) => b.weg <= nu && Math.abs(b.x - lijf.centerX) < 30 && Math.abs(b.nu - lijf.centerY) < 34 && lijf.bottom > b.nu);
+    return false;
   }
 }

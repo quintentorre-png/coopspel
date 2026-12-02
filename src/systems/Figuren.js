@@ -33,6 +33,8 @@ export const FIGUREN = {
   ver: {
     id: 'ver', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 6, loop: 1, schade: 0.75, bereik: 1,
     luchtDash: 1, schildWacht: 1, moeilijk: 2, kleur: '#7ed957', werpt: true,
+    // Q 2-12 (hele spel): 0,8x zo snel aanvallen en de schijven vliegen 0,8x zo snel.
+    tempo: 0.8, worp: 0.8,
     balk: { schade: 2, levens: 4, beweging: 3 },
     uitleg: 'Gooit schijven die terugkomen.',
     zinnen: ['Kom op, laat mij meedoen!', 'Hé! Ik wil ook!', 'Zon erop, schijven klaar!'],

@@ -31,25 +31,29 @@ function basis(naam, art, b, h, opzet, extra) {
   };
 }
 
-// De Ring (A10 West), 720 x 320: de weg is de vloer (288). Twee portalen op verschillende hoogte met een gat
-// ertussen (ladders in de poten), routebordjes op palen, en hoge lantaarnpalen aan de randen (arm om op te staan). Auto's, busjes, vrachtwagens en scooters op echte maat (gevaren/ring.js).
-export const arena_ring = basis('De Ring', 'arena_ring', 45, 20, {
+// De Ring (A10 West bij De Vlugtlaan), 608 x 272 (ronde 3: 0,85x): de weg is de vloer (240). Links metrostation
+// De Vlugtlaan op zijn viaduct (perron 59, dak 99, trappenhuis 104), in het gat een lantaarnpaal met een oog om
+// aan te haken, rechts een portaal met het A10-bord op twee poten met ladders (loopbrug 127). Achter de weg de
+// lagen: geluidsscherm, de flats van Bos en Lommer, de skyline van Sloterdijk en de avondlucht.
+// Auto's, busjes, vrachtwagens en scooters: gevaren/ring.js.
+export const arena_ring = basis('De Ring', 'arena_ring', 38, 17, {
   gevaren: ringGevaren,
-  spawns: [[5, 18], [40, 18], [12.6, 6.9]],
+  spawns: [[3, 15], [35, 15], [12, 11.25]],
 }, {
-  kaart: kaart(45, 20, 2),
+  kaart: kaart(38, 17, 2),
   eigenDingen: {
-    portaal_l: { b: 220, h: 178, vlakken: [[0, 219, 177]], klim: [[9, 177, 0], [211, 177, 0]] },
-    portaal_r: { b: 220, h: 152, vlakken: [[0, 219, 99], [12, 106, 150], [114, 208, 150]], klim: [[9, 99, 0], [211, 99, 0]] },
-    routebord: { b: 19, h: 70, vlakken: [[0, 18, 69]] },
-    ringlamp: { b: 51, h: 176, vlakken: [[0, 50, 172]], klim: [[8, 172, 0]] },
-    ringlamp_r: { b: 51, h: 176, vlakken: [[0, 50, 172]], klim: [[42, 172, 0]] },
+    vlugtlaan: { b: 252, h: 115, vlakken: [[42, 251, 59], [44, 242, 99], [4, 41, 104]] },
+    portaal: { b: 232, h: 128, vlakken: [[0, 231, 127]], klim: [[9, 127, 0], [222, 127, 0]] },
+    ringlamp: { b: 51, h: 176, vlakken: [] },
+    routebord: { b: 19, h: 56, vlakken: [] },
   },
   dingen: [
-    { soort: 'ringlamp', x: 1.5, y: 18 }, { soort: 'ringlamp_r', x: 42.5, y: 18 },
-    { soort: 'routebord', x: 4.4, y: 18 }, { soort: 'routebord', x: 40.1, y: 18 },
-    { soort: 'portaal_l', x: 12.6, y: 18 }, { soort: 'portaal_r', x: 31.4, y: 18 },
+    { soort: 'routebord', x: 16.2, y: 15 },
+    { soort: 'ringlamp', x: 18.25, y: 15 },
+    { soort: 'vlugtlaan', x: 7.375, y: 15 },
+    { soort: 'portaal', x: 29.75, y: 15 },
   ],
+  haakpunten: [{ x: 19.1, y: 4.1, stijl: 'mast' }],
 });
 
 // Westerpark, 640 x 320: links de oever met de grote plataan, rechts de treurwilg, allebei met takken om op
@@ -118,25 +122,24 @@ export const arena_sloterdijk = basis('Station Sloterdijk', 'arena_sloterdijk', 
   haakpunten: [{ x: 8.5, y: 5, stijl: 'lamp' }, { x: 25.5, y: 5, stijl: 'lamp' }],
 });
 
-// De Hallen (oude tramremise), 560 x 288, zoals de eerste schets: links de WOK-kraam met vuur, rechts de
-// PANNENKOEK-kraam, in het midden de oude rode tram, lange tafels vooraan en galerijen hoog langs de muren.
-// Hanglampen om aan te haken. Geen gimmick (Q 2-12).
+// De Hallen (oude tramremise), 560 x 288. Ronde 3 (Q): veel rustiger. Achterin alleen de bakstenen achterwand
+// met boogramen (een laag die langzamer meeschuift, koel en donker); vooraan warm en scherp de WOK-kraam, de
+// PANNENKOEK-kraam, de oude rode tram in het midden en de galerijen hoog langs de muren. Hanglampen om aan te
+// haken. Geen gimmick (Q 2-12).
 export const arena_hallen = basis('De Hallen', 'arena_hallen', 35, 18, {
-  spawns: [[2, 16], [33, 16], [17, 9.35]],
+  spawns: [[2, 16], [33, 16], [17, 10.75]],
 }, {
   kaart: kaart(35, 18, 2),
   eigenDingen: {
     wok: { b: 193, h: 112, vlakken: [[8, 185, 110]] },
     pannenkoek: { b: 210, h: 117, vlakken: [[10, 200, 112]] },
     tram: { b: 243, h: 116, vlakken: [[12, 232, 84]] },
-    tafel: { b: 246, h: 70, vlakken: [[2, 244, 52], [18, 118, 28], [128, 228, 28]] },
     galerij_l: { b: 106, h: 39, vlakken: [[0, 105, 28]] },
     galerij_r: { b: 106, h: 39, vlakken: [[0, 105, 28]] },
   },
   dingen: [
-    { soort: 'tram', x: 17, y: 14.6, diepte: -2.5 },   // achterin, iets hoger (op de oude remise-sporen achter de tafels)
+    { soort: 'tram', x: 17, y: 16 },
     { soort: 'wok', x: 5.75, y: 16 }, { soort: 'pannenkoek', x: 27.94, y: 16 },
-    { soort: 'tafel', x: 17, y: 16 },
     { soort: 'galerij_l', x: 2.8, y: 7.3 }, { soort: 'galerij_r', x: 31.2, y: 5.7 },
   ],
   haakpunten: [{ x: 11, y: 5.5, stijl: 'lamp' }, { x: 23, y: 5.5, stijl: 'lamp' }],

@@ -12,7 +12,7 @@ export function maakBoemerang(scene) {
   scene.schijven = [];
   scene.events.on('gooi-schijf', (held) => {
     held.schijvenUit = (held.schijvenUit || 0) + 1;
-    scene.time.delayedCall(WACHT_MS, () => gooi(scene, held));
+    scene.time.delayedCall(WACHT_MS / ((held.fig && held.fig.worp) || 1), () => gooi(scene, held));
   });
 }
 
@@ -27,6 +27,7 @@ function gooi(scene, held) {
   const s = {
     beeld, x, y, rx: omhoog ? 0 : kant, ry: omhoog ? -1 : 0, weg: 0, max: omhoog ? HEEN.OMHOOG : HEEN.AFSTAND,
     terug: false, tijd: 0, vlak: new Phaser.Geom.Rectangle(0, 0, 18, 12), kracht: 1,
+    snel: (held.fig && held.fig.worp) || 1,   // De Verre: 0,8x zo snel (Q 2-12)
   };
   scene.schijven.push(s);
   geluid.effect('dash', { toon: 1.6, volume: 0.5 });
@@ -41,15 +42,15 @@ export function werkBoemerangBij(scene, dt) {
     if (!s.terug) {
       // Heen: snel weg, op het eind even afremmen.
       const rest = 1 - s.weg / s.max;
-      const stap = HEEN.SNELHEID * (0.35 + 0.65 * rest) * dt;
+      const stap = HEEN.SNELHEID * s.snel * (0.35 + 0.65 * rest) * dt;
       s.x += s.rx * stap; s.y += s.ry * stap; s.weg += stap;
       const t = scene.lvl && scene.lvl.laag && scene.lvl.laag.getTileAtWorldXY(s.x + s.rx * 6, s.y + s.ry * 6);
       if (s.weg >= s.max || (t && t.collides)) s.terug = true;
     } else {
       // Terug: recht naar de hand van de held, steeds sneller.
       const dx = held.x - s.x; const dy = (held.body.top + 14) - s.y; const d = Math.hypot(dx, dy) || 1;
-      const stap = TERUG.SNELHEID * Math.min(1.6, 0.6 + s.tijd / 900) * dt;
-      if (d <= Math.max(TERUG.PAK, stap) || s.tijd > TERUG.MAX_MS) { vang(scene, held, s); return; }
+      const stap = TERUG.SNELHEID * s.snel * Math.min(1.6, 0.6 + s.tijd * s.snel / 900) * dt;
+      if (d <= Math.max(TERUG.PAK, stap) || s.tijd > TERUG.MAX_MS / s.snel) { vang(scene, held, s); return; }
       s.x += (dx / d) * stap; s.y += (dy / d) * stap;
     }
     s.beeld.setPosition(Math.round(s.x), Math.round(s.y));

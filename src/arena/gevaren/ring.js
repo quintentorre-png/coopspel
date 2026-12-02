@@ -4,8 +4,8 @@
 // Af en toe file: drie auto's komen tot stilstand en zijn even platforms, daarna rijden ze weer door.
 import { toeval, raakt, zacht, maakVlak, schuif, zetUit, koppelVlakken, randSein } from '../hulp.js';
 
-const VLOER = 288;          // bovenkant van de weg (rij 18)
-const W = 720;
+const VLOER = 240;          // bovenkant van de weg (rij 15)
+const W = 608;
 const SLOT = 2.6;           // elke 2,6 seconde een nieuwe auto
 const FILE_ELKE = 48; const FILE_START = 26; const FILE_DUUR = 8;
 // Op echte maat (Q 2-12): een mens is ~45 px, een auto ~40 hoog en ~100 lang, een vrachtwagen ~90 hoog.
@@ -14,7 +14,7 @@ const SOORTEN = {
   auto: { b: 78, h: 34, v: 360, beeld: ['ring_auto_rood'], dak: [22, 52, 32] },
   stationwagen: { b: 104, h: 40, v: 340, beeld: ['ring_auto_blauw'], dak: [22, 74, 38] },
   busje: { b: 94, h: 46, v: 310, beeld: ['ring_busje'], dak: [6, 70, 45] },
-  bus: { b: 184, h: 93, v: 240, beeld: ['ring_vrachtwagen'], dak: [6, 136, 92] },
+  bus: { b: 125, h: 64, v: 250, beeld: ['ring_vrachtwagen'], dak: [4, 92, 63] },   // Q: iets kleiner (ronde 3)
   scooter: { b: 57, h: 57, v: 280, beeld: ['ring_scooter'], dak: null },
 };
 
@@ -60,7 +60,7 @@ class Ring {
     }
     if (bezig) {
       // File: van links rijden ze binnen, remmen af, staan stil, en rijden dan weer weg.
-      [[110, 'stationwagen', 0], [360, 'bus', 1], [600, 'busje', 2]].forEach(([plek, soort, i]) => {
+      [[95, 'stationwagen', 0], [310, 'bus', 1], [515, 'busje', 2]].forEach(([plek, soort, i]) => {
         const S = SOORTEN[soort];
         let x; let v;
         if (t < f0) { const u = zacht((t - (f0 - 4)) / 4); x = plek - (1 - u) * (plek + 200 + i * 120); v = (1 - u) * 300; }

@@ -123,43 +123,112 @@ def portaal(b, h, onder=(), boven=(), balk=0):
     return P
 
 
-# ------------------------------------------------------------------ De Ring (720 x 320, weg op 288)
+# ------------------------------------------------------------------ De Ring (608 x 272, weg op 240)
+# Ronde 3 (Q): 0,85x zo groot, platforms die ergens op staan in plaats van in de lucht, kleinere vrachtwagens,
+# en de achtergrond in lagen zoals de rest van het spel: avondlucht, de skyline van Sloterdijk met de
+# Sint Josephkerk, de jaren-30-flats van Bos en Lommer en het geluidsscherm langs de A10.
+# Links staat metrostation De Vlugtlaan op zijn viaduct (perron en dak om op te staan), rechts een
+# portaal met het A10-bord op twee stevige poten met ladders.
+LETTERS = {'V': ['101', '101', '101', '101', '010'], 'L': ['100', '100', '100', '100', '111'],
+           'U': ['101', '101', '101', '101', '111'], 'G': ['111', '100', '101', '101', '111'],
+           'T': ['111', '010', '010', '010', '010'], 'A': ['010', '101', '111', '101', '101'],
+           'N': ['101', '111', '111', '111', '101']}
+
+
+def tekst(im, x, y, woord, kleur):
+    for c in woord:
+        for j, rij in enumerate(LETTERS[c]):
+            for i, v in enumerate(rij):
+                if v == '1': im.putpixel((x + i, y + j), kleur)
+        x += 4
+
+
+def laag(L, A, im, naam, factor, onder, extra=24):
+    # Onderkant een stukje doortrekken: schuift de laag omhoog als je hoog staat, dan zie je geen gat.
+    G = Image.new('RGBA', (im.width, im.height + extra)); G.alpha_composite(im, (0, 0))
+    for x in range(im.width):
+        c = im.getpixel((x, im.height - 1))
+        if c[3] > 0:
+            for y in range(im.height, im.height + extra): G.putpixel((x, y), c)
+    pad = bewaar(G, A, f'achtergrond/{naam}.png')
+    L['lagen'].append({'bestand': pad, 'factor': factor, 'arena': True, 'onder': onder + extra, 'herhaal': False})
+    print('laag', naam, G.size)
+
+
+def rij(stukken, tussen=0):
+    W = sum(i.width for i in stukken) + tussen * (len(stukken) - 1)
+    H = max(i.height for i in stukken)
+    R = Image.new('RGBA', (W, H)); x = 0
+    for i in stukken:
+        R.alpha_composite(i, (x, H - i.height)); x += i.width + tussen
+    return R
+
+
 def ring():
-    A = 'arena_ring'; W, H, V = 720, 320, 288
-    bg = laad('bg_ring')
-    d = ImageDraw.Draw(bg)
-    # Vangrail, berm en weg.
+    A = 'arena_ring'; W, H, V = 608, 272, 240
+    R4 = os.path.join(RUW, '..', 'raw4')
+    def laad4(n): return Image.open(os.path.join(R4, n + '.png')).convert('RGBA')
+    L = lijst(A, 'Arena West: De Ring (A10 bij De Vlugtlaan).')
+    L['lagen'] = []
+    # 1. Lucht: de avondlucht van ronde 2 zonder de oude skyline; onderin een gloeiende horizon.
+    oud = laad('bg_ring')
+    lucht = Image.new('RGBA', (820, 250))
+    stuk = oud.crop((0, 0, 720, 190))
+    lucht.alpha_composite(stuk, (0, 0)); lucht.alpha_composite(stuk.crop((620, 0, 720, 190)).transpose(Image.FLIP_LEFT_RIGHT), (720, 0))
+    gloed = [(154, 47, 78), (188, 61, 63), (202, 72, 51), (223, 91, 40), (229, 107, 36), (238, 131, 39), (244, 156, 60)]
+    for y in range(190, 250):
+        u = (y - 190) / 60 * (len(gloed) - 1)
+        for x in range(820):
+            k = min(len(gloed) - 1, int(u + (0.5 if (x * 3 + y * 5) % 7 < 3 else 0) + (0.4 if ((x // 23 + y) % 9 == 0) else 0)))
+            lucht.putpixel((x, y), gloed[k] + (255,))
+    laag(L, A, lucht, 'lucht', 0.05, 250, 0)
+    # 2. Skyline: Sloterdijk, de Sint Josephkerk, de haven.
+    laag(L, A, rij([laad4('ver1'), laad4('ver2'), laad4('ver3')]), 'ver', 0.22, 176)
+    # 3. Bos en Lommer: jaren-30-flats met bomen ervoor.
+    laag(L, A, rij([laad4('mid1'), laad4('mid3'), laad4('mid2')]), 'flats', 0.45, 252)
+    # 4. Het geluidsscherm langs de A10, met bomen op de berm.
+    sch = laad4('scherm'); sch = sch.crop(sch.getbbox())
+    laag(L, A, rij([sch, sch.transpose(Image.FLIP_LEFT_RIGHT), sch]), 'scherm', 0.75, 238)
+    # 5. Vast aan de wereld: alleen de vangrail, de berm en de weg (de rest is doorzichtig).
+    bg = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(bg)
     for x in range(W):
-        d.point((x, 280), (150, 156, 170, 255)); d.point((x, 281), (190, 196, 208, 255)); d.point((x, 282), (110, 114, 128, 255))
-        if x % 24 < 3:
-            d.line([(x, 283), (x, 287)], (70, 72, 84, 255))
+        for y in range(V - 6, V):
+            bg.putpixel((x, y), (40, 52, 44, 255) if (x * 7 + y) % 5 else (52, 70, 50, 255))
+        d.point((x, V - 9), (150, 156, 170, 255)); d.point((x, V - 8), (190, 196, 208, 255)); d.point((x, V - 7), (110, 114, 128, 255))
+        if x % 24 < 3: d.line([(x, V - 6), (x, V - 2)], (70, 72, 84, 255))
     for y in range(V, H):
         for x in range(W):
             v = 46 + (6 if (x * 7 + y * 13) % 11 == 0 else 0) + (3 if rnd.random() < 0.08 else 0)
             bg.putpixel((x, y), (v, v, v + 8, 255))
     d.line([(0, V), (W, V)], (120, 122, 134, 255)); d.line([(0, V + 1), (W, V + 1)], (78, 80, 92, 255))
-    for x in range(0, W, 40):
-        d.rectangle([x, 303, x + 19, 304], (226, 226, 214, 255))
-    d.line([(0, 316), (W, 316)], (210, 210, 196, 255))
-    L = lijst(A, 'Arena West: De Ring (A10).')
+    for x in range(0, W, 40): d.rectangle([x, 254, x + 19, 255], (226, 226, 214, 255))
+    d.line([(0, 268), (W, 268)], (210, 210, 196, 255))
     for n, k in [('auto_rood', 'ring_auto_rood'), ('auto_blauw', 'ring_auto_blauw'), ('busje', 'ring_busje'),
-                 ('vrachtwagen', 'ring_vrachtwagen'), ('scooter', 'ring_scooter')]:
+                 ('scooter', 'ring_scooter')]:
         im = trim(laad(n)); L['plaatjes'][k] = bewaar(im, A, f'dingen/{k}.png'); print(k, im.size)
-    # Twee portalen. Links hoog met het grote A10-bord eronder (een vrachtwagen past eronder door).
-    # Rechts een lage balk (100) met twee richtingborden erbovenop: daar sta je nog hoger (152).
-    groot = trim(laad('a10bord')); bord = trim(laad('bord'))
-    ding(L, A, portaal(220, 178, onder=[(groot, 52)]), 'portaal_l')
-    ding(L, A, portaal(220, 152, boven=[(bord, 10), (bord, 112)], balk=52), 'portaal_r')
-    rb = trim(laad('routebord'))
-    R = Image.new('RGBA', (rb.width, 70)); R.alpha_composite(rb, (0, 0))
-    paal = [x for x in range(rb.width) if rb.getpixel((x, rb.height - 1))[3] > 0]
-    for y in range(rb.height, 70):
-        for x in paal:
-            R.putpixel((x, y), rb.getpixel((x, rb.height - 1)))
-    ding(L, A, R, 'routebord')
+    tr = trim(laad4('truck')); L['plaatjes']['ring_vrachtwagen'] = bewaar(tr, A, 'dingen/ring_vrachtwagen.png'); print('vrachtwagen', tr.size)
+    # Metrostation De Vlugtlaan: het bord krijgt een leesbare naam.
+    st = laad4('station')
+    sd = ImageDraw.Draw(st)
+    sd.rectangle([116, 45, 158, 53], (34, 48, 140, 255), (230, 232, 240, 255))
+    tekst(st, 120, 47, 'VLUGTLAAN', (240, 242, 248, 255))
+    ding(L, A, trim(st), 'vlugtlaan')
+    # Portaal over de weg met het grote A10-bord eronder.
+    groot = trim(laad('a10bord'))
+    ding(L, A, portaal(232, 128, onder=[(groot, 36)]), 'portaal')
     lamp = trim(laad('lamp'))
-    ding(L, A, lamp, 'ringlamp'); ding(L, A, lamp.transpose(Image.FLIP_LEFT_RIGHT), 'ringlamp_r')
-    schrijf(A, L, bg)
+    ding(L, A, lamp, 'ringlamp')
+    rb = trim(laad('routebord'))
+    Rb = Image.new('RGBA', (rb.width, 56)); Rb.alpha_composite(rb, (0, 0))
+    paal = [x for x in range(rb.width) if rb.getpixel((x, rb.height - 1))[3] > 0]
+    for y in range(rb.height, 56):
+        for x in paal: Rb.putpixel((x, y), rb.getpixel((x, rb.height - 1)))
+    ding(L, A, Rb, 'routebord')
+    bg.save(os.path.join(REPO, 'assets', A, 'achtergrond.png'))
+    L['lagen'].append({'bestand': 'achtergrond.png', 'factor': 1, 'factorY': 1, 'herhaal': False, 'y': H - 224})
+    L['lucht'] = '#%02x%02x%02x' % tuple(sum(lucht.getpixel((x, 0))[i] for x in range(820)) // 820 for i in range(3))
+    json.dump(L, open(os.path.join(REPO, 'assets', A, 'lijst.json'), 'w'), indent=1, ensure_ascii=False)
+    print('klaar', A)
 
 
 # ------------------------------------------------------------------ Westerpark (640 x 320, gras op 288)
@@ -292,9 +361,28 @@ def sloterdijk():
 
 
 # ------------------------------------------------------------------ De Hallen (560 x 288, vloer op 256)
+# Ronde 3 (Q): veel rustiger, en duidelijk wat achtergrond is en wat voorgrond. Achterin nu alleen de bakstenen
+# achterwand van de remise met hoge boogramen (buiten: de bomen en huizen van het Bellamyplein in de avond) en de
+# ijzeren spanten; koeler en donkerder, als laag die langzamer meeschuift. Vooraan, warm en scherp: de wok-kraam,
+# de pannenkoekkraam, de oude tram en de galerijen. De lange tafels zijn weg.
 def hallen():
     A = 'arena_hallen'; W, H, V = 560, 288, 256
-    bg = laad('bg_hallen')
+    R4 = os.path.join(RUW, '..', 'raw4')
+    def laad4(n): return Image.open(os.path.join(R4, n + '.png')).convert('RGBA')
+    L = lijst(A, 'Arena West: De Hallen (oude tramremise).')
+    L['lagen'] = []
+    wa, wb = laad4('wandA'), laad4('wandB')
+    wand = rij([wa, wb, wa.transpose(Image.FLIP_LEFT_RIGHT), wb])
+    # Koeler en donkerder dan de voorgrond: zo zie je meteen wat ver weg is.
+    px = wand.load()
+    for y in range(wand.height):
+        for x in range(wand.width):
+            r, g, b_, a = px[x, y]
+            grijs = (r + g + b_) / 3
+            r, g, b_ = [c * 0.72 + grijs * 0.28 for c in (r, g, b_)]
+            px[x, y] = (int(r * 0.78), int(g * 0.8), int(min(255, b_ * 0.86 + 6)), a)
+    laag(L, A, wand, 'wand', 0.6, 274)
+    bg = Image.new('RGBA', (W, H))
     for y in range(V - 2, H):
         for x in range(W):
             plank = (y - V) // 6
@@ -302,12 +390,16 @@ def hallen():
             if (x + plank * 37) % 64 == 0 or (y - V) % 6 == 0: c = (66, 40, 30, 255)
             if y < V: c = (70, 42, 32, 255)
             bg.putpixel((x, y), c)
-    L = lijst(A, 'Arena West: De Hallen (oude tramremise).')
-    for n in ('wok', 'pannenkoek', 'tram', 'tafel'):
+    for n in ('wok', 'pannenkoek', 'tram'):
         ding(L, A, trim(laad(n)), n)
     bk = trim(laad('balkon'))
     ding(L, A, bk, 'galerij_l'); ding(L, A, bk.transpose(Image.FLIP_LEFT_RIGHT), 'galerij_r')
-    schrijf(A, L, bg)
+    bg.save(os.path.join(REPO, 'assets', A, 'achtergrond.png'))
+    L['lagen'].append({'bestand': 'achtergrond.png', 'factor': 1, 'factorY': 1, 'herhaal': False, 'y': H - 224})
+    rij0 = [wand.getpixel((x, 0)) for x in range(wand.width)]
+    L['lucht'] = '#%02x%02x%02x' % tuple(sum(c[i] for c in rij0) // len(rij0) for i in range(3))
+    json.dump(L, open(os.path.join(REPO, 'assets', A, 'lijst.json'), 'w'), indent=1, ensure_ascii=False)
+    print('klaar', A)
 
 
 for f in (ring, westerpark, pontsteiger, sloterdijk, hallen):

@@ -47,9 +47,11 @@ export class Stand {
       const kop = s.add.image(x + 12, 14, s.textures.exists(`kop_${v.fig}`) ? `kop_${v.fig}` : 'hart').setDepth(D + 1);
       const naam = s.add.text(x + 24, 4, v.naam.slice(0, 9), { fontFamily: 'monospace', fontSize: '8px', color: v.bot ? '#b9add0' : (kamer.kleurVan(v.id) || kleur) })
         .setDepth(D + 1);
-      const harten = Array.from({ length: 6 }, (_, j) => s.add.rectangle(x + 25 + j * 6, 18, 4, 4, 0xe0446b).setDepth(D + 1));
+      // Een blokje per hartje (12, 9 of 6, zie arenaLevens).
+      const harten = Array.from({ length: v.max }, (_, j) => s.add.rectangle(x + 25 + j * 4, 18, 3, 4, 0xe0446b).setDepth(D + 1));
       const kronen = Array.from({ length: 2 }, (_, j) => s.add.text(x + B - 14 - j * 7, 4, '♛', { fontFamily: 'monospace', fontSize: '8px', color: '#f2b33d' })
         .setDepth(D + 1));
+      rand.aantal = v.max;
       return [rand, kop, naam, ...harten, ...kronen];
     });
   }
@@ -58,12 +60,12 @@ export class Stand {
     if (!this.klaar && !this.bouw()) return;
     if (this.h.uitleg && this.h.uitleg.knop && this.h.uitleg.knop.visible) this.h.uitleg.knop.setVisible(false);
     const vs = this.a.vechters();
-    const sleutel = vs.map((v) => `${v.id}${v.fig}${v.naam}`).join('|');
+    const sleutel = vs.map((v) => `${v.id}${v.fig}${v.naam}${v.max}`).join('|');
     if (sleutel !== this.sleutel) { this.sleutel = sleutel; this.maakKaarten(vs); }
     vs.forEach((v, i) => {
       const k = this.kaarten[i]; if (!k) return;
       const [rand, kop, naam, ...rest] = k;
-      const harten = rest.slice(0, 6); const kronen = rest.slice(6);
+      const harten = rest.slice(0, rand.aantal); const kronen = rest.slice(rand.aantal);
       harten.forEach((h, j) => h.setFillStyle(j < Math.ceil(v.lev) ? 0xe0446b : 0x4a3d66));
       kronen.forEach((c, j) => c.setAlpha(j < v.wins ? 1 : 0.18));
       [rand, kop, naam].forEach((o) => o.setAlpha(v.uit ? 0.45 : 1));
