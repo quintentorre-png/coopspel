@@ -58,7 +58,14 @@
   "portret_ruparevrouw": "portretten/portret_ruparevrouw.png",
   "portret_debundel": "portretten/portret_debundel.png",
   "portret_eureka_han": "portretten/portret_eureka_han.png",
-  "ding_bbq": "dingen/bbq.png"
+  "ding_bbq": "dingen/bbq.png",
+  "ding_viaduct_lelylaan": "dingen/viaduct_lelylaan.png",
+  "ding_viaduct_lelylaan_achter": "dingen/viaduct_lelylaan_achter.png",
+  "metro_m5": "objecten/metro_m5.png",
+  "ding_witbrug": "dingen/witbrug.png",
+  "ding_klimrek": "dingen/klimrek.png",
+  "tram_lelylaan": "objecten/tram_lelylaan.png",
+  "ding_muurwand": "dingen/muurwand.png"
  },
  "stroken": {
   "held_stil": {
@@ -2086,33 +2093,13 @@
    "diepte": 1
   },
   {
-   "bestand": "objecten/metro_lelylaan.png",
-   "x": 12.625,
-   "y": 12.25
-  },
-  {
-   "bestand": "objecten/bank.png",
-   "x": 12,
-   "y": 12
-  },
-  {
-   "bestand": "objecten/prullenbak.png",
-   "x": 15,
-   "y": 12
-  },
-  {
-   "bestand": "objecten/haltebord.png",
-   "x": 27,
-   "y": 12
-  },
-  {
    "bestand": "objecten/fietsenrek.png",
    "x": 44,
    "y": 12
   },
   {
    "bestand": "objecten/bank.png",
-   "x": 62,
+   "x": 56,
    "y": 12
   },
   {
