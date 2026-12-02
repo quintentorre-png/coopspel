@@ -33,16 +33,17 @@ export const centraal1 = {
     (scene) => {
       [[39, 43], [58, 67], [81, 126], [220, 223], [269, 299], [313, 315], [320, 322], [327, 329], [344, 349]].forEach(([a, b]) => {
         const x = a * 16, w = (b - a + 1) * 16;
-        // Een echte bouwput (Q 2-12, PixelLab): stalen damwanden links en rechts, een gele stempel ertussen,
-        // leidingen tegen de beschoeiing en grondwater onderin. Daaronder donkere natte grond tot de onderkant.
-        const y = 32 * 16, d = (48 - 32) * 16, pg = scene.add.graphics().setDepth(-3.1);
-        pg.fillStyle(0x1b2e32).fillRect(x, y + 100, w, d - 100);
-        pg.fillStyle(0x223b40).fillRect(x, y + 118, w, 2);
-        for (let j = y + 136; j < y + d; j += 22) pg.fillStyle(0x182628).fillRect(x + ((j / 2) % 40), j, 26, 1);
-        const stuk = (k, sx, bx = 0, bw = null) => { const im = scene.add.image(sx, y, k).setOrigin(0).setDepth(-3); if (bw !== null) im.setCrop(bx, 0, bw, 122); return im; };
-        const binnen = w - 44;
-        for (let i = 0, sx = x + 22; sx < x + 22 + binnen; i++, sx += 80) stuk(i % 3 === 0 ? 'ce_put_m' : 'ce_put_k', sx, 0, Math.min(80, x + 22 + binnen - sx));
-        stuk('ce_put_l', x); stuk('ce_put_r', x + w - 22);
+        // Een echte bouwput (Q 1-12: geen kale rechte gaten): damwanden van staal langs de kanten, een stempel
+        // ertussen, natte klei en grondwater onderin. (Q 2-12: de PixelLab-put was niet goed, terug naar dit ontwerp.)
+        const y = 32 * 16, d = (48 - 32) * 16, pg = scene.add.graphics().setDepth(-3);
+        pg.fillStyle(0x2e2639).fillRect(x, y, w, d);
+        for (let i = 0; i < w; i += 8) pg.fillStyle(i % 16 ? 0x3b3547 : 0x4a4458).fillRect(x + i, y, 8, d);   // damwand achterin
+        pg.fillStyle(0x6b3f2a).fillRect(x, y + 104, w, d);   // klei
+        pg.fillStyle(0x4a2a2a).fillRect(x, y + 104, w, 3);
+        pg.fillStyle(0x2d4f7c).fillRect(x, y + 120, w, d); pg.fillStyle(0x4b7fb3).fillRect(x, y + 120, w, 2);   // grondwater
+        [x, x + w - 10].forEach((wx) => { pg.fillStyle(0x1a1423).fillRect(wx, y, 10, d); for (let j = 0; j < 10; j += 4) pg.fillStyle(0x6e6a7c).fillRect(wx + j + 1, y, 2, d); });
+        if (w >= 64) for (let sy = y + 36; sy < y + 100; sy += 48) { pg.fillStyle(0x1a1423).fillRect(x, sy, w, 8); pg.fillStyle(0xf2b33d).fillRect(x + 1, sy + 1, w - 2, 3); pg.fillStyle(0xa8543f).fillRect(x + 1, sy + 4, w - 2, 3); }
+        pg.fillStyle(0x4a2a2a).fillRect(x, y, w, 4);
         for (let i = 0; i < w; i += 8) scene.add.rectangle(x + i, 32 * 16 - 10, 4, 3, i % 16 ? 0xffffff : 0xd64045).setOrigin(0).setDepth(-2);
       });
       // Massieve stukken achter een getekend gebouw: de tegels zie je niet, het gebouw wel.
