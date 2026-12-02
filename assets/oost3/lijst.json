@@ -28,7 +28,8 @@
   "portret_oost3_eester": "portretten/portret_oost3_eester.png",
   "portret_oost3_kunst": "portretten/portret_oost3_kunst.png",
   "portret_oost3_econ": "portretten/portret_oost3_econ.png",
-  "vijand_rapport": "vijanden/beleidsrapport.png"
+  "vijand_rapport": "vijanden/beleidsrapport.png",
+  "portret_oost3_ontwerper": "portretten/portret_oost3_ontwerper.png"
  },
  "stroken": {
   "water": {
@@ -140,6 +141,12 @@
   },
   "vijand_Technocraat_ko": {
    "bestand": "vijanden/vijand_Technocraat_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost3_ontwerper": {
+   "bestand": "personen/oost3_ontwerper.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -325,6 +332,15 @@
    ],
    "fps": 10,
    "herhaal": false
+  },
+  "oost3_ontwerper_stil": {
+   "strook": "oost3_ontwerper",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
   }
  },
  "lagen": [
