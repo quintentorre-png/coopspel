@@ -123,9 +123,12 @@ function gameOver(scene) {
   // In de HUD-laag tekenen: die zoomt niet mee met de camera van het level.
   const laag = scene.scene.get('hud') || scene;
   const doek = laag.add.rectangle(0, 0, 400, 224, 0x000000, 0).setOrigin(0).setScrollFactor(0).setDepth(90);
-  const tekst = laag.add.text(200, 104, 'GAME OVER', {
-    fontFamily: 'monospace', fontSize: '24px', fontStyle: 'bold', color: '#efeae0', stroke: '#1a1423', strokeThickness: 5,
-  }).setOrigin(0.5).setScrollFactor(0).setDepth(91).setAlpha(0);
+  // Q 2-12: zoals het was, maar GAME OVER in gouden pixelletters (voorstel 1).
+  const tekst = (laag.textures.exists('gameover_titel')
+    ? laag.add.image(200, 104, 'gameover_titel')
+    : laag.add.text(200, 104, 'GAME OVER', {
+      fontFamily: 'monospace', fontSize: '24px', fontStyle: 'bold', color: '#efeae0', stroke: '#1a1423', strokeThickness: 5,
+    })).setOrigin(0.5).setScrollFactor(0).setDepth(91).setAlpha(0);
   laag.tweens.add({ targets: doek, fillAlpha: 0.85, duration: 600 });
   laag.tweens.add({ targets: tekst, alpha: 1, duration: 400, delay: 300 });
   // Q 2-12: daarna kies je zelf: opnieuw, of terug naar de kaart.
@@ -162,9 +165,16 @@ function kiesNaGameOver(scene, laag, doek, tekst) {
     k.on('pointerdown', () => { keuze = i; toon(); kies(); });
     return k;
   });
-  const toon = () => knoppen.forEach((k, i) => k.setColor(i === keuze ? '#1a1423' : '#efeae0')
-    .setBackgroundColor(i === keuze ? '#f2b33d' : '#1a1423'));
-  const opruimen = () => { kb && kb.off('keydown', toets); [doek, tekst, ...knoppen].forEach((o) => o.destroy()); };
+  // Klein goud pijltje vóór de gekozen knop.
+  const pijl = laag.add.triangle(0, 0, 0, 0, 0, 7, 4, 3.5, 0xf2b33d).setOrigin(0.5).setScrollFactor(0).setDepth(92).setAlpha(0);
+  laag.tweens.add({ targets: pijl, alpha: 1, duration: 300 });
+  const toon = () => {
+    knoppen.forEach((k, i) => k.setColor(i === keuze ? '#1a1423' : '#efeae0')
+      .setBackgroundColor(i === keuze ? '#f2b33d' : '#1a1423'));
+    const k = knoppen[keuze];
+    pijl.setPosition(k.x - k.displayWidth / 2 - 6, k.y);
+  };
+  const opruimen = () => { kb && kb.off('keydown', toets); [doek, tekst, pijl, ...knoppen].forEach((o) => o.destroy()); };
   const kies = () => {
     if (klaar) return;
     klaar = true;
