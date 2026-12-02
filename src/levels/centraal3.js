@@ -39,6 +39,7 @@ export const centraal3 = {
   art: 'centraal3',
   vaardigheden: { zwaard: true, schildstoot: true, bliksem: true, haak: true },
   klaarTekst: 'Status Quo verslagen!',
+  arena: { start: 148, vloer: 34 },   // Q 2-12: testlink &baas zet je meteen aan de rand van het plein
   randjes: true,
   eigenDingen: CENTRAAL_DINGEN,
   kamers: [{ naam: 'buiten', vanX: 0, totX: 183 }],
