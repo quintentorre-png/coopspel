@@ -57,7 +57,8 @@ export class LevelScene extends Phaser.Scene {
       const opKO = (v) => {
         if (!this.held || !this.held.zwaard || (koZin.soort && v.naam !== koZin.soort)) return;
         this.events.off('vijandKO', opKO);
-        this.time.delayedCall(900, () => this.held && this.zegIets(this.held, koZin.tekst));
+        // tekst mag ook een lijstje zijn: dan zegt de held ze na elkaar (uitleg na de eerste bekering, Q 2-12).
+        [].concat(koZin.tekst).forEach((zin, i) => this.time.delayedCall(1300 + i * 2700, () => this.held && this.zegIets(this.held, zin)));
       };
       this.events.on('vijandKO', opKO);
       this.events.once('shutdown', () => this.events.off('vijandKO', opKO));

@@ -37,6 +37,13 @@ const REGELS = [
   ['', 'Bedankt voor het spelen!'],
 ];
 
+// Q 2-12: vóór de aftiteling eerst een apart bericht van Quinten (letterlijk zijn tekst). Een toets of tik gaat verder.
+const BERICHT_KOP = 'DAMN!';
+const BERICHT = 'Wat ben jij een sick cool persoon dat je dit daadwerkelijk hebt uitgespeeld. '
+  + 'Ik zou je hier je hint geven voor mijn bday, maar lol, ik ben eigenlijk nog niet zo ver... '
+  + 'je krijgt het wel echt van me tho, dus app om te bewijzen dat je dit echt gedaan hebt, '
+  + 'DAMN QUINTEN YOU SLOW, naar me! (niet in de groepschat), en dan krijg je een bonus voor je team.';
+
 export class AftitelingScene extends Phaser.Scene {
   constructor() { super('aftiteling'); }
 
@@ -75,10 +82,38 @@ export class AftitelingScene extends Phaser.Scene {
     this.input.on('pointerdown', () => { this.snel = true; });
     this.input.on('pointerup', () => { this.snel = false; });
     this.klaar = false;
+    this.toonBericht();
+  }
+
+  toonBericht() {
+    this.bericht = true;
+    const laag = this.add.container(0, 0).setDepth(50);
+    laag.add(this.add.rectangle(0, 0, BREEDTE, HOOGTE, 0x0d0a14, 1).setOrigin(0));
+    const kop = this.add.text(BREEDTE / 2, 16, BERICHT_KOP, {
+      fontFamily: 'monospace', fontSize: '28px', fontStyle: 'bold', color: '#f2b33d', stroke: '#1a1423', strokeThickness: 4,
+    }).setOrigin(0.5, 0);
+    const tekst = this.add.text(BREEDTE / 2, 54, BERICHT, {
+      fontFamily: 'monospace', fontSize: '10px', color: '#ffffff', align: 'center', lineSpacing: 3,
+      wordWrap: { width: BREEDTE - 48 },
+    }).setOrigin(0.5, 0);
+    const verder = this.add.text(BREEDTE / 2, HOOGTE - 6, 'druk op een toets', {
+      fontFamily: 'monospace', fontSize: '8px', color: '#9a96a3',
+    }).setOrigin(0.5, 1).setAlpha(0);
+    laag.add([kop, tekst, verder]);
+    this.tweens.add({ targets: kop, scale: { from: 1.6, to: 1 }, duration: 500, ease: 'Back.out' });
+    let mag = false;
+    this.time.delayedCall(2500, () => { mag = true; this.tweens.add({ targets: verder, alpha: 1, duration: 400, yoyo: true, repeat: -1, hold: 600 }); });
+    const weg = () => {
+      if (!mag || !this.bericht) return;
+      mag = false;
+      this.tweens.add({ targets: laag, alpha: 0, duration: 800, onComplete: () => { laag.destroy(); this.bericht = false; this.snel = false; } });
+    };
+    this.input.keyboard.on('keydown', weg);
+    this.input.on('pointerdown', weg);
   }
 
   update(t, dms) {
-    if (this.klaar) return;
+    if (this.klaar || this.bericht) return;
     this.lijst.y -= (this.snel ? 90 : 16) * dms / 1000;
     if (this.lijst.y < -this.lengte + HOOGTE / 2 - 20) {
       this.klaar = true;
