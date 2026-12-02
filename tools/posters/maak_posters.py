@@ -276,7 +276,24 @@ def verbroederij():
     return opbouw(im, ic, ['DE VER-', 'BROEDERIJ'], zwart, ['MOESTUIN'], h('#8a4b1c'), extra=balk)
 
 
+def groencoop():
+    # Groen Coöperatie Nieuw-West (werknemerscoöp, thuisbasis Stadsboerderij Osdorp). Geen bruikbaar los logo:
+    # een plantje en een schep, in groen.
+    groen, wit, licht, bruin = h('#3e7d3a'), h('#f6f3e6'), h('#9fd36b'), h('#8a5a2b')
+    im = lege_zuil(groen)
+    ic, d = leeg(21, 16)
+    d.line([4, 15, 4, 6], fill=licht)                     # steeltje met blaadjes
+    d.polygon([(4, 8), (0, 4), (1, 3), (4, 6)], fill=licht)
+    d.polygon([(4, 7), (8, 2), (9, 3), (5, 8)], fill=licht)
+    d.rectangle([0, 14, 20, 15], fill=bruin)              # aarde
+    d.line([15, 1, 15, 10], fill=bruin)                   # schep
+    d.line([13, 1, 17, 1], fill=bruin)
+    d.polygon([(13, 10), (17, 10), (17, 13), (15, 14), (13, 13)], fill=wit)
+    return opbouw(im, ic, ['GROEN', 'COOPERATIE'], wit, ['NIEUW-WEST'], licht)
+
+
 POSTERS = {
+    'groencoop': groencoop,
     'meentcoop': meentcoop, 'desering': desering, 'kaskantine': kaskantine, 'renieuwwest': renieuwwest,
     'commonsnetwork': commonsnetwork, 'dewarren': dewarren, 'afvalpaleis': afvalpaleis, 'pwa': pwa,
     'oranjeenergie': oranjeenergie, 'zuiderlicht': zuiderlicht, 'lsa': lsa, 'apec': apec,

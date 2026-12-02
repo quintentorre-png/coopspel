@@ -112,7 +112,7 @@ export const nieuwwest = {
     { soort: 'zuil', poster: 'debundel', x: 43.5 }, // De Bundel (Q 1-12), met de NPC ernaast
     { soort: 'klimrek', x: 51 },
     { soort: 'witbrug', x: 60 },
-    { soort: 'zuil', poster: 'meentcoop', x: 66 },   // was Cinema De Vlugt (Q 2-12: weg)
+    { soort: 'zuil', poster: 'groencoop', x: 66 }, // was Cinema De Vlugt (Q 2-12: weg). Groen Coöperatie Nieuw-West; Meentcoop hangt al na de markt (Meentcoop max 3 keer, Q 2-12)
     // Osdorpplein, markt
     { soort: 'container', x: 74 },
     { soort: 'vrachtwagen', x: 83 },
@@ -175,7 +175,7 @@ export const nieuwwest = {
     "#                                                                                                                                ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                                                                                    ",
     "#                                                                                                                                                                                                                                                 D        ##                      ###########                                                                                                        ",
     "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
-    "#                   a                C    a   N   a                m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z        z      z  m        C    N                                                        ",
+    "#                   a                   C a   N   a                m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z        z      z  m        C    N                                                        ",
     "#################################   ######################     #################################################################################################         ###############################             #################################################################################################################################################################################",
     "#################################   ######################     #################################################################################################         ###############################             #################################################################################################################################################################################",
   ],
