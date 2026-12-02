@@ -111,11 +111,9 @@
    "strook": "zo_initiatiefnemer",
    "frames": [
     0,
-    1,
-    2,
-    1
+    8
    ],
-   "fps": 4,
+   "fps": 6,
    "herhaal": true
   },
   "fossiel_stil": {

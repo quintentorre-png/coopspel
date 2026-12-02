@@ -139,8 +139,8 @@ export const oost1 = {
   // een paar staan te wachten, elk met iets te doen (Levelbouwer: omstanders, niet in de maat, niet zwaaien).
   omstanders: [
     { x: 14, vloer: 34, figuur: 'oost_3', bezig: 'telefoon', wie: 'Reiziger', zegt: 'Nog drie minuten, zegt het bord. Dat zei het vijf minuten geleden ook.' },
-    { x: 4, vloer: 26, figuur: 'oost_schoonmaker', bezig: 'vegen', wie: 'Schoonmaker', zegt: 'Elke dag poets ik dit station. Dat er iemand oplet, maakt het al de moeite waard.' },
-    { x: 31, vloer: 19, figuur: 'oost_badjas', bezig: 'krant', wie: 'Buurtbewoner', zegt: 'Ik kom alleen even mijn krant halen. Ja, in mijn badjas. Dat mag in Oost.' },
+    { x: 11, vloer: 26, figuur: 'oost_schoonmaker', bezig: 'vegen', wie: 'Schoonmaker', zegt: 'Elke dag poets ik dit station. Dat er iemand oplet, maakt het al de moeite waard.' },
+    { x: 31, vloer: 19, figuur: 'oost_badjas', bezig: 'eigen', wie: 'Buurtbewoner', zegt: 'Ik kom alleen even mijn krant halen. Ja, in mijn badjas. Dat mag in Oost.' },
     { x: 89, vloer: 34, figuur: 'oost_5', bezig: 'telefoon', spiegel: true, wie: 'Buurtbewoner', zegt: 'Op de hoek zat vroeger een bakker. Nu is het een kantoor dat niemand gebruikt.' },
   ],
   vanzelfPraten: [2, 4],

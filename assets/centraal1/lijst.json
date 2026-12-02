@@ -247,9 +247,10 @@
    "strook": "romee",
    "frames": [
     0,
-    5
+    8
    ],
-   "fps": 5
+   "fps": 6,
+   "herhaal": true
   },
   "romee_juichen": {
    "strook": "romee_juich",
