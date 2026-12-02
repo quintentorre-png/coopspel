@@ -510,11 +510,11 @@
   "vijand_Supermarkt_a_stil": {
    "strook": "vijand_Supermarkt_a",
    "frames": [
-    0,
-    8
+    4,
+    4
    ],
-   "fps": 10,
-   "herhaal": true
+   "fps": 1,
+   "herhaal": false
   },
   "vijand_Supermarkt_a_lopen": {
    "strook": "vijand_Supermarkt_a",
@@ -618,11 +618,11 @@
   "vijand_Supermarkt_b_stil": {
    "strook": "vijand_Supermarkt_b",
    "frames": [
-    0,
-    8
+    4,
+    4
    ],
-   "fps": 10,
-   "herhaal": true
+   "fps": 1,
+   "herhaal": false
   },
   "vijand_Supermarkt_b_lopen": {
    "strook": "vijand_Supermarkt_b",
@@ -726,11 +726,11 @@
   "vijand_Supermarkt_c_stil": {
    "strook": "vijand_Supermarkt_c",
    "frames": [
-    0,
-    8
+    4,
+    4
    ],
-   "fps": 10,
-   "herhaal": true
+   "fps": 1,
+   "herhaal": false
   },
   "vijand_Supermarkt_c_lopen": {
    "strook": "vijand_Supermarkt_c",
