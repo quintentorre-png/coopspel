@@ -147,7 +147,7 @@ export const metroRit = (o = {}) => (scene, level) => {
   scene.add.rectangle(voorX, vloer - dh - 3, 30, 4, 0x4a4458).setOrigin(0.5, 0).setDepth(26);
 
   // Omroep bovenin beeld.
-  const omroep = scene.add.text(BREEDTE / 2, 8, '', {
+  const omroep = scene.add.text(BREEDTE / 2, 30, '', {
     fontFamily: 'monospace', fontSize: '9px', color: '#f2b33d', wordWrap: { width: 360 }, align: 'center', backgroundColor: 'rgba(26,20,35,0.85)', padding: { x: 5, y: 2 },
   }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(45);
   const zeg = (t) => { omroep.setText(t).setAlpha(1); scene.tweens.killTweensOf(omroep); scene.tweens.add({ targets: omroep, alpha: 0, delay: 2600, duration: 500 }); };
@@ -228,7 +228,7 @@ export const metroAankomst = (o = {}) => (scene) => {
       if (!weg && t > (o.naSec ?? 2.2)) {
         weg = true;
         scene.tweens.add({ targets: [stel.c, ...wolven], x: `-=${BREEDTE * 3}`, duration: 2600, ease: 'Quad.easeIn' });
-        if (scene.zegIets && scene.held) scene.zegIets(scene.held, 'Dag wolven! Goede reis!');
+        if (scene.zegIets && scene.held) scene.zegIets(scene.held, 'Dag geldwolven! Goede reis!');
       }
     },
   };

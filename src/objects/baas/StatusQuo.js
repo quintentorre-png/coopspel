@@ -43,8 +43,8 @@ export const statusQuo = (o = {}) => (scene) => {
 // Plaatjes en animaties (laden als ze er nog niet zijn).
 function laad(scene, klaar) {
   const L = scene.load; let nodig = false;
-  // Q 1-12: fase 1 is 0,6x zo groot (eigen kleinere stroken van 91 px), de rest 152 px (ruimte voor rook, niets afgesneden).
-  const maat = (k) => (k.includes('_f1_') || k.endsWith('normaal_f1') ? 91 : 152);
+  // Q 1-12: fase 1 is kleiner (Q 1-12 0,6x; Q 2-12 1,3x daarvan: stroken van 119 px), de rest 152 px (ruimte voor rook, niets afgesneden).
+  const maat = (k) => (k.includes('_f1_') || k.endsWith('normaal_f1') ? 119 : 152);
   const strook = (k, b = maat(k)) => { if (!scene.textures.exists(k)) { L.spritesheet(k, `${MAP}${k}.png`, { frameWidth: b, frameHeight: b }); nodig = true; } };
   const los = (k, bestand = k) => { if (!scene.textures.exists(k)) { L.image(k, `${MAP}${bestand}.png`); nodig = true; } };
   [1, 2, 3].forEach((f) => { strook(`statusquo_f${f}_stil`); strook(`statusquo_f${f}_lopen`);
@@ -124,9 +124,9 @@ class StatusQuo {
 
   // Raakvlak: het figuur zit niet precies midden in het plaatje (kijkt naar rechts, iets naar links geschoven).
   get vlak() {
-    // Q 1-12: het raakvlak past precies om het lijf (fase 1 is 0,6x zo groot).
-    const b = [0, 30, 56, 46][this.fase]; const h = [0, 60, 98, 100][this.fase];
-    const cx = this.beeld.x - (this.sprite ? (this.beeld.flipX ? -1 : 1) * (this.fase === 1 ? 5 : 8) : 0);
+    // Q 1-12: het raakvlak past precies om het lijf (Q 2-12: fase 1 is 1,3x groter dan eerst).
+    const b = [0, 39, 56, 46][this.fase]; const h = [0, 78, 98, 100][this.fase];
+    const cx = this.beeld.x - (this.sprite ? (this.beeld.flipX ? -1 : 1) * (this.fase === 1 ? 6 : 8) : 0);
     const onder = this.beeld.y;
     return new Phaser.Geom.Rectangle(cx - b / 2, onder - h, b, h);
   }

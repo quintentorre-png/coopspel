@@ -9,11 +9,11 @@
 //   klappen van iedereen tellen samen op dezelfde vijand, en er komen extra vijanden bij.
 import { kamer } from './Kamer.js';
 import { SOORTEN } from '../objects/vijanden/soorten.js';
+import { gaNaar } from '../systems/Wissel.js';
 
 const VIJAND_MS = 250;      // de baas stuurt 4x per seconde waar de vijanden zijn
 const TE_VER = 24;          // pas bijschuiven als een vijand verder dan dit afwijkt
 const KNUFFEL_AFSTAND = 30;
-const WACHT_MS = 20000;     // zo lang wachten op een knuffel
 const OP_LEVENS = 3;
 // Per extra speler: zoveel keer meer levens voor een vijand (2 spelers 1,6x, 3 spelers 2,2x).
 const EXTRA_LEVENS = 0.6;
@@ -155,29 +155,68 @@ export function koppelVechten(scene) {
 
   // 3. Zelf knock-out: wachten op een knuffel (Knockout.js vraagt dit voor het verliesscherm komt).
   let wacht = null;
+  // Samen (Q 2-12): je speelt door tot iedereen knock-out is. Lig jij, dan kijk je als geest mee bij een
+  // vriend die nog speelt. Je lichaam blijft liggen met "Knuffel mij!": knuffelt iemand je, dan sta je weer op.
+  // Gaat die vriend naar een ander deel, dan ga je mee (en sta je daar gewoon weer op).
+  const levendeVrienden = () => [...kamer.spelers.values()].filter((s) => {
+    const l = s.snaps[s.snaps.length - 1];
+    return l && l.l === scene.levelNaam && !l.ko;
+  });
+  const kiesVriend = () => {
+    const op = [...kamer.spelers.values()].filter((s) => { const l = s.snaps[s.snaps.length - 1]; return l && !l.ko; });
+    return op.find((s) => s.snaps[s.snaps.length - 1].l === scene.levelNaam) || op[0] || null;
+  };
   scene.samenWacht = (naarVerlies) => {
-    const iemandOp = [...kamer.spelers.values()].some((s) => {
-      const l = s.snaps[s.snaps.length - 1];
-      return l && l.l === scene.levelNaam && !l.ko;
-    });
-    if (!iemandOp) return false;
-    const bord = scene.add.text(scene.held.x, scene.held.y - 46, 'Knuffel mij!', {
+    if (!levendeVrienden().length) return false;
+    const held = scene.held;
+    // De wereld loopt door terwijl je meekijkt (vijanden bewegen), maar je lichaam doet niet meer mee.
+    scene.samenKijkt = true;
+    held.body.enable = false;
+    held.onkwetsbaar = 1e9;
+    scene.physics.resume();
+    const bord = scene.add.text(held.x, held.y - 46, 'Knuffel mij!', {
       fontFamily: 'monospace', fontSize: '9px', color: '#ff8fc0', stroke: '#1a1423', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(60);
     scene.tweens.add({ targets: bord, y: bord.y - 4, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    const klok = scene.time.delayedCall(WACHT_MS, () => { stopWacht(); naarVerlies(); });
-    // Gaan alle vrienden ook knock-out (of weg)? Dan niet langer wachten.
-    const kijk = scene.time.addEvent({ delay: 500, loop: true, callback: () => {
-      const nogIemand = [...kamer.spelers.values()].some((s) => { const l = s.snaps[s.snaps.length - 1]; return l && l.l === scene.levelNaam && !l.ko; });
-      if (!nogIemand) { stopWacht(); naarVerlies(); }
+    // Jijzelf als geest: doorzichtig, lichtblauw, zwevend naast je vriend.
+    const geest = scene.add.sprite(held.x, held.y, held.texture.key, held.frame.name)
+      .setOrigin(0.5, 1).setScale(held.scaleX, held.scaleY).setAlpha(0).setTint(0xbfe6ff).setDepth(32);
+    scene.tweens.add({ targets: geest, alpha: 0.5, duration: 600 });
+    const regel = scene.add.text(200, 30, '', {
+      fontFamily: 'monospace', fontSize: '8px', color: '#bfe6ff', stroke: '#1a1423', strokeThickness: 3, align: 'center',
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(80);
+    const cam = scene.cameras.main;
+    cam.zoomTo(1, 600, 'Sine.easeInOut');
+    let vriend = null; let t = 0;
+    const kijk = scene.time.addEvent({ delay: 50, loop: true, callback: () => {
+      t += 50;
+      if (!vriend || !levendeVrienden().includes(vriend)) {
+        const nieuw = kiesVriend();
+        if (!nieuw) { stopWacht(); naarVerlies(); return; }   // iedereen ligt: nu pas game over
+        vriend = nieuw;
+      }
+      const l = vriend.snaps[vriend.snaps.length - 1];
+      // Vriend in een ander deel: meegaan (daar begin je weer gewoon).
+      if (l.l !== scene.levelNaam) {
+        stopWacht();
+        gaNaar(scene.game, `?level=${l.l}&wereld=${typeof scene.vanKaart === 'string' ? scene.vanKaart : l.l}`);
+        return;
+      }
+      const spook = scene.samenSpoken && scene.samenSpoken.get(vriend.id);
+      if (spook && spook.lijf.visible && cam._follow !== spook.lijf) cam.startFollow(spook.lijf, true, 0.12, 0.12, 0, 24);
+      const doel = spook ? spook.lijf : { x: l.b[2], y: l.b[3] };
+      const kant = doel.flipX ? 1 : -1;
+      geest.setPosition(geest.x + (doel.x + kant * 22 - geest.x) * 0.15, doel.y - 10 + Math.sin(t / 300) * 3).setFlipX(!!doel.flipX);
+      regel.setText(`Je kijkt mee bij ${vriend.naam}\nTot iemand je opknuffelt`);
     } });
-    wacht = { bord, klok, kijk };
+    wacht = { bord, kijk, geest, regel };
     return true;
   };
   const stopWacht = () => {
     if (!wacht) return;
-    wacht.bord.destroy(); wacht.klok.remove(); wacht.kijk.remove();
+    wacht.bord.destroy(); wacht.kijk.remove(); wacht.geest.destroy(); wacht.regel.destroy();
     wacht = null;
+    scene.samenKijkt = false;
   };
 
   const opgeknuffeld = (doorWie) => {
@@ -188,6 +227,7 @@ export function koppelVechten(scene) {
     const held = scene.held;
     scene.tweens.killTweensOf(held);
     scene.ko = false;
+    held.body.enable = true;
     scene.physics.resume();
     const cam = scene.cameras.main;
     cam.zoomTo(1, 400, 'Sine.easeInOut');

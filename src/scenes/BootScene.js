@@ -7,6 +7,7 @@ import { laadArt, maakAnimaties } from '../systems/Art.js';
 import { kiesLevel } from '../levels/alle.js';
 import { laadKaartArt, maakKaartTexturen } from '../kaart/laadKaartArt.js';
 import { laadBaasNamen } from '../ui/BaasNaam.js';
+import { laadHaakBeelden } from '../systems/Rankenhaak.js';
 import { naLaden } from '../systems/Wissel.js';
 import { laadFiguren, zetFiguurAnims, huidigeFiguur } from '../systems/Figuren.js';
 
@@ -18,6 +19,7 @@ export class BootScene extends Phaser.Scene {
     laadArt(this, this.keuze.art);
     laadKaartArt(this);
     laadBaasNamen(this);
+    laadHaakBeelden(this);
     if (this.keuze.art) laadFiguren(this);   // De Snelle en De Verre (Q 1-12)
     // Grote munt (10 munten waard), voor alle werelden: tools/algemeen/maak_grote_munt.py
     this.load.spritesheet('munt_groot', 'assets/algemeen/munt_groot.png', { frameWidth: 16, frameHeight: 16 });

@@ -13,7 +13,7 @@ export const KLEUR = { v: '#ff6b6b', o: '#f2b33d', p: '#7fe08a', k: '#7cc8ff' };
 const NAMEN = {
   v: ['Status Quo', 'Fossiel & Co', 'De Oude Economie', 'Oude Economie', 'Het Olie-Monster', 'Olie-Monster',
     'De Grote Grijpers', 'Grote Grijpers', 'De Grote Grijper', 'Grote Grijper', 'Mister Money', 'Het Lege Pak'],
-  o: ['Community Wealth Building', 'Meentcoop', 'De Bundel', 'RuParé', 'Ru Paré', 'De Nieuwe Meent', 'Nieuwe Meent', 'NoordOogst',
+  o: ['Community Wealth Building', 'Meentcoop', 'De Bundel', 'Vrouw aan het IJ', 'RuParé', 'Ru Paré', 'De Nieuwe Meent', 'Nieuwe Meent', 'NoordOogst',
     'De Groene Hub', 'Groene Hub', 'Eureka!', 'Eureka', 'De Eester', 'Eester', 'Tuinen van West', 'Kaskantine',
     'PWA', 'Dynamo', 'Stadsdorp', 'Wat Niet Mag Wijken', 'De Ceuvel'],
   p: ['Community Wealth Building man', 'CWB-man', 'Coöperatievrouw', 'Ru Paré-vrouw', 'Ian', 'Louisa', 'Lauri', 'Floor', 'Menno', 'Pauline', 'Voedselpionier', 'Ceuvelmaker'],

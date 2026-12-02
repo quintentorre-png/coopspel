@@ -128,12 +128,54 @@ function gameOver(scene) {
   }).setOrigin(0.5).setScrollFactor(0).setDepth(91).setAlpha(0);
   laag.tweens.add({ targets: doek, fillAlpha: 0.85, duration: 600 });
   laag.tweens.add({ targets: tekst, alpha: 1, duration: 400, delay: 300 });
-  scene.time.delayedCall(2200, () => {
-    if (scene.koOpruimen) scene.koOpruimen();
-    scene.ko = false;
-    // Niet op null zetten: update() loopt nog één beeld en leest het checkpoint (dat gaf een crash
-    // zodra je voorbij een checkpoint was, en dan bleef het spel hangen op GAME OVER; Q 1-12).
-    scene.checkpoint = { ...scene.lvl.start };
-    scene.herstart();
+  // Q 2-12: daarna kies je zelf: opnieuw, of terug naar de kaart.
+  scene.time.delayedCall(1100, () => kiesNaGameOver(scene, laag, doek, tekst));
+}
+
+function opnieuw(scene) {
+  if (scene.koOpruimen) scene.koOpruimen();
+  scene.ko = false;
+  // Niet op null zetten: update() loopt nog één beeld en leest het checkpoint (dat gaf een crash
+  // zodra je voorbij een checkpoint was, en dan bleef het spel hangen op GAME OVER; Q 1-12).
+  scene.checkpoint = { ...scene.lvl.start };
+  scene.herstart();
+}
+
+function naarKaart(scene) {
+  if (scene.koOpruimen) scene.koOpruimen();
+  const vorige = typeof scene.vanKaart === 'string' ? scene.vanKaart : null;
+  scene.scene.stop('hud');
+  scene.scene.start('kaart', { vorige });
+}
+
+// Twee knoppen onder GAME OVER. Pijltjes kiezen, spatie / enter / X (of tikken) bevestigt.
+function kiesNaGameOver(scene, laag, doek, tekst) {
+  const KEUZES = [['OPNIEUW', () => opnieuw(scene)], ['TERUG NAAR DE KAART', () => naarKaart(scene)]];
+  let keuze = 0; let klaar = false;
+  tekst.setY(84);
+  const knoppen = KEUZES.map(([t], i) => {
+    const k = laag.add.text(200, 120 + i * 22, t, {
+      fontFamily: 'monospace', fontSize: '10px', fontStyle: 'bold', color: '#efeae0',
+      backgroundColor: '#1a1423', padding: { x: 8, y: 4 },
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(92).setAlpha(0).setInteractive({ useHandCursor: true });
+    laag.tweens.add({ targets: k, alpha: 1, duration: 300, delay: i * 120 });
+    k.on('pointerdown', () => { keuze = i; toon(); kies(); });
+    return k;
   });
+  const toon = () => knoppen.forEach((k, i) => k.setColor(i === keuze ? '#1a1423' : '#efeae0')
+    .setBackgroundColor(i === keuze ? '#f2b33d' : '#1a1423'));
+  const opruimen = () => { kb && kb.off('keydown', toets); [doek, tekst, ...knoppen].forEach((o) => o.destroy()); };
+  const kies = () => {
+    if (klaar) return;
+    klaar = true;
+    opruimen();
+    KEUZES[keuze][1]();
+  };
+  const toets = (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) { keuze = 1 - keuze; toon(); }
+    else if (['Space', 'Enter', 'KeyX'].includes(e.code)) kies();
+  };
+  const kb = laag.input.keyboard;
+  if (kb) kb.on('keydown', toets);
+  toon();
 }

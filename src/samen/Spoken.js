@@ -42,6 +42,7 @@ export function koppelSamen(scene) {
   koppelVechten(scene);
   meldWaar(scene);   // als je de baas van de kamer bent: de anderen gaan mee naar dit deel
   const spoken = new Map();   // id -> { lijf, slag, naam }
+  scene.samenSpoken = spoken;  // ook voor meekijken als geest (SamenVechten.js)
   let vorige = '';
   let vorigeTijd = 0;
 
