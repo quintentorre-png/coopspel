@@ -122,7 +122,7 @@ export class LevelScene extends Phaser.Scene {
     this.physics.add.collider(this.held, blokken, (h, blok) => this.landOpBlok(blok));
     // Daken, balkons en steigers: alleen van boven, en niet als je er bewust doorheen valt.
     this.physics.add.collider(this.held, this.lvl.dingVlakken, null,
-      (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + 10);
+      (h, vlak) => h.doorvallen <= 0 && h.body.velocity.y >= 0 && h.body.bottom <= vlak.body.top + (vlak.trede ? 20 : 10));
     this.vijanden = new Vijandbeheer(this);
     maakBoemerang(this);   // de zonneschijven van De Verre
     maakMaatjes(this);     // de twee andere figuren wachten aan het begin van elk deel
@@ -331,6 +331,13 @@ export class LevelScene extends Phaser.Scene {
     if (this.bovenCheck <= 0) { this.bovenCheck = 0.25; this.allesLeegBoven = this.leegBoven(held); }
     const doel = this.allesLeegBoven ? (kijkOp ? 34 : 8) : (kijkOp ? 70 : 24);
     cam.followOffset.y += (doel - cam.followOffset.y) * Math.min(1, dt * (kijkOp ? 4 : 2));
+    // level.lageCamera = [[van x, tot x]] in tegels: daar blijft de camera op de wereld (rij 0 bovenaan),
+    // bijv. het station Lelylaan: dan zie je het hele viaduct, van perron tot straat.
+    const lage = this.levelData.lageCamera;
+    if (lage) {
+      const nu = lage.some(([a0, a1]) => held.x >= a0 * TEGEL && held.x < a1 * TEGEL);
+      if (nu !== !!this.inLageCamera) { this.inLageCamera = nu; this.zetKamer(held.x); }
+    }
     if (this.hud.uitleg) this.hud.uitleg.bijwerken(held.x - this.lvl.start.x);
     this.vijanden.bijwerken(dt);
     if (this.baas) this.baas.bijwerken(dt);
@@ -721,7 +728,7 @@ export class LevelScene extends Phaser.Scene {
     const kamer = this.lvl.kamers.find((k) => x >= k.links && x < k.rechts) || this.lvl.kamers[0];
     this.kamer = kamer;
     // boven: zo ver mag de camera boven rij 0 kijken (binnen in de buurtkamer 0: daar is een plafond).
-    const boven = kamer.boven || 0;
+    const boven = this.inLageCamera ? 0 : (kamer.boven || 0);
     // top (in tegels): hoger dan dit komt de camera niet (bijv. het plafond van het metrostation).
     if (kamer.top) {
       const top = kamer.top * TEGEL;
