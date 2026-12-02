@@ -81,9 +81,8 @@ export class KaartScene extends Phaser.Scene {
       if (!k) { blok.setTint(0xb8b8b8); icoon.setTint(0xb8b8b8); }                      // geen level: stiller
       else if (!k.open) this.grijs([blok, icoon]);                                       // nog dicht: grijs
       if (k) {
-        blok.setInteractive({ pixelPerfect: true }).on('pointerdown', () => this.tik(PLEKKEN.indexOf(k.p)));
-        // Wiebelend icoon voor wat je nu kunt spelen.
-        if (k.open && !k.gedaan && !k.p.arena) this.tweens.add({ targets: icoon, y: icoon.y - 2, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+        blok.setInteractive({ pixelPerfect: true }).on('pointerdown', () => this.tik(this.knoppen.indexOf(k)));
+        // Geen stuiterende tekeningetjes meer (Q 2-12): het pijltje en de opgetilde rand laten zien wat je kiest.
       }
       this.delen[c] = { blok, rand, icoon, diepte: 10 + i };
     });
@@ -119,8 +118,7 @@ export class KaartScene extends Phaser.Scene {
     });
 
     this.maakNamen(data);
-    // West nog dicht: op slot met "DLC" (Q 1-12).
-    if (!this.knoppen.find((k) => k.p === WEST).open) this.maakDlc(data);
+    // West nog dicht: grijs met een slotje op de speld, net als de rest (Q 2-12: geen DLC-bordje meer).
     this.maakWolken();
 
     // Pijltje boven de gekozen plek.
@@ -199,21 +197,6 @@ export class KaartScene extends Phaser.Scene {
         [wolk, schaduw].forEach((w) => { w.x += snel * dt / 1000; if (w.x > KAART_X + 30) w.x -= KAART_X + 80; });
       });
     });
-  }
-
-  // West (Q 1-12): op slot met "DLC" tot je het spel uitgespeeld hebt (dan de arena, zie kaart/ArenaKeuze.js).
-  maakDlc(data) {
-    const d = data.stadsdelen.E; if (!d || !this.delen.E) return;
-    this.grijs([this.delen.E.blok, this.delen.E.icoon]);
-    const [ix, iy] = d.icoon;
-    const bord = this.add.container(ix, iy - 9).setDepth(53);
-    const tekst = this.add.text(0, 0, 'DLC', { fontFamily: 'VT323', fontSize: '10px', color: '#f2b33d' }).setOrigin(0, 0.5);
-    const b = Math.round(tekst.width + 17);
-    tekst.x = -b / 2 + 13;
-    bord.add(this.add.rectangle(0, 0, b, 13, 0x1a1423, 0.92).setStrokeStyle(1, 0xf2b33d));
-    bord.add(this.add.image(-b / 2 + 7, 0, 'kaart_slot'));
-    bord.add(tekst);
-    this.tweens.add({ targets: bord, y: bord.y - 1, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 
   // Namen van de stadsdelen (Q 1-12): als scherpe tekst, en zo geplaatst dat spelden en het pijltje
