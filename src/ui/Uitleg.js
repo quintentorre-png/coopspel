@@ -74,7 +74,7 @@ export class Uitleg {
 
     // Hulpknop (Q 1-12: het grijze vraagteken naast de hartjes was onduidelijk): een eigen rond knopje rechtsboven,
     // naast munten en pauze, met op de laptop een klein H-toetsje erbij. Tikken of H = de besturing aan of uit.
-    const kx = 300, ky = 12;
+    const kx = scene.volKnop ? 281 : 300, ky = 12;   // schuift op als de knop voor volledig scherm er is (Q 2-12)
     this.knop = scene.add.container(kx, ky).setDepth(80);
     const rond = scene.add.circle(0, 0, 7, 0x2e5a8a).setStrokeStyle(1, 0xefeae0);
     this.vraag = scene.add.text(0, 0, '?', { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5, 0.55);

@@ -4,6 +4,7 @@
 import { BREEDTE, HOOGTE } from '../config.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 import { gaNaar } from '../systems/Wissel.js';
+import { isOntgrendeld } from '../systems/Ontgrendel.js';
 
 // Q 1-12: kort en mooi. Eerst dank aan Meentcoop, dan een oproep om mee te doen, en wie het spel maakte.
 // Geen lijst met levels en geen "gemaakt met".
@@ -82,7 +83,9 @@ export class AftitelingScene extends Phaser.Scene {
     this.input.on('pointerdown', () => { this.snel = true; });
     this.input.on('pointerup', () => { this.snel = false; });
     this.klaar = false;
-    this.toonBericht();
+    // Alles ontgrendeld via het slotje in de opties (Q 2-12)? Dan geen geheim bericht.
+    this.bericht = false;
+    if (!isOntgrendeld()) this.toonBericht();
   }
 
   toonBericht() {

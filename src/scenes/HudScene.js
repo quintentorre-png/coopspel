@@ -4,6 +4,7 @@ import { Dialoog } from '../ui/Dialoog.js';
 import { Aanraakknoppen } from '../ui/Aanraakknoppen.js';
 import { Uitleg } from '../ui/Uitleg.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
+import { maakVolschermKnop } from '../ui/Volschermknop.js';
 import { bliksemKlaar } from '../systems/Bliksemschot.js';
 import { totaal, uitslagTekst } from '../systems/Score.js';
 
@@ -16,11 +17,14 @@ export class HudScene extends Phaser.Scene {
   create() {
     this.harten = [];
     this.maakHarten();
-    this.muntTekst = this.add.text(BREEDTE - 26, 6, '', { fontFamily: 'monospace', fontSize: '9px', color: '#ffffff' }).setOrigin(1, 0);
+    this.muntTekst = this.add.text(BREEDTE - 26, 6, '', { fontFamily: 'monospace', fontSize: '9px', color: '#ffffff', stroke: '#1a1423', strokeThickness: 3 }).setOrigin(1, 0);
     // Score (Q 1-12): bovenin het midden, met een donker randje zodat je hem overal kunt lezen.
     this.scoreTekst = this.add.text(BREEDTE / 2, 4, '', {
       fontFamily: 'monospace', fontSize: '9px', color: '#ffe14a', stroke: '#1a1423', strokeThickness: 3,
     }).setOrigin(0.5, 0).setDepth(90);
+    // Volledig scherm (Q 2-12): naast de pauzeknop, even groot. De munten en het vraagteken schuiven dan een stukje op.
+    this.volKnop = !!maakVolschermKnop(this, BREEDTE - 32, 11, true);
+    if (this.volKnop) this.muntTekst.setX(BREEDTE - 45);
     this.knoppen = new Aanraakknoppen(this);
     this.uitleg = new Uitleg(this, this.knoppen);
     this.dialoog = new Dialoog(this);
