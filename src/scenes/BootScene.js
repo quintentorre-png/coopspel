@@ -194,8 +194,8 @@ export class BootScene extends Phaser.Scene {
     maakAnimaties(this);
     zetFiguurAnims(this, huidigeFiguur(this));   // de held_-animaties met de beelden van de gekozen figuur
     maakKaartTexturen(this);
-    // Gewone speellink: meteen Nieuw-West, zoals altijd. Met ?test de speeltuin, met ?level=naam dat level.
-    // Titelscherm en kaart staan (nog) los om te testen: ?menu = titelscherm, ?kaart = meteen de kaart.
+    // De gewone speellink krijgt in index.html vanzelf ?spel erachter: titelscherm (Q 2-12, om te delen).
+    // Met ?test de speeltuin, met ?level=naam dat level, ?kaart = meteen de kaart.
     // ?level=naam&wereld=naam komt van de kaart (als een level andere art nodig had). Oude ?reis-links ook.
     const zoek = new URLSearchParams(location.search);
     if (zoek.has('reis')) this.scene.start('level', { level: this.keuze.naam, vanKaart: this.keuze.naam });
