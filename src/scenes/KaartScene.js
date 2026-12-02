@@ -37,6 +37,9 @@ export class KaartScene extends Phaser.Scene {
 
   create() {
     muziekVoorScherm('titel');   // spoor Geluid
+    // De scène wordt hergebruikt: een lobby of samen-schermpje van de vorige keer is weg (anders blijft het
+    // kaartje rechts leeg, Q 2-12).
+    this.arenaPaneel = null; this.samenOpen = false; this.keuze = undefined;
     this.cameras.main.fadeIn(350, 0, 0, 0);
     const data = this.cache.json.get('kaart_stadsdelen');
     this.naarKaart = (p) => naarKaart(data.projectie, p);
@@ -66,7 +69,10 @@ export class KaartScene extends Phaser.Scene {
 
     // De stadsdelen, van noord naar zuid (zodat de zijkanten goed over elkaar vallen).
     this.delen = {};
-    data.volgorde.forEach((c, i) => {
+    // Westpoort en West als laatste (Q 2-12): anders vallen hun zijkanten weg onder Nieuw-West en Zuid en zien ze er
+    // platter uit dan de andere stadsdelen.
+    const volgorde = [...data.volgorde.filter((c) => c !== 'B' && c !== 'E'), 'B', 'E'];
+    volgorde.forEach((c, i) => {
       const k = perDeel[c];
       const blok = this.add.image(0, 0, `stadsdeel_${c}`).setOrigin(0).setDepth(10 + i);
       const rand = this.add.image(0, 0, `stadsdeel_${c}_rand`).setOrigin(0).setDepth(10 + i).setVisible(false);
@@ -77,7 +83,7 @@ export class KaartScene extends Phaser.Scene {
       if (k) {
         blok.setInteractive({ pixelPerfect: true }).on('pointerdown', () => this.tik(PLEKKEN.indexOf(k.p)));
         // Wiebelend icoon voor wat je nu kunt spelen.
-        if (k.open && !k.gedaan) this.tweens.add({ targets: icoon, y: icoon.y - 2, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+        if (k.open && !k.gedaan && !k.p.arena) this.tweens.add({ targets: icoon, y: icoon.y - 2, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       }
       this.delen[c] = { blok, rand, icoon, diepte: 10 + i };
     });
