@@ -9,6 +9,7 @@ import { maakVolschermKnop } from '../ui/Volschermknop.js';
 import { kamer } from '../samen/Kamer.js';
 import { wisOpslag } from '../systems/Ontgrendel.js';
 import { toonVraag } from '../ui/Vraag.js';
+import { maakAppknop } from '../ui/Appvraag.js';
 
 export class TitelScene extends Phaser.Scene {
   constructor() { super('titel'); }
@@ -78,6 +79,8 @@ export class TitelScene extends Phaser.Scene {
     if (new URLSearchParams(location.search).has('ranglijst')) this.time.delayedCall(1800, () => openRanglijst(this));
 
     this.maakWisknop();
+    // Speel als app (Q 2-12): op telefoon vraagt het titelscherm of je het spel op je beginscherm zet.
+    maakAppknop(this, 8, HOOGTE - 22);
 
     luisterNaarToetsen(this, { doorgaan: () => this.verder() });
     this.input.on('pointerdown', (p, dingen) => { if (!dingen || !dingen.length) this.verder(); });

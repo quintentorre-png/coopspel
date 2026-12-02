@@ -28,6 +28,11 @@
   // Zelfde als ?spel. Testlinks zoals ?level=, ?test en ?kaart blijven werken.
   if (!location.search) history.replaceState(null, '', location.pathname + '?spel' + location.hash);
 </script>
+<script>
+  // Android/Chrome: de installatievraag van de browser vroeg opvangen (kan al komen voordat het spel geladen is).
+  // Het titelscherm toont dan zelf de vraag "Speel als app" (src/ui/Appvraag.js).
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.coopInstalleer = e; });
+</script>
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
