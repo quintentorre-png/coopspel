@@ -187,7 +187,8 @@ export function bouwDingen(scene, level, vloerY) {
       else if (location.search.includes('vlakken')) scene.add.rectangle(x, y, b, 2, 0xff0000).setOrigin(0).setDepth(40);
       // Een zwart lijntje met korte randjes laat zien waar je kunt staan (Q: zwart en duidelijk, nooit breder dan het gebouw).
       // Dun en overal gelijk (Q 1-12): 1 pixel, met een randje van 3.
-      if ((level.randjes || d.randjes) && sleutel && soort.randje !== false) {
+      // Q 2-12 (3e ronde): niet op trappen en hellingen: die treetjes gaven een zwarte zaagtand-lijn. De trap is getekend.
+      if ((level.randjes || d.randjes) && sleutel && soort.randje !== false && !trede) {
         scene.add.rectangle(x, y, b, 1, 0x000000, 1).setOrigin(0).setDepth(-1);
         scene.add.rectangle(x, y + 1, b, 1, 0xfff4d8, 0.3).setOrigin(0).setDepth(-1);
         scene.add.rectangle(x, y, 1, 3, 0x000000, 1).setOrigin(0).setDepth(-1);

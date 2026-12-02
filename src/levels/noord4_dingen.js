@@ -8,7 +8,7 @@ export const NOORD4_DINGEN = {
   tuindorp_1: {b: 128, h: 120, zak: 4, vlakken: [[5, 122, 54], [24, 50, 76]]}, // dubbel huis tuindorp: lange daklijst en twee dakkapellen
   tuindorp_1_b: {b: 128, h: 120, zak: 4, vlakken: [[5, 122, 54], [77, 103, 76]]}, // dubbel huis tuindorp: lange daklijst en twee dakkapellen
   zonneplein: {b: 344, h: 180, zak: 10, vlakken: [[105, 340, 153], [125, 155, 136], [205, 235, 136], [280, 312, 136], [100, 340, 112], [33, 75, 82], [315, 344, 80], [147, 218, 68]]}, // Zonneplein (Q 2-12: logischer): balkon, bord, de poort, de daklijst, dakkapellen, de lange nok
-  zonnehuis: {b: 344, h: 184, zak: 6, vlakken: [[10, 182, 77], [30, 180, 132], [182, 336, 182], [25, 45, 32], [115, 130, 32]], trappen: [[258, 4, 336, 37]]}, // Zonnehuis: de trap, vensterbanken, de goot, de nok, het hoge dak
+  zonnehuis: {b: 344, h: 184, zak: 6, vlakken: [[10, 182, 77], [30, 180, 132], [182, 336, 182], [25, 45, 32], [115, 130, 32]]}, // Zonnehuis: vensterbanken, de goot, de nok, het hoge dak
   badhuis: {b: 128, h: 120, zak: 4, vlakken: [[2, 118, 32], [62, 100, 94], [22, 36, 97]], trappen: [[10, 34, 60, 92]]}, // oud badhuis: de luifel, het schuine dak op, de nok, de schoorsteen
   noordoogst: {b: 344, h: 157, zak: 11, vlakken: [[125, 210, 58], [212, 236, 46], [245, 288, 48], [250, 285, 111]], klim: [[262, 111, 0]]}, // NoordOogst: bijenkasten, boomkruinen, schuur met grasdak, uitkijktoren (ladder), pergola
   kas: {b: 204, h: 118, vlakken: [[56, 148, 116], [24, 44, 82], [160, 184, 84]]}, // kas van NoordOogst: dak en dakgoten

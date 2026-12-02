@@ -4,6 +4,8 @@
 import { toonBaasNaam } from '../../../ui/BaasNaam.js';
 import { TEGEL } from '../../../config.js';
 import { Projectiel } from '../Projectiel.js';
+import { grondVoor } from './beweging.js';
+import { geluid } from '../../../geluid/Geluid.js';
 
 function verberg(v) { v.body.enable = false; v.setVisible(false); }
 function toon(v, x, y) { v.body.enable = true; v.setPosition(x, y); v.body.reset(x, y); v.setVisible(true); }
@@ -611,19 +613,30 @@ function tekenKlauw(v, railY) {
 // Kiloknaller: een halve bom op veren met een kiloknaller-sticker. Ziet hij je, dan steekt hij zijn lontje aan
 // en stuitert op je af. Het lontje brandt (hij knippert steeds sneller rood) en dan: BOEM. Sta je te dichtbij,
 // dan kost dat een hartje. Daarna ligt hij zwartgeblakerd knock-out. Eén klap vooraf en hij gaat meteen knock-out.
-export const kiloknaller = ({ zicht = 170, sprong = 190, snelheid = 70, pauze = 420, lontMs = 3200, straal = 38 } = {}) => () => ({
-  start(v) { v.lont = -1; v.wacht = pauze; v.landde = true; },
+// Q 2-12 (3e ronde): eerst kuiert hij rustig heen en weer. Ziet hij je, dan gaat het lontje aan (getekend: het brandt
+// zichtbaar korter, staatExtra 'lont'), wordt hij geagiteerd en stuitert hij snel op je af, knippert steeds sneller en knalt.
+export const kiloknaller = ({ zicht = 170, sprong = 200, snelheid = 120, pauze = 240, lontMs = 3200, straal = 38, kuier = 22 } = {}) => () => ({
+  start(v) { v.lont = -1; v.wacht = pauze; v.landde = true; v.richting = Math.random() < 0.5 ? -1 : 1; },
   bijwerken(v, dt) {
     const h = v.held; const dx = h.x - v.x;
     if (v.lont < 0) {
       if (Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 90) {
-        v.lont = lontMs; v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Kiloknaller!', 'Op = op!', 'Alles moet weg!', 'Halve prijs!']));
-      } else { if (v.body.blocked.down) v.setVelocityX(0); return; }
+        v.lont = lontMs; v.staatExtra = 'lont'; v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Kiloknaller!', 'Op = op!', 'Alles moet weg!', 'Halve prijs!']));
+        if (v.artSleutel && v.scene.anims.exists(v.artSleutel + '_lont')) v.anims.play(v.artSleutel + '_lont', true);
+      } else {
+        // rustig kuieren rond zijn plek
+        if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
+        else if (Math.abs(v.x - v.thuis.x) > 40) v.richting = Math.sign(v.thuis.x - v.x);
+        else if (v.body.blocked.down && !grondVoor(v)) v.richting *= -1;   // op een dak: niet van de rand kuieren
+        if (v.body.blocked.down) v.setVelocityX(v.richting * kuier);
+        return;
+      }
     }
     v.lont -= dt * 1000;
     // knipperen: hoe korter het lontje, hoe sneller
     const tik = Math.max(70, v.lont / 6);
     if (Math.floor(v.lont / tik) % 2 === 0) v.setTint(0xff6a4a); else v.clearTint();
+    if (v.anims) v.anims.timeScale = 1 + 2.5 * (1 - Math.max(0, v.lont) / lontMs);   // het lontje sist steeds feller
     if (v.lont <= 0) { this.boem(v); return; }
     if (!v.body.blocked.down) { v.landde = false; return; }
     if (!v.landde) {   // neerkomen: even indeuken
@@ -935,12 +948,21 @@ function zorgVoorVers(s) {
 }
 // Q 2-12: de supermarkten bewegen en schieten meer (rijden op je af tot schootsafstand, sneller opnieuw open, vier worpen),
 // en staan 3 seconden na hun knock-out weer op (herrijsMs).
-export const miniSupermarkt = ({ zicht = 230, pauze = 1700, openMs = 1500, worpen = 4, snelheid = 40, afstand = 110, herrijsMs = 3000 } = {}) => () => ({
-  start(v) { v.sWacht = 900; v.open = false; v.richting = -1; zorgVoorVers(v.scene); },
+export const miniSupermarkt = ({ zicht = 230, pauze = 1900, ladenMs = 750, gooiMs = 1000, worpen = 4, snelheid = 40, afstand = 110, herrijsMs = 3000 } = {}) => () => ({
+  // Q 2-12 (3e ronde): hij gooit niet meer al lopend. Ziet hij je, dan blijft hij staan, laadt zichtbaar op
+  // (staatExtra 'laden': hij zet zich schrap en trilt), gooit dan zijn voorraad (staatExtra 'gooien') en loopt pas daarna weer.
+  // Geen sterke of zwakke kant meer: hij is altijd raakbaar.
+  start(v) { v.sWacht = 900; v.fase = 'loop'; v.richting = -1; zorgVoorVers(v.scene); },
   bijwerken(v, dt) {
-    const h = v.held; const dx = h.x - v.x;
+    const h = v.held; const dx = h.x - v.x; const nu = v.scene.time.now;
     const ziet = Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 110;
-    if (v.open) { v.setVelocityX(0); return; }
+    if (v.fase === 'laden' || v.fase === 'gooien') {
+      v.setVelocityX(0);
+      if (nu >= v.faseTot) {
+        if (v.fase === 'laden') this.gooi(v); else { v.fase = 'loop'; v.staatExtra = null; v.sWacht = pauze; }
+      }
+      return;
+    }
     if (!ziet) {
       if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
       else if (Math.abs(v.x - v.thuis.x) > 32) v.richting = Math.sign(v.thuis.x - v.x);
@@ -949,13 +971,16 @@ export const miniSupermarkt = ({ zicht = 230, pauze = 1700, openMs = 1500, worpe
     v.richting = Math.sign(dx) || 1;
     v.setVelocityX(Math.abs(dx) > afstand ? v.richting * snelheid : 0);
     v.sWacht -= dt * 1000;
-    if (v.sWacht > 0 || v.verdoofd > 0) return;
-    v.sWacht = pauze; v.open = true; v.gooitTot = v.scene.time.now + openMs;
+    if (v.sWacht > 0 || v.verdoofd > 0 || !v.body.blocked.down) return;
+    v.fase = 'laden'; v.staatExtra = 'laden'; v.faseTot = nu + ladenMs; v.setVelocityX(0);
     v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Alles moet weg!', 'Over de datum? Weg ermee!', 'Te krom? Weg!', 'Nieuwe voorraad!', 'Uitverkoop!']));
-    const s = v.scene; const sy = v.scaleY;
-    s.tweens.add({ targets: v, scaleY: sy * 1.06, duration: 120, yoyo: true, repeat: worpen - 1 });
+  },
+  gooi(v) {
+    const s = v.scene; const h = v.held;
+    v.fase = 'gooien'; v.staatExtra = 'gooien'; v.faseTot = s.time.now + gooiMs;
+    v.richting = Math.sign(h.x - v.x) || 1;
     for (let i = 0; i < worpen; i++) {
-      s.time.delayedCall(250 + i * 300, () => {
+      s.time.delayedCall(120 + i * 200, () => {
         if (!v.active || v.ko) return;
         const tijd = 0.9; const g = s.physics.world.gravity.y;
         const doelX = h.x + Phaser.Math.Between(-30, 30);
@@ -966,17 +991,9 @@ export const miniSupermarkt = ({ zicht = 230, pauze = 1700, openMs = 1500, worpe
         });
       });
     }
-    s.time.delayedCall(openMs, () => { v.open = false; });
-  },
-  bijRaak(v) {
-    if (v.open) return true;
-    const s = v.scene; const k = s.add.circle(v.x, v.body.top + 12, 5, 0xffffff).setDepth(20);
-    s.tweens.add({ targets: k, alpha: 0, scale: 2, duration: 160, onComplete: () => k.destroy() });
-    if (!v.dichtZei) { v.dichtZei = true; s.zegIets(v, 'Gesloten!'); }
-    return false;
   },
   bijDood(v) {
-    v.open = false;
+    v.fase = 'loop'; v.staatExtra = null;
     const s = v.scene; const y0 = v.y;
     s.time.delayedCall(herrijsMs - 700, () => {
       if (!v.active || !v.ko) return;
@@ -985,7 +1002,7 @@ export const miniSupermarkt = ({ zicht = 230, pauze = 1700, openMs = 1500, worpe
     s.time.delayedCall(herrijsMs, () => {
       if (!v.active || !v.ko) return;
       v.anims.stop(); v.clearTint(); v.setAngle(0); v.setAlpha(1); v.y = y0;
-      v.ko = false; v.levens = v.soort.levens; v.verdoofd = 0; v.sWacht = 600; v.dichtZei = false;
+      v.ko = false; v.levens = v.soort.levens; v.verdoofd = 0; v.sWacht = 600;
       v.body.enable = true; v.body.reset(v.x, v.y);
       if (s.zegIets) s.zegIets(v, Phaser.Utils.Array.GetRandom(['Weer open!', 'Nieuwe voorraad!', 'Heropening!']));
     });
@@ -1058,6 +1075,18 @@ export const pompoen = () => () => ({
       v.wacht = 250;
       v.scene.tweens.killTweensOf(v); v.setScale(v.basisX, v.basisY);
       v.scene.tweens.add({ targets: v, scaleX: v.basisX * 1.25, scaleY: v.basisY * 0.7, duration: 90, yoyo: true, ease: 'Quad.out' });
+    } else if (v.wacht <= 0) {
+      // Q 2-12 (3e ronde): een stuiterkussen. Loop je er opzij tegenaan, dan kaatst hij je terug waar je vandaan kwam,
+      // schuin omhoog (zoals een bumper). Het kost niets, maar je kunt er niet doorheen lopen.
+      const weg = held.x < v.x ? -1 : 1;
+      held.dashTijd = 0; held.knuffelTijd = 0;
+      if (held.klimt) held.stopKlimmen();
+      held.setVelocity(weg * 230, -250);
+      held.muurSlot = 280;   // even geen loopinvoer, zodat de terugkaats echt gebeurt
+      v.wacht = 300;
+      geluid.effect('springen', { toon: 0.7 });
+      v.scene.tweens.killTweensOf(v); v.setScale(v.basisX, v.basisY);
+      v.scene.tweens.add({ targets: v, scaleX: v.basisX * 0.78, scaleY: v.basisY * 1.12, duration: 80, yoyo: true, ease: 'Quad.out' });
     }
     return true;
   },
