@@ -160,7 +160,7 @@ def _woordmasker(woord, S, gat, L):
         uit.paste(rij, (int((hoog - y) * 0.14), y))
     return uit.crop(uit.getbbox())
 
-def logo_regel(woord, S, gat, verloop):
+def logo_regel(woord, S, gat, verloop, gloed=ROOD):
     m = woordmasker(woord, S, gat)
     rand = 3
     b, h = m.width + 2 * rand + 4, m.height + 2 * rand + 4
@@ -173,7 +173,7 @@ def logo_regel(woord, S, gat, verloop):
                 mk.paste(255, (rand + dx + ox, rand + dy + oy), m)
         im.paste(laag, (0, 0), mk)
     stempel(NACHT, 3, 4, 3)        # schaduw
-    stempel(ROOD, 0, 0, 3)         # rode gloedrand
+    stempel(gloed, 0, 0, 3)        # gloedrand
     stempel(NACHT, 0, 0, 2)        # dikke donkere rand
     # vulling met verloop per rij
     vul = Image.new('RGBA', (b, h))
@@ -195,15 +195,30 @@ GOUD = [CREME, GEEL, GEEL, GEEL, C('#e8a87c'), C('#cf7c56'), C('#a8543f')]
 STAAL = [CREME, C('#c8c4c8'), C('#c8c4c8'), C('#9a96a3'), C('#9a96a3'), C('#6e6a7c'), C('#4a4458')]
 # Q 2-12: "Amsterdam Coöp Fighter": AMSTERDAM klein erboven, COOP groot (Q 2-12: zonder puntjes), FIGHTER eronder.
 ROODG = [CREME, C('#f4a7a3'), C('#e8706c'), ROOD, ROOD, C('#a8303a'), C('#7a2230')]
-stad_ = logo_regel('AMSTERDAM', 3, 3, ROODG)
-boven_ = logo_regel('COOP', 6, 9, GOUD)
-onder_ = logo_regel('FIGHTER', 4, 6, STAAL)
+# Kleurvoorstellen voor de titeltekst (Q 2-12). Q koos A (zonsondergang); B en C blijven te proberen met LOGO=B/C.
+import os
+ZON = [CREME, GEEL, GEEL, C('#f09a4a'), C('#e8703c'), ROOD, C('#a8303a')]
+CHROOM_B = [C('#ffffff'), C('#bfe6ff'), C('#7cc4f2'), C('#3d5a9e'), C('#d77ab0'), C('#f2b3c8'), C('#ffe1ea')]
+ROOD_W = [C('#ff8a80'), C('#f2564f'), ROOD, ROOD, C('#b8323a'), C('#922632'), C('#6e1c28')]
+WIT = [C('#ffffff'), CREME, CREME, C('#dcd6cc'), C('#c4bdb3'), C('#a8a098'), C('#8a827c')]
+VARIANT = os.environ.get('LOGO', 'A')
+if VARIANT == 'A':      # Zonsondergang: alles warm, van creme via goud naar rood
+    regels = [([CREME] * 2 + [GEEL] * 3 + [C('#e8a87c')] * 2, ROOD), (ZON, ROOD), (ZON[1:] + [C('#7a2230')], ROOD)]
+elif VARIANT == 'B':    # Jaren-80 chroom: blauw-wit boven de horizonlijn, roze eronder
+    regels = [([GEEL] * 3 + [C('#e8a87c')] * 4, C('#d64090')), (CHROOM_B, C('#d64090')), (CHROOM_B, C('#d64090'))]
+elif VARIANT == 'C':    # Amsterdams rood, wit en zwart, zoals de vlag
+    regels = [(WIT, NACHT), (ROOD_W, CREME), (WIT, ROOD)]
+else:                   # oude versie (rood, goud, staal)
+    regels = [(ROODG, ROOD), (GOUD, ROOD), (STAAL, ROOD)]
+stad_ = logo_regel('AMSTERDAM', 3, 3, *regels[0])
+boven_ = logo_regel('COOP', 6, 9, *regels[1])
+onder_ = logo_regel('FIGHTER', 4, 6, *regels[2])
 logo = Image.new('RGBA', (max(stad_.width, boven_.width, onder_.width) + 4,
                           stad_.height + boven_.height + onder_.height - 4), (0, 0, 0, 0))
 logo.alpha_composite(boven_, ((logo.width - boven_.width) // 2, stad_.height))
 logo.alpha_composite(onder_, ((logo.width - onder_.width) // 2 + 4, stad_.height + boven_.height - 4))
 logo.alpha_composite(stad_, ((logo.width - stad_.width) // 2 + 6, 0))
-logo.save(UIT + 'titel_logo.png')
+logo.save(os.environ.get('LOGO_UIT', UIT + 'titel_logo.png'))
 
 # voorbeeld
 vb = lucht.convert('RGBA'); vb.alpha_composite(greep); vb.alpha_composite(stad)
