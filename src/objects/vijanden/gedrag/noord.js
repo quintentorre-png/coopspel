@@ -823,6 +823,18 @@ export const snoepmech = ({ zicht = 190, warmMs = 650, salvo = 9, tussenMs = 130
   bijDood(v) { if (v.stoom) v.stoom.remove(); v.clearTint(); v.gooitTot = 0; },
 });
 
+// Een spatje gif waar een klodder neerkomt: een paar kleine klodders die wegspringen en verdwijnen.
+function gifSpat(s, x, vloer) {
+  if (!s.textures.exists('gif_druppel')) return;
+  for (let i = 0; i < 3; i++) {
+    const k = s.add.image(x, vloer - 3, 'gif_druppel', i).setDepth(9).setScale(0.35);
+    const kant = (i - 1) * 9 + Phaser.Math.Between(-3, 3);
+    s.tweens.add({ targets: k, x: x + kant, duration: 380 });
+    s.tweens.add({ targets: k, y: vloer - 12 - Phaser.Math.Between(0, 6), duration: 190, ease: 'Quad.out', yoyo: true,
+      onComplete: () => k.destroy() });
+  }
+}
+
 // Levende gifspuit (deel 4, moestuinen): een witte drukspuit op pootjes. Hij scharrelt rond, en ziet hij je, dan
 // pompt hij zichzelf op (hij zwelt op en neer) en spuit een boog gif. Waar het gif neerkomt blijft even een
 // groene plas liggen: daar niet in staan.
@@ -854,16 +866,24 @@ export const gifspuit = ({ zicht = 150, pompMs = 900, pauze = 2600, snelheid = 2
       for (let i = 0; i < druppels; i++) {
         const tijd = 0.55; const afstand = doel * (0.7 + i * 0.12);
         new Projectiel(s, x0, y0, {
-          b: 6, h: 6, kleur: 0x7ae04a, plaatje: 'gifdruppel', zwaartekracht: true, slaanbaar: false, leeftijd: 3000,
+          b: 6, h: 6, kleur: 0x7ae04a, plaatje: 'gifdruppel', anim: 'gif_druppel_vlieg', draai: 'richting', schaal: 0.8,
+          zwaartekracht: true, slaanbaar: false, leeftijd: 3000,
           vx: v.richting * afstand / tijd, vy: -0.5 * s.physics.world.gravity.y * tijd + 20,
           bijwerken: (p) => {
             const t = s.lvl.laag.getTileAtWorldXY(p.x, p.y + 5);
             if (!t || p.body.velocity.y <= 0) return;
             const py = t.pixelY - 2; const px = p.x; p.weg();
-            if (s.projectielen.some((q) => q.isPlas && Math.abs(q.x - px) < 14)) return;
-            const plas = new Projectiel(s, px, py, { b: 22, h: 4, kleur: 0x7ae04a, slaanbaar: false, doorMuren: true, leeftijd: plasMs,
-              bijwerken: (q) => { q.setAlpha(q.t > plasMs - 600 ? (plasMs - q.t) / 600 : 0.9); } });
-            plas.setStrokeStyle(1, 0x2a6a1a);
+            gifSpat(s, px, t.pixelY);
+            if (s.projectielen.some((q) => q.isPlas && Math.abs(q.x - px) < 18)) return;
+            // Q 2-12: een borrelende plas (PixelLab) in plaats van een groen streepje. Komt op, borrelt, zakt weg.
+            const plas = new Projectiel(s, px, py, { b: 24, h: 4, kleur: 0x7ae04a, slaanbaar: false, doorMuren: true, leeftijd: plasMs,
+              anim: 'gif_plas_borrel', draai: false, beeldDy: -5, diepte: 8,
+              bijwerken: (q) => {
+                const a = q.t < 150 ? q.t / 150 : q.t > plasMs - 600 ? (plasMs - q.t) / 600 : 1;
+                if (q.beeld) q.beeld.setAlpha(a).setScale(1, 0.4 + 0.6 * Math.min(1, q.t / 150));
+                else q.setAlpha(a * 0.9);
+              } });
+            if (!plas.beeld) plas.setStrokeStyle(1, 0x2a6a1a);
             plas.isPlas = true; plas.body.setVelocity(0, 0);
           },
         });

@@ -169,6 +169,16 @@
    "h": 64,
    "schaal": 0.9
   },
+  "gif_druppel": {
+   "bestand": "vijanden/gif_druppel.png",
+   "b": 20,
+   "h": 16
+  },
+  "gif_plas": {
+   "bestand": "vijanden/gif_plas.png",
+   "b": 32,
+   "h": 16
+  },
   "nd_menno_zwaaien": {
    "bestand": "personen/nd_menno_zwaaien.png",
    "b": 64,
@@ -396,6 +406,24 @@
     5
    ],
    "fps": 3,
+   "herhaal": true
+  },
+  "gif_druppel_vlieg": {
+   "strook": "gif_druppel",
+   "frames": [
+    0,
+    2
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "gif_plas_borrel": {
+   "strook": "gif_plas",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 6,
    "herhaal": true
   },
   "nd_menno_zwaaien": {

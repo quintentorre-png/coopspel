@@ -22,7 +22,32 @@
   "portret_nd_pllek": "portretten/portret_nd_pllek.png",
   "portret_nd_kraan": "portretten/portret_nd_kraan.png",
   "portret_nd_graffiti": "portretten/portret_nd_graffiti.png",
-  "portret_nd_vlooien": "portretten/portret_nd_vlooien.png"
+  "portret_nd_vlooien": "portretten/portret_nd_vlooien.png",
+  "ding_badhuis": "../noord4/dingen/badhuis.png",
+  "ding_bijen_a": "../noord4/dingen/bijen_a.png",
+  "ding_bijen_a_b": "../noord4/dingen/bijen_a_b.png",
+  "ding_bijen_b": "../noord4/dingen/bijen_b.png",
+  "ding_bijen_b_b": "../noord4/dingen/bijen_b_b.png",
+  "ding_bonen": "../noord4/dingen/bonen.png",
+  "ding_bonen_b": "../noord4/dingen/bonen_b.png",
+  "ding_kas": "../noord4/dingen/kas.png",
+  "ding_krattenmuur": "../noord4/dingen/krattenmuur.png",
+  "ding_noordoogst": "../noord4/dingen/noordoogst.png",
+  "ding_tuindorp_0": "../noord4/dingen/tuindorp_0.png",
+  "ding_tuindorp_0_b": "../noord4/dingen/tuindorp_0_b.png",
+  "ding_tuindorp_1": "../noord4/dingen/tuindorp_1.png",
+  "ding_tuindorp_1_b": "../noord4/dingen/tuindorp_1_b.png",
+  "ding_tuindorp_2": "../noord4/dingen/tuindorp_2.png",
+  "ding_tuindorp_2_b": "../noord4/dingen/tuindorp_2_b.png",
+  "ding_zonnehuis": "../noord4/dingen/zonnehuis.png",
+  "ding_zonneplein": "../noord4/dingen/zonneplein.png",
+  "ding_zuil_moestuin": "../noord4/dingen/zuil_moestuin.png",
+  "ding_zuil_oogstfeest": "../noord4/dingen/zuil_oogstfeest.png",
+  "portret_nd_tuindorp": "../noord4/portretten/portret_nd_tuindorp.png",
+  "portret_nd_plein": "../noord4/portretten/portret_nd_plein.png",
+  "portret_nd_zonnehuis": "../noord4/portretten/portret_nd_zonnehuis.png",
+  "portret_nd_badhuis": "../noord4/portretten/portret_nd_badhuis.png",
+  "tegels_markt": "../noord4/tegels/tegels.png"
  },
  "stroken": {
   "nd_veer": {
@@ -74,6 +99,30 @@
    "bestand": "vijanden/vijand_Slechtvalk.png",
    "b": 48,
    "h": 48
+  },
+  "nd_tuindorp": {
+   "bestand": "../noord4/personen/nd_tuindorp.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_plein": {
+   "bestand": "../noord4/personen/nd_plein.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_zonnehuis": {
+   "bestand": "../noord4/personen/nd_zonnehuis.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_badhuis": {
+   "bestand": "../noord4/personen/nd_badhuis.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -208,6 +257,42 @@
     2
    ],
    "fps": 1,
+   "herhaal": true
+  },
+  "nd_tuindorp_stil": {
+   "strook": "nd_tuindorp",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_plein_stil": {
+   "strook": "nd_plein",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_zonnehuis_stil": {
+   "strook": "nd_zonnehuis",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
+   "herhaal": true
+  },
+  "nd_badhuis_stil": {
+   "strook": "nd_badhuis",
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 1.5,
    "herhaal": true
   }
  },
