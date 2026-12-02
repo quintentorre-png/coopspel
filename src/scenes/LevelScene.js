@@ -1,6 +1,7 @@
 // Het speelbare level: held, grond, vijanden, munten, gesprekken.
 import { bovenkant } from '../systems/Kopje.js';
 import { koppelSamen } from '../samen/Spoken.js';
+import { meldGehaald } from '../samen/Gehaald.js';
 import { metNaam } from '../systems/Naam.js';
 import { HOOGTE, TEGEL, WERELD, HELD } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
@@ -796,10 +797,12 @@ export class LevelScene extends Phaser.Scene {
   }
 
   // wereldEind: het laatste deel van een wereld (na een baas altijd): dan het rapport van de hele wereld (Q 1-12).
-  levelKlaar(titel, wereldEind = false) {
+  // vanVriend: een vriend in de kamer haalde dit deel (src/samen/Gehaald.js); dan niet zelf nog eens melden.
+  levelKlaar(titel, wereldEind = false, vanVriend = false) {
     if (this.klaar) return;
     if (this.baas) baasVerslagen(this);
     this.klaar = true;
+    if (!vanVriend) meldGehaald(this, titel, wereldEind || !!this.baas);   // samen spelen: telt voor iedereen
     this.physics.pause();
     if (this.baas || wereldEind) {
       this.toonWereldRapport(() => this.herstart());
