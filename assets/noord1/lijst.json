@@ -848,6 +848,87 @@
    ],
    "fps": 10,
    "herhaal": true
+  },
+  "vijand_Snoepmech_a_naarheet": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    19,
+    22
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_a_heet": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    23,
+    29
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_a_afkoel": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    30,
+    33
+   ],
+   "fps": 8,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_b_naarheet": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    19,
+    22
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_b_heet": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    23,
+    29
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_b_afkoel": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    30,
+    33
+   ],
+   "fps": 8,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_c_naarheet": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    19,
+    22
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_c_heet": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    23,
+    29
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_c_afkoel": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    30,
+    33
+   ],
+   "fps": 8,
+   "herhaal": false
   }
  },
  "raakvlakken": {
