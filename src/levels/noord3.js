@@ -33,7 +33,7 @@ export const noord3 = {
     { soort: 'pllek', x: 33 },
     { soort: 'faralda_b', x: 56 },
     { soort: 'loods', x: 81 },
-    { soort: 'zuil', poster: 'langetafel', x: 94 },
+    { soort: 'zuil', poster: 'verbroederij', x: 94, diepte: -1.9 }, // posterplan ronde 3; vóór de boom, zodat de poster leesbaar blijft
     { soort: 'boom', x: 98, decor: true },
     { soort: 'boom', x: 103, decor: true },
     { soort: 'td_rij', x: 114.5 },
@@ -46,7 +46,7 @@ export const noord3 = {
     { soort: 'boom', x: 199.5, decor: true },
     { soort: 'zonnehuis', x: 212 },
     { soort: 'badhuis', x: 229 },
-    { soort: 'zuil', poster: 'moestuin', x: 235 },
+    { soort: 'zuil', poster: 'meentcoop', x: 235, diepte: -1.9 },   // Meentcoop 3 van 3 (posterplan ronde 3)
     { soort: 'boom', x: 238, decor: true },
   ],
   ladders: [],
