@@ -3,7 +3,7 @@
 import { TEGEL } from '../../../config.js';
 
 // Staat er grond vóór de vijand (in zijn looprichting)?
-function grondVoor(v) {
+export function grondVoor(v) {
   const b = v.body;
   const voorX = v.richting > 0 ? b.right + 1 : b.left - 1;
   if (v.laag.getTileAtWorldXY(voorX, b.bottom + TEGEL / 2)) return true;

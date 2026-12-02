@@ -929,6 +929,87 @@
    ],
    "fps": 8,
    "herhaal": false
+  },
+  "vijand_Kiloknaller_a_lont": {
+   "strook": "vijand_Kiloknaller_a",
+   "frames": [
+    9,
+    13
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Supermarkt_a_laden": {
+   "strook": "vijand_Supermarkt_a",
+   "frames": [
+    10,
+    17
+   ],
+   "fps": 11,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_a_gooien": {
+   "strook": "vijand_Supermarkt_a",
+   "frames": [
+    18,
+    25
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Kiloknaller_b_lont": {
+   "strook": "vijand_Kiloknaller_b",
+   "frames": [
+    9,
+    13
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Supermarkt_b_laden": {
+   "strook": "vijand_Supermarkt_b",
+   "frames": [
+    10,
+    17
+   ],
+   "fps": 11,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_b_gooien": {
+   "strook": "vijand_Supermarkt_b",
+   "frames": [
+    18,
+    25
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Kiloknaller_c_lont": {
+   "strook": "vijand_Kiloknaller_c",
+   "frames": [
+    9,
+    13
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Supermarkt_c_laden": {
+   "strook": "vijand_Supermarkt_c",
+   "frames": [
+    10,
+    17
+   ],
+   "fps": 11,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_c_gooien": {
+   "strook": "vijand_Supermarkt_c",
+   "frames": [
+    18,
+    25
+   ],
+   "fps": 9,
+   "herhaal": false
   }
  },
  "raakvlakken": {
@@ -948,7 +1029,7 @@
    "onder": 2
   },
   "vijand_Grondgrijper": {
-   "onder": 11
+   "onder": 8
   }
  },
  "lagen": [

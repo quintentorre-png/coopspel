@@ -70,12 +70,19 @@ export const noord3 = {
     { naam: 'Opschaler', x: 112, vloer: 34 }, { naam: 'Opschaler', x: 115, vloer: 34 }, { naam: 'Opschaler', x: 119, vloer: 34 }, { naam: 'Opschaler', x: 123, vloer: 34 },
     { naam: 'Opschaler', x: 129, vloer: 34 }, { naam: 'Opschaler', x: 133, vloer: 34 }, { naam: 'Opschaler', x: 137, vloer: 34 }, { naam: 'Opschaler', x: 142, vloer: 34 },
     { naam: 'Opschaler', x: 149, vloer: 34 }, { naam: 'Opschaler', x: 152, vloer: 34 }, { naam: 'Opschaler', x: 155, vloer: 34 }, { naam: 'Opschaler', x: 160, vloer: 34 },
-    { naam: 'Opschaler', x: 164, vloer: 34 }, { naam: 'Opschaler', x: 168, vloer: 34 }, { naam: 'Opschaler', x: 172, vloer: 34 }, { naam: 'Opschaler', x: 188, vloer: 34 },
+    { naam: 'Opschaler', x: 164, vloer: 34 }, { naam: 'Opschaler', x: 168, vloer: 34 }, { naam: 'Opschaler', x: 172, vloer: 34 }, { naam: 'Opschaler', x: 176, vloer: 34 },
+    { naam: 'Opschaler', x: 180, vloer: 34 }, { naam: 'Opschaler', x: 184, vloer: 34 }, { naam: 'Opschaler', x: 188, vloer: 34 }, { naam: 'Opschaler', x: 191, vloer: 34 },
     { naam: 'Opschaler', x: 193, vloer: 34 }, { naam: 'Opschaler', x: 197, vloer: 34 },
     { naam: 'Bonusfolder', x: 164, vloer: 28 }, { naam: 'Bonusfolder', x: 126, vloer: 27 }, { naam: 'Bonusfolder', x: 144, vloer: 28 },
     { naam: 'Bonusfolder', x: 199, vloer: 26 },
     { naam: 'Bonusfolder', x: 100 + 16, vloer: 22 }, { naam: 'Bonusfolder', x: 100 + 36, vloer: 21 }, { naam: 'Bonusfolder', x: 100 + 56, vloer: 20 },
     { naam: 'Bonusfolder', x: 100 + 78, vloer: 19 }, { naam: 'Bonusfolder', x: 100 + 96, vloer: 21 },
+    // Q 2-12 (3e ronde): bij het Zonnehuis nog meer opschalers en folders
+    { naam: 'Bonusfolder', x: 100 + 74, vloer: 23 }, { naam: 'Bonusfolder', x: 100 + 84, vloer: 17 }, { naam: 'Bonusfolder', x: 100 + 90, vloer: 22 },
+    // Q 2-12 (3e ronde): vanaf de Grondgraaier liggen er pompoenen op de grond. Loop je ertegenaan, dan kaats je terug;
+    // spring erop en je stuitert omhoog. Zo kun je niet zomaar doorrennen.
+    { naam: 'Pompoen', x: 100 + 17, vloer: 34 }, { naam: 'Pompoen', x: 100 + 40, vloer: 34 },
+    { naam: 'Pompoen', x: 100 + 66, vloer: 34 }, { naam: 'Pompoen', x: 100 + 94, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 5, vloer: 34 }, { naam: 'Noorderling', x: 26, vloer: 34 }, { naam: 'Noorderling', x: 38, vloer: 34 },
     { naam: 'Noorderling', x: 77, vloer: 34 },

@@ -9,9 +9,9 @@ export const NOORD5_DINGEN = {
   raket: {b: 70, h: 120, zak: 2, vlakken: []}, // de rood-witte raket op pootjes (foto Q)
   stronk: {b: 92, h: 161, zak: 2, vlakken: [[2, 89, 9]]}, // de boomstronk aan kettingen op de roestige paal (foto Q): de sokkel
   eetcafe: {b: 344, h: 179, zak: 14, vlakken: [[12, 176, 122], [180, 262, 85]]}, // Eetcafe ADM Noord: terras, glazen pui, dak van de hal
-  kisten_9: {b: 32, h: 152, vlakken: [[2, 29, 144], [2, 29, 80]]}, // stapel groentekisten: bovenop en halverwege
-  kisten_5: {b: 32, h: 88, vlakken: [[4, 27, 80]]}, // stapel groentekisten
-  kisten_5_b: {b: 32, h: 88, vlakken: [[4, 27, 80]]}, // stapel groentekisten
-  kisten_trap: {b: 96, h: 120, vlakken: [[2, 29, 48], [34, 61, 80], [66, 93, 112]]}, // trap van groentekisten: 3, 5 en 7 hoog
-  kisten_pallet: {b: 64, h: 40, vlakken: [[2, 61, 32]]}, // lage pallet groentekisten
+  kisten_9: {b: 32, h: 152, vlakken: [[3, 28, 139], [3, 28, 75]]}, // stapel groentekisten: bovenop en halverwege (Q 2-12, 3e ronde: op de rand van de kist, niet door de groente)
+  kisten_5: {b: 32, h: 88, vlakken: [[4, 27, 75]]}, // stapel groentekisten
+  kisten_5_b: {b: 32, h: 88, vlakken: [[4, 27, 75]]}, // stapel groentekisten
+  kisten_trap: {b: 96, h: 120, vlakken: [[3, 28, 44], [35, 60, 76], [67, 92, 108]]}, // trap van groentekisten: 3, 5 en 7 hoog
+  kisten_pallet: {b: 64, h: 40, vlakken: [[3, 28, 28], [35, 60, 28]]}, // lage pallet groentekisten: twee losse stapels
 };

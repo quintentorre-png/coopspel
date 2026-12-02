@@ -25,7 +25,7 @@ const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const Rect = Phaser.Geom.Rectangle;
 
 const SCHAAL = 0.75;          // het plaatje is 128x128: zo is hij 96 groot
-const PER_FASE = 4;
+const PER_FASE = 6;   // Q 2-12 (3e ronde): 1,5x zoveel levens (was 4)
 const WAARSCHUW = [800, 650, 500];
 const AFSTAND = 112;          // Q 1-12: zoveel ruimte tussen de plekken waar de twee omlaag klappen
 const KRETEN = {
@@ -590,9 +590,29 @@ export class GroteGrijper {
       // Q 1-12: de tweede grijper blijft in fase 3 (was: wegvliegen).
       this.kabelHeel = true;
       this.praat(this.lijf, KRETEN.fase3, 2600);
-      this.omhoog(() => {}, this.vloer - 160);
-      this.later(1500, () => this.tip('Nu wordt hij boos. Zet hem op!', 0));
-      this.later(1900, () => this.slinger());
+      // Q 2-12 (3e ronde): een echte overgang naar fase 3 in plaats van een sprong. Hij gaat eerst omhoog, schudt
+      // woedend (rood), zweeft dan rustig naar het midden onder het ophangpunt, precies waar de slinger begint,
+      // en zet dan zelf de eerste zwaai in.
+      this.staat = 'omhoog'; this.zetBeeld('open');
+      const s = this.s; const startY = (this.boven - 40) + 186 - 48;
+      s.tweens.add({ targets: this, ky: this.vloer - 160, duration: 650, ease: 'Sine.inOut', onComplete: () => {
+        if (this.over) return;
+        this.zetBeeld('dicht');
+        this.lijf.setTint(0xff8a6a);
+        const x0 = this.kx;
+        s.tweens.add({ targets: this, kx: x0 + 4, duration: 45, yoyo: true, repeat: 5, ease: 'Sine.inOut',
+          onComplete: () => { this.kx = x0; this.lijf.clearTint(); } });
+        s.cameras.main.shake(260, 0.006);
+        s.time.delayedCall(560, () => {
+          if (this.over) return;
+          s.tweens.add({ targets: this, kx: this.midden, ky: startY, duration: 900, ease: 'Sine.inOut', onComplete: () => {
+            if (this.over) return;
+            this.tip('Nu wordt hij boos. Zet hem op!', 0);
+            this.slinger();
+            this.draai.w = (this.held.x < this.midden ? -1 : 1) * 0.9;   // de eerste zwaai, naar je toe
+          } });
+        });
+      } });
     }
   }
 
@@ -630,9 +650,18 @@ export class GroteGrijper {
     const s = this.s;
     const sleutel = this.bestaat('nd_menno') ? 'nd_menno' : null;
     if (sleutel) {
-      const p = s.add.sprite(this.links + 20, this.vloer, sleutel).setOrigin(0.5, 1).setScale(0.9).setDepth(2).setFlipX(true);
+      // Q 2-12 (3e ronde): nooit achter de verslagen baas. Hij komt naast de held staan, aan de kant waar de baas
+      // niet ligt, en staat vóór alles (diepte boven de baas).
+      const vrij = (x) => Math.abs(x - this.kx) > 70;
+      let doel = s.held.x - 26;
+      if (!vrij(doel) || doel < this.links + 16) doel = s.held.x + 26;
+      if (!vrij(doel)) doel = this.kx < this.midden ? this.kx + 90 : this.kx - 90;
+      doel = Phaser.Math.Clamp(doel, this.links + 16, this.rechts - 16);
+      const start = doel < s.held.x ? this.links + 20 : this.rechts - 20;
+      const p = s.add.sprite(start, this.vloer, sleutel).setOrigin(0.5, 1).setScale(0.9).setDepth(12).setFlipX(start < doel);
       if (s.anims.exists(`${sleutel}_stil`)) p.play(`${sleutel}_stil`);
-      s.tweens.add({ targets: p, x: s.held.x - 26, duration: 1300, onComplete: () => {
+      s.tweens.add({ targets: p, x: doel, duration: 1300, onComplete: () => {
+        p.setFlipX(s.held.x > p.x);   // kijkt naar de held
         // Hij zwaait even naar je, dan praat hij.
         if (s.anims.exists('nd_menno_zwaaien')) { p.play('nd_menno_zwaaien'); s.time.delayedCall(1100, () => p.play(`${sleutel}_stil`)); }
         s.time.delayedCall(700, () => this.bedankt());
