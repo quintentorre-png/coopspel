@@ -32,8 +32,12 @@ export const nieuwwest = {
   drietal: { kamer: 'buurtkamer' },
   // Naast de coöperatieman (M) staat de Ru Paré-vrouw; zij praat mee (zelfde gesprek). dx in tegels.
   missieNaast: { figuur: 'ruparevrouw', dx: -2.5 },
-  // Na de eerste zakenman die je met het zwaard neerhaalt (Q 1-12).
-  eersteKoZin: { soort: 'Zakenman', tekst: 'Wauw. Die moet even bijkomen van al die solidariteit!' },
+  // Na de eerste zakenman die je met het zwaard bekeert: even uitleg van de held zelf (Q 1-12, Q 2-12).
+  eersteKoZin: { soort: 'Zakenman', tekst: [
+    'Kijk! Onder dat pak zat gewoon een buurman.',
+    'Ons zwaard maakt van vijanden weer buren.',
+    'Zo laten we zien dat een andere wereld mogelijk is!',
+  ] },
   // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen niet bij de deur van de buurtkamer.
   veiligVanaf: 242,
   veiligTot: 286, // buiten achter de buurtkamer mag je weer vechten (oefenen met het zwaard)
@@ -52,10 +56,8 @@ export const nieuwwest = {
   slotDeuren: [2],     // deze deur (en zijn tweeling) gaat pas open als je het zwaard hebt
   uitgangRechts: true, // rechts het scherm uit = level gehaald
   naMissie: [
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Jullie gaan om de beurt. De andere twee wachten bij het begin van elk stuk.' },
-    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Wisselen? Loop naar elkaar toe en druk omhoog. Een high five, en jullie ruilen.' },
-    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Ga maar door de achterdeur naar buiten.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Oefen daar even met jullie spullen, en dan op naar Oost. Succes!' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Jullie gaan om de beurt. Wisselen? Loop naar elkaar toe en druk omhoog: high five!' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Achter de achterdeur lopen een paar zakenmensen. Test het maar uit!' },
   ],
   zwaardKlaarTekst: 'Jullie zijn met z\'n drieën! Ga door de achterdeur naar buiten.',
   tegelsoorten: [
@@ -134,7 +136,7 @@ export const nieuwwest = {
     "#                    ooooo                                                                      oooooooooooooooo                 ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                    ",
     "#                                                                                                                                                                                                                                                 D        ##                      ###########                             B          ",
     "#                                                                                                                                                                                                                                                          ##                      ###########            B                B          ",
-    "#  P     N          a                C    a   N   a         r      m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C    BB    r     z    BB   m  r   ",
+    "#  P     N          a                C    a   N   a         r      m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C    BB z        z    BBz  m      ",
     "###############################   ##############################################################################################################################         ###############################             #################################################################################################################",
     "###############################   ##############################################################################################################################         ###############################             #################################################################################################################",
   ],
@@ -233,18 +235,14 @@ export const nieuwwest = {
     ],
   },
   // Het gesprek bij M (teksten van het Verhaal-spoor). Daarna krijg je het zwaard en is het level klaar.
-  // Ru Paré-vrouw en de Community Wealth Building man geven je samen de missie en het zwaard (Q 1-12), om beurten.
+  // Ru Paré-vrouw en de Community Wealth Building man geven je samen de missie en het zwaard (Q 1-12). Q 2-12: korter en minder om beurten.
   missie: [
     { spreker: 'Jij', tekst: 'Ze zeiden dat ik me hier moest melden?' },
-    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Welkom in Ru Paré, {naam}! Vroeger was dit een school. Nu is het van de buurt.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Goed dat je er bent. Het gaat goed met de coöps in deze stad. Maar sommigen willen dat tegenhouden.' },
-    { spreker: 'Jij', tekst: 'Coöps? Wat is dat eigenlijk?' },
-    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Mensen die het zelf regelen. Samen eigenaar, samen beslissen.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Samen goedkoper eten inkopen. Zelf stroom opwekken. Samen een huis bouwen.' },
-    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'En wat het oplevert, blijft gewoon in de wijk. Zoals hier.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'In Oost kopen beleggers de huizen op en moeten buren weg. Daar moet jij heen.' },
-    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daarom geven we jullie alle drie iets. Van ons samen.' },
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Een zwaard, bokshandschoenen en twee zonneschijven. Ze zijn van iedereen die meedoet.' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Welkom in Ru Paré, {naam}! Vroeger een school, nu van de buurt. Hier regelen we het samen.' },
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Samen eigenaar, samen beslissen. En wat het oplevert, blijft in de wijk.' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Maar sommigen willen dat tegenhouden. In Oost kopen beleggers de huizen op. Daar moeten jullie heen.' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Daarom krijgen jullie coöperatieve wapens: een zwaard, bokshandschoenen en twee zonneschijven.' },
+    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Daarmee laten jullie zien dat een andere wereld mogelijk is.' },
     { spreker: 'Jij', tekst: 'Komt goed. Samen.' },
   ],
 };
