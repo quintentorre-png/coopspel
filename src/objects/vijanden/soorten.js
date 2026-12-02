@@ -223,7 +223,8 @@ const LIJST = [
   { naam: 'Wurgcontract', level: 'Oost', b: 34, h: 22, kleur: 0xefeae0, levens: 1, knuffel: false, koOnderaan: true,
     zwaartekracht: false, botst: false, gedrag: [wurgen()] },
   // Eindwereld, Zuid (Q 30-11): zielloze geldgraaiers. Sissen en graaien; verslagen krijgen ze hun kleur terug.
-  { naam: 'Geldgraaier', level: 'Zuid', b: 18, h: 40, kleur: 0xe8eef4, levens: 2, knuffel: 'ko',
+  { naam: 'Geldgraaier', level: 'Zuid', b: 18, h: 40, kleur: 0xe8eef4, levens: 2, levensHoop: 1,   // Q 2-12: met Radicale Hoop maai je ze in één klap neer
+    knuffel: 'ko',
     art: ['vijand_Geldgraaier1', 'vijand_Geldgraaier2', 'vijand_Geldgraaier3'], vervanger: 'vijand_Maatpakje', gedrag: [graaien()],
     kreten: { ko: ['Oh... hallo. Wie ben jij?', 'Ik had al jaren niemand gesproken...', 'Wat is het hier mooi, eigenlijk.', 'Zin in koffie? Samen?'] } },
   // Systeemverdedigers zijn ja-knikkers (Q 1-12, ontwerp C): een groot hoofd op een veer, blind en doof, knikt overal ja op.

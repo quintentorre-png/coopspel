@@ -97,6 +97,11 @@ export const centraal3 = {
       for (let k = 0; k <= n; k += 2) { const px = lx0 + k * T, py = ly0 + k * T; tw.fillStyle(0x1a1423).fillRect(px - 1, py - H, 3, H); tw.fillStyle(0x9a96a3).fillRect(px, py - H, 1, H); }
       tw.lineStyle(4, 0x1a1423).lineBetween(lx0 - 2, ly0 - H - 1, lx1 + 2, ly1 - H - 1);
       tw.lineStyle(2, 0xd8dde6).lineBetween(lx0 - 2, ly0 - H - 1, lx1 + 2, ly1 - H - 1);
+      // Q 2-12: de grond van Zuid is getekend (geen kale stenen): stoep van granietplaten met geleidelijn, putdeksels
+      // en onkruid, een granieten trottoirband en een rood fietspad; en dat loopt door tot op het plein bij het station (geen harde naad).
+      // Gemaakt met project-map art/centraal/zuidverbeter/maakgrond.py. De tegels eronder botsen nog, maar zijn onzichtbaar.
+      scene.lvl.laag.forEachTile((t) => { t.alpha = 0; }, scene, 0, S, 184, 2);
+      if (scene.textures.exists('ding_zuid_grond')) scene.add.tileSprite(0, S * T, 184 * T, 32, 'ding_zuid_grond').setOrigin(0).setDepth(-2.2);
       // De rechterrand van het plein: geen kale muur, die tegels zijn onzichtbaar (de camera stopt daar toch).
       scene.lvl.laag.forEachTile((t) => { t.alpha = 0; }, scene, 183, 0, 1, S);
       // De platforms in de arena: alleen van boven (erdoor springen kan), getekend als glazen luifel en een koersbord.
@@ -141,12 +146,36 @@ export const centraal3 = {
   haakStijl: 'lamp',   // Q 1-12: hanglampen aan kabels boven het plein, geen groene bollen
   ladders: [],
   vijanden: [
-    { naam: 'Geldgraaier', x: 66, vloer: 34 },
-    { naam: 'Geldgraaier', x: 78, vloer: 34 },
+    { naam: 'Geldgraaier', x: 56, vloer: 34 },
+    { naam: 'Geldgraaier', x: 58, vloer: 34 },
+    { naam: 'Geldgraaier', x: 61, vloer: 34 },
+    { naam: 'Geldgraaier', x: 68, vloer: 34 },
+    { naam: 'Geldgraaier', x: 70, vloer: 34 },
+    { naam: 'Geldgraaier', x: 72, vloer: 34 },
+    { naam: 'Geldgraaier', x: 74, vloer: 34 },
+    { naam: 'Geldgraaier', x: 80, vloer: 34 },
+    { naam: 'Geldgraaier', x: 83, vloer: 34 },
+    { naam: 'Geldgraaier', x: 85, vloer: 34 },
+    { naam: 'Geldgraaier', x: 90, vloer: 34 },
     { naam: 'Geldgraaier', x: 92, vloer: 34 },
-    { naam: 'Geldgraaier', x: 108, vloer: 34 },
+    { naam: 'Geldgraaier', x: 94, vloer: 34 },
+    { naam: 'Geldgraaier', x: 96, vloer: 34 },
+    { naam: 'Geldgraaier', x: 102, vloer: 34 },
+    { naam: 'Geldgraaier', x: 104, vloer: 34 },
+    { naam: 'Geldgraaier', x: 107, vloer: 34 },
+    { naam: 'Geldgraaier', x: 112, vloer: 34 },
+    { naam: 'Geldgraaier', x: 114, vloer: 34 },
+    { naam: 'Geldgraaier', x: 116, vloer: 34 },
+    { naam: 'Geldgraaier', x: 118, vloer: 34 },
     { naam: 'Geldgraaier', x: 124, vloer: 34 },
-    { naam: 'Geldgraaier', x: 138, vloer: 34 },
+    { naam: 'Geldgraaier', x: 126, vloer: 34 },
+    { naam: 'Geldgraaier', x: 128, vloer: 34 },
+    { naam: 'Geldgraaier', x: 133, vloer: 34 },
+    { naam: 'Geldgraaier', x: 135, vloer: 34 },
+    { naam: 'Geldgraaier', x: 137, vloer: 34 },
+    { naam: 'Geldgraaier', x: 139, vloer: 34 },
+    { naam: 'Geldgraaier', x: 143, vloer: 34 },
+    { naam: 'Geldgraaier', x: 145, vloer: 34 },
   ],
   vanzelfPraten: [1],
   uitroep: [2],

@@ -27,7 +27,10 @@ export const graaien = ({ snelheid = 22, bereik = 260, dichtbij = 78, sprongX = 
       v.staatExtra = 'graai';   // aanloop: naar achter leunen, dan grijpen (eigen animatie)
       if (v.artSleutel && v.scene.anims.exists(`${v.artSleutel}_graai`)) v.play(`${v.artSleutel}_graai`);
       const s = v.scene;
-      if (s.zegIets) s.zegIets(v, Phaser.Utils.Array.GetRandom(['Ssssss!', 'Mijn geld! Sssss!', 'Sssss... rendement!', 'Kssss!']));
+      // Q 2-12: nu er veel meer zijn, sist er maar één tegelijk hardop (anders een muur van tekstballonnen).
+      if (s.zegIets && !(s.graaiPraatTot > s.time.now)) s.graaiPraatTot = s.time.now + 1800;
+      else return;
+      s.zegIets(v, Phaser.Utils.Array.GetRandom(['Ssssss!', 'Mijn geld! Sssss!', 'Sssss... rendement!', 'Kssss!']));
       return;
     }
     // Uitremmen na een graai, daarna weer sloffen.
