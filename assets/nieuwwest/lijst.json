@@ -65,7 +65,22 @@
   "ding_witbrug": "dingen/witbrug.png",
   "ding_klimrek": "dingen/klimrek.png",
   "tram_lelylaan": "objecten/tram_lelylaan.png",
-  "ding_muurwand": "dingen/muurwand.png"
+  "ding_muurwand": "dingen/muurwand.png",
+  "ding_zuil_desering": "dingen/zuil_desering.png",
+  "ding_zuil_kaskantine": "dingen/zuil_kaskantine.png",
+  "ding_zuil_renieuwwest": "dingen/zuil_renieuwwest.png",
+  "ding_zuil_commonsnetwork": "dingen/zuil_commonsnetwork.png",
+  "ding_zuil_dewarren": "dingen/zuil_dewarren.png",
+  "ding_zuil_afvalpaleis": "dingen/zuil_afvalpaleis.png",
+  "ding_zuil_pwa": "dingen/zuil_pwa.png",
+  "ding_zuil_oranjeenergie": "dingen/zuil_oranjeenergie.png",
+  "ding_zuil_zuiderlicht": "dingen/zuil_zuiderlicht.png",
+  "ding_zuil_lsa": "dingen/zuil_lsa.png",
+  "ding_zuil_apec": "dingen/zuil_apec.png",
+  "ding_zuil_ecommons": "dingen/zuil_ecommons.png",
+  "ding_zuil_onzezon": "dingen/zuil_onzezon.png",
+  "ding_zuil_clothingloop": "dingen/zuil_clothingloop.png",
+  "ding_zuil_verbroederij": "dingen/zuil_verbroederij.png"
  },
  "stroken": {
   "held_stil": {
