@@ -5,7 +5,7 @@
 // - Al het andere (code, plaatjes, geluid): meteen uit de opslag, en op de achtergrond kijken of er een nieuwere
 //   versie online staat. Is er iets veranderd, dan krijgt de pagina een seintje ('nieuwe-versie') en laadt het spel
 //   zich opnieuw (vlak na het starten), zodat je altijd de nieuwste versie ziet.
-const OPSLAG = 'coopspel-v1';   // (sw.js zelf aanpassen = browsers halen de nieuwe service worker op)
+const OPSLAG = 'coopspel-v2';   // (sw.js zelf aanpassen = browsers halen de nieuwe service worker op)
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
