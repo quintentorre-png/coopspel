@@ -105,9 +105,6 @@ export const oost1 = {
     { naam: 'Marktbezoeker', x: 86, vloer: 34 },  // plein, bij het café
     // Q 2-12: meer ratten in de metro, ook beneden op het perron (rechts, ver van de bewoonster).
     { naam: 'Rat', x: 31, vloer: 34 },        // perron, onder de trap
-    { naam: 'Rat', x: 36, vloer: 34 },        // perron, bij de voet van de trap
-    { naam: 'Rat', x: 9, vloer: 26 },         // tussenverdieping, bij de roltrap
-    { naam: 'Rat', x: 15, vloer: 26 },        // tussenverdieping
     { naam: 'Rat', x: 28, vloer: 19 },        // bovenhal
     // Speculanten (Q, was makelaars): de oma bij het tramhokje waarschuwt, één pand later de eerste. Daarna vooral op de daken.
     { naam: 'Speculant', x: 80, vloer: 34 },     // Weesperplein, voor het café
