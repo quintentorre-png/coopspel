@@ -36,7 +36,7 @@ export const noord2 = {
   dingen: [
     { soort: 'metro', x: 16.5 },
     { soort: 'bad', x: 47.5 },
-    { soort: 'boom', x: 38.5 },
+    { soort: 'iep_n2', x: 38.5 },
     { soort: 'duiktoren', x: 65 },
     { soort: 'pek_a', x: 79 },
     { soort: 'pek_b', x: 87 },
@@ -48,7 +48,7 @@ export const noord2 = {
     { soort: 'bouwsteiger', x: 122 },
     { soort: 'kraam_a', x: 158 },
     { soort: 'kraam_b', x: 168 },
-    { soort: 'boom', x: 176.5 },
+    { soort: 'iep_n2b', x: 176.5 },
     { soort: 'boventy', x: 192 },
     { soort: 'toren', x: 214 },
     { soort: 'bowling', x: 232 },
@@ -62,10 +62,11 @@ export const noord2 = {
   vijanden: [
     // Q 2-12: rustig begin (park, Van der Pek), druk bij de winkels en de flats van het Buikslotermeerplein.
     // Waar kiloknallers zijn, zijn het er veel. Supermarkten bij de winkels, containers op het plein, bonusfolders langs de flats.
-    { naam: 'Kiloknaller', x: 46, vloer: 34 }, { naam: 'Kiloknaller', x: 58, vloer: 34 },
+    { naam: 'Kiloknaller', x: 46, vloer: 34 }, { naam: 'Kiloknaller', x: 52, vloer: 34 }, { naam: 'Kiloknaller', x: 58, vloer: 34 },
+    { naam: 'Kiloknaller', x: 82, vloer: 34 }, { naam: 'Kiloknaller', x: 85, vloer: 34 }, { naam: 'Kiloknaller', x: 97, vloer: 34 },
     { naam: 'Supermarkt', x: 112, vloer: 34 }, { naam: 'Kiloknaller', x: 133, vloer: 34 }, { naam: 'Kiloknaller', x: 136, vloer: 34 },
     // de markt
-    { naam: 'Kiloknaller', x: 154, vloer: 34 }, { naam: 'Kiloknaller', x: 162, vloer: 34 }, { naam: 'Container', x: 171, vloer: 34 },
+    { naam: 'Kiloknaller', x: 154, vloer: 34 }, { naam: 'Kiloknaller', x: 157, vloer: 34 }, { naam: 'Kiloknaller', x: 162, vloer: 34 }, { naam: 'Kiloknaller', x: 166, vloer: 34 }, { naam: 'Container', x: 171, vloer: 34 },
     // Boven 't Y: supermarkten onder de overkapping, kiloknallers op het parkeerdak, bonusfolders
     { naam: 'Supermarkt', x: 184, vloer: 34 }, { naam: 'Supermarkt', x: 201, vloer: 34 },
     { naam: 'Kiloknaller', x: 192, vloer: 27.5 }, { naam: 'Kiloknaller', x: 203, vloer: 27.5 },
@@ -78,7 +79,8 @@ export const noord2 = {
     // de Modestraat: rustig, één bonusfolder
     { naam: 'Bonusfolder', x: 256, vloer: 27 },
     // de tweede woontoren
-    { naam: 'Kiloknaller', x: 268, vloer: 34 }, { naam: 'Kiloknaller', x: 273, vloer: 34 }, { naam: 'Supermarkt', x: 278, vloer: 34 },
+    { naam: 'Kiloknaller', x: 268, vloer: 34 }, { naam: 'Kiloknaller', x: 271, vloer: 34 }, { naam: 'Kiloknaller', x: 273, vloer: 34 },
+    { naam: 'Kiloknaller', x: 290, vloer: 34 }, { naam: 'Kiloknaller', x: 295, vloer: 34 }, { naam: 'Supermarkt', x: 278, vloer: 34 },
     // metro Noord: een container onder het perron, kiloknallers op het perron, een bonusfolder
     { naam: 'Container', x: 318, vloer: 34 }, { naam: 'Bonusfolder', x: 326, vloer: 25 },
     { naam: 'Kiloknaller', x: 330, vloer: 28.25 }, { naam: 'Kiloknaller', x: 333, vloer: 28.25 },
@@ -94,7 +96,7 @@ export const noord2 = {
     { naam: 'Noorderling', x: 175, vloer: 34 }, { naam: 'Noorderling', x: 246, vloer: 34 }, { naam: 'Noorderling', x: 260, vloer: 34 },
     { naam: 'Noorderling', x: 293, vloer: 34 }, { naam: 'Noorderling', x: 304, vloer: 34 },
   ],
-  vanzelfPraten: [1, 2],   // 2 = buurman voor de metrotrap (x7) legt de kiloknallers uit (Q 2-12)
+  vanzelfPraten: [1],
   uitroep: [6, 7, 8, 9],
   praters: ['nd_fotograaf', 'nd_metro', 'nd_bad', 'nd_pek', 'nd_markt', 'nd_eva', 'nd_mode', 'nd_hans', 'nd_gabriel'],
   // Het tweetal van het fotoproject staat samen: de schrijver naast de fotograaf (Q 2-12: aan het begin van deel 2).
@@ -136,7 +138,7 @@ export const noord2 = {
     "                                                                                                                                                                                                                                                                                                                                                     ",
     "                               o o o                                                                                                                                                                                                                                                                                                                 ",
     "                                                                                                                                                                                                                                                                                                                                                     ",
-    " P N   N                              C     N                              C            N                                                             C       N                           N                    C                                    C     N                                 NC              N         C                              ",
+    " P N       N                          C     N                              C            N                                                             C       N                           N                    C                                    C     N                                 NC              N         C                              ",
     "#############################        #############################         ##############################################         ###################################################################################################################################################################################################################",
     "#############################        #############################         ##############################################         ###################################################################################################################################################################################################################"
   ],
@@ -154,20 +156,14 @@ export const noord2 = {
     { x: 338, y: 27, tekst: 'naar de NDSM  >>' },
   ],
   gesprekken: [
-    [ // 1 het tweetal van Wat Niet Mag Wijken (likeness, Q 1-12; geen namen in het spel). Ze spreken je zelf aan.
-      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Hé {naam}! Daar ben je. Wij wachtten al op je. Wij zijn van Wat Niet Mag Wijken.' },
-      { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'Een jaar lang zijn we door heel Noord gefietst. Veertien plekken die buren zelf hebben opgebouwd. Ik schreef hun verhalen op.' },
-      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'En ik fotografeerde ze. Een buurthuis, moestuinen, een muziekstudio, een kringloop, een markt met gratis eten.' },
-      { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'Maar Noord groeit razendsnel. Grote projectontwikkelaars kopen de grond op, contracten lopen af. Die plekken moeten wijken.' },
-      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Zelfs NoordOogst, waar buren samen hun eten telen. Daar willen ze sportvelden. En nu grijpt er ook nog iets de oogst weg.' },
-      { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'Wat de buurt zelf bouwt, mag niet wijken. Onderweg kom je nog meer van die plekken tegen. Kijk goed om je heen.' },
-      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Wij gaan verder met fotograferen. Succes, {naam}!' },
+    [ // 1 het tweetal van Wat Niet Mag Wijken (likeness, Q 1-12; geen namen in het spel). Q 2-12: kort, en hun hoofdtaak
+      // is je waarschuwen voor de voedselverspillers en de kiloknallers. Hun project is de kers op de taart.
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Hé {naam}! Pas op: verderop zitten de [v:voedselverspillers]. Mini-supermarkten die smijten met eten dat nog goed is.' },
+      { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'En de [v:kiloknallers]. Megapakken voor een prikkie. Je koopt te veel, en de helft gaat de bak in.' },
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Wij fotograferen de plekken die buren zelf bouwen. Wat Niet Mag Wijken! Succes!' },
     ],
     [ // 2 buurman bij de metro
-      { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'Hoi! Welkom in het Noorderpark. Vroeger twee parken met een kanaal ertussen, nu een groot park voor heel Noord.' },
-      { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'Het dak van de metro lijkt op een vliegende schotel, hè? Je kunt er zelfs op staan.' },
-      { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'Pas op voor de [v:kiloknallers]. Megapakken voor een prikkie. De helft gooi je thuis weer weg.' },
-      { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'En die [v:mini-supermarkten] smijten gewoon met vers eten. Zonde van de appels.' },
+      { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'Welkom in het Noorderpark! Het dak van de metro lijkt op een vliegende schotel, hè?' },
     ],
     [ // 3 zwemjuf bij het Noorderparkbad
       { spreker: 'Badmeester', portret: 'portret_nd_bad', tekst: 'Het Noorderparkbad is van iedereen hier. Kinderen uit de hele buurt leren hier zwemmen.' },

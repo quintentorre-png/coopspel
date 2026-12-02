@@ -299,7 +299,7 @@ const LIJST = [
   { naam: 'Gifspuit', level: 'Noord', b: 26, h: 38, kleur: 0xe8e4dc, levens: 2, knuffel: 'ko', schade: 1,
     art: ['vijand_Gifspuit'], gedrag: [gifspuit()] },
   // Mini-supermarkt A/B/C (voedselverspiller): smijt vers eten in een boog; alleen te raken met de deuren open.
-  { naam: 'Supermarkt', level: 'Noord', b: 43, h: 48, kleur: 0x8a4a3a, levens: 4,   // Q 2-12: twee levens meer
+  { naam: 'Supermarkt', level: 'Noord', b: 40, h: 46, kleur: 0x8a4a3a, levens: 4,   // Q 2-12: twee levens meer
     knuffel: 'ko', schade: 1, zwaar: true,
     art: ['vijand_Supermarkt_a', 'vijand_Supermarkt_b', 'vijand_Supermarkt_c'], gedrag: [miniSupermarkt()] },
   // Eindeloze opschalers A/B/C: klein en dronken-onhandig, in groepjes, struikelen. Eén klap.
