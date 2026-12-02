@@ -141,6 +141,8 @@ export const oost3 = {
     [ // 1 econoom (praat zelf, uitroepteken): waarschuwt voor de huizenbubbel
       { spreker: 'Econoom', portret: 'portret_oost3_econ', tekst: 'Kijk uit, daar zweven huizenbubbels! Hoe hoger de prijzen, hoe dikker ze worden.' },
       { spreker: 'Econoom', portret: 'portret_oost3_econ', tekst: 'Prik ze door voor ze knappen. Als zo een bubbel knalt, wil je er niet naast staan.' },
+      { spreker: 'Econoom', portret: 'portret_oost3_econ', tekst: 'O, en kijk: je twee buren zijn je achterna gekomen. Vanaf hier kunnen jullie weer van plek wisselen.' },
+      { spreker: 'Econoom', portret: 'portret_oost3_econ', tekst: 'Loop naar een van hen toe en druk omhoog: high five, en dan speel jij verder als die buur. Aan het begin van elk deel staan ze weer klaar.' },
     ],
     [ // 2 De Eester: een vrijwilliger voor de deur legt uit wat de buurtcoöperatie is
       { spreker: 'Vrijwilliger', portret: 'portret_oost3_eester', tekst: 'Welkom bij De Eester! Dit is ons buurthuis, en het is van de buurt zelf: wij zijn een buurtcoöperatie.' },

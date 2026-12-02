@@ -12,6 +12,7 @@
 export const oost2 = {
   naam: 'Oost 2: de Dapperbuurt',
   art: 'oost2', // plaatjes in assets/oost2/ (erft alles van oost1, en die weer van Nieuw-West)
+  geenMaatjes: true,  // Q 2-12: in Oost pas wisselen vanaf deel 3 (daar legt de econoom het uit)
   vaardigheden: { zwaard: true },
   uitgangOpen: true,   // rechts het scherm uit = naar deel 3
   volgende: 'oost3',
