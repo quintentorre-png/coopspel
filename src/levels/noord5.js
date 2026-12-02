@@ -57,7 +57,7 @@ export const noord5 = {
     { naam: 'Meeuw', x: 62, vloer: 34 }, { naam: 'Kiloknaller', x: 72, vloer: 34 },
     { naam: 'Container', x: 90, vloer: 34 },
     // Q 2-12 (3e ronde): meer gifspuiters vóór de baas
-    { naam: 'Gifspuit', x: 102, vloer: 34 }, { naam: 'Gifspuit', x: 108.5, vloer: 34 }, { naam: 'Gifspuit', x: 111.5, vloer: 34 },
+    { naam: 'Gifspuit', x: 106, vloer: 34 }, { naam: 'Gifspuit', x: 109.5, vloer: 34 }, { naam: 'Gifspuit', x: 113, vloer: 34 },
     { naam: 'Gifspuit', x: 122, vloer: 34 }, { naam: 'Gifspuit', x: 126, vloer: 34 },
     { naam: 'Snoepmech', x: 129, vloer: 34 },
     { naam: 'Gifspuit', x: 133.5, vloer: 34 },
@@ -106,7 +106,7 @@ export const noord5 = {
     "                                                                               o o                                                                                   ",
     "                                                                                                                                                                     ",
     "                                                                                                                                                                     ",
-    "  P   N                  C    N                                                         C        N               C                    C N                            ",
+    "  P   N                  C    N                                                         C            N           C                    C N                            ",
     "#################################################     #########################   ###################################################################################",
     "#################################################     #########################   ###################################################################################"
   ],

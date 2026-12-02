@@ -107,6 +107,7 @@ export const DINGEN = {
 export function bouwDingen(scene, level, vloerY) {
   const vlakken = scene.physics.add.staticGroup();
   const ladders = [];
+  scene.voorlagen = [];   // poorten waar je doorheen loopt (soort.voorlaag)
   const hekjes = [];  // balkonhekjes die voor of achter de held komen (zie scene.hekjes)
   // Een stavlak (alleen de bovenkant botst).
   const maakVlak = (x, y, b, alleenHeld = false, trede = false) => {
@@ -148,6 +149,16 @@ export function bouwDingen(scene, level, vloerY) {
             hekjes.push({ beeld, vloerY: onder - (onderkant - 1), links: links + x0, rechts: links + x1, boven: onder - boven, onder: onder - onderkant });
           });
         } else scene.add.image(links, onder, voorBeeld).setOrigin(0, 1).setDepth(26);
+      }
+      // Q 2-12 (3e ronde): een poort waar je doorheen loopt. soort.voorlaag = { grens, stukken: [[x0, y0, x1, y1]] }
+      // (pixels in het plaatje, y van boven). Zolang de held links van de grens is, staat alles achter hem. Is hij
+      // erdoorheen, dan komen die stukken (het hek rechts en de palen, in hun hele hoogte) vóór hem: hij loopt dan
+      // achter het hek het veld op. Een hele paal ligt in één laag, dus ook bij springen zie je geen naad.
+      if (soort.voorlaag) {
+        const vl = soort.voorlaag;
+        const beelden = vl.stukken.map(([x0, y0, x1, y1]) => scene.add.image(links, onder, sleutel).setOrigin(0, 1)
+          .setDepth(26).setCrop(x0, y0, x1 - x0, y1 - y0).setVisible(false));
+        scene.voorlagen.push({ grens: links + vl.grens, beelden });
       }
     } else {
       // Grijs: een kader in de maat van het plaatje, en de vlakken iets lichter.
