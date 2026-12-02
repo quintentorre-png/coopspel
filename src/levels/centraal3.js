@@ -76,23 +76,12 @@ export const centraal3 = {
       // De rechterrand van het plein: geen kale muur, die tegels zijn onzichtbaar (de camera stopt daar toch).
       scene.lvl.laag.forEachTile((t) => { t.alpha = 0; }, scene, 183, 0, 1, S);
       // De platforms in de arena: alleen van boven (erdoor springen kan), getekend als glazen luifel en een koersbord.
-      [[151, 155, 30, 'luifel'], [176, 180, 30, 'luifel'], [163, 167, 27, 'koersbord']].forEach(([x0, x1, y, soort]) => {
+      [[151, 155, 30, 'luifel'], [176, 180, 30, 'luifel'], [164, 167, 27, 'koersbord']].forEach(([x0, x1, y, soort]) => {
         scene.lvl.laag.forEachTile((t) => { t.alpha = 0; t.setCollision(false, false, true, false); }, scene, x0, y, x1 - x0 + 1, 1);
-        const L = x0 * T, R = (x1 + 1) * T, Y = y * T, w = R - L, pg = scene.add.graphics().setDepth(-1);
-        // palen tot de grond
-        [L + 6, R - 8].forEach((px) => { pg.fillStyle(0x1a1423).fillRect(px - 2, Y + 6, 6, S * T - Y - 6); pg.fillStyle(0x9a96a3).fillRect(px - 1, Y + 6, 4, S * T - Y - 6); pg.fillStyle(0xd8dde6).fillRect(px - 1, Y + 6, 1, S * T - Y - 6); });
-        if (soort === 'luifel') {
-          pg.fillStyle(0x1a1423).fillRect(L - 2, Y - 1, w + 4, 9);
-          pg.fillStyle(0x6e6a7c).fillRect(L, Y + 3, w, 4);
-          pg.fillStyle(0xa8d4e6, 0.9).fillRect(L, Y, w, 3); pg.fillStyle(0xffffff).fillRect(L + 4, Y, 10, 1).fillRect(L + w / 2, Y, 6, 1);
-        } else {
-          // Een koersbord met dalende en stijgende pijlen (Status Quo: alles moet blijven zoals het is).
-          pg.fillStyle(0x1a1423).fillRect(L - 2, Y - 1, w + 4, 30);
-          pg.fillStyle(0x0d1420).fillRect(L, Y + 7, w, 20);
-          pg.fillStyle(0x9a96a3).fillRect(L, Y, w, 6); pg.fillStyle(0xd8dde6).fillRect(L, Y, w, 1);
-          scene.add.text(L + 4, Y + 9, 'AEX  -0,0%  ▬ ▬ ▬', { fontFamily: 'monospace', fontSize: '8px', color: '#f2d23d' }).setDepth(-1);
-          scene.add.text(L + 4, Y + 18, 'STATUS QUO  =', { fontFamily: 'monospace', fontSize: '7px', color: '#d64045' }).setDepth(-1);
-        }
+        const L = x0 * T, R = (x1 + 1) * T, Y = y * T;
+        // Q 2-12: getekend (PixelLab): een glazen bushokje en een AEX-koersbord op twee poten. Bovenkant = waar je staat.
+        const sleutel = soort === 'luifel' ? 'ding_bushokje' : 'ding_koersbord';
+        if (scene.textures.exists(sleutel)) scene.add.image((L + R) / 2, Y - 1, sleutel).setOrigin(0.5, 0).setDepth(-1);
       });
       return { bijwerken() {} };
     },
@@ -166,7 +155,7 @@ export const centraal3 = {
     "#####################################                                                                                                                                                  #",
     "######################################                                                                                                                                                 #",
     "#######################################                                                                                                                                                #",
-    "########################################                                                                                                                           #####               #",
+    "########################################                                                                                                                            ####               #",
     "#########################################                             o  o  o  o  o  o  o                                                                                              #",
     "##########################################                                                                                                                                             #",
     "###########################################                                                                                                            #####                    #####  #",
@@ -183,8 +172,9 @@ export const centraal3 = {
   ],
   gesprekken: [
     [ // 1 reiziger op het perron (praat zelf)
-      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Wauw, jij sprong net uit die metro vol wolven! Gaat het?' },
-      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Status Quo zit op het plein, hier vlak bij het station. Tussen de torens van de Zuidas.' },
+      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Wauw, jij sprong net uit die metro vol geldwolven! Gaat het?' },
+      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Pas op: hier op de Zuidas heerst de Status Quo. Hij zit op het plein, vlak bij het station.' },
+      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'En overal lopen geldgraaiers. Ze lijken misschien eng, maar eigenlijk hebben ze gewoon liefde nodig.' },
     ],
     [ // 2 schoonmaker (uitroep: geldgraaiers)
       { spreker: 'Schoonmaker', portret: 'portret_zo_sjaal', tekst: 'Pas op voor de geldgraaiers. Ze kijken alleen nog naar geld. Ze sissen naar iedereen.' },

@@ -10,7 +10,9 @@
   "ding_terras": "dingen/terras.png",
   "ding_zuidboom": "dingen/zuidboom.png",
   "ding_station_zuid": "dingen/station_zuid.png",
-  "portret_zo_initiatiefnemer": "../zuidoost4/portretten/portret_zo_initiatiefnemer.png"
+  "portret_zo_initiatiefnemer": "../zuidoost4/portretten/portret_zo_initiatiefnemer.png",
+  "ding_bushokje": "dingen/bushokje.png",
+  "ding_koersbord": "dingen/koersbord.png"
  },
  "stroken": {
   "oost5_bewoonster": {

@@ -9,7 +9,7 @@
 // Haakpunten in een level:
 //   - lijst:  level.haakpunten = [{ x: 40, y: 20 }, ...]   (in tegels; y = rij, het punt komt midden in die tegel)
 //   - kaart:  het teken '@' in level.kaart
-// Elk punt is een knoop van bonenrank met blaadjes. Werkt in elk level waar je de haak hebt.
+// Elk punt is iets uit de omgeving (lamp, kraanhaak, handgreep, kabelbaancabine, mastoog): zie HAAK_BEELD hieronder.
 
 const SLEUTEL = 'coopspel_haak';
 export const HAAK = {
@@ -17,7 +17,7 @@ export const HAAK = {
   MIN_TOUW: 44,     // korter wordt het touw niet
   INHALEN: 70,      // zoveel pixels per seconde trekt de rank je naar het punt (geeft lift)
   DUW: 620,         // zo hard maak je vaart met links/rechts
-  MAX_VAART: 300,   // hoogste slingersnelheid (Q 1-12: was 560, toen 430, nu 0,7x daarvan)
+  MAX_VAART: 345,   // hoogste slingersnelheid (Q 1-12: was 560, toen 430, toen 300; Q 2-12: 1,15x)
   ZET: 150,         // aanhaken zonder vaart: een zetje in de richting waar je kijkt
   LOS_BONUS: 1.12,  // loslaten: een beetje extra vaart
 };
@@ -47,68 +47,47 @@ export function maakHaakpunten(scene, level) {
   scene.haakDoel = scene.add.graphics().setDepth(9);
 }
 
-// Q 1-12: geen groene bolletjes meer, maar iets dat in de omgeving hoort (level.haakStijl, of per punt 'stijl'):
-//   'lamp'      moderne hanglamp aan een staalkabel (plein bij Zuid)
-//   'kraanhaak' gele haak van een bouw- of havenkraan aan een ketting (IJ, bouwput op het Rokin; ook de standaard)
+// Q 1-12: geen groene bolletjes meer, maar iets dat in de omgeving hoort (level.haakStijl, of per punt 'stijl').
+// Q 2-12: getekend op het niveau van de rest (PixelLab, assets/haak/; bron in project-map art/centraal/haakpunten/bron):
+//   'lamp'      moderne hanglamp aan een staalkabel, ring eronder (plein bij Zuid)
+//   'kraanhaak' geel haakblok met een stalen haak aan een ketting (bouwput op het Rokin; ook de standaard)
 //   'lus'       een handgreep aan de stang in de metro
-//   'gondel'    een cabine van de kabelbaan over het IJ (de IJbaan); de kabel loopt van cabine naar cabine
+//   'gondel'    een cabine van de kabelbaan over het IJ; de kabel loopt van cabine naar cabine
+//   'mast'      een ijzeren oog op de top van een scheepsmast (de platbodems op het IJ): geen kabel nodig
 // kabelTot (tegels, per punt) = waar de kabel/ketting ophoudt, bijv. onder de kraanarm. Anders loopt hij het beeld uit.
+// anker = het punt in het plaatje waar je aanhaakt (de ring of haak), in pixels; kop = waar de kabel begint.
+export const HAAK_BEELD = {
+  gondel: { key: 'haak_cabine', anker: [15, 56], kop: 0 },
+  lamp: { key: 'haak_lamp', anker: [20, 37], kop: 0 },
+  kraanhaak: { key: 'haak_kraan', anker: [9, 40], kop: 0 },
+  lus: { key: 'haak_lus', anker: [13, 31] },
+  mast: { key: 'haak_mast', anker: [12, 5] },
+};
+export function laadHaakBeelden(scene) {
+  ['cabine', 'lamp', 'kraan', 'lus', 'mast'].forEach((n) => scene.load.image(`haak_${n}`, `assets/haak/${n}.png`));
+}
+
 function tekenPunt(scene, p, stijl) {
-  const g = scene.add.graphics().setDepth(2);
-  const top = p.boven ?? p.y - 420;
+  const b = HAAK_BEELD[stijl] || HAAK_BEELD.kraanhaak;
+  if (!scene.textures.exists(b.key)) return null;
+  const tex = scene.textures.get(b.key).getSourceImage();
+  const img = scene.add.image(p.x, p.y, b.key).setOrigin(b.anker[0] / tex.width, b.anker[1] / tex.height).setDepth(2);
+  if (b.kop == null || stijl === 'gondel') return img;      // de kabelbaan tekent zijn kabel apart
+  const top = p.boven ?? p.y - 420; const eind = p.y - b.anker[1] + 1;
+  if (eind <= top) return img;
+  const g = scene.add.graphics().setDepth(1.95);
   if (stijl === 'kraanhaak') {
-    for (let y = top; y < p.y - 16; y += 6) {   // ketting: om en om een staande en een liggende schakel
-      const staand = Math.round((y - top) / 6) % 2 === 0;
-      g.fillStyle(0x1a1423).fillRect(p.x - (staand ? 2 : 3), y, staand ? 4 : 6, 6);
-      g.fillStyle(0x9a96a3).fillRect(p.x - (staand ? 1 : 2), y + 1, staand ? 2 : 4, 4);
+    for (let y = eind - 6; y > top - 6; y -= 6) {   // ketting omhoog: om en om een staande en een liggende schakel
+      const staand = Math.round((eind - y) / 6) % 2 === 0;
+      g.fillStyle(0x221c26).fillRect(p.x - (staand ? 2 : 3), y, staand ? 4 : 6, 7);
+      g.fillStyle(staand ? 0x8d8a92 : 0x5f5a66).fillRect(p.x - (staand ? 1 : 2), y + 1, staand ? 2 : 4, 5);
+      g.fillStyle(0xb9b6bd).fillRect(p.x - (staand ? 1 : 2), y + 1, 1, 1);
     }
-    // het haakblok: geel met zwarte strepen
-    g.fillStyle(0x1a1423).fillRect(p.x - 7, p.y - 17, 14, 11);
-    g.fillStyle(0xf2b33d).fillRect(p.x - 6, p.y - 16, 12, 9);
-    g.fillStyle(0x1a1423).fillRect(p.x - 4, p.y - 16, 2, 9).fillRect(p.x + 2, p.y - 16, 2, 9);
-    g.fillStyle(0x6e6a7c).fillRect(p.x - 1, p.y - 7, 3, 3);
-    // de haak zelf
-    g.lineStyle(4, 0x1a1423).beginPath().arc(p.x + 1, p.y + 1, 4, Math.PI * 1.1, Math.PI * 0.75, false).strokePath();
-    g.lineStyle(2, 0xc8cfda).beginPath().arc(p.x + 1, p.y + 1, 4, Math.PI * 1.1, Math.PI * 0.75, false).strokePath();
-    return g;
+  } else {
+    g.fillStyle(0x221c26).fillRect(p.x - 1, top, 3, eind - top);
+    g.fillStyle(0x8d8a92).fillRect(p.x, top, 1, eind - top);
   }
-  if (stijl === 'lus') {
-    // handgreep in de metro: stang aan het plafond, een riem en een driehoekige greep
-    const st = p.boven ?? p.y - 20;
-    g.fillStyle(0x1a1423).fillRect(p.x - 10, st - 3, 20, 5); g.fillStyle(0xc8cfda).fillRect(p.x - 10, st - 2, 20, 2);
-    g.fillStyle(0x1a1423).fillRect(p.x - 2, st, 4, p.y - st - 4); g.fillStyle(0xf2b33d).fillRect(p.x - 1, st, 2, p.y - st - 4);
-    g.lineStyle(3, 0x1a1423).strokeTriangle(p.x, p.y - 5, p.x - 5, p.y + 4, p.x + 5, p.y + 4);
-    g.lineStyle(1, 0xefeae0).strokeTriangle(p.x, p.y - 5, p.x - 5, p.y + 4, p.x + 5, p.y + 4);
-    return g;
-  }
-  if (stijl === 'lamp') {
-    // Zuid (Q 1-12): een moderne hanglamp aan een staalkabel boven het plein; je haakt aan de ring eronder.
-    g.lineStyle(3, 0x1a1423).lineBetween(p.x, top, p.x, p.y - 12);
-    g.lineStyle(1, 0x9a96a3).lineBetween(p.x, top, p.x, p.y - 12);
-    g.fillStyle(0x1a1423).fillRect(p.x - 10, p.y - 13, 20, 8);
-    g.fillStyle(0x4a4458).fillRect(p.x - 9, p.y - 12, 18, 5); g.fillStyle(0x6e6a7c).fillRect(p.x - 9, p.y - 12, 18, 1);
-    g.fillStyle(0xfff4b0).fillRect(p.x - 8, p.y - 7, 16, 2);
-    g.fillStyle(0xfff4b0, 0.18).fillTriangle(p.x - 8, p.y - 6, p.x + 8, p.y - 6, p.x + 16, p.y + 16).fillTriangle(p.x - 8, p.y - 6, p.x - 16, p.y + 16, p.x + 16, p.y + 16);
-    g.lineStyle(3, 0x1a1423).strokeCircle(p.x, p.y, 4);
-    g.lineStyle(1, 0xf2b33d).strokeCircle(p.x, p.y, 4);
-    return g;
-  }
-  if (stijl === 'gondel') {
-    // IJ: een rode kabelbaancabine; de hanger loopt naar de kabel (zie tekenKabelbaan), je haakt aan de beugel eronder.
-    g.fillStyle(0x1a1423).fillRect(p.x - 2, p.y - 24, 4, 9).fillRect(p.x - 6, p.y - 26, 12, 4);
-    g.fillStyle(0x9a96a3).fillRect(p.x - 1, p.y - 24, 2, 9).fillRect(p.x - 5, p.y - 25, 10, 2);
-    g.fillStyle(0x1a1423).fillRect(p.x - 9, p.y - 16, 18, 13);
-    g.fillStyle(0xc8423a).fillRect(p.x - 8, p.y - 15, 16, 11);
-    g.fillStyle(0xe2685a).fillRect(p.x - 8, p.y - 15, 16, 1);
-    g.fillStyle(0x9fd3e6).fillRect(p.x - 6, p.y - 13, 5, 4).fillRect(p.x + 1, p.y - 13, 5, 4);
-    g.fillStyle(0xefeae0).fillRect(p.x - 6, p.y - 13, 1, 1).fillRect(p.x + 1, p.y - 13, 1, 1);
-    g.fillStyle(0x8c2a2a).fillRect(p.x - 8, p.y - 6, 16, 2);
-    g.lineStyle(3, 0x1a1423).beginPath().arc(p.x, p.y - 2, 4, 0, Math.PI, false).strokePath();
-    g.lineStyle(1, 0xf2b33d).beginPath().arc(p.x, p.y - 2, 4, 0, Math.PI, false).strokePath();
-    return g;
-  }
-  g.destroy();
-  return tekenPunt(scene, p, 'kraanhaak');
+  return img;
 }
 
 // De kabel van de kabelbaan: van cabine naar cabine (buren binnen 16 tegels en 3 rijen), aan de uiteinden schuin omhoog naar een mast buiten beeld.
@@ -122,13 +101,14 @@ function tekenKabelbaan(scene, punten) {
     // een beetje doorhangen (parabool)
     const zak = Math.min(12, Math.abs(x2 - x1) / 16); const N = 10;
     const pt = (i) => { const t = i / N; return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t + zak * 4 * t * (1 - t)]; };
-    [[3, 0x1a1423], [1, 0x9a96a3]].forEach(([d, k]) => { g.lineStyle(d, k); for (let i = 0; i < N; i++) { const a = pt(i); const b = pt(i + 1); g.lineBetween(a[0], a[1], b[0], b[1]); } });
+    [[3, 0x221c26], [1, 0x8d8a92]].forEach(([d, k]) => { g.lineStyle(d, k); for (let i = 0; i < N; i++) { const a = pt(i); const b = pt(i + 1); g.lineBetween(a[0], a[1], b[0], b[1]); } });
   };
   ps.forEach((p) => {
     const r = buur(p, 1); const l = buur(p, -1);
-    if (r) lijn(p.x, p.y - 25, r.x, r.y - 25);
-    if (!r) lijn(p.x, p.y - 25, p.x + 220, p.y - 260);
-    if (!l) lijn(p.x - 220, p.y - 260, p.x, p.y - 25);
+    const k = HAAK_BEELD.gondel.anker[1] - 1;
+    if (r) lijn(p.x, p.y - k, r.x, r.y - k);
+    if (!r) lijn(p.x, p.y - k, p.x + 220, p.y - k - 240);
+    if (!l) lijn(p.x - 220, p.y - k - 240, p.x, p.y - k);
   });
   return g;
 }
