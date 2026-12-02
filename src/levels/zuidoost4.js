@@ -151,7 +151,7 @@ export const zuidoost4 = {
   gesprekken: [
     [ // 1 vrijwilliger op de 3e verdieping, vlak onder het dak
       { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Daarboven op het dak staat hij. Fossiel, van Fossiel & Co. Een dinosaurus van kolen. Hij vindt zonnepanelen een modegril.' },
-      { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Na elke aanval staat hij even te hijgen, kop omlaag. Dan sla je zijn schedel. Stampt hij? Springen. Spuugt hij olie? Sla een klodder terug in zijn bek.' },
+      { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Hij brult dat olie lekker goedkoop is. Goedkoop voor wie? De rekening betalen wij, met onze lucht en onze polders.' },
       { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Hij is al zestig miljoen jaar uitgestorven, maar niemand heeft het hem verteld.' },
       { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Op het dak staat ook onze regenwatertank. Als het echt heet wordt, helpen wij je. Samen krijgen we hem eronder.' },
     ],
