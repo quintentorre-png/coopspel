@@ -44,7 +44,7 @@ export const noord1 = {
     { soort: 'adam', x: 132 },
     { soort: 'overhoeks', x: 147.4 },
     { soort: 'tolhuis', x: 181 },
-    { soort: 'zuil', poster: 'buurtmaaltijd', x: 168.5 },
+    { soort: 'zuil', poster: 'clothingloop', x: 168.5 },
     { soort: 'ceuvel_cafe', x: 213 },
     { soort: 'flat_steiger', x: 240 },
     { soort: 'steigerdoek', x: 242 },

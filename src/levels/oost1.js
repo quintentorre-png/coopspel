@@ -71,7 +71,7 @@ export const oost1 = {
     { soort: 'gevel_rood', x: 125.5 },
     // Hortus
     { soort: 'lantaarn', x: 133 },
-    { soort: 'zuil', poster: 'meentcoop', x: 139 },
+    { soort: 'zuil', poster: 'dewarren', x: 139 },
     // Plantage Middenlaan: over de panden
     { soort: 'gevel_wit', x: 145.5 },
     { soort: 'gevel_rood', x: 153.5 },

@@ -30,7 +30,7 @@ export const oost4 = {
     { soort: 'middenweg', x: 20 },
     { soort: 'steiger', x: 27 },       // Q 1-12: een steiger tussen de winkelpanden, zo kom je van dak naar dak
     { soort: 'middenweg', x: 35 },
-    { soort: 'zuil', poster: 'stadsdorp', x: 43 },
+    { soort: 'zuil', poster: 'pwa', x: 43 },
     // Park Frankendael
     { soort: 'eik', x: 63 },
     { soort: 'frankendael', x: 78 },

@@ -104,6 +104,7 @@ export const nieuwwest = {
     { soort: 'viaduct_lelylaan_achter', x: 20.25, diepte: -4 },
     { soort: 'viaduct_lelylaan', x: 20.25 },
     // De tuinstad van Van Eesteren (Q 2-12, fotoverslag 2a, 2b): klimrek op het zand en een wit bruggetje over de sloot.
+    { soort: 'zuil', poster: 'cwb', x: 36 },                 // CWB 1 van 3 (posterplan ronde 3)
     { soort: 'lamp', x: 41 },
     { soort: 'zuil', poster: 'debundel', x: 43.5 }, // De Bundel (Q 1-12), met de NPC ernaast
     { soort: 'klimrek', x: 51 },
@@ -127,7 +128,7 @@ export const nieuwwest = {
     // Sloterpark en Sloterplas
     { soort: 'zuil', poster: 'tuinenvanwest', x: 151.5 },
     { soort: 'ylamp', x: 155 },
-    { soort: 'zuil', poster: 'cwb', x: 158 },
+    { soort: 'zuil', poster: 'desering', x: 158 },            // De Sering (posterplan ronde 3, Q 2-12)
     { soort: 'boot', x: 164.5, y: 12.95 },
     { soort: 'bouwplaats', x: 181 },               // wooncoöperatie Eureka! in aanbouw (alleen decor)
     { soort: 'ylamp', x: 196 },
@@ -140,13 +141,13 @@ export const nieuwwest = {
     { soort: 'rupare', x: 241.6875 },
     // Buiten achter de buurtkamer: oefenen met het zwaard
     { soort: 'rupare_achter', x: 288, diepte: -4 },
-    { soort: 'zuil', poster: 'cwb', x: 301 },
+    { soort: 'zuil', poster: 'kaskantine', x: 301 },
     { soort: 'lamp', x: 312 },
     // Het oefenplein: wisselen van figuur en oefenen op zakenmensen (Q 2-12).
     { soort: 'ylamp', x: 330 },
-    { soort: 'zuil', poster: 'vrouwaanhetij', x: 357 },
+    { soort: 'zuil', poster: 'renieuwwest', x: 357 },
     { soort: 'ylamp', x: 366 },
-    { soort: 'zuil', poster: 'debundel', x: 377 },
+    { soort: 'zuil', poster: 'commonsnetwork', x: 377 },
   ],
   // Losse ladders: x = midden in tegels, van = bovenkant, tot = onderkant (in tegels).
   ladders: [],

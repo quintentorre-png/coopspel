@@ -48,7 +48,7 @@ export const oost2 = {
     { soort: 'krattenmuur', x: 140.5, decor: true },
     { soort: 'kraam_2', x: 153 },
     { soort: 'pand_a_b', x: 159.5 },
-    { soort: 'zuil', poster: 'buurtkrant', x: 166 },
+    { soort: 'zuil', poster: 'afvalpaleis', x: 166 },
     // Linnaeusstraat
     { soort: 'lantaarn', x: 175 },
     { soort: 'oba', x: 184.5 },
@@ -154,7 +154,7 @@ export const oost2 = {
     ],
     [ // 5 Dynamo, bij het prikbord
       { spreker: 'Buurtwerker', portret: 'portret_oost_dynamo', tekst: 'Ik ben van Dynamo, het buurtwerk hier in Oost.' },
-      { spreker: 'Buurtwerker', portret: 'portret_oost_dynamo', tekst: 'Elke week een buurtmaaltijd: samen koken, samen eten. Kijk maar op het prikbord, daar hangt ook de buurtkrant.' },
+      { spreker: 'Buurtwerker', portret: 'portret_oost_dynamo', tekst: 'Elke week een buurtmaaltijd: samen koken, samen eten. Kijk maar op het prikbord.' },
     ],
     [ // 6 voor de OBA
       { spreker: 'Bibliothecaris', portret: 'portret_oost_5', tekst: 'Dit is de OBA Linnaeusstraat. Hier mag iedereen gewoon binnen zitten.' },
