@@ -65,6 +65,10 @@ zet(stad, silhouet('assets/centraal1/dingen/bijenkorf.png', 54, ACHTER, 0.3), 26
 zet(stad, silhouet('assets/centraal1/dingen/monument.png', 46, ACHTER, 0.2), 340, 184)
 zet(stad, silhouet('assets/centraal1/dingen/damrak.png', 58, ACHTER, 0.35, spiegel=True), 360, 188)
 
+# Onder de A'DAM Toren en de ArenA: extra panden achteraan, zodat ze op de stad staan en niet zweven (Q 2-12).
+zet(stad, silhouet('assets/oost1/dingen/gevel_gracht.png', 46, ACHTER, 0.3), 246, 192)
+zet(stad, silhouet('assets/centraal1/dingen/damrak.png', 50, ACHTER, 0.3), 312, 194)
+
 # Een extra grachtenpand tussen de Westertoren en Centraal, zodat er geen gat tot de grond is.
 zet(stad, silhouet('assets/oost1/dingen/gevel_rood.png', 54, VOOR, 0.35, spiegel=True), 106)
 
