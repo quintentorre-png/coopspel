@@ -16,6 +16,7 @@ import { AftitelingScene } from './scenes/AftitelingScene.js';
 import { zetLettertype, laadLettertype } from './systems/Lettertype.js';
 import { maakScherp } from './systems/Scherp.js';
 import { startApp } from './systems/App.js';
+import { startHal } from './samen/HalMenu.js';
 
 // Als app: alles bewaren na de eerste keer (sw.js), zie systems/App.js.
 startApp();
@@ -55,6 +56,9 @@ maakScherp(spel);
 
 // Handig om in de console te proberen.
 window.spel = spel;
+
+// Wie is er online (Q 2-12): knopje linksboven buiten de levels, berichtjes en uitnodigingen overal.
+if (spel) startHal();
 
 // Samen spelen (online, Q 1-12): dezelfde link met ?samen erachter (of ?samen=CODE van een vriend).
 if (spel && new URLSearchParams(location.search).has('samen')) {
