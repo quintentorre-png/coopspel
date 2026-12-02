@@ -12,17 +12,19 @@
 export const oost2 = {
   naam: 'Oost 2: de Dapperbuurt',
   art: 'oost2', // plaatjes in assets/oost2/ (erft alles van oost1, en die weer van Nieuw-West)
-  geenMaatjes: true,  // Q 2-12: in Oost pas wisselen vanaf deel 3 (daar legt de econoom het uit)
   vaardigheden: { zwaard: true },
   uitgangOpen: true,   // rechts het scherm uit = naar deel 3
   volgende: 'oost3',
   klaarTekst: 'De Dapperbuurt gehaald!',
   randjes: true,
+  // Q 2-12: de krattenmuur is getekend (PixelLab), de tegels eronder zijn onzichtbaar.
+  onzichtbaar: [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33].map((y) => ({ vanX: 140, totX: 141, y })),
+  eigenDingen: { krattenmuur: { b: 52, h: 178, randje: false, vlakken: [] } },
   kamers: [{ naam: 'straat', vanX: 0, totX: 249 }],
   tegelsoorten: [
     { soort: 'park', vanX: 38, totX: 100, vanY: 34 },
     { soort: 'markt', vanX: 101, totX: 171, vanY: 34 },
-    { soort: 'platform', vanX: 140, totX: 141, vanY: 24, totY: 33 },   // kratten
+    { soort: 'platform', vanX: 140, totX: 141, vanY: 23, totY: 33 },   // kratten (onzichtbaar, de getekende krattenmuur ligt erover)
     { soort: 'school', vanX: 214, totX: 241, vanY: 22, totY: 33 },     // spoorviaduct
   ],
   dingen: [
@@ -43,6 +45,7 @@ export const oost2 = {
     { soort: 'pand_b', x: 125.5 },
     { soort: 'pand_a', x: 135.5 },
     { soort: 'pand_b_b', x: 146 },
+    { soort: 'krattenmuur', x: 140.5, decor: true },
     { soort: 'kraam_2', x: 153 },
     { soort: 'pand_a_b', x: 159.5 },
     { soort: 'zuil', poster: 'buurtkrant', x: 166 },
@@ -107,7 +110,7 @@ export const oost2 = {
     "                                                                                                                                    o o o o o o o o o                                                                        o o o o o o o o o o          ",
     "                                                                                                                                                                                                                                    N   C                 ",
     "      o o o o o                                                                                                                                                                     o o o o o o o                           ######################        ",
-    "                                                         oooo                                                                                                                                                               ######################        ",
+    "                                                         oooo                                                                               ##                                                                              ######################        ",
     "                                                                                                                                            ##                                                ####                          ######################        ",
     "                                                                                                                                            ##                                                ####                        ########################        ",
     "                                                                                                                                            ##                                                ####                        #o######################        ",
