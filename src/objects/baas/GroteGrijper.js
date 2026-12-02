@@ -231,10 +231,11 @@ export class GroteGrijper {
       const x = this.links + 26 + i * 16;
       const b = this.s.add.sprite(x, this.vloer + 40, sleutel).setOrigin(0.5, 1).setScale(0.9).setDepth(2);
       if (this.s.anims.exists(`${sleutel}_stil`)) b.play(`${sleutel}_stil`);
-      b.setFlipX(true);
+      b.setFlipX(this.s.held.x < x);   // de figuren kijken naar rechts; Q 2-12: altijd naar jou toe
       this.s.tweens.add({ targets: b, y: this.vloer, duration: 450, delay: 300 + i * 250, ease: 'Back.out' });
       this.bewoners.push(b);
     });
+    this.s.time.addEvent({ delay: 150, loop: true, callback: () => this.bewoners.forEach((b) => { if (b.active) b.setFlipX(this.s.held.x < b.x); }) });
   }
 
   maakBalk() {

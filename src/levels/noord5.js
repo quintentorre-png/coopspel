@@ -31,11 +31,11 @@ export const noord5 = {
   ],                                           // Elzenhagen-Noord: klinkers
   dingen: [
     { soort: 'noordoogst', x: 12 },
-    { soort: 'boom', x: 23.5 },
+    { soort: 'boom', x: 26.2, decor: true },
     { soort: 'elzenhagen', x: 37 },
     { soort: 'brug', x: 51 },
     { soort: 'elzenhagen_b', x: 66 },
-    { soort: 'boom', x: 84 },
+    { soort: 'boom', x: 84, decor: true },
     { soort: 'poort', x: 94, decor: true },
     { soort: 'vogel', x: 99.5 },
     { soort: 'raket', x: 103.5 },

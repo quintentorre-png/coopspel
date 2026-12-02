@@ -761,8 +761,9 @@ function grondgraaierFilm(v, ver) {
   const doel = Math.max(v.thuis.x - 120, h.x - Math.round(ver * 0.55));
   v.setVisible(true); v.body.enable = true; v.setFlipX(false); v.richting = 1;
   v.setPosition(doel - 170, v.vloerY);
-  const oudX = cam.followOffset.x;
-  s.tweens.add({ targets: cam.followOffset, x: oudX + (h.x - doel) * 0.6, duration: 600, ease: 'Sine.inOut' });
+  // Q 2-12: de camera gaat echt naar de Grondgraaier, ook als je net in de lucht hangt: los van de held, naar de straat.
+  cam.stopFollow();
+  cam.pan(h.x - (h.x - doel) * 0.6, v.vloerY - 70, 600, 'Sine.easeInOut');
   const ronk = s.time.addEvent({ delay: 110, loop: true, callback: () => {
     cam.shake(100, 0.004);
     const p = s.add.circle(v.x - v.body.width / 2, v.vloerY - 4, 3 + Math.random() * 4, 0x8a6a4a, 0.85).setDepth(6);
@@ -776,7 +777,7 @@ function grondgraaierFilm(v, ver) {
     s.time.delayedCall(2300, () => {
       s.tweens.add({ targets: naam, alpha: 0, duration: 400, onComplete: () => naam.destroy() });
       balken.forEach((b, i) => hud.tweens.add({ targets: b, y: i ? 224 : 0, duration: 300, onComplete: () => b.destroy() }));
-      s.tweens.add({ targets: cam.followOffset, x: oudX, duration: 500, ease: 'Sine.inOut' });
+      cam.pan(h.x, h.y - 24, 450, 'Sine.easeInOut', false, (c, t) => { if (t >= 1) cam.startFollow(h, true, 1, 0.15, 0, 24); });
       v.body.reset(v.x, v.vloerY);
       s.physics.resume();
       s.inGesprek = false; s.filmBezig = false;

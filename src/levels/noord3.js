@@ -7,7 +7,7 @@
 //   69-96    De scheepsbouwloods: graffiti, het dak. Dan de dijk over, naar het tuindorp.
 //   100-144  Tuindorp Oostzaan: dubbele arbeidershuizen met puntgevels (1920). De Grondgraaier zit je op de hielen.
 //   145-170  Het Zonneplein: de poort onder het lange dak. Daken op, de nok over.
-//   171-194  Het Zonnehuis: buurthuis en theater. Daar loopt de Grondgraaier vast.
+//   171-194  Het Zonnehuis: buurthuis en theater. De Grondgraaier zit je tot het eind op de hielen (Q 2-12).
 //   195-211  Het oude badhuis (nu wonen en werken). Rechts eruit, naar NoordOogst en Het Groene Veld.
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
@@ -34,18 +34,18 @@ export const noord3 = {
     { soort: 'faralda_b', x: 56 },
     { soort: 'loods', x: 81 },
     { soort: 'zuil', poster: 'langetafel', x: 94 },
-    { soort: 'boom', x: 98 },
-    { soort: 'boom', x: 103 },
+    { soort: 'boom', x: 98, decor: true },
+    { soort: 'boom', x: 103, decor: true },
     { soort: 'tuindorp_0', x: 112 },
     { soort: 'tuindorp_1', x: 121 },
-    { soort: 'tuindorp_2_b', x: 130 },
-    { soort: 'tuindorp_1_b', x: 139 },
+    { soort: 'tuindorp_2', x: 130 },
+    { soort: 'tuindorp_1', x: 139 },
     { soort: 'zonneplein', x: 158 },
-    { soort: 'boom', x: 169.5 },
+    { soort: 'boom', x: 169.5, decor: true },
     { soort: 'zonnehuis', x: 182 },
     { soort: 'badhuis', x: 199 },
     { soort: 'zuil', poster: 'moestuin', x: 205 },
-    { soort: 'boom', x: 208 },
+    { soort: 'boom', x: 208, decor: true },
   ],
   ladders: [],
   vijanden: [
@@ -59,11 +59,14 @@ export const noord3 = {
     { naam: 'Pompoen', x: 73, vloer: 34 },
     { naam: 'Bonusfolder', x: 22, vloer: 30 }, { naam: 'Bonusfolder', x: 48, vloer: 29 }, { naam: 'Bonusfolder', x: 67, vloer: 30 },
     { naam: 'Bonusfolder', x: 88, vloer: 28 }, { naam: 'Bonusfolder', x: 93, vloer: 30 },
+    // Q 2-12: ook hoog in de lucht, zodat je er niet alleen overheen springt (bij de containerdaken, de kraan en de loods).
+    { naam: 'Bonusfolder', x: 30, vloer: 22 }, { naam: 'Bonusfolder', x: 41, vloer: 20 }, { naam: 'Bonusfolder', x: 53, vloer: 17 },
+    { naam: 'Bonusfolder', x: 62, vloer: 15 }, { naam: 'Bonusfolder', x: 76, vloer: 21 }, { naam: 'Bonusfolder', x: 84, vloer: 23 },
     { naam: 'Meeuw', x: 24, vloer: 34 }, { naam: 'Meeuw', x: 51, vloer: 34 },
     { naam: 'Snoek', x: 67, vloer: 34 },
     // Het tuindorp: De Grondgraaier (Q 2-12: zo heet hij in het spel) komt met een cutscene en jaagt je op tot hij vastloopt
     // voor het Zonnehuis. Onderweg (Q 2-12) staan overal eindeloze opschalers in de weg, en bonusfolders waaien rond.
-    { naam: 'Grondgrijper', x: 103, vloer: 34, eind: 176, vastTekst: 'Een buurthuis vol buren?! Daar kom ik niet langs!' },
+    { naam: 'Grondgrijper', x: 103, vloer: 34, eind: 211, vastTekst: 'Ontsnapt?! Ik krijg jullie nog wel!' },
     { naam: 'Opschaler', x: 112, vloer: 34 }, { naam: 'Opschaler', x: 115, vloer: 34 }, { naam: 'Opschaler', x: 119, vloer: 34 }, { naam: 'Opschaler', x: 123, vloer: 34 },
     { naam: 'Opschaler', x: 129, vloer: 34 }, { naam: 'Opschaler', x: 133, vloer: 34 }, { naam: 'Opschaler', x: 137, vloer: 34 }, { naam: 'Opschaler', x: 142, vloer: 34 },
     { naam: 'Opschaler', x: 149, vloer: 34 }, { naam: 'Opschaler', x: 152, vloer: 34 }, { naam: 'Opschaler', x: 155, vloer: 34 }, { naam: 'Opschaler', x: 160, vloer: 34 },
@@ -71,6 +74,8 @@ export const noord3 = {
     { naam: 'Opschaler', x: 193, vloer: 34 }, { naam: 'Opschaler', x: 197, vloer: 34 },
     { naam: 'Bonusfolder', x: 164, vloer: 28 }, { naam: 'Bonusfolder', x: 126, vloer: 27 }, { naam: 'Bonusfolder', x: 144, vloer: 28 },
     { naam: 'Bonusfolder', x: 199, vloer: 26 },
+    { naam: 'Bonusfolder', x: 100 + 16, vloer: 22 }, { naam: 'Bonusfolder', x: 100 + 36, vloer: 21 }, { naam: 'Bonusfolder', x: 100 + 56, vloer: 20 },
+    { naam: 'Bonusfolder', x: 100 + 78, vloer: 19 }, { naam: 'Bonusfolder', x: 100 + 96, vloer: 21 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 5, vloer: 34 }, { naam: 'Noorderling', x: 26, vloer: 34 }, { naam: 'Noorderling', x: 38, vloer: 34 },
     { naam: 'Noorderling', x: 77, vloer: 34 },
