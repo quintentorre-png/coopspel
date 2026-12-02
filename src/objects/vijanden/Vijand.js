@@ -28,6 +28,9 @@ function zorgVoorPlaatje(scene, sleutel, b, h, kleur, vorm) {
   g.destroy();
 }
 
+// De knock-out-animatie van een vijand, als die er is.
+const koAnim0 = (v) => v.artSleutel && `${v.artSleutel}_ko`;
+
 export class Vijand extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y, soort) {
     // Echte art als die er is (vijand_<naam>), anders een grijs blokje op maat.
@@ -168,6 +171,9 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     this.setDepth(3);
     const kant = this.x < this.held.x ? -1 : 1; // valt van de held af
     this.vloerX = this.x;
+    // Q 2-12 (al vaker gevraagd): nooit meer in de lucht blijven hangen. Geen vloer onder hem (water, een gat,
+    // hoog boven de gracht)? Dan valt hij met een plons het water in of uit beeld, en is hij weg.
+    if (this.geenVloer()) { this.valWeg(kant, koAnim0(this)); return; }
     const vloer = this.zoekVloer();
     this.koVloer = vloer;   // voor de balkonhekjes: wie knock-out op een balkon ligt, ligt achter dat hekje (Q 1-12)
     const koAnim = this.artSleutel && `${this.artSleutel}_ko`;
@@ -260,6 +266,50 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
 
   // De vloer onder de vijand (voor wie knock-out neervalt). Hangt hij boven een gat of water,
   // dan schuift hij naar de dichtstbijzijnde rand: hij komt altijd op de grond terecht (Q).
+  // Ligt er onder hem echt iets om op te liggen? Niet als hij boven water hangt (en de eerste tegel ligt onder het
+  // water of er is er geen), en niet als er tot de onderkant van het level niets komt.
+  geenVloer() {
+    const lvl = this.scene.lvl;
+    const van = Math.min(this.body.bottom, this.y) - 2;
+    let tegel = null;
+    for (let y = Math.max(0, van); y < lvl.hoogte; y += 4) {
+      const t = this.laag.getTileAtWorldXY(this.x, y);
+      if (t && t.collides !== false) { tegel = Math.floor(y / 16) * 16; break; }
+      const vlak = (lvl.dingVlakken ? lvl.dingVlakken.getChildren() : [])
+        .find((d) => this.x >= d.body.left && this.x <= d.body.right && y >= d.body.top && y < d.body.top + 4);
+      if (vlak) { tegel = vlak.body.top; break; }
+    }
+    const water = lvl.water && lvl.water.has && lvl.water.has(Math.floor(this.x / 16));
+    if (water && (tegel === null || tegel >= lvl.waterBoven)) return 'water';
+    if (tegel === null) return 'gat';
+    return false;
+  }
+
+  // Knock-out zonder vloer: draaiend naar beneden, plons (of uit beeld), en weg.
+  valWeg(kant, koAnim) {
+    const s = this.scene; const lvl = s.lvl;
+    const soort = this.geenVloer();
+    this.anims.stop();
+    if (koAnim && s.anims.exists(koAnim)) this.play(koAnim);
+    this.setTint(0xd8d8d8);
+    const doel = soort === 'water' ? lvl.waterBoven + 10 : lvl.hoogte + 80;
+    const duur = Math.max(250, Math.min(900, (doel - this.y) * 2.2));
+    s.tweens.add({ targets: this, angle: 120 * kant, x: this.x + kant * 10, duration: duur, ease: 'Linear' });
+    s.tweens.add({
+      targets: this, y: doel, duration: duur, ease: 'Quad.in',
+      onComplete: () => {
+        if (!this.active) return;
+        if (soort === 'water') {
+          for (let i = 0; i < 7; i++) {   // plons
+            const d = s.add.circle(this.x + (i - 3) * 3, lvl.waterBoven, 1.5, 0xdff4ff).setDepth(6);
+            s.tweens.add({ targets: d, y: d.y - 8 - Math.random() * 10, x: d.x + (i - 3) * 2, duration: 220, yoyo: true, ease: 'Quad.out', onComplete: () => d.destroy() });
+          }
+        }
+        s.tweens.add({ targets: this, alpha: 0, duration: 200, onComplete: () => this.active && this.setVisible(false) });
+      },
+    });
+  }
+
   zoekVloer() {
     const laag = this.laag;
     const hoog = this.scene.lvl.hoogte;
