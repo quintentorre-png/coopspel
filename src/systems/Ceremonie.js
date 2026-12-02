@@ -10,6 +10,7 @@
 //
 // Testen: ?level=ceremonie   (&wave=3 = meteen bij wave 3; &hoopnu = meteen Radicale Hoop)
 import { krijgKracht } from './Krachtkrijgen.js';
+import { hoopWapens } from './HoopWapens.js';
 import { zetHoop, maakZwartWit, zetKleur } from './Hoop.js';
 import { markeerGehaald } from '../kaart/plekken.js';
 import { gaNaar } from './Wissel.js';
@@ -17,19 +18,20 @@ import { geluid } from '../geluid/Geluid.js';
 import { TEGEL } from '../config.js';
 import { kiesUit } from '../ui/Schermkeuze.js';
 
+// Q 2-12: elke golf eigen wezens (niks dubbel), dieren alleen bij Nieuw-West, en veel vijanden die schieten.
 const WAVES = [
-  { naam: 'Nieuw-West', soorten: [['Rat', 3], ['Zakenman', 2], ['Meeuw', 1]], tegelijk: 4, doel: 7, pauze: 1.3,
-    juich: 'Zo! Je knuffelt ze gewoon terug naar huis!' },
-  { naam: 'Oost', soorten: [['Speculant', 3], ['Parkiet', 2]], tegelijk: 4, doel: 8, pauze: 1.2,
+  { naam: 'Nieuw-West', soorten: [['Folderjongen', 3], ['Zakenman', 2], ['Rat', 2], ['Meeuw', 1]], tegelijk: 4, doel: 7, pauze: 1.3,
+    juich: 'Zo! Je stuurt ze gewoon terug naar huis!' },
+  { naam: 'Oost', soorten: [['Speculant', 3], ['Melker', 2], ['Technocraat', 1]], tegelijk: 4, doel: 8, pauze: 1.2,
     juich: 'Geen huis te koop hier. Wel een knuffel!' },
-  { naam: 'Zuidoost', soorten: [['Olievreter', 2], ['Lobby', 2], ['Rat', 1]], tegelijk: 5, doel: 9, pauze: 1.1,
+  { naam: 'Zuidoost', soorten: [['Olievreter', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1]], tegelijk: 5, doel: 9, pauze: 1.1,
     juich: 'Kijk, de ramen krijgen kleur!' },
-  { naam: 'Noord', soorten: [['Kiloknaller', 3], ['Opschaler', 2], ['Meeuw', 1]], tegelijk: 5, doel: 10, pauze: 1,
+  { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 1], ['Supermarkt', 1]], tegelijk: 5, doel: 10, pauze: 1,
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
-  { naam: 'De void', soorten: [['Zakenman', 3], ['Twijfel', 3], ['Speculant', 1]], tegelijk: 6, doel: 12, pauze: 0.9,
+  { naam: 'De void', soorten: [['Twijfel', 3], ['Systeemverdediger', 3]], tegelijk: 6, doel: 12, pauze: 0.9,
     kopie: true, donker: true },
 ];
-const VLIEGERS = ['Meeuw', 'Parkiet', 'Lobby', 'Twijfel'];
+const VLIEGERS = ['Meeuw', 'Lobby', 'Twijfel', 'Technocraat'];
 const AANMOEDIGING = ['Hoop!', 'Samen!', 'Ja!', 'Dóórgaan!', 'Knuffel ze!', 'Wij zijn er nog!'];
 
 // Waar was je (onthouden binnen dit spel, ook na knock-out).
@@ -118,7 +120,7 @@ class Ceremonie {
     const balkon = 6 * TEGEL;
     let x; let y;
     if (VLIEGERS.includes(naam)) {
-      x = Phaser.Math.Between(3, 26) * TEGEL; y = naam === 'Lobby' ? balkon + 34 : vloer;
+      x = Phaser.Math.Between(3, 26) * TEGEL; y = (naam === 'Lobby' || naam === 'Technocraat') ? balkon + 34 : vloer;
       if (naam === 'Twijfel') y = Phaser.Math.Between(4, 9) * TEGEL + 60;
     } else {
       const plekken = [[2.5 * TEGEL, vloer], [27.5 * TEGEL, vloer], [3 * TEGEL, balkon], [26.5 * TEGEL, balkon]]
@@ -288,6 +290,7 @@ export function geefHoop(scene) {
   scene.cameras.main.flash(500, 255, 255, 255);
   krijgKracht(scene, 'hoop', () => {
     zetHoop();
+    hoopWapens(scene);   // je wapen wordt meteen zwart-wit
     markeerGehaald('westpoort');
     scene.inGesprek = true;
     scene.cameras.main.fadeOut(800, 0, 0, 0);

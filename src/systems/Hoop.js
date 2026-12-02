@@ -56,3 +56,11 @@ export function zetKleur(fx, kleur) {
   fx.laatst = k;
   fx.canvas.style.filter = k >= 1 ? '' : `saturate(${k}) contrast(${(1.12 - 0.12 * k).toFixed(2)})`;
 }
+
+// Met Radicale Hoop slaan alle figuren 1,33x zo hard (Q 2-12): de slag, de flurry en de bliksem.
+export const HOOP_KRACHT = 1.33;
+export function metHoop(fig) {
+  if (!fig || !heeftHoop()) return fig;
+  const x = (o) => (o && o.schade != null ? { ...o, schade: o.schade * HOOP_KRACHT } : o);
+  return { ...fig, schade: (fig.schade ?? 1) * HOOP_KRACHT, flurry: x(fig.flurry), bliksem: x(fig.bliksem) };
+}

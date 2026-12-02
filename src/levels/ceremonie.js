@@ -39,7 +39,7 @@ export const ceremonieLevel = {
     speakers: { b: 56, h: 62, vlakken: [[14, 47, 48]] },
     altaar: { b: 61, h: 39, vlakken: [[2, 58, 33]] },
   },
-  dingen: [{ soort: 'speakers', x: 7.5 }, { soort: 'speakers', x: 21.5 }, { soort: 'altaar', x: 14.5 }],
+  dingen: [{ soort: 'speakers', x: 10.5 }, { soort: 'speakers', x: 18.5 }, { soort: 'altaar', x: 14.5 }],   // Q 2-12: speakers meer naar het midden
   // Alle tegels zijn de getekende kerk (muren, balkons, vloer): nooit bakstenen laten zien.
   onzichtbaar: Array.from({ length: 15 }, (_, y) => ({ vanX: 0, totX: 29, y })),
   gesprekken: [
