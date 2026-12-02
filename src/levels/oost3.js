@@ -89,7 +89,7 @@ export const oost3 = {
   // De econoom spreekt je zelf aan (uitroepteken); bij De Eester praat je zelf (omhoog).
   vanzelfPraten: [1],
   uitroep: [1],
-  praters: ['oost3_econ', 'oost3_eester'],
+  praters: ['oost3_ontwerper', 'oost3_eester'],
   kaart: [
     "                                                                                                                                                                                                                                                                              ",
     "                                                                                                                                                                                                                                                                              ",
@@ -138,9 +138,9 @@ export const oost3 = {
   ],
   // Gesprekken, in volgorde van de N's in de kaart (allemaal op straat, dus van links naar rechts).
   gesprekken: [
-    [ // 1 econoom (praat zelf, uitroepteken): waarschuwt voor de huizenbubbel
-      { spreker: 'Econoom', portret: 'portret_oost3_econ', tekst: 'Kijk uit, daar zweven huizenbubbels! Hoe hoger de prijzen, hoe dikker ze worden.' },
-      { spreker: 'Econoom', portret: 'portret_oost3_econ', tekst: 'Iedereen denkt dat ze blijven groeien. Tot ze knappen, en dan zijn het altijd de huurders die nat worden.' },
+    [ // 1 ontwerper (praat zelf, uitroepteken): waarschuwt voor de huizenbubbel. Figuur naar een echt mens (Q 2-12), geen naam in het spel.
+      { spreker: 'Ontwerper', portret: 'portret_oost3_ontwerper', tekst: 'Kijk uit, daar zweven huizenbubbels! Hoe hoger de prijzen, hoe dikker ze worden.' },
+      { spreker: 'Ontwerper', portret: 'portret_oost3_ontwerper', tekst: 'Iedereen denkt dat ze blijven groeien. Tot ze knappen, en dan zijn het altijd de huurders die nat worden.' },
     ],
     [ // 2 De Eester: een vrijwilliger voor de deur legt uit wat de buurtcoöperatie is
       { spreker: 'Vrijwilliger', portret: 'portret_oost3_eester', tekst: 'Welkom bij De Eester! Dit is ons buurthuis, en het is van de buurt zelf: wij zijn een buurtcoöperatie.' },
