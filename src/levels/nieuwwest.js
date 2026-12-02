@@ -179,8 +179,8 @@ export const nieuwwest = {
       { spreker: 'Jij', tekst: 'RuParé? Waar is dat?' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Gewoon rechtdoor, door de wijk. Ga daarheen en kijk wat er speelt.' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Pas op voor die types in pak. Die duwen iedereen opzij, behalve hun eigen aandeelhouders.' },
-      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'En de meeuwen: bukken als ze duiken! Ze willen je broodje, en ze vragen het niet netjes.' },
-      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Ratten? Spring er gewoon op. En fatbikes kun je niet verslaan. Niemand kan dat. Gewoon ontwijken.' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'En de meeuwen! Die duiken op alles wat lekker is. Net als beleggers, maar die pakken je hele straat in plaats van je broodje.' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Ratten zijn er ook. Die wonen hier nog goedkoper dan wij. En fatbikes? Die stoppen voor niemand, net als de huurprijzen.' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Succes!' },
     ],
     // De Bundel (Q 1-12): wooncoöperatie in Nieuw-West, 132 woningen, minstens de helft voor mensen uit de buurt.

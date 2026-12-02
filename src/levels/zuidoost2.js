@@ -153,10 +153,10 @@ export const zuidoost2 = {
     [ // 2 buurvrouw op het perron (praat zelf, uitroepteken)
       { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Hé, welkom in de Bijlmer! Zie je die dingen die overal omhoog zweven? Dat zijn de [v:stijgende energieprijzen].' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Sinds [v:Fossiel & Co] hier de stroom levert, gaan ze alleen maar omhoog. Mijn rekening is dit jaar verdubbeld!' },
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Ze zitten je flink in de weg. Maar je kunt erop staan en meeliften naar boven, of erop stuiteren.' },
+      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Het enige goede eraan: je kunt erop gaan staan en meeliften naar boven. Mijn loon stijgt nooit zo hard.' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Jij moet naar Kleiburg? [v:Fossiel & Co] heeft de brug over het water weggehaald. Je komt er alleen nog over door van prijs naar prijs te springen.' },
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Op de galerijen staan [v:rendementdenkers]. Die schieten met hun grafieken, en die pijl sla je niet weg. Zie je een groene pijl? Opzij!' },
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'En die hoppende koelkasten zijn datacentrales. Ze vreten meer stroom dan de hele flat. Laat ze eerst ontladen, dan sla je ze.' },
+      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Op de galerijen staan [v:rendementdenkers]. Die kijken alleen naar hun grafiek. Gaat de lijn omhoog, dan zijn ze blij. Of er iemand in de kou zit, staat er niet in.' },
+      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'En die hoppende koelkasten zijn datacentrales. Ze vreten meer stroom dan de hele flat. Allemaal om filmpjes van katten op te slaan.' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'O, en de kraaien op de lantaarnpalen gooien met walnoten. Persoonlijk vind ik dat nog het vriendelijkste wat hier rondvliegt.' },
     ],
     [ // 3 buurman bij het buurthuis

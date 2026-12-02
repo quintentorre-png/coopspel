@@ -94,7 +94,7 @@ export const noord2 = {
     { naam: 'Noorderling', x: 175, vloer: 34 }, { naam: 'Noorderling', x: 246, vloer: 34 }, { naam: 'Noorderling', x: 260, vloer: 34 },
     { naam: 'Noorderling', x: 293, vloer: 34 }, { naam: 'Noorderling', x: 304, vloer: 34 },
   ],
-  vanzelfPraten: [1],
+  vanzelfPraten: [1, 2],   // 2 = buurman voor de metrotrap (x7) legt de kiloknallers uit (Q 2-12)
   uitroep: [6, 7, 8, 9],
   praters: ['nd_fotograaf', 'nd_metro', 'nd_bad', 'nd_pek', 'nd_markt', 'nd_eva', 'nd_mode', 'nd_hans', 'nd_gabriel'],
   // Het tweetal van het fotoproject staat samen: de schrijver naast de fotograaf (Q 2-12: aan het begin van deel 2).
@@ -136,7 +136,7 @@ export const noord2 = {
     "                                                                                                                                                                                                                                                                                                                                                     ",
     "                               o o o                                                                                                                                                                                                                                                                                                                 ",
     "                                                                                                                                                                                                                                                                                                                                                     ",
-    " P N       N                          C     N                              C            N                                                             C       N                           N                    C                                    C     N                                 NC              N         C                              ",
+    " P N   N                              C     N                              C            N                                                             C       N                           N                    C                                    C     N                                 NC              N         C                              ",
     "#############################        #############################         ##############################################         ###################################################################################################################################################################################################################",
     "#############################        #############################         ##############################################         ###################################################################################################################################################################################################################"
   ],

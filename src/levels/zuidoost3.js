@@ -105,9 +105,9 @@ export const zuidoost3 = {
     { naam: 'Lobby', x: 220, vloer: 30 },
     { naam: 'Lobby', x: 239, vloer: 26 },   // ronde 6: 3 lobby's weg op drukke plekken (79, 180, 245)
   ],
-  vanzelfPraten: [3],
-  uitroep: [3],
-  praters: ['zo_markt3', 'zo_tuinier', 'zo_steward', 'zo_bewoonster'],
+  vanzelfPraten: [1, 4],
+  uitroep: [1, 4],
+  praters: ['zo_buurman', 'zo_markt3', 'zo_tuinier', 'zo_steward', 'zo_bewoonster'],
   knuffelZinnen: {
     Poortganger: ['Ach, lief van je!', 'Kom je vrijdag mee-eten?', 'Mooie avond, hè?', 'Welkom in Reigersbos!'],
   },
@@ -145,7 +145,7 @@ export const zuidoost3 = {
     "                                                                                                                                                                                o  o                                                                                  ",
     "                                                                                                                            o o o                                                                                                                                     ",
     "                                                                                                                                                                                                                                                                      ",
-    "   P                              N           C                              N                        C           N                                                                                         C                           C       N     D               ",
+    "   P                        N     N           C                              N                        C           N                                                                                         C                           C       N     D               ",
     "################################################         #########################           ###########################                                                                              ################################################################",
     "################################################         #########################           ###########################                                                                              ################################################################"
   ],
@@ -157,6 +157,12 @@ export const zuidoost3 = {
     { x: 238, y: 29, tekst: 'De Groene Hub' },
   ],
   gesprekken: [
+    [ // 1 buurman vlak na Status Quo (x28, praat zelf, uitroepteken; Q 2-12): legt de fossiele lobby en de olievaten uit
+      { spreker: 'Buurman', portret: 'portret_zo_buurman', tekst: 'Zag je hem? Die man in dat lege pak trekt overal de stekker eruit. En kijk eens omhoog: die vliegende bureaus, dat is de [v:fossiele lobby].' },
+      { spreker: 'Buurman', portret: 'portret_zo_buurman', tekst: 'Ze fladderen elk gemeentehuis in en uit. "Nog heel even olie, het is maar tijdelijk." Dat zeggen ze al vijftig jaar.' },
+      { spreker: 'Buurman', portret: 'portret_zo_buurman', tekst: 'En die [v:olievaten] heeft [v:Fossiel & Co] gewoon tussen onze huizen gezet. Ze huppen rond alsof ze hier wonen. Huur betalen ze niet.' },
+      { spreker: 'Buurman', portret: 'portret_zo_buurman', tekst: 'Wij willen zonnepanelen van de buurt zelf. Maar zolang die lobby aan elk bureau zit, praat niemand met ons.' },
+    ],
     [ // 1 marktkoopman
       { spreker: 'Marktkoopman', portret: 'portret_zo_markt3', tekst: 'Goedenavond! Laatste kans voor verse groente. Wat over blijft, gaat vrijdag naar de buurtmaaltijd.' },
       { spreker: 'Marktkoopman', portret: 'portret_zo_markt3', tekst: 'Iedereen kookt mee, iedereen eet mee. Zo doen we dat in Reigersbos.' },
@@ -168,7 +174,7 @@ export const zuidoost3 = {
     [ // 3 strandwacht (praat zelf, uitroepteken)
       { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Ho! Zwemmen is er nu niet bij, de plas is te diep en te koud. Neem de steigers.' },
       { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Fossiel & Co heeft olievreters losgelaten. Die slurpen ons water vies. En kijk uit voor de snoekbaarzen tussen de steigers.' },
-      { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Visdieven duiken pijlsnel omlaag. Te ver? Klim op mijn uitkijktoren, daar kom je verder.' },
+      { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Te ver? Klim op mijn uitkijktoren, daar kom je verder.' },
     ],
     [ // 4 buurtbewoonster bij De Groene Hub
       { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Je bent er! Dit is De Groene Hub, het hart van alle energiecoöperaties in Zuidoost.' },
