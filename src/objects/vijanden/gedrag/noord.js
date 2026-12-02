@@ -884,7 +884,9 @@ function zorgVoorVers(s) {
   zorgVoorTextuur(s, 'vers_tas', (g) => { g.fillStyle(0x1a1423).fillRect(0, 3, 12, 11); g.fillStyle(0xd8c49a).fillRect(1, 4, 10, 9); g.fillStyle(0x5fa04a).fillRect(2, 1, 3, 4); g.fillStyle(0xd2122e).fillCircle(8, 3, 2); return [12, 14]; });
   zorgVoorTextuur(s, 'vers_banaan', (g) => { g.lineStyle(4, 0x1a1423).beginPath().arc(7, 0, 7, 0.3, 2.8).strokePath(); g.lineStyle(2, 0xf2d230).beginPath().arc(7, 0, 7, 0.3, 2.8).strokePath(); return [14, 8]; });
 }
-export const miniSupermarkt = ({ zicht = 180, pauze = 2600, openMs = 1500, worpen = 3, snelheid = 18 } = {}) => () => ({
+// Q 2-12: de supermarkten bewegen en schieten meer (rijden op je af tot schootsafstand, sneller opnieuw open, vier worpen),
+// en staan 3 seconden na hun knock-out weer op (herrijsMs).
+export const miniSupermarkt = ({ zicht = 230, pauze = 1700, openMs = 1500, worpen = 4, snelheid = 40, afstand = 110, herrijsMs = 3000 } = {}) => () => ({
   start(v) { v.sWacht = 900; v.open = false; v.richting = -1; zorgVoorVers(v.scene); },
   bijwerken(v, dt) {
     const h = v.held; const dx = h.x - v.x;
@@ -895,7 +897,8 @@ export const miniSupermarkt = ({ zicht = 180, pauze = 2600, openMs = 1500, worpe
       else if (Math.abs(v.x - v.thuis.x) > 32) v.richting = Math.sign(v.thuis.x - v.x);
       v.setVelocityX(v.richting * snelheid); return;
     }
-    v.richting = Math.sign(dx) || 1; v.setVelocityX(0);
+    v.richting = Math.sign(dx) || 1;
+    v.setVelocityX(Math.abs(dx) > afstand ? v.richting * snelheid : 0);
     v.sWacht -= dt * 1000;
     if (v.sWacht > 0 || v.verdoofd > 0) return;
     v.sWacht = pauze; v.open = true; v.gooitTot = v.scene.time.now + openMs;
@@ -922,6 +925,21 @@ export const miniSupermarkt = ({ zicht = 180, pauze = 2600, openMs = 1500, worpe
     s.tweens.add({ targets: k, alpha: 0, scale: 2, duration: 160, onComplete: () => k.destroy() });
     if (!v.dichtZei) { v.dichtZei = true; s.zegIets(v, 'Gesloten!'); }
     return false;
+  },
+  bijDood(v) {
+    v.open = false;
+    const s = v.scene; const y0 = v.y;
+    s.time.delayedCall(herrijsMs - 700, () => {
+      if (!v.active || !v.ko) return;
+      s.tweens.add({ targets: v, x: v.x + 2, duration: 50, yoyo: true, repeat: 6 });
+    });
+    s.time.delayedCall(herrijsMs, () => {
+      if (!v.active || !v.ko) return;
+      v.anims.stop(); v.clearTint(); v.setAngle(0); v.setAlpha(1); v.y = y0;
+      v.ko = false; v.levens = v.soort.levens; v.verdoofd = 0; v.sWacht = 600; v.dichtZei = false;
+      v.body.enable = true; v.body.reset(v.x, v.y);
+      if (s.zegIets) s.zegIets(v, Phaser.Utils.Array.GetRandom(['Weer open!', 'Nieuwe voorraad!', 'Heropening!']));
+    });
   },
 });
 

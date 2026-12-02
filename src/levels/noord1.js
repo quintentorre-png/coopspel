@@ -60,9 +60,11 @@ export const noord1 = {
     // Q 1-12 (eigen verdeling): deel 1 = snoepautomaten, meeuwen van boven, veel fatbikes bij de pont en containers.
     // Q 1-12: flink meer snoepautomaten (5 levens, overal te raken), geen pompoen en geen bonenstaken meer.
     { naam: 'Snoepmech', x: 163, vloer: 34 },
+    // Overhoeks (Q 2-12 avond): een snoepautomaat op een balkon halverwege en een extra bonusfolder.
+    { naam: 'Snoepmech', x: 149, vloer: 25.56 }, { naam: 'Bonusfolder', x: 152, vloer: 30 },
     { naam: 'Snoepmech', x: 185, vloer: 29 }, { naam: 'Snoepmech', x: 192, vloer: 34 },
     // De Ceuvel: voor het café en op het dakterras
-    { naam: 'Snoepmech', x: 201, vloer: 34 }, { naam: 'Snoepmech', x: 208, vloer: 28 },
+    { naam: 'Bonusfolder', x: 201, vloer: 32 }, { naam: 'Snoepmech', x: 208, vloer: 28 },
     // De flat in de steigers: op de tweede plank links, de derde plank rechts en op de bouwcontainers
     { naam: 'Snoepmech', x: 232, vloer: 28.2 }, { naam: 'Snoepmech', x: 247, vloer: 25.3 }, { naam: 'Snoepmech', x: 248, vloer: 31 },
     // Q 2-12: geen containers in deel 1, wel veel bonusfolders. Ze fladderen op je af, juist waar je springt.
@@ -160,16 +162,10 @@ export const noord1 = {
       { spreker: 'Visser', portret: 'portret_nd_visser', tekst: 'Vroeger ving ik hier zo een emmer vol. Nu bijt er bijna niks meer.' },
       { spreker: 'Visser', portret: 'portret_nd_visser', tekst: 'Verderop is het Noorderpark. Daar is de buurt nog volop bezig.' },
     ],
-    [ // 2 de voedselpionier aan het begin: waarom eten een probleem is, de missie, de vijanden (Q 2-12). Likeness, geen naam in het spel.
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Hé {naam}, daar ben je! Goed dat je er bent. Noord heeft je hulp nodig.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Wist je dat ongeveer een derde van al het eten nooit wordt opgegeten? Het blijft op het land liggen, bederft in de winkel of gaat zo de container in.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'En wat wel in de winkel ligt, is vaak goedkoop en ongezond. Vol suiker en zout, van heel ver weg. Gezond eten wordt iets voor wie het kan betalen.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Aan de overkant doen buren het anders. Ze telen samen hun eten, in moestuinen, op daken, bij NoordOogst. Ze koken samen en gooien niks weg.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Maar De Grote Grijpers pakken alles af. Ze grijpen de oogst en verkopen hem aan de grote ketens. De buurt houdt niks over.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Steek over met de pont, ga door Noord naar Het Groene Veld en laat ze alles teruggeven. Je schildstoot en je bliksem heb je nog. Gebruik ze!' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Pas op voor de snoepautomaten op poten: ze schieten blikjes tot ze oververhit zijn. Dan zijn ze even kwetsbaar. Sla ze dan!' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'De bonusfolders fladderen op je af met aanbiedingen die niemand nodig heeft. Eén klap en ze zijn weg.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'De fatbikes scheuren over de stoep. Die stop je niet: spring opzij. En kijk naar boven, de meeuwen duiken op je eten.' },
+    [ // 2 de voedselpionier aan het begin (Q 2-12: korter, niets over de fatbikes). Likeness, geen naam in het spel.
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Hé {naam}, daar ben je! Wist je dat een derde van al het eten nooit wordt opgegeten? En wat in de winkel ligt, is vaak goedkoop en ongezond.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Aan de overkant telen buren samen hun eten en gooien ze niks weg. Maar De Grote Grijpers pakken alles af voor de grote ketens.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Steek over met de pont en laat ze alles teruggeven. Pas op voor de snoepautomaten en de bonusfolders. Succes!' },
     ],
     [ // 3 pontwachter (uitroepteken, oranje hesje, Q 2-12)
       { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Goeiemorgen! Jij moet naar Noord? De pont is gratis. Stap maar op het dek.' },
