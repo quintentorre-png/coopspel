@@ -178,7 +178,7 @@ export const centraal1 = {
       regels: [
         { tekst: 'Zo. Daar ben je dan, held. Helemaal uit Noord.' },
         { tekst: 'Dacht je echt dat ik hier op je zou wachten? Ik ben van karton, sukkel. Dit is een VAL.' },
-        { tekst: 'Wolven! Pak hem! Alles moet blijven zoals het is!' },
+        { tekst: 'Geldwolven! Pak hem! Alles moet blijven zoals het is!' },
       ],
     }),
     wolvenjacht({ vanX: 36, naKarton: true, totX: 370, snelheid: 100, maxAchter: 200 }),   // Q 1-12: non-stop, nooit wachten, tot de poortjes van de metro
@@ -297,16 +297,16 @@ export const centraal1 = {
   gesprekken: [
     [ // 2 conducteur (uitroep: rennen!)
       { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Rennen! Die geldwolven stoppen nergens voor. Alleen bij de poortjes van de metro: ze hebben geen OV-kaart.' },
-      { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Het Damrak ligt helemaal open. Klim snel de steigers op. Die wolven wachten niet!' },
+      { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Het Damrak ligt helemaal open. Klim snel de steigers op. Die geldwolven wachten niet!' },
       { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Onder de kraan hangt een sloopkogel. Wacht tot hij wegzwaait, dan je rankenhaak. Ga naar metro Rokin, en snel!' },
     ],
     [ // 3 op de Dam
-      { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Niet blijven staan, die wolven houden nooit op! En op het Rokin lopen ook nog speculanten.' },
+      { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Niet blijven staan, die geldwolven houden nooit op! En op het Rokin lopen ook nog speculanten.' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Status Quo? Die zit niet hier. Die zit op de Zuidas, bij station Zuid, tussen de glazen torens.' },
       { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Neem de metro bij het Rokin. Die gaat in één keer naar Zuid!' },
     ],
     [ // 4 bloemist op het Rokin
-      { spreker: 'Bloemist', portret: 'portret_nd_markt', tekst: 'Daar is de metro! Naar beneden, de trap af. Ik hou die wolven wel bezig met mijn tulpen!' },
+      { spreker: 'Bloemist', portret: 'portret_nd_markt', tekst: 'Daar is de metro! Naar beneden, de trap af. Ik hou die geldwolven wel bezig met mijn tulpen!' },
     ],
   ],
 };
