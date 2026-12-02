@@ -30,7 +30,29 @@ class Maatjes {
     this.baasHulp = false;
   }
 
-  get uit() { const lv = this.scene; return kamer.aan || lv.levelData.geenMaatjes || (lv.lvl && lv.lvl.geenWissel); }
+  get uit() {
+    const lv = this.scene;
+    if (kamer.aan || lv.levelData.geenMaatjes || (lv.lvl && lv.lvl.geenWissel)) return true;
+    // level.wisselVanaf (tegel): pas vanaf daar kun je wisselen (Nieuw-West: het oefenplein, Q 2-12).
+    const vanaf = lv.levelData.wisselVanaf;
+    return vanaf !== undefined && (!lv.held || lv.held.x < vanaf * T);
+  }
+
+  // Nieuw-West: de twee anderen bleven in Ru Paré staan. Kom je op het oefenplein, dan staan ze daar al klaar
+  // (op level.maatjesPlek, in tegels).
+  verhuis() {
+    this.verhuisd = true;
+    const s = this.scene; const plek = s.levelData.maatjesPlek || [];
+    this.lijst.forEach((a, i) => {
+      if (plek[i] === undefined) return;
+      a.x = plek[i] * T + T / 2;
+      const v = this.vloer(a.x, s.held.y);
+      if (v !== null) a.y = v;
+      s.tweens.killTweensOf(a.pijl);
+      a.pijl.setPosition(a.x, a.y - 66);
+      s.tweens.add({ targets: a.pijl, y: a.pijl.y - 4, yoyo: true, repeat: -1, duration: 400 });
+    });
+  }
 
   // De grond onder een plek zoeken (tegels die je raakt), vlak bij de hoogte van de start.
   vloer(x, y) {
@@ -96,8 +118,9 @@ class Maatjes {
   bijwerken(dt) {
     const s = this.scene; const held = s.held;
     if (!held || this.uit) return;
+    if (this.scene.levelData.wisselVanaf !== undefined && !this.verhuisd && this.geplaatst) this.verhuis();
     this.wacht = Math.max(0, this.wacht - dt * 1000);
-    if (!this.geplaatst && (held.zwaard || s.levelData.maatjesPlek) && held.fig && !s.drietal) this.plaats();
+    if (!this.geplaatst && (held.zwaard || s.levelData.maatjesPlek) && held.fig && (!s.drietal || s.levelData.wisselVanaf !== undefined)) this.plaats();
     const naast = this.naast();
     this.lijst.forEach((a) => {
       a.pijl.setPosition(a.x, a.pijl.y).setVisible(a === naast && !s.inGesprek);
