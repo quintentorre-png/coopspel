@@ -31,9 +31,9 @@ export const FIGUREN = {
     bliksem: { laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
   },
   ver: {
-    id: 'ver', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 4, loop: 1, schade: 0.75, bereik: 1,
+    id: 'ver', naam: 'De Verre', wapen: 'twee zonneschijven', levens: 6, loop: 1, schade: 0.75, bereik: 1,
     luchtDash: 1, schildWacht: 1, moeilijk: 2, kleur: '#7ed957', werpt: true,
-    balk: { schade: 2, levens: 3, beweging: 3 },
+    balk: { schade: 2, levens: 4, beweging: 3 },
     uitleg: 'Gooit schijven die terugkomen.',
     zinnen: ['Kom op, laat mij meedoen!', 'Hé! Ik wil ook!', 'Zon erop, schijven klaar!'],
     // Bliksempijl: twee keer zo ver, harder, en door alle vijanden heen.
