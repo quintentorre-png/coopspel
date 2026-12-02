@@ -136,6 +136,7 @@ export function zoekHaakpunt(scene) {
 export function werkHaakBij(scene, dt) {
   const h = scene.held; const b = scene.besturing;
   if (!scene.haakpunten) return;
+  if (scene.verdrinkt) { if (h.aanHaak) h.aanHaak = null; tekenRank(scene); return; }
   const aan = scene.vaardigheden && scene.vaardigheden.haak;
   const doel = aan && !h.aanHaak ? zoekHaakpunt(scene) : null;
   tekenDoel(scene, doel);
