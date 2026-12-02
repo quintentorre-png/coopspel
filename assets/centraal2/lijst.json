@@ -4,7 +4,9 @@
  "lucht": "#1a1423",
  "plaatjes": {
   "metro_tunnel": "metro/tunnel.png",
-  "metro_binnen": "metro/binnen.png"
+  "metro_binnen": "metro/binnen.png",
+  "metro_buiten": "metro/buiten.png",
+  "metro_kop": "metro/kop.png"
  },
  "stroken": {},
  "anims": {}
