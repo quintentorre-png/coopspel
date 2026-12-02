@@ -21,6 +21,7 @@
 import { maakDrietal } from '../systems/Drietal.js';
 import { maakOefenplein } from '../systems/Oefenplein.js';
 import { maakMetroVertrek, maakTramLaan } from '../systems/MetroVertrek.js';
+import { maakAankomst } from '../systems/Aankomst.js';
 
 const FIGUUR_ROMEE = 'romee';
 const PORTRET_ROMEE = 'portret_romee';
@@ -38,7 +39,9 @@ export const nieuwwest = {
   zwaardNaGesprek: true,
   // Met z'n vijven in Ru Paré (Q 1-12): de twee andere speelbare figuren komen na jou binnen en krijgen tegelijk
   // hun spullen. Daarna blijven de twee anderen als maatjes staan (systems/Drietal.js, systems/Maatjes.js).
-  systemen: [maakDrietal, maakOefenplein, maakMetroVertrek, maakTramLaan],
+  systemen: [maakDrietal, maakOefenplein, maakMetroVertrek, maakTramLaan, maakAankomst],
+  // Q 2-12: de Coöperatievrouw staat op het perron en loopt meteen naar je toe (filmpje, niet over te slaan).
+  aankomst: { prater: 1, afstand: 34, wacht: 900 },
   // Binnenkomst (Q 2-12, fotoverslag A): je stapt uit metro 50 op het perron van Lelylaan, en hij rijdt weg.
   // Tram over de grasbaan van de Cornelis Lelylaan, in de achtergrond (laag 3, rails op y 184).
   tramLaan: { beeld: 'tram_lelylaan', factor: 0.6, y: 185, van: -100, tot: 500, duur: 15000, elke: 6000 },
@@ -109,7 +112,7 @@ export const nieuwwest = {
     { soort: 'zuil', poster: 'debundel', x: 43.5 }, // De Bundel (Q 1-12), met de NPC ernaast
     { soort: 'klimrek', x: 51 },
     { soort: 'witbrug', x: 60 },
-    { soort: 'zuil', poster: 'devlugt', x: 66 },
+    { soort: 'zuil', poster: 'meentcoop', x: 66 },   // was Cinema De Vlugt (Q 2-12: weg)
     // Osdorpplein, markt
     { soort: 'container', x: 74 },
     { soort: 'vrachtwagen', x: 83 },
@@ -165,14 +168,14 @@ export const nieuwwest = {
     "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
     "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
     "#       ooooo                                                                                                                                                                                                                                              ##                      ###########                                                                                                        ",
-    "#     P                                                                                                                                                                                                                                                    ##                      ###########                                                                                                        ",
+    "#     P          N                                                                                                                                                                                                                                         ##                      ###########                                                                                                        ",
     "#                                                  o                                                                                                                                                                                                       ##                      ###########                                                                                                        ",
     "#                                                                               oooooo          oooooooooooooooo                                                                                                                                           #########               ###########                                                                                                        ",
     "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
     "#                                                                                                                                ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                                                                                    ",
     "#                                                                                                                                                                                                                                                 D        ##                      ###########                                                                                                        ",
     "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
-    "#                   a         N      C    a   N   a                m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z        z      z  m        C    N                                                        ",
+    "#                   a                C    a   N   a                m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z        z      z  m        C    N                                                        ",
     "#################################   ######################     #################################################################################################         ###############################             #################################################################################################################################################################################",
     "#################################   ######################     #################################################################################################         ###############################             #################################################################################################################################################################################",
   ],
