@@ -273,7 +273,8 @@ const LIJST = [
   { naam: 'Schommel', level: 'Noord', b: 40, h: 8, kleur: 0xd2122e, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false,
     gedrag: [kraanSlinger({ lengte: 72, hoek: 62, tijd: 3.6, haak: 14 })] },
-  { naam: 'Sluisboot', level: 'Noord', b: 72, h: 8, kleur: 0x2f7a3a, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0,
+  // Q 2-12: de schutboot gaat niet meer op en neer, hij ligt beneden in het water (stil: deint alleen een beetje).
+  { naam: 'Sluisboot', level: 'Noord', b: 72, h: 8, kleur: 0x2f7a3a, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0, stil: true,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift({ snelheid: 40, wachtMs: 1600, kabels: false })] },
   // Bonusfolder (Q 1-12, deel 3): reclamefolder die naar je toe fladdert. Eén klap.
   { naam: 'Bonusfolder', level: 'Noord', b: 22, h: 20, kleur: 0xf2c230, levens: 1, knuffel: 'ko', schade: 1, pogoBaar: true,

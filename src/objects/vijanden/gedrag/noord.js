@@ -207,6 +207,8 @@ export const gondelLift = ({ snelheid = 46, wachtMs = 1400, kabels = true } = {}
     const g = v.kabels; g.clear().lineStyle(1, 0x4a4458, 1);
     if (kabels) [-26, 26].forEach((dx) => g.lineBetween(v.x + dx, v.boven - 40, v.x + dx, v.y - 28));
     if (v.hek) v.hek.setPosition(v.x, v.y);
+    // soort.stil (Q 2-12: de sloep in de sluis gaat niet op en neer): ligt stil en deint een beetje.
+    if (v.soort.stil) { v.deinT = (v.deinT || 0) + dt; const y = v.onder + Math.round(Math.sin(v.deinT * 2) * 1.5); v.setVelocity(0, 0); v.y = y; v.body.reset(v.x, y); return; }
     if (v.wacht > 0) { v.wacht -= dt * 1000; v.setVelocity(0, 0); return; }
     const doel = v.richting < 0 ? v.boven : v.onder;
     v.setVelocity(0, v.richting * snelheid);

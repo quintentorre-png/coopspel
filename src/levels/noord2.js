@@ -77,9 +77,11 @@ export const noord2 = {
     { naam: 'Noorderling', x: 84, vloer: 34 }, { naam: 'Noorderling', x: 115, vloer: 34 }, { naam: 'Noorderling', x: 153, vloer: 34 },
     { naam: 'Noorderling', x: 172, vloer: 34 }, { naam: 'Noorderling', x: 176, vloer: 34 }, { naam: 'Noorderling', x: 233, vloer: 33 },
   ],
-  vanzelfPraten: [],
+  vanzelfPraten: [2],
   uitroep: [],
-  praters: ['nd_metro', 'nd_bad', 'nd_pek', 'nd_markt', 'nd_mos'],
+  praters: ['nd_metro', 'nd_fotograaf', 'nd_bad', 'nd_pek', 'nd_markt', 'nd_mos'],
+  // Het tweetal van het fotoproject staat samen: de schrijver naast de fotograaf (Q 2-12: aan het begin van deel 2).
+  praterNaast: { 2: { figuur: 'nd_schrijver', dx: 1.1 } },
   knuffelZinnen: {
     Noorderling: ['Hoi buur!', 'Kom je ook naar de markt?', 'Lekker weertje!', 'Wat een held!', 'Doei!'],
   },
@@ -117,7 +119,7 @@ export const noord2 = {
     "                                                                                                                                                                        ##                                                                  ",
     "                           o o o                                                                                                                                        ##                                                                  ",
     "                                                                                                                                                                        ##                                                                  ",
-    "  P    N                           C N                                     C            N                                                             C         N       ##            C   N                         ########################",
+    "  P    N   N                       C N                                     C            N                                                             C         N       ##            C   N                         ########################",
     "#########################        #################################         ##############################################         ##########################################################################################################",
     "#########################        #################################         ##############################################         ##########################################################################################################"
   ],
@@ -137,21 +139,30 @@ export const noord2 = {
       { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'Kijk wel uit voor de [v:snoepautomaten] op poten. Ze schieten blikjes tot ze oververhit zijn. Dan zijn ze even kwetsbaar, net als ik na drie blikjes.' },
       { spreker: 'Buurman', portret: 'portret_nd_metro', tekst: 'En die [v:mini-supermarkten] smijten met vers eten. Alleen als hun deuren open staan kun je ze raken. Zonde van de appels.' },
     ],
-    [ // 2 zwemjuf bij het Noorderparkbad
+    [ // 2 het tweetal van Wat Niet Mag Wijken (likeness, Q 1-12; geen namen in het spel). Ze spreken je zelf aan.
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Hé {naam}! Daar ben je. Wij wachtten al op je. Wij zijn van Wat Niet Mag Wijken.' },
+      { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'Een jaar lang zijn we door heel Noord gefietst. Veertien plekken die buren zelf hebben opgebouwd. Ik schreef hun verhalen op.' },
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'En ik fotografeerde ze. Een buurthuis, moestuinen, een muziekstudio, een kringloop, een markt met gratis eten.' },
+      { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'Maar Noord groeit razendsnel. Grote projectontwikkelaars kopen de grond op, contracten lopen af. Die plekken moeten wijken.' },
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Zelfs NoordOogst, waar buren samen hun eten telen. Daar willen ze sportvelden. En nu grijpt er ook nog iets de oogst weg.' },
+      { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'Wat de buurt zelf bouwt, mag niet wijken. Onderweg kom je nog meer van die plekken tegen. Kijk goed om je heen.' },
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Wij gaan verder met fotograferen. Succes, {naam}!' },
+    ],
+    [ // 3 zwemjuf bij het Noorderparkbad
       { spreker: 'Badmeester', portret: 'portret_nd_bad', tekst: 'Het Noorderparkbad is van iedereen hier. Kinderen uit de hele buurt leren hier zwemmen.' },
       { spreker: 'Badmeester', portret: 'portret_nd_bad', tekst: 'Het buitenbad is open! Klim de duiktoren op en spring van de hoge plank, dan kom je er zo overheen.' },
     ],
-    [ // 3 winkelier in de Van der Pekstraat
+    [ // 4 winkelier in de Van der Pekstraat
       { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Welkom in de Van der Pekstraat! Bakker, groenteboer, fietsenmaker: allemaal uit de buurt.' },
       { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Klim maar via de luifels naar het dak. Daarboven zie je hoe mooi de buurt is.' },
       { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Wij kleine winkels in de straat doen het samen: we delen een bakfiets en gooien geen eten weg.' },
     ],
-    [ // 4 marktkoopvrouw op het Mosveld
+    [ // 5 marktkoopvrouw op het Mosveld
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Verse groente, kruiden, fruit! Alles van boeren uit de buurt.' },
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Wat we niet verkopen, gaat vanavond naar de buurtmaaltijd. Niks weg!' },
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Maar die Grote Grijpers kopen de boeren leeg voor de ketens. Daarna liggen onze kramen half leeg.' },
     ],
-    [ // 5 buurvrouw op het Mosplein
+    [ // 6 buurvrouw op het Mosplein
       { spreker: 'Buurvrouw', portret: 'portret_nd_mos', tekst: 'Dit is het Mosplein. Die bakstenen toren staat hier al zestig jaar.' },
       { spreker: 'Buurvrouw', portret: 'portret_nd_mos', tekst: 'Verderop ligt de NDSM-werf. Daar koken ze met groente die de supermarkt niet wil.' },
     ],

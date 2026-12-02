@@ -76,14 +76,14 @@
   "eten_9": "vijanden/eten_9.png",
   "vers_9": "vijanden/vers_9.png",
   "portret_nd_menno": "portretten/portret_nd_menno.png",
-  "portret_nd_pont": "portretten/portret_nd_pont.png",
   "portret_nd_eye": "portretten/portret_nd_eye.png",
   "portret_nd_scooter": "portretten/portret_nd_scooter.png",
   "portret_nd_tuin": "portretten/portret_nd_tuin.png",
   "portret_nd_visser": "portretten/portret_nd_visser.png",
   "portret_nd_fotograaf": "portretten/portret_nd_fotograaf.png",
   "portret_nd_schrijver": "portretten/portret_nd_schrijver.png",
-  "portret_nd_toon": "portretten/portret_nd_toon.png"
+  "portret_nd_toon": "portretten/portret_nd_toon.png",
+  "portret_nd_pont": "portretten/portret_nd_pont.png"
  },
  "stroken": {
   "water": {
@@ -93,12 +93,6 @@
   },
   "nd_menno": {
    "bestand": "personen/nd_menno.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "nd_pont": {
-   "bestand": "personen/nd_pont.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -135,6 +129,12 @@
   },
   "nd_schrijver": {
    "bestand": "personen/nd_schrijver.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_pont": {
+   "bestand": "personen/nd_pont.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -290,15 +290,6 @@
    "fps": 4,
    "herhaal": true
   },
-  "nd_pont_stil": {
-   "strook": "nd_pont",
-   "frames": [
-    0,
-    1
-   ],
-   "fps": 1.5,
-   "herhaal": true
-  },
   "nd_eye_stil": {
    "strook": "nd_eye",
    "frames": [
@@ -346,6 +337,15 @@
   },
   "nd_schrijver_stil": {
    "strook": "nd_schrijver",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "nd_pont_stil": {
+   "strook": "nd_pont",
    "frames": [
     0,
     5
