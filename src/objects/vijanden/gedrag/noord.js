@@ -680,10 +680,9 @@ export const kiloknaller = ({ zicht = 170, sprong = 190, snelheid = 70, pauze = 
 });
 
 // Rijdende container: rijdt flink heen en weer (draait om bij muren en randen). Je kunt erop meerijden, maar loop je
-// er van opzij tegenaan dan raakt hij je (Q 1-12). Onderweg valt er steeds eten uit (steeds iets anders) en dat blijft
-// liggen: zoveel eten wordt weggegooid. Het oudste eten verdwijnt als er te veel ligt.
-export const rijdendeContainer = ({ snelheid = 72, elkeMs = 1700, max = 14 } = {}) => () => ({
-  start(v) { v.richting = 1; v.tot = elkeMs * (0.5 + Math.random()); v.gevallen = 0; v.body.friction.x = 0; },
+// er van opzij tegenaan dan raakt hij je (Q 1-12). Q 2-12: er valt geen eten meer uit.
+export const rijdendeContainer = ({ snelheid = 72 } = {}) => () => ({
+  start(v) { v.richting = 1; v.body.friction.x = 0; },
   bijwerken(v, dt) {
     if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
     else if (v.body.blocked.down && v.scene.lvl && v.scene.lvl.laag) {
@@ -693,19 +692,6 @@ export const rijdendeContainer = ({ snelheid = 72, elkeMs = 1700, max = 14 } = {
     v.setVelocityX(v.richting * snelheid);
     v.setFlipX(v.richting < 0);
     v.y += Math.sin(v.scene.time.now / 90) * 0.15; // hobbelen
-    v.tot -= dt * 1000;
-    if (v.tot <= 0) {
-      v.tot = elkeMs * (0.7 + Math.random() * 0.6);
-      v.eten = (v.eten || []).filter((e) => e.active);
-      if (v.eten.length >= max) { const oud = v.eten.shift(); v.scene.tweens.add({ targets: oud, alpha: 0, duration: 300, onComplete: () => oud.destroy() }); }
-      const n = 1 + Math.floor(Math.random() * 9); const sleutel = `eten_${n}`;
-      if (!v.scene.textures.exists(sleutel)) return;
-      const e = v.scene.add.image(v.x - v.richting * v.body.width / 2, v.body.top + 6, sleutel).setOrigin(0.5, 1).setScale(0.55).setDepth(3);
-      const vloer = v.body.bottom;
-      v.scene.tweens.add({ targets: e, x: e.x - v.richting * 14, duration: 420 });
-      v.scene.tweens.add({ targets: e, y: vloer, duration: 420, ease: 'Bounce.out' });
-      v.eten.push(e);
-    }
   },
   bijRaak() { return false; },
   bijAanraking(v, held) {

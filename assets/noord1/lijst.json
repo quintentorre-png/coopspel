@@ -192,9 +192,9 @@
   },
   "vijand_Kiloknaller_a": {
    "bestand": "vijanden/vijand_Kiloknaller_a.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.5
+   "b": 48,
+   "h": 48,
+   "schaal": 0.75
   },
   "vijand_Snoepmech_a": {
    "bestand": "vijanden/vijand_Snoepmech_a.png",
@@ -204,9 +204,9 @@
   },
   "vijand_Supermarkt_a": {
    "bestand": "vijanden/vijand_Supermarkt_a.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.5
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
   },
   "vijand_Opschaler_a": {
    "bestand": "vijanden/vijand_Opschaler_a.png",
@@ -216,9 +216,9 @@
   },
   "vijand_Kiloknaller_b": {
    "bestand": "vijanden/vijand_Kiloknaller_b.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.5
+   "b": 48,
+   "h": 48,
+   "schaal": 0.75
   },
   "vijand_Snoepmech_b": {
    "bestand": "vijanden/vijand_Snoepmech_b.png",
@@ -228,9 +228,9 @@
   },
   "vijand_Supermarkt_b": {
    "bestand": "vijanden/vijand_Supermarkt_b.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.5
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
   },
   "vijand_Opschaler_b": {
    "bestand": "vijanden/vijand_Opschaler_b.png",
@@ -240,9 +240,9 @@
   },
   "vijand_Kiloknaller_c": {
    "bestand": "vijanden/vijand_Kiloknaller_c.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.5
+   "b": 48,
+   "h": 48,
+   "schaal": 0.75
   },
   "vijand_Snoepmech_c": {
    "bestand": "vijanden/vijand_Snoepmech_c.png",
@@ -252,9 +252,9 @@
   },
   "vijand_Supermarkt_c": {
    "bestand": "vijanden/vijand_Supermarkt_c.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.5
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
   },
   "vijand_Opschaler_c": {
    "bestand": "vijanden/vijand_Opschaler_c.png",
@@ -511,9 +511,9 @@
    "strook": "vijand_Supermarkt_a",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 10,
    "herhaal": true
   },
   "vijand_Supermarkt_a_lopen": {
@@ -619,9 +619,9 @@
    "strook": "vijand_Supermarkt_b",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 10,
    "herhaal": true
   },
   "vijand_Supermarkt_b_lopen": {
@@ -727,9 +727,9 @@
    "strook": "vijand_Supermarkt_c",
    "frames": [
     0,
-    0
+    8
    ],
-   "fps": 1,
+   "fps": 10,
    "herhaal": true
   },
   "vijand_Supermarkt_c_lopen": {
