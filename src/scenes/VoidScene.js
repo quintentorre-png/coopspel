@@ -1,4 +1,4 @@
-// De void (Q 1-12): Status Quo heeft je de grond in getrokken. Alles is zwart, grijze slierten draaien om je heen,
+// De Angst (Q 2-12: heette eerst de void; Q 1-12): Status Quo heeft je de grond in getrokken. Alles is zwart, grijze slierten draaien om je heen,
 // zijn witte ogen kijken je aan en hij daagt je uit. Het scherm schudt steeds harder, dan een witte flits:
 // daarna is de wereld zwart-wit (systems/Hoop.js) en sta je op de kaart, waar alleen Westpoort nog open is.
 // Los testen: ?void-film  (of ?level=centraal3&baas en verliezen van de eerste Status Quo).
@@ -9,7 +9,10 @@ import { zetVoid } from '../systems/Hoop.js';
 import { gaNaar } from '../systems/Wissel.js';
 
 const REGELS = [
-  'Welkom in de void. Hier woon ik.',
+  'Welkom in de Angst. Hier woon ik.',
+  'Voel je dat, die knoop in je buik? Daar leef ik van.',
+  'Elke nacht dat jij wakker ligt over de huur, word ik een beetje groter.',
+  'Wie bang is, verandert niets. Zo blijft alles zoals het is. Zo blijf ik.',
   'Wat dacht je nou? Met een beetje samenwerken? Een beetje knuffelen?',
   'Hier zijn krachten die jij niet kunt begrijpen.',
   'Huur. Rente. Rendement. "Zo gaat het nou eenmaal."',

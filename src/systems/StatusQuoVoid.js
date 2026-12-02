@@ -147,7 +147,7 @@ class Onverslaanbaar extends Voorfase {
 class Geschokt extends Voorfase {
   regels() {
     return [
-      { tekst: 'Jij weer? Uit de void gekropen, helemaal in je eentje?' },
+      { tekst: 'Jij weer? Uit de Angst gekropen, helemaal in je eentje?' },
       { tekst: 'Haha. Je bent niks. Toe maar, sla maar weer. Je weet hoe dat afloopt.' },
     ];
   }
