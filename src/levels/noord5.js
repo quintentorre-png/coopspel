@@ -59,6 +59,8 @@ export const noord5 = {
     // Het veld: de Grijpers hebben hun hulpjes al gestuurd.
     { naam: 'Opschaler', x: 110.5, vloer: 34 }, { naam: 'Opschaler', x: 128, vloer: 34 }, { naam: 'Opschaler', x: 131, vloer: 34 },
     { naam: 'Kiloknaller', x: 145.5, vloer: 34 }, { naam: 'Pompoen', x: 137.5, vloer: 34 },
+    // Q 2-12: de levende gifspuiten pas hier, op het veld (niet meer in Noord 3).
+    { naam: 'Gifspuit', x: 112.5, vloer: 34 }, { naam: 'Gifspuit', x: 133.5, vloer: 34 }, { naam: 'Gifspuit', x: 152.5, vloer: 34 },
     // In de arena: een reuzenpompoen midden op de wei (stuiter omhoog naar de kabel, of over de slingerende grijper).
     { naam: 'Pompoen', x: 166.5, vloer: 34 },
     { naam: 'Noorderling', x: 33, vloer: 34 }, { naam: 'Noorderling', x: 64, vloer: 34 },
