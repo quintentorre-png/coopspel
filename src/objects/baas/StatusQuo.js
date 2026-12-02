@@ -88,7 +88,10 @@ function laad(scene, klaar) {
   ['statusquo_f1_koffer', 'statusquo_f1_knip', 'statusquo_f2_zweep', 'statusquo_f2_storm', 'statusquo_f3_maskers'].forEach((k) => strook(k));
   // Q 2-12: veel meer eigen animaties (PixelLab, art/centraal/sqanim): slaan, springen, geraakt, suf, aanloop.
   ['statusquo_f1_slaan', 'statusquo_f1_sprong', 'statusquo_f1_au', 'statusquo_f2_au', 'statusquo_f2_suf', 'statusquo_f2_aanloop'].forEach((k) => strook(k));
-  strook('sq_masker_anim', 32);
+  // Q 2-12 ronde 2: nieuw masker (48x32, wit grijnsmasker met rookstaart, zonder dikke rand), oog en scheur.
+  if (!scene.textures.exists('sq_masker_anim')) { L.spritesheet('sq_masker_anim', `${MAP}sq_masker_anim.png`, { frameWidth: 48, frameHeight: 32 }); nodig = true; }
+  if (!scene.textures.exists('sq_oog')) { L.spritesheet('sq_oog', `${MAP}sq_oog.png`, { frameWidth: 24, frameHeight: 14 }); nodig = true; }
+  if (!scene.textures.exists('sq_scheur')) { L.spritesheet('sq_scheur', `${MAP}sq_scheur.png`, { frameWidth: 64, frameHeight: 28 }); nodig = true; }
   // Projectielen (getekend, met dikke rand, zodat altijd duidelijk is wat je raakt).
   los('sq_masker'); los('sq_das'); los('sq_daspunt'); los('sq_muur');
   if (laadVormen(scene, MAP)) nodig = true;
@@ -102,7 +105,7 @@ function laad(scene, klaar) {
     [1, 2, 3].forEach((f) => { maak(`sq_f${f}_stil`, `statusquo_f${f}_stil`, 9, -1); maak(`sq_f${f}_lopen`, `statusquo_f${f}_lopen`, 11, -1); });
     maak('sq_taunt', 'statusquo_normaal_taunt', 8, -1);
     maak('sq_naar1', 'statusquo_overgang_normaal_f1', 9, 0);
-    maak('sq_naar2', 'statusquo_overgang_f1_f2', 9, 0);
+    maak('sq_naar2', 'statusquo_overgang_f1_f2', 11, 0);
     maak('sq_naar3', 'statusquo_overgang_f2_f3', 9, 0);
     maak('sq_verslagen', 'statusquo_verslagen', 9, 0);
     maak('sq_f1_koffer', 'statusquo_f1_koffer', 14, 0);
@@ -120,6 +123,10 @@ function laad(scene, klaar) {
     maak('sq_f2_suf', 'statusquo_f2_suf', 9, -1);
     maak('sq_f2_aanloop', 'statusquo_f2_aanloop', 16, 0);
     maak('sq_masker', 'sq_masker_anim', 10, -1);
+    deel('sq_oog_open', 'sq_oog', 0, 4, 18, 0);
+    if (!A.exists('sq_oog_dicht') && scene.textures.exists('sq_oog')) A.create({ key: 'sq_oog_dicht', frames: A.generateFrameNumbers('sq_oog', { frames: [4, 3, 2, 1, 0] }), frameRate: 22, repeat: 0 });
+    deel('sq_scheur_groei', 'sq_scheur', 0, 5, 9, 0);
+    deel('sq_scheur_gloei', 'sq_scheur', 5, 7, 10, -1);
     maak('sq_golf', 'sq_golf', 12, -1);
     maak('sq_bol', 'sq_bol', 10, -1);
     maak('sq_void', 'sq_void', 8, -1);
@@ -469,10 +476,7 @@ class StatusQuo {
         s.time.delayedCall(i * 120, () => {
           if (this.over) return;
           // Een grijnsmasker (uit zijn eigen tekening), met een rookstaart erachter.
-          const m = s.anims.exists('sq_masker') ? s.add.sprite(bx, by, 'sq_masker_anim').setDepth(9).setFlipX(this.richting < 0).play('sq_masker')
-            : s.textures.exists('sq_masker') ? s.add.image(bx, by, 'sq_masker').setDepth(9).setFlipX(this.richting < 0)
-            : s.add.circle(bx, by, 8, 0xf4efe4).setStrokeStyle(2, 0x1a1423).setDepth(9);
-          this.dingen.push({ soort: 'masker', beeld: m, vx: Math.cos(hoek) * 135, vy: Math.sin(hoek) * 135, t: 4 });
+          this.maakMasker(bx, by, hoek, 135, 9);
         });
       });
     } else if (a === 'grijs') aanvalGrond(this);
@@ -553,17 +557,29 @@ class StatusQuo {
         const r = new Phaser.Geom.Rectangle(d.k > 0 ? d.x0 : d.x0 - 56, this.vloer - 66, 56, 66);
         if (!this.over && raakt(r, held.raakVak) && held.raak(this.beeld.x)) s.hud.werkBij();
       } else if (d.soort === 'masker') {
-        d.beeld.x += d.vx * dt; d.beeld.y += d.vy * dt; d.beeld.angle = Math.sin(d.t * 14) * 12;
-        d.rook = (d.rook || 0) - dt;
-        if (d.rook <= 0) { d.rook = 0.05; const c = s.add.circle(d.beeld.x - d.vx * 0.06, d.beeld.y - d.vy * 0.06, 3, 0x6e6a7c, 0.7).setDepth(8);
-          s.tweens.add({ targets: c, alpha: 0, scale: 0.3, duration: 300, onComplete: () => c.destroy() }); }
-        const r = new Phaser.Geom.Rectangle(d.beeld.x - 7, d.beeld.y - 8, 14, 16);
+        // Q 2-12 ronde 2: het masker vliegt met zijn gezicht vooruit, de rookstaart zit in de tekening zelf.
+        d.beeld.x += d.vx * dt; d.beeld.y += d.vy * dt;
+        d.beeld.rotation = d.draai + Math.sin(d.t * 14) * 0.08;
+        const v = Math.hypot(d.vx, d.vy) || 1; const kx = d.beeld.x + (d.vx / v) * 12, ky = d.beeld.y + (d.vy / v) * 12;
+        const r = new Phaser.Geom.Rectangle(kx - 7, ky - 9, 14, 18);
+        if (d.vy > 0 && d.beeld.y > this.vloer - 6) { this.rook(d.beeld.x, this.vloer, 4); d.t = 0; }   // valt kapot op de vloer
         if (!this.over && raakt(r, held.raakVak) && held.raak(d.beeld.x)) { s.hud.werkBij(); d.t = 0; }
         if (held.slagVlak && held.slaat && raakt(r, held.slagVlak)) { d.t = 0; geluid.effect('raak'); this.munten(d.beeld.x, d.beeld.y, 3); }
         if (d.t <= 0 || this.over) { d.beeld.destroy(); return false; }
       }
       return true;
     });
+  }
+
+  // Een grijnsmasker met rookstaart dat in richting 'hoek' vliegt (fase 3 schieten, fase 4 vallen uit het donker).
+  maakMasker(x, y, hoek, snel, diep) {
+    const s = this.scene; const links = Math.cos(hoek) < -0.01;
+    const m = s.anims.exists('sq_masker') ? s.add.sprite(x, y, 'sq_masker_anim').play('sq_masker') : s.add.image(x, y, 'sq_masker');
+    m.setDepth(diep).setFlipX(links);
+    const draai = links ? hoek - Math.PI : hoek;   // de tekening kijkt naar rechts; gespiegeld kijkt hij naar links
+    m.rotation = draai;
+    this.dingen.push({ soort: 'masker', beeld: m, vx: Math.cos(hoek) * snel, vy: Math.sin(hoek) * snel, t: 4, draai });
+    return m;
   }
 
   munten(x, y, n = 6) {
@@ -644,12 +660,24 @@ class StatusQuo {
     if (this.fase === 4) { naarLeegte(this, () => { s.zegIets && s.zegIets(this.beeld, ZEGT[4]); klaar(); }); return; }
     this.zweef(false);
     s.cameras.main.flash(300, 255, 255, 255);
-    this.rook(this.beeld.x, this.vloer, 20);
+    if (this.fase !== 2) this.rook(this.beeld.x, this.vloer, 20);   // fase 2: de rook zit in de tekening (jasje scheurt eraf)
     s.zegIets && s.zegIets(this.beeld, ZEGT[this.fase]);
     const anim = `sq_naar${this.fase}`;
     if (this.sprite && s.anims.exists(anim)) {
-      // De overgang naar fase 2 is op ware grootte getekend: hij groeit van 0,6 naar 1 tijdens het oppompen.
-      if (this.fase === 2) { this.beeld.setScale(0.6); s.tweens.add({ targets: this.beeld, scale: 1, duration: 900, ease: 'Back.out' }); }
+      // Q 2-12 ronde 2: de overgang naar fase 2 is één doorlopende animatie op ware grootte (hij groeit in de
+      // tekening zelf, geen schaaltruc meer). Bij het opzwellen en bij het afscheuren van het jasje: flits en schok.
+      this.beeld.setScale(1);
+      if (this.fase === 2) {
+        const klap = (fr) => {
+          if (fr.index !== 7 && fr.index !== 15) return;
+          this.beeld.setTintFill(0xffffff); s.time.delayedCall(60, () => this.beeld.clearTint && this.beeld.clearTint());
+          s.cameras.main.shake(fr.index === 7 ? 200 : 300, fr.index === 7 ? 0.01 : 0.016);
+          geluid.effect('geraakt', { toon: fr.index === 7 ? 0.5 : 0.35 });
+        };
+        const bijFrame = (a, fr) => { if (a.key === 'sq_naar2') klap(fr); };
+        const b = this.beeld; b.on('animationupdate', bijFrame);
+        b.once('animationcomplete', () => b.off('animationupdate', bijFrame));
+      }
       this.beeld.play(anim); this.beeld.once('animationcomplete', klaar);
     }
     else s.time.delayedCall(1000, klaar);
