@@ -16,6 +16,7 @@ import { statusQuoScene } from '../systems/StatusQuoScene.js';
 export const oost1 = {
   naam: 'Oost 1: Weesperplein en de Plantage',
   art: 'oost1', // plaatjes in assets/oost1/ (erft de held en de mensen van Nieuw-West)
+  geenMaatjes: true,  // Q 2-12: wisselen van figuur pas vanaf Oost 3 (daar legt de econoom het uit)
   vaardigheden: { zwaard: true }, // het zwaard kreeg je in Nieuw-West
   deurBreedte: { 0: [506, 594] },  // metro-uitgang: het hele donkere vlak van de doorgang (Q)
   uitgangOpen: true,   // rechts het scherm uit = naar deel 2
@@ -34,6 +35,10 @@ export const oost1 = {
     ],
     weglopen: { duwX: 64, zegt: 'Opzij, mevrouw. Tijd is geld.', roept: 'Au! Hé!' },
   })],
+  // Vaste trap in het metrostation (Q 2-12, naar het fotovel): treden van het perron (rechts) omhoog naar de verdeelhal (links).
+  eigenDingen: {
+    metrotrap: { b: 192, h: 136, randje: false, vlakken: [], trap: [0, 130, 176, 2] },
+  },
   kamers: [
     { naam: 'metro', vanX: 0, totX: 39, top: 10 },
     { naam: 'straat', vanX: 40, totX: 264 },
@@ -51,6 +56,7 @@ export const oost1 = {
   ],
   dingen: [
     { soort: 'roltrap', x: 9.5, y: 27 },
+    { soort: 'metrotrap', x: 32.5, y: 34 },   // vaste betonnen trap van het perron naar de verdeelhal (Q 2-12: geen losse blokken)
     // Weesperplein
     { soort: 'lantaarn', x: 51 },
     { soort: 'zuil', poster: 'cwb', x: 58 },
@@ -145,10 +151,10 @@ export const oost1 = {
     "#                                      #           o                                                                                 o                      ####                                  o                                                                      ",
     "###########################  ooo       #                                                                                                                    ####                                                                                                         ",
     "###########################            #                                                                                                                    ####                                                                                                         ",
-    "#                            ###       #                                                                                                                    ####                                                                                                         ",
-    "#                                  ooo #                       ooooo                                                                                        ####                                                                                                         ",
+    "#                                 ooo  #                                                                                                                    ####                                                                                                         ",
+    "#                                      #                       ooooo                                                                                        ####                                                                                                         ",
     "#                                      #                                                                                                                    ####                                                                #                          #             ",
-    "#                                 ######                                                           ooo      ooo                                             ####                                                                #                          #             ",
+    "#                                      #                                                           ooo      ooo                                             ####                                                                #                          #             ",
     "#                                      #                                                                                                                    ####                                                                #                          #             ",
     "#  P   N                               #   D    N     C         N                        N                                         C    N                   ####                C               N  C   N                        # C                        #             ",
     "################################################################################################                   ####################################################################################################         ################           ##############",

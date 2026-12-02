@@ -24,6 +24,7 @@ const PORTRET_ROMEE = 'portret_romee';
 export const nieuwwest = {
   naam: 'Nieuw-West',
   art: 'nieuwwest', // plaatjes in assets/nieuwwest/ (met ?grijs in de link: grijze blokjes)
+  geenMaatjes: true,  // Q 2-12: wisselen van figuur pas vanaf Oost 3 (daar legt de econoom het uit)
   vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
   // Met z'n vijven in Ru Paré (Q 1-12): de twee andere speelbare figuren komen na jou binnen en krijgen tegelijk
@@ -52,8 +53,6 @@ export const nieuwwest = {
   slotDeuren: [2],     // deze deur (en zijn tweeling) gaat pas open als je het zwaard hebt
   uitgangRechts: true, // rechts het scherm uit = level gehaald
   naMissie: [
-    { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Jullie gaan om de beurt. De andere twee wachten bij het begin van elk stuk.' },
-    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Wisselen? Loop naar elkaar toe en druk omhoog. Een high five, en jullie ruilen.' },
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Ga maar door de achterdeur naar buiten.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Oefen daar even met jullie spullen, en dan op naar Oost. Succes!' },
   ],
