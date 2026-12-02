@@ -14,7 +14,8 @@
   "vijand_rapport": "../oost3/vijanden/beleidsrapport.png",
   "ding_speakers": "dingen/speakers.png",
   "ding_altaar": "dingen/altaar.png",
-  "kracht_hoop": "dingen/hoop.png"
+  "kracht_hoop": "dingen/hoop.png",
+  "twijfel_zucht": "vijanden/twijfel_zucht.png"
  },
  "stroken": {
   "vijand_Folderjongen": {
@@ -424,6 +425,24 @@
    "b": 64,
    "h": 64,
    "schaal": 0.8
+  },
+  "vijand_Twijfel": {
+   "bestand": "vijanden/vijand_Twijfel.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.72
+  },
+  "vijand_Twijfel_zucht": {
+   "bestand": "vijanden/vijand_Twijfel_zucht.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.72
+  },
+  "vijand_Twijfel_ko": {
+   "bestand": "vijanden/vijand_Twijfel_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.72
   }
  },
  "anims": {
@@ -1434,6 +1453,42 @@
    ],
    "fps": 8,
    "herhaal": false
+  },
+  "vijand_Twijfel_stil": {
+   "strook": "vijand_Twijfel",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Twijfel_lopen": {
+   "strook": "vijand_Twijfel",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Twijfel_gooien": {
+   "strook": "vijand_Twijfel_zucht",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Twijfel_ko": {
+   "strook": "vijand_Twijfel_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
   }
  },
  "raakvlakken": {
@@ -1457,6 +1512,9 @@
   },
   "vijand_Lobby": {
    "onder": 10
+  },
+  "vijand_Twijfel": {
+   "onder": 20
   }
  },
  "lagen": [

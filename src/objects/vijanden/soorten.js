@@ -358,7 +358,7 @@ const LIJST = [
     zwaartekracht: false, botst: false, hoogte: 50, gedrag: [zigzag()] },
 
   // De ceremonie in Ruigoord (Q 1-12): de void lekt de kerk in.
-  { naam: 'Twijfel', level: 'Ruigoord', b: 16, h: 14, kleur: 0x8e8e8e, vorm: 'rond', levens: 1, knuffel: 'ko', schade: 0,
+  { naam: 'Twijfel', level: 'Ruigoord', b: 22, h: 26, kleur: 0x8e8e8e, vorm: 'rond', levens: 1, knuffel: 'ko', schade: 0,
     zwaartekracht: false, botst: false, hoogte: 60, gedrag: [twijfel()] },
   { naam: 'GrijzeKopie', level: 'Ruigoord', b: 14, h: 34, kleur: 0x6a6a6a, levens: 1, knuffel: false, schade: 1,
     zwaartekracht: false, botst: false, pogoBaar: false, gedrag: [grijzeKopie()] },

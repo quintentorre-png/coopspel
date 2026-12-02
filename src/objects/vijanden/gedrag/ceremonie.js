@@ -1,56 +1,93 @@
 // Vijanden van de ceremonie in Ruigoord (Q 1-12, wave-voorstel A, "Nieuwe en bestaande vijanden").
 //
-// Twijfel: een klein grijs wolkje met een vraagteken. Zweeft naar je toe en fluistert. Raakt hij je, dan doet
-//   het geen pijn, maar loop je 2 seconden in slow motion (en is hij weg). Knuffel hem eerst.
+// Twijfel = De Schouderophaler (Q 2-12, ontwerp B): een grijs mistspookje dat zijn schouders ophaalt. "Ach, waarom
+//   zou je?" Hij blijft op een afstandje zweven en blaast af en toe een grijze zucht naar je toe. Raakt de zucht
+//   (of hijzelf) je, dan doet het geen pijn, maar loop je 2 seconden traag. Slaan of knuffelen = knock-out.
+//   Art: assets/ceremonie/vijanden/vijand_Twijfel*.png (zweven, zucht, ko) en twijfel_zucht.png.
 // Grijze kopie: een grijze versie van jou die precies doet wat jij 1 seconde geleden deed. Hij raakt je wel.
 //   Alleen van achteren kun je hem knuffelen.
-const ZINNEN = ['Heeft toch geen zin...', 'Waarom zou je?', 'Het lukt toch niet.', 'Wie ben jij nou?', 'Zo gaat het nou eenmaal.'];
+import { Projectiel } from '../Projectiel.js';
 
-// Het wolkje zelf (geen PixelLab-plaatje nodig: rond, grijs, met een vraagteken).
+const ZINNEN = ['Heeft toch geen zin...', 'Waarom zou je?', 'Het lukt toch niet.', 'Ach ja.', 'Zo gaat het nou eenmaal.'];
+
+// Zonder art: het oude wolkje (rond, grijs, met een vraagteken).
 function maakWolk(scene) {
   if (scene.textures.exists('twijfel_wolk')) return;
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
   const bol = (x, y, r, c) => { g.fillStyle(c).fillCircle(x, y, r); };
-  // Donkere rand, dan lichter erin.
   [[7, 11, 6], [13, 8, 7], [19, 11, 6], [13, 13, 6]].forEach(([x, y, r]) => bol(x, y, r + 1, 0x3a3a3a));
   [[7, 11, 6], [13, 8, 7], [19, 11, 6], [13, 13, 6]].forEach(([x, y, r]) => bol(x, y, r, 0x8e8e8e));
   [[11, 6, 3], [16, 7, 2]].forEach(([x, y, r]) => bol(x, y, r, 0xb4b4b4));
-  // Vraagteken.
   g.fillStyle(0x1e1e1e);
   [[11, 6], [12, 5], [13, 5], [14, 5], [15, 6], [15, 7], [14, 8], [13, 9], [13, 10], [13, 13]].forEach(([x, y]) => g.fillRect(x, y, 1, 1));
   g.generateTexture('twijfel_wolk', 26, 20);
   g.destroy();
 }
 
-export const twijfel = ({ snelheid = 34 } = {}) => () => ({
+// Traag worden: 2 seconden, held even grijs (Ceremonie.js zet de snelheid omlaag zolang traagTot loopt).
+function maakTraag(s, held) {
+  s.traagTot = s.time.now + 2000;
+  held.setTint(0x9a9a9a);
+  s.time.delayedCall(2000, () => held.active && held.clearTint());
+}
+
+export const twijfel = ({ snelheid = 46, afstand = 78, pauze = 3200 } = {}) => () => ({
   start(v) {
-    maakWolk(v.scene);
-    v.setTexture('twijfel_wolk').setOrigin(0.5, 1);
-    v.body.setSize(16, 14).setOffset(5, 4);
+    if (!v.artSleutel) {
+      maakWolk(v.scene);
+      v.setTexture('twijfel_wolk').setOrigin(0.5, 1);
+      v.body.setSize(16, 14).setOffset(5, 4);
+    }
     v.fluister = 1 + Math.random() * 2;
     v.zweef = Math.random() * 6;
+    v.zuchtWacht = 1200 + Math.random() * pauze;
+    v.kant = Math.random() < 0.5 ? -1 : 1;   // aan welke kant van de held hij wil hangen
   },
   bijwerken(v, dt) {
     if (v.ko || v.knuffelBezig) return;
+    const s = v.scene; const h = v.held;
     v.zweef += dt * 3;
-    const hoek = Phaser.Math.Angle.Between(v.x, v.y, v.held.x, v.held.y - 16);
-    v.setVelocity(Math.cos(hoek) * snelheid, Math.sin(hoek) * snelheid + Math.sin(v.zweef) * 14);
-    v.setFlipX(v.held.x < v.x);
+    // Op een afstandje naast en iets boven de held blijven hangen.
+    if (Math.abs(h.x - v.x) < 30) v.kant = Math.sign(v.x - h.x) || v.kant;
+    const doelX = h.x + v.kant * afstand; const doelY = h.y - 30;
+    const dx = doelX - v.x; const dy = doelY - v.y;
+    const d = Math.hypot(dx, dy) || 1;
+    const sp = v.gooitTot > s.time.now ? 0 : Math.min(snelheid, d * 2);
+    v.setVelocity(dx / d * sp, dy / d * sp + Math.sin(v.zweef) * 14);
+    v.richting = Math.sign(h.x - v.x) || v.richting;
+    // Zuchten: inademen, dan een grijze zucht naar je toe blazen.
+    v.zuchtWacht -= dt * 1000;
+    if (v.zuchtWacht <= 0 && v.afstandTotHeld() < 190 && v.verdoofd <= 0) {
+      v.zuchtWacht = pauze + Math.random() * 1200;
+      v.gooitTot = s.time.now + 750;   // zucht-animatie (vijand_Twijfel_gooien)
+      const r = v.richting;
+      s.time.delayedCall(300, () => {
+        if (!v.active || v.ko) return;
+        const sc = v.scaleX || 0.72;
+        const mondX = v.x + r * 12; const mondY = v.y - 30 * sc;
+        const hoek = Phaser.Math.Angle.Between(mondX, mondY, h.x, h.y - 18);
+        new Projectiel(s, mondX, mondY, {
+          b: 12, h: 12, kleur: 0xbdbdbd, plaatje: s.textures.exists('twijfel_zucht') ? 'twijfel_zucht' : null,
+          schaal: sc, draai: false, doorMuren: true, leeftijd: 2600,
+          vx: Math.cos(hoek) * 62, vy: Math.sin(hoek) * 62,
+          bijwerken: (p) => { if (p.beeld) { p.beeld.setFlipX(r < 0); p.beeld.setAlpha(Math.max(0.2, 1 - p.t / 2600)); } },
+          bijHeld: (p, held) => { maakTraag(s, held); p.weg(); },
+        });
+      });
+    }
     v.fluister -= dt;
     if (v.fluister <= 0) {
       v.fluister = 4 + Math.random() * 3;
-      if (v.afstandTotHeld() < 150) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(ZINNEN));
+      if (v.afstandTotHeld() < 150) s.zegIets(v, Phaser.Utils.Array.GetRandom(ZINNEN));
     }
   },
-  // Raakt hij je: geen schade, maar je wordt traag. Daarna lost hij op.
+  // Raakt hij je zelf: ook geen schade, maar traag. Daarna lost hij op.
   bijAanraking(v, held) {
     if (v.ko || v.knuffelBezig || !v.body.enable) return true;
     const s = v.scene;
-    s.traagTot = s.time.now + 2000;
-    held.setTint(0x9a9a9a);
-    s.time.delayedCall(2000, () => held.active && held.clearTint());
+    maakTraag(s, held);
     v.body.enable = false; v.ko = true;
-    s.tweens.add({ targets: v, alpha: 0, scale: 1.6, duration: 400, onComplete: () => v.ruimOp() });
+    s.tweens.add({ targets: v, alpha: 0, scale: v.scaleX * 1.6, duration: 400, onComplete: () => v.ruimOp() });
     return true;
   },
 });
