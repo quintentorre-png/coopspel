@@ -844,7 +844,8 @@ export const snoepmech = ({ zicht = 190, warmMs = 650, salvo = 9, tussenMs = 130
         b: 8, h: 6, kleur: 0xd2122e, plaatje: 'blikje', vx: v.richting * 230, vy: Phaser.Math.Between(-8, 8), leeftijd: 2200, slaanbaar: true,
       });
       if (v.schoten <= 0) {
-        v.mfase = 'koel'; v.mT = koelMs; v.setTint(0xffb0a0); v.gooitTot = 0;
+        // Q 2-12: oververhit is een eigen getekende toestand (gloeiende loop, stoom, smeltend snoep), met overgang erheen en terug.
+        v.mfase = 'koel'; v.mT = koelMs; v.gooitTot = 0; v.staatExtra = 'naarheet';
         v.scene.zegIets(v, 'Oververhit...');
         v.stoom = v.scene.time.addEvent({ delay: 180, repeat: Math.floor(koelMs / 180) - 1, callback: () => {
           if (!v.active) return;
@@ -854,11 +855,14 @@ export const snoepmech = ({ zicht = 190, warmMs = 650, salvo = 9, tussenMs = 130
       }
       return;
     }
-    if (v.mfase === 'koel' && v.mT <= 0) { v.mfase = 'loop'; v.clearTint(); }
+    if (v.mfase === 'koel') {
+      v.staatExtra = v.mT > koelMs - 400 ? 'naarheet' : (v.mT > 500 ? 'heet' : 'afkoel');
+      if (v.mT <= 0) { v.mfase = 'loop'; v.staatExtra = null; }
+    }
   },
   // Q 1-12: je kunt hem altijd raken (hij heeft daarom wat meer levens, zie soorten.js).
   bijRaak() { return true; },
-  bijDood(v) { if (v.stoom) v.stoom.remove(); v.clearTint(); v.gooitTot = 0; },
+  bijDood(v) { if (v.stoom) v.stoom.remove(); v.staatExtra = null; v.gooitTot = 0; },
 });
 
 // Een spatje gif waar een klodder neerkomt: een paar kleine klodders die wegspringen en verdwijnen.
