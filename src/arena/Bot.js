@@ -2,7 +2,7 @@
 // over is. Hij loopt alleen bij de scheidsrechter (wie de kamer maakte); de anderen zien hem via 'ab' (BotSpook.js).
 //
 // Wat hij doet: naar de dichtstbijzijnde tegenstander lopen, springen als die hoger staat of als er een gevaar
-// aankomt, slaan als hij dichtbij is. De Verre gooit zijn zonneschijf. Hoe sterk: makkelijk, normaal, pittig.
+// aankomt, slaan als hij dichtbij is. De Schutter gooit zijn zonneschijf. Hoe sterk: makkelijk, normaal, pittig.
 import { FIGUREN, kiesAnim } from '../systems/Figuren.js';
 import { HELD, TEGEL } from '../config.js';
 import { schaalVan } from '../systems/Art.js';
@@ -191,7 +191,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
     if (!doel) { this.dir = 0; return; }
     const dx = doel.x - this.x; const dy = doel.y - this.y;
     const bereik = BEREIK[this.fig];
-    // De Verre houdt afstand; de anderen gaan erop af.
+    // De Schutter houdt afstand; de anderen gaan erop af.
     if (this.fig === 'ver' && Math.abs(dx) < 46 && Math.random() < 0.6) this.dir = -Math.sign(dx) || 1;
     else if (Math.abs(dx) > bereik * 0.75) this.dir = Math.sign(dx);
     else this.dir = 0;
@@ -233,7 +233,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
     this.a.slagRaakt(this.vlak, this.x, this.fig === 'snel' ? 1.5 : 1, this.id);
   }
 
-  // De zonneschijf van De Verre: vliegt weg en komt terug.
+  // De zonneschijf van De Schutter: vliegt weg en komt terug.
   gooiSchijf() {
     const s = this.s;
     const tex = s.textures.exists('item_ver') ? 'item_ver' : 'munt';
@@ -246,7 +246,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
     const sj = this.schijf;
     if (!sj) return;
     sj.t += dt;
-    const T = 0.9 / (this.f.worp || 1);   // De Verre: schijf 0,8x zo snel (Q 2-12)
+    const T = 0.9 / (this.f.worp || 1);   // De Schutter: schijf 0,8x zo snel (Q 2-12)
     const u = sj.t / T;
     sj.angle += 900 * dt;
     if (u < 0.5) sj.x = sj.x0 + sj.kant * 130 * Math.sin(u * Math.PI);

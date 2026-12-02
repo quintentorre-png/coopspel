@@ -1,4 +1,4 @@
-# Bouwt de bladen van De Snelle en De Verre (assets/figuren/) uit losse PixelLab-beelden (64x64 per beeld,
+# Bouwt de bladen van De Snelle en De Schutter (assets/figuren/) uit losse PixelLab-beelden (64x64 per beeld,
 # gemaakt door de beelden van de held over te zetten op de nieuwe figuren) en schrijft src/systems/figurenData.js.
 # De losse beelden stonden in de werkmap van de Art-thread (S hieronder); niet nodig om het spel te draaien.
 import json, os

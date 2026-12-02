@@ -21,7 +21,7 @@ export class BootScene extends Phaser.Scene {
     laadKaartArt(this);
     laadBaasNamen(this);
     laadHaakBeelden(this);
-    if (this.keuze.art) laadFiguren(this);   // De Snelle en De Verre (Q 1-12)
+    if (this.keuze.art) laadFiguren(this);   // De Snelle en De Schutter (Q 1-12)
     // Grote munt (10 munten waard), voor alle werelden: tools/algemeen/maak_grote_munt.py
     this.load.spritesheet('munt_groot', 'assets/algemeen/munt_groot.png', { frameWidth: 16, frameHeight: 16 });
     // Gouden ster van 10 munten, die bewoners bij bijzondere plekken je toegooien (Q 2-12, systems/Sterren.js)

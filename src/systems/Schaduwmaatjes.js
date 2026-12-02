@@ -1,6 +1,6 @@
 // De schaduwmaatjes (Q 2-12): helemaal aan het eind van de laatste golf van de ceremonie vallen je twee buren je aan,
 // de twee figuren die je nu niet speelt, als donkere schaduwversie van zichzelf. Ze vechten zoals de bots in de
-// arena (arena/Bot.js), met 0,6x hun arena-levens (De Sterke 11, De Verre 8, De Snelle 5).
+// arena (arena/Bot.js), met 0,6x hun arena-levens (De Sterke 11, De Schutter 8, De Snelle 5).
 //
 //   const sm = schaduwmaatjes(scene, () => klaar())   // zet ze neer
 //   sm.bijwerken(dt)                                   // elk beeld (niet tijdens een gesprek)

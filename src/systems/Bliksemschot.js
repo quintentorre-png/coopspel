@@ -27,7 +27,7 @@ export function geefBliksem(scene) {
 
 // Hoe ver is het opladen (0 = niet aan het laden, 1 = vol)? Voor het icoontje in beeld.
 // Per figuur anders (Q 1-12, zie Figuren.js): De Snelle laadt twee keer zo snel op (bliksemvuist, kort en hard),
-// De Verre gooit een bliksempijl die twee keer zo ver gaat en door alle vijanden heen.
+// De Schutter gooit een bliksempijl die twee keer zo ver gaat en door alle vijanden heen.
 const figB = (scene) => (scene.held && scene.held.fig && scene.held.fig.bliksem) || { laad: 1, bereik: 1, kracht: 1, door: 3 };
 
 export function bliksemKlaar(scene) {
@@ -113,7 +113,7 @@ function schiet(scene) {
   const y = held.body.bottom - 39; // de hand bij het loslaten
   const fb = figB(scene);
   const f = { x: held.x + kant * 32, y, kant, weg: 0, actief: true, geraakt: new Set(),
-    snel: (held.fig && held.fig.worp) || 1,   // De Verre: ook de bliksempijl 0,8x zo snel (Q 2-12)
+    snel: (held.fig && held.fig.worp) || 1,   // De Schutter: ook de bliksempijl 0,8x zo snel (Q 2-12)
     bereik: BLIKSEM.BEREIK * fb.bereik, kracht: BLIKSEM.KRACHT * fb.kracht, schade: fb.schade || 1, door: fb.door, dik: fb.pijl ? 1.5 : fb.vuist ? 1.3 : 1,
     beeld: scene.add.graphics().setDepth(14), vlak: new Phaser.Geom.Rectangle(0, 0, 26, 14) };
   scene.flitsen = scene.flitsen || [];
