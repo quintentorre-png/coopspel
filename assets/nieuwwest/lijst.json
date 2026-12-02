@@ -797,6 +797,18 @@
    "b": 96,
    "h": 96,
    "schaal": 0.9
+  },
+  "romee_loop": {
+   "bestand": "personen/romee_lopen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "romee_taunt_s": {
+   "bestand": "personen/romee_taunt.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -2068,6 +2080,23 @@
    ],
    "fps": 24,
    "herhaal": false
+  },
+  "romee_lopen": {
+   "strook": "romee_loop",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "romee_taunt": {
+   "strook": "romee_taunt_s",
+   "frames": [
+    0,
+    12
+   ],
+   "fps": 8
   }
  },
  "lagen": [

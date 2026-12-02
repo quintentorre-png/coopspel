@@ -31,15 +31,27 @@ export function maakAankomst(scene, levelData) {
   wie.setFlipX(held.x < wie.x);
   const vloer = wie.y;
   const duur = Math.max(600, Math.abs(wie.x - doelX) * 14);
-  // Lopen: naar je toe, met een klein huppeltje per stap.
-  const stap = scene.tweens.add({ targets: wie, y: vloer - 1.5, duration: 140, yoyo: true, repeat: -1, delay: a.wacht ?? 900, paused: false });
+  // Lopen: met haar eigen loopanimatie (sleutel_lopen), anders een klein huppeltje per stap.
+  const sleutel = wie.texture.key;
+  const kan = (n) => scene.anims.exists(`${sleutel}_${n}`);
+  const stap = kan('lopen') ? null
+    : scene.tweens.add({ targets: wie, y: vloer - 1.5, duration: 140, yoyo: true, repeat: -1, delay: a.wacht ?? 900 });
+  if (kan('lopen')) scene.time.delayedCall(a.wacht ?? 900, () => wie.play(`${sleutel}_lopen`));
   scene.tweens.add({
     targets: wie, x: doelX, delay: a.wacht ?? 900, duration: duur, ease: 'Sine.inOut',
     onUpdate: () => { if (wie.wolkje) wie.wolkje.x = wie.x; },
     onComplete: () => {
-      stap.stop(); wie.y = vloer;
+      if (stap) stap.stop();
+      wie.y = vloer;
       if (wie.wolkje) wie.wolkje.x = wie.x;
-      scene.time.delayedCall(250, () => {
+      // Aangekomen: haar taunt (hand in de zij, zwaaien), dan pas praten.
+      let wachtTaunt = 250;
+      if (kan('taunt')) {
+        wie.play(`${sleutel}_taunt`);
+        wachtTaunt = Math.round(1000 * scene.anims.get(`${sleutel}_taunt`).frames.length / scene.anims.get(`${sleutel}_taunt`).frameRate) + 100;
+        wie.once('animationcomplete', () => { if (kan('stil')) wie.play(`${sleutel}_stil`); });
+      } else if (kan('stil')) wie.play(`${sleutel}_stil`);
+      scene.time.delayedCall(wachtTaunt, () => {
         scene.inGesprek = false; scene.filmBezig = false;   // nu wel: de knoppen gaan door het gesprek
         scene.startGesprek(gesprek, false, () => {
           balken.forEach((b, i) => hud.tweens.add({ targets: b, y: i ? 224 : 0, duration: 300, onComplete: () => b.destroy() }));
