@@ -1,0 +1,135 @@
+{
+ "nieuwwest": {
+  "breedte": 6240,
+  "vijanden": 25,
+  "vijandPunten": 2750,
+  "munten": 71,
+  "baas": false
+ },
+ "oost1": {
+  "breedte": 4240,
+  "vijanden": 34,
+  "vijandPunten": 3800,
+  "munten": 102,
+  "baas": false
+ },
+ "oost2": {
+  "breedte": 4000,
+  "vijanden": 20,
+  "vijandPunten": 4700,
+  "munten": 73,
+  "baas": false
+ },
+ "oost3": {
+  "breedte": 4320,
+  "vijanden": 30,
+  "vijandPunten": 3250,
+  "munten": 80,
+  "baas": false
+ },
+ "oost4": {
+  "breedte": 4336,
+  "vijanden": 32,
+  "vijandPunten": 3600,
+  "munten": 77,
+  "baas": false
+ },
+ "oost5": {
+  "breedte": 1600,
+  "vijanden": 23,
+  "vijandPunten": 3850,
+  "munten": 43,
+  "baas": true
+ },
+ "zuidoost1": {
+  "breedte": 4208,
+  "vijanden": 125,
+  "vijandPunten": 12500,
+  "munten": 41,
+  "baas": false
+ },
+ "zuidoost2": {
+  "breedte": 3920,
+  "vijanden": 51,
+  "vijandPunten": 6300,
+  "munten": 39,
+  "baas": false
+ },
+ "zuidoost3": {
+  "breedte": 4192,
+  "vijanden": 34,
+  "vijandPunten": 4900,
+  "munten": 44,
+  "baas": false
+ },
+ "zuidoost4": {
+  "breedte": 1120,
+  "vijanden": 19,
+  "vijandPunten": 3950,
+  "munten": 17,
+  "baas": true
+ },
+ "noord1": {
+  "breedte": 4480,
+  "vijanden": 47,
+  "vijandPunten": 6700,
+  "munten": 79,
+  "baas": false
+ },
+ "noord2": {
+  "breedte": 5456,
+  "vijanden": 43,
+  "vijandPunten": 15000,
+  "munten": 101,
+  "baas": false
+ },
+ "noord3": {
+  "breedte": 3392,
+  "vijanden": 55,
+  "vijandPunten": 5600,
+  "munten": 22,
+  "baas": false
+ },
+ "noord4": {
+  "breedte": 3424,
+  "vijanden": 17,
+  "vijandPunten": 2050,
+  "munten": 37,
+  "baas": false
+ },
+ "noord5": {
+  "breedte": 2640,
+  "vijanden": 13,
+  "vijandPunten": 1700,
+  "munten": 12,
+  "baas": true
+ },
+ "ij": {
+  "breedte": 9712,
+  "vijanden": 0,
+  "vijandPunten": 0,
+  "munten": 74,
+  "baas": false
+ },
+ "centraal1": {
+  "breedte": 6912,
+  "vijanden": 15,
+  "vijandPunten": 1750,
+  "munten": 31,
+  "baas": false
+ },
+ "centraal2": {
+  "breedte": 3968,
+  "vijanden": 22,
+  "vijandPunten": 3650,
+  "munten": 32,
+  "baas": false
+ },
+ "centraal3": {
+  "breedte": 2944,
+  "vijanden": 6,
+  "vijandPunten": 900,
+  "munten": 7,
+  "baas": true
+ }
+}
