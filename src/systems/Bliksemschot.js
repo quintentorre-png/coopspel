@@ -113,6 +113,7 @@ function schiet(scene) {
   const y = held.body.bottom - 39; // de hand bij het loslaten
   const fb = figB(scene);
   const f = { x: held.x + kant * 32, y, kant, weg: 0, actief: true, geraakt: new Set(),
+    snel: (held.fig && held.fig.worp) || 1,   // De Verre: ook de bliksempijl 0,8x zo snel (Q 2-12)
     bereik: BLIKSEM.BEREIK * fb.bereik, kracht: BLIKSEM.KRACHT * fb.kracht, schade: fb.schade || 1, door: fb.door, dik: fb.pijl ? 1.5 : fb.vuist ? 1.3 : 1,
     beeld: scene.add.graphics().setDepth(14), vlak: new Phaser.Geom.Rectangle(0, 0, 26, 14) };
   scene.flitsen = scene.flitsen || [];
@@ -143,7 +144,7 @@ function teken(f, t) {
 }
 
 function beweeg(scene, f, dt) {
-  const stap = BLIKSEM.SNELHEID * dt;
+  const stap = BLIKSEM.SNELHEID * (f.snel || 1) * dt;
   f.x += f.kant * stap; f.weg += stap;
   teken(f, scene.time.now);
   f.vlak.setPosition(f.x - (f.kant > 0 ? f.vlak.width : 0), f.y - f.vlak.height / 2);

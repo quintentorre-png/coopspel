@@ -40,7 +40,10 @@ export class HudScene extends Phaser.Scene {
     this.harten.forEach((h) => h.destroy());
     const x0 = 8;
     this.hartX = x0;
-    this.harten = Array.from({ length: this.level.maxLevens || HELD.LEVENS }, (_, i) => this.add.image(x0 + i * 9, 8, 'hart').setOrigin(0));
+    // Meer dan 8 (in de arena 1,5x zoveel, Q 2-12): twee rijtjes, anders lopen ze onder de namen door.
+    const n = this.level.maxLevens || HELD.LEVENS;
+    this.hartRij = n > 8 ? Math.ceil(n / 2) : n;
+    this.harten = Array.from({ length: n }, (_, i) => this.add.image(x0 + (i % this.hartRij) * 9, 8 + Math.floor(i / this.hartRij) * 9, 'hart').setOrigin(0));
   }
 
   werkBij() {
@@ -75,7 +78,7 @@ export class HudScene extends Phaser.Scene {
     const lv = this.level;
     if (!lv.vaardigheden || !lv.vaardigheden.bliksem) return;
     if (!this.bliksemIcoon) this.bliksemIcoon = this.add.graphics().setDepth(95);
-    const g = this.bliksemIcoon; const k = bliksemKlaar(lv); const x = (this.hartX || 8) + this.harten.length * 9 + 6; const y = 5;
+    const g = this.bliksemIcoon; const k = bliksemKlaar(lv); const x = (this.hartX || 8) + (this.hartRij || this.harten.length) * 9 + 6; const y = 5;
     const vorm = [[x + 5, y], [x + 1, y + 7], [x + 4, y + 7], [x + 2, y + 13], [x + 8, y + 5], [x + 5, y + 5], [x + 7, y]];
     const pts = vorm.map(([a, b]) => ({ x: a, y: b }));
     g.clear();

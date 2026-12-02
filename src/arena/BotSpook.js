@@ -1,6 +1,6 @@
 // De bot zoals de anderen hem zien (Q 2-12): de scheidsrechter stuurt 10 keer per seconde waar hij is ('ab');
 // hier schuift hij er vloeiend heen. Raak je hem, dan gaat dat als 'ah' naar de scheidsrechter.
-import { lijfVan, ARENA_LEVENS } from './Arena.js';
+import { lijfVan, arenaLevens } from './Arena.js';
 
 export class BotSpook {
   constructor(s, id, fig) {
@@ -10,7 +10,7 @@ export class BotSpook {
       .setOrigin(0.5, 1).setDepth(31).setVisible(false);
     this.schijf = null;
     this.x = 0; this.y = 0; this.doelX = 0; this.doelY = 0;
-    this.levens = ARENA_LEVENS; this.uit = false; this.zichtbaar = false;
+    this.levens = arenaLevens(fig); this.uit = false; this.zichtbaar = false;
     this._lijf = new Phaser.Geom.Rectangle();
   }
 

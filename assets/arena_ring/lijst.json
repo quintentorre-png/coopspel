@@ -1,28 +1,55 @@
 {
- "_uitleg": "Arena West: De Ring (A10). Gemaakt met tools/arena/maak.py.",
+ "_uitleg": "Arena West: De Ring (A10 bij De Vlugtlaan). Gemaakt met tools/arena/maak.py.",
  "erft": "nieuwwest",
  "lucht": "#21193c",
  "plaatjes": {
   "ring_auto_rood": "dingen/ring_auto_rood.png",
   "ring_auto_blauw": "dingen/ring_auto_blauw.png",
   "ring_busje": "dingen/ring_busje.png",
-  "ring_vrachtwagen": "dingen/ring_vrachtwagen.png",
   "ring_scooter": "dingen/ring_scooter.png",
-  "ding_portaal_l": "dingen/portaal_l.png",
-  "ding_portaal_r": "dingen/portaal_r.png",
-  "ding_routebord": "dingen/routebord.png",
+  "ring_vrachtwagen": "dingen/ring_vrachtwagen.png",
+  "ding_vlugtlaan": "dingen/vlugtlaan.png",
+  "ding_portaal": "dingen/portaal.png",
   "ding_ringlamp": "dingen/ringlamp.png",
-  "ding_ringlamp_r": "dingen/ringlamp_r.png"
+  "ding_routebord": "dingen/routebord.png"
  },
  "stroken": {},
  "anims": {},
  "lagen": [
   {
+   "bestand": "achtergrond/lucht.png",
+   "factor": 0.05,
+   "arena": true,
+   "onder": 250,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/ver.png",
+   "factor": 0.22,
+   "arena": true,
+   "onder": 200,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/flats.png",
+   "factor": 0.45,
+   "arena": true,
+   "onder": 276,
+   "herhaal": false
+  },
+  {
+   "bestand": "achtergrond/scherm.png",
+   "factor": 0.75,
+   "arena": true,
+   "onder": 262,
+   "herhaal": false
+  },
+  {
    "bestand": "achtergrond.png",
    "factor": 1,
    "factorY": 1,
    "herhaal": false,
-   "y": 96
+   "y": 48
   }
  ]
 }

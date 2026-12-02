@@ -2,7 +2,8 @@
 // midden de vijver met een houten boogbrug.
 // - De reiger staat op de brug (of even in het ondiepe water bij een oever) en pikt naar wie te dichtbij komt.
 //   Eerst trekt hij zijn nek in (dan zie je een uitroepteken), dan pikt hij.
-// - Karpers springen uit de vijver. Eerst kringen in het water, dan een boog omhoog.
+// - Karpers springen uit de vijver, net als in het hoofdspel: eerst borrelt het water (gemormel), dan schiet hij
+//   recht omhoog en valt terug.
 // - Meeuwen duiken vanuit de lucht schuin naar beneden en weer op. Je hoort ze eerst krijsen (uitroepteken boven).
 import { toeval, raakt } from '../hulp.js';
 
@@ -21,6 +22,15 @@ const uitroep = (s) => s.add.text(0, 0, '!', {
   fontFamily: 'monospace', fontSize: '12px', fontStyle: 'bold', color: '#fff1a8', stroke: '#1a1423', strokeThickness: 3,
 }).setOrigin(0.5, 1).setDepth(46).setVisible(false);
 
+// Het borrelende water vóór een sprong (zelfde plaatje als in het hoofdspel, zie snoekSprong in beweging.js).
+export function borrel(s, vis) {
+  const key = [`${vis}_gemormel`, 'vijand_Snoek_gemormel'].find((k) => s.textures.exists(k));
+  if (!key) return s.add.ellipse(0, 0, 18, 4).setStrokeStyle(1, 0xd8f0ff, 0.9).setDepth(13).setVisible(false);
+  const b = s.add.sprite(-999, -999, key).setOrigin(0.5, 1).setScale(0.8).setDepth(13).setVisible(false);
+  if (s.anims.exists(`${key}_stil`)) b.play(`${key}_stil`);
+  return b;
+}
+
 class Westerpark {
   constructor(s, arena) {
     this.s = s; this.a = arena;
@@ -31,7 +41,7 @@ class Westerpark {
     };
     this.reiger = sp('vijand_Reiger', 0.8).setOrigin(0.5, 1);
     this.reigerSein = uitroep(s);
-    this.karpers = [0, 1].map(() => ({ beeld: sp('vijand_Karper', 0.7), kring: s.add.ellipse(0, 0, 18, 4).setStrokeStyle(1, 0xd8f0ff, 0.9).setDepth(13).setVisible(false) }));
+    this.karpers = [0, 1].map(() => ({ beeld: sp('vijand_Karper', 0.7), kring: borrel(s, 'vijand_Karper') }));
     this.meeuwen = [0, 1].map(() => ({ beeld: sp('vijand_Meeuw', 0.8), sein: uitroep(s) }));
     this.pik = null; this.vissen = []; this.duiken = [];
   }
@@ -50,16 +60,16 @@ class Westerpark {
   // ---- karpers: elke 2,3 s springt er één uit een stuk vijver.
   karperOp(t, j) {
     const k = Math.floor(t / KARPER_ELKE) - j;
-    const u = t - k * KARPER_ELKE;     // 0..1.4 per sprong (j = 0 net begonnen, j = 1 de vorige)
-    if (k < 1 || u > 2.1) return null;
+    const u = t - k * KARPER_ELKE;     // per sprong: 0-0.9 borrelen, dan recht omhoog en terug
+    if (k < 1 || u > 2.3) return null;
     const stuk = WATER[toeval(k, 21) < 0.5 ? 0 : 1];
-    const x0 = stuk[0] + 14 + toeval(k, 22) * (stuk[1] - stuk[0] - 28);
+    const x = stuk[0] + 14 + toeval(k, 22) * (stuk[1] - stuk[0] - 28);
     const dir = toeval(k, 23) < 0.5 ? -1 : 1;
     const hoog = 110 + toeval(k, 24) * 60;
-    if (u < 0.7) return { kring: true, x: x0, y: VLOER + 2 };
-    const p = (u - 0.7) / 1.1;
-    if (p > 1) return { kring: true, x: x0 + dir * 30, y: VLOER + 2, plons: true };
-    return { x: x0 + dir * 30 * p, y: VLOER - 4 - hoog * 4 * p * (1 - p), hoek: (p - 0.5) * 2.2 * dir, dir };
+    if (u < 0.9) return { kring: true, x, y: VLOER + 6 };
+    const p = (u - 0.9) / 1.3;
+    if (p > 1) return null;
+    return { x, y: VLOER - 4 - hoog * 4 * p * (1 - p), hoek: p < 0.5 ? -1.4 * dir : 1.4 * dir, dir };
   }
 
   // ---- meeuwen: duiken schuin van boven naar een plek en weer omhoog.
@@ -91,7 +101,7 @@ class Westerpark {
     this.vissen = this.karpers.map((c, j) => {
       const p = this.karperOp(t, j);
       c.kring.setVisible(!!(p && p.kring));
-      if (p && p.kring) c.kring.setPosition(p.x, p.y).setScale(1 + ((t * 3) % 1) * (p.plons ? 1.6 : 0.8)).setAlpha(1 - ((t * 3) % 1) * 0.7);
+      if (p && p.kring) c.kring.setPosition(p.x, p.y);
       const vliegt = p && !p.kring;
       c.beeld.setVisible(!!vliegt);
       if (vliegt) {

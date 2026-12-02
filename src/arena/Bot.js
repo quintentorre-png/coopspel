@@ -7,7 +7,7 @@ import { FIGUREN, kiesAnim } from '../systems/Figuren.js';
 import { HELD, TEGEL } from '../config.js';
 import { schaalVan } from '../systems/Art.js';
 import { geluid } from '../geluid/Geluid.js';
-import { lijfVan, ARENA_LEVENS } from './Arena.js';
+import { lijfVan, arenaLevens, weg6 } from './Arena.js';
 
 const NIVEAU = [
   { snel: 0.82, wacht: 1.15, reactie: 0.45, sprong: 0.6 },   // makkelijk
@@ -33,7 +33,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
     this.body.setSize(HELD.RAAK_B / sch, HELD.RAAK_H / sch, false);
     this.body.setOffset((F - HELD.RAAK_B / sch) / 2, H - HELD.RAAK_H / sch);
     this.body.setMaxVelocity(700, 900);
-    this.levens = ARENA_LEVENS;
+    this.levens = arenaLevens(this.fig);
     this.uit = false;
     this.kijkt = 1;
     this.onkwetsbaar = 0;
@@ -61,7 +61,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
   get opGrond() { return this.body.blocked.down || this.body.touching.down; }
 
   zetKlaar(p) {
-    this.levens = ARENA_LEVENS;
+    this.levens = arenaLevens(this.fig);
     this.uit = false;
     this.setAlpha(1).setAngle(0);
     this.body.enable = true;
@@ -89,10 +89,11 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
     if (this.uit || this.onkwetsbaar > 0 || this.a.fase !== 'vecht') return false;
     this.levens -= 1;
     geluid.effect('geraakt', { volume: 0.6 });
-    const zwak = 1 + (ARENA_LEVENS - Math.max(0, this.levens)) * 0.17;
+    const kwijt = weg6(this.levens, arenaLevens(this.fig));
+    const zwak = 1 + kwijt * 0.17;
     const harder = k >= 2 ? 1.35 : 1;
     const weg = this.x < vanX ? -1 : 1;
-    this.setVelocity(weg * 150 * zwak * harder, -(170 + 22 * (ARENA_LEVENS - this.levens)) * (k >= 2 ? 1.15 : 1));
+    this.setVelocity(weg * 150 * zwak * harder, -(170 + 22 * kwijt) * (k >= 2 ? 1.15 : 1));
     this.neerTijd = 0.32;
     this.onkwetsbaar = 0.65;
     this.slagTijd = 0;
@@ -217,7 +218,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
 
   begin_slag(kant) {
     this.kijkt = kant; this.setFlipX(kant < 0);
-    this.slagWacht = this.n.wacht * (this.fig === 'snel' ? 0.6 : 1) * (0.8 + Math.random() * 0.5);
+    this.slagWacht = this.n.wacht * (this.fig === 'snel' ? 0.6 : 1) * (0.8 + Math.random() * 0.5) / (this.f.tempo || 1);
     this.slagTijd = this.fig === 'snel' ? 0.2 : 0.3;
     this.geslagen = false;
     this.speel(this.fig === 'ver' ? 'werpen' : Phaser.Math.RND.pick(['slag1', 'slag2']));
@@ -245,7 +246,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
     const sj = this.schijf;
     if (!sj) return;
     sj.t += dt;
-    const T = 0.9;
+    const T = 0.9 / (this.f.worp || 1);   // De Verre: schijf 0,8x zo snel (Q 2-12)
     const u = sj.t / T;
     sj.angle += 900 * dt;
     if (u < 0.5) sj.x = sj.x0 + sj.kant * 130 * Math.sin(u * Math.PI);

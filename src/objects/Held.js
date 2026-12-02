@@ -754,6 +754,11 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.slag3Sprong = this.fig.werpt ? 0 : 320; // een sprongetje vooruit (tijdens de beelden 2 en 3)
       }
     }
+    // Aanvalstempo per figuur (De Verre 0,8x, Q 2-12): slag en pauze duren langer.
+    if (this.fig.tempo && this.fig.tempo !== 1) {
+      this.slagTijd /= this.fig.tempo; this.slagPauze /= this.fig.tempo;
+      if (this.comboTijd > 0) this.comboTijd = this.slagPauze + HELD.COMBO_VENSTER_MS;
+    }
     // De Verre gooit een zonneschijf (systems/Boemerang.js); de dash-aanval blijft een gewone duw.
     this.gooitNu = !!this.fig.werpt && this.dashSlagTijd <= 0;
     if (this.gooitNu) { this.scene.events.emit('gooi-schijf', this); return true; }
