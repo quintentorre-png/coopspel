@@ -23,7 +23,7 @@ const NAMEN = {
 const VIJANDWOORDEN = ['makelaars?', 'ratten', 'rat', 'meeuwen', 'meeuw', 'zakenmensen', 'zakenman', 'zakenmannen',
   'huisjeskoe(?:ien)?', 'huisjesmelkers?', 'geldwolven', 'geldwolf', 'wolven', 'geldgraaiers?', 'systeemverdedigers?',
   'wurgcontracten', 'wurgcontract', 'beleggers?', 'speculanten', 'speculant', 'ja-knikkers?', 'olievreters?', 'opkoopbrieven', 'huurverhogers?',
-  'lobbypakken', 'leegstandsspoken', 'fatbikes?', 'kiloknallers?', 'grondgrijpers?', 'snoepmechs?', 'gifspuiten', 'gifspuit', 'opschalers?',
+  'lobbypakken', 'leegstandsspoken', 'fatbikes?', 'kiloknallers?', 'grondgrijpers?', 'Grondgraaier', 'grondgraaier', 'eindeloze opschalers', 'bonusfolders?', 'snoepmechs?', 'gifspuiten', 'gifspuit', 'opschalers?',
   // Zuidoost (Q 1-12)
   'rendementdenkers?', 'datacentrales?', 'olievaten', 'olievat', 'energieprijzen', 'energieprijs', 'kraaien', 'kauwen', 'lobby\'s'];
 

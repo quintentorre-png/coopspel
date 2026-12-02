@@ -1,6 +1,7 @@
 // Voedselwereld Noord (Q 30-11): bouwstenen voor de vijanden en bewegende dingen van Noord.
 // Vijandendoc ronde 2: elke vijand doet iets met platformen (je staat erop, stuitert erop of rijdt mee).
 // Plekken en afstanden komen uit het level: { naam: 'Fuut', x, vloer, plekken: [-3, 0, 3] } (zie Levelbouwer).
+import { toonBaasNaam } from '../../../ui/BaasNaam.js';
 import { TEGEL } from '../../../config.js';
 import { Projectiel } from '../Projectiel.js';
 
@@ -718,7 +719,9 @@ export const rijdendeContainer = ({ snelheid = 72, elkeMs = 1700, max = 14 } = {
 // achter je aan door het hele dorp en schuift alles op. Hij is net iets langzamer dan jij, maar blijf je hangen
 // dan haalt hij je in: 2 hartjes. Eroverheen kan: van een dak of balkon op zijn dak springen (je rijdt mee) of met
 // een stuiter op zijn schuif. Bij soort.eind (tegel) loopt hij vast, bijv. aan de rand van de sloot.
-export const grondgrijper = ({ snelheid = 112, inhalen = 175, ver = 300, start = 4 } = {}) => () => ({
+// Q 2-12: hij heet in het spel De Grondgraaier, komt binnen met een korte cutscene (filmbalken, de camera laat hem zien,
+// zijn naam knalt in beeld) en is 1,3 x zo snel als eerst (112 -> 146, inhalen 175 -> 228). Lopen is 165: blijf gaan.
+export const grondgrijper = ({ snelheid = 146, inhalen = 228, ver = 300, start = 4 } = {}) => () => ({
   start(v) {
     v.staat = 'wacht'; v.body.setAllowGravity(false); v.body.moves = true; v.setDepth(7);
     v.eind = (v.soort.eind || 110) * TEGEL; v.vloerY = v.y; v.stof = 0;
@@ -727,14 +730,10 @@ export const grondgrijper = ({ snelheid = 112, inhalen = 175, ver = 300, start =
   bijwerken(v, dt) {
     const h = v.held;
     if (v.staat === 'wacht') {
-      if (h.x > v.thuis.x + start * TEGEL) {
-        v.staat = 'jaag'; v.setVisible(true); v.body.enable = true;
-        const x = Math.max(v.thuis.x - 120, h.x - ver); v.setPosition(x, v.vloerY); v.body.reset(x, v.vloerY);
-        v.scene.cameras.main.shake(400, 0.004);
-        v.scene.zegIets(v, 'GRONDGRIJPER! Alles wordt bouwgrond!');
-      }
+      if (h.x > v.thuis.x + start * TEGEL) grondgraaierFilm(v, ver);
       return;
     }
+    if (v.staat === 'film') return;
     if (v.staat === 'vast') { v.setVelocityX(0); return; }
     const afstand = h.x - v.x;
     const vaart = afstand > ver ? inhalen : snelheid;
@@ -760,6 +759,45 @@ export const grondgrijper = ({ snelheid = 112, inhalen = 175, ver = 300, start =
     return true;
   },
 });
+
+// De cutscene van De Grondgraaier: jij staat stil, filmbalken, de camera schuift naar links en daar komt hij aan,
+// ronkend en stof opwerpend. Zijn naam knalt in beeld, hij roept, en dan begint de achtervolging.
+function grondgraaierFilm(v, ver) {
+  const s = v.scene; const h = v.held; const cam = s.cameras.main;
+  v.staat = 'film';
+  s.inGesprek = true; s.filmBezig = true;
+  s.physics.pause();
+  h.setVelocity(0, 0);
+  const hud = s.hud && s.hud.add ? s.hud : s;
+  const balken = [0, 1].map((i) => hud.add.rectangle(0, i ? 224 : 0, 400, 22, 0x000000).setOrigin(0, i ? 0 : 1).setScrollFactor(0).setDepth(44));
+  hud.tweens.add({ targets: balken[0], y: 22, duration: 400, ease: 'Sine.out' });
+  hud.tweens.add({ targets: balken[1], y: 202, duration: 400, ease: 'Sine.out' });
+  const doel = Math.max(v.thuis.x - 120, h.x - Math.round(ver * 0.55));
+  v.setVisible(true); v.body.enable = true; v.setFlipX(false); v.richting = 1;
+  v.setPosition(doel - 170, v.vloerY);
+  const oudX = cam.followOffset.x;
+  s.tweens.add({ targets: cam.followOffset, x: oudX + (h.x - doel) * 0.6, duration: 600, ease: 'Sine.inOut' });
+  const ronk = s.time.addEvent({ delay: 110, loop: true, callback: () => {
+    cam.shake(100, 0.004);
+    const p = s.add.circle(v.x - v.body.width / 2, v.vloerY - 4, 3 + Math.random() * 4, 0x8a6a4a, 0.85).setDepth(6);
+    s.tweens.add({ targets: p, y: p.y - 16, x: p.x - 12, alpha: 0, scale: 2, duration: 650, onComplete: () => p.destroy() });
+  } });
+  s.tweens.add({ targets: v, x: doel, duration: 1500, delay: 300, ease: 'Sine.out', onComplete: () => {
+    ronk.remove();
+    cam.shake(350, 0.01);
+    const naam = toonBaasNaam(s, 'grondgraaier', 'DE GRONDGRAAIER', 40, 0.5);
+    s.zegIets(v, 'Wat een mooie grond! Weg met die huisjes. Alles wordt bouwgrond!');
+    s.time.delayedCall(2300, () => {
+      s.tweens.add({ targets: naam, alpha: 0, duration: 400, onComplete: () => naam.destroy() });
+      balken.forEach((b, i) => hud.tweens.add({ targets: b, y: i ? 224 : 0, duration: 300, onComplete: () => b.destroy() }));
+      s.tweens.add({ targets: cam.followOffset, x: oudX, duration: 500, ease: 'Sine.inOut' });
+      v.body.reset(v.x, v.vloerY);
+      s.physics.resume();
+      s.inGesprek = false; s.filmBezig = false;
+      v.staat = 'jaag';
+    });
+  } });
+}
 
 // Klein plaatje voor een projectiel, één keer getekend (blikje, gifdruppel).
 function zorgVoorTextuur(s, sleutel, teken) {
