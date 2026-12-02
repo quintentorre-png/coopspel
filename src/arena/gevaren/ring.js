@@ -4,17 +4,18 @@
 // Af en toe file: drie auto's komen tot stilstand en zijn even platforms, daarna rijden ze weer door.
 import { toeval, raakt, zacht, maakVlak, schuif, zetUit, koppelVlakken, randSein } from '../hulp.js';
 
-const VLOER = 208;          // bovenkant van de weg (rij 13)
-const W = 480;
-const SLOT = 3.1;           // elke 3,1 seconde een nieuwe auto
+const VLOER = 288;          // bovenkant van de weg (rij 18)
+const W = 720;
+const SLOT = 2.6;           // elke 2,6 seconde een nieuwe auto
 const FILE_ELKE = 48; const FILE_START = 26; const FILE_DUUR = 8;
+// Op echte maat (Q 2-12): een mens is ~45 px, een auto ~40 hoog en ~100 lang, een vrachtwagen ~90 hoog.
 // b x h = maat van het plaatje; dak = [van, tot, hoogte] waar je op kunt staan (in pixels van het plaatje).
 const SOORTEN = {
-  auto: { b: 79, h: 29, v: 340, beeld: ['ring_auto_rood'], dak: [14, 46, 28] },
-  stationwagen: { b: 85, h: 28, v: 330, beeld: ['ring_auto_blauw'], dak: [14, 44, 27] },
-  busje: { b: 59, h: 29, v: 300, beeld: ['ring_busje'], dak: [6, 46, 28] },
-  bus: { b: 147, h: 45, v: 230, beeld: ['ring_vrachtwagen'], dak: [4, 120, 43] },
-  scooter: { b: 30, h: 29, v: 270, beeld: ['ring_scooter'], dak: null },
+  auto: { b: 78, h: 34, v: 360, beeld: ['ring_auto_rood'], dak: [22, 52, 32] },
+  stationwagen: { b: 104, h: 40, v: 340, beeld: ['ring_auto_blauw'], dak: [22, 74, 38] },
+  busje: { b: 94, h: 46, v: 310, beeld: ['ring_busje'], dak: [6, 70, 45] },
+  bus: { b: 184, h: 93, v: 240, beeld: ['ring_vrachtwagen'], dak: [6, 136, 92] },
+  scooter: { b: 57, h: 57, v: 280, beeld: ['ring_scooter'], dak: null },
 };
 
 const S_DAK = (d) => (SOORTEN[d.soort].dak ? SOORTEN[d.soort].dak[2] : 0);
@@ -54,15 +55,15 @@ class Ring {
       const v = S.v * (0.9 + toeval(k, 4) * 0.25);
       const start = dir > 0 ? -S.b : W + S.b;
       const x = start + dir * v * (t - t0);
-      if (t < t0 - 1.1 || x < -260 || x > W + 260) continue;
+      if (t < t0 - 1.1 || x < -300 || x > W + 300) continue;
       uit.push({ id: `k${k}`, soort, x, dir, v: t < t0 ? 0 : v, t0, beeld: S.beeld[Math.floor(toeval(k, 5) * S.beeld.length)] });
     }
     if (bezig) {
       // File: van links rijden ze binnen, remmen af, staan stil, en rijden dan weer weg.
-      [[84, 'stationwagen', 0], [236, 'bus', 1], [394, 'busje', 2]].forEach(([plek, soort, i]) => {
+      [[110, 'stationwagen', 0], [360, 'bus', 1], [600, 'busje', 2]].forEach(([plek, soort, i]) => {
         const S = SOORTEN[soort];
         let x; let v;
-        if (t < f0) { const u = zacht((t - (f0 - 4)) / 4); x = plek - (1 - u) * (plek + 140 + i * 80); v = (1 - u) * 300; }
+        if (t < f0) { const u = zacht((t - (f0 - 4)) / 4); x = plek - (1 - u) * (plek + 200 + i * 120); v = (1 - u) * 300; }
         else if (t < f0 + FILE_DUUR) { x = plek; v = 0; }
         else { const d = t - (f0 + FILE_DUUR); x = plek + 90 * d * d; v = 180 * d; }
         uit.push({ id: `f${f0}-${i}`, soort, x, dir: 1, v, file: true, beeld: S.beeld[i % S.beeld.length] });

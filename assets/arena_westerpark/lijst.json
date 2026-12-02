@@ -4,8 +4,8 @@
  "lucht": "#2a99fc",
  "plaatjes": {
   "ding_plataan": "dingen/plataan.png",
-  "ding_gascafe": "dingen/gascafe.png",
-  "ding_rieteiland": "dingen/rieteiland.png"
+  "ding_wilg": "dingen/wilg.png",
+  "ding_brug": "dingen/brug.png"
  },
  "stroken": {
   "vijand_Reiger": {
@@ -160,7 +160,7 @@
    "factor": 1,
    "factorY": 1,
    "herhaal": false,
-   "y": 0
+   "y": 96
   }
  ]
 }

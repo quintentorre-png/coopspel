@@ -1,13 +1,14 @@
 {
  "_uitleg": "Arena West: Station Sloterdijk. Gemaakt met tools/arena/maak.py.",
  "erft": "nieuwwest",
- "lucht": "#0a1b51",
+ "lucht": "#131d3e",
  "plaatjes": {
   "ding_perron_m": "dingen/perron_m.png",
   "ding_perron_b": "dingen/perron_b.png",
   "ding_roltrap_r": "dingen/roltrap_r.png",
   "ding_roltrap_l": "dingen/roltrap_l.png",
   "ding_incheckpaal": "dingen/incheckpaal.png",
+  "ding_nsbord": "dingen/nsbord.png",
   "sl_sprinter": "dingen/sprinter.png",
   "sl_intercity": "dingen/intercity.png",
   "sl_rolkoffer": "dingen/rolkoffer.png"
@@ -20,7 +21,7 @@
    "factor": 1,
    "factorY": 1,
    "herhaal": false,
-   "y": 0
+   "y": 96
   }
  ]
 }
