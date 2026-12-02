@@ -123,6 +123,9 @@ export function startVerdrinken(scene, naAfloop) {
   const held = scene.held;
   const opp = scene.lvl.waterBoven;
   held.setVelocity(0, 0);
+  // Q 2-12 (bug): hing je nog aan de rankenhaak toen je het water in slingerde, dan trok de haak je na het
+  // terugkomen meteen weer naar dat punt en het water in, steeds opnieuw tot je dood was. Nu laat je los.
+  if (held.aanHaak) { held.aanHaak = null; held.body.setAllowGravity(true); }
   held.body.enable = false;
   held.onkwetsbaar = 99999; // in het water raakt niemand je nog
   held.setAngle(0);
