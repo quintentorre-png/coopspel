@@ -26,6 +26,8 @@ import { geluid } from '../geluid/Geluid.js';
 import { Bot } from './Bot.js';
 import { BotSpook } from './BotSpook.js';
 import { arenaLagen } from './Diepte.js';
+import { volgendeArena, onthoudArena, ARENA_NAMEN } from './Ladder.js';
+import { gaNaar } from '../systems/Wissel.js';
 import { Stand } from './Stand.js';
 import { TEGEL } from '../config.js';
 
@@ -188,9 +190,27 @@ class Arena {
         this.stuurRef();
       }
     } else if (this.fase === 'ronde' && this.faseTijd >= RONDE_UIT_S) this.nieuweRonde();
-    else if (this.fase === 'winnaar' && this.faseTijd >= WINNAAR_S) this.nieuwGevecht();
+    else if (this.fase === 'winnaar' && this.faseTijd >= WINNAAR_S) this.volgendGevecht();
     this.stuurKlok -= dt;
     if (this.stuurKlok <= 0) this.stuurRef();
+  }
+
+  // Na een gewonnen gevecht (Q 2-12): het volgende gevecht in een andere, geloot arena. Iedereen gaat mee.
+  volgendGevecht() {
+    if (this.weg) return;
+    const nu = String(this.l).replace(/^arena_/, '');
+    const a = volgendeArena(nu);
+    kamer.stuur('an', { id: this.ikId, l: this.l, arena: a });
+    this.naarArena(a);
+  }
+
+  naarArena(a) {
+    if (this.weg || !ARENA_NAMEN.includes(a)) return;
+    this.weg = true;
+    onthoudArena(a);
+    const s = this.s;
+    s.cameras.main.fadeOut(400, 0, 0, 0);
+    s.cameras.main.once('camerafadeoutcomplete', () => gaNaar(s.game, `?arena=${a}&samen=${kamer.code}`));
   }
 
   stuurRef() {
@@ -237,7 +257,8 @@ class Arena {
         b.zet(fig, beeld, lev, uit);
       });
       this.botSpoken.forEach((b, id) => { if (!gezien.has(id)) { b.weg(); this.botSpoken.delete(id); } });
-    } else if (soort === 'ap' && this.gevaren && this.gevaren.knapVanAnder) this.gevaren.knapVanAnder(m.i);
+    } else if (soort === 'an' && !kamer.ikBenBaas) this.naarArena(m.arena);
+    else if (soort === 'ap' && this.gevaren && this.gevaren.knapVanAnder) this.gevaren.knapVanAnder(m.i);
   }
 
   stuurMijn() {
