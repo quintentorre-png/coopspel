@@ -12,6 +12,22 @@
 <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/app/favicon.png">
 <title>Amsterdam Coop Fighter</title>
+<meta name="description" content="Vecht voor een nieuwe economie: een pixel-art avontuur door coöperatief Amsterdam. Speel gratis in je browser, ook samen met vrienden.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amsterdam Coop Fighter">
+<meta property="og:title" content="Amsterdam Coop Fighter">
+<meta property="og:description" content="Vecht voor een nieuwe economie: een pixel-art avontuur door coöperatief Amsterdam. Speel gratis in je browser, ook samen met vrienden.">
+<meta property="og:url" content="https://quintentorre-png.github.io/coopspel/">
+<meta property="og:image" content="https://quintentorre-png.github.io/coopspel/assets/app/deelplaatje.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // De gewone link (zonder iets erachter) opent het hele spel: titelscherm, figuur kiezen, kaart.
+  // Zelfde als ?spel. Testlinks zoals ?level=, ?test en ?kaart blijven werken.
+  if (!location.search) history.replaceState(null, '', location.pathname + '?spel' + location.hash);
+</script>
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
