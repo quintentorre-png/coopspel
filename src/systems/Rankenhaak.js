@@ -41,6 +41,8 @@ export function maakHaakpunten(scene, level) {
   (level.kaart || []).forEach((rij, y) => {
     for (let x = 0; x < rij.length; x++) if (rij[x] === '@') punten.push({ x: x * T + T / 2, y: y * T + T / 2 });
   });
+  // Q 2-12: sommige punten hangen hoger dan hun tegel (lamp: de ring zit waar eerst de kap begon).
+  punten.forEach((p) => { p.y -= (HAAK_BEELD[p.stijl || level.haakStijl || 'kraanhaak'] || {}).op || 0; });
   scene.haakpunten = punten.map((p) => ({ ...p, beeld: tekenPunt(scene, p, p.stijl || level.haakStijl || 'kraanhaak') }));
   tekenKabelbaan(scene, scene.haakpunten.filter((p) => (p.stijl || level.haakStijl) === 'gondel'));
   scene.haakRank = scene.add.graphics().setDepth(9);
@@ -58,7 +60,7 @@ export function maakHaakpunten(scene, level) {
 // anker = het punt in het plaatje waar je aanhaakt (de ring of haak), in pixels; kop = waar de kabel begint.
 export const HAAK_BEELD = {
   gondel: { key: 'haak_cabine', anker: [15, 56], kop: 0 },
-  lamp: { key: 'haak_lamp', anker: [20, 37], kop: 0 },
+  lamp: { key: 'haak_lamp', anker: [20, 37], kop: 0, op: 25 },
   kraanhaak: { key: 'haak_kraan', anker: [9, 40], kop: 0 },
   lus: { key: 'haak_lus', anker: [13, 31] },
   mast: { key: 'haak_mast', anker: [12, 5] },

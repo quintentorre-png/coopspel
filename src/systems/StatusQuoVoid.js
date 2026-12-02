@@ -43,7 +43,7 @@ class Voorfase {
     sq.filmAan();
     sq.kijkNaar((this.held.x + sq.beeld.x) / 2);
     // Het hek gaat achter je dicht, net als bij het echte gevecht.
-    s.tweens.add({ targets: sq.hek, height: 7 * TEGEL, duration: 500, onUpdate: () => { sq.hek.setSize(10, sq.hek.height); sq.hek.setOrigin(0.5, 1); sq.hek.body.enable = true; sq.hek.body.updateFromGameObject(); } });
+    sq.sluitHek();
     s.time.delayedCall(900, () => {
       s.filmBezig = false;
       s.startGesprek(this.regels().map((r) => ({ spreker: 'Status Quo', portret: PORTRET(s), ...r })), false, () => {

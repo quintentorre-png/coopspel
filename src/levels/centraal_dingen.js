@@ -30,7 +30,7 @@ export const CENTRAAL_DINGEN = {
   // Slanke straatboom op de Zuidas (alleen decor).
   zuidboom: { b: 31, h: 124, vlakken: [] },
   // Station Zuid: de hal met de grote overkapping, achter het plein van het baasgevecht (alleen decor).
-  station_zuid: { b: 248, h: 157, vlakken: [] },
+  station_zuid: { b: 211, h: 126, vlakken: [] },   // Q 2-12: 0,8x, randen weggewerkt (stijlgids/maakzuidplein.py)
   // Bankje in de metro: bovenop staan.
   bank: { b: 40, h: 24, randje: false, vlakken: [[0, 39, 22]] },
 };
