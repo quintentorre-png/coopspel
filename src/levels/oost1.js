@@ -93,6 +93,17 @@ export const oost1 = {
   vijanden: [
     // Q 30-11: geen ratten op de onderste laag (het perron); daar geeft de bewoonster je de missie.
     { naam: 'Rat', x: 20, vloer: 26 },        // metro, tussenverdieping
+    // Q 2-12: druk, zoals in het echt: reizigers en buren lopen hun eigen rondje (vriendelijk, knuffelbaar).
+    { naam: 'Forens', x: 9, vloer: 34 },          // perron
+    { naam: 'Bewoner', x: 20, vloer: 34 },        // perron
+    { naam: 'Marktbezoeker', x: 25, vloer: 34 },  // perron, met boodschappen
+    { naam: 'Forens', x: 12, vloer: 26 },         // verdeelhal
+    { naam: 'Parkganger', x: 23, vloer: 26 },     // verdeelhal
+    { naam: 'Bewoner', x: 24, vloer: 19 },        // bovenhal
+    { naam: 'Forens', x: 35, vloer: 19 },         // bovenhal, net binnen
+    { naam: 'Bewoner', x: 46, vloer: 34 },        // plein
+    { naam: 'Forens', x: 72, vloer: 34 },         // plein
+    { naam: 'Marktbezoeker', x: 86, vloer: 34 },  // plein, bij het café
     // Q 2-12: meer ratten in de metro, ook beneden op het perron (rechts, ver van de bewoonster).
     { naam: 'Rat', x: 31, vloer: 34 },        // perron, onder de trap
     { naam: 'Rat', x: 36, vloer: 34 },        // perron, bij de voet van de trap
@@ -125,19 +136,13 @@ export const oost1 = {
   // Geen pop-up-uitleg (Q): bewoners waarschuwen je. De bewoonster op het perron (missie en ratten), de oma die Status Quo
   // omverduwde (die waarschuwt ook voor de speculanten, Q 1-12; de bewoner met koffie is weg).
   // Zij spreken je zelf aan, en pas als je vlak naast ze staat.
-  // Q 2-12: druk bij Weesperplein, zoals in het echt. Gewone reizigers en buren (Levelbouwer: omstanders).
+  // Q 2-12: druk bij Weesperplein, zoals in het echt. De meeste mensen lopen rond (vijanden-lijst: Forens, Bewoner ...);
+  // een paar staan te wachten, elk met iets te doen (Levelbouwer: omstanders, niet in de maat, niet zwaaien).
   omstanders: [
-    { x: 12, vloer: 34, figuur: 'oost_3', wie: 'Reiziger', zegt: 'Die metro is weer eens te laat. Gelukkig is er altijd een volgende.' },
-    { x: 17, vloer: 34, figuur: 'oost_fietser', spiegel: true, wie: 'Reiziger', zegt: 'Ik woon hier al twintig jaar. Mijn huur is in die tijd drie keer zo duur geworden.' },
-    { x: 23, vloer: 34, figuur: 'oost_1', wie: 'Reiziger', zegt: 'Pas op voor de ratten hoor. Ze zijn hier groter dan mijn kat.' },
-    { x: 4, vloer: 26, figuur: 'oost_schoonmaker', wie: 'Schoonmaker', zegt: 'Elke dag poets ik dit station. Dat er iemand oplet, maakt het al de moeite waard.' },
-    { x: 24, vloer: 26, figuur: 'oost_5', spiegel: true, wie: 'Reiziger', zegt: 'Ik check even in. O wacht, ik had al uitgecheckt. Of toch niet?' },
-    { x: 26, vloer: 19, figuur: 'oost_2', spiegel: true, wie: 'Reiziger', zegt: 'Boven is het nog drukker. Iedereen moet naar zijn werk.' },
-    { x: 31, vloer: 19, figuur: 'oost_badjas', wie: 'Buurtbewoner', zegt: 'Ik kom alleen even mijn krant halen. Ja, in mijn badjas. Dat mag in Oost.' },
-    { x: 44, vloer: 34, figuur: 'oost_4', wie: 'Buurtbewoner', zegt: 'Altijd druk op het Weesperplein. Trams, metro, fietsers, en nu jij ook nog.' },
-    { x: 71, vloer: 34, figuur: 'oost_3', spiegel: true, wie: 'Reiziger', zegt: 'Waar gaat tram 7 ook alweer heen? Nee, laat maar, ik loop wel.' },
-    { x: 78, vloer: 34, figuur: 'oost_fietser', wie: 'Fietser', zegt: 'Mijn fiets staat hier ergens. Ergens tussen die tweeduizend andere fietsen.' },
-    { x: 89, vloer: 34, figuur: 'oost_5', wie: 'Buurtbewoner', zegt: 'Op de hoek zat vroeger een bakker. Nu is het een kantoor dat niemand gebruikt.' },
+    { x: 14, vloer: 34, figuur: 'oost_3', bezig: 'telefoon', wie: 'Reiziger', zegt: 'Nog drie minuten, zegt het bord. Dat zei het vijf minuten geleden ook.' },
+    { x: 4, vloer: 26, figuur: 'oost_schoonmaker', bezig: 'vegen', wie: 'Schoonmaker', zegt: 'Elke dag poets ik dit station. Dat er iemand oplet, maakt het al de moeite waard.' },
+    { x: 31, vloer: 19, figuur: 'oost_badjas', bezig: 'krant', wie: 'Buurtbewoner', zegt: 'Ik kom alleen even mijn krant halen. Ja, in mijn badjas. Dat mag in Oost.' },
+    { x: 89, vloer: 34, figuur: 'oost_5', bezig: 'telefoon', spiegel: true, wie: 'Buurtbewoner', zegt: 'Op de hoek zat vroeger een bakker. Nu is het een kantoor dat niemand gebruikt.' },
   ],
   vanzelfPraten: [2, 4],
   uitroep: [],
@@ -200,7 +205,7 @@ export const oost1 = {
     [ // 2 metro, perron: de bewoonster geeft de missie (praat zelf)
       // Q 30-11: de bewoonster van deel 5 (gebaseerd op de voorzitter van het platform wooncoöperaties) geeft je de missie.
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Hé, daar ben je! De CWB-man zei al dat je zou komen. Welkom in Oost.' },
-      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Eerst even: boven in de metro lopen ratten rond. Spring erop of geef ze een tik, dan zijn ze even van de kaart.' },
+      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Eerst even: boven in de metro lopen ratten rond. Die vinden zelfs een plekje in dit station, dat is meer dan de meeste starters lukt.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'En buiten duiken de parkieten op je af, en in de grachten springen snoeken omhoog. Die zie je hier vaker dan een betaalbaar huis.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Huizen hier worden opgekocht door beleggers. Speculanten kopen ze op, laten ze leeg staan en verkopen ze duurder door. Buren moeten weg.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Maar bij De Nieuwe Meent bouwen bewoners samen een huis dat nooit te koop komt: een wooncoöperatie.' },
@@ -214,7 +219,7 @@ export const oost1 = {
       { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Zo gaat het hier steeds. Wie geen geld heeft, moet opzij. Welkom in Oost.' },
       // Q 1-12: de oma vertelt nu ook over de speculanten (de bewoner met koffie staat er niet meer).
       { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'En pas op, verderop lopen speculanten! Die kopen huizen niet om erin te wonen. Ze kopen, wachten tot de prijs stijgt en verkopen weer.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: "Ze gooien met bordjes die als een boemerang terugkomen. Sla zo'n bordje terug, dan krijgen ze hun eigen winst tegen hun kop." },
+      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: "Ze gooien overal met VERKOCHT-bordjes. Huizen zijn voor hen gewoon een boemerang: weggooien en met winst terugkrijgen." },
     ],
     [
       { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Zie je die zuil? Buurtorganisatie 1018.' },

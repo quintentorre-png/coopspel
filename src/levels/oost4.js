@@ -158,13 +158,13 @@ export const oost4 = {
     [ // 1 buurvrouw met zaklamp, van het Stadsdorp (praat zelf, uitroepteken). Q 1-12: zij legt de ja-knikkers uit.
       { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Psst! Doe voorzichtig. Het is nacht en de ja-knikkers zijn op pad.' },
       { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Ze zien niks en horen niks. Ze knikken alleen maar ja tegen alles wat het systeem zegt.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Geef je ze een klap, dan zwiept dat hoofd terug op die veer. Pas op dat je hem zelf niet tegen je kop krijgt!' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'En kijk uit voor die wurgcontracten: druk snel op springen als er een om je heen zit. Ga maar, ik schijn wel even bij.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Hun hoofd zit op een veer. Hoe hard je ook zegt dat het anders moet, ze veren gewoon terug naar ja.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'En dan de wurgcontracten. Tijdelijk huurcontract, dubbele kosten, kleine lettertjes. Die knellen mensen hier de adem af. Ga maar, ik schijn wel even bij.' },
     ],
     [ // 2 buurtwerker op De Brink
       { spreker: 'Buurtwerker', portret: 'portret_oost4_buurtwerker', tekst: 'Hoi! Ik doe buurtwerk hier in Betondorp. Deze huizen zijn honderd jaar oud, van beton, en in veel ervan groeit schimmel.' },
       { spreker: 'Buurtwerker', portret: 'portret_oost4_buurtwerker', tekst: 'In je eentje kom je nergens bij een verhuurder. Samen, als bewonerscommissie, word je wel gehoord.' },
-      { spreker: 'Buurtwerker', portret: 'portret_oost4_buurtwerker', tekst: 'En pas op: na De Brink komen ze massaal achter je aan. Rennen, en blijf niet staan!' },
+      { spreker: 'Buurtwerker', portret: 'portret_oost4_buurtwerker', tekst: 'En na De Brink wordt het druk: het systeem stuurt al zijn ja-knikkers tegelijk. Want als bewoners samen iets vragen, schrikken ze zich rot.' },
     ],
   ],
 };
