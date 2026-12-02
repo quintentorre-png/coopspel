@@ -1000,6 +1000,9 @@ export const opschaler = ({ zicht = 220, snelheid = 46, afstand = 64, aanloopMs 
   bijwerken(v, dt) {
     const h = v.held; const dx = h.x - v.x; const t = v.scene.time.now / 1000; const nu = v.scene.time.now;
     if (v.verdoofd > 0) { v.aanval = null; v.staatExtra = null; v.setAngle(0); return; }
+    // Q 2-12: ze lopen pas het beeld in als de buur die ze uitlegt (vanzelfPraten, links van hen) je heeft gesproken.
+    const uitlegger = (v.scene.lvl?.personen || []).find((p) => p.vanzelf && !p.alGesproken && p.x < v.x);
+    if (uitlegger) { v.setVelocityX(0); v.setAngle(0); return; }
     if (v.aanval) {
       const a = v.aanval; const verstreken = nu - a.begin;
       v.setAngle(0);
