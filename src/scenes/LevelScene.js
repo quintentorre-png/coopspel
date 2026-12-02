@@ -220,7 +220,11 @@ export class LevelScene extends Phaser.Scene {
       if (b.net('spring') && !this.rapportBezig) this.herstart();
       return;
     }
-    if (this.ko) return; // knock-out: het verliesscherm regelt de rest
+    if (this.ko) {
+      // Samen spelen: je kijkt als geest mee, de vijanden gaan gewoon door (src/samen/SamenVechten.js).
+      if (this.samenKijkt) this.vijanden.bijwerken(dt);
+      return; // knock-out: het verliesscherm regelt de rest
+    }
     if (this.verdrinkt) { this.vijanden.bijwerken(dt); return; } // in het water (Verdrinken.js)
 
     const held = this.held;
