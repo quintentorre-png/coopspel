@@ -271,7 +271,12 @@ function wordtBuur(v) {
   v.setDepth(5);
   v.body.enable = true;
   v.setVelocity(0, 0);
-  if (zweefde) {
+  if (zweefde && v.geenVloer && v.geenVloer()) {
+    // Geen vloer onder hem (water, een gat): niet blijven hangen (Q 2-12), maar opgelucht wegvliegen en vervagen.
+    v.body.setAllowGravity(false);
+    s.tweens.add({ targets: v, y: v.y - 24, alpha: 0, duration: 900, delay: 1200, ease: 'Sine.in',
+      onComplete: () => { if (v.active) { v.setVisible(false); v.body.enable = false; v.ko = true; } } });
+  } else if (zweefde) {
     v.body.setAllowGravity(false);
     const vloer = v.zoekVloer();
     s.tweens.add({ targets: v, y: v.y + (vloer - v.body.bottom), x: v.vloerX ?? v.x, duration: 260, ease: 'Quad.in' });
