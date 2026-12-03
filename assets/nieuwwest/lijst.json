@@ -1761,8 +1761,8 @@
   "prater_2_stil": {
    "strook": "prater_2",
    "frames": [
-    1,
-    5
+    0,
+    8
    ],
    "fps": 6,
    "herhaal": true
@@ -1780,9 +1780,9 @@
    "strook": "prater_4",
    "frames": [
     0,
-    5
+    8
    ],
-   "fps": 5,
+   "fps": 6,
    "herhaal": true
   },
   "heldz_bukslaan": {
