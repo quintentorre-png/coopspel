@@ -10,7 +10,7 @@ import { PLEKKEN, gehaald, naarKaart, extraHarten } from '../kaart/plekken.js';
 import { inVoid, heeftHoop, maakZwartWit } from '../systems/Hoop.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { kamer } from '../samen/Kamer.js';
-import { openSamen } from '../samen/SamenMenu.js';
+import { openSamen, toonSamenUitleg } from '../samen/SamenMenu.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { maakVolschermKnop } from '../ui/Volschermknop.js';
 import { maakBekerknop } from './RanglijstScene.js';
@@ -259,6 +259,13 @@ export class KaartScene extends Phaser.Scene {
     const uitKamer = kamer.opWijziging(werkSamenBij);
     this.events.once('shutdown', uitKamer);
     k.add([this.band, this.naam, this.plaatje, this.plek, this.sector, this.status, this.record, this.knop, this.samenKnop]);
+    // De eerste keer op de kaart (Q 3-12): kort zeggen dat je ook samen kunt spelen.
+    if (!kamer.aan) this.time.delayedCall(600, () => {
+      if (this.onderweg || this.samenOpen || this.arenaPaneel || !this.scene.isActive()
+        || inVoid() || (this.knoppen[this.keuze] && this.knoppen[this.keuze].p.arena)) return;
+      const terug = () => { this.samenOpen = false; this.input.keyboard.enabled = true; };
+      if (toonSamenUitleg(() => { terug(); this.samen(); }, terug)) { this.samenOpen = true; this.input.keyboard.enabled = false; }
+    });
   }
 
   // Samen spelen: nog geen kamer? Eerst kamer maken of code invullen, daarna samen dit deel in.
