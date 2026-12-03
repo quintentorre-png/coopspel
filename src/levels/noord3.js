@@ -53,36 +53,30 @@ export const noord3 = {
   vijanden: [
     // De werf: een groepje eindeloze opschalers bij Pllek en de loods, bonusfolders waar je springt, een pompoen voor de loods.
     // Q 2-12: veel meer eindeloze opschalers, en meer bonusfolders.
+    // Q 3-12: minder opschalers op straat, meer op platforms (daar lopen ze nooit zelf vanaf).
+    { naam: 'Opschaler', x: 29, vloer: 28.44 }, { naam: 'Opschaler', x: 81, vloer: 28.81 }, { naam: 'Opschaler', x: 88, vloer: 28.81 },
+    { naam: 'Opschaler', x: 114, vloer: 27.44 }, { naam: 'Opschaler', x: 119, vloer: 27.44 }, { naam: 'Opschaler', x: 146, vloer: 27.69 },
+    { naam: 'Opschaler', x: 188, vloer: 25.06 }, { naam: 'Opschaler', x: 194, vloer: 25.06 }, { naam: 'Opschaler', x: 207, vloer: 26.13 },
+    { naam: 'Opschaler', x: 217, vloer: 23 },
     { naam: 'Opschaler', x: 28, vloer: 34 }, { naam: 'Opschaler', x: 31, vloer: 34 },   // Q 2-12: pas na de uitleg van de werfbewoner in beeld
-    { naam: 'Opschaler', x: 36, vloer: 34 }, { naam: 'Opschaler', x: 39, vloer: 34 }, { naam: 'Opschaler', x: 41, vloer: 34 }, { naam: 'Opschaler', x: 43, vloer: 34 },
-    { naam: 'Opschaler', x: 52, vloer: 34 }, { naam: 'Opschaler', x: 55, vloer: 34 },
-    { naam: 'Opschaler', x: 76, vloer: 34 }, { naam: 'Opschaler', x: 80, vloer: 34 }, { naam: 'Opschaler', x: 83, vloer: 34 }, { naam: 'Opschaler', x: 85, vloer: 34 },
-    { naam: 'Opschaler', x: 91, vloer: 34 }, { naam: 'Opschaler', x: 95, vloer: 34 },
-    { naam: 'Pompoen', x: 89, vloer: 34 },   // Q 3-12: stond voor de kunstenaar (N op 73), nu na de opschalers
-    { naam: 'Bonusfolder', x: 22, vloer: 30 }, { naam: 'Bonusfolder', x: 48, vloer: 29 }, { naam: 'Bonusfolder', x: 67, vloer: 30 },
-    { naam: 'Bonusfolder', x: 88, vloer: 28 }, { naam: 'Bonusfolder', x: 93, vloer: 30 },
-    // Q 2-12: ook hoog in de lucht, zodat je er niet alleen overheen springt (bij de containerdaken, de kraan en de loods).
-    { naam: 'Bonusfolder', x: 30, vloer: 22 }, { naam: 'Bonusfolder', x: 41, vloer: 20 }, { naam: 'Bonusfolder', x: 53, vloer: 17 },
-    { naam: 'Bonusfolder', x: 62, vloer: 15 }, { naam: 'Bonusfolder', x: 76, vloer: 21 }, { naam: 'Bonusfolder', x: 84, vloer: 23 },
-    { naam: 'Meeuw', x: 24, vloer: 34 }, { naam: 'Meeuw', x: 51, vloer: 34 },
+    { naam: 'Opschaler', x: 36, vloer: 34 }, { naam: 'Opschaler', x: 41, vloer: 34 },
+    { naam: 'Opschaler', x: 52, vloer: 34 },
+    { naam: 'Opschaler', x: 76, vloer: 34 }, { naam: 'Opschaler', x: 80, vloer: 34 },
+    { naam: 'Opschaler', x: 91, vloer: 34 },
+    { naam: 'Pompoen', x: 86, vloer: 34 },   // Q 3-12: stond voor de kunstenaar (N op 73)
+    // Q 3-12: geen bonusfolders en geen meeuwen meer in Noord 3.
     { naam: 'Snoek', x: 67, vloer: 34 },
     // Het tuindorp: De Grondgraaier (Q 2-12: zo heet hij in het spel) komt met een cutscene en jaagt je op tot hij vastloopt
-    // voor het Zonnehuis. Onderweg (Q 2-12) staan overal eindeloze opschalers in de weg, en bonusfolders waaien rond.
+    // voor het Zonnehuis. Onderweg (Q 2-12) staan overal eindeloze opschalers in de weg.
     { naam: 'Grondgrijper', x: 103, vloer: 34, eind: 241, vastTekst: 'Ontsnapt?! Ik krijg jullie nog wel!' },
-    { naam: 'Opschaler', x: 112, vloer: 34 }, { naam: 'Opschaler', x: 115, vloer: 34 }, { naam: 'Opschaler', x: 119, vloer: 34 }, { naam: 'Opschaler', x: 123, vloer: 34 },
-    { naam: 'Opschaler', x: 129, vloer: 34 }, { naam: 'Opschaler', x: 133, vloer: 34 }, { naam: 'Opschaler', x: 137, vloer: 34 }, { naam: 'Opschaler', x: 142, vloer: 34 },
-    { naam: 'Opschaler', x: 148, vloer: 34 }, { naam: 'Opschaler', x: 153, vloer: 34 }, { naam: 'Opschaler', x: 157, vloer: 34 }, { naam: 'Opschaler', x: 162, vloer: 34 },
-    { naam: 'Opschaler', x: 166, vloer: 34 }, { naam: 'Opschaler', x: 170, vloer: 34 }, { naam: 'Opschaler', x: 174, vloer: 34 },
-    { naam: 'Opschaler', x: 179, vloer: 34 }, { naam: 'Opschaler', x: 182, vloer: 34 }, { naam: 'Opschaler', x: 185, vloer: 34 }, { naam: 'Opschaler', x: 190, vloer: 34 },
-    { naam: 'Opschaler', x: 194, vloer: 34 }, { naam: 'Opschaler', x: 198, vloer: 34 }, { naam: 'Opschaler', x: 202, vloer: 34 }, { naam: 'Opschaler', x: 206, vloer: 34 },
-    { naam: 'Opschaler', x: 210, vloer: 34 }, { naam: 'Opschaler', x: 214, vloer: 34 }, { naam: 'Opschaler', x: 218, vloer: 34 }, { naam: 'Opschaler', x: 221, vloer: 34 },
-    { naam: 'Opschaler', x: 223, vloer: 34 }, { naam: 'Opschaler', x: 227, vloer: 34 },
-    { naam: 'Bonusfolder', x: 194, vloer: 28 }, { naam: 'Bonusfolder', x: 126, vloer: 27 }, { naam: 'Bonusfolder', x: 144, vloer: 28 },
-    { naam: 'Bonusfolder', x: 229, vloer: 26 },
-    { naam: 'Bonusfolder', x: 116, vloer: 22 }, { naam: 'Bonusfolder', x: 136, vloer: 21 }, { naam: 'Bonusfolder', x: 186, vloer: 20 },
-    { naam: 'Bonusfolder', x: 208, vloer: 19 }, { naam: 'Bonusfolder', x: 226, vloer: 21 },
-    // Q 2-12 (3e ronde): bij het Zonnehuis nog meer opschalers en folders
-    { naam: 'Bonusfolder', x: 204, vloer: 23 }, { naam: 'Bonusfolder', x: 214, vloer: 17 }, { naam: 'Bonusfolder', x: 220, vloer: 22 },
+    { naam: 'Opschaler', x: 112, vloer: 34 }, { naam: 'Opschaler', x: 119, vloer: 34 },
+    { naam: 'Opschaler', x: 129, vloer: 34 }, { naam: 'Opschaler', x: 137, vloer: 34 },
+    { naam: 'Opschaler', x: 148, vloer: 34 }, { naam: 'Opschaler', x: 157, vloer: 34 },
+    { naam: 'Opschaler', x: 166, vloer: 34 }, { naam: 'Opschaler', x: 174, vloer: 34 },
+    { naam: 'Opschaler', x: 179, vloer: 34 }, { naam: 'Opschaler', x: 185, vloer: 34 }, { naam: 'Opschaler', x: 190, vloer: 34 },
+    { naam: 'Opschaler', x: 194, vloer: 34 }, { naam: 'Opschaler', x: 202, vloer: 34 },
+    { naam: 'Opschaler', x: 210, vloer: 34 }, { naam: 'Opschaler', x: 218, vloer: 34 },
+    { naam: 'Opschaler', x: 223, vloer: 34 },
     // Q 2-12 (3e ronde): vanaf de Grondgraaier liggen er pompoenen op de grond. Loop je ertegenaan, dan kaats je terug;
     // spring erop en je stuitert omhoog. Zo kun je niet zomaar doorrennen.
     { naam: 'Pompoen', x: 117, vloer: 34 }, { naam: 'Pompoen', x: 140, vloer: 34 }, { naam: 'Pompoen', x: 158, vloer: 34 },
