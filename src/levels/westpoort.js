@@ -56,7 +56,7 @@ export const westpoort = {
     { x: 27, vloer: 13, figuur: 'wp_pak_c', bezig: 'sloffen', zegt: 'Ik zit hier al elf jaar. Op dezelfde stoel. Fijne stoel.', wie: 'Pakmens' },
     { x: 33, vloer: 13, figuur: 'wp_stagiair', spiegel: true, bezig: 'eigen', zegt: 'Onbetaalde stage. Goed voor je cv, zeggen ze.', wie: 'Stagiair' },
     // 3e: prestatiemeting. Een rij bij de prikklok, iemand die zijn uren telt.
-    { x: 10, vloer: 20, figuur: 'wp_pak_c', spiegel: true, bezig: 'sloffen', ruimte: 1, zegt: 'In de rij voor de prikklok. Elke ochtend. Heerlijk vast.', wie: 'Pakmens' },
+    { x: 10, vloer: 20, figuur: 'wp_pak_a', spiegel: true, bezig: 'sloffen', ruimte: 1, zegt: 'In de rij voor de prikklok. Elke ochtend. Heerlijk vast.', wie: 'Pakmens' },
     { x: 12, vloer: 20, figuur: 'wp_beller', spiegel: true, bezig: 'eigen', zegt: 'Mijn wc-pauzes worden gemeten. Dat is goed voor de cijfers.', wie: 'Medewerker' },
     { x: 25, vloer: 20, figuur: 'wp_stagiair', bezig: 'eigen', zegt: 'Mijn score is 3,2. Van de 10. Dat is prima, zegt de app.', wie: 'Stagiair' },
     { x: 36, vloer: 20, figuur: 'wp_stapel', spiegel: true, bezig: 'eigen', zegt: 'Lunch aan je bureau. Dan hoef je niet te praten.', wie: 'Archivaris' },
@@ -71,9 +71,9 @@ export const westpoort = {
   aankomst: { prater: 1, afstand: 34, wacht: 500 },
   vanzelfPraten: [1],
   bordjes: [
-    { x: 2, y: 8, tekst: 'Westpoort. Maandag, 08:59' },
-    { x: 2, y: 15, tekst: '3e verdieping: Prestatiemeting' },
-    { x: 2, y: 22, tekst: '2e verdieping: Vergaderen' },
+    { x: 8, y: 8, tekst: 'Westpoort. Maandag, 08:59' },
+    { x: 9, y: 15, tekst: '3e verdieping: Prestatiemeting' },
+    { x: 8, y: 22, tekst: '2e verdieping: Vergaderen' },
     { x: 42, y: 30, tekst: 'Haven Amsterdam' },
     { x: 93, y: 30, tekst: 'Ruigoord ->' },
   ],
