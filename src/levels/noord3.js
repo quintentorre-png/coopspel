@@ -144,12 +144,8 @@ export const noord3 = {
   ],
   gesprekken: [
     [ // 1 werfbewoonster bij de pont (figuur naar een echt mens; Q 3-12: vertelt over werknemerscoöperaties)
-      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Welkom op de NDSM-werf! Hier bouwden ze vroeger schepen. Nu werken hier kunstenaars, makers en koks.' },
-      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Zie je die wankele mannetjes in pak, met een glazen kom als hoofd? Dat zijn eindeloze opschalers.' },
-      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Ze willen maar één ding: groeien. Meer filialen, grotere hallen, meer winst. Het is nooit genoeg.' },
-      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Een buurtzaak die precies goed is zoals hij is? Die kopen ze op en blazen ze op tot een keten. Tot ze over hun eigen groeicijfers struikelen.' },
-      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Wij doen het hier anders. Veel werkplaatsen op de werf zijn werknemerscoöperaties: wie er werkt, is samen de baas.' },
-      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Dat is echt belangrijk! De winst blijft bij de mensen die het werk doen. En een bedrijf dat van de werkers zelf is, koopt niemand zomaar op.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Welkom op de NDSM-werf! Die mannetjes in pak met een glazen kom als hoofd? Eindeloze opschalers. Ze blazen elke buurtzaak op tot een keten.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Wij doen het anders: hier zijn veel werknemerscoöperaties. Wie er werkt, is samen de baas. Zo belangrijk!' },
     ],
     [ // 2 kok bij Pllek
       { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Wij koken hier met groente die de supermarkt niet wil hebben. Krom is ook lekker!' },
