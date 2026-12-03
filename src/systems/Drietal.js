@@ -40,7 +40,7 @@ class Drietal {
     if (!this.binnen) {
       if (s.kamer && s.kamer.naam === this.kamer && !s.doorDeur && held.opGrond) {
         this.wacht += dt * 1000;
-        if (this.wacht > 700) this.komBinnen();
+        if (this.wacht > 700) { this.komBinnen(); this.binnenkomstFilm(); }
       }
       return;
     }
@@ -84,6 +84,43 @@ class Drietal {
         s.tweens.add({ targets: a, alpha: 1, duration: 220 });
         a.binnenGekomen = true;
         this.zegHoi(a, i === 0 ? 'Wacht op ons!' : 'Wij doen ook mee!');
+      });
+    });
+  }
+
+  // Q 3-12: zodra je Ru Paré binnenkomt begint een filmpje. Jij staat stil (filmbalken), de twee anderen komen
+  // binnen en lopen achter je, en dan beginnen de Ru Paré-vrouw en de Community Wealth Building man al tegen je te
+  // praten. Je hoeft niet eerst naar ze toe te lopen. Na het gesprek krijg je het zwaard (zwaardNaGesprek).
+  binnenkomstFilm() {
+    const s = this.scene; const held = s.held;
+    const gastheren = s.lvl.personen.filter((p) => p.eindigtLevel);
+    if (!gastheren.length || !s.levelData.missie) return;
+    s.inGesprek = true; s.filmBezig = true;
+    s.physics.pause(); held.setVelocity(0, 0); if (held.naloop) held.naloop();
+    gastheren.forEach((p) => { p.alGesproken = true; p.toonWolkje(false); });
+    const hud = s.hud && s.hud.add ? s.hud : s;
+    const balken = [0, 1].map((i) => hud.add.rectangle(0, i ? 224 : 0, 400, 20, 0x000000).setOrigin(0, i ? 0 : 1)
+      .setScrollFactor(0).setDepth(44));
+    hud.tweens.add({ targets: balken[0], y: 20, duration: 400, ease: 'Sine.out' });
+    hud.tweens.add({ targets: balken[1], y: 204, duration: 400, ease: 'Sine.out' });
+    // De anderen lopen naar hun plek achter je (het gewone meelopen staat stil tijdens een filmpje).
+    this.anderen.forEach((a, i) => {
+      s.time.delayedCall(250 + i * 650 + 250, () => {
+        if (!a.active) return;
+        // Niet buiten de kamer (vlak bij de deur is er weinig ruimte): dan wat dichter op elkaar.
+        const links = (s.kamer ? s.kamer.links : 0) + 14 + (this.anderen.length - 1 - i) * 22;
+        const doel = Math.max(held.x - AFSTAND[i], links);
+        this.speel(a, 'lopen'); a.setFlipX(doel < a.x);
+        s.tweens.add({ targets: a, x: doel, duration: Math.max(200, Math.abs(doel - a.x) / LOOP * 1000),
+          onComplete: () => { a.setFlipX(held.x < a.x); this.speel(a, 'stil'); } });
+      });
+    });
+    // Jij kijkt naar hen.
+    held.kijkt = gastheren[0].x < held.x ? -1 : 1; held.setFlipX(held.kijkt < 0);
+    s.time.delayedCall(2200, () => {
+      s.filmBezig = false; s.inGesprek = false;
+      s.startGesprek(s.levelData.missie, true, () => {
+        balken.forEach((b, i) => hud.tweens.add({ targets: b, y: i ? 224 : 0, duration: 300, onComplete: () => b.destroy() }));
       });
     });
   }

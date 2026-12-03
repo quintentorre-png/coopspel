@@ -282,8 +282,8 @@ export const nieuwwest = {
   // Het gesprek bij M (teksten van het Verhaal-spoor). Daarna krijg je het zwaard en is het level klaar.
   // Ru Paré-vrouw en de Community Wealth Building man geven je samen de missie en het zwaard (Q 1-12). Q 2-12: korter en minder om beurten.
   missie: [
-    { spreker: 'Jij', tekst: 'Ze zeiden dat ik me hier moest melden?' },
-    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Welkom in Ru Paré, {naam}! Vroeger een school, nu van de buurt. Hier regelen we het samen.' },
+    // Q 3-12: zij beginnen al te praten zodra je binnenkomt (filmpje in Drietal.js), dus zij spreken jou aan.
+    { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daar ben je, {naam}! Welkom in Ru Paré. Vroeger een school, nu van de buurt. Hier regelen we het samen.' },
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Samen eigenaar, samen beslissen. En wat het oplevert, blijft in de wijk.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Maar sommigen willen dat tegenhouden. In Oost kopen beleggers de huizen op. Daar moeten jullie heen.' },
     { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Daarom krijgen jullie coöperatieve wapens: een zwaard, bokshandschoenen en twee zonneschijven.' },
