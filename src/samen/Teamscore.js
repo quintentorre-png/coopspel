@@ -6,6 +6,7 @@
 // een naam als 'Q & Bart'. Dubbel insturen is niet erg: de database bewaart alleen de hoogste.
 import { kamer } from './Kamer.js';
 import { spelerCode, stuurScore, onthoudTeam } from '../systems/Ranglijst.js';
+import { isCheatNaam } from '../systems/Naam.js';
 
 const ontvangen = new Map();          // 'wereld|code' -> { code, naam, punten, t }
 const WACHT_MS = 4500;                // zo lang wachten op de scores van de anderen
@@ -57,6 +58,8 @@ export async function stuurWereldScore(wereld, punten) {
   const codes = team.map((s) => (s === kamer.ik ? ik.code : (s.code || s.id)));
   const som = codes.reduce((a, c) => a + (c === ik.code ? punten : ((ontvangen.get(`${wereld}|${c}`) || {}).punten || 0)), 0);
   const naam = team.map((s) => s.naam || 'buurtgenoot').join(' & ');
+  // Speelt er iemand met de cheatcode unlockall in het team? Dan telt de teamscore niet mee (Q 3-12).
+  if (isCheatNaam() || team.some((s) => isCheatNaam(s.naam))) return { team: n };
   const id = await teamCode(codes);
   onthoudTeam(n, id);
   await stuurScore(`${wereld}_${n}`, som, { speler: id, naam }).catch(() => {});

@@ -4,7 +4,7 @@
 //
 // De twee codes hieronder zijn OPENBAAR en daarvoor gemaakt (de 'anon/publishable key'). Nooit de geheime sleutel hier zetten.
 // Zonder codes (of met &nep in de link) doet de ranglijst alsof, met verzonnen spelers, zodat je hem toch kunt bekijken.
-import { haalNaam } from './Naam.js';
+import { haalNaam, isCheatNaam } from './Naam.js';
 
 const URL = 'https://ifvsqfeqopussnuwomfh.supabase.co';
 const SLEUTEL = 'sb_publishable_Cq09jFKQFhl8_rypsHQP2A_Z_6n-zbf';
@@ -95,6 +95,7 @@ function nepLijst(lijst) {
 export async function stuurScore(wereld, punten, opties = null) {
   punten = Math.max(0, Math.round(punten || 0));
   if (!punten) return false;
+  if (isCheatNaam()) return false;   // cheatcode unlockall: telt niet mee (Q 3-12)
   if (nep()) {
     let eigen = {};
     try { eigen = JSON.parse(localStorage.getItem(NEPSCORES)) || {}; } catch (e) { /* niks */ }
@@ -117,6 +118,7 @@ export function verstuurWachtend() {
   bezig = (async () => {
     const w = leesWacht();
     let gelukt = true;
+    if (isCheatNaam()) { schrijfWacht({}); return false; }   // cheatcode unlockall: niks insturen
     for (const [wereld, waarde] of Object.entries(w)) {
       const team = typeof waarde === 'object' && waarde ? waarde : null;
       try {
