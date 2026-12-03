@@ -4,7 +4,7 @@
 // de void zelf (pakmensen, Twijfels en een Grijze kopie van jezelf, en halverwege gaan de lichten uit).
 // Je hebt je zwaard gewoon bij je (Q 1-12 avond), en knuffelen mag ook: een geknuffelde vijand gaat in één knuffel om.
 // De hoopmeter bovenin: elke vijand die omgaat vult hem, word je geraakt dan loopt er een stukje uit. Vol = volgende wave.
-// Elke gehaalde wave geeft de kerk meer kleur terug. De bewoners staan op het balkon en moedigen je aan,
+// Tijdens de waves glitcht de kleur steeds vaker en langer naar binnen (Q 3-12); pas na de laatste blijft hij. De bewoners staan op het balkon en moedigen je aan,
 // tussen de waves gooien ze je een hartje toe. Na de laatste wave: Radicale Hoop.
 // Ga je knock-out, dan begin je weer bij de wave waar je was.
 //
@@ -24,21 +24,19 @@ import { schaduwmaatjes } from './Schaduwmaatjes.js';
 // Q 2-12: elke golf eigen wezens (niks dubbel), en veel vijanden die schieten.
 // Q 3-12: begin bij Oost (geen Nieuw-West meer), elke golf 1,5x zo lang (doel), alleen vijanden die echt in het spel
 // zitten, en elke vijand uit die wereld komt minstens één keer langs (eerst allemaal één keer, dan willekeurig).
-// Niet in de kerk: vissen (springen uit het water), voertuigen en dingen waar je op staat, en de bazen.
+// Niet in de kerk: GEEN dieren (Q 3-12, ook geen vogels of ratten), geen voertuigen of dingen waar je op staat, geen bazen.
 const WAVES = [
-  { naam: 'Oost', soorten: [['Speculant', 3], ['Melker', 2], ['Wurgcontract', 2], ['Huizenbubbel', 2], ['Huisjeskoe', 1],
-    ['Rat', 1], ['Parkiet', 1], ['Reiger', 1], ['Marktreiger', 1], ['Aalscholver', 1]], tegelijk: 5, doel: 12, pauze: 1.2,
+  { naam: 'Oost', soorten: [['Speculant', 3], ['Melker', 2], ['Wurgcontract', 2], ['Huizenbubbel', 2], ['Huisjeskoe', 1]], tegelijk: 5, doel: 12, pauze: 1.2,
     juich: 'Geen huis te koop hier. Wel een knuffel!' },
-  { naam: 'Zuidoost', soorten: [['Olievreter', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1], ['Olievat', 1],
-    ['Kauw', 1], ['Kraai', 1]], tegelijk: 6, doel: 14, pauze: 1.1,
+  { naam: 'Zuidoost', soorten: [['Olievreter', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1], ['Olievat', 1]], tegelijk: 6, doel: 14, pauze: 1.1,
     juich: 'Kijk, de ramen krijgen kleur!' },
   { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1],
-    ['Supermarkt', 1], ['Meeuw', 1]], tegelijk: 6, doel: 15, pauze: 1,
+    ['Supermarkt', 1]], tegelijk: 6, doel: 15, pauze: 1,
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
   { naam: 'De Angst', soorten: [['Twijfel', 3], ['Systeemverdediger', 3], ['Geldgraaier', 2]], tegelijk: 7, doel: 18, pauze: 0.9,
     kopie: true, donker: true, schaduwen: true },   // Q 2-12: als laatste je twee buren als schaduw (Schaduwmaatjes.js)
 ];
-const VLIEGERS = ['Meeuw', 'Lobby', 'Twijfel', 'Parkiet', 'Reiger'];
+const VLIEGERS = ['Lobby', 'Twijfel'];
 const AANMOEDIGING = ['Hoop!', 'Samen!', 'Ja!', 'Dóórgaan!', 'Knuffel ze!', 'Wij zijn er nog!'];
 
 // Waar was je (onthouden binnen dit spel, ook na knock-out).
@@ -71,7 +69,7 @@ class Ceremonie {
     if (z.has('hoopnu')) { s.time.delayedCall(300, () => geefHoop(s)); return; }
     // De eerste keer: de ceremoniemeester legt het uit. Na een knock-out: meteen verder.
     s.time.delayedCall(600, () => {
-      if (start > 0) { this.kleur = start * 0.18; this.startWave(start); return; }
+      if (start > 0) { this.startWave(start); return; }
       s.startGesprek(this.uitleg(), false, () => this.startWave(0));
     });
   }
@@ -222,7 +220,7 @@ class Ceremonie {
     geluid.effect('munt', { toon: 1.4 });
     s.cameras.main.flash(300, 255, 255, 255);
     const laatste = this.wave >= WAVES.length - 1;
-    this.doelKleur = laatste ? 1 : (this.wave + 1) * 0.18;
+    this.doelKleur = laatste ? 1 : 0;   // Q 3-12: geen vaste kleur per golf, wel steeds meer kleurflitsen (bijwerken)
     if (laatste) { this.toonMeter(false); s.time.delayedCall(900, () => this.einde()); return; }
     // De bewoners juichen en gooien een hartje.
     const p = this.bewoner();
@@ -254,9 +252,21 @@ class Ceremonie {
 
   bijwerken(dt) {
     const s = this.s; const held = s.held;
-    // Kleur komt langzaam terug.
+    // Kleur komt langzaam terug (aan het eind). Tijdens de golven glitcht de kleur naar binnen: hoe verder je bent,
+    // hoe vaker en langer (Q 3-12).
     if (this.doelKleur != null) this.kleur += (this.doelKleur - this.kleur) * Math.min(1, dt * 1.5);
-    zetKleur(this.fx, this.kleur);
+    let flits = 0;
+    if (this.bezig && this.doelKleur !== 1 && !s.inGesprek) {
+      const v = Phaser.Math.Clamp((this.wave + this.hoop) / WAVES.length, 0, 1);
+      this.glitchNa = (this.glitchNa ?? 2) - dt;
+      if (this.glitchNa <= 0) {
+        this.glitch = 0.1 + Math.random() * 0.15 + v * (0.3 + Math.random() * 0.7);
+        this.glitchNa = this.glitch + Phaser.Math.Linear(4.5, 0.8, v) * (0.6 + Math.random() * 0.8);
+        s.cameras.main.shake(70, 0.002 + v * 0.002);
+      }
+      if (this.glitch > 0) { this.glitch -= dt; flits = 0.75 + v * 0.25; }
+    }
+    zetKleur(this.fx, Math.max(this.kleur, flits));
     // Traag door een Twijfel.
     if (s.traagTot && s.time.now < s.traagTot) held.snelheidsFactor = Math.min(held.snelheidsFactor, 0.4);
     // De hoopmeter.

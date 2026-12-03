@@ -194,6 +194,9 @@ export class Dialoog {
       if (!s) { k.setVisible(false); return; }
       k.setVisible(true).setText(s.tekst).setColor(KLEUR[s.soort])
         .setPosition(this.tekstX + s.x * this.letterB, this.tekstY + s.r * this.regelH);
+      // Hoop gloeit (Q 3-12): een witte gloed eromheen, die ook in zwart-wit te zien is.
+      if (s.soort === 'h') k.setShadow(0, 0, '#ffffff', 4, false, true).setFontStyle('bold');
+      else k.setShadow(0, 0, '#000000', 0, false, false).setFontStyle('normal');
     });
   }
 }

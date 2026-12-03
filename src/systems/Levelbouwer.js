@@ -288,6 +288,25 @@ export function bouwLevel(scene, level) {
       const x0 = q.x;
       scene.tweens.add({ targets: q, x: x0 + 16, duration: 5200, yoyo: true, repeat: -1, ease: 'Sine.inOut', delay: Phaser.Math.Between(0, 900),
         onYoyo: () => q.setFlipX(true), onRepeat: () => q.setFlipX(false) });
+    } else if (bezig === 'sloffen') {
+      // Q 3-12 (Westpoort): sloffen. Langzaam heen en weer met de loopanimatie op halve snelheid, af en toe stilstaan
+      // (benen bij elkaar) en dan weer verder. Elk op eigen tempo, nooit in de maat.
+      const x0 = q.x; const ruimte = (o.ruimte ?? 1.5) * TEGEL; const snel = 12 + Math.random() * 8;
+      let doel = x0 + (Math.random() < 0.5 ? -ruimte : ruimte);
+      const loop = () => {
+        if (!q.active) return;
+        const kant = doel > q.x ? 1 : -1;
+        q.setFlipX(kant < 0);
+        q.play({ key: `${o.figuur}_stil`, timeScale: 0.5 + Math.random() * 0.15 });
+        scene.tweens.add({ targets: q, x: doel, duration: (Math.abs(doel - q.x) / snel) * 1000, onComplete: () => {
+          if (!q.active) return;
+          q.anims.stop(); q.setFrame(4);
+          doel = doel > x0 ? x0 - ruimte * (0.4 + Math.random() * 0.6) : x0 + ruimte * (0.4 + Math.random() * 0.6);
+          scene.time.delayedCall(rnd() * 0.6, loop);
+        } });
+      };
+      q.setFrame(4);
+      scene.time.delayedCall(Phaser.Math.Between(0, 2500), loop);
     } else if (bezig === 'eigen') {
       // Eigen bezigheid uit de eigen animatie (bijv. een slokje koffie), af en toe en niet in de maat met anderen.
       const doe = () => {

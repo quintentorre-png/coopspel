@@ -16,7 +16,7 @@ export const ruigoord = {
   klaarTekst: 'Radicale hoop!',
   kamers: [{ naam: 'ruigoord', vanX: 0, totX: 131 }],
   tegelsoorten: [{ soort: 'park', vanX: 41 }],
-  systemen: [grijzeWereld({ depri: true, glitchVanaf: 0, kleurVan: 50, kleurTot: 112 })],
+  systemen: [grijzeWereld({ depri: true, glitchVanaf: 0, glitchTot: 112 })],   // Q 3-12: geen langzame kleur meer, kleur glitcht naar binnen
   naMissieDoe: (scene) => vraagOfKlaar(scene),   // na het praten met de ceremoniemeester: "Ben je er klaar voor?" (Q 2-12)
   maatjesPlek: [108, 111],                        // je buren staan bij de kerkdeur; binnen kun je niet ruilen (Q 2-12)
   praters: ['rg_kunstenaar', 'rg_poppenmaker', 'rg_muzikant', 'rg_tuinvrouw'],
