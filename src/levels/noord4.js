@@ -58,7 +58,7 @@ export const noord4 = {
     { naam: 'Opschaler', x: 52, vloer: 34 }, { naam: 'Opschaler', x: 55, vloer: 34 }, { naam: 'Opschaler', x: 98, vloer: 34 },
     // Het veld van NoordOogst (design-pass 1-12): de gifspuiten staan op verschillende hoogtes (veld, kasdak, bijenkast)
     // en hun gifplassen liggen precies waar je wilt landen. De pompoen stuitert je over de sloot, de bonenrank brengt je hoog.
-    { naam: 'Gifspuit', x: 131, vloer: 34 }, { naam: 'Gifspuit', x: 171, vloer: 34 }, { naam: 'Pompoen', x: 174.5, vloer: 34 },
+    { naam: 'Gifspuit', x: 131, vloer: 34 }, { naam: 'Gifspuit', x: 171, vloer: 34 },   // Q 3-12: pompoenen uit het spel
     { naam: 'Gifspuit', x: 186, vloer: 34 }, { naam: 'Gifspuit', x: 191, vloer: 27 }, { naam: 'Gifspuit', x: 206, vloer: 34 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 8, vloer: 34 }, { naam: 'Noorderling', x: 27, vloer: 34 }, { naam: 'Noorderling', x: 62, vloer: 34 },
