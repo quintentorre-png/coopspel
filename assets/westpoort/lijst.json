@@ -19,7 +19,8 @@
   "portret_wp_stapel": "portretten/portret_wp_stapel.png",
   "portret_wp_stagiair": "portretten/portret_wp_stagiair.png",
   "portret_wp_beller": "portretten/portret_wp_beller.png",
-  "portret_wp_pak_b": "portretten/portret_wp_pak_c.png"
+  "portret_wp_pak_b": "portretten/portret_wp_pak_c.png",
+  "wantrouw_glas": "../ceremonie/vijanden/wantrouw_glas.png"
  },
  "stroken": {
   "wp_collega": {
@@ -283,9 +284,9 @@
    "strook": "vijand_Wantrouwen_gooien",
    "frames": [
     0,
-    8
+    16
    ],
-   "fps": 12,
+   "fps": 14,
    "herhaal": false
   },
   "vijand_Wantrouwen_ko": {
