@@ -65,7 +65,8 @@ export function veiligBij(scene, plek) {
     return !vijanden.some((v) => Math.abs(v.x - x) < VIJAND_AFSTAND && Math.abs(v.y - plek.y) < 80);
   };
   for (const zonderVijand of [true, false]) {
-    for (let d = 0; d < 60; d++) {
+    // Zonder vijand zoeken we hooguit 12 tegels ver (Q 3-12: niet ineens ver terug of juist voorbij het water).
+    for (let d = 0; d < (zonderVijand ? 12 : 60); d++) {
       for (const tx of d ? [tx0 - d, tx0 + d] : [tx0]) {
         const r = kolom(tx);
         if (r !== null && (!zonderVijand || vrij(tx))) return { x: d ? tx * TEGEL + TEGEL / 2 : plek.x, y: r * TEGEL };
