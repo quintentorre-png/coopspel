@@ -43,7 +43,8 @@ class Hal {
     this.aan = false;
   }
 
-  get ik() { return { id: kamer.ik.id, naam: haalNaam() || 'Buurtgenoot' }; }
+  // Nog geen naam ingevuld (staat nog op het startscherm)? Dan sturen we een lege naam, niet 'Buurtgenoot'.
+  get ik() { return { id: kamer.ik.id, naam: haalNaam() }; }
 
   start() {
     if (this.aan) return;
@@ -65,7 +66,7 @@ class Hal {
     if (soort === 'weg') { this.online.delete(m.id); this.meld('lijst'); return; }
     if (soort === 'hier') {
       const nieuw = !this.online.has(m.id);
-      this.online.set(m.id, { id: m.id, naam: String(m.naam || '?').slice(0, 14), waar: String(m.waar || '').slice(0, 40), kamer: m.kamer || null, laatst: performance.now() });
+      this.online.set(m.id, { id: m.id, naam: String(m.naam || '').slice(0, 14), waar: String(m.waar || '').slice(0, 40), kamer: m.kamer || null, laatst: performance.now() });
       if (m.vraag) this.zegHier(false);   // nieuwkomer: meteen terug-groeten
       this.meld('lijst', nieuw ? m.id : null);
       return;
@@ -73,7 +74,7 @@ class Hal {
     if (m.aan !== this.ik.id) return;   // niet voor mij
     const wie = this.online.get(m.id);
     if (wie) wie.laatst = performance.now();
-    const naam = String(m.naam || (wie && wie.naam) || '?').slice(0, 14);
+    const naam = String(m.naam || (wie && wie.naam) || 'Iemand').slice(0, 14);
     if (soort === 'bericht') {
       const tekst = String(m.tekst || '').slice(0, MAX_TEKST);
       if (!tekst) return;
