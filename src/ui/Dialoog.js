@@ -16,7 +16,7 @@ const LETTERS_PER_SEC = 45;
 const SNEL_LETTERS_PER_SEC = 110; // na een druk tijdens het schrijven
 const LEZEN_MIN = 0;              // zo lang staat een vol vakje minstens in beeld
 const LEZEN_PER_LETTER = 0.01;    // plus een beetje per letter
-const LEZEN_MAX = 0.9;
+const LEZEN_MAX = 0.55;
 
 export class Dialoog {
   constructor(scene) {
