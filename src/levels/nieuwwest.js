@@ -35,7 +35,7 @@ export const nieuwwest = {
   wisselVanaf: 326,
   maatjesPlek: [337.5, 339.5],
   // Na haar gesprek ("probeer maar!") rent de volgende van het drietal naar je toe en ruilen jullie, met een grote
-  // onthulling van wie je nu bent (systems/Wisselfilm.js). Daarna staan er vier zakenmensen om het uit te proberen.
+  // onthulling van wie je nu bent (systems/Wisselfilm.js). Q 3-12: 2x zoveel zakenmensen, zes vóór haar en acht erna.
   wisselFilm: { prater: 6 },
   vaardigheden: { zwaard: false }, // dubbelsprong mag wel (Q, ronde 5)
   zwaardNaGesprek: true,
@@ -177,7 +177,7 @@ export const nieuwwest = {
     "#                                                                                                                                ooooooooooooo                   ooooooo                                 ooooooooooo                                       ##                      ###########              oooooo                                                                                    ",
     "#                                                                                                                                                                                                                                                 D        ##                      ###########                                                                                                        ",
     "#                                                                                                                                                                                                                                                          ##                      ###########                                                                                                        ",
-    "#                   a                   C a   N   a                m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z        z      z  m        C    N                  z       z       z       z             ",
+    "#                   a                   C a   N   a                m          a           q w  C     z      m    q    N         q w   z       q       C  y    m                 y             fN  y                    C    y   N    y   C                 ##  D             M   D ###########   D  C       z   z    z  z   z  m  z     C    N            z     z     z    z    z    z    z    z      ",
     "#################################   ######################     #################################################################################################         ###############################             #################################################################################################################################################################################",
     "#################################   ######################     #################################################################################################         ###############################             #################################################################################################################################################################################",
   ],
