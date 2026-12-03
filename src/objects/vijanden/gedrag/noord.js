@@ -615,27 +615,52 @@ function tekenKlauw(v, railY) {
 // dan kost dat een hartje. Daarna ligt hij zwartgeblakerd knock-out. Eén klap vooraf en hij gaat meteen knock-out.
 // Q 2-12 (3e ronde): eerst kuiert hij rustig heen en weer. Ziet hij je, dan gaat het lontje aan (getekend: het brandt
 // zichtbaar korter, staatExtra 'lont'), wordt hij geagiteerd en stuitert hij snel op je af, knippert steeds sneller en knalt.
-export const kiloknaller = ({ zicht = 170, sprong = 200, snelheid = 120, pauze = 240, lontMs = 3200, straal = 38, kuier = 22 } = {}) => () => ({
-  start(v) { v.lont = -1; v.wacht = pauze; v.landde = true; v.richting = Math.random() < 0.5 ? -1 : 1; },
+// Q 3-12: niet meer meteen rood zodra je in beeld komt. Hij knippert altijd zachtjes (het is een bom), heeft je pas door
+// als je een tijdje dichtbij bent (merkMs), schrikt dan eerst zichtbaar op (sprongetje, uitroepteken, even kijken)
+// en pas daarna gaat het lontje aan. Rood knipperen komt pas aan het eind van het lontje.
+export const kiloknaller = ({ zicht = 125, merkMs = 1100, schrikMs = 800, sprong = 200, snelheid = 120, pauze = 240, lontMs = 3200, straal = 38, kuier = 22 } = {}) => () => ({
+  start(v) { v.lont = -1; v.wacht = pauze; v.landde = true; v.richting = Math.random() < 0.5 ? -1 : 1; v.merkt = 0; v.schrik = -1; v.knipT = Math.random() * 1400; },
   bijwerken(v, dt) {
     const h = v.held; const dx = h.x - v.x;
+    const ms = dt * 1000;
     if (v.lont < 0) {
-      if (Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 90) {
-        v.lont = lontMs; v.staatExtra = 'lont'; v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Kiloknaller!', 'Op = op!', 'Alles moet weg!', 'Halve prijs!']));
-        if (v.artSleutel && v.scene.anims.exists(v.artSleutel + '_lont')) v.anims.play(v.artSleutel + '_lont', true);
-      } else {
-        // rustig kuieren rond zijn plek
-        if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
-        else if (Math.abs(v.x - v.thuis.x) > 40) v.richting = Math.sign(v.thuis.x - v.x);
-        else if (v.body.blocked.down && !grondVoor(v)) v.richting *= -1;   // op een dak: niet van de rand kuieren
-        if (v.body.blocked.down) v.setVelocityX(v.richting * kuier);
+      // Schrikken: stilstaan, sprongetje met uitroepteken, naar je kijken. Daarna pas het lontje aan.
+      if (v.schrik >= 0) {
+        v.schrik -= ms;
+        if (v.body.blocked.down) v.setVelocityX(0);
+        v.richting = Math.sign(dx) || 1;
+        if (v.schrik < 0) {
+          v.lont = lontMs; v.staatExtra = 'lont'; v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Kiloknaller!', 'Op = op!', 'Alles moet weg!', 'Halve prijs!']));
+          if (v.artSleutel && v.scene.anims.exists(v.artSleutel + '_lont')) v.anims.play(v.artSleutel + '_lont', true);
+        }
         return;
       }
+      // Altijd een zacht knipperlichtje: het blijft een bom.
+      v.knipT += ms;
+      if (v.knipT % 1400 < 140) v.setTint(0xffe2b0); else v.clearTint();
+      const ziet = Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 70;
+      v.merkt = ziet ? v.merkt + ms : Math.max(0, v.merkt - ms * 2);
+      if (v.merkt >= merkMs) {
+        v.schrik = schrikMs; v.clearTint();
+        v.richting = Math.sign(dx) || 1;
+        v.setVelocity(0, v.body.blocked.down ? -150 : v.body.velocity.y);
+        const sx = v.scaleX; const sy = v.scaleY;
+        v.scene.tweens.add({ targets: v, scaleY: sy * 1.2, scaleX: sx * 0.88, duration: 110, yoyo: true });
+        v.scene.roep(v, '!');
+        return;
+      }
+      // rustig kuieren rond zijn plek
+      if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
+      else if (Math.abs(v.x - v.thuis.x) > 40) v.richting = Math.sign(v.thuis.x - v.x);
+      else if (v.body.blocked.down && !grondVoor(v)) v.richting *= -1;   // op een dak: niet van de rand kuieren
+      if (v.body.blocked.down) v.setVelocityX(v.richting * kuier);
+      return;
     }
     v.lont -= dt * 1000;
     // knipperen: hoe korter het lontje, hoe sneller
-    const tik = Math.max(70, v.lont / 6);
-    if (Math.floor(v.lont / tik) % 2 === 0) v.setTint(0xff6a4a); else v.clearTint();
+    // eerst warm oranje, pas in de laatste 1,2 seconde rood
+    const tik = Math.max(70, v.lont / 5);
+    if (Math.floor(v.lont / tik) % 2 === 0) v.setTint(v.lont > 1200 ? 0xffb070 : 0xff6a4a); else v.clearTint();
     if (v.anims) v.anims.timeScale = 1 + 2.5 * (1 - Math.max(0, v.lont) / lontMs);   // het lontje sist steeds feller
     if (v.lont <= 0) { this.boem(v); return; }
     if (!v.body.blocked.down) { v.landde = false; return; }
