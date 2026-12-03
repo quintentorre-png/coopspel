@@ -26,7 +26,14 @@ const VIJANDWOORDEN = ['makelaars?', 'ratten', 'rat', 'meeuwen', 'meeuw', 'zaken
   'wurgcontracten', 'wurgcontract', 'beleggers?', 'speculanten', 'speculant', 'ja-knikkers?', 'olievreters?', 'opkoopbrieven', 'huurverhogers?',
   'lobbypakken', 'leegstandsspoken', 'fatbikes?', 'kiloknallers?', 'grondgrijpers?', 'Grondgraaier', 'grondgraaier', 'eindeloze opschalers', 'bonusfolders?', 'snoepmechs?', 'gifspuiten', 'gifspuit', 'opschalers?',
   // Zuidoost (Q 1-12)
-  'rendementdenkers?', 'datacentrales?', 'olievaten', 'olievat', 'energieprijzen', 'energieprijs', 'kraaien', 'kauwen', 'lobby\'s'];
+  'rendementdenkers?', 'datacentrales?', 'olievaten', 'olievat', 'energieprijzen', 'energieprijs', 'kraaien', 'kauwen', 'lobby\'s',
+  // Q 3-12: elke vijand die in een tekst genoemd wordt, krijgt kleur
+  'snoepautomaten', 'snoepautomaat', 'mini-supermarkten', 'supermarkten', 'supermarkt', 'containers?', 'voedselverspillers?',
+  'huizenbubbels?', 'stuiterbubbels?', 'melkers?', 'scooters?', 'deelscooters?', 'sloopkogels?', 'fossiele lobby', 'lobby',
+  'technocraten', 'technocraat', 'schimmelwoningen', 'schimmelwoning', 'leegstandspook', 'antikraakhond(?:en)?', 'vakantiekoffers?',
+  'folderjongens?', 'maatpakjes?', 'winkelwagen(?:s|tjes?)?', 'winkelkar(?:ren)?', 'roetwolk(?:en)?', 'pijpleidingworm(?:en)?',
+  'meteropnemers?', 'boorrobots?', 'graaimachines?', 'graaimeeuwen?', 'sproeidrones?', 'asfaltwals(?:en)?', 'lobbypak',
+  'prijsballon(?:nen)?', 'prikbubbels?', 'prikfles(?:sen)?', 'opkoopbrief', 'mini-bulldozers?', 'bulldozers?', 'snoeken', 'aalscholvers?', 'parkieten', 'reigers'];
 
 // Krachten (Q 1-12), ook met hoofdletter aan het begin van een zin.
 const KRACHTWOORDEN = ['de kracht van (?:woon|energie|voedsel)coöperaties', 'kracht van (?:woon|energie|voedsel)coöperaties',
