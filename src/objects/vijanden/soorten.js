@@ -11,7 +11,7 @@ import { graaien } from './gedrag/zuid.js';
 import { twijfel, grijzeKopie, paniekzaaier, doemscroller, wantrouwen } from './gedrag/ceremonie.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney, gierigaard } from './gedrag/zuidoost.js';
-import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, voedselverspillers, opschaler, pontVaart, pontDek, pontGanger, pompoen, bonusfolder, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
+import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, voedselverspillers, opschaler, pontVaart, pontDek, pontGanger, pompoen, dwarsligger, bonusfolder, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
@@ -290,6 +290,9 @@ const LIJST = [
   // Reuzenpompoen (design-pass 1-12): stuiterkussen uit de moestuin. Land erop en je springt hoog.
   { naam: 'Pompoen', level: 'Noord', b: 32, h: 30, kleur: 0xe07a1a, onkwetsbaar: true, schade: 0, knuffel: false, pogoBaar: false,
     zwaartekracht: false, botst: false, vast: true, kracht: 620, gedrag: [pompoen()] },
+  // De Dwarsligger (Q 3-12): houten biels dwars over het pad in Noord 3. Geen levens, geen schade, zit alleen in de weg.
+  { naam: 'Dwarsligger', level: 'Noord', b: 40, h: 26, kleur: 0x5a3a22, onkwetsbaar: true, schade: 0, knuffel: false, pogoBaar: false,
+    zwaartekracht: false, botst: false, vast: true, blokkeert: true, gedrag: [dwarsligger()] },
   // Gekozen vijanden van Noord (Q 1-12, vijandenthread ronde 3).
   // Kiloknallers A, B en C: stuiteren op je af met een brandend lontje en ontploffen (een hartje als je dichtbij bent).
   { naam: 'Kiloknaller', level: 'Noord', b: 22, h: 30, kleur: 0xd2122e, levens: 1, knuffel: 'ko', schade: 1,

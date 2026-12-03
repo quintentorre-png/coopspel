@@ -63,7 +63,7 @@ export const noord3 = {
     { naam: 'Opschaler', x: 52, vloer: 34 },
     { naam: 'Opschaler', x: 76, vloer: 34 }, { naam: 'Opschaler', x: 80, vloer: 34 },
     { naam: 'Opschaler', x: 91, vloer: 34 },
-    { naam: 'Pompoen', x: 86, vloer: 34 },   // Q 3-12: stond voor de kunstenaar (N op 73)
+    { naam: 'Dwarsligger', x: 86, vloer: 34 },   // Q 3-12: dwarsliggers vervangen de pompoenen (pompoenen uit het spel)
     // Q 3-12: geen bonusfolders en geen meeuwen meer in Noord 3.
     { naam: 'Snoek', x: 67, vloer: 34 },
     // Het tuindorp: De Grondgraaier (Q 2-12: zo heet hij in het spel) komt met een cutscene en jaagt je op tot hij vastloopt
@@ -77,10 +77,11 @@ export const noord3 = {
     { naam: 'Opschaler', x: 194, vloer: 34 }, { naam: 'Opschaler', x: 202, vloer: 34 },
     { naam: 'Opschaler', x: 210, vloer: 34 }, { naam: 'Opschaler', x: 218, vloer: 34 },
     { naam: 'Opschaler', x: 223, vloer: 34 },
-    // Q 2-12 (3e ronde): vanaf de Grondgraaier liggen er pompoenen op de grond. Loop je ertegenaan, dan kaats je terug;
-    // spring erop en je stuitert omhoog. Zo kun je niet zomaar doorrennen.
-    { naam: 'Pompoen', x: 117, vloer: 34 }, { naam: 'Pompoen', x: 140, vloer: 34 }, { naam: 'Pompoen', x: 158, vloer: 34 },
-    { naam: 'Pompoen', x: 196, vloer: 34 }, { naam: 'Pompoen', x: 224, vloer: 34 },
+    // Q 3-12: dwarsliggers in plaats van pompoenen. Ze liggen dwars over de straat (geen levens, geen schade) en
+    // houden je op terwijl de Grondgraaier achter je aan zit. Eén ligt boven op een dak.
+    { naam: 'Dwarsligger', x: 117, vloer: 34 }, { naam: 'Dwarsligger', x: 140, vloer: 34 }, { naam: 'Dwarsligger', x: 158, vloer: 34 },
+    { naam: 'Dwarsligger', x: 196, vloer: 34 }, { naam: 'Dwarsligger', x: 224, vloer: 34 },
+    { naam: 'Dwarsligger', x: 191, vloer: 25.06 },
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 5, vloer: 34 }, { naam: 'Noorderling', x: 26, vloer: 34 }, { naam: 'Noorderling', x: 38, vloer: 34 },
     { naam: 'Noorderling', x: 77, vloer: 34 },

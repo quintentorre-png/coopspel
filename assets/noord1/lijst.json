@@ -287,6 +287,12 @@
    "b": 160,
    "h": 160,
    "schaal": 0.8
+  },
+  "vijand_Dwarsligger": {
+   "bestand": "vijanden/vijand_Dwarsligger.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
   }
  },
  "anims": {
@@ -1054,6 +1060,24 @@
    ],
    "fps": 1,
    "herhaal": false
+  },
+  "vijand_Dwarsligger_stil": {
+   "strook": "vijand_Dwarsligger",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 3,
+   "herhaal": true
+  },
+  "vijand_Dwarsligger_gooien": {
+   "strook": "vijand_Dwarsligger",
+   "frames": [
+    0,
+    16
+   ],
+   "fps": 12,
+   "herhaal": false
   }
  },
  "raakvlakken": {
@@ -1077,6 +1101,9 @@
   },
   "vijand_Voedselverspillers": {
    "onder": 9
+  },
+  "vijand_Dwarsligger": {
+   "onder": 2
   }
  },
  "lagen": [

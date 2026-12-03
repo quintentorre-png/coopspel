@@ -1365,3 +1365,31 @@ export const voedselverspillers = ({ pauze = 1500, ladenMs = 800, gooiMs = 1100,
     [...v.scene.projectielen].forEach((p) => p.active && !p.teruggeslagen && p.weg());
   },
 });
+
+// De Dwarsligger (Q 3-12, "Vijf vijanden voor Noord"): een houten biels die dwars over het pad ligt en de transitie
+// tegenhoudt. Geen levens en geen schade: hij zit alleen in de weg (soort.blokkeert), ook als de Grondgraaier achter
+// je aan zit. Kom je dichtbij, dan komt hij mopperend overeind en ploft weer neer. Slaan helpt niet: hij wiebelt even.
+const DWARS = ['Hier kom je niet langs.', 'Dat doen we hier niet zo.', 'Nee.', 'Eerst maar eens zien.', 'Ik lig hier prima.', 'Waarom zou ik opzij gaan?'];
+export const dwarsligger = ({ ziet = 72, pauze = 3200 } = {}) => () => ({
+  start(v) { v.setDepth(5); v.wacht = Math.random() * 1500; v.basisX = v.scaleX; v.basisY = v.scaleY; },
+  bijwerken(v, dt) {
+    v.setVelocity(0, 0);
+    v.wacht -= dt * 1000;
+    const h = v.held; const s = v.scene;
+    if (v.gooitTot > s.time.now) return;
+    v.richting = v.richtingNaarHeld();
+    if (v.wacht > 0 || Math.abs(h.x - v.x) > ziet || Math.abs(h.y - v.y) > 70) return;
+    v.wacht = pauze + Math.random() * 1500;
+    v.gooitTot = s.time.now + 1400;   // overeind komen en weer neerploffen (vijand_Dwarsligger_gooien, 17 beelden)
+    if (Math.random() < 0.6 && s.time.now > (s.dwarsPraatT || 0)) { s.dwarsPraatT = s.time.now + 2500; s.zegIets(v, Phaser.Utils.Array.GetRandom(DWARS)); }
+    s.time.delayedCall(1150, () => { if (v.active && s.cameras.main.worldView.contains(v.x, v.y)) s.cameras.main.shake(90, 0.003); });
+  },
+  bijRaak(v) {
+    const s = v.scene;
+    s.tweens.killTweensOf(v); v.setScale(v.basisX, v.basisY);
+    s.tweens.add({ targets: v, scaleX: v.basisX * 1.08, scaleY: v.basisY * 0.92, duration: 70, yoyo: true });
+    if (Math.random() < 0.3 && s.time.now > (s.dwarsPraatT || 0)) { s.dwarsPraatT = s.time.now + 2500; s.zegIets(v, Phaser.Utils.Array.GetRandom(DWARS)); }
+    return false;
+  },
+  bijAanraking() { return true; },   // doet geen pijn
+});

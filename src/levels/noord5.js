@@ -61,8 +61,7 @@ export const noord5 = {
     { naam: 'Gifspuit', x: 122, vloer: 34 }, { naam: 'Gifspuit', x: 126, vloer: 34 },
     { naam: 'Snoepmech', x: 129, vloer: 34 },
     { naam: 'Gifspuit', x: 133.5, vloer: 34 },
-    // In de arena: een reuzenpompoen midden op de wei (stuiter omhoog naar de kabel, of over de slingerende grijper).
-    { naam: 'Pompoen', x: 150.5, vloer: 34 },
+    // Q 3-12: de reuzenpompoen in de arena is weg (pompoenen uit het spel); de kistenstapels brengen je naar de kabel.
     { naam: 'Noorderling', x: 33, vloer: 34 }, { naam: 'Noorderling', x: 64, vloer: 34 },
     { naam: 'Noorderling', x: 115, vloer: 34 }, { naam: 'Noorderling', x: 119, vloer: 34 },
   ],
