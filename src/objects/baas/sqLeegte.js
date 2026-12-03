@@ -107,7 +107,7 @@ export function startLeegte(sq, a) {
     } });
     geluid.effect('dash', { toon: 0.5 });
   } else if (a === 'handen') {
-    sq.t = 0.85;
+    sq.t = 0.85; sq.toon(null, 'sq_void_heffen');
     sq.L.plekken = [h.x, h.x - 78, h.x + 78].map((x) => Phaser.Math.Clamp(x, sq.van + 20, sq.tot - 20));
     // op elke plek scheurt de vloer open en gaat er een oog open dat naar je kijkt
     sq.L.plekken.forEach((x) => {
@@ -119,7 +119,7 @@ export function startLeegte(sq, a) {
       }
     });
   } else if (a === 'schedels') {
-    sq.t = 0.7;
+    sq.t = 0.7; sq.toon(null, 'sq_void_heffen');
     sq.L.plekken = [-2, -1, 0, 1, 2].map((i) => Phaser.Math.Clamp(h.x + i * 44 + Phaser.Math.Between(-8, 8), sq.van + 16, sq.tot - 16));
   }
 }
@@ -135,7 +135,7 @@ export function aanvalLeegte(sq, a) {
     sq.vx = sq.richting * 110;
     s.time.delayedCall(260, () => { sq.vx = 0; s.cameras.main.shake(160, 0.008); geluid.effect('dash', { toon: 1.3 }); });
   } else if (a === 'handen') {
-    sq.t = 0.6;
+    sq.t = 0.6; sq.toon(null, 'sq_void_slaan');
     s.cameras.main.shake(200, 0.01); geluid.effect('geraakt', { toon: 0.4 });
     L.plekken.forEach((x) => {
       const p = s.add.sprite(x, sq.vloer + 2, 'sq_piek').setOrigin(0.5, 1).setDepth(DIEP).setScale(1.1, 0);
@@ -144,7 +144,7 @@ export function aanvalLeegte(sq, a) {
       L.pieken.push(p);
     });
   } else if (a === 'schedels') {
-    sq.t = 1.1;
+    sq.t = 1.1; sq.toon(null, 'sq_void_slaan');
     const boven = s.cameras.main.worldView.y - 12;
     L.plekken.forEach((x, i) => s.time.delayedCall(i * 70, () => {
       if (sq.over) return;
