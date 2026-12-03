@@ -18,7 +18,8 @@
   "portret_wp_headset": "portretten/portret_wp_headset.png",
   "portret_wp_stapel": "portretten/portret_wp_stapel.png",
   "portret_wp_stagiair": "portretten/portret_wp_stagiair.png",
-  "portret_wp_beller": "portretten/portret_wp_beller.png"
+  "portret_wp_beller": "portretten/portret_wp_beller.png",
+  "portret_wp_pak_b": "portretten/portret_wp_pak_c.png"
  },
  "stroken": {
   "wp_collega": {
@@ -116,6 +117,30 @@
    "b": 64,
    "h": 64,
    "schaal": 0.78
+  },
+  "vijand_Doemscroller": {
+   "bestand": "../ceremonie/vijanden/vijand_Doemscroller.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Doemscroller_gooien": {
+   "bestand": "../ceremonie/vijanden/vijand_Doemscroller_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Doemscroller_ko": {
+   "bestand": "../ceremonie/vijanden/vijand_Doemscroller_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "wp_pak_b": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman4.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
   }
  },
  "anims": {
@@ -271,6 +296,51 @@
    ],
    "fps": 12,
    "herhaal": false
+  },
+  "vijand_Doemscroller_stil": {
+   "strook": "vijand_Doemscroller",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "vijand_Doemscroller_lopen": {
+   "strook": "vijand_Doemscroller",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Doemscroller_gooien": {
+   "strook": "vijand_Doemscroller_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Doemscroller_ko": {
+   "strook": "vijand_Doemscroller_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "wp_pak_b_stil": {
+   "strook": "wp_pak_b",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
   }
  },
  "lagen": [

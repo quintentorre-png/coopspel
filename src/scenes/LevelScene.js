@@ -31,7 +31,7 @@ import { FIGUREN, VUIST, huidigeFiguur, maakItem } from '../systems/Figuren.js';
 import { bouwDingen } from '../systems/Dingen.js';
 import { markeerGehaald, gehaald, plekVanLevel, extraHarten, geeftHart } from '../kaart/plekken.js';
 import { KO_AAN, KO_TEST, startKnockout, naKnockout } from '../systems/Knockout.js';
-import { nieuweScore, telTijd, uitslag, baasVerslagen, wereldRapport, proefRapport, wereldVan, heleWereld } from '../systems/Score.js';
+import { nieuweScore, telTijd, uitslag, baasVerslagen, groteMuntPunten, wereldRapport, proefRapport, wereldVan, heleWereld } from '../systems/Score.js';
 import { stuurWereldScore, teamGrootte } from '../samen/Teamscore.js';
 import { openRanglijst } from './RanglijstScene.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij, houdUitWater } from '../systems/Verdrinken.js';
@@ -480,6 +480,7 @@ export class LevelScene extends Phaser.Scene {
   pakMunt(munt) {
     const waarde = munt.waarde || 1;
     if (waarde > 1) {
+      groteMuntPunten(this, waarde);
       // Grote munt: hoger muntgeluid, even een glinstering en de waarde in beeld.
       geluid.effect('munt', { toon: 1.5 });
       this.time.delayedCall(90, () => geluid.effect('munt', { toon: 1.8 }));
