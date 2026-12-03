@@ -75,7 +75,20 @@ class MisterMoneyGevecht {
     s.geenStroom = true;
     this.toeschouwers = this.toeschouwers || [];
     const midden = (this.links + this.rechts) / 2;
-    s.vijanden.lijst.forEach((v) => {
+    [...s.vijanden.lijst].forEach((v) => {
+      // Q 3-12: geen gierigaards in het gevecht. Wie in de buurt van het plein vliegt, fladdert hoog weg.
+      if (v.naam === 'Gierigaard' && v.active && !v.ko && !v.weggevlogen && v.x > this.links - 300 && v.x < this.rechts + 300) {
+        v.weggevlogen = true;
+        const kloon = s.add.sprite(v.x, v.y, v.texture.key, v.frame.name).setOrigin(v.originX, v.originY)
+          .setScale(v.scaleX, v.scaleY).setFlipX(v.flipX).setDepth(v.depth);
+        const anim = v.anims && v.anims.currentAnim;
+        if (anim) kloon.play({ key: anim.key.replace(/_duik$/, '_lopen'), timeScale: 1.6 });
+        if (v.zegt) v.zegt.destroy();
+        if (v.schaduw) v.schaduw.destroy();
+        v.ruimOp ? v.ruimOp() : v.destroy();
+        s.tweens.add({ targets: kloon, y: kloon.y - 260, x: kloon.x + (kloon.x < (this.links + this.rechts) / 2 ? -120 : 120), duration: 1400, ease: 'Quad.in', onComplete: () => kloon.destroy() });
+        return;
+      }
       if (!v.active || v.ko || !v.visible || v.weggerend || !['Supporter', 'Voetbal', 'Scooter', 'Poortganger'].includes(v.naam)) return;
       if (v.x < this.links - 4 || v.x > this.rechts + 4) return;
       const kant = v.x < midden ? -1 : 1;
@@ -197,7 +210,8 @@ class MisterMoneyGevecht {
   zetHekken(klaar) {
     const s = this.scene;
     if (this.hekken.length) { if (klaar) klaar(); return; }
-    const HOOG = 256;
+    // Q 3-12: de hekken lopen helemaal tot boven in de wereld door, zodat je er nooit overheen kunt.
+    const HOOG = Math.ceil((this.vloer + 64) / 64) * 64;
     [this.links, this.rechts].forEach((x, i) => {
       const z = s.add.zone(x, this.vloer - HOOG / 2, 14, HOOG);
       s.physics.add.existing(z, true);
@@ -333,7 +347,7 @@ class MisterMoneyGevecht {
     this.hekken.forEach(({ z, g, botsing, licht }) => {
       botsing.destroy(); z.destroy();
       s.tweens.killTweensOf(licht);
-      s.tweens.add({ targets: [g, licht], y: '+=260', duration: 400, ease: 'Quad.in', onComplete: () => { g.destroy(); licht.destroy(); } });
+      s.tweens.add({ targets: [g, licht], y: `+=${this.vloer + 80}`, duration: 500, ease: 'Quad.in', onComplete: () => { g.destroy(); licht.destroy(); } });
     });
     if (this.hekken.length) s.zetKamer(s.held.x);
     this.hekken = [];

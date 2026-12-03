@@ -523,7 +523,7 @@ export const lobbyVlucht = ({ snelheid = 72, zicht = 240, wendbaar = 1.8 } = {})
 });
 
 // Scooter (Q 1-12): een gewone, vieze scooter die tussen de supporters door scheurt. Niet te verslaan:
-// alleen ontwijken. Hij is nét groter dan de supporters, dus je ziet alleen de helm boven de drukte uit.
+// alleen ontwijken. Q 3-12: nieuw getekend, iets kleiner dan de supporters, met rij- en toeteranimatie.
 // Zo nu en dan een toeter, en een wolkje uitlaatgas achter hem.
 export const scooterStroom = ({ snelheid = 130, gebied = 520, wachtMin = 2600, wachtMax = 6000 } = {}) => () => ({
   start(v) { verstop(v, 1200 + Math.random() * wachtMax); },
@@ -534,7 +534,7 @@ export const scooterStroom = ({ snelheid = 130, gebied = 520, wachtMin = 2600, w
       if (v.wacht <= 0 && !komBinnen(v, gebied)) v.wacht = 500;
       if (v.inBeeld) {
         v.tempo = snelheid * (0.9 + Math.random() * 0.25);
-        v.getoeterd = false;
+        v.getoeterd = false; v.staatExtra = null;
         // Achter de supporters (die staan op 13), maar vóór de held.
         v.setDepth(12.4);
       }
@@ -550,7 +550,10 @@ export const scooterStroom = ({ snelheid = 130, gebied = 520, wachtMin = 2600, w
     if (!v.getoeterd && v.x < cam.right - 10) {
       v.getoeterd = true;
       if (Math.random() < 0.6) drukte(v, kies(['Toet toet!', 'Opzij!', 'Bezorging!', 'Brrrm!']));
+      // Toeteranimatie (vuist schudden, zwaaien of een wheelie), daarna gewoon weer rijden.
+      v.staatExtra = 'toeter'; v.toeterTot = s.time.now + 650;
     }
+    if (v.staatExtra === 'toeter' && s.time.now > v.toeterTot) v.staatExtra = null;
     if (Math.random() < 0.3) {
       const w = s.add.circle(b.right + 2, b.bottom - 6, Phaser.Math.Between(2, 4), 0x5a5a5e, 0.7).setDepth(12.3);
       s.tweens.add({ targets: w, x: w.x + 14, y: w.y - 6, scale: 2, alpha: 0, duration: 500, onComplete: () => w.destroy() });

@@ -2758,9 +2758,9 @@
    "strook": "vijand_Gierigaard_duik",
    "frames": [
     0,
-    3
+    7
    ],
-   "fps": 12,
+   "fps": 8,
    "herhaal": false
   },
   "vijand_Gierigaard_ko": {
@@ -2794,9 +2794,9 @@
    "strook": "vijand_Gierigaard_leeg_duik",
    "frames": [
     0,
-    3
+    7
    ],
-   "fps": 12,
+   "fps": 8,
    "herhaal": false
   },
   "vijand_Gierigaard_leeg_ko": {

@@ -373,21 +373,21 @@
   },
   "vijand_Scooter1": {
    "bestand": "vijanden/vijand_Scooter1.png",
-   "b": 72,
+   "b": 64,
    "h": 64,
-   "schaal": 1.25
+   "schaal": 0.85
   },
   "vijand_Scooter2": {
    "bestand": "vijanden/vijand_Scooter2.png",
-   "b": 72,
+   "b": 64,
    "h": 64,
-   "schaal": 1.25
+   "schaal": 0.85
   },
   "vijand_Scooter3": {
    "bestand": "vijanden/vijand_Scooter3.png",
-   "b": 72,
+   "b": 64,
    "h": 64,
-   "schaal": 1.25
+   "schaal": 0.85
   },
   "vijand_Rendementdenker": {
    "bestand": "vijanden/vijand_Rendementdenker.png",
@@ -502,6 +502,24 @@
    "b": 64,
    "h": 64,
    "schaal": 0.75
+  },
+  "vijand_Scooter1_toeter": {
+   "bestand": "vijanden/vijand_Scooter1_toeter.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.85
+  },
+  "vijand_Scooter2_toeter": {
+   "bestand": "vijanden/vijand_Scooter2_toeter.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.85
+  },
+  "vijand_Scooter3_toeter": {
+   "bestand": "vijanden/vijand_Scooter3_toeter.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.85
   }
  },
  "anims": {
@@ -1391,9 +1409,9 @@
    "strook": "vijand_Gierigaard_duik",
    "frames": [
     0,
-    3
+    7
    ],
-   "fps": 12,
+   "fps": 8,
    "herhaal": false
   },
   "vijand_Gierigaard_ko": {
@@ -1427,9 +1445,9 @@
    "strook": "vijand_Gierigaard_leeg_duik",
    "frames": [
     0,
-    3
+    7
    ],
-   "fps": 12,
+   "fps": 8,
    "herhaal": false
   },
   "vijand_Gierigaard_leeg_ko": {
@@ -1439,6 +1457,87 @@
     7
    ],
    "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Scooter1_stil": {
+   "strook": "vijand_Scooter1",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Scooter1_lopen": {
+   "strook": "vijand_Scooter1",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Scooter1_toeter": {
+   "strook": "vijand_Scooter1_toeter",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Scooter2_stil": {
+   "strook": "vijand_Scooter2",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Scooter2_lopen": {
+   "strook": "vijand_Scooter2",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Scooter2_toeter": {
+   "strook": "vijand_Scooter2_toeter",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Scooter3_stil": {
+   "strook": "vijand_Scooter3",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Scooter3_lopen": {
+   "strook": "vijand_Scooter3",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Scooter3_toeter": {
+   "strook": "vijand_Scooter3_toeter",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 10,
    "herhaal": false
   }
  },
@@ -1490,6 +1589,9 @@
   },
   "vijand_Energieprijs": {
    "onder": 4
+  },
+  "vijand_MisterMoney": {
+   "onder": 7
   }
  }
 }
