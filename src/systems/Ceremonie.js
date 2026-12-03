@@ -31,8 +31,7 @@ const WAVES = [
     juich: 'Geen huis te koop hier. Wel een knuffel!' },
   { naam: 'Zuidoost', soorten: [['Olievat', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1], ['Gierigaard', 1]], tegelijk: 6, doel: 18, pauze: 1.1,
     juich: 'Kijk, de ramen krijgen kleur!' },
-  { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1],
-    ['Supermarkt', 1]], tegelijk: 6, doel: 24, pauze: 1,
+  { naam: 'Noord', soorten: [['Gifspuit', 3], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1]],   // Q 3-12: supermarkt uit het spel tegelijk: 6, doel: 24, pauze: 1,
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
   { naam: 'De Angst', soorten: [['Paniekzaaier', 3], ['Doemscroller', 3], ['Wantrouwen', 3]], tegelijk: 6, doel: 36, pauze: 0.9,   // Q 3-12: Paniekzaaier, Doemscroller en Het Wantrouwen
    

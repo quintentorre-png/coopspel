@@ -146,6 +146,7 @@ export const noord3 = {
     [ // 1 werfbewoonster bij de pont (figuur naar een echt mens; Q 3-12: vertelt over werknemerscoöperaties)
       { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Welkom op de NDSM-werf! Die mannetjes in pak met een glazen kom als hoofd? Eindeloze opschalers. Ze blazen elke buurtzaak op tot een keten.' },
       { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Wij doen het anders: hier zijn veel werknemerscoöperaties. Wie er werkt, is samen de baas. Zo belangrijk!' },
+      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'En in het dorp liggen dwarsliggers op straat. Die gaan voor niemand opzij.' },
     ],
     [ // 2 kok bij Pllek
       { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Wij koken hier met groente die de supermarkt niet wil hebben. Krom is ook lekker!' },

@@ -7,6 +7,7 @@
 // Grijze kopie = je eigen schaduw (Q 3-12): een donkere versie van jou die je achternazit door precies te doen wat
 //   jij 0,7 seconde geleden deed. Hij raakt je wel. Slaan of knuffelen = weg (komt in De Angst na een tijdje terug).
 import { Projectiel } from '../Projectiel.js';
+import { grondVoor } from './beweging.js';
 
 const ZINNEN = ['Heeft toch geen zin...', 'Waarom zou je?', 'Het lukt toch niet.', 'Ach ja.', 'Zo gaat het nou eenmaal.'];
 
@@ -186,7 +187,9 @@ export const paniekzaaier = ({ snelheid = 30, pauze = 2600 } = {}) => () => ({
     v.richting = v.richtingNaarHeld();
     const dx = Math.abs(h.x - v.x);
     // Zenuwachtig naar je toe schuifelen (niet te dichtbij: hij gooit liever).
-    v.setVelocityX(gooit || v.verdoofd > 0 || dx < 60 ? 0 : v.richting * snelheid);
+    // Q 3-12: ook op daken (Groene Veld); nooit zelf van een dak af lopen.
+    const rand = v.body.blocked.down && !grondVoor(v);
+    v.setVelocityX(gooit || v.verdoofd > 0 || dx < 60 || rand ? 0 : v.richting * snelheid);
     if (v.wacht > 0 || gooit || v.afstandTotHeld() > 230) return;
     v.wacht = pauze + Math.random() * 1200;
     v.gooitTot = s.time.now + 750;

@@ -293,6 +293,24 @@
    "b": 64,
    "h": 64,
    "schaal": 0.7
+  },
+  "vijand_Paniekzaaier": {
+   "bestand": "vijanden/vijand_Paniekzaaier.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Paniekzaaier_gooien": {
+   "bestand": "vijanden/vijand_Paniekzaaier_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Paniekzaaier_ko": {
+   "bestand": "vijanden/vijand_Paniekzaaier_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
   }
  },
  "anims": {
@@ -1081,16 +1099,79 @@
    "strook": "vijand_Dwarsligger",
    "frames": [
     0,
-    4
+    7
    ],
-   "fps": 3,
+   "fps": 5,
    "herhaal": true
   },
   "vijand_Dwarsligger_gooien": {
    "strook": "vijand_Dwarsligger",
    "frames": [
+    32,
+    48
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Paniekzaaier_stil": {
+   "strook": "vijand_Paniekzaaier",
+   "frames": [
     0,
-    16
+    8
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "vijand_Paniekzaaier_lopen": {
+   "strook": "vijand_Paniekzaaier",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Paniekzaaier_gooien": {
+   "strook": "vijand_Paniekzaaier_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Paniekzaaier_ko": {
+   "strook": "vijand_Paniekzaaier_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Dwarsligger_opstaan": {
+   "strook": "vijand_Dwarsligger",
+   "frames": [
+    8,
+    15
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Dwarsligger_staan": {
+   "strook": "vijand_Dwarsligger",
+   "frames": [
+    16,
+    23
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Dwarsligger_neerleggen": {
+   "strook": "vijand_Dwarsligger",
+   "frames": [
+    24,
+    31
    ],
    "fps": 12,
    "herhaal": false
