@@ -5,7 +5,7 @@
 // Regels (12 treffers, 4 per fase):
 // - Fase 1, Grijpen: hij volgt je boven het veld, trilt en knippert (waarschuwing), en klapt omlaag.
 //   Raak je zijn vingers, dan doet dat pijn. Mist hij, dan zit hij even vast in de grond: sla zijn kop (of stuiter erop).
-// - Fase 2, Hoog en droog: hij hangt hoog en gooit groentekisten (een schaduw laat zien waar). Klim op de stapels kisten
+// - Fase 2, Hoog en droog: hij hangt hoog (Q 3-12: geen kisten meer omhoog gooien). Klim op de stapels kisten
 //   en raak zijn kabel (bliksem, of je zwaard): dan valt hij neer en kun je zijn kop slaan (twee keer per val).
 //   Q 1-12: in deze fase komt er een TWEEDE grijper bij (Hulpgrijper hieronder): kleiner, hij volgt je en klapt omlaag
 //   zoals de grote in fase 1. Een klap op zijn kop als hij vastzit duwt hem even weg. Ze mogen over elkaar hangen,
@@ -82,7 +82,10 @@ export class GroteGrijper {
   // ---------- Hulpjes
   get held() { return this.s.held; }
   bestaat(sleutel) { return this.s.textures.exists(sleutel); }
-  get w() { return WAARSCHUW[this.fase]; }
+  get w() { return WAARSCHUW[this.fase] / Math.sqrt(this.woede); }
+  // Q 3-12: in fase 1 en 2 begint hij op gewone snelheid en wordt hij met elke klap die je uitdeelt sneller en valt hij
+  // vaker aan (in fase 2 geldt dat voor beide grijpers). Bij een nieuwe fase begint het opnieuw (treffers weer 0).
+  get woede() { return this.fase <= 1 ? 1 + 0.15 * this.treffers : 1; }
 
   later(ms, fn) {
     const tok = this.token;
@@ -264,7 +267,7 @@ export class GroteGrijper {
     if (this.over) return;
     this.staat = 'volg'; this.raakbaar = false; this.gevaar = false;
     this.zetBeeld('open');
-    this.later(1400 / (1 + this.fase * 0.2), () => this.mik());
+    this.later(1400 / (1 + this.fase * 0.2) / this.woede, () => this.mik());
   }
 
   mik() {
@@ -283,21 +286,21 @@ export class GroteGrijper {
     this.zetBeeld('dicht');
     this.s.cameras.main.shake(160, 0.008);
     this.stof(this.kx, this.vloer - 4, 10);
-    this.later(1900, () => this.omhoog(() => this.volg()));
+    this.later(1900 / this.woede, () => this.omhoog(() => this.volg()));
   }
 
   omhoog(daarna, tot = this.vloer - 190) {
     this.staat = 'omhoog'; this.raakbaar = false; this.gevaar = false;
     this.zetBeeld('open');
-    this.s.tweens.add({ targets: this, ky: tot, duration: 700, ease: 'Sine.inOut', onComplete: () => { if (!this.over && daarna) daarna(); } });
+    this.s.tweens.add({ targets: this, ky: tot, duration: 700 / this.woede, ease: 'Sine.inOut', onComplete: () => { if (!this.over && daarna) daarna(); } });
   }
 
-  // ---------- Fase 2: hoog hangen en kisten gooien; de kabel is zijn zwakke plek
+  // ---------- Fase 2: hoog hangen; de kabel is zijn zwakke plek. Q 3-12: hij gooit geen kisten meer omhoog;
+  // de aanvallen komen nu van de tweede grijper (die steeds sneller wordt, net als hij in fase 1).
   fase2Lus() {
     if (this.over) return;
     this.staat = 'hoog'; this.raakbaar = false; this.gevaar = false;
     this.zetBeeld('open');
-    this.later(1700, () => { this.gooiKist(); this.fase2Lus(); });
   }
 
   gooiKist() {
@@ -381,16 +384,16 @@ export class GroteGrijper {
 
     if (this.staat === 'volg') {
       const doel = Phaser.Math.Clamp(held.x, this.links + 40, this.rechts - 40);
-      this.kx += Phaser.Math.Clamp(doel - this.kx, -110 * k * dt, 110 * k * dt);
+      this.kx += Phaser.Math.Clamp(doel - this.kx, -110 * k * this.woede * dt, 110 * k * this.woede * dt);
       this.ky = this.vloer - 190 + Math.sin(this.tijd * 3) * 3;
     } else if (this.staat === 'mik') {
       this.lijf.x = this.kx + Math.sin(this.tijd * 60) * 2;
     } else if (this.staat === 'zak') {
-      this.ky += 430 * dt;
+      this.ky += 430 * this.woede * dt;
       if (this.ky + 96 >= this.vloer) this.klapNeer();
     } else if (this.staat === 'hoog') {
       const doel = Phaser.Math.Clamp(held.x, this.links + 70, this.rechts - 70);
-      this.kx += Phaser.Math.Clamp(doel - this.kx, -40 * dt, 40 * dt);
+      this.kx += Phaser.Math.Clamp(doel - this.kx, -40 * this.woede * dt, 40 * this.woede * dt);
       this.ky = this.vloer - 150 + Math.sin(this.tijd * 2) * 4;
     } else if (this.staat === 'slinger') {
       const d = this.draai;
@@ -720,13 +723,13 @@ class Hulpgrijper {
   get vingerVlak() { return new Rect(this.x - 40, this.y + 30, 80, 42); }
   later(ms, fn) { this.b.s.time.delayedCall(ms, () => { if (!this.weggaan && !this.b.over) fn(); }); }
   zet(stand) { const k = { open: 'baas_grijper', dicht: 'baas_grijper_dicht', ko: 'baas_grijper_ko' }[stand]; if (this.b.bestaat(k)) this.lijf.setTexture(k); }
-  volg() { this.staat = 'volg'; this.gevaar = false; this.raakbaar = false; this.zet('open'); this.later(1500, () => this.mik()); }
-  mik() { if (this.staat !== 'volg') return; this.staat = 'mik'; this.lijf.setTint(0xffe066); this.later(850, () => { if (this.staat !== 'mik') return; this.lijf.setTint(0xb8d0ff); this.staat = 'zak'; this.gevaar = true; }); }
+  volg() { this.staat = 'volg'; this.gevaar = false; this.raakbaar = false; this.zet('open'); this.later(1500 / this.b.woede, () => this.mik()); }
+  mik() { if (this.staat !== 'volg') return; this.staat = 'mik'; this.lijf.setTint(0xffe066); this.later(850 / Math.sqrt(this.b.woede), () => { if (this.staat !== 'mik') return; this.lijf.setTint(0xb8d0ff); this.staat = 'zak'; this.gevaar = true; }); }
   blokkeer() { if (this.staat === 'mik') { this.staat = 'volg'; this.lijf.setTint(0xb8d0ff); this.later(500, () => this.mik()); } }
   klapNeer() {
     this.staat = 'vast'; this.gevaar = false; this.raakbaar = true; this.zet('dicht');
     this.y = this.b.vloer - this.H; this.b.stof(this.x, this.b.vloer - 4, 6); this.b.s.cameras.main.shake(100, 0.005);
-    this.later(1500, () => { if (this.staat === 'vast') this.omhoog(600); });
+    this.later(1500 / this.b.woede, () => { if (this.staat === 'vast') this.omhoog(600 / this.b.woede); });
   }
   omhoog(rust) {
     this.staat = 'omhoog'; this.gevaar = false; this.raakbaar = false; this.zet('open');
@@ -754,10 +757,10 @@ class Hulpgrijper {
     const b = this.b; const held = b.held; this.tijd += dt;
     if (this.staat === 'volg') {
       const doel = Phaser.Math.Clamp(held.x, b.links + 40, b.rechts - 40);
-      this.x += Phaser.Math.Clamp(doel - this.x, -95 * dt, 95 * dt);
+      this.x += Phaser.Math.Clamp(doel - this.x, -95 * this.b.woede * dt, 95 * this.b.woede * dt);
       this.y = b.vloer - 190 + Math.sin(this.tijd * 3.4) * 3;
     } else if (this.staat === 'zak') {
-      this.y += 400 * dt;
+      this.y += 400 * b.woede * dt;
       if (this.y + this.H >= b.vloer) this.klapNeer();
     }
     if (!this.lijf.active) return;
