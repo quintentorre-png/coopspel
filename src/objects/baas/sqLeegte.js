@@ -102,7 +102,7 @@ export function startLeegte(sq, a) {
     s.tweens.add({ targets: sq.beeld, alpha: 0, duration: 180, onComplete: () => {
       const kant = h.x < (sq.van + sq.tot) / 2 ? 1 : -1;
       sq.beeld.x = Phaser.Math.Clamp(h.x + kant * 72, sq.van + 40, sq.tot - 40);
-      sq.kijk(); sq.beeld.setFlipX(sq.richting < 0);
+      sq.kijk(); sq.beeld.setFlipX(sq.richting > 0);
       s.tweens.add({ targets: sq.beeld, alpha: 1, duration: 160, onComplete: () => { sq.weg = false; } });
     } });
     geluid.effect('dash', { toon: 0.5 });
@@ -130,7 +130,7 @@ export function aanvalLeegte(sq, a) {
   L.puntjes.forEach((p) => p.destroy()); L.puntjes = [];
   L.vlek = L.vlek.filter((v) => { if (v.texture.key !== 'sq_oog') return true; v.destroy(); return false; });
   if (a === 'klauw') {
-    sq.t = 0.5; sq.kijk(); sq.beeld.setFlipX(sq.richting < 0);
+    sq.t = 0.5; sq.kijk(); sq.beeld.setFlipX(sq.richting > 0);
     if (s.anims.exists('sq_void_klauw')) sq.toon(null, 'sq_void_klauw');
     sq.vx = sq.richting * 110;
     s.time.delayedCall(260, () => { sq.vx = 0; s.cameras.main.shake(160, 0.008); geluid.effect('dash', { toon: 1.3 }); });
