@@ -60,40 +60,37 @@ export const noord2 = {
   ],
   ladders: [],
   vijanden: [
-    // Q 2-12: rustig begin (park, Van der Pek), druk bij de winkels en de flats van het Buikslotermeerplein.
-    // Waar kiloknallers zijn, zijn het er veel. Supermarkten bij de winkels, containers op het plein, bonusfolders langs de flats.
-    { naam: 'Kiloknaller', x: 46, vloer: 34 }, { naam: 'Kiloknaller', x: 52, vloer: 34 },
+    // Q 3-12: veel minder kiloknallers op straat en minder bonusfolders; meer vijanden op de daken.
+    // Op straat: kiloknallers verspreid, nooit meer in groepjes van drie of vier.
+    { naam: 'Kiloknaller', x: 52, vloer: 34 }, { naam: 'Kiloknaller', x: 85, vloer: 34 }, { naam: 'Kiloknaller', x: 136, vloer: 34 },
+    { naam: 'Kiloknaller', x: 157, vloer: 34 }, { naam: 'Kiloknaller', x: 213, vloer: 34 },
+    { naam: 'Kiloknaller', x: 271, vloer: 34 },
     // Q 2-12 (3e ronde): de eerste supermarkt staat al bij het Noorderparkbad
-    { naam: 'Supermarkt', x: 60, vloer: 34 },
-    { naam: 'Kiloknaller', x: 82, vloer: 34 }, { naam: 'Kiloknaller', x: 85, vloer: 34 }, { naam: 'Kiloknaller', x: 97, vloer: 34 },
-    { naam: 'Supermarkt', x: 112, vloer: 34 }, { naam: 'Kiloknaller', x: 133, vloer: 34 }, { naam: 'Kiloknaller', x: 136, vloer: 34 },
-    // Q 2-12 (3e ronde): ook kiloknallers op de daken van de Van der Pekbuurt (op de goten en de nok)
-    { naam: 'Kiloknaller', x: 76.5, vloer: 30.8 }, { naam: 'Kiloknaller', x: 117.5, vloer: 28.2 }, { naam: 'Kiloknaller', x: 126, vloer: 28.5 },
-    { naam: 'Kiloknaller', x: 144.7, vloer: 30.8 },
-    // Q 2-12 (3e ronde): bonusfolders fladderen hoog in de lucht, door het hele deel
-    { naam: 'Bonusfolder', x: 41, vloer: 22 }, { naam: 'Bonusfolder', x: 63, vloer: 20 }, { naam: 'Bonusfolder', x: 92, vloer: 21 },
-    { naam: 'Bonusfolder', x: 108, vloer: 18 }, { naam: 'Bonusfolder', x: 139, vloer: 22 }, { naam: 'Bonusfolder', x: 165, vloer: 21 },
-    { naam: 'Bonusfolder', x: 229, vloer: 17 }, { naam: 'Bonusfolder', x: 245, vloer: 20 }, { naam: 'Bonusfolder', x: 264, vloer: 19 },
-    { naam: 'Bonusfolder', x: 301, vloer: 20 }, { naam: 'Bonusfolder', x: 313, vloer: 22 },
+    { naam: 'Supermarkt', x: 60, vloer: 34 }, { naam: 'Supermarkt', x: 112, vloer: 34 },
+    // Op de daken. Van der Pekbuurt (goten en nok), het dak van het Noorderparkbad, het dak van de winkels.
+    { naam: 'Kiloknaller', x: 76.5, vloer: 30.8 }, { naam: 'Kiloknaller', x: 117.5, vloer: 28.2 },
+    { naam: 'Kiloknaller', x: 144.7, vloer: 30.8 }, { naam: 'Kiloknaller', x: 49, vloer: 29.88 },
+    { naam: 'Snoepmech', x: 102, vloer: 24.06 },
     // de markt
-    { naam: 'Kiloknaller', x: 154, vloer: 34 }, { naam: 'Kiloknaller', x: 157, vloer: 34 }, { naam: 'Kiloknaller', x: 162, vloer: 34 }, { naam: 'Kiloknaller', x: 166, vloer: 34 }, { naam: 'Container', x: 171, vloer: 34 },
-    // Boven 't Y: supermarkten onder de overkapping, kiloknallers op het parkeerdak, bonusfolders
+    { naam: 'Container', x: 171, vloer: 34 },
+    // Boven 't Y: supermarkten onder de overkapping, kiloknallers op het parkeerdak, op het trappenhuis een kiloknaller
     { naam: 'Supermarkt', x: 184, vloer: 34 }, { naam: 'Supermarkt', x: 201, vloer: 34 },
-    { naam: 'Kiloknaller', x: 192, vloer: 27.5 }, { naam: 'Kiloknaller', x: 203, vloer: 27.5 },
-    { naam: 'Bonusfolder', x: 196, vloer: 25 },
-    // de woontoren met de discountwinkel
-    { naam: 'Kiloknaller', x: 209, vloer: 34 }, { naam: 'Kiloknaller', x: 213, vloer: 34 }, { naam: 'Supermarkt', x: 219, vloer: 34 },
-    { naam: 'Bonusfolder', x: 214, vloer: 20 },
+    { naam: 'Kiloknaller', x: 192, vloer: 27.5 }, { naam: 'Kiloknaller', x: 198.7, vloer: 24.81 },
+    // de woontoren met de discountwinkel: een snoepautomaat boven op het dak
+    { naam: 'Supermarkt', x: 219, vloer: 34 }, { naam: 'Snoepmech', x: 214.5, vloer: 14.81 },
     // De Bowling: een container ervoor, kiloknallers op het dak
     { naam: 'Container', x: 226, vloer: 34 }, { naam: 'Kiloknaller', x: 233, vloer: 25.6 }, { naam: 'Kiloknaller', x: 236, vloer: 25.6 },
-    // de Modestraat: rustig, één bonusfolder
-    { naam: 'Bonusfolder', x: 256, vloer: 27 },
-    // de tweede woontoren
-    { naam: 'Kiloknaller', x: 268, vloer: 34 }, { naam: 'Kiloknaller', x: 271, vloer: 34 }, { naam: 'Kiloknaller', x: 273, vloer: 34 },
-    { naam: 'Kiloknaller', x: 290, vloer: 34 }, { naam: 'Kiloknaller', x: 295, vloer: 34 }, { naam: 'Supermarkt', x: 278, vloer: 34 },
-    // metro Noord: een container onder het perron, kiloknallers op het perron, een bonusfolder
-    { naam: 'Container', x: 318, vloer: 34 }, { naam: 'Bonusfolder', x: 326, vloer: 25 },
-    { naam: 'Kiloknaller', x: 330, vloer: 28.25 }, { naam: 'Kiloknaller', x: 333, vloer: 28.25 },
+    // de Modestraat: een snoepautomaat op het dak
+    { naam: 'Snoepmech', x: 255, vloer: 23.94 },
+    // de tweede woontoren en De Bol: op de daken
+    { naam: 'Supermarkt', x: 278, vloer: 34 }, { naam: 'Kiloknaller', x: 276, vloer: 24.06 }, { naam: 'Snoepmech', x: 300, vloer: 23.5 },
+    // metro Noord: een container onder het perron, een kiloknaller op het perron, een snoepautomaat op het dak
+    { naam: 'Container', x: 318, vloer: 34 },
+    { naam: 'Kiloknaller', x: 330, vloer: 28.25 }, { naam: 'Snoepmech', x: 334, vloer: 22.44 },
+    // bonusfolders hoog in de lucht, nu acht in plaats van vijftien
+    { naam: 'Bonusfolder', x: 63, vloer: 20 }, { naam: 'Bonusfolder', x: 108, vloer: 18 }, { naam: 'Bonusfolder', x: 165, vloer: 21 },
+    { naam: 'Bonusfolder', x: 196, vloer: 25 }, { naam: 'Bonusfolder', x: 229, vloer: 17 }, { naam: 'Bonusfolder', x: 264, vloer: 19 },
+    { naam: 'Bonusfolder', x: 301, vloer: 20 }, { naam: 'Bonusfolder', x: 326, vloer: 25 },
     // Dieren: een snoek die uit het kanaal springt (Q 2-12, 3e ronde: geen meeuwen in deel 2).
     { naam: 'Snoek', x: 34, vloer: 34 },
     // Q 3-12: geen futen meer in het spel (het kanaal spring je zo over).
