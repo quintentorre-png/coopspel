@@ -7,6 +7,7 @@
 // Testen: ?level=ruigoord   (met &hoopnu krijg je bij de kerk meteen Radicale Hoop); de ceremonie zelf: ?level=ceremonie
 import { grijzeWereld } from '../systems/Grijs.js';
 import { vraagOfKlaar } from '../systems/Ceremonie.js';
+import { doemscroll } from '../systems/Doemscroll.js';
 
 export const ruigoord = {
   naam: 'Ruigoord',
@@ -16,7 +17,8 @@ export const ruigoord = {
   klaarTekst: 'Radicale hoop!',
   kamers: [{ naam: 'ruigoord', vanX: 0, totX: 131 }],
   tegelsoorten: [{ soort: 'park', vanX: 41 }],
-  systemen: [grijzeWereld({ depri: true, glitchVanaf: 0, glitchTot: 112 })],   // Q 3-12: geen langzame kleur meer, kleur glitcht naar binnen
+  systemen: [grijzeWereld({ depri: true, glitchVanaf: 0, glitchTot: 112 }),
+    doemscroll({ telefoonX: 14, aantal: 2 })],   // Q 3-12: je telefoon gaat af, doemscrollen, en de ceremoniemeester schiet ze kapot   // Q 3-12: geen langzame kleur meer, kleur glitcht naar binnen
   naMissieDoe: (scene) => vraagOfKlaar(scene),   // na het praten met de ceremoniemeester: "Ben je er klaar voor?" (Q 2-12)
   maatjesPlek: [108, 111],                        // je buren staan bij de kerkdeur; binnen kun je niet ruilen (Q 2-12)
   praters: ['rg_kunstenaar', 'rg_poppenmaker', 'rg_muzikant', 'rg_tuinvrouw'],
