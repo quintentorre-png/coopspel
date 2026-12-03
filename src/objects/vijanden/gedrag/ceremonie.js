@@ -158,10 +158,17 @@ function maakAngstPlaatjes(s) {
   g.fillStyle(0xe0302a).fillRoundedRect(1, 1, 10, 8, 2).fillTriangle(3, 8, 5, 8, 3, 10);
   g.fillStyle(0xffffff).fillRect(5, 2, 2, 4).fillRect(5, 7, 2, 1);
   g.generateTexture('doem_melding', 12, 13);
+  g.clear();
+  // Zoeklicht van Het Wantrouwen: een geel lichtbundeltje met een fel randje.
+  g.fillStyle(0x3a2a08).fillEllipse(8, 5, 16, 10);
+  g.fillStyle(0xffd23a).fillEllipse(8, 5, 14, 8);
+  g.fillStyle(0xfff6c0).fillEllipse(6, 5, 6, 4);
+  g.generateTexture('wantrouw_licht', 16, 10);
   g.destroy();
 }
 
 const PANIEK = ['Straks is alles op!', 'Paniek! PANIEK!', 'Hamsteren!', 'We gaan eraan!', 'Pak wat je pakken kan!'];
+const WANTROUW = ['Ik hou je in de gaten...', 'Wat moet jij hier?', 'Daar! Pak hem!', 'Ik vertrouw het niet.', 'Wie heeft jou gestuurd?'];
 const DOEM = ['Heb je dit al gezien?!', 'Breaking!', 'Het wordt alleen maar erger!', 'Nog eentje dan...', 'Iedereen is boos!'];
 
 function praat(v, zinnen, kans = 0.4) {
@@ -239,6 +246,56 @@ export const doemscroller = ({ snelheid = 42, afstand = 110, pauze = 2800 } = {}
           p.body.setVelocity(Math.cos(hoek) * 80, Math.sin(hoek) * 80);
           if (p.beeld) p.beeld.setFlipX(p.body.velocity.x < 0);
         },
+      });
+    });
+  },
+});
+
+// Het Wantrouwen (Q 3-12, uit "Nog tien vijanden"): een groot oog in een regenjas. Kijk je hem aan, dan verstopt hij
+//   zich in zijn jas en staat hij stil. Draai je je om, dan sluipt hij achter je en schijnt hij met zijn
+//   vergrootglas een zoeklicht op je. Dan weten de andere vijanden in de buurt ook waar je bent: die vallen meteen aan.
+export const wantrouwen = ({ snelheid = 52, pauze = 2600 } = {}) => () => ({
+  start(v) { maakAngstPlaatjes(v.scene); v.wacht = 1500 + Math.random() * 1500; v.zweef = Math.random() * 6; },
+  bijwerken(v, dt) {
+    if (v.ko || v.knuffelBezig) { v.staatExtra = null; return; }
+    const s = v.scene; const h = v.held;
+    v.wacht -= dt * 1000;
+    v.zweef += dt * 2.6;
+    const gooit = v.gooitTot > s.time.now;
+    const dx = h.x - v.x;
+    // Kijkt de held mijn kant op (en ben ik in de buurt)? Dan verstoppen.
+    const gezien = Math.sign(-dx) === h.kijkt && Math.abs(dx) < 240 && !gooit;
+    if (gezien) {
+      v.staatExtra = 'verstop';
+      v.richting = Math.sign(dx) || v.richting;
+      v.setVelocity(0, Math.sin(v.zweef) * 6);
+      return;
+    }
+    v.staatExtra = null;
+    // Achter de held sluipen, iets boven hem.
+    const doelX = h.x - h.kijkt * 70; const doelY = h.y - 26;
+    const ex = doelX - v.x; const ey = doelY - v.y;
+    const d = Math.hypot(ex, ey) || 1;
+    const sp = gooit || v.verdoofd > 0 ? 0 : Math.min(snelheid, d * 2);
+    v.setVelocity(ex / d * sp, ey / d * sp + Math.sin(v.zweef) * 10);
+    v.richting = Math.sign(dx) || v.richting;
+    if (v.wacht > 0 || gooit || v.afstandTotHeld() > 200) return;
+    v.wacht = pauze + Math.random() * 1200;
+    v.gooitTot = s.time.now + 820;
+    praat(v, WANTROUW, 0.5);
+    s.time.delayedCall(520, () => {
+      if (!v.active || v.ko) return;
+      const x0 = v.x + v.richting * 12; const y0 = v.y - 26;
+      const hoek = Phaser.Math.Angle.Between(x0, y0, h.x, h.y - 16);
+      new Projectiel(s, x0, y0, {
+        b: 12, h: 8, plaatje: 'wantrouw_licht', leeftijd: 2400, draai: 'richting', doorMuren: true, slaanbaar: true,
+        vx: Math.cos(hoek) * 120, vy: Math.sin(hoek) * 120,
+      });
+      // Zoeklicht aan: de anderen in de buurt weten nu waar je bent.
+      (s.lvl.vijanden || []).forEach((w) => {
+        if (w === v || !w.active || w.ko || Phaser.Math.Distance.Between(w.x, w.y, h.x, h.y) > 260) return;
+        if (w.wacht != null) w.wacht = Math.min(w.wacht, 250 + Math.random() * 400);
+        if (w.zuchtWacht != null) w.zuchtWacht = Math.min(w.zuchtWacht, 400);
       });
     });
   },
