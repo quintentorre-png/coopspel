@@ -22,6 +22,8 @@ export const zuidoost3 = {
   olie: [[0, 262]], // vervuild water (Q 1-12: al het water in Reigersbos is olie)
   // Status Quo daagt je uit (Q 30-11): hij trekt de stekker eruit. Ronde 3 (Q 1-12): meteen als je uit metro
   // Reigersbos stapt, als filmpje, en hij waarschuwt je voor de fossiele lobby's die hier rondvliegen.
+  // Q 3-12: de maatjes staan achter Status Quo (rechts van hem), niet tussen jou en hem in.
+  maatjesPlek: [18, 21],
   systemen: [statusQuoScene({
     // Ronde 6 (Q 1-12): vlak bij het begin, je ziet hem meteen als het level opent.
     x: 11, vloer: 34, doet: 'stekker', van: 330,

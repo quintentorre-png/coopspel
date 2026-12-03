@@ -520,6 +520,12 @@
    "b": 64,
    "h": 64,
    "schaal": 0.85
+  },
+  "vijand_MisterMoney_ko": {
+   "bestand": "vijanden/vijand_MisterMoney_ko.png",
+   "b": 96,
+   "h": 96,
+   "schaal": 0.8
   }
  },
  "anims": {
@@ -1538,6 +1544,15 @@
     5
    ],
    "fps": 10,
+   "herhaal": false
+  },
+  "vijand_MisterMoney_ko": {
+   "strook": "vijand_MisterMoney_ko",
+   "frames": [
+    0,
+    10
+   ],
+   "fps": 9,
    "herhaal": false
   }
  },
