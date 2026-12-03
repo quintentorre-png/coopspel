@@ -13,6 +13,7 @@
 //              zolang jij nog niet voorbij totX bent (bijv. onderaan een klimschacht). In tegels.
 import { TEGEL, HOOGTE } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
+import { zagVijand } from './Codex.js';
 
 export const wolvenjacht = (opties = {}) => (scene) => new Wolvenjacht(scene, opties);
 
@@ -51,6 +52,7 @@ class Wolvenjacht {
   start(x) {
     if (this.bezig) return;
     this.bezig = true;
+    zagVijand('Geldwolf');   // vijandencodex op de kaart
     this.wacht = 900;
     this.voorkant = x ?? (this.scene.cameras.main.worldView.x - 30);
     geluid.effect('geraakt', { toon: 0.5 });

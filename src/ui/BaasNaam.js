@@ -1,3 +1,5 @@
+import { zagVijand } from '../systems/Codex.js';
+
 // Epische baasnaam (Q 1-12: groter, leesbaarder, epischer). Plaatjes uit tools/bazen/maak_baasnamen.py.
 // Bij het begin van het gevecht knalt de naam groot midden in beeld, en schuift dan naar zijn plek bij de levensbalk.
 export const BAASNAMEN = ['oude_economie', 'olie_monster', 'grote_grijpers', 'status_quo', 'mister_money', 'fossiel', 'grondgraaier', 'voedselverspillers'];
@@ -8,6 +10,7 @@ export function laadBaasNamen(scene) {
 
 // sleutel: een van BAASNAMEN. tekst: reserve als het plaatje er niet is. eindY + origineY: waar hij blijft staan.
 export function toonBaasNaam(scene, sleutel, tekst, eindY, origineY = 1) {
+  zagVijand(`baas:${sleutel}`);   // vijandencodex op de kaart (systems/Codex.js)
   const key = `baasnaam_${sleutel}`;
   const naam = scene.textures.exists(key)
     ? scene.add.image(200, eindY, key)

@@ -9,6 +9,7 @@ import { geefBliksem } from './Bliksemschot.js';
 import { geefHaak } from './Rankenhaak.js';
 import { geefSchildstoot } from './Schildstoot.js';
 import { zetHoop, vergeetHoofdstuk } from './Hoop.js';
+import { wisCodex } from './Codex.js';
 
 const SLEUTEL = 'coopspel_ontgrendeld';
 let nu = null;   // ook zonder opslag werkt het deze sessie
@@ -34,6 +35,7 @@ export function wisOpslag(game) {
   nu = false;
   wisVoortgang();
   vergeetHoofdstuk();
+  wisCodex();
   try {
     ['coopspel_ontgrendeld', 'coopspel_bliksem', 'coopspel_haak', 'coopspel_void', 'coopspel_hoop'].forEach((k) => localStorage.removeItem(k));
     Object.keys(localStorage).filter((k) => k.startsWith('coopfighter_beste_') || k.startsWith('coopfighter_wereld_'))
