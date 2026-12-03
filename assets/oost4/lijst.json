@@ -19,7 +19,8 @@
   "ding_zuil_buurthuis": "dingen/zuil_buurthuis.png",
   "ding_zuil_stadsdorp": "dingen/zuil_stadsdorp.png",
   "portret_oost4_buurvrouw": "portretten/portret_oost4_buurvrouw.png",
-  "portret_oost4_buurtwerker": "portretten/portret_oost4_buurtwerker.png"
+  "portret_oost4_buurtwerker": "portretten/portret_oost4_buurtwerker.png",
+  "portret_oost4_meentcoop": "portretten/portret_oost4_meentcoop.png"
  },
  "stroken": {
   "water": {
@@ -136,6 +137,12 @@
   },
   "vijand_Systeemverdediger3_ko": {
    "bestand": "vijanden/vijand_Systeemverdediger3_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "oost4_meentcoop": {
+   "bestand": "personen/oost4_meentcoop.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -366,6 +373,15 @@
    ],
    "fps": 9,
    "herhaal": false
+  },
+  "oost4_meentcoop_stil": {
+   "strook": "oost4_meentcoop",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
   }
  },
  "lagen": [

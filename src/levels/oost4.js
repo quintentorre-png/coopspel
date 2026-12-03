@@ -105,7 +105,7 @@ export const oost4 = {
   // De buurvrouw spreekt je zelf aan (uitroepteken); bij de buurtwerker op De Brink praat je zelf (omhoog).
   vanzelfPraten: [1],
   uitroep: [1],
-  praters: ['oost4_buurvrouw', 'oost4_buurtwerker'],
+  praters: ['oost4_buurvrouw', 'oost4_meentcoop'],
   kaart: [
     "                                                                                                                                                                                                                                                                               ",
     "                                                                                                                                                                                                                                                                               ",
@@ -162,9 +162,9 @@ export const oost4 = {
       { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'En dan de wurgcontracten. Tijdelijk huurcontract, dubbele kosten, kleine lettertjes. Die knellen mensen hier de adem af. Ga maar, ik schijn wel even bij.' },
     ],
     [ // 2 buurtwerker op De Brink
-      { spreker: 'Buurtwerker', portret: 'portret_oost4_buurtwerker', tekst: 'Hoi! Ik doe buurtwerk hier in Betondorp. Deze huizen zijn honderd jaar oud, van beton, en in veel ervan groeit schimmel.' },
-      { spreker: 'Buurtwerker', portret: 'portret_oost4_buurtwerker', tekst: 'In je eentje kom je nergens bij een verhuurder. Samen, als bewonerscommissie, word je wel gehoord.' },
-      { spreker: 'Buurtwerker', portret: 'portret_oost4_buurtwerker', tekst: 'En na De Brink wordt het druk: het systeem stuurt al zijn ja-knikkers tegelijk. Want als bewoners samen iets vragen, schrikken ze zich rot.' },
+      { spreker: 'Meentcoop man', portret: 'portret_oost4_meentcoop', tekst: 'Hoi! Ik ben van Meentcoop. Deze huizen in Betondorp zijn honderd jaar oud, en in veel ervan groeit schimmel.' },
+      { spreker: 'Meentcoop man', portret: 'portret_oost4_meentcoop', tekst: 'Alleen kom je nergens. Maar verenig je in een coöperatie of een vereniging, en ineens ben je met honderden. Dan word je gehoord.' },
+      { spreker: 'Meentcoop man', portret: 'portret_oost4_meentcoop', tekst: 'Na De Brink stuurt het systeem al zijn ja-knikkers tegelijk. Want als bewoners samen iets vragen, schrikken ze zich rot.' },
     ],
   ],
 };
