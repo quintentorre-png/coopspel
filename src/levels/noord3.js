@@ -65,7 +65,7 @@ export const noord3 = {
     { naam: 'Opschaler', x: 91, vloer: 34 },
     { naam: 'Dwarsligger', x: 86, vloer: 34 },   // Q 3-12: dwarsliggers vervangen de pompoenen (pompoenen uit het spel)
     // Q 3-12: geen bonusfolders en geen meeuwen meer in Noord 3.
-    { naam: 'Snoek', x: 67, vloer: 34 },
+    { naam: 'Snoek', x: 64.5, vloer: 34 }, { naam: 'Snoek', x: 67.5, vloer: 34 }, { naam: 'Snoek', x: 70.5, vloer: 34 },   // Q 3-12: meer snoeken in het water
     // Het tuindorp: De Grondgraaier (Q 2-12: zo heet hij in het spel) komt met een cutscene en jaagt je op tot hij vastloopt
     // voor het Zonnehuis. Onderweg (Q 2-12) staan overal eindeloze opschalers in de weg.
     { naam: 'Grondgrijper', x: 103, vloer: 34, eind: 241, vastTekst: 'Ontsnapt?! Ik krijg jullie nog wel!' },
