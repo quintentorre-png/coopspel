@@ -53,7 +53,7 @@ export function huidigeFiguur(scene) {
   const r = scene && scene.registry.get('figuur');
   if (r && FIGUREN[r]) return r;
   try { const s = localStorage.getItem(SLEUTEL); if (FIGUREN[s]) return s; } catch (e) { /* geen opslag */ }
-  return 'sterk';
+  return 'ver';   // Q 3-12: nieuwe spelers beginnen met De Schutter (ook op titelscherm en app-icoon)
 }
 
 export function bewaarFiguur(scene, id) {
