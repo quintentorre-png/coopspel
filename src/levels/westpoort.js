@@ -47,19 +47,19 @@ export const westpoort = {
   // Q 3-12: kantoormensen die gewoon hun ding doen (niet in de maat) en op de achtergrond mompelen.
   omstanders: [
     // 4e: je afdeling
-    { x: 16, vloer: 13, figuur: 'wp_headset', bezig: 'eigen', zegt: 'Goedemorgen, u spreekt met de klantenservice. Nee, dat kan niet anders.', wie: 'Klantenservice' },
+    { x: 16, vloer: 13, figuur: 'wp_beller', bezig: 'eigen', zegt: 'Goedemorgen, u spreekt met de klantenservice. Nee, dat kan niet anders.', wie: 'Klantenservice' },
     { x: 21, vloer: 13, figuur: 'wp_stapel', spiegel: true, bezig: 'eigen', zegt: 'Formulieren. Voor de formulieren.', wie: 'Archivaris' },
     { x: 27, vloer: 13, figuur: 'wp_pak_c', bezig: 'sloffen', zegt: 'Ik zit hier al elf jaar. Op dezelfde stoel. Fijne stoel.', wie: 'Pakmens' },
     { x: 33, vloer: 13, figuur: 'wp_stagiair', spiegel: true, bezig: 'eigen', zegt: 'Onbetaalde stage. Goed voor je cv, zeggen ze.', wie: 'Stagiair' },
     // 3e: prestatiemeting. Een rij bij de prikklok, iemand die zijn uren telt.
     { x: 10, vloer: 20, figuur: 'wp_pak_c', spiegel: true, bezig: 'sloffen', ruimte: 1, zegt: 'In de rij voor de prikklok. Elke ochtend. Heerlijk vast.', wie: 'Pakmens' },
-    { x: 12, vloer: 20, figuur: 'wp_headset', spiegel: true, bezig: 'eigen', zegt: 'Mijn wc-pauzes worden gemeten. Dat is goed voor de cijfers.', wie: 'Medewerker' },
+    { x: 12, vloer: 20, figuur: 'wp_beller', spiegel: true, bezig: 'eigen', zegt: 'Mijn wc-pauzes worden gemeten. Dat is goed voor de cijfers.', wie: 'Medewerker' },
     { x: 25, vloer: 20, figuur: 'wp_stagiair', bezig: 'eigen', zegt: 'Mijn score is 3,2. Van de 10. Dat is prima, zegt de app.', wie: 'Stagiair' },
     { x: 36, vloer: 20, figuur: 'wp_stapel', spiegel: true, bezig: 'eigen', zegt: 'Lunch aan je bureau. Dan hoef je niet te praten.', wie: 'Archivaris' },
     // 2e: vergaderen
     { x: 8, vloer: 27, figuur: 'wp_pak_c', bezig: 'sloffen', zegt: 'Deze vergadering had een mail kunnen zijn. Die mail had een vergadering kunnen zijn.', wie: 'Pakmens' },
     { x: 10, vloer: 27, figuur: 'wp_pak_e', spiegel: true, bezig: 'sloffen', ruimte: 1, zegt: 'Ja. Ja. Helemaal mee eens. Waar ging het over?', wie: 'Pakmens' },
-    { x: 23, vloer: 27, figuur: 'wp_headset', bezig: 'eigen', zegt: 'Flexplek? Ik heb al drie jaar geen plek. Heel flexibel.', wie: 'Medewerker' },
+    { x: 23, vloer: 27, figuur: 'wp_beller', bezig: 'eigen', zegt: 'Flexplek? Ik heb al drie jaar geen plek. Heel flexibel.', wie: 'Medewerker' },
     // begane grond
     { x: 20, vloer: 34, figuur: 'wp_stapel', bezig: 'eigen', zegt: 'Er is geen alternatief. Stond in de nieuwsbrief.', wie: 'Archivaris' },
   ],

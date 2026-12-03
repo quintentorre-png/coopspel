@@ -18,7 +18,8 @@
   "portret_wp_pak_e": "portretten/portret_wp_pak_e.png",
   "portret_wp_headset": "portretten/portret_wp_headset.png",
   "portret_wp_stapel": "portretten/portret_wp_stapel.png",
-  "portret_wp_stagiair": "portretten/portret_wp_stagiair.png"
+  "portret_wp_stagiair": "portretten/portret_wp_stagiair.png",
+  "portret_wp_beller": "portretten/portret_wp_beller.png"
  },
  "stroken": {
   "wp_collega": {
@@ -89,6 +90,12 @@
   },
   "wp_pak_c": {
    "bestand": "../nieuwwest/vijanden/vijand_Zakenman4.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_beller": {
+   "bestand": "personen/wp_beller.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -202,6 +209,15 @@
    ],
    "fps": 10,
    "herhaal": true
+  },
+  "wp_beller_stil": {
+   "strook": "wp_beller",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": false
   }
  },
  "lagen": [

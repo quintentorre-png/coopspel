@@ -1,6 +1,6 @@
 // De schaduwmaatjes (Q 2-12): helemaal aan het eind van de laatste golf van de ceremonie vallen je twee buren je aan,
 // de twee figuren die je nu niet speelt, als donkere schaduwversie van zichzelf. Ze vechten zoals de bots in de
-// arena (arena/Bot.js), met 0,6x hun arena-levens (De Sterke 11, De Schutter 8, De Snelle 5).
+// arena (arena/Bot.js), met 0,6x hun arena-levens (De Sterke 11, De Schutter 8, De Snelle 5). Eén voor één (Q 3-12).
 //
 //   const sm = schaduwmaatjes(scene, () => klaar())   // zet ze neer
 //   sm.bijwerken(dt)                                   // elk beeld (niet tijdens een gesprek)
@@ -55,15 +55,21 @@ export function schaduwmaatjes(s, klaar) {
   };
   const mijnFig = (held.fig && held.fig.id) || 'sterk';
   const figs = VOLGORDE.filter((f) => f !== mijnFig);
-  const bots = figs.map((fig, i) => {
+  // Q 3-12: één voor één. De tweede komt pas als de eerste uit is.
+  const bots = [];
+  const zetNeer = (fig) => {
     const b = new Schaduw(s, a, `schaduw_${fig}`, fig);
-    const ver = Math.abs(plekken[0].x - held.x) > Math.abs(plekken[1].x - held.x) ? 0 : 1;   // eerst aan de verre kant
-    b.zetKlaar(plekken[i === 0 ? ver : 1 - ver]);
+    const ver = Math.abs(plekken[0].x - held.x) > Math.abs(plekken[1].x - held.x) ? 0 : 1;   // aan de verre kant
+    b.zetKlaar(plekken[ver]);
     b.levens = Math.round(arenaLevens(fig) * DEEL);
     b.setTint(SCHADUW).setAlpha(0);
-    s.tweens.add({ targets: b, alpha: 1, duration: 500 });
+    b.naam.setAlpha(0);
+    s.tweens.add({ targets: [b, b.naam], alpha: 1, duration: 500 });
+    bots.push(b);
     return b;
-  });
+  };
+  let nu = zetNeer(figs[0]);
+  let volgende = 1;
 
   // Jouw slagen (zwaard, bliksem, ...) gaan via vijanden.controleerSlag: daar raken ze nu ook de schaduwen.
   const vb = s.vijanden;
@@ -73,20 +79,25 @@ export function schaduwmaatjes(s, klaar) {
     return oud.call(this, vlak, vanX, kracht, ...rest);
   };
 
-  let over = false;
+  let over = false; let wacht = false;
+  const verdwijn = (b) => s.tweens.add({ targets: [b, b.naam], alpha: 0, duration: 600, onComplete: () => b.active && b.weg() });
   return {
     bots,
     bijwerken(dt) {
       if (over) return;
       bots.forEach((b) => b.active && b.bijwerken(dt));
-      if (bots.every((b) => b.uit)) {
-        over = true;
-        vb.controleerSlag = oud;
+      if (wacht || !nu.uit) return;
+      wacht = true;
+      if (volgende < figs.length) {
         s.time.delayedCall(900, () => {
-          bots.forEach((b) => s.tweens.add({ targets: [b, b.naam], alpha: 0, duration: 600, onComplete: () => b.active && b.weg() }));
-          s.time.delayedCall(700, klaar);
+          verdwijn(nu);
+          s.time.delayedCall(800, () => { nu = zetNeer(figs[volgende]); volgende += 1; wacht = false; });
         });
+        return;
       }
+      over = true;
+      vb.controleerSlag = oud;
+      s.time.delayedCall(900, () => { verdwijn(nu); s.time.delayedCall(700, klaar); });
     },
     weg() { vb.controleerSlag = oud; bots.forEach((b) => b.active && b.weg()); },
   };

@@ -5,7 +5,7 @@
 // aankomt, slaan als hij dichtbij is. De Schutter gooit zijn zonneschijf. Hoe sterk: makkelijk, normaal, pittig.
 import { FIGUREN, kiesAnim } from '../systems/Figuren.js';
 import { HELD, TEGEL } from '../config.js';
-import { schaalVan } from '../systems/Art.js';
+import { schaalVan, raakvlakOnder } from '../systems/Art.js';
 import { geluid } from '../geluid/Geluid.js';
 import { lijfVan, arenaLevens, weg6 } from './Arena.js';
 
@@ -55,6 +55,21 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
     if (arena.gevaren && arena.gevaren.koppel) arena.gevaren.koppel(this);
     this.naam = scene.add.text(0, 0, 'BOT', { fontFamily: 'monospace', fontSize: '7px', color: '#b9add0', stroke: '#1a1423', strokeThickness: 3 })
       .setOrigin(0.5, 1).setDepth(31);
+  }
+
+  // Plaatjes met een andere maat (bijv. de hoge gooi-strook van De Schutter, 96 hoog): het raakvlak moet onderaan
+  // blijven, anders zakt het plaatje door de grond (Q 3-12, schaduw-Schutter). Zoals Held.pasRaakvlakAan.
+  preUpdate(t, d) {
+    super.preUpdate(t, d);
+    const sleutel = this.texture.key; const H = this.frame.realHeight;
+    if (sleutel === this.vorigPlaatje && H === this.vorigH) return;
+    this.vorigPlaatje = sleutel; this.vorigH = H;
+    const sch = schaalVan(this.s, sleutel);
+    const F = this.frame.realWidth;
+    const onder = raakvlakOnder(this.s, sleutel) || 0;
+    this.setScale(sch);
+    this.body.setSize(HELD.RAAK_B / sch, HELD.RAAK_H / sch, false);
+    this.body.setOffset((F - HELD.RAAK_B / sch) / 2, H - onder - HELD.RAAK_H / sch);
   }
 
   get lijf() { return lijfVan(this.x, this.body.bottom + 1, this._lijf); }
