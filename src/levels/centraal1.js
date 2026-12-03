@@ -347,7 +347,7 @@ export const centraal1 = {
     [ // 2 conducteur (uitroep: rennen!)
       { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Rennen! Die geldwolven stoppen nergens voor. Alleen bij de poortjes van de metro: ze hebben geen OV-kaart.' },
       { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Het Damrak ligt helemaal open. Klim snel de steigers op. Die geldwolven wachten niet!' },
-      { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Onder de kraan hangt een sloopkogel. Wacht tot hij wegzwaait, dan je rankenhaak. Ga naar metro Rokin, en snel!' },
+      { spreker: 'Conducteur', portret: 'portret_nd_pont', tekst: 'Pas op voor de sloopkogel onder de kraan. Ga naar metro Rokin, en snel!' },
     ],
     [ // 3 op de Dam
       { spreker: 'Buurvrouw', portret: 'portret_zo_sjaal', tekst: 'Niet blijven staan, die geldwolven houden nooit op! En op het Rokin lopen ook nog speculanten.' },

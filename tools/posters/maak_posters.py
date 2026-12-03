@@ -292,7 +292,24 @@ def groencoop():
     return opbouw(im, ic, ['GROEN', 'COOPERATIE'], wit, ['NIEUW-WEST'], licht)
 
 
+def buurtplatformen():
+    # Coalitie Buurtplatformen (Q 3-12, vervangt de neppe "1018 buurtorganisatie" in Oost 1). Geen logo gevonden:
+    # drie huisjes (buurten) die met lijntjes aan elkaar vastzitten, een netwerk.
+    wit, blauw, geel, donker = h('#f6f3ea'), h('#2b5d9b'), h('#f2b33d'), h('#1f2a44')
+    im = lege_zuil(wit)
+    ic, d = leeg(27, 14)
+    plekken = [(0, 6), (9, 0), (18, 6)]
+    for (ax, ay), (bx, by) in ((plekken[0], plekken[1]), (plekken[1], plekken[2]), (plekken[0], plekken[2])):
+        d.line([ax + 4, ay + 5, bx + 4, by + 5], fill=geel)
+    for i, (x, y) in enumerate(plekken):
+        d.polygon([(x, y + 3), (x + 4, y), (x + 8, y + 3)], fill=blauw)
+        d.rectangle([x + 1, y + 3, x + 7, y + 7], fill=blauw)
+        d.rectangle([x + 3, y + 5, x + 5, y + 7], fill=geel)
+    return opbouw(im, ic, ['COALITIE', 'BUURT-', 'PLAT-', 'FORMEN'], donker)
+
+
 POSTERS = {
+    'buurtplatformen': buurtplatformen,
     'groencoop': groencoop,
     'meentcoop': meentcoop, 'desering': desering, 'kaskantine': kaskantine, 'renieuwwest': renieuwwest,
     'commonsnetwork': commonsnetwork, 'dewarren': dewarren, 'afvalpaleis': afvalpaleis, 'pwa': pwa,

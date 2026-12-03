@@ -79,8 +79,8 @@ class Ceremonie {
     return [
       zeg('Welkom in de kerk. Kijk eens om je heen: alles grijs. De Angst lekt naar binnen.'),
       zeg('Alles wat je onderweg tegenkwam, komt nu terug. Grijs en leeg, zoals Status Quo ze hebben wil.'),
-      zeg('Pak je wapen, of knuffel ze. Iedereen die omgaat, krijgt zijn kleur terug.'),
-      zeg('Kijk naar de hoop bovenin. Vol? Dan komt de volgende golf. Wij helpen je, vanaf het balkon.'),
+      zeg('Iedereen die omgaat, krijgt zijn kleur terug.'),
+      zeg('Wij helpen je, vanaf het balkon.'),
     ].map((r) => (r.portret ? r : { spreker: r.spreker, tekst: r.tekst }));
   }
 

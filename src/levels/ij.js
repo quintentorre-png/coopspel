@@ -114,7 +114,7 @@ export const ij = {
     ],
     [ // 3 op de steiger
       { spreker: 'Reiziger', portret: 'portret_nd_scooter', tekst: 'Wauw, je bent over het hele IJ geslingerd! Maar pas op daarbinnen: het station zit vol geldwolven.' },
-      { spreker: 'Reiziger', portret: 'portret_nd_scooter', tekst: 'En de Status Quo heerst op de Zuidas. Overal lopen geldgraaiers. Pas op!' },
+      { spreker: 'Reiziger', portret: 'portret_nd_scooter', tekst: 'En op de Zuidas zit Status Quo. Pas op!' },
       { spreker: 'Reiziger', portret: 'portret_nd_scooter', tekst: 'Ze lijken misschien eng, maar eigenlijk hebben ze gewoon liefde nodig.' },
     ],
   ],

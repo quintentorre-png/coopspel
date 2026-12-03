@@ -171,7 +171,7 @@ export const noord2 = {
     [ // 4 winkelier in de Van der Pekstraat
       { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Welkom in de Van der Pekstraat! Bakker, groenteboer, fietsenmaker: allemaal uit de buurt.' },
       { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Klim maar via de luifels naar het dak. Daarboven zie je hoe mooi de buurt is.' },
-      { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Wij kleine winkels in de straat doen het samen: we delen een bakfiets en gooien geen eten weg.' },
+      { spreker: 'Winkelier', portret: 'portret_nd_pek', tekst: 'Wij kleine winkels delen samen een bakfiets.' },
     ],
     [ // 5 marktkoopvrouw op de markt van het Buikslotermeerplein (voedselverspilling)
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Verse groente, kruiden, fruit! Ook als het een beetje krom is.' },
@@ -179,13 +179,13 @@ export const noord2 = {
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Wat wij niet verkopen, gaat naar De Bol. Daar koken ze er samen een maaltijd van.' },
     ],
     [ // 6 de vrouw van het bewonerscomité (likeness, Q 2-12; geen naam in het spel) in Boven 't Y
-      { spreker: 'Buurtvrouw', portret: 'portret_nd_eva', tekst: 'Hé jij! Ik ben van Red Amsterdam Noord, het bewonerscomité van deze buurt.' },
-      { spreker: 'Buurtvrouw', portret: 'portret_nd_eva', tekst: 'Ze willen dit hele plein vernieuwen. Mooi, maar voor wie? Dure torens erbij, en de mensen die hier al wonen moeten maar zien.' },
-      { spreker: 'Buurtvrouw', portret: 'portret_nd_eva', tekst: 'Daarom maken we met de buren ons eigen wijkplan. Betaalbare huizen, winkels voor iedereen, en geen tweedeling in Noord.' },
+      { spreker: 'Buurtvrouw', portret: 'portret_nd_eva', tekst: 'Hé jij! Ik ben van Red Amsterdam Noord, het bewonerscomité hier.' },
+      { spreker: 'Buurtvrouw', portret: 'portret_nd_eva', tekst: 'Ze willen dit plein vernieuwen. Mooi, maar voor wie? Dure torens, en wij moeten maar zien.' },
+      { spreker: 'Buurtvrouw', portret: 'portret_nd_eva', tekst: 'Daarom maken we met de buren ons eigen wijkplan.' },
     ],
     [ // 7 de modemaakster in de Modestraat (Q 2-12: een echte plek, een café)
       { spreker: 'Modemaakster', portret: 'portret_nd_mode', tekst: 'Welkom in de Modestraat! Hier ruilen, repareren en maken we kleren. En er is koffie.' },
-      { spreker: 'Modemaakster', portret: 'portret_nd_mode', tekst: 'Niks wordt weggegooid. Een gat in je broek is het begin van iets nieuws.' },
+      { spreker: 'Modemaakster', portret: 'portret_nd_mode', tekst: 'Een gat in je broek is het begin van iets nieuws.' },
       { spreker: 'Modemaakster', portret: 'portret_nd_mode', tekst: 'Buren leren hier naaien, en wat we maken verkopen we samen. Zo blijft het geld in de buurt.' },
     ],
     [ // 8 de man van de coöperatie bij de poster (likeness, Q 2-12; geen naam in het spel)

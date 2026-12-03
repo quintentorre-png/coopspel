@@ -144,9 +144,9 @@ export const zuidoost2 = {
   ],
   gesprekken: [
     [ // 1 vrijwilliger op het dak van Kleiburg
-      { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Mooi hè, dit uitzicht? Kleiburg zou gesloopt worden. De bewoners hebben hem samen gered en opgeknapt.' },
-      { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Nu willen we zonnepanelen op dit dak, van ons allemaal, via de energiecoöperatie. Maar Fossiel & Co wil het dak huren.' },
-      { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Ga naar beneden via het trappenhuis, of laat je zakken: omlaag en springen. Op galerij twee loopt een brug naar het buurthuis.' },
+      { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Mooi hè, dit uitzicht? Kleiburg zou gesloopt worden. De bewoners hebben hem samen gered.' },
+      { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Nu willen we zonnepanelen op dit dak, van ons allemaal.' },
+      { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Op galerij twee loopt een brug naar het buurthuis.' },
     ],
     [ // 2 buurvrouw op het perron (praat zelf, uitroepteken). Kort (Q 3-12): energieprijzen en rendementdenkers.
       { spreker: 'Buurvrouw', portret: 'portret_nd_veer', tekst: 'Hé, welkom in de Bijlmer! Zie je die dingen die omhoog zweven? Dat zijn de [v:stijgende energieprijzen]. Mijn rekening is verdubbeld!' },
@@ -154,7 +154,7 @@ export const zuidoost2 = {
       { spreker: 'Buurvrouw', portret: 'portret_nd_veer', tekst: 'En op de galerijen staan [v:rendementdenkers]. Gaat hun grafiek omhoog, dan zijn ze blij. Of jij het warm hebt, maakt ze niks uit.' },
     ],
     [ // 3 buurman bij het buurthuis
-      { spreker: 'Buurtgenoot', portret: 'portret_zo2_buurtgenoot', tekst: 'Op ons buurthuis liggen al zonnepanelen. De opbrengst gaat naar de rekening van iedereen in de K-buurt.' },
+      { spreker: 'Buurtgenoot', portret: 'portret_zo2_buurtgenoot', tekst: 'Op ons buurthuis liggen al zonnepanelen. De opbrengst gaat naar iedereen in de K-buurt.' },
       { spreker: 'Buurtgenoot', portret: 'portret_zo2_buurtgenoot', tekst: 'Fossiel & Co stuurt brieven met mooie beloftes. Maar wat van de buurt is, blijft van de buurt.' },
       { spreker: 'Buurtgenoot', portret: 'portret_zo2_buurtgenoot', tekst: 'Ga door naar Gaasperdam. Daar zijn ze ook bezig.' },
     ],

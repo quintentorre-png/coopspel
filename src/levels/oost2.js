@@ -137,10 +137,8 @@ export const oost2 = {
     ],
     [ // 2 Mauritskade (praat zelf, uitroepteken): waarschuwt voor de huisjesmelkers (Q). Figuur naar een echt mens (Q 2-12, tweede keuze: meer oranjerood haar).
       { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'Hé, jij daar! Pas op, hier lopen huisjesmelkers rond!' },
-      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'Een huisjesmelker verhuurt piepkleine kamertjes voor de hoofdprijs. Schimmel gratis erbij, reparaties nooit.' },
-      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'Mijn kamer is zo klein dat ik moet uitademen voor de deur dicht kan. Achthonderd euro per maand. Exclusief uitademen.' },
-      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'Die daar op het dak heeft een huisjeskoe. Die melkt hij elke maand leeg: huur, servicekosten, administratiekosten, kostenkosten...' },
-      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'En de melker zelf? Die zit lekker op het dak met zijn flessen. Melk en honing voor hem, schimmel en lekkage voor ons.' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'Mijn kamer is zo klein dat ik moet uitademen voor de deur dicht kan. Achthonderd euro per maand.' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_oost2_mauritskade', tekst: 'Die daar op het dak melkt zijn huisjeskoe elke maand leeg: huur, servicekosten, kostenkosten...' },
     ],
     [ // 3 Oosterpark, bij het monument
       { spreker: 'Parkbezoekster', portret: 'portret_oost_4', tekst: 'Daar achter staat het Nationaal Monument Slavernijverleden.' },
@@ -151,9 +149,8 @@ export const oost2 = {
     ],
     [ // 5 voor het Afvalpaleis (Q 2-12): de coördinator, figuur naar een echt mens (geen naam in het spel). Alleen decor plus praatje, zoals Eureka in Nieuw-West.
       { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Hoi {naam}! Welkom bij het Afvalpaleis. Hier gooien we niks weg, we geven het door.' },
-      { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Neem maar mee wat je nodig hebt. Vijf dingen per keer, voor een kleine gift. Iemands oude koffer is jouw nieuwe vakantie.' },
-      { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Broodrooster kapot? Woensdag maken we hem samen weer heel in het Repair Café. Een scheur in je broek? Donderdag.' },
-      { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Het pand lenen we van de gemeente. Zestig buren houden het samen open. Van iedereen, voor iedereen.' },
+      { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Neem maar mee wat je nodig hebt. Iemands oude koffer is jouw nieuwe vakantie.' },
+      { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Broodrooster kapot? Die maken we samen weer heel in het Repair Café.' },
     ],
     [ // 6 Dynamo, bij het prikbord
       { spreker: 'Buurtwerker', portret: 'portret_oost_dynamo', tekst: 'Ik ben van Dynamo, het buurtwerk hier in Oost.' },

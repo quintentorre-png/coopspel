@@ -15,12 +15,12 @@ import { maakAankomst } from '../systems/Aankomst.js';
 const GESPREKKEN = [
     [ // 1 reiziger op het perron (praat zelf)
       { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Wauw, jij sprong net uit die metro vol geldwolven! Gaat het?' },
-      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Pas op: hier op de Zuidas heerst de Status Quo. Hij zit op het plein, vlak bij het station.' },
-      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'En overal lopen geldgraaiers. Ze lijken misschien eng, maar eigenlijk hebben ze gewoon liefde nodig.' },
+      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'Pas op: hier op de Zuidas zit Status Quo. Op het plein, vlak bij het station.' },
+      { spreker: 'Reiziger', portret: 'portret_nd_metro', tekst: 'En overal lopen geldgraaiers.' },
     ],
     [ // 2 buurtvrouw van de Zuidas (uitroep: geldgraaiers). Q 2-12: getekend naar een echte persoon, naam nooit in het spel.
-      { spreker: 'Buurtvrouw', portret: 'portret_zuid_buurtvrouw', tekst: 'Pas op voor de geldgraaiers. Ze kijken alleen nog naar geld. Ze sissen naar iedereen.' },
-      { spreker: 'Buurtvrouw', portret: 'portret_zuid_buurtvrouw', tekst: 'Ik loop hier al twintig jaar elke dag langs. Niemand zegt ooit goedemorgen. Weet je wat ze echt nodig hebben? Gewoon een knuffel.' },
+      { spreker: 'Buurtvrouw', portret: 'portret_zuid_buurtvrouw', tekst: 'Die geldgraaiers kijken alleen nog naar geld. Ze sissen naar iedereen.' },
+      { spreker: 'Buurtvrouw', portret: 'portret_zuid_buurtvrouw', tekst: 'Niemand zegt hier ooit goedemorgen. Weet je wat ze echt nodig hebben? Een knuffel.' },
     ],
     [ // 3 fietskoerier
       { spreker: 'Koerier', portret: 'portret_nd_scooter', tekst: 'Klim via de luifels, balkons en daken van de torens, dan ontwijk je de meesten.' },
@@ -31,7 +31,7 @@ const GESPREKKEN = [
 const MOED = [
   { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daar ben je! We hoorden hoe je laatste aanvaring met de Status Quo ging. Ai.' },
   { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Maar we zijn hier om je moed in te spreken. Je staat er niet alleen voor.' },
-  { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Met deze coöperatieve beweging kunnen we echt het verschil maken.' },
+  { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Kijk om je heen: overal in de stad doen buren al mee.' },
   { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Wonen, eten, werk en energie weer in handen van de mensen zelf. Ga, {naam}. Wij geloven in je.' },
 ];
 

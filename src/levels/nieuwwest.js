@@ -55,7 +55,6 @@ export const nieuwwest = {
   eersteKoZin: { soort: 'Zakenman', tekst: [
     'Kijk! Onder dat pak zat gewoon een buurman.',
     'Onze wapens maken van vijanden weer buren.',
-    'Zo laten we zien dat een andere wereld mogelijk is!',
   ] },
   // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen niet bij de deur van de buurtkamer.
   veiligVanaf: 242,
@@ -200,8 +199,8 @@ export const nieuwwest = {
     [
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Hé {naam}, daar ben je! Welkom in Nieuw-West.' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Ik ben van Meentcoop. Dat is een vereniging van Amsterdamse coöperaties.' },
-      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Wij hebben een opdracht voor je, van Community Wealth Building in RuParé.' },
-      { spreker: 'Jij', tekst: 'RuParé? Waar is dat?' },
+      { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Wij hebben een opdracht voor je, van Community Wealth Building in Ru Paré.' },
+      { spreker: 'Jij', tekst: 'Ru Paré? Waar is dat?' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Gewoon rechtdoor, door de wijk. Ga daarheen en kijk wat er speelt.' },
       { spreker: 'Coöperatievrouw', portret: PORTRET_ROMEE, tekst: 'Succes!' },
     ],
@@ -255,7 +254,7 @@ export const nieuwwest = {
       'Ken ik jou? Maakt niet uit, dankjewel.',
       'Wollah, wat een knuffel.',
       'Mijn huur gaat weer omhoog. Dit helpt even.',
-      'Jij bent toch die jongen van de sportschool?',
+      'Jij bent toch van de sportschool?',
     ],
     Zakenman: [
       'Dit... staat niet in mijn agenda.',

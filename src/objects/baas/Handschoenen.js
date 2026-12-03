@@ -766,10 +766,10 @@ export class Handschoenen {
     const M = B;   // Q 3-12: de keuken-buurvrouw is uit het spel, de bewoonster zegt het zelf
     const gesprek = [
       B('Kijk nou... ze zijn leeg! Er zat helemaal niemand in.'),
-      M('Natuurlijk niet. De oude economie is een hand die alles grijpt. Maar er zit geen mens achter.'),
+      M('Natuurlijk niet. De Oude Economie is een hand die alles grijpt. Er zit geen mens achter.'),
       B('Nou, dan gebruiken wij ze wel. Tuinhandschoenen voor de moestuin. En die hoed wordt een plantenpot.'),
-      B('Dankjewel. Zonder jou was dit huis nu te koop geweest. Een hand die alles grijpt, of handen die samen werken: wij kiezen het tweede.'),
-      B('Neem dit mee: de kracht van wooncoöperaties. Samen sta je sterk. Als je nu dasht, beuk je erdoorheen als een schild.'),
+      B('Dankjewel. Zonder jou was dit huis nu te koop geweest.'),
+      B('Neem dit mee: de kracht van wooncoöperaties. Samen sta je sterk.'),
     ];
     s.inGesprek = true;
     s.physics.pause();

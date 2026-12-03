@@ -131,7 +131,7 @@ export const noord5 = {
     ],
     [ // 3 bij de poort
       { spreker: 'Veldbewoner', portret: 'portret_nd_poort', tekst: 'Welkom op Het Groene Veld! Vroeger zuiverden ze hier water. Nu wonen en werken we er samen.' },
-      { spreker: 'Veldbewoner', portret: 'portret_nd_poort', tekst: 'Het wagendorp, de koepel, het eetcafe, de kunst. Alles zelf gebouwd. Dat willen de Graaiers inpikken.' },
+      { spreker: 'Veldbewoner', portret: 'portret_nd_poort', tekst: 'Het wagendorp, de koepel, het eetcafe, de kunst. Alles zelf gebouwd. Dat willen De Grote Graaiers inpikken.' },
     ],
     [ // 4 voor de wei (spreekt je zelf aan: de waarschuwing voor de baas)
       { spreker: 'Boerin', portret: 'portret_nd_oogst', tekst: 'Daar ben je! Kijk, boven de wei tussen de silo’s. De Grote Graaiers. Ze graaien alles weg wat wij samen telen.' },
