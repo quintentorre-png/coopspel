@@ -7,7 +7,7 @@ export const PUNTEN = {
   vijand: (v) => 50 + 50 * Math.max(1, (v.soort && v.soort.levens) ?? 2),   // 1 leven: 100, 2: 150, 3: 200 ...
   baas: 2500,
   munt: 10,
-  grooteMuntKeer: 5,   // Q 3-12: een grote munt (van 10) telt 5x zo zwaar mee voor de punten
+  grooteMuntKeer: 10,  // Q 3-12: een grote munt (van 10) telt 10x zo zwaar mee voor de punten
 };
 
 export function nieuweScore(scene) {
@@ -46,7 +46,7 @@ export function vijandVerslagen(scene, v) {
   geefPunten(scene, p, v.x, (v.body ? v.body.top : v.y) - 4);
 }
 
-// Een grote munt (Q 3-12): zijn punten tellen 5x (de munten zelf blijven 10).
+// Een grote munt (Q 3-12): zijn punten tellen 10x (de munten zelf blijven 10).
 export function groteMuntPunten(scene, waarde) {
   if (!scene.score) return;
   scene.score.muntExtra = (scene.score.muntExtra || 0) + waarde * PUNTEN.munt * (PUNTEN.grooteMuntKeer - 1);
