@@ -12,7 +12,6 @@
   "ding_tank": "dingen/tank.png",
   "ding_kast": "dingen/kast.png",
   "portret_wp_pak_a": "portretten/portret_wp_pak_a.png",
-  "portret_wp_pak_b": "portretten/portret_wp_pak_b.png",
   "portret_wp_pak_c": "portretten/portret_wp_pak_c.png",
   "portret_wp_pak_d": "portretten/portret_wp_pak_d.png",
   "portret_wp_pak_e": "portretten/portret_wp_pak_e.png",
@@ -78,12 +77,6 @@
   },
   "wp_pak_e": {
    "bestand": "../nieuwwest/vijanden/vijand_Zakenman5.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "wp_pak_b": {
-   "bestand": "../nieuwwest/vijanden/vijand_Zakenman.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -185,15 +178,6 @@
   },
   "wp_pak_e_stil": {
    "strook": "wp_pak_e",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "wp_pak_b_stil": {
-   "strook": "wp_pak_b",
    "frames": [
     0,
     8

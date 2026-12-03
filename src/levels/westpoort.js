@@ -44,7 +44,7 @@ export const westpoort = {
     { soort: 'tank', x: 67 },
   ],
   // Wie er staat (art komt na het fotovel; tot dan grijze plekhouders).
-  praters: ['wp_collega', 'wp_pak_d', 'wp_pak_b', 'wp_pak_a', 'wp_manager', 'wp_receptie', 'wp_pak_d', 'wp_pak_e', 'wp_chauffeur'],
+  praters: ['wp_collega', 'wp_pak_d', 'wp_pak_c', 'wp_pak_a', 'wp_manager', 'wp_receptie', 'wp_pak_d', 'wp_pak_e', 'wp_chauffeur'],
   // Q 3-12: kantoormensen die gewoon hun ding doen (niet in de maat) en op de achtergrond mompelen.
   omstanders: [
     // 4e: je afdeling
@@ -123,9 +123,9 @@ export const westpoort = {
       { portret: 'portret_wp_pak_d', spreker: 'Pakmens', tekst: 'Zwart-wit. Alle kleuren die ik nodig heb!' },
     ],
     [ // 3 teamleider met de KPI's
-      { portret: 'portret_wp_pak_b', spreker: 'Teamleider', tekst: 'Goedemorgen team! Vandaag meten we hoe vaak we meten.' },
-      { portret: 'portret_wp_pak_b', spreker: 'Teamleider', tekst: 'De lijn gaat omlaag. Dat betekent: harder werken. Of minder mensen. Of allebei.' },
-      { portret: 'portret_wp_pak_b', spreker: 'Teamleider', tekst: 'Dit is hoe het hoort. Het kan niet anders!' },
+      { portret: 'portret_wp_pak_c', spreker: 'Teamleider', tekst: 'Goedemorgen team! Vandaag meten we hoe vaak we meten.' },
+      { portret: 'portret_wp_pak_c', spreker: 'Teamleider', tekst: 'De lijn gaat omlaag. Dat betekent: harder werken. Of minder mensen. Of allebei.' },
+      { portret: 'portret_wp_pak_c', spreker: 'Teamleider', tekst: 'Dit is hoe het hoort. Het kan niet anders!' },
     ],
     [ // 4 pakmens die heen en weer loopt
       { portret: 'portret_wp_pak_a', spreker: 'Pakmens', tekst: 'Geen tijd. Vergadering. Daarna nog een vergadering. Over de vergadering.' },
