@@ -95,3 +95,6 @@ fd.line([0,H-6,W-1,H-6],fill=(26,20,35,255))
 # de deur zakt zichtbaar in de sponning: donkere naad onder de deur
 fd.rectangle([G0+1,H-6,W-1,H-3],fill=(30,28,34,255))
 groot.save('assets/noord1/dingen/sluisdeur_hoog.png')
+# Los paneel van de deur (48x36): de deur schuift hiermee omhoog tijdens het gevecht met De Voedselverspillers.
+groot.crop((112,20,160,56)).save('assets/noord1/dingen/sluisdeur_paneel.png')
+groot.crop((112,0,160,20)).save('assets/noord1/dingen/sluisdeur_kap.png')
