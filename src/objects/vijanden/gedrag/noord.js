@@ -719,7 +719,8 @@ export const kiloknaller = ({ zicht = 125, merkMs = 1100, schrikMs = 800, ren = 
 
 // Rijdende container: rijdt flink heen en weer (draait om bij muren en randen). Je kunt erop meerijden, maar loop je
 // er van opzij tegenaan dan raakt hij je (Q 1-12). Q 2-12: er valt geen eten meer uit.
-export const rijdendeContainer = ({ snelheid = 72 } = {}) => () => ({
+// Q 3-12: de Overdatumbakken rijden sneller (72 -> 100).
+export const rijdendeContainer = ({ snelheid = 100 } = {}) => () => ({
   start(v) { v.richting = 1; v.body.friction.x = 0; },
   bijwerken(v, dt) {
     if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
