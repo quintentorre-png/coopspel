@@ -7,10 +7,11 @@ export const PUNTEN = {
   vijand: (v) => 50 + 50 * Math.max(1, (v.soort && v.soort.levens) ?? 2),   // 1 leven: 100, 2: 150, 3: 200 ...
   baas: 2500,
   munt: 10,
+  grooteMuntKeer: 5,   // Q 3-12: een grote munt (van 10) telt 5x zo zwaar mee voor de punten
 };
 
 export function nieuweScore(scene) {
-  scene.score = { vijanden: 0, vijandPunten: 0, baas: 0, tijd: 0 };
+  scene.score = { vijanden: 0, vijandPunten: 0, baas: 0, tijd: 0, muntExtra: 0 };
 }
 
 // Elke frame aanroepen: de klok loopt alleen als je echt speelt (niet in gesprekken of filmpjes).
@@ -21,7 +22,7 @@ export function telTijd(scene, dt) {
 
 export function totaal(scene) {
   const s = scene.score; if (!s) return 0;
-  return s.vijandPunten + s.baas + (scene.munten || 0) * PUNTEN.munt;
+  return s.vijandPunten + s.baas + (scene.munten || 0) * PUNTEN.munt + (s.muntExtra || 0);
 }
 
 // Punten erbij, met een klein "+100" dat omhoog zweeft.
@@ -43,6 +44,12 @@ export function vijandVerslagen(scene, v) {
   scene.score.vijanden += 1;
   scene.score.vijandPunten += p;
   geefPunten(scene, p, v.x, (v.body ? v.body.top : v.y) - 4);
+}
+
+// Een grote munt (Q 3-12): zijn punten tellen 5x (de munten zelf blijven 10).
+export function groteMuntPunten(scene, waarde) {
+  if (!scene.score) return;
+  scene.score.muntExtra = (scene.score.muntExtra || 0) + waarde * PUNTEN.munt * (PUNTEN.grooteMuntKeer - 1);
 }
 
 export function baasVerslagen(scene) {
@@ -74,7 +81,7 @@ export function uitslag(scene) {
   const tijd = Math.round(scene.score.tijd);
   scene.score.uitslag = {
     vijanden: scene.score.vijanden, vijandPunten: scene.score.vijandPunten + scene.score.baas,
-    munten: scene.munten || 0, muntPunten: (scene.munten || 0) * PUNTEN.munt,
+    munten: scene.munten || 0, muntPunten: (scene.munten || 0) * PUNTEN.munt + (scene.score.muntExtra || 0),
     tijd: `${Math.floor(tijd / 60)}:${String(tijd % 60).padStart(2, '0')}`, bonus, totaal: som, beste: Math.max(oud, som), nieuw: som > oud,
   };
   bewaarDeel(scene, scene.score.uitslag);
