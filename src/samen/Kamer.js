@@ -7,6 +7,7 @@
 //   dag    { id }                         ik ga weg
 import { Verbinding } from './Verbinding.js';
 import { spelerCode } from '../systems/Ranglijst.js';
+import { haalNaam } from '../systems/Naam.js';
 
 export const MAX_SPELERS = 3;             // Q kiest nog: 2, 3 of 4
 const WEG_NA = 6000;                       // zo lang niets gehoord = weg
@@ -70,6 +71,9 @@ class KamerStaat {
     let tik = 0;
     this.klok = setInterval(() => {
       this.ruimOp();
+      // Naam later (opnieuw) ingevuld? Dan zien de anderen die nieuwe naam.
+      const n = haalNaam().slice(0, 14);
+      if (n && n !== this.ik.naam) { this.ik.naam = n; this.stuur('hallo', { ...this.ikKort(), antwoord: true }); this.meld(); }
       if (++tik % 2 === 0 && this.status === 'binnen') this.stuur('hallo', { ...this.ikKort(), antwoord: true });
     }, 1000);
     this.bijWeggaan = () => this.lijn && this.lijn.stuur('dag', { id: this.ik.id });

@@ -6,7 +6,7 @@
 import { hal, MAX_TEKST } from './Lobby.js';
 import { kamer, KLEUREN } from './Kamer.js';
 import { gaKamer, nieuweCode } from './SamenMenu.js';
-import { haalNaam, bewaarNaam } from '../systems/Naam.js';
+import { haalNaam, bewaarNaam, vraagNaam } from '../systems/Naam.js';
 
 // Toetsen, tikken en klikken niet doorgeven aan het spel (Phaser luistert op het hele venster).
 const houdVast = (el) => ['keydown', 'keyup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'pointerdown', 'pointerup']
@@ -77,10 +77,11 @@ function openPaneel(met = null) {
 function sluitPaneel() { if (paneel) paneel.remove(); paneel = null; gesprekMet = null; }
 
 function lijstHtml() {
-  const rijen = [...hal.online.values()].sort((a, b) => a.naam.localeCompare(b.naam));
+  // Wie zijn naam nog niet heeft ingevuld (nog op het startscherm), komt onderaan als 'nieuwe speler'.
+  const rijen = [...hal.online.values()].sort((a, b) => (!a.naam - !b.naam) || a.naam.localeCompare(b.naam));
   return rijen.length ? rijen.map((s) => `
       <div class="halrij">
-        <span class="wie"><b style="color:${kleurVan(s.id)}">${veilig(s.naam)}</b>
+        <span class="wie">${s.naam ? `<b style="color:${kleurVan(s.id)}">${veilig(s.naam)}</b>` : '<b class="zonder">nieuwe speler</b>'}
           <i>${veilig(s.waar)}${s.kamer ? (kamer.code === s.kamer ? ' · in jouw kamer' : ` · kamer ${veilig(s.kamer)}`) : ''}</i></span>
         <button type="button" data-uit="${s.id}">Nodig uit</button>
         <button type="button" data-chat="${s.id}" class="${gesprekMet === s.id ? 'gekozen' : ''}">Bericht</button>
@@ -111,7 +112,7 @@ function bindLijst() {
   paneel.querySelectorAll('[data-uit]').forEach((b) => { b.onclick = () => {
     const n = mijnNaam(); if (!n) return;
     nodigUit(b.dataset.uit, n);
-    melding.textContent = `Uitnodiging gestuurd naar ${(hal.online.get(b.dataset.uit) || {}).naam || '...'}.`;
+    melding.textContent = `Uitnodiging gestuurd naar ${(hal.online.get(b.dataset.uit) || {}).naam || 'de nieuwe speler'}.`;
   }; });
   paneel.querySelectorAll('[data-chat]').forEach((b) => { b.onclick = () => { gesprekMet = b.dataset.chat; tekenPaneel(); }; });
 }
@@ -162,7 +163,13 @@ function nodigUit(id, naam) {
 
 // Uitnodiging aangenomen: naar die kamer. Wie uitnodigt is de baas en kiest het level; je gaat vanzelf mee.
 function neemAan(u) {
-  const naam = haalNaam() || 'Buurtgenoot';
+  // Nog geen naam? Eerst even vragen, anders zien de anderen geen naam.
+  if (!haalNaam()) {
+    const sm = window.spel && window.spel.scene;
+    const sc = sm && sm.getScenes(true)[0];
+    if (sc) { vraagNaam(sc, () => neemAan(u)); return; }
+  }
+  const naam = haalNaam() || 'Speler';
   if (kamer.aan && kamer.code !== u.code) kamer.verlaat();
   if (!kamer.aan) gaKamer(u.code, naam);
   hal.antwoord(u.id, true);
