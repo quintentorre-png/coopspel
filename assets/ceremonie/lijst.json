@@ -15,7 +15,8 @@
   "ding_speakers": "dingen/speakers.png",
   "ding_altaar": "dingen/altaar.png",
   "kracht_hoop": "dingen/hoop.png",
-  "twijfel_zucht": "vijanden/twijfel_zucht.png"
+  "twijfel_zucht": "vijanden/twijfel_zucht.png",
+  "vijand_Bonusfolder": "../noord1/vijanden/vijand_Bonusfolder.png"
  },
  "stroken": {
   "vijand_Folderjongen": {
@@ -348,53 +349,17 @@
    "h": 64,
    "schaal": 0.7
   },
-  "vijand_Kiloknaller_a": {
-   "bestand": "../noord1/vijanden/vijand_Kiloknaller_a.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.55
-  },
-  "vijand_Supermarkt_a": {
-   "bestand": "../noord1/vijanden/vijand_Supermarkt_a.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.75
-  },
   "vijand_Opschaler_a": {
    "bestand": "../noord1/vijanden/vijand_Opschaler_a.png",
    "b": 64,
    "h": 64,
    "schaal": 0.8
   },
-  "vijand_Kiloknaller_b": {
-   "bestand": "../noord1/vijanden/vijand_Kiloknaller_b.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.55
-  },
-  "vijand_Supermarkt_b": {
-   "bestand": "../noord1/vijanden/vijand_Supermarkt_b.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.75
-  },
   "vijand_Opschaler_b": {
    "bestand": "../noord1/vijanden/vijand_Opschaler_b.png",
    "b": 64,
    "h": 64,
    "schaal": 0.8
-  },
-  "vijand_Kiloknaller_c": {
-   "bestand": "../noord1/vijanden/vijand_Kiloknaller_c.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.55
-  },
-  "vijand_Supermarkt_c": {
-   "bestand": "../noord1/vijanden/vijand_Supermarkt_c.png",
-   "b": 96,
-   "h": 96,
-   "schaal": 0.75
   },
   "vijand_Opschaler_c": {
    "bestand": "../noord1/vijanden/vijand_Opschaler_c.png",
@@ -443,6 +408,324 @@
    "b": 64,
    "h": 64,
    "schaal": 0.72
+  },
+  "vijand_Wurgcontract": {
+   "bestand": "../oost4/vijanden/vijand_Wurgcontract.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Wurgcontract_aanval": {
+   "bestand": "../oost4/vijanden/vijand_Wurgcontract_aanval.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Wurgcontract_geraakt": {
+   "bestand": "../oost4/vijanden/vijand_Wurgcontract_geraakt.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Wurgcontract_ko": {
+   "bestand": "../oost4/vijanden/vijand_Wurgcontract_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Huizenbubbel": {
+   "bestand": "../oost3/vijanden/vijand_Huizenbubbel.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Huizenbubbel_ko": {
+   "bestand": "../oost3/vijanden/vijand_Huizenbubbel_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Huisjeskoe": {
+   "bestand": "../oost2/vijanden/vijand_Huisjeskoe.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Huisjeskoe_remmen": {
+   "bestand": "../oost2/vijanden/vijand_Huisjeskoe_remmen.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Huisjeskoe_draaien": {
+   "bestand": "../oost2/vijanden/vijand_Huisjeskoe_draaien.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Huisjeskoe_geraakt": {
+   "bestand": "../oost2/vijanden/vijand_Huisjeskoe_geraakt.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Huisjeskoe_ko": {
+   "bestand": "../oost2/vijanden/vijand_Huisjeskoe_ko.png",
+   "b": 96,
+   "h": 64,
+   "schaal": 1
+  },
+  "vijand_Parkiet": {
+   "bestand": "../oost1/vijanden/vijand_Parkiet.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  },
+  "vijand_Parkiet_duik": {
+   "bestand": "../oost1/vijanden/vijand_Parkiet_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  },
+  "vijand_Parkiet_ko": {
+   "bestand": "../oost1/vijanden/vijand_Parkiet_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.6
+  },
+  "vijand_Reiger": {
+   "bestand": "../oost2/vijanden/vijand_Reiger.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Reiger_duik": {
+   "bestand": "../oost2/vijanden/vijand_Reiger_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Reiger_ko": {
+   "bestand": "../oost2/vijanden/vijand_Reiger_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Reiger_idle": {
+   "bestand": "../oost2/vijanden/vijand_Reiger_idle.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Reiger_opvliegen": {
+   "bestand": "../oost2/vijanden/vijand_Reiger_opvliegen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Aalscholver": {
+   "bestand": "../oost3/vijanden/vijand_Aalscholver.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.64
+  },
+  "vijand_Aalscholver_idle": {
+   "bestand": "../oost3/vijanden/vijand_Aalscholver_idle.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.64
+  },
+  "vijand_Aalscholver_opvliegen": {
+   "bestand": "../oost3/vijanden/vijand_Aalscholver_opvliegen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.64
+  },
+  "vijand_Aalscholver_duik": {
+   "bestand": "../oost3/vijanden/vijand_Aalscholver_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.64
+  },
+  "vijand_Aalscholver_ko": {
+   "bestand": "../oost3/vijanden/vijand_Aalscholver_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.64
+  },
+  "vijand_Olievat": {
+   "bestand": "../zuidoost1/vijanden/vijand_Olievat.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Olievat_ko": {
+   "bestand": "../zuidoost1/vijanden/vijand_Olievat_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Olievat_rollen": {
+   "bestand": "../zuidoost1/vijanden/vijand_Olievat_rollen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Kauw": {
+   "bestand": "../zuidoost1/vijanden/vijand_Kauw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Kauw_duik": {
+   "bestand": "../zuidoost1/vijanden/vijand_Kauw_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Kauw_ko": {
+   "bestand": "../zuidoost1/vijanden/vijand_Kauw_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Kraai": {
+   "bestand": "../zuidoost1/vijanden/vijand_Kraai.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.45
+  },
+  "vijand_Kraai_duik": {
+   "bestand": "../zuidoost1/vijanden/vijand_Kraai_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.45
+  },
+  "vijand_Kraai_idle": {
+   "bestand": "../zuidoost1/vijanden/vijand_Kraai_idle.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.45
+  },
+  "vijand_Kraai_ko": {
+   "bestand": "../zuidoost1/vijanden/vijand_Kraai_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.45
+  },
+  "vijand_Kraai_opvliegen": {
+   "bestand": "../zuidoost1/vijanden/vijand_Kraai_opvliegen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.45
+  },
+  "vijand_Snoepmech_a": {
+   "bestand": "../noord1/vijanden/vijand_Snoepmech_a.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Snoepmech_b": {
+   "bestand": "../noord1/vijanden/vijand_Snoepmech_b.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Snoepmech_c": {
+   "bestand": "../noord1/vijanden/vijand_Snoepmech_c.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Geldgraaier1": {
+   "bestand": "../centraal1/vijanden/vijand_Geldgraaier1.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier2": {
+   "bestand": "../centraal1/vijanden/vijand_Geldgraaier2.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier3": {
+   "bestand": "../centraal1/vijanden/vijand_Geldgraaier3.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier1_graai": {
+   "bestand": "../centraal1/vijanden/vijand_Geldgraaier1_graai.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier2_graai": {
+   "bestand": "../centraal1/vijanden/vijand_Geldgraaier2_graai.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier3_graai": {
+   "bestand": "../centraal1/vijanden/vijand_Geldgraaier3_graai.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier1_ko": {
+   "bestand": "../centraal1/vijanden/vijand_Geldgraaier1_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier2_ko": {
+   "bestand": "../centraal1/vijanden/vijand_Geldgraaier2_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Geldgraaier3_ko": {
+   "bestand": "../centraal1/vijanden/vijand_Geldgraaier3_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "vijand_Kiloknaller_a": {
+   "bestand": "../noord1/vijanden/vijand_Kiloknaller_a.png",
+   "b": 48,
+   "h": 48,
+   "schaal": 0.75
+  },
+  "vijand_Kiloknaller_b": {
+   "bestand": "../noord1/vijanden/vijand_Kiloknaller_b.png",
+   "b": 48,
+   "h": 48,
+   "schaal": 0.75
+  },
+  "vijand_Kiloknaller_c": {
+   "bestand": "../noord1/vijanden/vijand_Kiloknaller_c.png",
+   "b": 48,
+   "h": 48,
+   "schaal": 0.75
+  },
+  "vijand_Supermarkt_a": {
+   "bestand": "../noord1/vijanden/vijand_Supermarkt_a.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Supermarkt_b": {
+   "bestand": "../noord1/vijanden/vijand_Supermarkt_b.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
+  },
+  "vijand_Supermarkt_c": {
+   "bestand": "../noord1/vijanden/vijand_Supermarkt_c.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.8
   }
  },
  "anims": {
@@ -1175,51 +1458,6 @@
    "fps": 12,
    "herhaal": false
   },
-  "vijand_Kiloknaller_a_stil": {
-   "strook": "vijand_Kiloknaller_a",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Kiloknaller_a_lopen": {
-   "strook": "vijand_Kiloknaller_a",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Supermarkt_a_stil": {
-   "strook": "vijand_Supermarkt_a",
-   "frames": [
-    0,
-    0
-   ],
-   "fps": 1,
-   "herhaal": true
-  },
-  "vijand_Supermarkt_a_lopen": {
-   "strook": "vijand_Supermarkt_a",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Supermarkt_a_ko": {
-   "strook": "vijand_Supermarkt_a",
-   "frames": [
-    9,
-    9
-   ],
-   "fps": 1,
-   "herhaal": false
-  },
   "vijand_Opschaler_a_stil": {
    "strook": "vijand_Opschaler_a",
    "frames": [
@@ -1247,51 +1485,6 @@
    "fps": 1,
    "herhaal": false
   },
-  "vijand_Kiloknaller_b_stil": {
-   "strook": "vijand_Kiloknaller_b",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Kiloknaller_b_lopen": {
-   "strook": "vijand_Kiloknaller_b",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Supermarkt_b_stil": {
-   "strook": "vijand_Supermarkt_b",
-   "frames": [
-    0,
-    0
-   ],
-   "fps": 1,
-   "herhaal": true
-  },
-  "vijand_Supermarkt_b_lopen": {
-   "strook": "vijand_Supermarkt_b",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Supermarkt_b_ko": {
-   "strook": "vijand_Supermarkt_b",
-   "frames": [
-    9,
-    9
-   ],
-   "fps": 1,
-   "herhaal": false
-  },
   "vijand_Opschaler_b_stil": {
    "strook": "vijand_Opschaler_b",
    "frames": [
@@ -1312,51 +1505,6 @@
   },
   "vijand_Opschaler_b_ko": {
    "strook": "vijand_Opschaler_b",
-   "frames": [
-    9,
-    9
-   ],
-   "fps": 1,
-   "herhaal": false
-  },
-  "vijand_Kiloknaller_c_stil": {
-   "strook": "vijand_Kiloknaller_c",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Kiloknaller_c_lopen": {
-   "strook": "vijand_Kiloknaller_c",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Supermarkt_c_stil": {
-   "strook": "vijand_Supermarkt_c",
-   "frames": [
-    0,
-    0
-   ],
-   "fps": 1,
-   "herhaal": true
-  },
-  "vijand_Supermarkt_c_lopen": {
-   "strook": "vijand_Supermarkt_c",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 10,
-   "herhaal": true
-  },
-  "vijand_Supermarkt_c_ko": {
-   "strook": "vijand_Supermarkt_c",
    "frames": [
     9,
     9
@@ -1489,6 +1637,885 @@
    ],
    "fps": 12,
    "herhaal": false
+  },
+  "vijand_Wurgcontract_lopen": {
+   "strook": "vijand_Wurgcontract",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Wurgcontract_stil": {
+   "strook": "vijand_Wurgcontract",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Wurgcontract_aanval": {
+   "strook": "vijand_Wurgcontract_aanval",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Wurgcontract_geraakt": {
+   "strook": "vijand_Wurgcontract_geraakt",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 30,
+   "herhaal": false
+  },
+  "vijand_Wurgcontract_ko": {
+   "strook": "vijand_Wurgcontract_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Huizenbubbel_stil": {
+   "strook": "vijand_Huizenbubbel",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Huizenbubbel_ko": {
+   "strook": "vijand_Huizenbubbel_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": false
+  },
+  "vijand_Huisjeskoe_lopen": {
+   "strook": "vijand_Huisjeskoe",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 14,
+   "herhaal": true
+  },
+  "vijand_Huisjeskoe_remmen": {
+   "strook": "vijand_Huisjeskoe_remmen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Huisjeskoe_omdraaien": {
+   "strook": "vijand_Huisjeskoe_draaien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Huisjeskoe_geraakt": {
+   "strook": "vijand_Huisjeskoe_geraakt",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 20,
+   "herhaal": false
+  },
+  "vijand_Huisjeskoe_ko": {
+   "strook": "vijand_Huisjeskoe_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Huisjeskoe_stil": {
+   "strook": "vijand_Huisjeskoe",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Parkiet_lopen": {
+   "strook": "vijand_Parkiet",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Parkiet_stil": {
+   "strook": "vijand_Parkiet",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Parkiet_duik": {
+   "strook": "vijand_Parkiet_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Parkiet_ko": {
+   "strook": "vijand_Parkiet_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Reiger_lopen": {
+   "strook": "vijand_Reiger",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Reiger_stil": {
+   "strook": "vijand_Reiger",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Reiger_duik": {
+   "strook": "vijand_Reiger_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Reiger_ko": {
+   "strook": "vijand_Reiger_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Reiger_zitten": {
+   "strook": "vijand_Reiger_idle",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Reiger_opvliegen": {
+   "strook": "vijand_Reiger_opvliegen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 8,
+   "herhaal": false
+  },
+  "vijand_Aalscholver_lopen": {
+   "strook": "vijand_Aalscholver",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Aalscholver_stil": {
+   "strook": "vijand_Aalscholver",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Aalscholver_zitten": {
+   "strook": "vijand_Aalscholver_idle",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Aalscholver_opvliegen": {
+   "strook": "vijand_Aalscholver_opvliegen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Aalscholver_duik": {
+   "strook": "vijand_Aalscholver_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Aalscholver_ko": {
+   "strook": "vijand_Aalscholver_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Olievat_lopen": {
+   "strook": "vijand_Olievat",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Olievat_stil": {
+   "strook": "vijand_Olievat",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Olievat_ko": {
+   "strook": "vijand_Olievat_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Olievat_rollen": {
+   "strook": "vijand_Olievat_rollen",
+   "frames": [
+    0,
+    9
+   ],
+   "fps": 18,
+   "herhaal": false
+  },
+  "vijand_Olievat_rolt": {
+   "strook": "vijand_Olievat_rollen",
+   "frames": [
+    10,
+    17
+   ],
+   "fps": 17,
+   "herhaal": true
+  },
+  "vijand_Kauw_lopen": {
+   "strook": "vijand_Kauw",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Kauw_stil": {
+   "strook": "vijand_Kauw",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Kauw_duik": {
+   "strook": "vijand_Kauw_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kauw_ko": {
+   "strook": "vijand_Kauw_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kraai_lopen": {
+   "strook": "vijand_Kraai",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Kraai_stil": {
+   "strook": "vijand_Kraai",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Kraai_duik": {
+   "strook": "vijand_Kraai_duik",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kraai_zitten": {
+   "strook": "vijand_Kraai_idle",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "vijand_Kraai_ko": {
+   "strook": "vijand_Kraai_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kraai_opvliegen": {
+   "strook": "vijand_Kraai_opvliegen",
+   "frames": [
+    0,
+    4
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_a_stil": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_a_lopen": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_a_gooien": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    9,
+    17
+   ],
+   "fps": 14,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_a_ko": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    18,
+    18
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_b_stil": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_b_lopen": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_b_gooien": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    9,
+    17
+   ],
+   "fps": 14,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_b_ko": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    18,
+    18
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_c_stil": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_c_lopen": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_c_gooien": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    9,
+    17
+   ],
+   "fps": 14,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_c_ko": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    18,
+    18
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_a_naarheet": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    19,
+    22
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_a_heet": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    23,
+    29
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_a_afkoel": {
+   "strook": "vijand_Snoepmech_a",
+   "frames": [
+    30,
+    33
+   ],
+   "fps": 8,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_b_naarheet": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    19,
+    22
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_b_heet": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    23,
+    29
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_b_afkoel": {
+   "strook": "vijand_Snoepmech_b",
+   "frames": [
+    30,
+    33
+   ],
+   "fps": 8,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_c_naarheet": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    19,
+    22
+   ],
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Snoepmech_c_heet": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    23,
+    29
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Snoepmech_c_afkoel": {
+   "strook": "vijand_Snoepmech_c",
+   "frames": [
+    30,
+    33
+   ],
+   "fps": 8,
+   "herhaal": false
+  },
+  "vijand_Geldgraaier1_stil": {
+   "strook": "vijand_Geldgraaier1",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 8
+  },
+  "vijand_Geldgraaier2_stil": {
+   "strook": "vijand_Geldgraaier2",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 8
+  },
+  "vijand_Geldgraaier3_stil": {
+   "strook": "vijand_Geldgraaier3",
+   "frames": [
+    1,
+    8
+   ],
+   "fps": 8
+  },
+  "vijand_Geldgraaier1_graai": {
+   "strook": "vijand_Geldgraaier1_graai",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 13,
+   "herhaal": false
+  },
+  "vijand_Geldgraaier2_graai": {
+   "strook": "vijand_Geldgraaier2_graai",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 13,
+   "herhaal": false
+  },
+  "vijand_Geldgraaier3_graai": {
+   "strook": "vijand_Geldgraaier3_graai",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 13,
+   "herhaal": false
+  },
+  "vijand_Geldgraaier1_ko": {
+   "strook": "vijand_Geldgraaier1_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Geldgraaier2_ko": {
+   "strook": "vijand_Geldgraaier2_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Geldgraaier3_ko": {
+   "strook": "vijand_Geldgraaier3_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Kiloknaller_a_stil": {
+   "strook": "vijand_Kiloknaller_a",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_a_lopen": {
+   "strook": "vijand_Kiloknaller_a",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_b_stil": {
+   "strook": "vijand_Kiloknaller_b",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_b_lopen": {
+   "strook": "vijand_Kiloknaller_b",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_c_stil": {
+   "strook": "vijand_Kiloknaller_c",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_c_lopen": {
+   "strook": "vijand_Kiloknaller_c",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_a_lont": {
+   "strook": "vijand_Kiloknaller_a",
+   "frames": [
+    9,
+    13
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_b_lont": {
+   "strook": "vijand_Kiloknaller_b",
+   "frames": [
+    9,
+    13
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Kiloknaller_c_lont": {
+   "strook": "vijand_Kiloknaller_c",
+   "frames": [
+    9,
+    13
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Supermarkt_a_stil": {
+   "strook": "vijand_Supermarkt_a",
+   "frames": [
+    4,
+    4
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_a_lopen": {
+   "strook": "vijand_Supermarkt_a",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Supermarkt_a_ko": {
+   "strook": "vijand_Supermarkt_a",
+   "frames": [
+    9,
+    9
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_b_stil": {
+   "strook": "vijand_Supermarkt_b",
+   "frames": [
+    4,
+    4
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_b_lopen": {
+   "strook": "vijand_Supermarkt_b",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Supermarkt_b_ko": {
+   "strook": "vijand_Supermarkt_b",
+   "frames": [
+    9,
+    9
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_c_stil": {
+   "strook": "vijand_Supermarkt_c",
+   "frames": [
+    4,
+    4
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_c_lopen": {
+   "strook": "vijand_Supermarkt_c",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Supermarkt_c_ko": {
+   "strook": "vijand_Supermarkt_c",
+   "frames": [
+    9,
+    9
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_a_laden": {
+   "strook": "vijand_Supermarkt_a",
+   "frames": [
+    10,
+    17
+   ],
+   "fps": 11,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_a_gooien": {
+   "strook": "vijand_Supermarkt_a",
+   "frames": [
+    18,
+    25
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_b_laden": {
+   "strook": "vijand_Supermarkt_b",
+   "frames": [
+    10,
+    17
+   ],
+   "fps": 11,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_b_gooien": {
+   "strook": "vijand_Supermarkt_b",
+   "frames": [
+    18,
+    25
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_c_laden": {
+   "strook": "vijand_Supermarkt_c",
+   "frames": [
+    10,
+    17
+   ],
+   "fps": 11,
+   "herhaal": false
+  },
+  "vijand_Supermarkt_c_gooien": {
+   "strook": "vijand_Supermarkt_c",
+   "frames": [
+    18,
+    25
+   ],
+   "fps": 9,
+   "herhaal": false
   }
  },
  "raakvlakken": {
@@ -1515,6 +2542,21 @@
   },
   "vijand_Twijfel": {
    "onder": 20
+  },
+  "vijand_Wurgcontract": {
+   "onder": 16
+  },
+  "vijand_Huizenbubbel": {
+   "onder": 18
+  },
+  "vijand_Parkiet": {
+   "onder": 16
+  },
+  "vijand_Reiger": {
+   "onder": 14
+  },
+  "vijand_Aalscholver": {
+   "onder": 25
   }
  },
  "lagen": [

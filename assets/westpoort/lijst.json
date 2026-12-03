@@ -37,6 +37,24 @@
    "h": 64,
    "schaal": 0.9
   },
+  "wp_headset": {
+   "bestand": "personen/wp_headset.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_stapel": {
+   "bestand": "personen/wp_stapel.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_stagiair": {
+   "bestand": "personen/wp_stagiair.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
   "wp_pak_a": {
    "bestand": "../nieuwwest/vijanden/vijand_Zakenman2.png",
    "b": 64,
@@ -51,6 +69,18 @@
   },
   "wp_pak_e": {
    "bestand": "../nieuwwest/vijanden/vijand_Zakenman5.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_pak_b": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "wp_pak_c": {
+   "bestand": "../nieuwwest/vijanden/vijand_Zakenman4.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -93,6 +123,33 @@
    "fps": 4,
    "herhaal": true
   },
+  "wp_headset_stil": {
+   "strook": "wp_headset",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": false
+  },
+  "wp_stapel_stil": {
+   "strook": "wp_stapel",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": false
+  },
+  "wp_stagiair_stil": {
+   "strook": "wp_stagiair",
+   "frames": [
+    0,
+    5
+   ],
+   "fps": 4,
+   "herhaal": false
+  },
   "wp_pak_a_stil": {
    "strook": "wp_pak_a",
    "frames": [
@@ -119,6 +176,24 @@
    ],
    "fps": 10,
    "herhaal": true
+  },
+  "wp_pak_b_stil": {
+   "strook": "wp_pak_b",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "wp_pak_c_stil": {
+   "strook": "wp_pak_c",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 10,
+   "herhaal": true
   }
  },
  "lagen": [
@@ -132,7 +207,7 @@
    "factor": 0.3,
    "factorY": 1,
    "herhaal": false,
-   "y": 102
+   "y": 326
   }
  ],
  "decor": [
@@ -149,7 +224,7 @@
    "vanX": 0,
    "totX": 40,
    "vanY": 0,
-   "totY": 19
+   "totY": 33
   }
  ]
 }

@@ -7,10 +7,19 @@
 //   lopers               { nr: [van, tot] } (tegels): die mensen lopen heen en weer (pakmensen op weg naar een vergadering).
 //   depri                true: de held loopt langzaam en sjokkerig, met hangend hoofd.
 //   duwZinnen            wat een pakmens zegt als hij je wegduwt.
+//   mompel               { totX, zinnen }: op de achtergrond zegt steeds iemand in beeld iets deprimerends (Q 3-12:
+//                        "dit is normaal, zo hoort het, het kan niet anders"). Nooit twee tegelijk of in de maat.
 import { TEGEL } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
 import { maakZwartWit, zetKleur } from './Hoop.js';
 
+const MOMPEL_ZINNEN = [
+  'Zwart-wit. Alle kleuren die ik nodig heb!', 'Dit is normaal.', 'Dit is hoe het hoort.', 'Het kan niet anders!',
+  'Zo gaat het nou eenmaal.', 'Grijs is ook een kleur.', 'Nog 38 jaar tot mijn pensioen. Fijn.', 'Kleur leidt alleen maar af.',
+  'Niet nadenken. Gewoon doen.', 'Er is geen alternatief.', 'Weer een vergadering. Heerlijk.', 'Alles is prima. Echt.',
+  'Ik droom nooit meer. Scheelt tijd.', 'Vroeger wilde ik iets anders. Gek hè?', 'Mijn KPI\'s zijn groen. Nou ja. Grijs.',
+  'Dit is normaal. Dit is normaal.', 'Zo hoort het.', 'Ik ben een getal. Een goed getal.', 'Maandag. Altijd maandag.',
+];
 const DUW_ZINNEN = ['Doe normaal.', 'Ga aan het werk.', 'Niet zo raar doen.', 'Dit is normaal.', 'Wat doe jij nou?', 'Ongepast.'];
 
 export const grijzeWereld = (o = {}) => (scene) => new GrijzeWereld(scene, o);
@@ -20,6 +29,7 @@ class GrijzeWereld {
     this.s = scene; this.o = o;
     this.fx = maakZwartWit(scene, 0);
     this.kleur = 0; this.glitch = 0; this.volgendeGlitch = 3;
+    this.mompelNa = 1.5; this.mompelLaatst = null; this.mompelZinnen = [];
     const held = scene.held;
     if (o.depri && held) {
       // Sjokken: langzamer lopen en minder hoog springen (Q: "je karakter is ook een beetje depri").
@@ -75,6 +85,8 @@ class GrijzeWereld {
     if (this.glitch > 0) this.glitch -= dt;
     zetKleur(this.fx, this.glitch > 0 ? Math.max(this.kleur, 0.85) : this.kleur);
 
+    if (o.mompel && !s.inGesprek) this.mompelen(dt, tx);
+
     // Pakmensen lopen heen en weer en duwen je weg als je in de weg loopt.
     (s.lvl.personen || []).forEach((p) => {
       if (!p.duwt) return;
@@ -88,6 +100,27 @@ class GrijzeWereld {
         if (Math.abs(held.x - p.x) < 12 && Math.abs(held.y - p.y) < 20 && held.neerTijd <= 0) this.duw(p, held, (o.duwZinnen || DUW_ZINNEN)[Math.floor(Math.random() * 6) % (o.duwZinnen || DUW_ZINNEN).length]);
       }
     });
+  }
+
+  // Iemand in beeld (niet degene van net, niet je collega die je aanspreekt) zegt iets deprimerends.
+  mompelen(dt, tx) {
+    const s = this.s; const held = s.held; const m = this.o.mompel;
+    if (m.totX != null && tx > m.totX) return;
+    this.mompelNa -= dt;
+    if (this.mompelNa > 0) return;
+    this.mompelNa = 1.8 + Math.random() * 2.6;
+    const zicht = s.cameras.main.worldView;
+    const wie = (s.lvl.personen || []).filter((p) => p.active && p !== this.mompelLaatst && !p.vanzelf
+      && p.x > zicht.x + 20 && p.x < zicht.right - 20 && p.y - p.displayHeight > zicht.y + 50 && p.y < zicht.bottom + 10
+      && Math.abs(p.y - held.y) < 140 && !(p.zegt && p.zegt.active));
+    if (!wie.length) return;
+    const p = Phaser.Utils.Array.GetRandom(wie);
+    const zinnen = m.zinnen || MOMPEL_ZINNEN;
+    let zin; let pogingen = 0;
+    do { zin = Phaser.Utils.Array.GetRandom(zinnen); } while (this.mompelZinnen.includes(zin) && ++pogingen < 12);
+    this.mompelZinnen.push(zin); if (this.mompelZinnen.length > 6) this.mompelZinnen.shift();
+    this.mompelLaatst = p;
+    if (s.zegIets) s.zegIets(p, zin);
   }
 
   zetTerug() { this.kleur = 0; }
