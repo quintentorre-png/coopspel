@@ -1,6 +1,7 @@
 // Vijandencodex (Q 3-12): over de kaart heen, per wereld alle vijanden. Alleen het plaatje (bewegend) en de naam.
 // Wie je nog niet tegenkwam is een zwart silhouet met ???. Werelden wissel je met de pijltjes (links/rechts).
-// Openen: het knopje met het rode monstertje rechtsboven op de kaart, of de toets C. Dicht: kruisje, Esc of C.
+// Openen: het knopje met het rode monstertje rechtsboven op de kaart, of de toets C.
+// Q 3-12: alleen voor wie de naam unlockall heeft (KaartScene.js); anders is er geen knop en doet C niets. Dicht: kruisje, Esc of C.
 // Lijst en namen: src/kaart/codexLijst.js. Plaatjes: assets/codex/ (tools/codex/maak_codex.py).
 import { BREEDTE, HOOGTE } from '../config.js';
 import { CODEX } from '../kaart/codexLijst.js';
