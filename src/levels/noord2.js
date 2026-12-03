@@ -1,7 +1,7 @@
 // Noord, deel 2: metro Noorderpark, het Noorderpark, de Van der Pekbuurt en het Mosveld (Q 30-11: voedselwereld).
 // Gemaakt met project-map art/noord/stijlgids/level2.py (pas dat script aan en draai het opnieuw).
 //   0-24     Metrostation Noorderpark: de trap op, het perron met de metro, het ovale dak als een vliegende schotel.
-//   25-32    Het Noorderparkkanaal: over de futen.
+//   25-32    Het Noorderparkkanaal: eroverheen springen.
 //   33-65    Het Noorderpark: iepen, het Noorderparkbad (over de daken).
 //   66-74    Het buitenbad: de duiktoren op, van de hoge plank eroverheen.
 //   75-147   De Van der Pekbuurt: rode baksteen, steile oranje daken. De winkels van de Van der Pekstraat: via luifels het dak op.
@@ -94,11 +94,9 @@ export const noord2 = {
     // metro Noord: een container onder het perron, kiloknallers op het perron, een bonusfolder
     { naam: 'Container', x: 318, vloer: 34 }, { naam: 'Bonusfolder', x: 326, vloer: 25 },
     { naam: 'Kiloknaller', x: 330, vloer: 28.25 }, { naam: 'Kiloknaller', x: 333, vloer: 28.25 },
-    // Dieren: een snoek die tussen de futen uit het kanaal springt (Q 2-12, 3e ronde: geen meeuwen in deel 2).
+    // Dieren: een snoek die uit het kanaal springt (Q 2-12, 3e ronde: geen meeuwen in deel 2).
     { naam: 'Snoek', x: 34, vloer: 34 },
-    // Futen in het Noorderparkkanaal (stapstenen die onderduiken).
-    { naam: 'Fuut', x: 32, vloer: 34, plekken: [-1, 2], fase: 0 },
-    { naam: 'Fuut', x: 33, vloer: 34, plekken: [2, -1], fase: 1.1 },
+    // Q 3-12: geen futen meer in het spel (het kanaal spring je zo over).
     // Noorderlingen (vriendelijk, een knuffel mag)
     { naam: 'Noorderling', x: 23, vloer: 34 }, { naam: 'Noorderling', x: 57, vloer: 34 }, { naam: 'Noorderling', x: 77, vloer: 34 },
     { naam: 'Noorderling', x: 84, vloer: 34 }, { naam: 'Noorderling', x: 115, vloer: 34 }, { naam: 'Noorderling', x: 162, vloer: 34 },
