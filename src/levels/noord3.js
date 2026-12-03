@@ -58,7 +58,7 @@ export const noord3 = {
     { naam: 'Opschaler', x: 52, vloer: 34 }, { naam: 'Opschaler', x: 55, vloer: 34 },
     { naam: 'Opschaler', x: 76, vloer: 34 }, { naam: 'Opschaler', x: 80, vloer: 34 }, { naam: 'Opschaler', x: 83, vloer: 34 }, { naam: 'Opschaler', x: 85, vloer: 34 },
     { naam: 'Opschaler', x: 91, vloer: 34 }, { naam: 'Opschaler', x: 95, vloer: 34 },
-    { naam: 'Pompoen', x: 73, vloer: 34 },
+    { naam: 'Pompoen', x: 89, vloer: 34 },   // Q 3-12: stond voor de kunstenaar (N op 73), nu na de opschalers
     { naam: 'Bonusfolder', x: 22, vloer: 30 }, { naam: 'Bonusfolder', x: 48, vloer: 29 }, { naam: 'Bonusfolder', x: 67, vloer: 30 },
     { naam: 'Bonusfolder', x: 88, vloer: 28 }, { naam: 'Bonusfolder', x: 93, vloer: 30 },
     // Q 2-12: ook hoog in de lucht, zodat je er niet alleen overheen springt (bij de containerdaken, de kraan en de loods).
