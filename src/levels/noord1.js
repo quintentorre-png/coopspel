@@ -18,6 +18,7 @@
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt.
 import { NOORD1_DINGEN } from './noord1_dingen.js';
 import { voedselverspillers } from '../systems/Voedselverspillers.js';
+import { maakAankomst } from '../systems/Aankomst.js';
 
 export const noord1 = {
   naam: 'Noord 1: het IJ, de pont en het EYE',
@@ -58,7 +59,7 @@ export const noord1 = {
   ],
   ladders: [],
   // Minibaas (Q 3-12): De Voedselverspillers, een reuzensupermarkt op de kade van de Willem I-sluis.
-  systemen: [voedselverspillers({ kolk: [255, 266], kade: 27, x: 272 })],
+  systemen: [maakAankomst, voedselverspillers({ kolk: [255, 266], kade: 27, x: 272 })],
   // Testlink: ?level=noord1&baas zet je meteen onder aan de trap van de sluis.
   arena: { start: 246, vloer: 34 },
   // In de kolk: alleen onzichtbare tegels onder de getekende sluisdeur.
@@ -113,6 +114,8 @@ export const noord1 = {
     { naam: 'Noorderling', x: 117, vloer: 34 }, { naam: 'Noorderling', x: 177, vloer: 34 }, { naam: 'Noorderling', x: 194, vloer: 34 },
     { naam: 'Noorderling', x: 248, vloer: 34 },
   ],
+  // Q 3-12: de eerste persoon van elke wereld komt naar je toe in een filmpje dat je niet kunt missen.
+  aankomst: { prater: 2, afstand: 34, wacht: 500 },
   vanzelfPraten: [2],
   uitroep: [3, 7],
   praters: ['nd_visser', 'nd_menno', 'nd_pont', 'nd_eye', 'nd_scooter', 'nd_tuin', 'nd_toon'],

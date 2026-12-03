@@ -12,6 +12,7 @@
 //
 // Tekens: # grond, P start, N bewoner om mee te praten, C checkpoint, o munt, D deur (twee aan twee).
 import { statusQuoScene } from '../systems/StatusQuoScene.js';
+import { maakAankomst } from '../systems/Aankomst.js';
 
 export const oost1 = {
   naam: 'Oost 1: Weesperplein en de Plantage',
@@ -24,7 +25,7 @@ export const oost1 = {
   randjes: true,       // dun donker randje op alles waar je kunt staan (Q, ronde 3)
   // Status Quo verschijnt hier voor het eerst (Q 1-12): meteen als je uit de metro stapt spreekt hij je aan.
   // Daarna loopt hij weg en duwt de oma bij het tramhokje omver. Alles als korte cutscene: jij kunt niks (Q 1-12).
-  systemen: [statusQuoScene({
+  systemen: [maakAankomst, statusQuoScene({
     x: 53, vloer: 34,
     regels: [
       { tekst: 'Kijk eens aan. Een held met een zwaard, net uit de metro.' },
@@ -140,6 +141,8 @@ export const oost1 = {
     { x: 31, vloer: 19, figuur: 'oost_badjas', bezig: 'eigen', wie: 'Buurtbewoner', zegt: 'Ik kom alleen even mijn krant halen. Ja, in mijn badjas. Dat mag in Oost.' },
     { x: 89, vloer: 34, figuur: 'oost_5', bezig: 'telefoon', spiegel: true, wie: 'Buurtbewoner', zegt: 'Op de hoek zat vroeger een bakker. Nu is het een kantoor dat niemand gebruikt.' },
   ],
+  // Q 3-12: de eerste persoon van elke wereld komt naar je toe in een filmpje dat je niet kunt missen.
+  aankomst: { prater: 2, afstand: 34, wacht: 500 },
   vanzelfPraten: [2, 4],
   uitroep: [],
   praters: ['oost_student', 'oost_louisa', 'oost_fietser', 'oost_buurvrouw', 'oost_2', 'oost_3', 'oost_4', 'oost_5'],

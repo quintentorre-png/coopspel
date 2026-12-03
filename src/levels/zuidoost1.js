@@ -14,6 +14,7 @@
 import { ZUIDOOST_DINGEN } from './zuidoost_dingen.js';
 import { ZUIDOOST1_GEBOUWEN } from './zuidoost1_gebouwen.js';
 import { misterMoney } from '../systems/MisterMoney.js';
+import { maakAankomst } from '../systems/Aankomst.js';
 
 export const zuidoost1 = {
   naam: 'Zuidoost 1: Bijlmer ArenA',
@@ -54,7 +55,7 @@ export const zuidoost1 = {
   ],
   ladders: [],
   // Minibaas (Q 1-12): op het Anton de Komplein verkoopt Mister Money datacentrales aan rendementdenkers. Hekken dicht tot hij KO is.
-  systemen: [misterMoney({ links: 225, rechts: 254, x: 244, vloer: 34 })],
+  systemen: [maakAankomst, misterMoney({ links: 225, rechts: 254, x: 244, vloer: 34 })],
   vijanden: [
     { naam: 'Poortganger', x: 8, vloer: 29.375 },
     { naam: 'Poortganger', x: 18, vloer: 29.375 },
@@ -191,6 +192,8 @@ export const zuidoost1 = {
     { naam: 'Scooter', x: 130, vloer: 34 },
   ],
   npcVloer: { 1: 470 },  // de energiepionier staat op het perrondek (74 px boven de straat), niet erin (Q 1-12)
+  // Q 3-12: de eerste persoon van elke wereld komt naar je toe in een filmpje dat je niet kunt missen.
+  aankomst: { prater: 1, afstand: 34, wacht: 500 },
   vanzelfPraten: [1],
   uitroep: [1],
   praters: ['zo_pionier', 'zo_sjaal', 'zo_markt', 'zo_dj', 'zo_bewoonster'],

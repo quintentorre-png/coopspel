@@ -9,6 +9,7 @@
 // Tekens: # muur/vloer, P start, N iemand om mee te praten, C checkpoint, o munt, O grote munt (10).
 import { grijzeWereld } from '../systems/Grijs.js';
 import { kantoorMail } from '../systems/KantoorMail.js';
+import { maakAankomst } from '../systems/Aankomst.js';
 
 export const westpoort = {
   naam: 'Westpoort',
@@ -20,7 +21,7 @@ export const westpoort = {
   klaarTekst: 'Westpoort uit.',
   kamers: [{ naam: 'westpoort', vanX: 0, totX: 99 }],
   tegelsoorten: [{ soort: 'vloer', totX: 40, totY: 33 }],
-  systemen: [grijzeWereld({
+  systemen: [maakAankomst, grijzeWereld({
     depri: true,
     glitchVanaf: 44,
     duwers: [2, 3, 4, 7, 8],
@@ -63,6 +64,8 @@ export const westpoort = {
     // begane grond
     { x: 20, vloer: 34, figuur: 'wp_stapel', bezig: 'eigen', zegt: 'Er is geen alternatief. Stond in de nieuwsbrief.', wie: 'Archivaris' },
   ],
+  // Q 3-12: de eerste persoon van elke wereld komt naar je toe in een filmpje dat je niet kunt missen.
+  aankomst: { prater: 1, afstand: 34, wacht: 500 },
   vanzelfPraten: [1],
   bordjes: [
     { x: 2, y: 8, tekst: 'Westpoort. Maandag, 08:59' },
