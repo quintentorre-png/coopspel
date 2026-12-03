@@ -7,6 +7,8 @@ const ZINKEN_MS = 650;
 // Q 1-12: "je blijft verdrinken". Je kwam terug vlak naast het water, en een vijand (fatbike, blikje, meeuw)
 // sloeg je er meteen weer in. Een veilige plek ligt daarom minstens zoveel tegels van het water.
 const AFSTAND_WATER = 3;
+// En geen vijand binnen zoveel pixels van de plek waar je terugkomt.
+const VIJAND_AFSTAND = 6 * TEGEL;
 function bijWater(scene, x, d = AFSTAND_WATER) {
   const water = scene.lvl.water; if (!water || !water.size) return false;
   const tx = Math.floor(x / TEGEL);
@@ -55,13 +57,39 @@ export function veiligBij(scene, plek) {
     return r;
   };
   const tx0 = Math.floor(plek.x / TEGEL);
-  for (let d = 0; d < 60; d++) {
-    for (const tx of d ? [tx0 - d, tx0 + d] : [tx0]) {
-      const r = kolom(tx);
-      if (r !== null) return { x: d ? tx * TEGEL + TEGEL / 2 : plek.x, y: r * TEGEL };
+  // Q 2-12 (derde keer gevraagd): je kwam wel op vaste grond terug, maar naast een vijand die je meteen weer
+  // het water in sloeg. Eerst zoeken we een plek zonder vijand in de buurt; lukt dat niet, dan gewoon vaste grond.
+  const vijanden = ((scene.lvl.vijanden) || []).filter((v) => v.active && !v.ko && v.body && v.body.enable);
+  const vrij = (tx) => {
+    const x = tx * TEGEL + TEGEL / 2;
+    return !vijanden.some((v) => Math.abs(v.x - x) < VIJAND_AFSTAND && Math.abs(v.y - plek.y) < 80);
+  };
+  for (const zonderVijand of [true, false]) {
+    for (let d = 0; d < 60; d++) {
+      for (const tx of d ? [tx0 - d, tx0 + d] : [tx0]) {
+        const r = kolom(tx);
+        if (r !== null && (!zonderVijand || vrij(tx))) return { x: d ? tx * TEGEL + TEGEL / 2 : plek.x, y: r * TEGEL };
+      }
     }
   }
   return plek;
+}
+
+// Een klap of duw mag je nooit het water in slaan (Q 2-12: "na verdrinken kom je terug en lig je er zo weer in").
+// Word je weggeduwd (terugslag of omvergeduwd) en ligt er vlak achter je water, dan stop je aan de rand.
+// Zelf het water in springen of lopen kan nog steeds.
+export function houdUitWater(scene) {
+  const { held, lvl } = scene;
+  if (scene.verdrinkt || scene.arena || !lvl.water || !lvl.water.size) return;
+  if (!(held.terugslag > 0 || held.valtNeer)) return;
+  const vx = held.body.velocity.x; if (!vx) return;
+  const kol = (x) => Math.floor(x / TEGEL);
+  if (lvl.water.has(kol(held.x))) return; // al boven water: daar valt niets meer tegen te houden
+  const rand = vx > 0 ? held.body.right : held.body.left;
+  const verder = rand + vx * 0.35;          // waar de klap je nog heen draagt
+  for (let x = rand; vx > 0 ? x <= verder : x >= verder; x += Math.sign(vx) * 4) {
+    if (lvl.water.has(kol(x))) { held.setVelocityX(0); return; }
+  }
 }
 
 // Ligt hier water, en zakt de held erin?

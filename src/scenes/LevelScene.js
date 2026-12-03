@@ -34,7 +34,7 @@ import { KO_AAN, KO_TEST, startKnockout, naKnockout } from '../systems/Knockout.
 import { nieuweScore, telTijd, uitslag, baasVerslagen, wereldRapport, proefRapport, wereldVan } from '../systems/Score.js';
 import { stuurWereldScore, teamGrootte } from '../samen/Teamscore.js';
 import { openRanglijst } from './RanglijstScene.js';
-import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij } from '../systems/Verdrinken.js';
+import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij, houdUitWater } from '../systems/Verdrinken.js';
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
 import { gaNaar, laadVooruit, volgendeDelen } from '../systems/Wissel.js';
 
@@ -417,6 +417,7 @@ export class LevelScene extends Phaser.Scene {
 
     // In het water gevallen: plons, bloep bloep, en terug (Q, 30-11).
     onthoudVeiligePlek(this);
+    houdUitWater(this);
     if (valtInWater(this)) { startVerdrinken(this); return; }
     // In een put gevallen (zonder water).
     if (held.y > this.lvl.hoogte + 40) {
