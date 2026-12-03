@@ -25,8 +25,7 @@
   "baas_grijper": "baas/grijper.png",
   "baas_grijper_dicht": "baas/grijper_dicht.png",
   "baas_grijper_ko": "baas/grijper_ko.png",
-  "baas_grijper_hart": "baas/hart.png",
-  "portret_nd_veldbuur": "portretten/portret_nd_veldbuur.png"
+  "baas_grijper_hart": "baas/hart.png"
  },
  "stroken": {
   "nd_elz": {
@@ -43,12 +42,6 @@
   },
   "nd_veld": {
    "bestand": "personen/nd_veld.png",
-   "b": 64,
-   "h": 64,
-   "schaal": 0.9
-  },
-  "nd_veldbuur": {
-   "bestand": "personen/nd_veldbuur.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -80,15 +73,6 @@
     1
    ],
    "fps": 1.5,
-   "herhaal": true
-  },
-  "nd_veldbuur_stil": {
-   "strook": "nd_veldbuur",
-   "frames": [
-    0,
-    8
-   ],
-   "fps": 6,
    "herhaal": true
   }
  },
