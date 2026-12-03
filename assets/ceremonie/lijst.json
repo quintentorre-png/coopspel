@@ -726,6 +726,42 @@
    "b": 64,
    "h": 64,
    "schaal": 0.8
+  },
+  "vijand_Paniekzaaier": {
+   "bestand": "vijanden/vijand_Paniekzaaier.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Paniekzaaier_gooien": {
+   "bestand": "vijanden/vijand_Paniekzaaier_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Paniekzaaier_ko": {
+   "bestand": "vijanden/vijand_Paniekzaaier_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Doemscroller": {
+   "bestand": "vijanden/vijand_Doemscroller.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Doemscroller_gooien": {
+   "bestand": "vijanden/vijand_Doemscroller_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Doemscroller_ko": {
+   "bestand": "vijanden/vijand_Doemscroller_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
   }
  },
  "anims": {
@@ -2515,6 +2551,78 @@
     25
    ],
    "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Paniekzaaier_stil": {
+   "strook": "vijand_Paniekzaaier",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "vijand_Paniekzaaier_lopen": {
+   "strook": "vijand_Paniekzaaier",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Paniekzaaier_gooien": {
+   "strook": "vijand_Paniekzaaier_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Paniekzaaier_ko": {
+   "strook": "vijand_Paniekzaaier_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Doemscroller_stil": {
+   "strook": "vijand_Doemscroller",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 9,
+   "herhaal": true
+  },
+  "vijand_Doemscroller_lopen": {
+   "strook": "vijand_Doemscroller",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": true
+  },
+  "vijand_Doemscroller_gooien": {
+   "strook": "vijand_Doemscroller_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Doemscroller_ko": {
+   "strook": "vijand_Doemscroller_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
    "herhaal": false
   }
  },

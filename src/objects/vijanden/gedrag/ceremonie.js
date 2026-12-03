@@ -127,3 +127,119 @@ export const grijzeKopie = ({ vertraging = 0.7 } = {}) => () => ({
     v.setAlpha(0);
   },
 });
+
+// ---------------------------------------------------------------------------------------------------------------
+// De Angst (Q 3-12, ontwerpblad "Vijanden van De Angst", versie 2: levende dingen met een woordgrap).
+//
+// De Paniekzaaier: een vogelverschrikker met een gillende pompoenkop. Hij zaait paniek: hij strooit paarse zaadjes
+//   in een boog, en waar ze landen schiet een gillend paddenstoeltje op (raakt je, kun je wegslaan).
+// De Doemscroller: een telefoon op spinnenpoten. Hij houdt afstand en stuurt rode meldingen die je achternavliegen.
+//   Art: assets/ceremonie/vijanden/vijand_Paniekzaaier*.png en vijand_Doemscroller*.png (lopen, gooien, ko).
+
+function maakAngstPlaatjes(s) {
+  if (s.textures.exists('paniek_zaad')) return;
+  const g = s.make.graphics({ x: 0, y: 0, add: false });
+  // Zaadje: paars boontje met een glimmer.
+  g.fillStyle(0x1a0f22).fillEllipse(4, 3, 8, 6);
+  g.fillStyle(0x9b3fd6).fillEllipse(4, 3, 6, 4);
+  g.fillStyle(0xe2b8ff).fillRect(2, 2, 1, 1);
+  g.generateTexture('paniek_zaad', 8, 6);
+  g.clear();
+  // Gillend paddenstoeltje: paarse hoed met stippen, wit steeltje, open mondje.
+  g.fillStyle(0x1a0f22).fillRect(3, 6, 6, 7).fillEllipse(6, 5, 12, 9);
+  g.fillStyle(0xf2e8f6).fillRect(4, 7, 4, 5);
+  g.fillStyle(0xa54ee0).fillEllipse(6, 4, 10, 7);
+  g.fillStyle(0xf4d9ff).fillRect(3, 3, 2, 1).fillRect(8, 2, 1, 1);
+  g.fillStyle(0x1a0f22).fillRect(4, 8, 1, 1).fillRect(7, 8, 1, 1).fillRect(5, 10, 2, 2);
+  g.generateTexture('paniek_paddo', 12, 13);
+  g.clear();
+  // Melding: rood belletje met een wit uitroepteken.
+  g.fillStyle(0x1a0a0a).fillRoundedRect(0, 0, 12, 10, 3).fillTriangle(2, 8, 6, 8, 2, 12);
+  g.fillStyle(0xe0302a).fillRoundedRect(1, 1, 10, 8, 2).fillTriangle(3, 8, 5, 8, 3, 10);
+  g.fillStyle(0xffffff).fillRect(5, 2, 2, 4).fillRect(5, 7, 2, 1);
+  g.generateTexture('doem_melding', 12, 13);
+  g.destroy();
+}
+
+const PANIEK = ['Straks is alles op!', 'Paniek! PANIEK!', 'Hamsteren!', 'We gaan eraan!', 'Pak wat je pakken kan!'];
+const DOEM = ['Heb je dit al gezien?!', 'Breaking!', 'Het wordt alleen maar erger!', 'Nog eentje dan...', 'Iedereen is boos!'];
+
+function praat(v, zinnen, kans = 0.4) {
+  const s = v.scene;
+  if (Math.random() < kans && s.time.now > (s.angstPraatT || 0)) { s.angstPraatT = s.time.now + 2600; s.zegIets(v, Phaser.Utils.Array.GetRandom(zinnen)); }
+}
+
+export const paniekzaaier = ({ snelheid = 30, pauze = 2600 } = {}) => () => ({
+  start(v) { maakAngstPlaatjes(v.scene); v.wacht = 1200 + Math.random() * 1500; },
+  bijwerken(v, dt) {
+    if (v.ko || v.knuffelBezig) return;
+    const s = v.scene; const h = v.held;
+    v.wacht -= dt * 1000;
+    const gooit = v.gooitTot > s.time.now;
+    v.richting = v.richtingNaarHeld();
+    const dx = Math.abs(h.x - v.x);
+    // Zenuwachtig naar je toe schuifelen (niet te dichtbij: hij gooit liever).
+    v.setVelocityX(gooit || v.verdoofd > 0 || dx < 60 ? 0 : v.richting * snelheid);
+    if (v.wacht > 0 || gooit || v.afstandTotHeld() > 230) return;
+    v.wacht = pauze + Math.random() * 1200;
+    v.gooitTot = s.time.now + 750;
+    praat(v, PANIEK);
+    const r = v.richting;
+    s.time.delayedCall(420, () => {
+      if (!v.active || v.ko) return;
+      for (let i = 0; i < 3; i++) {
+        new Projectiel(s, v.x + r * 10, v.y - 30, {
+          b: 6, h: 6, plaatje: 'paniek_zaad', zwaartekracht: true, leeftijd: 3000, draai: true, slaanbaar: true,
+          vx: r * (45 + i * 38 + Math.random() * 10), vy: -175 - Math.random() * 30,
+          // Waar een zaadje landt, schiet een gillend paddenstoeltje op.
+          bijwerken: (p) => {
+            if (p.body.velocity.y <= 0) return;
+            const tegel = s.lvl.laag.getTileAtWorldXY(p.x, p.y + 4);
+            if (!tegel || !tegel.collides) return;
+            const top = tegel.pixelY;
+            p.weg();
+            const paddo = new Projectiel(s, p.x, top - 6, { b: 9, h: 11, plaatje: 'paniek_paddo', leeftijd: 4200, draai: false, doorMuren: true, slaanbaar: true });
+            if (paddo.beeld) { paddo.beeld.setScale(0.2); s.tweens.add({ targets: paddo.beeld, scale: 1, duration: 220, ease: 'Back.out' }); }
+          },
+        });
+      }
+    });
+  },
+});
+
+export const doemscroller = ({ snelheid = 42, afstand = 110, pauze = 2800 } = {}) => () => ({
+  start(v) { maakAngstPlaatjes(v.scene); v.wacht = 1000 + Math.random() * 1600; },
+  bijwerken(v, dt) {
+    if (v.ko || v.knuffelBezig) return;
+    const s = v.scene; const h = v.held;
+    v.wacht -= dt * 1000;
+    const gooit = v.gooitTot > s.time.now;
+    v.richting = v.richtingNaarHeld();
+    // Op afstand blijven: dichterbij als je ver weg bent, achteruit als je te dichtbij komt.
+    const dx = Math.abs(h.x - v.x);
+    let vx = 0;
+    if (dx > afstand + 30) vx = v.richting * snelheid; else if (dx < afstand - 30) vx = -v.richting * snelheid * 0.8;
+    if (v.body.blocked.left || v.body.blocked.right) vx = 0;
+    v.setVelocityX(gooit || v.verdoofd > 0 ? 0 : vx);
+    if (v.wacht > 0 || gooit || v.afstandTotHeld() > 260) return;
+    v.wacht = pauze + Math.random() * 1000;
+    v.gooitTot = s.time.now + 700;
+    praat(v, DOEM);
+    s.time.delayedCall(330, () => {
+      if (!v.active || v.ko) return;
+      const x0 = v.x + v.richting * 8; const y0 = v.y - 34;
+      let hoek = Phaser.Math.Angle.Between(x0, y0, h.x, h.y - 18);
+      new Projectiel(s, x0, y0, {
+        b: 10, h: 9, plaatje: 'doem_melding', leeftijd: 3600, draai: false, doorMuren: true, slaanbaar: true,
+        vx: Math.cos(hoek) * 80, vy: Math.sin(hoek) * 80,
+        // Vliegt je een beetje achterna (bocht van hooguit 70 graden per seconde).
+        bijwerken: (p, d) => {
+          const doel = Phaser.Math.Angle.Between(p.x, p.y, h.x, h.y - 18);
+          hoek = Phaser.Math.Angle.RotateTo(hoek, doel, Phaser.Math.DegToRad(70) * d);
+          p.body.setVelocity(Math.cos(hoek) * 80, Math.sin(hoek) * 80);
+          if (p.beeld) p.beeld.setFlipX(p.body.velocity.x < 0);
+        },
+      });
+    });
+  },
+});
