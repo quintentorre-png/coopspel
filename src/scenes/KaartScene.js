@@ -20,6 +20,7 @@ import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 import { gaNaar } from '../systems/Wissel.js';
 import { westOpen, openLobby } from '../kaart/ArenaKeuze.js';
 import { maakCodexKnop } from './CodexScene.js';
+import { isCheatNaam } from '../systems/Naam.js';
 
 const TEKST = { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' };
 const KLEUR = { F: '#3fa39b', E: '#e8a87c', B: '#9a96a3', A: '#d64045', N: '#8bbd5a', K: '#7fb4d9', M: '#8a5ab5', T: '#f2b33d' };
@@ -131,7 +132,8 @@ export class KaartScene extends Phaser.Scene {
     const beker = maakBekerknop(this, BREEDTE - 32, 11);   // ranglijst (Q 1-12)
     const vol = maakVolschermKnop(this, BREEDTE - (beker ? 52 : 32), 11, true);   // volledig scherm (Q 2-12)
     // Vijandencodex (Q 3-12): links naast de andere knopjes; ook met de toets C (scenes/CodexScene.js).
-    maakCodexKnop(this, BREEDTE - 32 - (beker ? 20 : 0) - (vol ? 20 : 0), 11);
+    // Q 3-12: alleen te zien als je naam de cheatcode unlockall is (systems/Naam.js).
+    if (isCheatNaam()) maakCodexKnop(this, BREEDTE - 32 - (beker ? 20 : 0) - (vol ? 20 : 0), 11);
 
     const n = this.knoppen.length;
     luisterNaarToetsen(this, {
