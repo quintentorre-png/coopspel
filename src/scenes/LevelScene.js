@@ -535,7 +535,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.anims.exists('held_stil')) held.play('held_stil', true);
     // Daarna zegt de coöperatieman alleen nog waar je heen moet (en geeft hij niet opnieuw een zwaard).
     const naMissie = this.levelData.naMissie || [
-      { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Ga maar door de achterdeur. Oefen buiten even met je zwaard.' },
+      { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Ga maar door de achterdeur. Oefen buiten even met je wapen.' },
     ];
     this.lvl.personen.filter((p) => p.eindigtLevel).forEach((p) => {
       p.eindigtLevel = false;
@@ -598,7 +598,7 @@ export class LevelScene extends Phaser.Scene {
           const verder = () => {
             this.gesprekPauze = 0;
             if (this.levelData.uitgangRechts) this.toonUitgang();
-            else this.levelKlaar('Je hebt het coöperatiezwaard!');
+            else this.levelKlaar('Je hebt je wapen!');
           };
           if (this.levelData.uitgangRechts) this.startGesprek(naMissie, false, verder);
           else verder();
@@ -609,7 +609,7 @@ export class LevelScene extends Phaser.Scene {
 
   // Na het zwaard (Q, 30-11): naar buiten, oefenen, en rechts het scherm uit naar het volgende level.
   toonUitgang() {
-    const tekst = this.levelData.zwaardKlaarTekst || 'Je hebt het coöperatiezwaard!';
+    const tekst = this.levelData.zwaardKlaarTekst || 'Je hebt je wapen!';
     const t = this.add.text(200, 40, tekst, {
       fontFamily: 'monospace', fontSize: '9px', color: '#fff4b0', backgroundColor: 'rgba(0,0,0,0.65)',
       padding: { x: 5, y: 3 }, wordWrap: { width: 300 }, align: 'center',

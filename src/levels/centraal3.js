@@ -238,7 +238,7 @@ export const centraal3 = {
     { figuur: 'persoon_missie', samen: 'ruparevrouw', gesprek: [
       { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daar is onze held! Weet je nog, in Ru Paré? Toen je nog niet eens wist wat een coöp was.' },
       { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Het is je gelukt. Rijkdom die in de buurt blijft, bij de mensen die er wonen. Dat is waar we voor vochten.' },
-      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'En het zwaard is nog heel ook. Bijna.' },
+      { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'En je wapen is nog heel ook. Bijna.' },
       { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Dank je wel, {naam}. Namens heel Nieuw-West.' },
     ] },
     { figuur: 'oost5_bewoonster', gesprek: [
