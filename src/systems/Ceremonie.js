@@ -1,16 +1,16 @@
 // De ceremonie in de kerk van Ruigoord (Q 1-12 avond: "ceremonie is akkoord, bouw maar"; wave-voorstel A).
 //
-// De wereldenparade: vijf waves in de kerk. Elke wave is een wereld die je al kent, in het grijs; de laatste is
+// De wereldenparade: vier waves in de kerk (Q 3-12: vanaf Oost). Elke wave is een wereld die je al kent, in het grijs; de laatste is
 // de void zelf (pakmensen, Twijfels en een Grijze kopie van jezelf, en halverwege gaan de lichten uit).
 // Je hebt je zwaard gewoon bij je (Q 1-12 avond), en knuffelen mag ook: een geknuffelde vijand gaat in één knuffel om.
 // De hoopmeter bovenin: elke vijand die omgaat vult hem, word je geraakt dan loopt er een stukje uit. Vol = volgende wave.
 // Elke gehaalde wave geeft de kerk meer kleur terug. De bewoners staan op het balkon en moedigen je aan,
-// tussen de waves gooien ze je een hartje toe. Na wave 5: Radicale Hoop.
+// tussen de waves gooien ze je een hartje toe. Na de laatste wave: Radicale Hoop.
 // Ga je knock-out, dan begin je weer bij de wave waar je was.
 //
 // Na de laatste golf (Q 2-12): je twee buren vallen je aan als schaduw van zichzelf (Schaduwmaatjes.js).
 //
-// Testen: ?level=ceremonie   (&wave=3 = meteen bij wave 3; &hoopnu = meteen Radicale Hoop; &wave=5&schaduw = meteen de schaduwen)
+// Testen: ?level=ceremonie   (&wave=3 = meteen bij wave 3; &hoopnu = meteen Radicale Hoop; &wave=4&schaduw = meteen de schaduwen)
 import { krijgKracht } from './Krachtkrijgen.js';
 import { hoopWapens } from './HoopWapens.js';
 import { zetHoop, maakZwartWit, zetKleur } from './Hoop.js';
@@ -21,20 +21,24 @@ import { TEGEL } from '../config.js';
 import { kiesUit } from '../ui/Schermkeuze.js';
 import { schaduwmaatjes } from './Schaduwmaatjes.js';
 
-// Q 2-12: elke golf eigen wezens (niks dubbel), dieren alleen bij Nieuw-West, en veel vijanden die schieten.
+// Q 2-12: elke golf eigen wezens (niks dubbel), en veel vijanden die schieten.
+// Q 3-12: begin bij Oost (geen Nieuw-West meer), elke golf 1,5x zo lang (doel), alleen vijanden die echt in het spel
+// zitten, en elke vijand uit die wereld komt minstens één keer langs (eerst allemaal één keer, dan willekeurig).
+// Niet in de kerk: vissen (springen uit het water), voertuigen en dingen waar je op staat, en de bazen.
 const WAVES = [
-  { naam: 'Nieuw-West', soorten: [['Folderjongen', 3], ['Zakenman', 2], ['Rat', 2], ['Meeuw', 1]], tegelijk: 4, doel: 7, pauze: 1.3,
-    juich: 'Zo! Je stuurt ze gewoon terug naar huis!' },
-  { naam: 'Oost', soorten: [['Speculant', 3], ['Melker', 2], ['Technocraat', 1]], tegelijk: 4, doel: 8, pauze: 1.2,
+  { naam: 'Oost', soorten: [['Speculant', 3], ['Melker', 2], ['Wurgcontract', 2], ['Huizenbubbel', 2], ['Huisjeskoe', 1],
+    ['Rat', 1], ['Parkiet', 1], ['Reiger', 1], ['Marktreiger', 1], ['Aalscholver', 1]], tegelijk: 5, doel: 12, pauze: 1.2,
     juich: 'Geen huis te koop hier. Wel een knuffel!' },
-  { naam: 'Zuidoost', soorten: [['Olievreter', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1]], tegelijk: 5, doel: 9, pauze: 1.1,
+  { naam: 'Zuidoost', soorten: [['Olievreter', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1], ['Olievat', 1],
+    ['Kauw', 1], ['Kraai', 1]], tegelijk: 6, doel: 14, pauze: 1.1,
     juich: 'Kijk, de ramen krijgen kleur!' },
-  { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 1], ['Supermarkt', 1]], tegelijk: 5, doel: 10, pauze: 1,
+  { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1],
+    ['Supermarkt', 1], ['Meeuw', 1]], tegelijk: 6, doel: 15, pauze: 1,
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
-  { naam: 'De Angst', soorten: [['Twijfel', 3], ['Systeemverdediger', 3]], tegelijk: 6, doel: 12, pauze: 0.9,
+  { naam: 'De Angst', soorten: [['Twijfel', 3], ['Systeemverdediger', 3], ['Geldgraaier', 2]], tegelijk: 7, doel: 18, pauze: 0.9,
     kopie: true, donker: true, schaduwen: true },   // Q 2-12: als laatste je twee buren als schaduw (Schaduwmaatjes.js)
 ];
-const VLIEGERS = ['Meeuw', 'Lobby', 'Twijfel', 'Technocraat'];
+const VLIEGERS = ['Meeuw', 'Lobby', 'Twijfel', 'Parkiet', 'Reiger'];
 const AANMOEDIGING = ['Hoop!', 'Samen!', 'Ja!', 'Dóórgaan!', 'Knuffel ze!', 'Wij zijn er nog!'];
 
 // Waar was je (onthouden binnen dit spel, ook na knock-out).
@@ -103,6 +107,7 @@ class Ceremonie {
     this.wave = i; bewaardeWave = i;
     this.w = WAVES[i];
     this.hoop = 0; this.klok = 1.2; this.bezig = true; this.kopieGezet = false;
+    this.nogNiet = Phaser.Utils.Array.Shuffle(this.w.soorten.map(([n]) => n));   // eerst iedereen één keer
     this.toonMeter(true);
     this.meter.tekst.setText(`HOOP  ·  ${i + 1}/${WAVES.length}  ${this.w.naam.toUpperCase()}`);
     this.banier(`GOLF ${i + 1}: ${this.w.naam.toUpperCase()}`);
@@ -124,7 +129,7 @@ class Ceremonie {
     const balkon = 6 * TEGEL;
     let x; let y;
     if (VLIEGERS.includes(naam)) {
-      x = Phaser.Math.Between(3, 26) * TEGEL; y = (naam === 'Lobby' || naam === 'Technocraat') ? balkon + 34 : vloer;
+      x = Phaser.Math.Between(3, 26) * TEGEL; y = naam === 'Lobby' ? balkon + 34 : vloer;
       if (naam === 'Twijfel') y = Phaser.Math.Between(4, 9) * TEGEL + 60;
     } else {
       const plekken = [[2.5 * TEGEL, vloer], [27.5 * TEGEL, vloer], [3 * TEGEL, balkon], [26.5 * TEGEL, balkon]]
@@ -155,6 +160,8 @@ class Ceremonie {
     const vliegers = [...this.mijn].filter((v) => v.active && !v.ko && !v.soort.vriendelijk && VLIEGERS.includes(v.naam)).length;
     let lijst = this.w.soorten.flatMap(([n, k]) => Array(k).fill(n));
     if (vliegers >= 2) lijst = lijst.filter((n) => !VLIEGERS.includes(n));
+    const nieuw = (this.nogNiet || []).find((n) => lijst.includes(n));
+    if (nieuw) { this.nogNiet.splice(this.nogNiet.indexOf(nieuw), 1); return nieuw; }
     return Phaser.Utils.Array.GetRandom(lijst);
   }
 

@@ -4,7 +4,7 @@
 //
 //   const sm = schaduwmaatjes(scene, () => klaar())   // zet ze neer
 //   sm.bijwerken(dt)                                   // elk beeld (niet tijdens een gesprek)
-// Testen: ?level=ceremonie&wave=5&schaduw = meteen de schaduwen.
+// Testen: ?level=ceremonie&wave=4&schaduw = meteen de schaduwen.
 import { Bot } from '../arena/Bot.js';
 import { arenaLevens } from '../arena/Arena.js';
 import { FIGUREN, VOLGORDE } from './Figuren.js';
