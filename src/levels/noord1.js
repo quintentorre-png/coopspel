@@ -77,7 +77,8 @@ export const noord1 = {
     { naam: 'Fatbike', x: 100, vloer: 33.9 }, { naam: 'Fatbike', x: 116, vloer: 33.9 },
     { naam: 'Fatbike', x: 172, vloer: 33.9 },
     // Q 2-12: meeuwen alleen boven het IJ, niet meer vanaf het EYE.
-    { naam: 'Meeuw', x: 40, vloer: 34 }, { naam: 'Meeuw', x: 62, vloer: 34 }, { naam: 'Meeuw', x: 85, vloer: 34 },
+    // Q 3-12: boven de pont maar twee meeuwen, en die vliegen hoog (boven de daken van de stuurhuizen).
+    { naam: 'Meeuw', x: 46, vloer: 27.5 }, { naam: 'Meeuw', x: 72, vloer: 27.5 },
     // De pont (Q 1-12: groot, twee verdiepingen, zonder getekende mensen): vaart van de steiger achter Centraal naar de
     // pontsteiger aan de Buiksloterweg. Onderdek, trapbordessen, bovendek en de daken van de twee stuurhuizen: overal
     // kun je op staan en meevaren.
