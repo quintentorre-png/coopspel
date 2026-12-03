@@ -244,13 +244,13 @@
    "schaal": 0.54
   },
   "vijand_Zakenman": {
-   "bestand": "vijanden/vijand_Zakenman.png",
+   "bestand": "vijanden/vijand_Zakenman2.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
   },
   "vijand_Zakenman_ko": {
-   "bestand": "vijanden/vijand_Zakenman_ko.png",
+   "bestand": "vijanden/vijand_Zakenman2_ko.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
