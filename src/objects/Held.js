@@ -12,7 +12,7 @@ import { metHoop } from '../systems/Hoop.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', slag4: 'slag3', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', speerworp: 'slaan', mikken: 'stil', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
+  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', slag4: 'slag3', vuist: 'knuffelen', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', speerworp: 'slaan', mikken: 'stil', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -140,6 +140,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.terugslag = Math.max(0, this.terugslag - ms);
     this.muurSlot = Math.max(0, this.muurSlot - ms);
     this.knuffelTijd = Math.max(0, this.knuffelTijd - ms);
+    this.vuistTijd = Math.max(0, (this.vuistTijd || 0) - ms);
     this.werpTijd = Math.max(0, (this.werpTijd || 0) - ms);
     this.saltoTijd = grond ? 0 : Math.max(0, this.saltoTijd - ms);
     this.knuffelPauze = Math.max(0, this.knuffelPauze - ms);
@@ -264,7 +265,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       }
     }
     // Tijdens een knuffel sta je stil.
-    if (this.knuffelt) richting = 0;
+    if (this.knuffelt || this.vuistTijd > 0) richting = 0;
 
     // Dash: kort en snel vooruit, zonder zwaartekracht.
     // Met de schildstoot (na Oost) moet je 1,5 seconde wachten voor de volgende (Q 1-12).
@@ -487,6 +488,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       if (this.omhoogSlag) return 'omhoogslaan';
       return this.comboStap ? `slag${this.comboStap}` : 'slaan';
     }
+    if (this.vuistTijd > 0) return 'vuist';
     if (this.knuffelt) return 'knuffelen';
     if (this.glijdt) return 'slide';
     if (this.bukt) return Math.abs(this.body.velocity.x) > 10 ? 'bukklopen' : 'bukken';
@@ -662,7 +664,18 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.naloop();
   }
 
-  // De aanval: met zwaard een slag, zonder zwaard een knuffel.
+  // De aanval zonder wapen (Q 3-12): een vuistslag. Raakt vlak voor je (LevelScene kijkt naar vuistRaak).
+  probeerVuist() {
+    if (this.knuffelPauze > 0 || this.knuffelt || this.vuistTijd > 0) return false;
+    geluid.effect('zwaard', { toon: 1.3 });
+    this.vuistTijd = 320;
+    this.knuffelPauze = 380;
+    this.vuistRaak = false;
+    if (this.opGrond) this.setVelocityX(0);
+    return true;
+  }
+
+  // Oud: zonder zwaard was je aanval een knuffel (nu alleen nog omlaag bij een bewoner, zie knuffelNu).
   probeerKnuffel() {
     if (this.knuffelPauze > 0 || this.knuffelt || !this.opGrond) return false;
     geluid.effect('knuffel');

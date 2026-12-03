@@ -2,14 +2,14 @@
 // Op de telefoon geen uitleg bij de start. Hij verdwijnt als je een stukje gelopen hebt.
 // Met H of het hulpknopje rechtsboven (?) krijg je de hele lijst.
 
-// Elke rij: [toets, wat het doet, alleen als (vaardigheid)]. 'aanval' wordt slaan of knuffelen.
+// Elke rij: [toets, wat het doet, alleen als (vaardigheid)]. 'aanval' wordt het wapen van je figuur, of zonder wapen 'aanvallen' (Q 3-12).
 const TOETSEN = [
   ['pijltjes', 'lopen'],
   ['spatie', 'springen (langer = hoger)'],
   ['pijl omhoog', 'omhoog kijken (+ X: omhoog slaan)'],
   ['X', 'aanval'],
   ['pijl omlaag', 'bukken'],
-  ['omlaag bij bewoner', 'knuffel'],
+  ['omlaag bij bewoner', 'knuffelen'],
   ['omlaag + spatie', 'door een dak naar beneden'],
   ['shift', 'dash (vasthouden = rennen)'],
   ['shift + pijltjes', 'dash in 8 richtingen'],
@@ -32,7 +32,7 @@ const KORT = [
   ['spatie', 'springen (3x snel = salto)'],
   ['X', 'aanval'],
   ['shift', 'dash'],
-  ['omlaag bij bewoner', 'knuffel'],
+  ['omlaag bij bewoner', 'knuffelen'],
 ];
 
 // Alleen in het eerste deel van elke wereld komt de uitleg vanzelf in beeld (Q 1-12). Elders alleen met H of '?'.
@@ -43,7 +43,7 @@ const AANRAAK = [
   ['A', 'springen (langer = hoger)'],
   ['X', 'aanval'],
   ['v', 'bukken'],
-  ['v bij bewoner', 'knuffel'],
+  ['v bij bewoner', 'knuffelen'],
   ['v + A', 'door een dak naar beneden'],
   ['D', 'dash'],
   ['D + < > ^ v', 'dash in 8 richtingen'],
@@ -105,7 +105,7 @@ export class Uitleg {
         if (r[2] === 'bliksem' || r[2] === 'haak') return kan[r[2]] === true;   // krachten: alleen als je ze hebt
         return kan[r[2]] !== false && (r[2] !== 'stuiteren' || zwaard);
       })
-      .map(([k, w]) => [k, w === 'aanval' ? (zwaard ? AANVAL[(held && held.fig && held.fig.id) || 'sterk'] : 'knuffelen') : w]);
+      .map(([k, w]) => [k, w === 'aanval' ? (zwaard ? AANVAL[(held && held.fig && held.fig.id) || 'sterk'] : 'aanvallen') : w]);
     const breed = Math.max(...rijen.map((r) => r[0].length));
     this.tekst.setText(['BESTURING', ...rijen.map(([k, w]) => `${k.padEnd(breed)}  ${w}`)].join('\n'));
   }

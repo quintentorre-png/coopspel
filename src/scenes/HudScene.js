@@ -5,7 +5,6 @@ import { Aanraakknoppen } from '../ui/Aanraakknoppen.js';
 import { Uitleg } from '../ui/Uitleg.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { maakVolschermKnop } from '../ui/Volschermknop.js';
-import { bliksemKlaar } from '../systems/Bliksemschot.js';
 import { totaal, uitslagTekst } from '../systems/Score.js';
 
 
@@ -80,22 +79,8 @@ export class HudScene extends Phaser.Scene {
     this.time.delayedCall(4000, door);
   }
 
-  // Bliksemschot: een klein bliksemicoontje naast de hartjes. Tijdens het opladen (X vasthouden) loopt het balkje vol.
-  tekenBliksem() {
-    const lv = this.level;
-    if (!lv.vaardigheden || !lv.vaardigheden.bliksem) return;
-    if (!this.bliksemIcoon) this.bliksemIcoon = this.add.graphics().setDepth(95);
-    const g = this.bliksemIcoon; const k = bliksemKlaar(lv); const x = (this.hartX || 8) + (this.hartRij || this.harten.length) * 9 + 6; const y = 5;
-    const vorm = [[x + 5, y], [x + 1, y + 7], [x + 4, y + 7], [x + 2, y + 13], [x + 8, y + 5], [x + 5, y + 5], [x + 7, y]];
-    const pts = vorm.map(([a, b]) => ({ x: a, y: b }));
-    g.clear();
-    g.fillStyle(k >= 1 && Math.floor(this.time.now / 80) % 2 ? 0xffffff : 0xf2d23d, 1).fillPoints(pts, true);
-    g.lineStyle(1, 0x1a1423, 1).strokePoints(pts, true);
-    if (k > 0 && k < 1) { g.fillStyle(0x1a1423, 1).fillRect(x - 1, y + 15, 11, 3); g.fillStyle(0xf2d23d, 1).fillRect(x, y + 16, Math.round(9 * k), 1); }
-  }
-
   update(tijd, deltaMs) {
-    this.tekenBliksem();
+    // Q 3-12: geen bliksem-icoontje meer bovenin.
     this.knoppen.bijwerken();
     this.dialoog.bijwerken(deltaMs / 1000);
   }

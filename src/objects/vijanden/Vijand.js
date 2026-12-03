@@ -166,7 +166,9 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     geluid.effect('knockout');
     this.body.enable = false;
     // Masker af (Q 1-12): geen knock-out, maar de buurtbewoner komt tevoorschijn.
-    if (maskerAf(this)) { if (this.label) this.label.destroy(); return; }
+    // Q 3-12: zonder wapen (begin Nieuw-West) geen masker af, gewoon knock-out met de buiten-westen-animatie.
+    const metWapen = !this.scene.held || this.scene.held.zwaard;
+    if (metWapen && maskerAf(this)) { if (this.label) this.label.destroy(); return; }
     this.scene.time.delayedCall(300, () => this.kreet('ko'));
     if (this.label) this.label.destroy();
     this.setDepth(3);
