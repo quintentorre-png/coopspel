@@ -739,7 +739,9 @@ export const rijdendeContainer = ({ snelheid = 72 } = {}) => () => ({
 // een stuiter op zijn schuif. Bij soort.eind (tegel) loopt hij vast, bijv. aan de rand van de sloot.
 // Q 2-12: hij heet in het spel De Grondgraaier, komt binnen met een korte cutscene (filmbalken, de camera laat hem zien,
 // zijn naam knalt in beeld) en is 1,3 x zo snel als eerst (112 -> 146, inhalen 175 -> 228). Lopen is 165: blijf gaan.
-export const grondgrijper = ({ snelheid = 146, inhalen = 228, ver = 300, start = 4 } = {}) => () => ({
+// Q 3-12: hij komt later (pas 11 tegels voorbij zijn plek, was 4) en staat met zijn rupsbanden echt op de straat
+// (raakvlakken.onder 15 in assets/noord1/lijst.json: zo ver zit de onderkant van de rupsband boven de rand van het plaatje).
+export const grondgrijper = ({ snelheid = 146, inhalen = 228, ver = 300, start = 11 } = {}) => () => ({
   start(v) {
     v.staat = 'wacht'; v.body.setAllowGravity(false); v.body.moves = true; v.setDepth(7);
     v.eind = (v.soort.eind || 110) * TEGEL; v.vloerY = v.y; v.stof = 0;
@@ -753,7 +755,13 @@ export const grondgrijper = ({ snelheid = 146, inhalen = 228, ver = 300, start =
     }
     if (v.staat === 'film') return;
     if (v.staat === 'vast') { v.setVelocityX(0); return; }
+    if (v.staat === 'schep') { this.schep(v, dt); return; }
     const afstand = h.x - v.x;
+    // Q 3-12: sta je boven hem (op zijn dak of op een dak erboven), dan schiet hij niet meer heen en weer, maar valt
+    // hij aan: opladen (achteruit, kantelen, rook) en dan schept hij de grond met zijn schuif omhoog, naar jou toe.
+    const boven = h.body.bottom <= v.body.top + 10 && Math.abs(afstand) < v.body.width / 2 + 48;
+    if (boven && v.scene.time.now > (v.schepWacht || 0)) { this.begin(v); return; }
+    if (boven) { v.setVelocityX(0); return; }
     const vaart = afstand > ver ? inhalen : snelheid;
     v.richting = afstand >= 0 ? 1 : -1;
     v.setFlipX(v.richting < 0);
@@ -770,6 +778,80 @@ export const grondgrijper = ({ snelheid = 146, inhalen = 228, ver = 300, start =
       v.scene.zegIets(v, v.soort.vastTekst || 'Ik zit vast!');
     }
   },
+  // De schep-aanval: opladen, scheppen, herstellen. Alles getekend met het eigen plaatje: hij rijdt een stukje terug,
+  // kantelt achterover terwijl hij ronkt en zwarte rook uitstoot, en zwiept dan met zijn neus omhoog; de grond uit zijn
+  // schuif vliegt in brokken (met wortels) in een boog naar waar jij stond.
+  begin(v) {
+    const s = v.scene;
+    v.staat = 'schep'; v.schepT = 0; v.geschept = false; v.setVelocityX(0);
+    v.richting = (v.held.x >= v.x ? 1 : -1); v.setFlipX(v.richting < 0);
+    s.roep(v, '!');
+    maakKluiten(s);
+  },
+  schep(v, dt) {
+    const s = v.scene; const r = v.richting; const LADEN = 950; const GOOI = 260; const HERSTEL = 650;
+    v.schepT += dt * 1000;
+    const t = v.schepT;
+    if (t < LADEN) {
+      const f = t / LADEN;
+      v.setVelocityX(-r * 22 * (1 - f));                    // een stukje achteruit: aanloop
+      v.setAngle(-r * 7 * Phaser.Math.Easing.Sine.Out(f) + Math.sin(t / 28) * 0.8);   // achterover, trillend
+      v.y = v.vloerY + Math.sin(t / 25) * 1.2;
+      if (v.anims) v.anims.timeScale = 1 + 2 * f;           // rupsbanden draaien steeds harder
+      v.rookT = (v.rookT || 0) - dt * 1000;
+      if (v.rookT <= 0) {
+        v.rookT = 90;
+        const rx = v.x - r * 30 * v.scaleX; const ry = v.y - 112;
+        const w = s.add.circle(rx, ry, 4 + Math.random() * 3, 0x2a2a30, 0.9).setDepth(6);
+        s.tweens.add({ targets: w, y: ry - 26 - Math.random() * 12, x: rx - r * 12, scale: 2.4, alpha: 0, duration: 700, onComplete: () => w.destroy() });
+        const p = s.add.circle(v.x + r * 66, v.vloerY - 3, 2 + Math.random() * 3, 0x8a6a4a, 0.85).setDepth(6);
+        s.tweens.add({ targets: p, y: p.y - 10, x: p.x + r * 8, alpha: 0, duration: 450, onComplete: () => p.destroy() });
+      }
+      return;
+    }
+    if (t < LADEN + GOOI) {
+      const f = (t - LADEN) / GOOI;
+      v.setVelocityX(r * 60);
+      v.setAngle(Phaser.Math.Linear(-r * 7, r * 9, Phaser.Math.Easing.Back.Out(f)));   // neus omhoog: de zwiep
+      v.y = v.vloerY;
+      if (!v.geschept && f > 0.35) { v.geschept = true; this.gooi(v); }
+      return;
+    }
+    if (t < LADEN + GOOI + HERSTEL) {
+      const f = (t - LADEN - GOOI) / HERSTEL;
+      v.setVelocityX(0);
+      v.setAngle(r * 9 * (1 - Phaser.Math.Easing.Bounce.Out(f)));
+      v.y = v.vloerY;
+      if (v.anims) v.anims.timeScale = 1;
+      return;
+    }
+    v.setAngle(0); v.y = v.vloerY;
+    v.staat = 'jaag'; v.schepWacht = s.time.now + 1800;
+  },
+  gooi(v) {
+    const s = v.scene; const h = v.held; const r = v.richting;
+    s.cameras.main.shake(180, 0.006);
+    geluid.effect('knockout', { toon: 0.6, volume: 0.6 });
+    const x0 = v.x + r * 62; const y0 = v.vloerY - 22;
+    const g = s.physics.world.gravity.y || 900;
+    for (let i = 0; i < 7; i++) {
+      const T = 0.55 + i * 0.07 + Math.random() * 0.05;
+      const doelX = h.x + (i - 3) * 9; const doelY = h.y - 24;
+      const vx = (doelX - x0) / T; const vy = (doelY - y0 - 0.5 * g * T * T) / T;
+      s.time.delayedCall(i * 35, () => {
+        if (!v.active) return;
+        new Projectiel(s, x0 + (Math.random() - 0.5) * 10, y0, {
+          b: 9, h: 8, vx, vy, zwaartekracht: true, doorMuren: true, leeftijd: 2600, slaanbaar: true,
+          plaatje: `kluit_${i % 3}`, draai: true,
+        });
+      });
+    }
+    // een wolk stof bij de schuif
+    for (let i = 0; i < 6; i++) {
+      const p = s.add.circle(x0, y0 + 10, 3 + Math.random() * 4, 0x8a6a4a, 0.9).setDepth(8);
+      s.tweens.add({ targets: p, x: x0 + r * (10 + Math.random() * 30), y: y0 - 10 - Math.random() * 30, alpha: 0, scale: 2, duration: 500, onComplete: () => p.destroy() });
+    }
+  },
   bijRaak() { return false; },
   bijAanraking(v, held) {
     if (held.body.bottom <= v.body.top + 8) return true; // erop staan: geen pijn
@@ -777,6 +859,21 @@ export const grondgrijper = ({ snelheid = 146, inhalen = 228, ver = 300, start =
     return true;
   },
 });
+
+// Kluiten aarde voor de schep-aanval: rond uitgeknipt uit de berg grond in de schuif van zijn eigen plaatje
+// (zelfde pixels en kleuren, met de wortels erin). Eén keer per scène.
+function maakKluiten(s) {
+  if (s.textures.exists('kluit_0') || !s.textures.exists('vijand_Grondgrijper')) return;
+  const bron = s.textures.get('vijand_Grondgrijper').getSourceImage();
+  [[112, 133], [124, 138], [140, 135]].forEach(([bx, by], i) => {
+    const ct = s.textures.createCanvas(`kluit_${i}`, 14, 12);
+    const c = ct.context;
+    c.beginPath(); c.ellipse(7, 6, 7, 6, 0, 0, Math.PI * 2); c.clip();
+    c.imageSmoothingEnabled = false;
+    c.drawImage(bron, bx, by, 14, 12, 0, 0, 14, 12);
+    ct.refresh();
+  });
+}
 
 // De cutscene van De Grondgraaier: jij staat stil, filmbalken, de camera schuift naar links en daar komt hij aan,
 // ronkend en stof opwerpend. Zijn naam knalt in beeld, hij roept, en dan begint de achtervolging.
@@ -1048,9 +1145,10 @@ export const opschaler = ({ zicht = 220, snelheid = 46, afstand = 64, aanloopMs 
         if (verstreken >= aanloopMs) { a.fase = 'stoot'; a.begin = nu; v.setVelocityX(v.richting * stoot); this.streepjes(v); }
       } else if (a.fase === 'stoot') {
         v.setVelocityX(v.richting * stoot);
+        if (v.body.blocked.down && !grondVoor(v)) { v.setVelocityX(0); a.fase = 'herstel'; a.begin = nu; }   // Q 3-12: nooit van een platform af
         if (verstreken >= stootMs || v.body.blocked.left || v.body.blocked.right) { a.fase = 'herstel'; a.begin = nu; }
       } else {
-        v.setVelocityX(v.body.velocity.x * 0.8);
+        v.setVelocityX(v.body.blocked.down && !grondVoor(v) ? 0 : v.body.velocity.x * 0.8);
         if (verstreken >= herstelMs) { v.aanval = null; v.staatExtra = null; v.aanvalWacht = nu + wachtMs; }
       }
       return;
@@ -1063,6 +1161,11 @@ export const opschaler = ({ zicht = 220, snelheid = 46, afstand = 64, aanloopMs 
       v.setVelocityX(0);
       if (Math.random() < 0.35) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Opschalen!', 'Groter!', 'Meer!', 'Groeien!']));
       return;
+    }
+    // Q 3-12: op een platform (of dak) loopt hij nooit zelf over de rand: omdraaien, of blijven staan als hij je ziet.
+    if (v.body.blocked.down && !grondVoor(v)) {
+      if (ziet) { v.setVelocityX(0); v.setAngle(0); return; }
+      v.richting *= -1;
     }
     // lopen: licht zwalkend, maar hij blijft op de been
     const golf = Math.sin(t * 5 + v.fase0);
