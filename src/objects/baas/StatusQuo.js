@@ -267,7 +267,7 @@ class StatusQuo {
     s.tweens.add({ targets: this.beeld, alpha: 1, duration: 500 });
     const portret = s.textures.exists('portret_statusquo_gg') ? 'portret_statusquo_gg' : 'portret_status_quo';
     const regels = (s.levelData.baasIntro || [
-      { tekst: 'Zo. Daar ben je dan. Helemaal van Nieuw-West tot hier, met je zwaard en je buren.' },
+      { tekst: 'Zo. Daar ben je dan. Helemaal van Nieuw-West tot hier, met je wapen en je buren.' },
       { tekst: 'Coöperaties. Samen delen, samen beslissen. Wat een gedoe. Het ging toch prima zoals het ging?' },
       { tekst: 'Weet je wat het mooie is van de status quo? Hij hoeft niks te doen. Hij hoeft alleen maar te BLIJVEN.' },
       { tekst: 'Maar vooruit. Ik zal je laten zien wat er gebeurt als je aan de status quo komt.' },

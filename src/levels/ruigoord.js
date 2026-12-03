@@ -76,13 +76,13 @@ export const ruigoord = {
       { spreker: 'Muzikant', tekst: 'Maar hij is leeg, weet je. Een pak zonder iemand erin. Hij leeft alleen zolang jij gelooft dat er niks anders is.' },
     ],
     [ // 4 tuinvrouw in de moestuin
-      { spreker: 'Tuinvrouw', tekst: 'Je zwaard kwijt? Geeft niks. Een zwaard is maar een ding. Waar het om gaat, is wat erin zit.' },
+      { spreker: 'Tuinvrouw', tekst: 'Je wapen kwijt? Geeft niks. Een wapen is maar een ding. Waar het om gaat, is wat erin zit.' },
       { spreker: 'Tuinvrouw', tekst: 'Ga naar de kerk. Daar wachten ze op je.' },
     ],
   ],
   missie: [ // de ceremoniemeester bij de kerkdeur
     { spreker: 'Ceremoniemeester', tekst: 'Daar ben je. We zagen je al aankomen, helemaal grijs, met hangende schouders.' },
-    { spreker: 'Ceremoniemeester', tekst: 'Luister. Er is wel een manier om Status Quo te verslaan. Niet met een zwaard alleen.' },
+    { spreker: 'Ceremoniemeester', tekst: 'Luister. Er is wel een manier om Status Quo te verslaan. Niet met een wapen alleen.' },
     { spreker: 'Ceremoniemeester', tekst: 'De enige manier om Status Quo te verslaan is met radicale hoop. Daarvoor hebben we de ceremonie nodig.' },
     { spreker: 'Ceremoniemeester', tekst: 'Kom met ons mee. Dan laten we het je zien.' },
   ],

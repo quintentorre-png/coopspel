@@ -28,7 +28,7 @@ export const oost1 = {
   systemen: [maakAankomst, statusQuoScene({
     x: 53, vloer: 34,
     regels: [
-      { tekst: 'Kijk eens aan. Een held met een zwaard, net uit de metro.' },
+      { tekst: 'Kijk eens aan. Een held met een wapen, net uit de metro.' },
       { tekst: 'Ik ben Status Quo. Alles blijft zoals het is. Dat is altijd zo geweest.' },
       { tekst: 'Wooncoöperaties? Huizen van de buurt zelf, die nooit te koop komen? Hoe schattig.' },
       { tekst: 'Wonen is een product, en producten hebben een prijs. Loop maar naar De Nieuwe Meent. Het maakt toch niets uit.' },

@@ -68,7 +68,7 @@ class Voorfase {
 class Onverslaanbaar extends Voorfase {
   regels() {
     return [
-      { tekst: 'Zo. Daar ben je dan. Helemaal van Nieuw-West tot hier, met je zwaard en je buren.' },
+      { tekst: 'Zo. Daar ben je dan. Helemaal van Nieuw-West tot hier, met je wapen en je buren.' },
       { tekst: 'Toe maar. Sla maar. Ik sta hier al heel lang. Ik ga nergens heen.' },
     ];
   }
@@ -109,7 +109,7 @@ class Onverslaanbaar extends Voorfase {
       sq.filmAan();
       sq.kijkNaar((this.held.x + sq.beeld.x) / 2);
       const regels = [
-        { tekst: 'Klaar? Je zwaard doet niks. Je buren doen niks. Niemand doet iets.' },
+        { tekst: 'Klaar? Je wapen doet niks. Je buren doen niks. Niemand doet iets.' },
         { tekst: 'Denk je nou echt dat je ooit de Status Quo kunt verslaan? Wie denk je wel dat je bent?' },
         { tekst: 'Kom. Ik laat je zien wat ik ben.' },
       ].map((r) => ({ spreker: 'Status Quo', portret: PORTRET(s), ...r }));
@@ -165,7 +165,7 @@ class Geschokt extends Voorfase {
       sq.filmAan();
       const regels = [
         { tekst: 'Au?! Wat... Hoe... Dat kan niet. Niemand raakt de Status Quo!' },
-        { tekst: 'Dat zwaard. Waar heb je dat vandaan? Wat is dat voor... HOOP?' },
+        { tekst: 'Dat wapen. Waar heb je dat vandaan? Wat is dat voor... HOOP?' },
         { tekst: 'Goed dan. Dan maak ik je zelf wel kapot.' },
       ].map((r) => ({ spreker: 'Status Quo', portret: PORTRET(s), ...r }));
       s.time.delayedCall(400, () => {

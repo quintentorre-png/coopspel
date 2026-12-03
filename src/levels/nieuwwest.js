@@ -54,7 +54,7 @@ export const nieuwwest = {
   // Na de eerste zakenman die je met het zwaard bekeert: even uitleg van de held zelf (Q 1-12, Q 2-12).
   eersteKoZin: { soort: 'Zakenman', tekst: [
     'Kijk! Onder dat pak zat gewoon een buurman.',
-    'Ons zwaard maakt van vijanden weer buren.',
+    'Onze wapens maken van vijanden weer buren.',
     'Zo laten we zien dat een andere wereld mogelijk is!',
   ] },
   // Vanaf deze tegel ben je veilig: vijanden en wat ze gooien komen niet bij de deur van de buurtkamer.

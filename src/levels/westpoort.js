@@ -118,7 +118,7 @@ export const westpoort = {
   gesprekken: [
     [ // 1 collega aan het bureau naast je (spreekt je zelf aan)
       { spreker: 'Collega', tekst: 'Goedemorgen. Weer een dag. Je hebt tien ongelezen mails. Die moet je eerst allemaal wegwerken, aan je bureau.' },
-      { spreker: 'Collega', tekst: 'Een zwaard? Buren? Coöperaties? Ach. Dat dachten we allemaal een keer.' },
+      { spreker: 'Collega', tekst: 'Een wapen? Buren? Coöperaties? Ach. Dat dachten we allemaal een keer.' },
       { spreker: 'Collega', tekst: 'Dit is normaal. Zo gaat het nou eenmaal.' },
       { spreker: 'Collega', tekst: 'En kijk niet zo naar buiten. We zijn hier omringd door wantrouwen.' },
     ],
