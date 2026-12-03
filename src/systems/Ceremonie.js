@@ -1,7 +1,7 @@
 // De ceremonie in de kerk van Ruigoord (Q 1-12 avond: "ceremonie is akkoord, bouw maar"; wave-voorstel A).
 //
 // De wereldenparade: vier waves in de kerk (Q 3-12: vanaf Oost). Elke wave is een wereld die je al kent, in het grijs; de laatste is
-// De Angst zelf (Q 3-12: alleen Onverschilligheid, Angst en Twijfel; je eigen schaduw zit je achterna; halverwege gaan de lichten uit).
+// De Angst zelf (Q 3-12: Paniekzaaier, Doemscroller en Het Wantrouwen; je eigen schaduw zit je achterna; halverwege gaan de lichten uit).
 // Hoopbalk (Q 3-12): Oost 12, Zuidoost 1,5x, Noord 2x, De Angst 3x.
 // Je hebt je zwaard gewoon bij je (Q 1-12 avond), en knuffelen mag ook: een geknuffelde vijand gaat in één knuffel om.
 // De hoopmeter bovenin: elke vijand die omgaat vult hem, word je geraakt dan loopt er een stukje uit. Vol = volgende wave.
@@ -34,11 +34,11 @@ const WAVES = [
   { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1],
     ['Supermarkt', 1]], tegelijk: 6, doel: 24, pauze: 1,
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
-  { naam: 'De Angst', soorten: [['Paniekzaaier', 3], ['Doemscroller', 3], ['Twijfel', 2]], tegelijk: 6, doel: 36, pauze: 0.9,   // Q 3-12: Paniekzaaier en Doemscroller (Angst); Twijfel/Onverschilligheid volgen na Q's keuze
+  { naam: 'De Angst', soorten: [['Paniekzaaier', 3], ['Doemscroller', 3], ['Wantrouwen', 3]], tegelijk: 6, doel: 36, pauze: 0.9,   // Q 3-12: Paniekzaaier, Doemscroller en Het Wantrouwen
    
     kopie: true, donker: true, schaduwen: true },   // Q 2-12: als laatste je twee buren als schaduw (Schaduwmaatjes.js)
 ];
-const VLIEGERS = ['Lobby', 'Twijfel'];
+const VLIEGERS = ['Lobby', 'Twijfel', 'Wantrouwen'];
 const AANMOEDIGING = ['Hoop!', 'Samen!', 'Ja!', 'Dóórgaan!', 'Knuffel ze!', 'Wij zijn er nog!'];
 
 // Waar was je (onthouden binnen dit spel, ook na knock-out).
@@ -131,7 +131,7 @@ class Ceremonie {
     let x; let y;
     if (VLIEGERS.includes(naam)) {
       x = Phaser.Math.Between(3, 26) * TEGEL; y = naam === 'Lobby' ? balkon + 34 : vloer;
-      if (naam === 'Twijfel') y = Phaser.Math.Between(4, 9) * TEGEL + 60;
+      if (naam === 'Twijfel' || naam === 'Wantrouwen') y = Phaser.Math.Between(4, 9) * TEGEL + 60;
     } else {
       const plekken = [[2.5 * TEGEL, vloer], [27.5 * TEGEL, vloer], [3 * TEGEL, balkon], [26.5 * TEGEL, balkon]]
         .filter(([px]) => Math.abs(px - s.held.x) > 4 * TEGEL);

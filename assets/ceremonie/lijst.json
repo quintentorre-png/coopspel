@@ -762,6 +762,30 @@
    "b": 64,
    "h": 64,
    "schaal": 0.78
+  },
+  "vijand_Wantrouwen": {
+   "bestand": "vijanden/vijand_Wantrouwen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Wantrouwen_verstop": {
+   "bestand": "vijanden/vijand_Wantrouwen_verstop.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Wantrouwen_gooien": {
+   "bestand": "vijanden/vijand_Wantrouwen_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Wantrouwen_ko": {
+   "bestand": "vijanden/vijand_Wantrouwen_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
   }
  },
  "anims": {
@@ -2618,6 +2642,51 @@
   },
   "vijand_Doemscroller_ko": {
    "strook": "vijand_Doemscroller_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Wantrouwen_stil": {
+   "strook": "vijand_Wantrouwen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Wantrouwen_lopen": {
+   "strook": "vijand_Wantrouwen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 11,
+   "herhaal": true
+  },
+  "vijand_Wantrouwen_verstop": {
+   "strook": "vijand_Wantrouwen_verstop",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 16,
+   "herhaal": false
+  },
+  "vijand_Wantrouwen_gooien": {
+   "strook": "vijand_Wantrouwen_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Wantrouwen_ko": {
+   "strook": "vijand_Wantrouwen_ko",
    "frames": [
     0,
     8

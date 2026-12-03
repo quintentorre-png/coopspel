@@ -8,7 +8,7 @@ import {
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, horde, jaKnikken } from './gedrag/nacht.js';
 import { graaien } from './gedrag/zuid.js';
-import { twijfel, grijzeKopie, paniekzaaier, doemscroller } from './gedrag/ceremonie.js';
+import { twijfel, grijzeKopie, paniekzaaier, doemscroller, wantrouwen } from './gedrag/ceremonie.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
 import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, pontGanger, pompoen, bonusfolder, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
@@ -366,6 +366,10 @@ const LIJST = [
     kreten: { ko: ['Oei... het valt eigenlijk wel mee.', 'Toch genoeg voor iedereen?'] }, gedrag: [paniekzaaier()] },
   { naam: 'Doemscroller', level: 'Ruigoord', b: 22, h: 40, kleur: 0xd8402a, levens: 2, knuffel: 'ko', schade: 1, pogoBaar: true,
     kreten: { ko: ['Batterij... leeg.', 'Even offline. Lekker.'] }, gedrag: [doemscroller()] },
+  // Het Wantrouwen (Q 3-12): verstopt zich als je kijkt, sluipt achter je als je je omdraait.
+  { naam: 'Wantrouwen', level: 'Ruigoord', b: 20, h: 38, kleur: 0x4a3a2e, levens: 2, knuffel: 'ko', schade: 1, pogoBaar: true,
+    zwaartekracht: false, botst: false, hoogte: 40,
+    kreten: { ko: ['Oké... misschien ben je wel te vertrouwen.', 'Sorry dat ik je zo bekeek.'] }, gedrag: [wantrouwen()] },
   { naam: 'GrijzeKopie', level: 'Ruigoord', b: 14, h: 34, kleur: 0x6a6a6a, levens: 1, knuffel: false, schade: 1,
     zwaartekracht: false, botst: false, pogoBaar: false, gedrag: [grijzeKopie()] },
 ];
