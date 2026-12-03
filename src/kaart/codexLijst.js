@@ -64,7 +64,6 @@ export const CODEX = [
     { id: 'status_quo', naam: 'Status Quo', map: 'centraal3', bestand: 'centraal3/statusquo/statusquo_f1_stil.png', baas: 'status_quo', groot: true },
   ] },
   { wereld: 'De Angst', gehaald: 'westpoort', geheim: true, kleur: '#9a96a3', vijanden: [
-    { id: 'twijfel', naam: 'Twijfel', map: 'ceremonie', art: 'vijand_Twijfel', soort: 'Twijfel' },
     { id: 'paniekzaaier', naam: 'Paniekzaaier', map: 'ceremonie', art: 'vijand_Paniekzaaier', soort: 'Paniekzaaier' },
     { id: 'doemscroller', naam: 'Doemscroller', map: 'ceremonie', art: 'vijand_Doemscroller', soort: 'Doemscroller' },
     { id: 'wantrouwen', naam: 'Het Wantrouwen', map: 'ceremonie', art: 'vijand_Wantrouwen', soort: 'Wantrouwen' },
