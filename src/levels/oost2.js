@@ -62,17 +62,14 @@ export const oost2 = {
     { naam: 'Karper', x: 53, vloer: 35.5, fase: 0 },    // vijvers Oosterpark
     { naam: 'Karper', x: 64, vloer: 35.5, fase: 0.5 },
     { naam: 'Reiger', x: 62, vloer: 27 },
-    { naam: 'Reiger', x: 80, vloer: 29 },
     // Dappermarkt: huisjeskoeien op straat, melkers boven (Q 30-11: geen makelaars meer in deel 2), reigers die op de markt lummelen.
     { naam: 'Huisjeskoe', x: 108, vloer: 34 },
     { naam: 'Marktreiger', x: 106, vloer: 30.81 },  // op een kraam
-    { naam: 'Marktreiger', x: 118, vloer: 31.56 },    // op de visbus
     { naam: 'Melker', x: 126, vloer: 23.69 },
     { naam: 'Marktreiger', x: 129, vloer: 34 },          // op straat
     { naam: 'Huisjeskoe', x: 131, vloer: 34 },
     { naam: 'Melker', x: 146, vloer: 23.69 },
     { naam: 'Huisjeskoe', x: 150, vloer: 34 },
-    { naam: 'Marktreiger', x: 153, vloer: 30.81 },
     { naam: 'Huisjeskoe', x: 163, vloer: 34 },
     // Linnaeusstraat
     { naam: 'Fatbike', x: 199, vloer: 34 },
