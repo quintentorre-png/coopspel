@@ -19,6 +19,7 @@ import { wereldRecord } from '../systems/Score.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 import { gaNaar } from '../systems/Wissel.js';
 import { westOpen, openLobby } from '../kaart/ArenaKeuze.js';
+import { maakCodexKnop } from './CodexScene.js';
 
 const TEKST = { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' };
 const KLEUR = { F: '#3fa39b', E: '#e8a87c', B: '#9a96a3', A: '#d64045', N: '#8bbd5a', K: '#7fb4d9', M: '#8a5ab5', T: '#f2b33d' };
@@ -128,7 +129,9 @@ export class KaartScene extends Phaser.Scene {
     this.maakKaartje();
     maakPauzeknop(this, 'kaart');
     const beker = maakBekerknop(this, BREEDTE - 32, 11);   // ranglijst (Q 1-12)
-    maakVolschermKnop(this, BREEDTE - (beker ? 52 : 32), 11, true);   // volledig scherm (Q 2-12)
+    const vol = maakVolschermKnop(this, BREEDTE - (beker ? 52 : 32), 11, true);   // volledig scherm (Q 2-12)
+    // Vijandencodex (Q 3-12): links naast de andere knopjes; ook met de toets C (scenes/CodexScene.js).
+    maakCodexKnop(this, BREEDTE - 32 - (beker ? 20 : 0) - (vol ? 20 : 0), 11);
 
     const n = this.knoppen.length;
     luisterNaarToetsen(this, {
@@ -270,6 +273,12 @@ export class KaartScene extends Phaser.Scene {
       opKlaar: () => { this.samenOpen = false; this.input.keyboard.enabled = true; this.instappen(); },
       opTerug: () => { this.samenOpen = false; this.input.keyboard.enabled = true; },
     });
+  }
+
+  // Welke wereld de codex als eerste laat zien: die van de plek die je nu gekozen hebt.
+  codexWereld() {
+    const id = this.knoppen[this.keuze] && this.knoppen[this.keuze].p.id;
+    return { nieuwwest: 0, oost: 1, zuidoost: 2, noord: 3, centraal: 4, zuid: 4, westpoort: 5 }[id] || 0;
   }
 
   tik(i) { if (this.keuze === i) this.instappen(); else this.kies(i); }

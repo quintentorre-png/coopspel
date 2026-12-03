@@ -3,6 +3,7 @@
 import { BREEDTE, HOOGTE } from '../config.js';
 import { Vijand } from '../objects/vijanden/Vijand.js';
 import { SOORTEN } from '../objects/vijanden/soorten.js';
+import { zagVijand } from './Codex.js';
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 
@@ -58,6 +59,15 @@ export class Vijandbeheer {
     // Opruimen wat verslagen is.
     for (let i = this.lijst.length - 1; i >= 0; i--) if (!this.lijst[i].active) this.lijst.splice(i, 1);
     this.lijst.forEach((v) => v.bijwerken(dt));
+    // Vijandencodex (Q 3-12): wie een keer in beeld was, staat voortaan op de kaart (systems/Codex.js).
+    this.codexTijd = (this.codexTijd || 0) - dt;
+    if (this.codexTijd <= 0) {
+      this.codexTijd = 0.4;
+      const beeld = s.cameras.main.worldView;
+      this.lijst.forEach((v) => {
+        if (v.active && !v.soort.vriendelijk && !v.soort.verborgen && beeld.contains(v.x, v.y)) zagVijand(v.soort.naam);
+      });
+    }
     [...s.projectielen].forEach((p) => p.active && p.bijwerken(dt));
 
     // Veilige plek (bijvoorbeeld de buurtkamer): vijanden keren om, wat ze gooien verdwijnt.
