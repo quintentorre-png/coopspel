@@ -24,8 +24,6 @@ export class BootScene extends Phaser.Scene {
     if (this.keuze.art) laadFiguren(this);   // De Snelle en De Schutter (Q 1-12)
     // Grote munt (10 munten waard), voor alle werelden: tools/algemeen/maak_grote_munt.py
     this.load.spritesheet('munt_groot', 'assets/algemeen/munt_groot.png', { frameWidth: 16, frameHeight: 16 });
-    // Gouden ster van 10 munten, die bewoners bij bijzondere plekken je toegooien (Q 2-12, systems/Sterren.js)
-    this.load.spritesheet('ster', 'assets/algemeen/ster.png', { frameWidth: 18, frameHeight: 18 });
     // GAME OVER in gouden pixelletters (Q 2-12, voorstel 1): tools/algemeen/maak_gameover_titel.js
     this.load.image('gameover_titel', 'assets/algemeen/gameover_titel.png');
     geluid.laadAlles();   // effecten alvast klaarzetten, zodat het eerste geluid niet stil blijft

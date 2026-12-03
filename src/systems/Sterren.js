@@ -1,5 +1,5 @@
 // Sterren van bijzondere plekken (Q 2-12): bij bijna elk level staat iemand bij een coöperatieve plek. Praat je met
-// diegene, dan gooit die aan het eind van het gesprek een gouden ster omhoog. Die is 10 munten waard (en dus punten).
+// diegene, dan gooit die aan het eind van het gesprek een grote munt van 10 omhoog (Q 3-12: geen ster). Die is 10 munten waard (en dus punten).
 // Eén keer per persoon; daarna vertelt die nog wel over de plek. Testen: ?level=<naam>, of ?test (speeltuin).
 //
 // Per level: wie (spreker van de eerste regel van het gesprek) en wat die zegt als de ster komt.
@@ -44,20 +44,21 @@ export function gesprekMetSter(scene, persoon, groep) {
 
 // De ster vliegt omhoog uit de handen, valt naast de persoon neer, stuitert één keer en blijft draaiend liggen.
 export function gooiSter(scene, persoon, groep) {
-  if (!scene.anims.exists('ster_glans')) {
-    scene.anims.create({ key: 'ster_glans', frames: scene.anims.generateFrameNumbers('ster', { frames: [0, 0, 0, 1, 2, 1] }), frameRate: 6, repeat: -1 });
+  // Q 3-12: geen ster, gewoon de grote munt van 10 (dezelfde als de geheime grote munten).
+  if (!scene.anims.exists('munt_groot_draai')) {
+    scene.anims.create({ key: 'munt_groot_draai', frames: scene.anims.generateFrameNumbers('munt_groot', { start: 0, end: 3 }), frameRate: 6, repeat: -1, repeatDelay: 900 });
   }
   const held = scene.held;
   const kant = held && held.x < persoon.x ? -1 : 1;        // naar de kant waar jij staat
   const x0 = persoon.x + kant * 4;
   const y0 = persoon.getBounds().top + 10;
   const doelX = persoon.x + kant * 16;
-  const doelY = persoon.y - 9;                             // het midden van de ster, net boven de vloer
-  const s = groep.create(x0, y0, 'ster');
+  const doelY = persoon.y - 8;                             // het midden van de ster, net boven de vloer
+  const s = groep.create(x0, y0, 'munt_groot');
   s.waarde = 10;
   s.setDepth(21);
   s.body.enable = false;                                   // pas te pakken als hij ligt
-  s.play('ster_glans');
+  s.play('munt_groot_draai');
   geluid.effect('munt', { toon: 1.3 });
   // Glinsterspoor tijdens de vlucht.
   const spoor = scene.time.addEvent({ delay: 50, loop: true, callback: () => {
