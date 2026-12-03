@@ -248,7 +248,9 @@ export const metroAankomst = (o = {}) => (scene) => {
   const vloer = (o.vloer ?? 20) * T;
   const van = (o.vanX ?? 0) * T;
   const tot = (o.totX ?? 30) * T;
-  const stel = tekenStel(scene, van, tot, vloer, -3);   // dicht: de wolven zitten erin (je ziet ze door de ramen)
+  // Q 3-12: de laatste wagen eindigt precies waar het perron ophoudt (niet verder de lucht in); de rest steekt links het beeld uit.
+  const stap = WAGEN.breed + 3, n = Math.ceil((tot - van) / stap);
+  const stel = tekenStel(scene, tot - n * stap + 3, tot, vloer, -3);   // dicht: de wolven zitten erin (je ziet ze door de ramen)
   // Wolven achter de ramen: ze zitten nog in de metro. Q 2-12: met Radicale Hoop (na Ruigoord) is de metro leeg.
   const hoop = heeftHoop();
   const wolven = [];
