@@ -11,7 +11,14 @@
   "ding_bus": "dingen/bus.png",
   "ding_toren": "dingen/toren.png",
   "ding_stro": "dingen/stro.png",
-  "ding_kampvuur": "dingen/kampvuur.png"
+  "ding_kampvuur": "dingen/kampvuur.png",
+  "kiekje_0": "kiekje/kiekje_0.png",
+  "kiekje_1": "kiekje/kiekje_1.png",
+  "kiekje_2": "kiekje/kiekje_2.png",
+  "kiekje_3": "kiekje/kiekje_3.png",
+  "kiekje_4": "kiekje/kiekje_4.png",
+  "kiekje_5": "kiekje/kiekje_5.png",
+  "kiekje_6": "kiekje/kiekje_6.png"
  },
  "stroken": {
   "rg_kunstenaar": {

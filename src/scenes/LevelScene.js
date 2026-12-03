@@ -207,6 +207,13 @@ export class LevelScene extends Phaser.Scene {
       // Tijdens een gesprek staat iedereen stil: ook de loopanimatie stopt (Q 1-12).
       if (!this.bevroren) {
         this.bevroren = true;
+        // Q 3-12: in elk gesprek en filmpje staat je figuur in rust (niet doorrennen of -lopen in de lucht).
+        const h = this.held; const k = h && h.anims && h.anims.currentAnim && h.anims.currentAnim.key;
+        if (h && k && /_(lopen|rennen|dash|slide|springen|vallen|dubbelsprong|bukken|bukklopen)$/.test(k)) {
+          const zw = h.zwaard && this.anims.exists('heldz_stil');
+          if (this.anims.exists(zw ? 'heldz_stil' : 'held_stil')) h.play(zw ? 'heldz_stil' : 'held_stil', true);
+          h.setFlipX(h.kijkt < 0);
+        }
         // De maatjes stoppen ook met zwaaien zolang iemand praat (Q 3-12, Status Quo in Zuidoost 3).
         if (this.maatjes && this.maatjes.lijst) this.maatjes.lijst.forEach((a) => { if (a.active && !a.weg) { this.maatjes.speel(a); if (a.wolk) a.wolk.setVisible(false); } });
         this.vijanden.lijst.forEach((v) => {
