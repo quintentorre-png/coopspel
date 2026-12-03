@@ -74,13 +74,17 @@ class Drietal {
     // Waar je binnenkwam: daar is de deur.
     const deurX = held.x; const vloer = held.y;
     wie.forEach((id, i) => {
-      const a = s.add.sprite(deurX, vloer, kiesAnim(s, id, 'stil') || 'held').setOrigin(0.5, 1).setScale(0.9).setDepth(9).setAlpha(0);
+      // Q 3-12: eerst meteen hun eigen beeld (de animatiesleutel als plaatje gaf een groen-zwart vlak), en onzichtbaar
+      // tot ze door de deur komen.
+      const a = s.add.sprite(deurX, vloer, 'held').setOrigin(0.5, 1).setScale(0.9).setDepth(9).setAlpha(0).setVisible(false);
       a.fig = id;
+      this.speel(a, 'stil');
       this.anderen.push(a);
       // Na elkaar binnenkomen: even oplichten bij de deur (zoals jij net).
       s.time.delayedCall(250 + i * 650, () => {
         if (!a.active) return;
         geluid.effect('springen', { toon: 0.8, volume: 0.3 });
+        a.setVisible(true);
         s.tweens.add({ targets: a, alpha: 1, duration: 220 });
         a.binnenGekomen = true;
         this.zegHoi(a, i === 0 ? 'Wacht op ons!' : 'Wij doen ook mee!');
