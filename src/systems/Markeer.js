@@ -28,7 +28,7 @@ const VIJANDWOORDEN = ['makelaars?', 'ratten', 'rat', 'meeuwen', 'meeuw', 'zaken
   'wurgcontracten', 'wurgcontract', 'beleggers?', 'speculanten', 'speculant', 'ja-knikkers?', 'olievreters?', 'opkoopbrieven', 'huurverhogers?',
   'lobbypakken', 'leegstandsspoken', 'fatbikes?', 'kiloknallers?', 'grondgrijpers?', 'Grondgraaier', 'grondgraaier', 'eindeloze opschalers', 'bonusfolders?', 'snoepmechs?', 'gifspuiten', 'gifspuit', 'opschalers?',
   // Zuidoost (Q 1-12)
-  'rendementdenkers?', 'datacentrales?', 'olievaten', 'olievat', 'energieprijzen', 'energieprijs', 'kraaien', 'kauwen', 'lobby\'s',
+  'rendementdenkers?', 'datacentrales?', 'olieslurpers?', 'olievaten', 'olievat', 'energieprijzen', 'energieprijs', 'kraaien', 'kauwen', 'lobby\'s', 'gierigaards?', 'Gierigaards?',
   // Q 3-12: elke vijand die in een tekst genoemd wordt, krijgt kleur
   'snoepautomaten', 'snoepautomaat', 'automaten', 'grijpmachines?', 'mini-supermarkten', 'supermarkten', 'supermarkt', 'containers?', 'voedselverspillers?',
   'huizenbubbels?', 'stuiterbubbels?', 'melkers?', 'scooters?', 'deelscooters?', 'sloopkogels?', 'fossiele lobby', 'lobby',

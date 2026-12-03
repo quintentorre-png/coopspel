@@ -66,12 +66,14 @@ export const noord1 = {
     // De Ceuvel: voor het café en op het dakterras
     { naam: 'Bonusfolder', x: 201, vloer: 32 }, { naam: 'Snoepmech', x: 208, vloer: 28 },
     // De flat in de steigers: op de tweede plank links, de derde plank rechts en op de bouwcontainers
-    { naam: 'Snoepmech', x: 232, vloer: 28.2 }, { naam: 'Snoepmech', x: 247, vloer: 25.3 }, { naam: 'Snoepmech', x: 248, vloer: 31 },
+    // Q 3-12: één snoepautomaat minder op de flat (die op de derde plank rechts is weg).
+    { naam: 'Snoepmech', x: 232, vloer: 28.2 }, { naam: 'Snoepmech', x: 248, vloer: 31 },
     // Q 2-12: geen containers in deel 1, wel veel bonusfolders. Ze fladderen op je af, juist waar je springt.
-    { naam: 'Bonusfolder', x: 40, vloer: 28 }, { naam: 'Bonusfolder', x: 70, vloer: 28 }, { naam: 'Bonusfolder', x: 104, vloer: 30 },
-    { naam: 'Bonusfolder', x: 121, vloer: 34 }, { naam: 'Bonusfolder', x: 146, vloer: 22 }, { naam: 'Bonusfolder', x: 156, vloer: 34 },
-    { naam: 'Bonusfolder', x: 179, vloer: 28 }, { naam: 'Bonusfolder', x: 218, vloer: 30 }, { naam: 'Bonusfolder', x: 236, vloer: 24 },
-    { naam: 'Bonusfolder', x: 252, vloer: 34 }, { naam: 'Bonusfolder', x: 260, vloer: 30 }, { naam: 'Bonusfolder', x: 275, vloer: 27 },
+    // Q 3-12: geen bonusfolders meer boven de pont, en daarna iets minder (8 in plaats van 12).
+    { naam: 'Bonusfolder', x: 104, vloer: 30 },
+    { naam: 'Bonusfolder', x: 146, vloer: 22 },
+    { naam: 'Bonusfolder', x: 179, vloer: 28 }, { naam: 'Bonusfolder', x: 218, vloer: 30 },
+    { naam: 'Bonusfolder', x: 252, vloer: 34 }, { naam: 'Bonusfolder', x: 275, vloer: 27 },
     // Fatbikes: de bestaande uit Nieuw-West (niet te verslaan, ontwijken). vloer 33.9: net boven de straat, anders rijdt hij niet weg.
     // Q 2-12: na de pont twee fatbikes (niet drie), bij Overhoeks en de Tolhuistuin nog maar één.
     { naam: 'Fatbike', x: 100, vloer: 33.9 }, { naam: 'Fatbike', x: 116, vloer: 33.9 },

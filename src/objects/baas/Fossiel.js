@@ -13,8 +13,8 @@
 //   BIJTEN (uitval met de kaken: blijf uit de buurt of spring eroverheen), STAARTZWAAI (laag over de vloer: springen),
 //   vanaf fase 2 STORMEN (hij rent naar de overkant en knalt tegen het hek; daarna is hij lang versuft),
 //   en in fase 3 BRULLEN MET VUUR (gloeiende kolen in een boog; waar ze landen brandt het even).
-// - Fase 3: hij is woest en gaat sneller. De bewoners zetten de regenwatertank open als jij de hendel omslaat:
-//   het water spoelt de olie onder zijn poten weg, hij glijdt uit en ligt lang versuft.
+// - Fase 3: hij is woest en gaat sneller. Jij slaat de hendel van de zonnepanelen om (Q 3-12: geen regenton meer):
+//   een felle zonneflits droogt de olie op, hij wordt verblind, valt om en ligt lang versuft.
 // - Verslagen: zijn kolengloed dooft en hij zakt knock-out in elkaar. Terug de grond in, waar hij hoort.
 // Hulpjes (praten, bewoners, tank, balk, bedankt) erft hij van het Olie-Monster.
 import { OlieMonster } from './OlieMonster.js';
@@ -76,6 +76,9 @@ export class Fossiel extends OlieMonster {
   }
 
   get k() { return TEMPO[this.fase]; }
+
+  // Wie er bij het gevecht staan (Q 3-12): de energiepionier en de initiatiefnemer van De Groene Hub.
+  get bewonerLijst() { return ['zo_initiatiefnemer', 'zo_pionier']; }
 
   // ---------- De staart
   maakStaart() {
@@ -150,12 +153,13 @@ export class Fossiel extends OlieMonster {
 
   glansBijwerken() {
     const d = this.d; const g = this.glans;
-    const aan = d.visible && this.raakbaar && d.stand === 'hijg' && !this.over;
+    // Alleen bij het rustige hijgen (Q 3-12: anders staat het geflits naast zijn kop, bijv. als hij net geraakt is).
+    const aan = d.visible && this.raakbaar && d.stand === 'hijg' && !this.over && d.texture.key === 'fossiel_stil' && !d.isTintFill;
     g.setVisible(aan);
     if (!aan) return;
-    const beeld = d.texture.key === 'fossiel_stil' ? d.frame.name : 0;
+    const beeld = d.frame.name;
     g.setFrame(beeld).setPosition(d.x, d.y).setFlipX(d.flipX).setAngle(d.angle);
-    g.setAlpha(0.5 + 0.45 * (0.5 + 0.5 * Math.sin(this.tijd * 10)));
+    g.setAlpha(0.35 + 0.6 * (0.5 + 0.5 * Math.sin(this.tijd * 10)));
     if (this.tijd > (this.blinkT || 0)) { this.blinkT = this.tijd + 0.5; const k = this.punt([102, 18]); this.sterretje(k.x + (Math.random() - 0.5) * 16, k.y + (Math.random() - 0.5) * 10); }
   }
 
@@ -638,9 +642,19 @@ export class Fossiel extends OlieMonster {
     });
   }
 
-  // Fase 3: de bewoners zetten de regenwatertank open als jij de hendel omslaat.
+  // Q 3-12: geen regenton meer op het dak. Fase 3: een schakelkastje bij de zonnepanelen. Sla de hendel om,
+  // dan zetten de bewoners de panelen vol open: een felle zonneflits, de olie droogt op en hij valt verblind om.
+  maakTank() {
+    const s = this.s; const x = this.links + 40;
+    this.tank = { x };
+    this.kastje = s.add.rectangle(x + 22, this.vloer, 12, 16, 0x8a9199).setOrigin(0.5, 1).setStrokeStyle(1, 0x1a1423).setDepth(-0.5);
+    this.kastLampje = s.add.rectangle(x + 22, this.vloer - 11, 6, 3, 0xf2d23d).setStrokeStyle(1, 0x1a1423).setDepth(-0.45);
+    this.hendel = s.add.rectangle(x + 22, this.vloer - 16, 3, 12, 0xd64045).setOrigin(0.5, 1).setStrokeStyle(1, 0x1a1423).setDepth(-0.4);
+    this.hendelVlak = new Rect(x + 10, this.vloer - 40, 24, 40);
+  }
+
   water() {
-    this.tip('Sla de hendel van de watertank om! Dan spoelen wij de olie weg!', 0);
+    this.tip('De schakelaar! Zet de zonnepanelen vol open!', 0);
     this.hendelKlaar = true;
     // Ondertussen blijft hij aanvallen; daarna nog een keer de kans.
     this.stamp();
@@ -654,14 +668,18 @@ export class Fossiel extends OlieMonster {
     this.staartVlak = null;
     s.tweens.killTweensOf(this.d);
     this.d.setAngle(0);
-    const golf = s.add.rectangle(this.tank.x, this.vloer - 4, 10, 8, 0x5ab0e0, 0.85).setOrigin(0, 0.5).setDepth(9);
-    s.tweens.add({ targets: golf, width: this.rechts - this.tank.x, duration: 700, ease: 'Quad.out' });
-    s.tweens.add({ targets: golf, alpha: 0, delay: 1400, duration: 700, onComplete: () => golf.destroy() });
+    // Zonneflits: de panelen lichten op en het hele dak wordt even fel wit-geel.
+    const flits = s.add.rectangle(0, 0, 400, 224, 0xfff4b0, 0.8).setOrigin(0).setScrollFactor(0).setDepth(44);
+    s.tweens.add({ targets: flits, alpha: 0, duration: 900, ease: 'Quad.out', onComplete: () => flits.destroy() });
+    for (let i = 0; i < 10; i++) {
+      const st = s.add.star(this.links + 30 + Math.random() * (this.rechts - this.links - 60), this.vloer - 20 - Math.random() * 40, 4, 1, 4, 0xffffff).setDepth(10);
+      s.tweens.add({ targets: st, scale: 2.5, alpha: 0, angle: 90, duration: 600, delay: i * 40, onComplete: () => st.destroy() });
+    }
     this.vlekjes.forEach((v) => { this.s.asfalt = this.s.asfalt.filter((a) => a !== v.a); v.beeld.destroy(); });
     this.vlekjes = [];
     this.later(600, () => {
-      // Hij glijdt uit over het natte dak en klapt op zijn kop.
-      this.praat(this.d, 'Wa-wa-WAAH!', 1200);
+      // Verblind door de zon wankelt hij en klapt op zijn kop.
+      this.praat(this.d, 'AAH! Mijn ogen! Zonlicht!', 1200);
       s.tweens.add({ targets: this.d, x: this.d.x + (this.d.flipX ? 30 : -30), angle: this.d.flipX ? -10 : 10, duration: 400, yoyo: true });
       s.cameras.main.shake(300, 0.01);
       this.tip('Nu! Hij ligt op zijn snufferd!', 1);

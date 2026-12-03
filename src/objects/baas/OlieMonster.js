@@ -187,7 +187,7 @@ export class OlieMonster {
   }
 
   maakBewoners() {
-    const wie = ['zo_bewoonster', 'zo_vrijwilliger', 'zo_buurvrouw'].filter((k) => this.bestaat(k));
+    const wie = (this.bewonerLijst || ['zo_bewoonster', 'zo_vrijwilliger', 'zo_buurvrouw']).filter((k) => this.bestaat(k));
     wie.forEach((sleutel, i) => {
       const x = i === 0 ? this.links + 14 : this.rechts - 14 - (i - 1) * 18;
       const b = this.s.add.sprite(x, this.vloer + 30, sleutel).setOrigin(0.5, 1).setScale(0.85).setDepth(-1);
