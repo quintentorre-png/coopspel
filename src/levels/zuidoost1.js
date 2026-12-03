@@ -78,10 +78,12 @@ export const zuidoost1 = {
     { naam: 'Poortganger', x: 237, vloer: 34 },
     { naam: 'Poortganger', x: 243, vloer: 34 },
     { naam: 'Poortganger', x: 248, vloer: 34 },
-    { naam: 'Kauw', x: 190, vloer: 34, fase: 0 },
-    { naam: 'Kauw', x: 194, vloer: 34, fase: 2 },
-    { naam: 'Kauw', x: 224, vloer: 34, fase: 0 },
-    { naam: 'Kauw', x: 89, vloer: 34, fase: 1 },
+    // Gierigaards (Q 3-12): in plaats van de kauwen, en ook boven de boulevard en de markt.
+    { naam: 'Gierigaard', x: 89, vloer: 34 },
+    { naam: 'Gierigaard', x: 120, vloer: 34 },
+    { naam: 'Gierigaard', x: 172, vloer: 34 },
+    { naam: 'Gierigaard', x: 192, vloer: 34 },
+    { naam: 'Gierigaard', x: 214, vloer: 34 },
     { naam: 'Supporter', x: 51.0, vloer: 34 },
     { naam: 'Supporter', x: 52.0, vloer: 34 },
     { naam: 'Supporter', x: 53.0, vloer: 34 },
@@ -177,10 +179,16 @@ export const zuidoost1 = {
     { naam: 'Voetbal', x: 124, vloer: 34 },
     { naam: 'Voetbal', x: 150, vloer: 34 },
     { naam: 'Veegwagen', x: 74, vloer: 34 },
-    { naam: 'Scooter', x: 66, vloer: 34 },
-    { naam: 'Scooter', x: 88, vloer: 34 },
-    { naam: 'Scooter', x: 110, vloer: 34 },
-    { naam: 'Scooter', x: 132, vloer: 34 },
+    // Datacentrales op de daken (Q 3-12): Pathé, AFAS Live, het kleurrijke gebouw, de AH-flat en de muurschildering.
+    { naam: 'Datacentrale', x: 58, vloer: 22.5 },
+    { naam: 'Datacentrale', x: 79, vloer: 26.13 },
+    { naam: 'Datacentrale', x: 108, vloer: 23 },
+    { naam: 'Datacentrale', x: 155, vloer: 23.63 },
+    { naam: 'Datacentrale', x: 206, vloer: 28.13 },
+    // Maar drie scooters (Q 3-12).
+    { naam: 'Scooter', x: 70, vloer: 34 },
+    { naam: 'Scooter', x: 100, vloer: 34 },
+    { naam: 'Scooter', x: 130, vloer: 34 },
   ],
   npcVloer: { 1: 470 },  // de energiepionier staat op het perrondek (74 px boven de straat), niet erin (Q 1-12)
   vanzelfPraten: [1],
@@ -237,13 +245,10 @@ export const zuidoost1 = {
     { x: 302, y: 29, tekst: 'naar het Kraaiennest  >>' },
   ],
   gesprekken: [
-    [ // 1 de energiepionier op het perron (opdrachtgever; praat zelf, uitroepteken). Zij geeft de missie.
-      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Daar ben je! Welkom in Zuidoost. Fijn dat je wilt helpen, want we hebben een groot probleem.' },
-      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Hier wekken buren samen hun eigen stroom op: zonnepanelen op de daken, van en voor de buurt. Dat zijn onze energiecoöperaties.' },
-      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Maar Fossiel & Co neemt ze een voor een over. En in De Groene Hub, ons hart, zit nu iets groots en zwarts. Iets wat al miljoenen jaren uitgestorven had moeten zijn.' },
-      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Ga naar De Groene Hub in Holendrecht. Langs de ArenA, door de Poort, door de flats van het Kraaiennest en langs de Gaasperplas.' },
-      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'De wedstrijd is net afgelopen, het is overal druk. En er stuiteren voetballen rond. Na een overwinning schiet iedereen alles de lucht in.' },
-      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'De supporters duwen je alleen opzij, die zijn gewoon blij. Een knuffel mag. Maar die vieze scooters stoppen voor niemand. En ze rijden nog op benzine ook.' },
+    [ // 1 de energiepionier op het perron (opdrachtgever; praat zelf, uitroepteken). Kort (Q 3-12): de missie, de datacentrales en de gierigaards.
+      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Daar ben je! [v:Fossiel & Co] neemt onze energiecoöperaties over. Ga naar [o:De Groene Hub] in Holendrecht.' },
+      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'Op de daken staan [v:datacentrales]. Ze vreten meer stroom dan een hele flat, en die halen ze bij de buurt weg.' },
+      { spreker: 'Energiepionier', portret: 'portret_zo_pionier', tekst: 'En dan de [v:gierigaards]. Gierig tot op het bot: wat ze eenmaal hebben, laten ze nooit meer los.' },
     ],
     [ // 2 sjaalverkoopster op de boulevard
       { spreker: 'Sjaalverkoopster', portret: 'portret_zo_sjaal', tekst: 'Sjaals! Shirts! Alles moet weg, nu iedereen blij is!' },

@@ -1,10 +1,10 @@
 // Mister Money (Q 1-12): het eind van Zuidoost deel 1, op het Anton de Komplein in de Amsterdamse Poort.
-// Eerst een filmpje: Mister Money verkoopt twee datacentrales aan twee rendementdenkers ("midden in Zuidoost!").
+// Eerst een filmpje: Mister Money praat met zijn drie nieuwe datacentrales ("midden in Zuidoost!", Q 3-12).
 // Q 1-12: een volwaardige cutscene (zwarte balken, camera schuift en zoomt in, de bossmuziek begint meteen),
 // daarna de epische naam en pas dan gaan de hekken dicht: zonder dat de camera of jij verspringt.
 // Burgers die tijdens het gevecht naar de arena lopen, rennen terug en kijken ook achter het hek toe.
 // Dan ziet hij jou, er komen hoge bouwhekken links en rechts (de camera zit ertussen vast), en vecht je tegen hem,
-// de twee datacentrales en de twee denkers. De mensen op het plein rennen weg en kijken achter de hekken toe.
+// en zijn drie datacentrales (Q 3-12: geen rendementdenkers in dit gevecht). De mensen op het plein rennen weg en kijken achter de hekken toe.
 // Pas als Mister Money knock-out is gaan de hekken open en kun je verder.
 //
 // In een level:
@@ -19,7 +19,7 @@ import { toonBaasNaam } from '../ui/BaasNaam.js';
 export const misterMoney = (o = {}) => (scene) => new MisterMoneyGevecht(scene, o);
 
 const MONEY = 'portret_mister_money';
-const DENKER = 'portret_rendementdenker';
+const CENTRALE = 'portret_datacentrale';
 
 class MisterMoneyGevecht {
   constructor(scene, o) {
@@ -34,8 +34,7 @@ class MisterMoneyGevecht {
     // Het filmpje: gewone plaatjes (nog geen vijanden).
     this.plek = {
       money: this.x,
-      denkers: [this.x - 56, this.x - 80],
-      centrales: [this.x + 44, this.x + 72],
+      centrales: [this.x - 60, this.x + 44, this.x + 76],
     };
     this.beelden = [];
     const s = scene;
@@ -48,10 +47,9 @@ class MisterMoneyGevecht {
       return b;
     };
     this.bMoney = zet('vijand_MisterMoney', this.plek.money, true);
-    this.bDenkers = this.plek.denkers.map((x) => zet('vijand_Rendementdenker', x, false));
-    this.bCentrales = this.plek.centrales.map((x) => zet('vijand_Datacentrale', x, true));
-    // Een prijskaartje boven de twee datacentrales.
-    this.kaartjes = [(this.plek.centrales[0] + this.plek.centrales[1]) / 2].map((x) => s.add.text(x, this.vloer - 48, 'TE KOOP', {
+    this.bCentrales = this.plek.centrales.map((x) => zet('vijand_Datacentrale', x, x > this.x));
+    // Een kaartje boven de datacentrales.
+    this.kaartjes = [(this.plek.centrales[1] + this.plek.centrales[2]) / 2].map((x) => s.add.text(x, this.vloer - 48, 'NIEUW', {
       fontFamily: 'monospace', fontSize: '7px', color: '#1a1a1e', backgroundColor: '#f2d23d', padding: { x: 2, y: 1 },
     }).setOrigin(0.5).setDepth(6));
     scene.misterMoney = this;
@@ -66,6 +64,7 @@ class MisterMoneyGevecht {
     }
     // Niemand loopt de arena meer in (Q 1-12): wie toch komt, rent terug en kijkt achter het hek toe.
     if (this.fase === 'film' || this.fase === 'naam' || this.fase === 'gevecht') this.straatLeeg();
+    if (this.fase === 'gevecht') this.tekenBalk();
     if (this.fase === 'gevecht' && this.money && (this.money.ko || !this.money.active)) this.gewonnen();
   }
 
@@ -152,22 +151,18 @@ class MisterMoneyGevecht {
     const midden = (this.links + this.rechts) / 2;
     // Jij en Mister Money allebei in beeld.
     s.tweens.add({ targets: cam.followOffset, x: h.x - Math.min(midden, (h.x + this.plek.money) / 2), duration: 700, ease: 'Sine.inOut' });
-    // De verkoop: de denkers betalen (geld vliegt naar Mister Money), VERKOCHT op de kaartjes.
-    const [d1, d2] = this.bDenkers;
-    [d1, d2].forEach((d, i) => {
-      if (!d) return;
-      s.tweens.add({ targets: d, y: d.y - 4, duration: 120, yoyo: true, repeat: 2, delay: 200 + i * 150 });
-      for (let k = 0; k < 4; k++) {
-        const briefje = s.add.rectangle(d.x, d.y - 30, 8, 5, 0x6ac46a).setStrokeStyle(1, 0x1e4a22).setDepth(7);
-        s.tweens.add({
-          targets: briefje, x: this.plek.money, y: this.vloer - 40, angle: 360, duration: 520, delay: 300 + i * 260 + k * 110,
-          ease: 'Sine.inOut', onComplete: () => briefje.destroy(),
-        });
+    // Mister Money aait zijn datacentrales: ze zoemen, knipperen en de straatlantaarns flikkeren (ze vreten stroom).
+    this.bCentrales.forEach((c, i) => {
+      if (!c) return;
+      s.tweens.add({ targets: c, y: c.y - 4, duration: 110, yoyo: true, repeat: 3, delay: 200 + i * 180 });
+      for (let k = 0; k < 5; k++) {
+        const vonk = s.add.rectangle(c.x + Phaser.Math.Between(-12, 12), c.y - Phaser.Math.Between(10, 40), 2, 2, 0x9ae8ff).setDepth(7);
+        s.tweens.add({ targets: vonk, y: vonk.y - 12, alpha: 0, duration: 400, delay: 300 + i * 180 + k * 90, onComplete: () => vonk.destroy() });
       }
     });
     s.time.delayedCall(1300, () => {
       geluid.effect('munt');
-      this.kaartjes.forEach((k) => k.setText('VERKOCHT').setBackgroundColor('#d64045').setColor('#ffffff'));
+      this.kaartjes.forEach((k) => k.setText('VAN MIJ').setBackgroundColor('#d64045').setColor('#ffffff'));
       s.cameras.main.shake(80, 0.003);
     });
     // Mister Money ziet jou: hij draait zich om, springt op en het geld spat van hem af.
@@ -187,11 +182,10 @@ class MisterMoneyGevecht {
     s.time.delayedCall(2700, () => {
       this.balken(false);
       const regels = [
-        { spreker: 'Mister Money', portret: MONEY, tekst: 'Twee splinternieuwe datacentrales, heren. Midden in Zuidoost!' },
-        { spreker: 'Rendementdenker', portret: DENKER, tekst: 'En de stroom? Daar is het net hier al te vol voor.' },
-        { spreker: 'Mister Money', portret: MONEY, tekst: 'Die halen we gewoon bij de buurt weg. Zonnepanelen van de coöperatie? Weg ermee. Wij gaan voor.' },
-        { spreker: 'Rendementdenker', portret: DENKER, tekst: 'Rendement! Kopen!' },
-        { spreker: 'Mister Money', portret: MONEY, tekst: 'Hé, wie ben jij? Zo\'n coöperatieheld? Jongens, pak hem. Niemand verstoort mijn deal!' },
+        { spreker: 'Mister Money', portret: MONEY, tekst: 'Mijn drie nieuwe datacentrales. Midden in Zuidoost!' },
+        { spreker: 'Datacentrale', portret: CENTRALE, tekst: 'Bliep. Stroom. MEER stroom.' },
+        { spreker: 'Mister Money', portret: MONEY, tekst: 'Pak maar van de buurt. Die zonnepanelen van de coöperatie zijn nu van jullie.' },
+        { spreker: 'Mister Money', portret: MONEY, tekst: 'Hé, een coöperatieheld? Centrales, pak hem!' },
       ];
       s.inGesprek = false; s.filmBezig = false;
       s.startGesprek(regels, false, () => this.naamEnHekken());
@@ -267,17 +261,47 @@ class MisterMoneyGevecht {
     s.inGesprek = true; s.filmBezig = true;
     s.physics.pause();
     this.zetHekken();
-    const naam = toonBaasNaam(s, 'mister_money', 'MISTER MONEY', 40, 0.5);
+    // Q 3-12: een echte minibaas. De naam knalt in beeld en schuift dan naar zijn plek boven de levensbalk.
+    this.maakBalk(true);
     s.time.delayedCall(1350, () => {
-      s.tweens.add({ targets: naam, alpha: 0, duration: 250, onComplete: () => naam.destroy() });
       s.inGesprek = false; s.filmBezig = false;
       s.physics.resume();
       this.gevecht();
     });
   }
 
+  // Naam en levensbalk onderin beeld (zoals bij de grote bazen).
+  maakBalk(metNaam) {
+    const s = this.scene;
+    this.balkWeg();
+    if (metNaam || !this.balkNaam) this.balkNaam = toonBaasNaam(s, 'mister_money', 'MISTER MONEY', 210, 1);
+    this.balk = s.add.graphics().setScrollFactor(0).setDepth(45);
+    this.tekenBalk();
+  }
+
+  tekenBalk() {
+    if (!this.balk) return;
+    const g = this.balk; g.clear();
+    const max = this.money ? (this.money.soort.levens || 25) : 25;
+    const deel = this.money ? Math.max(0, this.money.levens) / max : 1;
+    const B = 150; const x0 = 200 - B / 2;
+    g.fillStyle(0x1a1423, 1).fillRect(x0 - 2, 210, B + 4, 8);
+    g.fillStyle(0x3a2a2a, 1).fillRect(x0, 212, B, 4);
+    g.fillStyle(deel > 0.5 ? 0x6ac46a : (deel > 0.25 ? 0xf2b33d : 0xd64045), 1).fillRect(x0, 212, Math.round(B * deel), 4);
+    g.fillStyle(0xffffff, 0.35).fillRect(x0, 212, Math.round(B * deel), 1);
+  }
+
+  balkWeg() {
+    if (this.balk) { this.balk.destroy(); this.balk = null; }
+  }
+
+  naamWeg() {
+    if (this.balkNaam) { const n = this.balkNaam; this.balkNaam = null; this.scene.tweens.add({ targets: n, alpha: 0, duration: 300, onComplete: () => n.destroy() }); }
+  }
+
   gevecht() {
     const s = this.scene;
+    if (this.fase === 'opnieuw') this.maakBalk(true);
     this.fase = 'gevecht';
     this.straatLeeg();
     this.zetHekken(() => s.tweens.add({ targets: s.cameras.main.followOffset, x: 0, duration: 600, ease: 'Sine.inOut' }));
@@ -287,12 +311,13 @@ class MisterMoneyGevecht {
     this.helpers = [];
     this.money = s.vijanden.zetNeer('MisterMoney', this.plek.money, this.vloer);
     this.plek.centrales.forEach((x) => { const v = s.vijanden.zetNeer('Datacentrale', x, this.vloer); if (v) this.helpers.push(v); });
-    this.plek.denkers.forEach((x) => { const v = s.vijanden.zetNeer('Rendementdenker', x, this.vloer); if (v) this.helpers.push(v); });
   }
 
   gewonnen() {
     const s = this.scene;
     this.fase = 'klaar';
+    this.tekenBalk();
+    s.time.delayedCall(700, () => { this.balkWeg(); this.naamWeg(); });
     // Zonder baas geen deal: de handlangers geven het op.
     this.helpers.forEach((v, i) => s.time.delayedCall(i * 300, () => { if (v.active && !v.ko) v.sterf(); }));
     this.helpers = [];
@@ -322,6 +347,7 @@ class MisterMoneyGevecht {
     this.helpers = [];
     this.money = null;
     this.hekkenWeg();
+    this.balkWeg(); this.naamWeg();
     this.pleinWeerVol(false);
     s.geenStroom = false;
     this.fase = 'opnieuw';

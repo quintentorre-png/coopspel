@@ -10,7 +10,7 @@ import { schimmelSporen, wurgen, horde, jaKnikken } from './gedrag/nacht.js';
 import { graaien } from './gedrag/zuid.js';
 import { twijfel, grijzeKopie, paniekzaaier, doemscroller, wantrouwen } from './gedrag/ceremonie.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
-  datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
+  datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney, gierigaard } from './gedrag/zuidoost.js';
 import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, pontGanger, pompoen, bonusfolder, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
@@ -72,7 +72,7 @@ const LIJST = [
   { naam: 'Poortganger', level: 'Zuidoost', b: 18, h: 40, kleur: 0xc8c8c8, levens: 1, schade: 0, knuffel: 'blij',
     vriendelijk: true, pogoBaar: false, art: ['zo_mens1', 'zo_mens2', 'zo_mens3', 'zo_mens4', 'zo_mens5', 'zo_mens6', 'zo_mens7', 'zo_mens8'],
     vervanger: ['bewoner_1', 'bewoner_2'], gedrag: [lopen({ snelheid: 20, bereik: 110 })] },
-  // Olievat (idee van Q, vijandendoc): hupt rechtop rond, valt soms om en rolt dan hard op je af.
+  // Olievat, in het spel de olieslurper (Q 3-12: met een rietje erin). Idee van Q, vijandendoc: hupt rechtop rond, valt soms om en rolt dan hard op je af.
   // Raak hem als hij rechtop staat; tijdens het rollen spring je eroverheen.
   { naam: 'Olievat', level: 'Zuidoost', b: 18, h: 27, kleur: 0x7a4a2a, levens: 3, knuffel: 'ko', pogoBaar: true,
     gedrag: [olievat()] },
@@ -84,6 +84,13 @@ const LIJST = [
       v.duikWacht = 900 + (v.soort.fase || 0) * 320;
       if (v.artSleutel === 'vijand_Meeuw') v.setTint(0x4a4a58);
     } })] },
+  // Gierigaard (Q 3-12, ontwerp 'Nieuwe vijanden'): een gier met een portemonnee als lijf. Woordgrap: gier en gierig.
+  // Zweeft boven een stuk straat of galerij en duikt op je af. Hij klemt een munt vast en laat die pas los
+  // als je hem raakt (eerste klap: de munt valt, tweede klap: knock-out). Vervangt de kauwen en kraaien in deel 1 en 2.
+  { naam: 'Gierigaard', level: 'Zuidoost', b: 22, h: 18, kleur: 0x5a3422, levens: 2, knuffel: 'ko', koOnderaan: true,
+    zwaartekracht: false, botst: false, hoogte: 60,
+    kreten: { geraakt: ['Mijn muntje!', 'Dat is van mij!'], ko: ['Mijn geld...', 'Krrr... blut.'] },
+    gedrag: [meeuwDuik({ wachtMs: 2600, bereik: 170, snelheid: 40, patrouille: 56 }), gierigaard()] },
   // Zwarte kraai (deel 2): zit op een flatrand of lantaarnpaal, krast KRA! en duikt dan. In de lucht laat hij walnoten vallen.
   { naam: 'Kraai', level: 'Zuidoost', b: 11, h: 8, kleur: 0x1c1c22, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, hoogte: 10, vervanger: 'vijand_Meeuw',
@@ -130,7 +137,7 @@ const LIJST = [
   { naam: 'Rendementdenker', level: 'Zuidoost', b: 18, h: 34, kleur: 0xc43a6a, levens: 3, knuffel: 'ko', pogoBaar: true,
     kreten: { ko: ['Verlies...!', 'Dat stond niet in de spreadsheet!'] }, gedrag: [rendementdenker()] },
   // Mister Money: minibaas aan het eind van deel 1 (zie systems/MisterMoney.js).
-  { naam: 'MisterMoney', level: 'Zuidoost', b: 34, h: 58, kleur: 0x4a8a4a, levens: 10, knuffel: false, pogoBaar: true, zwaar: true,
+  { naam: 'MisterMoney', level: 'Zuidoost', b: 34, h: 58, kleur: 0x4a8a4a, levens: 25, knuffel: false, pogoBaar: true, zwaar: true,
     kreten: { ko: ['Mijn geld...!'] }, gedrag: [misterMoney()] },
   // Stijgende energieprijs (deel 2): komt van onder het scherm en zweeft rustig omhoog. Doet geen pijn, zit alleen in de
   // weg (Q 1-12): je botst ertegen, kunt erop staan en meeliften, of erop stuiteren (omlaag slaan). Niet kapot te krijgen.
