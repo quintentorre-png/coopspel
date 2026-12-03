@@ -65,25 +65,24 @@ export const noord2 = {
     { naam: 'Kiloknaller', x: 52, vloer: 34 }, { naam: 'Kiloknaller', x: 85, vloer: 34 }, { naam: 'Kiloknaller', x: 136, vloer: 34 },
     { naam: 'Kiloknaller', x: 157, vloer: 34 }, { naam: 'Kiloknaller', x: 213, vloer: 34 },
     { naam: 'Kiloknaller', x: 271, vloer: 34 },
-    // Q 2-12 (3e ronde): de eerste supermarkt staat al bij het Noorderparkbad
-    { naam: 'Supermarkt', x: 60, vloer: 34 }, { naam: 'Supermarkt', x: 112, vloer: 34 },
+    // Q 3-12: geen supermarkten meer in Noord 2. Wel meer containers, in teksten de Overdatumbakken.
+    { naam: 'Container', x: 112, vloer: 34 },
     // Op de daken. Van der Pekbuurt (goten en nok), het dak van het Noorderparkbad, het dak van de winkels.
     { naam: 'Kiloknaller', x: 76.5, vloer: 30.8 }, { naam: 'Kiloknaller', x: 117.5, vloer: 28.2 },
     { naam: 'Kiloknaller', x: 144.7, vloer: 30.8 }, { naam: 'Kiloknaller', x: 49, vloer: 29.88 },
     { naam: 'Snoepmech', x: 102, vloer: 24.06 },
     // de markt
     { naam: 'Container', x: 171, vloer: 34 },
-    // Boven 't Y: supermarkten onder de overkapping, kiloknallers op het parkeerdak, op het trappenhuis een kiloknaller
-    { naam: 'Supermarkt', x: 184, vloer: 34 }, { naam: 'Supermarkt', x: 201, vloer: 34 },
+    // Boven 't Y: kiloknallers op het parkeerdak, op het trappenhuis een kiloknaller
     { naam: 'Kiloknaller', x: 192, vloer: 27.5 }, { naam: 'Kiloknaller', x: 198.7, vloer: 24.81 },
     // de woontoren met de discountwinkel: een snoepautomaat boven op het dak
-    { naam: 'Supermarkt', x: 219, vloer: 34 }, { naam: 'Snoepmech', x: 214.5, vloer: 14.81 },
+    { naam: 'Snoepmech', x: 214.5, vloer: 14.81 },
     // De Bowling: een container ervoor, kiloknallers op het dak
     { naam: 'Container', x: 226, vloer: 34 }, { naam: 'Kiloknaller', x: 233, vloer: 25.6 }, { naam: 'Kiloknaller', x: 236, vloer: 25.6 },
     // de Modestraat: een snoepautomaat op het dak
     { naam: 'Snoepmech', x: 255, vloer: 23.94 },
     // de tweede woontoren en De Bol: op de daken
-    { naam: 'Supermarkt', x: 278, vloer: 34 }, { naam: 'Kiloknaller', x: 276, vloer: 24.06 }, { naam: 'Snoepmech', x: 300, vloer: 23.5 },
+    { naam: 'Container', x: 280, vloer: 34 }, { naam: 'Kiloknaller', x: 276, vloer: 24.06 }, { naam: 'Snoepmech', x: 300, vloer: 23.5 },
     // metro Noord: een container onder het perron, een kiloknaller op het perron, een snoepautomaat op het dak
     { naam: 'Container', x: 318, vloer: 34 },
     { naam: 'Kiloknaller', x: 330, vloer: 28.25 }, { naam: 'Snoepmech', x: 334, vloer: 22.44 },
@@ -162,7 +161,7 @@ export const noord2 = {
   gesprekken: [
     [ // 1 het tweetal van Wat Niet Mag Wijken (likeness, Q 1-12; geen namen in het spel). Q 2-12: kort, en hun hoofdtaak
       // is je waarschuwen voor de voedselverspillers en de kiloknallers. Hun project is de kers op de taart.
-      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Hé {naam}! Pas op: verderop zitten de [v:voedselverspillers]. Mini-supermarkten die smijten met eten dat nog goed is.' },
+      { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Hé {naam}! Pas op voor de [v:Overdatumbakken]. Rijdende containers vol eten dat nog prima is.' },
       { spreker: 'Schrijver', portret: 'portret_nd_schrijver', tekst: 'En de [v:kiloknallers]. Megapakken voor een prikkie. Je koopt te veel, en de helft gaat de bak in.' },
       { spreker: 'Fotograaf', portret: 'portret_nd_fotograaf', tekst: 'Wij fotograferen de plekken die buren zelf bouwen. Wat Niet Mag Wijken! Succes!' },
     ],
@@ -180,7 +179,7 @@ export const noord2 = {
     ],
     [ // 5 marktkoopvrouw op de markt van het Buikslotermeerplein (voedselverspilling)
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Verse groente, kruiden, fruit! Ook als het een beetje krom is.' },
-      { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Kijk eens naar die containers bij de supermarkt: vol brood en fruit dat nog prima is. Elke avond weer.' },
+      { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Kijk eens naar die [v:Overdatumbakken]: vol brood en fruit dat nog prima is. Elke avond weer.' },
       { spreker: 'Marktkoopvrouw', portret: 'portret_nd_markt', tekst: 'Wat wij niet verkopen, gaat naar De Bol. Daar koken ze er samen een maaltijd van.' },
     ],
     [ // 6 de vrouw van het bewonerscomité (likeness, Q 2-12; geen naam in het spel) in Boven 't Y

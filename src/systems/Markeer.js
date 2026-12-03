@@ -26,7 +26,7 @@ const NAMEN = {
 const VIJANDWOORDEN = ['makelaars?', 'ratten', 'rat', 'meeuwen', 'meeuw', 'zakenmensen', 'zakenman', 'zakenmannen',
   'huisjeskoe(?:ien)?', 'huisjesmelkers?', 'geldwolven', 'geldwolf', 'wolven', 'geldgraaiers?', 'systeemverdedigers?',
   'wurgcontracten', 'wurgcontract', 'beleggers?', 'speculanten', 'speculant', 'ja-knikkers?', 'olievreters?', 'opkoopbrieven', 'huurverhogers?',
-  'lobbypakken', 'leegstandsspoken', 'fatbikes?', 'kiloknallers?', 'grondgrijpers?', 'Grondgraaier', 'grondgraaier', 'eindeloze opschalers', 'bonusfolders?', 'snoepmechs?', 'Hongerhouders?', 'hongerhouders?', 'Verleidvliegers?', 'verleidvliegers?', 'gifspuiten', 'gifspuit', 'opschalers?',
+  'lobbypakken', 'leegstandsspoken', 'fatbikes?', 'kiloknallers?', 'grondgrijpers?', 'Grondgraaier', 'grondgraaier', 'eindeloze opschalers', 'bonusfolders?', 'snoepmechs?', 'Hongerhouders?', 'hongerhouders?', 'Overdatumbak(?:ken)?', 'overdatumbak(?:ken)?', 'Verleidvliegers?', 'verleidvliegers?', 'gifspuiten', 'gifspuit', 'opschalers?',
   // Zuidoost (Q 1-12)
   'rendementdenkers?', 'datacentrales?', 'olieslurpers?', 'olievaten', 'olievat', 'energieprijzen', 'energieprijs', 'kraaien', 'kauwen', 'lobby\'s', 'gierigaards?', 'Gierigaards?',
   // Q 3-12: elke vijand die in een tekst genoemd wordt, krijgt kleur
