@@ -37,9 +37,13 @@ export class TitelScene extends Phaser.Scene {
       });
     }
 
-    // De held komt van onderen het beeld in.
-    if (this.anims.exists('held_stil')) {
-      const held = this.add.sprite(78, HOOGTE + 90, 'held_stil').setOrigin(0.5, 1).setScale(1.6).play('held_stil');
+    // De held komt van onderen het beeld in. Q 3-12: dat is altijd De Schutter (net als op het app-icoon).
+    if (this.textures.exists('fig_ver_a') && !this.anims.exists('titel_schutter')) {
+      this.anims.create({ key: 'titel_schutter', frames: this.anims.generateFrameNumbers('fig_ver_a', { start: 0, end: 8 }), frameRate: 7, repeat: -1 });
+    }
+    const titelAnim = this.anims.exists('titel_schutter') ? 'titel_schutter' : 'held_stil';
+    if (this.anims.exists(titelAnim)) {
+      const held = this.add.sprite(78, HOOGTE + 90, 'fig_ver_a').setOrigin(0.5, 1).setScale(1.6).play(titelAnim);
       this.tweens.add({ targets: held, y: HOOGTE + 4, duration: 700, delay: 900, ease: 'Back.easeOut' });
     }
 
