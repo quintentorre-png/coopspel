@@ -13,9 +13,9 @@ const LETTERS_PER_SEC = 45;
 // helemaal uitgeschreven. Daarna blijft het vol vakje even staan (langer bij meer tekst) voor je verder kunt.
 // Het pijltje verschijnt pas als je verder mag.
 const SNEL_LETTERS_PER_SEC = 110; // na een druk tijdens het schrijven
-const LEZEN_MIN = 0.35;           // zo lang staat een vol vakje minstens in beeld
+const LEZEN_MIN = 0;              // zo lang staat een vol vakje minstens in beeld
 const LEZEN_PER_LETTER = 0.01;    // plus een beetje per letter
-const LEZEN_MAX = 1.25;
+const LEZEN_MAX = 0.9;
 
 export class Dialoog {
   constructor(scene) {
