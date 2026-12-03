@@ -63,7 +63,7 @@ export const noord3 = {
     { naam: 'Opschaler', x: 52, vloer: 34 },
     { naam: 'Opschaler', x: 76, vloer: 34 }, { naam: 'Opschaler', x: 80, vloer: 34 },
     { naam: 'Opschaler', x: 91, vloer: 34 },
-    { naam: 'Pompoen', x: 73, vloer: 34 },
+    { naam: 'Pompoen', x: 86, vloer: 34 },   // Q 3-12: stond voor de kunstenaar (N op 73)
     // Q 3-12: geen bonusfolders en geen meeuwen meer in Noord 3.
     { naam: 'Snoek', x: 67, vloer: 34 },
     // Het tuindorp: De Grondgraaier (Q 2-12: zo heet hij in het spel) komt met een cutscene en jaagt je op tot hij vastloopt

@@ -98,7 +98,7 @@ export const noord2 = {
     { naam: 'Noorderling', x: 23, vloer: 34 }, { naam: 'Noorderling', x: 57, vloer: 34 }, { naam: 'Noorderling', x: 77, vloer: 34 },
     { naam: 'Noorderling', x: 84, vloer: 34 }, { naam: 'Noorderling', x: 115, vloer: 34 }, { naam: 'Noorderling', x: 162, vloer: 34 },
     { naam: 'Noorderling', x: 175, vloer: 34 }, { naam: 'Noorderling', x: 246, vloer: 34 }, { naam: 'Noorderling', x: 260, vloer: 34 },
-    { naam: 'Noorderling', x: 293, vloer: 34 }, { naam: 'Noorderling', x: 304, vloer: 34 },
+    { naam: 'Noorderling', x: 293, vloer: 34 }, { naam: 'Noorderling', x: 309, vloer: 34 },   // Q 3-12: Gabriel staat vrij voor het raam van De Bol (303)
   ],
   vanzelfPraten: [1],
   uitroep: [6, 7, 8, 9],
@@ -142,7 +142,7 @@ export const noord2 = {
     "                                                                                                                                                                                                                                                                            o                                                                        ",
     "                               o o o                                                                                                                                                                                                                                                                                                                 ",
     "                                                                                                                                                                                                                                                                                                                                                     ",
-    " P N       N                          C     N                              C            N                                                             C       N                           N                    C                                    C     N                                 NC              N         C                              ",
+    " P N       N                          C     N                              C            N                                                             C       N                           N                    C                                    C     N                                 NC                 N      C                              ",
     "#############################        #############################         ##############################################         ###################################################################################################################################################################################################################",
     "#############################        #############################         ##############################################         ###################################################################################################################################################################################################################"
   ],

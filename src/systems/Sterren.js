@@ -36,10 +36,8 @@ export function gesprekMetSter(scene, persoon, groep) {
   const g = persoon.geeftSter;
   if (!g || persoon.sterGegeven) return { gesprek: persoon.gesprek, naAfloop: null };
   persoon.sterGegeven = true;
-  const laatste = persoon.gesprek[persoon.gesprek.length - 1];
-  const regel = { spreker: laatste.spreker, tekst: g.zin };
-  if (laatste.portret) regel.portret = laatste.portret;
-  return { gesprek: [...persoon.gesprek, regel], naAfloop: () => gooiSter(scene, persoon, groep) };
+  // Q 3-12: NPC's kondigen de munt niet aan (niet te lang praten), ze geven hem gewoon na het gesprek.
+  return { gesprek: persoon.gesprek, naAfloop: () => gooiSter(scene, persoon, groep) };
 }
 
 // De ster vliegt omhoog uit de handen, valt naast de persoon neer, stuitert één keer en blijft draaiend liggen.

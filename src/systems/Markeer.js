@@ -3,12 +3,14 @@
 //
 // Werkt vanzelf: namen uit de lijsten hieronder worden in elke dialoogtekst gekleurd.
 // Zelf markeren kan ook, in elke tekst:  [v:De Makelaar]  [o:Buurtcoöp West]  [p:Floor]  [k:de kracht van ...]
+// Jouw eigen naam ({naam}) wordt vanzelf [n:...] (roze).
 //   v = vijand (rood), o = organisatie (goud), p = persoon (groen), k = kracht (lichtblauw).
 // Mist er een naam? Zet hem in de lijst hieronder, dan werkt het overal tegelijk.
 // In tekstwolkjes boven iemands hoofd worden de markeringen gewoon weggehaald (zonder kleur).
 
 // h = hoop (Q 3-12): fel wit met een gloed, zodat het ook in de zwart-witte wereld opvalt.
-export const KLEUR = { v: '#ff6b6b', o: '#f2b33d', p: '#7fe08a', k: '#7cc8ff', h: '#ffffff' };
+// n = jouw eigen naam (Q 3-12): altijd roze, een kleur die verder nergens voor gebruikt wordt.
+export const KLEUR = { v: '#ff6b6b', o: '#f2b33d', p: '#7fe08a', k: '#7cc8ff', h: '#ffffff', n: '#ff8fdc' };
 
 // Eigennamen: hoofdletters precies zo. Langste eerst wint vanzelf.
 const NAMEN = {
@@ -28,7 +30,7 @@ const VIJANDWOORDEN = ['makelaars?', 'ratten', 'rat', 'meeuwen', 'meeuw', 'zaken
   // Zuidoost (Q 1-12)
   'rendementdenkers?', 'datacentrales?', 'olieslurpers?', 'olievaten', 'olievat', 'energieprijzen', 'energieprijs', 'kraaien', 'kauwen', 'lobby\'s', 'gierigaards?', 'Gierigaards?',
   // Q 3-12: elke vijand die in een tekst genoemd wordt, krijgt kleur
-  'snoepautomaten', 'snoepautomaat', 'mini-supermarkten', 'supermarkten', 'supermarkt', 'containers?', 'voedselverspillers?',
+  'snoepautomaten', 'snoepautomaat', 'automaten', 'grijpmachines?', 'mini-supermarkten', 'supermarkten', 'supermarkt', 'containers?', 'voedselverspillers?',
   'huizenbubbels?', 'stuiterbubbels?', 'melkers?', 'scooters?', 'deelscooters?', 'sloopkogels?', 'fossiele lobby', 'lobby',
   'technocraten', 'technocraat', 'schimmelwoningen', 'schimmelwoning', 'leegstandspook', 'antikraakhond(?:en)?', 'vakantiekoffers?',
   'folderjongens?', 'maatpakjes?', 'winkelwagen(?:s|tjes?)?', 'winkelkar(?:ren)?', 'roetwolk(?:en)?', 'pijpleidingworm(?:en)?',
@@ -55,7 +57,7 @@ export function markeer(invoer) {
   let tekst = '';
   const stukken = [];
   // 1. eigen markeringen [v:...]
-  const hand = /\[([vopkh]):([^\]]+)\]/g;
+  const hand = /\[([vopkhn]):([^\]]+)\]/g;
   let laatste = 0; let m;
   while ((m = hand.exec(invoer))) {
     tekst += invoer.slice(laatste, m.index);
@@ -78,4 +80,4 @@ export function markeer(invoer) {
 }
 
 // Voor tekstwolkjes: alleen de markeringen weg.
-export function kaal(tekst) { return String(tekst).replace(/\[([vopkh]):([^\]]+)\]/g, '$2'); }
+export function kaal(tekst) { return String(tekst).replace(/\[([vopkhn]):([^\]]+)\]/g, '$2'); }
