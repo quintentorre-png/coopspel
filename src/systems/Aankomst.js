@@ -13,7 +13,9 @@ export function maakAankomst(scene, levelData) {
   const allen = scene.lvl.personen.filter((p) => p.gesprek === gesprek);
   const wie = allen[0];
   if (!wie) return {};
-  allen.forEach((p) => { p.alGesproken = true; });   // niet nog een keer vanzelf aanspreken
+  // Niet nog een keer vanzelf aanspreken, en het rode uitroepteken weg: dat bleef anders in het filmpje
+  // achter op de oude plek hangen (Q 3-12, Zuidoost 1).
+  allen.forEach((p) => { p.alGesproken = true; if (p.uitroep) { scene.tweens.killTweensOf(p.uitroep); p.uitroep.destroy(); p.uitroep = null; } });
   const held = scene.held;
   // Begin je verderop (testlink &cp=N), dan geen filmpje.
   if (parseInt(new URLSearchParams(location.search).get('cp'), 10) > 0) return {};

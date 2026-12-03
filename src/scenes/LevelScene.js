@@ -214,6 +214,8 @@ export class LevelScene extends Phaser.Scene {
           if (this.anims.exists(zw ? 'heldz_stil' : 'held_stil')) h.play(zw ? 'heldz_stil' : 'held_stil', true);
           h.setFlipX(h.kijkt < 0);
         }
+        // De maatjes stoppen ook met zwaaien zolang iemand praat (Q 3-12, Status Quo in Zuidoost 3).
+        if (this.maatjes && this.maatjes.lijst) this.maatjes.lijst.forEach((a) => { if (a.active && !a.weg) { this.maatjes.speel(a); if (a.wolk) a.wolk.setVisible(false); } });
         this.vijanden.lijst.forEach((v) => {
           // Wie knock-out ligt, blijft liggen (Q 1-12: in Oost 1 stonden ze na een gesprek weer rechtop).
           if (!v.active || !v.anims || v.ko) return;

@@ -208,8 +208,13 @@ export const paniekzaaier = ({ snelheid = 30, pauze = 2600 } = {}) => () => ({
             if (!tegel || !tegel.collides) return;
             const top = tegel.pixelY;
             p.weg();
-            const paddo = new Projectiel(s, p.x, top - 6, { b: 9, h: 11, plaatje: 'paniek_paddo', leeftijd: 4200, draai: false, doorMuren: true, slaanbaar: true });
-            if (paddo.beeld) { paddo.beeld.setScale(0.2); s.tweens.add({ targets: paddo.beeld, scale: 1, duration: 220, ease: 'Back.out' }); }
+            // Q 3-12: het paddenstoeltje blijft niet liggen: even opschieten, dan krimpt het weg.
+            const paddo = new Projectiel(s, p.x, top - 6, { b: 9, h: 11, plaatje: 'paniek_paddo', leeftijd: 1100, draai: false, doorMuren: true, slaanbaar: true });
+            if (paddo.beeld) {
+              paddo.beeld.setScale(0.2);
+              s.tweens.add({ targets: paddo.beeld, scale: 1, duration: 220, ease: 'Back.out' });
+              s.tweens.add({ targets: paddo.beeld, scale: 0, alpha: 0, delay: 800, duration: 280, ease: 'Quad.in' });
+            }
           },
         });
       }
