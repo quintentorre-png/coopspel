@@ -97,7 +97,9 @@ function laad(scene, klaar) {
   if (laadVormen(scene, MAP)) nodig = true;
   if (!scene.textures.exists('sq_golf')) { L.spritesheet('sq_golf', `${MAP}sq_golf.png`, { frameWidth: 28, frameHeight: 22 }); nodig = true; }
   strook('statusquo_normaal_taunt', 96);
-  ['overgang_normaal_f1', 'overgang_f1_f2', 'overgang_f2_f3', 'verslagen'].forEach((k) => strook(`statusquo_${k}`));
+  ['overgang_normaal_f1', 'overgang_f2_f3', 'verslagen'].forEach((k) => strook(`statusquo_${k}`));
+  // Q 3-12: overgang fase 1 -> 2 op een breed vak (200x160), zodat het jasje en de koffer nooit tegen de rand komen.
+  if (!scene.textures.exists('statusquo_overgang_f1_f2')) { L.spritesheet('statusquo_overgang_f1_f2', `${MAP}statusquo_overgang_f1_f2.png`, { frameWidth: 200, frameHeight: 160 }); nodig = true; }
   strook('statusquo_naar3a', 152); strook('statusquo_naar3b', 128);   // Q 3-12: cutscene fase 2 -> 3
   if (!scene.textures.exists('portret_statusquo_gg')) { L.image('portret_statusquo_gg', `${MAP}portret_statusquo.png`); nodig = true; }
   const anims = () => {
@@ -106,7 +108,7 @@ function laad(scene, klaar) {
     [1, 2, 3].forEach((f) => { maak(`sq_f${f}_stil`, `statusquo_f${f}_stil`, 9, -1); maak(`sq_f${f}_lopen`, `statusquo_f${f}_lopen`, 11, -1); });
     maak('sq_taunt', 'statusquo_normaal_taunt', 8, -1);
     maak('sq_naar1', 'statusquo_overgang_normaal_f1', 9, 0);
-    maak('sq_naar2', 'statusquo_overgang_f1_f2', 11, 0);
+    if (!A.exists('sq_naar2') && scene.textures.exists('statusquo_overgang_f1_f2')) A.create({ key: 'sq_naar2', frames: A.generateFrameNumbers('statusquo_overgang_f1_f2', { start: 0, end: 45 }), frameRate: 14, repeat: 0 });   // raster 8x6, 46 beelden
     maak('sq_naar3', 'statusquo_overgang_f2_f3', 9, 0);
     maak('sq_naar3a', 'statusquo_naar3a', 9, 0);
     maak('sq_naar3b', 'statusquo_naar3b', 9, 0);
@@ -673,6 +675,18 @@ class StatusQuo {
       this.faseTekst.setText(`fase ${this.fase}: ${NAAM[this.fase]}`);
       this.stil(); this.knipper = 0.8; this.vecht = true; this.volgende(0.5);
     };
+    // Q 3-12: nooit in de lucht veranderen. Zat hij midden in een sprong, dan valt hij eerst hard op de vloer.
+    if (!this.zweeft && this.beeld.y < this.vloer - 1) {
+      if (s.anims.exists('sq_f1_land') && this.fase === 2) this.beeld.play('sq_f1_land');
+      s.tweens.add({ targets: this.beeld, y: this.vloer, duration: Math.min(320, (this.vloer - this.beeld.y) * 3), ease: 'Quad.in',
+        onComplete: () => { s.cameras.main.shake(200, 0.01); geluid.effect('geraakt', { toon: 0.4 }); s.time.delayedCall(250, () => this.overgang(klaar)); } });
+      return;
+    }
+    this.overgang(klaar);
+  }
+
+  overgang(klaar) {
+    const s = this.scene;
     // Q 2-12: fase 3 laat hij zijn pak achter en wordt een rokende bol met schedels; fase 4 gaat het licht uit
     // en wordt hij de echte leegte. Beide met een eigen overgang (sqVormen.js).
     if (this.fase === 3) { naarBol(this, () => { s.zegIets && s.zegIets(this.beeld, ZEGT[3]); klaar(); }); return; }
@@ -687,17 +701,21 @@ class StatusQuo {
       // tekening zelf, geen schaaltruc meer). Bij het opzwellen en bij het afscheuren van het jasje: flits en schok.
       this.beeld.setScale(1);
       if (this.fase === 2) {
+        // Q 3-12: 46 beelden (art/centraal/sqr3/bouw4.py): koffer weg, opzwellen, jasje scheurt (24), wegsmijten (34).
         const klap = (fr) => {
-          if (fr.index !== 7 && fr.index !== 15) return;
+          const i = fr.index;
+          if (i === 6) { s.cameras.main.shake(500, 0.004); geluid.effect('dash', { toon: 0.4 }); }
+          if (i !== 24 && i !== 34) return;
           this.beeld.setTintFill(0xffffff); s.time.delayedCall(60, () => this.beeld.clearTint && this.beeld.clearTint());
-          s.cameras.main.shake(fr.index === 7 ? 200 : 300, fr.index === 7 ? 0.01 : 0.016);
-          geluid.effect('geraakt', { toon: fr.index === 7 ? 0.5 : 0.35 });
+          s.cameras.main.shake(i === 24 ? 250 : 350, i === 24 ? 0.012 : 0.016);
+          geluid.effect('geraakt', { toon: i === 24 ? 0.5 : 0.35 });
         };
         const bijFrame = (a, fr) => { if (a.key === 'sq_naar2') klap(fr); };
         const b = this.beeld; b.on('animationupdate', bijFrame);
         b.once('animationcomplete', () => b.off('animationupdate', bijFrame));
       }
-      this.beeld.play(anim); this.beeld.once('animationcomplete', klaar);
+      if (this.fase === 2) { this.filmAan(); this.beeld.play(anim); this.beeld.once('animationcomplete', () => { this.filmUit(); klaar(); }); }
+      else { this.beeld.play(anim); this.beeld.once('animationcomplete', klaar); }
     }
     else s.time.delayedCall(1000, klaar);
   }
