@@ -71,6 +71,8 @@ export function laadFiguren(scene) {
     scene.load.image(`kop_${id}`, `assets/figuren/${id}/kop.png`);
     scene.load.image(`item_${id}`, `assets/figuren/${id}/item.png`);
   });
+  // Hoofd in gesprekken als jij praat (Q 3-12): per figuur een eigen portret.
+  VOLGORDE.forEach((id) => scene.load.image(`portret_fig_${id}`, `assets/figuren/${id}/portret.png`));
   scene.load.image('kop_sterk', 'assets/figuren/kop_sterk.png');
   // Zwaaien (Q 1-12): de maatjes zwaaien naar je als je eraan komt. 9 beelden van 96x64, beeld 0 = stilstaan.
   VOLGORDE.forEach((id) => scene.load.spritesheet(`zwaai_${id}`, `assets/figuren/${id}/zwaai.png`, { frameWidth: 96, frameHeight: 64 }));

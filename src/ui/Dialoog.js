@@ -4,6 +4,7 @@ import { BREEDTE, HOOGTE, GRIJS } from '../config.js';
 import { metNaam, sprekerNaam } from '../systems/Naam.js';
 import { praatLetter } from '../geluid/Praatgeluid.js';
 import { markeer, KLEUR } from '../systems/Markeer.js';
+import { huidigeFiguur } from '../systems/Figuren.js';
 
 const PANEEL_H = 76;
 const RAND = 4;
@@ -80,7 +81,9 @@ export class Dialoog {
     // Portret: eigen sleutel in de regel, anders 'portret_' + spreker (bijv. portret_cwb-man), anders grijs.
     const t = this.scene.textures;
     const opNaam = `portret_${regel.spreker.toLowerCase().replace(/\s+/g, '-')}`;
-    const sleutel = [regel.portret, opNaam].find((k) => k && t.exists(k)) || 'portret';
+    // Jij: het hoofd van de figuur die je nu speelt (De Sterke, De Snelle of De Schutter, ook na wisselen; Q 3-12).
+    const jij = regel.spreker === 'Jij' ? `portret_fig_${huidigeFiguur(this.scene)}` : null;
+    const sleutel = [jij, regel.portret, opNaam].find((k) => k && t.exists(k)) || 'portret';
     this.portret.setTexture(sleutel);
     const { tekst, stukken } = markeer(metNaam(regel.tekst));
     this.volledig = tekst;
