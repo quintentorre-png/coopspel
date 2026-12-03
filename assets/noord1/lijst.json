@@ -83,7 +83,9 @@
   "portret_nd_fotograaf": "portretten/portret_nd_fotograaf.png",
   "portret_nd_schrijver": "portretten/portret_nd_schrijver.png",
   "portret_nd_toon": "portretten/portret_nd_toon.png",
-  "portret_nd_pont": "portretten/portret_nd_pont.png"
+  "portret_nd_pont": "portretten/portret_nd_pont.png",
+  "ding_sluisdeur_hoog": "dingen/sluisdeur_hoog.png",
+  "portret_voedselverspillers": "portretten/portret_voedselverspillers.png"
  },
  "stroken": {
   "water": {
@@ -279,6 +281,12 @@
    "b": 160,
    "h": 160,
    "schaal": 1.0
+  },
+  "vijand_Voedselverspillers": {
+   "bestand": "vijanden/vijand_Voedselverspillers.png",
+   "b": 160,
+   "h": 160,
+   "schaal": 0.8
   }
  },
  "anims": {
@@ -1010,6 +1018,42 @@
    ],
    "fps": 9,
    "herhaal": false
+  },
+  "vijand_Voedselverspillers_stil": {
+   "strook": "vijand_Voedselverspillers",
+   "frames": [
+    0,
+    0
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Voedselverspillers_laden": {
+   "strook": "vijand_Voedselverspillers",
+   "frames": [
+    1,
+    1
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Voedselverspillers_gooien": {
+   "strook": "vijand_Voedselverspillers",
+   "frames": [
+    2,
+    2
+   ],
+   "fps": 1,
+   "herhaal": false
+  },
+  "vijand_Voedselverspillers_ko": {
+   "strook": "vijand_Voedselverspillers",
+   "frames": [
+    3,
+    3
+   ],
+   "fps": 1,
+   "herhaal": false
   }
  },
  "raakvlakken": {
@@ -1030,6 +1074,9 @@
   },
   "vijand_Grondgrijper": {
    "onder": 8
+  },
+  "vijand_Voedselverspillers": {
+   "onder": 9
   }
  },
  "lagen": [

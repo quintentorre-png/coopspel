@@ -22,6 +22,9 @@ export const NOORD1_DINGEN = {
   beschoeiing: {b: 10, h: 60, zak: 12, vlakken: []}, // houten beschoeiing langs de sloot
   beschoeiing_b: {b: 10, h: 60, zak: 12, vlakken: []}, // houten beschoeiing langs de sloot
   kademuur: {b: 112, h: 22, vlakken: []}, // kademuurtje
+  // Q 3-12: de sluisdeur hoger en een echte muur (tegels erachter, zie noord1.js). Links een stenen trap omhoog, bovenop
+  // de loopbrug. Plaatje: tools/noord/maak_sluisdeur.py.
+  sluisdeur_hoog: {b: 160, h: 160, zak: 24, randje: false, vlakken: [], trap: [0, 24, 96, 152]},
   sluisdeur: {b: 78, h: 71, zak: 10, vlakken: [[2, 34, 60], [34, 76, 63]], hekjes: [[36, 78, 71, 63]]}, // Willem I-sluis: kademuur en houten sluisdeur met loopbrug
   steigerdoek: {b: 64, h: 162, randje: false, vlakken: []}, // steigerdoek: de stoep is dicht
   ceuvel_cafe: {b: 344, h: 180, zak: 4, vlakken: [[32, 180, 100], [58, 178, 140], [182, 238, 108], [262, 325, 85], [252, 318, 45]], hekjes: [[180, 240, 120, 108]]}, // Café de Ceuvel: dakterras, kas op het dak, terras onder de letters, veranda
