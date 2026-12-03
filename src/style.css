@@ -208,6 +208,7 @@ html, body {
 #halpaneel .halrij { display: flex; align-items: center; gap: 6px; color: #efeae0; font-size: 18px; }
 #halpaneel .halrij .wie { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #halpaneel .halrij b { font-weight: normal; }
+#halpaneel .halrij b.zonder { color: #8f86a3; font-style: italic; }
 #halpaneel .halrij i { color: #b9aecb; font-style: normal; margin-left: 6px; }
 #halpaneel .halrij button { font-size: 18px; padding: 0 8px; }
 #halpaneel .halrij button.gekozen { background: #7fd4ff; }

@@ -2,7 +2,7 @@
 // het logo knalt in beeld en de held staat klaar. Tik of druk op een knop.
 import { BREEDTE, HOOGTE } from '../config.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
-import { vraagNaam } from '../systems/Naam.js';
+import { vraagNaam, haalNaam } from '../systems/Naam.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 import { maakBekerknop, openRanglijst } from './RanglijstScene.js';
 import { maakVolschermKnop } from '../ui/Volschermknop.js';
@@ -115,7 +115,7 @@ export class TitelScene extends Phaser.Scene {
     this.weg = true;
     // Eerst je naam (Q, 1-12), dan kies je je figuur (Q 1-12), dan naar de kaart.
     // Zit je al in een kamer (link van een vriend), dan weten we je naam al.
-    if (kamer.aan) { this.naarKeuze(); return; }
+    if (kamer.aan && haalNaam()) { this.naarKeuze(); return; }
     vraagNaam(this, () => this.naarKeuze());
   }
 
