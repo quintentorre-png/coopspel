@@ -115,7 +115,7 @@ export const centraal3 = {
       });
       return { bijwerken() {} };
     },
-    metroAankomst({ vanX: 1, totX: 33, vloer: 22 }),
+    metroAankomst({ vanX: 1, totX: 34.75, vloer: 22 }),
     statusQuo({ vanX: 148, totX: 183, vloer: 34, midden: 165.5, middenY: 27 }),
     einde({ x: 165, vloer: 34 }),
   ],
