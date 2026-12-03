@@ -306,7 +306,7 @@ const LIJST = [
   // In teksten: de Hongerhouder (Q 3-12). Snoepautomaat-mech A/B/C (deel 2 en 3): gatling met blikjes, lang salvo, dan afkoelen en kwetsbaar.
   { naam: 'Snoepmech', level: 'Noord', b: 34, h: 40, kleur: 0xb83a2a, levens: 5, knuffel: 'ko', schade: 1,
     art: ['vijand_Snoepmech_a', 'vijand_Snoepmech_b', 'vijand_Snoepmech_c'], gedrag: [snoepmech()] },
-  // Levende gifspuit B (deel 4, moestuinen): pompt zich op en spuit een boog gif die als plas blijft liggen.
+  // Landvergiftiger (Q 3-12; intern nog 'Gifspuit', deel 4 en Het Groene Veld): pompt zich op en spuit een boog gif die als plas blijft liggen.
   { naam: 'Gifspuit', level: 'Noord', b: 26, h: 38, kleur: 0xe8e4dc, levens: 2, knuffel: 'ko', schade: 1,
     art: ['vijand_Gifspuit'], gedrag: [gifspuit()] },
   // Mini-supermarkt A/B/C (voedselverspiller): smijt vers eten in een boog; alleen te raken met de deuren open.

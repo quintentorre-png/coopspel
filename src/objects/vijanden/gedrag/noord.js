@@ -1000,7 +1000,7 @@ function gifSpat(s, x, vloer) {
   }
 }
 
-// Levende gifspuit (deel 4, moestuinen): een witte drukspuit op pootjes. Hij scharrelt rond, en ziet hij je, dan
+// Landvergiftiger (Q 3-12: zo heet de levende gifspuit in het spel; deel 4 en Het Groene Veld): een witte drukspuit op pootjes. Hij scharrelt rond, en ziet hij je, dan
 // pompt hij zichzelf op (hij zwelt op en neer) en spuit een boog gif. Waar het gif neerkomt blijft even een
 // groene plas liggen: daar niet in staan.
 export const gifspuit = ({ zicht = 150, pompMs = 900, pauze = 2600, snelheid = 20, plasMs = 2600, druppels = 5 } = {}) => () => ({
@@ -1016,6 +1016,7 @@ export const gifspuit = ({ zicht = 150, pompMs = 900, pauze = 2600, snelheid = 2
     if (!ziet) {
       if (v.body.blocked.left) v.richting = 1; else if (v.body.blocked.right) v.richting = -1;
       else if (Math.abs(v.x - v.thuis.x) > 40) v.richting = Math.sign(v.thuis.x - v.x);
+      if (v.body.blocked.down && !grondVoor(v)) v.richting *= -1;   // Q 3-12: ook op daken, nooit van de rand af
       v.setVelocityX(v.richting * snelheid); return;
     }
     v.richting = Math.sign(dx) || 1; v.setVelocityX(0);
@@ -1380,19 +1381,41 @@ export const voedselverspillers = ({ pauze = 1500, ladenMs = 800, gooiMs = 1100,
 // tegenhoudt. Geen levens en geen schade: hij zit alleen in de weg (soort.blokkeert), ook als de Grondgraaier achter
 // je aan zit. Kom je dichtbij, dan komt hij mopperend overeind en ploft weer neer. Slaan helpt niet: hij wiebelt even.
 const DWARS = ['Hier kom je niet langs.', 'Dat doen we hier niet zo.', 'Nee.', 'Eerst maar eens zien.', 'Ik lig hier prima.', 'Waarom zou ik opzij gaan?'];
-export const dwarsligger = ({ ziet = 72, pauze = 3200 } = {}) => () => ({
-  start(v) { v.setDepth(5); v.wacht = Math.random() * 1500; v.basisX = v.scaleX; v.basisY = v.scaleY; },
-  bijwerken(v, dt) {
+export const dwarsligger = ({ ziet = 90, liggen = [2200, 4200], staan = [1800, 3400], wissel = 670, staandB = 20, staandH = 40 } = {}) => () => ({
+  // Q 3-12: hij ligt niet alleen, hij gaat ook staan en weer liggen (vijand_Dwarsligger_opstaan / _staan /
+  // _neerleggen). Zijn raakvlak groeit en krimpt mee, dus sta je op hem, dan ga je mee omhoog en omlaag. Elke
+  // dwarsligger heeft zijn eigen tempo (nooit synchroon).
+  start(v) {
+    v.setDepth(5); v.basisX = v.scaleX; v.basisY = v.scaleY;
+    v.dwSc = v.basisX || 1; v.dwOnder = v.height - v.body.offset.y - v.soort.h / v.dwSc;
+    v.dwFase = 'liggen'; v.dwKlaar = v.scene.time.now + Math.random() * liggen[1];
+    v.dwLijf = (t) => {
+      const b = v.soort.b + (staandB - v.soort.b) * t; const h = v.soort.h + (staandH - v.soort.h) * t;
+      v.body.setSize(b / v.dwSc, h / v.dwSc, false);
+      v.body.setOffset((v.width - b / v.dwSc) / 2, v.height - v.dwOnder - h / v.dwSc);
+    };
+  },
+  bijwerken(v) {
     v.setVelocity(0, 0);
-    v.wacht -= dt * 1000;
-    const h = v.held; const s = v.scene;
-    if (v.gooitTot > s.time.now) return;
+    const s = v.scene; const nu = s.time.now; const h = v.held;
     v.richting = v.richtingNaarHeld();
-    if (v.wacht > 0 || Math.abs(h.x - v.x) > ziet || Math.abs(h.y - v.y) > 70) return;
-    v.wacht = pauze + Math.random() * 1500;
-    v.gooitTot = s.time.now + 1400;   // overeind komen en weer neerploffen (vijand_Dwarsligger_gooien, 17 beelden)
-    if (Math.random() < 0.6 && s.time.now > (s.dwarsPraatT || 0)) { s.dwarsPraatT = s.time.now + 2500; s.zegIets(v, Phaser.Utils.Array.GetRandom(DWARS)); }
-    s.time.delayedCall(1150, () => { if (v.active && s.cameras.main.worldView.contains(v.x, v.y)) s.cameras.main.shake(90, 0.003); });
+    const dichtbij = Math.abs(h.x - v.x) < ziet && Math.abs(h.y - v.y) < 70;
+    const rest = v.dwKlaar - nu;
+    if (v.dwFase === 'opstaan') v.dwLijf(Phaser.Math.Clamp(1 - rest / wissel, 0, 1));
+    else if (v.dwFase === 'neerleggen') v.dwLijf(Phaser.Math.Clamp(rest / wissel, 0, 1));
+    if (rest > 0) return;
+    const r = (a) => a[0] + Math.random() * (a[1] - a[0]);
+    if (v.dwFase === 'liggen') {
+      v.dwFase = 'opstaan'; v.staatExtra = 'opstaan'; v.dwKlaar = nu + wissel;
+      if (dichtbij && Math.random() < 0.5 && nu > (s.dwarsPraatT || 0)) { s.dwarsPraatT = nu + 2500; s.zegIets(v, Phaser.Utils.Array.GetRandom(DWARS)); }
+    } else if (v.dwFase === 'opstaan') {
+      v.dwFase = 'staan'; v.staatExtra = 'staan'; v.dwKlaar = nu + r(staan); v.dwLijf(1);
+    } else if (v.dwFase === 'staan') {
+      v.dwFase = 'neerleggen'; v.staatExtra = 'neerleggen'; v.dwKlaar = nu + wissel;
+    } else {
+      v.dwFase = 'liggen'; v.staatExtra = null; v.dwKlaar = nu + r(liggen); v.dwLijf(0);
+      if (s.cameras.main.worldView.contains(v.x, v.y) && dichtbij) s.cameras.main.shake(90, 0.003);   // plof
+    }
   },
   bijRaak(v) {
     const s = v.scene;

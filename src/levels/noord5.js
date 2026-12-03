@@ -51,22 +51,27 @@ export const noord5 = {
   ],
   ladders: [],
   vijanden: [
-    // Q 2-12 (tweede ronde): veel minder vijanden, en nooit te veel tegelijk. In de wijk een paar bekenden,
-    // op het veld komen de nieuwe er één voor één bij: eerst een levende gifspuit, dan de snoepautomaat-mech.
-    { naam: 'Kiloknaller', x: 28, vloer: 34 }, { naam: 'Opschaler', x: 42, vloer: 34 },
-    { naam: 'Meeuw', x: 62, vloer: 34 }, { naam: 'Kiloknaller', x: 72, vloer: 34 },
-    { naam: 'Container', x: 90, vloer: 34 },
-    // Q 2-12 (3e ronde): meer gifspuiters vóór de baas
-    { naam: 'Gifspuit', x: 106, vloer: 34 }, { naam: 'Gifspuit', x: 109.5, vloer: 34 }, { naam: 'Gifspuit', x: 113, vloer: 34 },
-    { naam: 'Gifspuit', x: 122, vloer: 34 }, { naam: 'Gifspuit', x: 126, vloer: 34 },
-    { naam: 'Snoepmech', x: 129, vloer: 34 },
+    // Q 3-12: vóór De Grote Graaiers zijn de enige vijanden de Landvergiftigers (in het spel zo genoemd, intern
+    // 'Gifspuit') en de Paniekzaaiers. Vanaf het begin (na de vijandloze boomgaard), ook op de daken.
+    { naam: 'Gifspuit', x: 26, vloer: 34 },
+    { naam: 'Paniekzaaier', x: 34.5, vloer: 29.13 },                    // dak Elzenhagen
+    { naam: 'Gifspuit', x: 41, vloer: 34 },
+    { naam: 'Gifspuit', x: 45.5, vloer: 29.56 },                        // dakkapel
+    { naam: 'Paniekzaaier', x: 57, vloer: 34 },
+    { naam: 'Gifspuit', x: 68.5, vloer: 29.69 }, { naam: 'Paniekzaaier', x: 74.5, vloer: 29.69 },   // lange daklijst
+    { naam: 'Gifspuit', x: 84.5, vloer: 34 },
+    { naam: 'Paniekzaaier', x: 96, vloer: 34 },
+    { naam: 'Gifspuit', x: 106, vloer: 34 }, { naam: 'Gifspuit', x: 113, vloer: 34 },
+    { naam: 'Paniekzaaier', x: 117.5, vloer: 27.25 },                    // dak van de hal
+    { naam: 'Gifspuit', x: 122, vloer: 34 }, { naam: 'Gifspuit', x: 125.5, vloer: 29.56 },
+    { naam: 'Paniekzaaier', x: 129, vloer: 34 },
     { naam: 'Gifspuit', x: 133.5, vloer: 34 },
     // Q 3-12: de reuzenpompoen in de arena is weg (pompoenen uit het spel); de kistenstapels brengen je naar de kabel.
     { naam: 'Noorderling', x: 33, vloer: 34 }, { naam: 'Noorderling', x: 64, vloer: 34 },
     { naam: 'Noorderling', x: 115, vloer: 34 }, { naam: 'Noorderling', x: 119, vloer: 34 },
   ],
-  vanzelfPraten: [4],
-  uitroep: [4],
+  vanzelfPraten: [1, 4],   // Q 3-12: Menno waarschuwt je zelf voor de landvergiftigers en paniekzaaiers
+  uitroep: [1, 4],
   praters: ['nd_menno', 'nd_elz', 'nd_poort', 'nd_oogst'],   // Q 2-12: de voedselpionier staat bij NoordOogst, de boerin waarschuwt bij de wei
   knuffelZinnen: {
     Noorderling: ['Zet hem op!', 'Haal onze oogst terug!', 'Samen!', 'Proost, straks op het terras!', 'Welkom op het veld!'],
@@ -115,11 +120,12 @@ export const noord5 = {
   ],
   gesprekken: [
     [ // 1 NoordOogst
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Je bent er bijna! Dit is NoordOogst: een boomgaard, bijen en groente, van en voor de buurt.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'De Grote Graaiers zitten op Het Groene Veld. Loop door de wijk, dan zie je de poort vanzelf.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Je bent er bijna! Dit is NoordOogst: groente van en voor de buurt.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Pas op voor de landvergiftigers en de paniekzaaiers. De een maakt onze grond kapot, de ander roept dat alles op raakt.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Daarachter, op Het Groene Veld, zitten de Grote Graaiers.' },
     ],
     [ // 2 Elzenhagen-Noord
-      { spreker: 'Buurtvrouw', portret: 'portret_nd_elz', tekst: 'Al die nieuwe huizen hier, en geen buurtwinkel. Dus komen de kiloknallers langs met hun megapakken.' },
+      { spreker: 'Buurtvrouw', portret: 'portret_nd_elz', tekst: 'Fijn dat je er bent. Hier in Elzenhagen telen we veel zelf.' },
       { spreker: 'Buurtvrouw', portret: 'portret_nd_elz', tekst: 'Grond, water en voedsel zijn gemeengoed. Die horen niet bij één baas, die beheren we samen.' },
       { spreker: 'Buurtvrouw', portret: 'portret_nd_elz', tekst: 'Wij halen onze groente gewoon bij NoordOogst. En op vrijdag eten we samen op Het Groene Veld.' },
     ],
