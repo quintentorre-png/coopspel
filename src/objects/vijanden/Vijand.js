@@ -199,7 +199,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
     }
     if (koAnim && this.scene.anims.exists(koAnim)) {
       this.anims.stop();
-      this.setFlipX(kant < 0);
+      // soort.vasteKant: het plaatje heeft tekst (De Voedselverspillers): nooit spiegelen.
+      this.setFlipX(this.soort.vasteKant ? false : kant < 0);
       this.play(koAnim);
       this.scene.tweens.add({ targets: this, y: vloer, x: this.vloerX, duration: 250, ease: 'Quad.in' });
     } else {

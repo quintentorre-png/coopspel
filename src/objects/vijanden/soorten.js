@@ -11,7 +11,7 @@ import { graaien } from './gedrag/zuid.js';
 import { twijfel, grijzeKopie, paniekzaaier, doemscroller, wantrouwen } from './gedrag/ceremonie.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney, gierigaard } from './gedrag/zuidoost.js';
-import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, pontGanger, pompoen, bonusfolder, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
+import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, voedselverspillers, opschaler, pontVaart, pontDek, pontGanger, pompoen, bonusfolder, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
   prijsballon, noppenfolie, rommelkist, slechtvalk, opgeklopt, spreeuwenzwerm, graaimachine } from './gedrag/noord.js';
 import { gooienBoog, boemerang, sproeien, uitGrond, paalBoren } from './gedrag/aanval.js';
 import {
@@ -310,6 +310,9 @@ const LIJST = [
   { naam: 'Supermarkt', level: 'Noord', b: 40, h: 46, kleur: 0x8a4a3a, levens: 4,   // Q 2-12: twee levens meer
     knuffel: 'ko', schade: 1, zwaar: true,
     art: ['vijand_Supermarkt_a', 'vijand_Supermarkt_b', 'vijand_Supermarkt_c'], gedrag: [miniSupermarkt()] },
+  // De Voedselverspillers (Q 3-12): minibaas bij de Willem I-sluis, een reuzensupermarkt op de kade (systems/Voedselverspillers.js).
+  { naam: 'Voedselverspillers', level: 'Noord', b: 88, h: 100, kleur: 0x8a4a3a, levens: 30, knuffel: false, schade: 1, zwaar: true, vast: true, vasteKant: true,
+    pogoBaar: true, kreten: { ko: ['Gesloten...!', 'Uitverkocht...'] }, gedrag: [voedselverspillers()] },
   // Eindeloze opschalers A/B/C: klein en dronken-onhandig, in groepjes, struikelen. Eén klap.
   { naam: 'Opschaler', level: 'Noord', b: 18, h: 30, kleur: 0x5a5a6a, levens: 1, knuffel: 'ko', schade: 1,
     art: ['vijand_Opschaler_a', 'vijand_Opschaler_b', 'vijand_Opschaler_c'], gedrag: [opschaler()] },

@@ -211,7 +211,13 @@ export const gondelLift = ({ snelheid = 46, wachtMs = 1400, kabels = true } = {}
     if (kabels) [-26, 26].forEach((dx) => g.lineBetween(v.x + dx, v.boven - 40, v.x + dx, v.y - 28));
     if (v.hek) v.hek.setPosition(v.x, v.y);
     // soort.stil (Q 2-12: de sloep in de sluis gaat niet op en neer): ligt stil en deint een beetje.
-    if (v.soort.stil) { v.deinT = (v.deinT || 0) + dt; const y = v.onder + Math.round(Math.sin(v.deinT * 2) * 1.5); v.setVelocity(0, 0); v.y = y; v.body.reset(v.x, y); return; }
+    if (v.soort.stil) {
+      v.deinT = (v.deinT || 0) + dt; const y = v.onder + Math.round(Math.sin(v.deinT * 2) * 1.5);
+      // Q 3-12: drijft hij op stijgend en dalend water (De Voedselverspillers), dan met snelheid: zo gaat wie erop staat mee.
+      // (Zachtjes bijsturen naar het peil: zo blijft hij ook bij een haperend beeld netjes op het water.)
+      if (v.drijft) { v.setVelocity(0, Phaser.Math.Clamp((y - v.y) * 10, -160, 160)); return; }
+      v.setVelocity(0, 0); v.y = y; v.body.reset(v.x, y); return;
+    }
     if (v.wacht > 0) { v.wacht -= dt * 1000; v.setVelocity(0, 0); return; }
     const doel = v.richting < 0 ? v.boven : v.onder;
     v.setVelocity(0, v.richting * snelheid);
@@ -1233,5 +1239,129 @@ export const bonusfolder = ({ snelheid = 46, ziet = 260 } = {}) => () => ({
     v.setFlipX(dx < 0);
     v.rotation = Math.sin(v.fase * 1.3) * 0.25;
     v.scaleX = v.basisX * (0.75 + 0.25 * Math.abs(Math.cos(v.fase * 2)));
+  },
+});
+
+// De Voedselverspillers (Q 3-12): minibaas bij de Willem I-sluis. Een reuzensupermarkt op de kade. Het gevecht zelf
+// (filmpje, naam, levensbalk, het water in de kolk) staat in systems/Voedselverspillers.js; dit is wat hij doet.
+// - Hij laadt op (zet zich schrap, stoom uit het dak) en smijt dan een hele lading vers eten naar je toe, net als de
+//   kleine supermarkten. Onder de helft van zijn levens smijt hij meer en sneller.
+// - Eten kun je terugslaan: vliegt het terug in zijn winkel, dan is dat een klap. Zo raak je hem ook als het water laag staat.
+// - Sta je naast hem op de kade, dan stampt hij: een schokgolf over de kade (springen!).
+// - Langs hem heen glippen kan niet: hij duwt je terug ("Hier geen doorgang!").
+export const voedselverspillers = ({ pauze = 1500, ladenMs = 800, gooiMs = 1100, worpen = 5, bereik = 360 } = {}) => () => ({
+  // Het plaatje kijkt al naar links (de kolk in) met leesbare tekst: richting blijft 1, dan spiegelt Vijand niets.
+  start(v) { v.fase = 'rust'; v.faseTot = 0; v.wacht = 1200; v.richting = 1; v.duwSlot = 0; zorgVoorVers(v.scene); },
+  bijwerken(v, dt) {
+    const s = v.scene; const h = v.held; const nu = s.time.now;
+    v.setVelocityX(0);
+    const gevecht = s.voedselverspillers && s.voedselverspillers.fase === 'gevecht';
+    if (!gevecht) { v.staatExtra = null; return; }
+    // Niemand glipt erlangs (Q: geen onzichtbare muur, dus hij duwt je zelf terug).
+    // (Ook wie achter hem op het dak van het sluiswachtershuisje springt.)
+    if (h.x > v.x + 14 && h.body.bottom > v.body.top - 70 && h.body.bottom <= v.body.bottom + 4 && nu > v.duwSlot) {
+      v.duwSlot = nu + 700;
+      h.omver(v.body.right + 30, 320, -280);
+      s.zegIets(v, Phaser.Utils.Array.GetRandom(['Hier geen doorgang!', 'Wij zijn gesloten!', 'Eruit!']));
+    }
+    const boos = v.levens <= v.soort.levens / 2;
+    if (v.fase === 'laden' || v.fase === 'gooien' || v.fase === 'stamp') {
+      if (nu >= v.faseTot) {
+        if (v.fase === 'laden') this.gooi(v, boos);
+        else if (v.fase === 'stamp') this.stamp(v);
+        else { v.fase = 'rust'; v.staatExtra = null; v.wacht = v.naStamp ? 550 : pauze * (boos ? 0.6 : 1); v.naStamp = false; }
+      }
+      return;
+    }
+    v.wacht -= dt * 1000;
+    if (v.wacht > 0 || v.verdoofd > 0) return;
+    const dx = h.x - v.x;
+    const naast = Math.abs(dx) < 96 && Math.abs(h.body.bottom - v.body.bottom) < 24;
+    if (naast) {
+      // Stampen: even door de knieën (laden), dan BOEM.
+      v.fase = 'stamp'; v.staatExtra = 'laden'; v.faseTot = nu + 450;
+      s.zegIets(v, Phaser.Utils.Array.GetRandom(['Uit de weg!', 'Opruimen!', 'Alles moet weg!']));
+      return;
+    }
+    if (Math.abs(dx) > bereik) return;
+    v.fase = 'laden'; v.staatExtra = 'laden'; v.faseTot = nu + ladenMs * (boos ? 0.7 : 1);
+    s.tweens.add({ targets: v, x: v.x + 1.5, duration: 45, yoyo: true, repeat: 6 });
+    this.stoom(v);
+    if (Math.random() < 0.6) s.zegIets(v, Phaser.Utils.Array.GetRandom(['Krom? Weg ermee!', 'Over de datum!', 'Bruin plekje? Weg!', 'Nieuwe voorraad!', 'Alles moet weg!']));
+  },
+  stoom(v) {
+    const s = v.scene;
+    for (let i = 0; i < 4; i++) {
+      const w = s.add.circle(v.x + Phaser.Math.Between(-30, 30), v.body.top + 4, 4 + Math.random() * 3, 0xf4f1ea, 0.9).setDepth(v.depth + 1);
+      s.tweens.add({ targets: w, y: w.y - 22, scale: 1.8, alpha: 0, duration: 600, delay: i * 120, onComplete: () => w.destroy() });
+    }
+  },
+  gooi(v, boos) {
+    const s = v.scene; const h = v.held;
+    v.fase = 'gooien'; v.staatExtra = 'gooien'; v.faseTot = s.time.now + gooiMs;
+    geluid.effect('klonk');
+    const n = boos ? worpen + 2 : worpen;
+    for (let i = 0; i < n; i++) {
+      s.time.delayedCall(80 + i * (boos ? 140 : 180), () => {
+        if (!v.active || v.ko) return;
+        const tijd = 1.0 + Math.random() * 0.25; const g = s.physics.world.gravity.y;
+        const x0 = v.x - 22; const y0 = v.body.top + 44;
+        const doelX = h.x + Phaser.Math.Between(-40, 40);
+        const dy = (h.body.top + 10) - y0;
+        new Projectiel(s, x0, y0, {
+          b: 10, h: 10, kleur: 0xd2122e, schaal: 0.5, zwaartekracht: true, slaanbaar: true, leeftijd: 5000,
+          plaatje: s.textures.exists('vers_1') ? `vers_${1 + Math.floor(Math.random() * 9)}` : Phaser.Utils.Array.GetRandom(VERS),
+          vx: (doelX - x0) / tijd, vy: dy / tijd - 0.5 * g * tijd,
+          // Terugslaan: het eten vliegt recht terug zijn winkel in.
+          terugslaan: (pr) => {
+            pr.opties.doorMuren = true;
+            pr.body.setAllowGravity(false);
+            const naar = new Phaser.Math.Vector2(v.x - pr.x, (v.body.top + 44) - pr.y).setLength(360);
+            pr.body.setVelocity(naar.x, naar.y);
+          },
+          bijwerken: (pr) => {
+            if (pr.teruggeslagen) {
+              if (v.active && !v.ko && v.body.enable && Phaser.Geom.Rectangle.Contains(v.getBounds(), pr.x, pr.y)
+                && Math.abs(pr.x - v.x) < 40) {
+                pr.weg();
+                v.raakSlot = 0;
+                v.raak(pr.x, 1.5, 1);
+                if (Math.random() < 0.5 && v.active && !v.ko) s.zegIets(v, Phaser.Utils.Array.GetRandom(['Au! Mijn eigen appel!', 'Hé! Retour?', 'Geen retouren!']));
+              }
+              return;
+            }
+            // In het water van de kolk: plons, weg (zonde!).
+            const lvl = s.lvl;
+            if (pr.body.velocity.y > 0 && lvl.water.has(Math.floor(pr.x / TEGEL)) && pr.y >= lvl.waterBoven) {
+              if (s.voedselverspillers) s.voedselverspillers.plonsje(pr.x);
+              pr.weg();
+            }
+          },
+        });
+      });
+    }
+  },
+  stamp(v) {
+    const s = v.scene; const h = v.held;
+    v.fase = 'gooien'; v.staatExtra = 'gooien'; v.faseTot = s.time.now + 700; v.naStamp = true;
+    s.tweens.add({ targets: v, y: v.y - 8, duration: 90, yoyo: true, ease: 'Quad.out' });
+    s.time.delayedCall(180, () => {
+      if (!v.active || v.ko) return;
+      s.cameras.main.shake(160, 0.008);
+      geluid.effect('klonk', { toon: 0.6 });
+      const vloer = v.body.bottom;
+      // Schokgolf: stofwolkjes die over de kade wegrollen.
+      [-1, 1].forEach((k) => {
+        for (let i = 0; i < 5; i++) {
+          const w = s.add.circle(v.x + k * (40 + i * 18), vloer - 4, 5, 0xd8cfc0, 0.9).setDepth(8);
+          s.tweens.add({ targets: w, y: w.y - 10, scale: 1.6, alpha: 0, duration: 380, delay: i * 50, onComplete: () => w.destroy() });
+        }
+      });
+      if (h.opGrond && Math.abs(h.x - v.x) < 130 && Math.abs(h.body.bottom - vloer) < 12 && h.raak(v.x)) s.hud.werkBij();
+    });
+  },
+  bijDood(v) {
+    v.fase = 'rust'; v.staatExtra = null;
+    [...v.scene.projectielen].forEach((p) => p.active && !p.teruggeslagen && p.weg());
   },
 });

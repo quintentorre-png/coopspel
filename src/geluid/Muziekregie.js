@@ -21,6 +21,8 @@ function gevechtsMuziek(scene) {
     // In de metro (Centraal 2) jagen de wolven al vanaf het begin: daar speelt het metronummer.
     if (soort === 'Wolvenjacht' && sys.bezig && !sys.gestopt && scene.levelNaam !== 'centraal2') return 'jacht';
     if (soort === 'Verschijning' && sys.fase === 'bezig') return 'statusquo';   // Status Quo verschijnt
+    // Minibaas De Voedselverspillers (Noord 1, Q 3-12): ook het minibaasnummer.
+    if (soort === 'VoedselverspillersGevecht' && (['film', 'naam', 'gevecht'].includes(sys.fase))) return 'baas_mistermoney';
     if (soort === 'MisterMoneyGevecht' && (['film', 'naam', 'gevecht', 'opnieuw'].includes(sys.fase))) return 'baas_mistermoney';
   }
   return null;
