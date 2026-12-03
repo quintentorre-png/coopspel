@@ -6,8 +6,6 @@ import { zetVolgenAan } from './Volgen.js';
 import { zetGehaaldAan } from './Gehaald.js';
 import { zetTeamscoreAan } from './Teamscore.js';
 
-// De link voor vrienden: het gewone spel (titelscherm), en meteen in jouw kamer.
-const deelLink = (code) => `${location.origin}${location.pathname}?spel&samen=${code}`;
 
 // Toetsen in de invulvakjes niet ook naar het spel sturen.
 // Ook tikken en klikken niet: Phaser luistert op het hele venster, en zou anders 'door' het schermpje heen
@@ -88,7 +86,10 @@ function toonKeuze(code = '') {
   doos.querySelector('.maak').onclick = () => {
     const n = naam(); if (!n) return;
     doos.remove();
+    // Eerst de code groot laten zien (Q 3-12), pas bij Verder het level in.
+    const verder = opKlaar; opKlaar = null;
     ga(nieuweCode(), n);
+    toonCode(verder);
   };
   doos.querySelector('form').onsubmit = (e) => {
     e.preventDefault();
@@ -106,25 +107,65 @@ function toonKeuze(code = '') {
   (naamVeld.value ? codeVeld : naamVeld).focus();
 }
 
-// Het bordje bovenin: code, hoeveel spelers, wie, en een knop om de link te delen.
+// Kort schermpje (Q 3-12): over de kaart heen, met een paar zinnen en knoppen [tekst, doe, hoofdknop].
+function kortScherm(id, html, knoppen) {
+  const oud = document.getElementById(id);
+  if (oud) oud.remove();
+  const doos = document.createElement('div');
+  doos.id = id;
+  doos.className = 'samenscherm kort';
+  doos.innerHTML = `<form>${html}<div class="rij knoppen"></div></form>`;
+  const rij = doos.querySelector('.knoppen');
+  let hoofd = null;
+  knoppen.forEach(([tekst, doe, isHoofd]) => {
+    const b = document.createElement('button');
+    b.type = isHoofd ? 'submit' : 'button';
+    b.textContent = tekst;
+    if (!isHoofd) b.className = 'tweede';
+    b.onclick = async (e) => { e.preventDefault(); if ((await doe(b)) !== false) doos.remove(); };
+    if (isHoofd) hoofd = b;
+    rij.appendChild(b);
+  });
+  document.body.appendChild(doos);
+  houdToetsen(doos);
+  if (hoofd) hoofd.focus();
+  return doos;
+}
+
+// Net een kamer gemaakt: de code groot in beeld, zodat je hem aan een vriend kunt geven.
+function toonCode(verder) {
+  kortScherm('samencode', `
+      <div class="kop">JE KAMER IS KLAAR</div>
+      <div class="uitleg">Geef deze code aan een vriend:</div>
+      <div class="grotecode">${kamer.code}</div>
+      <div class="uitleg">Je vriend drukt op SAMEN SPELEN en vult de code in.</div>`, [
+    ['Verder', () => { if (verder) verder(); }, true],
+  ]);
+}
+
+// De eerste keer op de kaart (Q 3-12): je kunt alleen spelen of samen.
+const UITLEG_GEZIEN = 'coopspel_samenuitleg';
+export function toonSamenUitleg(opSamen, opDicht) {
+  try { if (localStorage.getItem(UITLEG_GEZIEN)) return false; localStorage.setItem(UITLEG_GEZIEN, '1'); } catch (e) { return false; }
+  kortScherm('samenuitleg', `
+      <div class="kop">ALLEEN OF SAMEN?</div>
+      <div class="uitleg">Je kunt dit spel in je eentje spelen, of samen met anderen!</div>
+      <div class="uitleg">Druk op <b class="blauw">SAMEN SPELEN</b>, dan kan een vriend meedoen.</div>`, [
+    ['Samen spelen', () => opSamen()],
+    ['Alleen spelen', () => opDicht(), true],
+  ]);
+  return true;
+}
+
+// Het bordje onderin (Q 3-12: klein en rustig, geen Deel-knop): code, wie er meespelen, en een duidelijk kruisje om weg te gaan.
 function maakBordje() {
   if (document.getElementById('samenbord')) return;
   const bord = document.createElement('div');
   bord.id = 'samenbord';
-  bord.innerHTML = '<span class="tekst"></span><button type="button" class="deel">Deel</button><button type="button" class="uit">x</button>';
+  bord.innerHTML = '<span class="tekst"></span><button type="button" class="uit" title="Kamer verlaten" aria-label="Kamer verlaten">×</button>';
   document.body.appendChild(bord);
   houdToetsen(bord);
   const tekst = bord.querySelector('.tekst');
-  const deel = bord.querySelector('.deel');
-  deel.onclick = async () => {
-    const link = deelLink(kamer.code);
-    try {
-      if (navigator.share) { await navigator.share({ title: 'Coop Fighter', text: `Speel mee met Coop Fighter! Kamer ${kamer.code}`, url: link }); return; }
-      await navigator.clipboard.writeText(link);
-      deel.textContent = 'Gekopieerd!';
-    } catch (e) { deel.textContent = kamer.code; }
-    setTimeout(() => { deel.textContent = 'Deel'; }, 1800);
-  };
   bord.querySelector('.uit').onclick = () => { kamer.verlaat(); zetCodeInLink(null); toonKeuze(); };
 
   const werkBij = () => {
@@ -140,8 +181,8 @@ function maakBordje() {
     if (!kamer.aan) return;
     const namen = kamer.volgorde.map((s) => `<b style="color:${kamer.kleurVan(s.id)}">${veilig(s === kamer.ik ? `${s.naam} (jij)` : s.naam)}</b>`).join(' ');
     const lijn = kamer.status === 'binnen' ? '' : kamer.status === 'weg' ? ' <i>lijn weg, opnieuw...</i>' : kamer.status === 'fout' ? ' <i>lukt niet</i>' : ' <i>verbinden...</i>';
-    const wacht = kamer.status === 'binnen' && kamer.spelers.size === 0 ? ' <i>wacht op vrienden</i>' : '';
-    tekst.innerHTML = `KAMER <b class="code">${kamer.code}</b> ${kamer.volgorde.length}/${MAX_SPELERS} ${namen}${lijn}${wacht}`;
+    const wacht = kamer.status === 'binnen' && kamer.spelers.size === 0 ? ' <i>wacht...</i>' : '';
+    tekst.innerHTML = `<span class="woord">KAMER</span> <b class="code">${kamer.code}</b> ${namen}${lijn}${wacht}`;
   };
   kamer.opWijziging(werkBij);
   werkBij();

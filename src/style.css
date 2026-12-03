@@ -153,39 +153,50 @@ html, body {
   cursor: pointer;
 }
 .samenscherm button.alleen { background: none; border: none; color: #b9aecb; font-size: 18px; text-decoration: underline; }
+.samenscherm.kort form { max-width: 80vw; text-align: center; }
+.samenscherm .uitleg { color: #efeae0; font-size: 20px; line-height: 1.1; }
+.samenscherm .uitleg .blauw, .samenscherm .grotecode { color: #7fd4ff; font-weight: normal; }
+.samenscherm .grotecode { font-size: 56px; letter-spacing: 10px; line-height: 1; padding: 2px 0 4px 10px; border: 3px dashed #7fd4ff; margin: 2px 0; }
+.samenscherm .knoppen { margin-top: 4px; }
+.samenscherm button.tweede { background: #7fd4ff; }
 .samenscherm .melding { color: #ff8f8f; font-size: 18px; min-height: 1em; }
 
 #samenbord {
   position: fixed;
-  bottom: 4px;
+  bottom: 3px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 15;
   display: none;
   align-items: center;
-  gap: 6px;
-  max-width: 70vw;
-  padding: 1px 6px;
-  background: rgba(26, 20, 35, 0.8);
-  border: 2px solid #000;
+  gap: 8px;
+  max-width: 60vw;
+  padding: 0 2px 0 10px;
+  background: rgba(26, 20, 35, 0.55);
+  border-radius: 12px;
   color: #efeae0;
-  font: 16px/1.1 'VT323', monospace;
+  font: 15px/1.1 'VT323', monospace;
   white-space: nowrap;
   overflow: hidden;
+  opacity: 0.85;
 }
 #samenbord .tekst { overflow: hidden; text-overflow: ellipsis; }
 #samenbord b { font-weight: normal; }
-#samenbord .code { color: #fff; letter-spacing: 2px; }
+#samenbord .woord { color: #b9aecb; }
+#samenbord .code { color: #7fd4ff; letter-spacing: 2px; }
 #samenbord i { color: #b9aecb; font-style: normal; }
-#samenbord button {
-  font: 16px 'VT323', monospace;
-  padding: 0 6px;
-  color: #1a1423;
-  background: #f2b33d;
-  border: 2px solid #000;
+#samenbord button.uit {
+  flex: none;
+  width: 26px; height: 26px;
+  margin: 2px 0;
+  padding: 0;
+  font: bold 24px/22px Arial, sans-serif;
+  color: #fff;
+  background: #c0434a;
+  border: 2px solid #1a1423;
+  border-radius: 50%;
   cursor: pointer;
 }
-#samenbord button.uit { background: #5a4a50; color: #efeae0; }
 
 /* Wie is er online (src/samen/HalMenu.js) */
 #halknop {
