@@ -124,7 +124,7 @@ const LIJST = [
   { naam: 'Lobby', level: 'Zuidoost', b: 32, h: 18, kleur: 0x5a3a24, levens: 2, knuffel: 'ko', pogoBaar: true, koOnderaan: true,
     zwaartekracht: false, botst: false, hoogte: 44, gedrag: [lobbyVlucht()] },
   // Vieze scooter: rijdt tussen de supporters door, alleen te ontwijken. Drie verschillende.
-  { naam: 'Scooter', level: 'Zuidoost', b: 44, h: 44, kleur: 0x6a3a2a, levens: 1, onkwetsbaar: true, pogoBaar: false, knuffel: false,
+  { naam: 'Scooter', level: 'Zuidoost', b: 40, h: 34, kleur: 0x6a3a2a, levens: 1, onkwetsbaar: true, pogoBaar: false, knuffel: false,
     art: ['vijand_Scooter1', 'vijand_Scooter2', 'vijand_Scooter3'], gedrag: [scooterStroom()] },
   // Rendementdenker: brein in een pak, laadt op en stuurt een zigzaggende groene grafiekpijl op je af.
   { naam: 'Rendementdenker', level: 'Zuidoost', b: 18, h: 34, kleur: 0xc43a6a, levens: 3, knuffel: 'ko', pogoBaar: true,
