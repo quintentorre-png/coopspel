@@ -322,9 +322,9 @@
    "strook": "nd_tuin",
    "frames": [
     0,
-    1
+    8
    ],
-   "fps": 1.5,
+   "fps": 6,
    "herhaal": true
   },
   "nd_visser_stil": {

@@ -466,7 +466,7 @@
    "strook": "zo_steward",
    "frames": [
     0,
-    11
+    8
    ],
    "fps": 6,
    "herhaal": true
@@ -475,7 +475,7 @@
    "strook": "zo_bewoonster",
    "frames": [
     0,
-    11
+    8
    ],
    "fps": 6,
    "herhaal": true
@@ -484,7 +484,7 @@
    "strook": "zo_sjaal",
    "frames": [
     0,
-    11
+    8
    ],
    "fps": 6,
    "herhaal": true

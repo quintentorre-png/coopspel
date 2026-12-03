@@ -79,7 +79,7 @@ export const oost5 = {
   ],
   vanzelfPraten: [1],
   uitroep: [1],
-  praters: ['oost5_bewoonster', 'oost5_bewoner'],
+  praters: ['oost5_bewoonster'],   // Q 3-12: keuken-buurvrouw (oost5_bewoner) uit het spel
   kaart: [
     "                                                                                                    ",
     "                                                                                                    ",
@@ -131,7 +131,7 @@ export const oost5 = {
     "##                        o o o o                                                                 ##",
     "##                                                                                                ##",
     "##                                                                                                ##",
-    "##  P   N                                           N           C                                 ##",
+    "##  P   N                                                       C                                 ##",
     "####################################################################################################",
     "####################################################################################################"
   ],
@@ -146,11 +146,6 @@ export const oost5 = {
       { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'Gelukkig, je bent er! Welkom in De Nieuwe Meent. Maar kijk uit: we zijn niet alleen vannacht.' },
       { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'De Oude Economie zit boven op ons dak, in de daktuin. Twee witte handschoenen en een hoge hoed. Hij wil dat dit huis weer gewoon handelswaar wordt.' },
       { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'Zijn handlangers zijn overal in het trappenhuis. Klim naar boven, verdieping voor verdieping. Wij houden hier beneden de deur dicht.' },
-    ],
-    [ // 2 bewoner in de gemeenschappelijke keuken
-      { spreker: 'Buurvrouw', portret: 'portret_oost5_bewoner', tekst: 'Kijk, stekjes voor de daktuin! Hier in de keuken eten we elke week samen. Met z\'n allen, jong en oud.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost5_bewoner', tekst: 'Dit huis hebben we samen gebouwd, van hout. Het is van ons allemaal: een wooncoöperatie. Er komt nooit een belegger aan te pas.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost5_bewoner', tekst: 'Niemand verdient aan onze huur. Daarom blijft het betaalbaar, ook voor wie na ons komt. Dat kan De Oude Economie niet uitstaan.' },
     ],
   ],
 };

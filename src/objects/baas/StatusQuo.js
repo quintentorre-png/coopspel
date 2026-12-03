@@ -20,6 +20,7 @@ import { toonBaasNaam } from '../../ui/BaasNaam.js';
 import { startVoorfase, voorfaseNodig } from '../../systems/StatusQuoVoid.js';
 import { laadVormen, naarBol, naarLeegte, werkDonkerBij, ligNeer, werkAfmakenBij, afmaakSlag, afmaakBliksem } from './sqVormen.js';
 import { startLeegte, aanvalLeegte, werkLeegteBij, naLeegte, startGrond, aanvalGrond, werkGrondBij, naGrond } from './sqLeegte.js';
+const GOLFMATEN = [[28, 22], [35, 28], [42, 33], [49, 38], [56, 44]];
 
 const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 const MAP = 'assets/centraal3/statusquo/';
@@ -55,13 +56,13 @@ function tekenDas(s, d) {
     d.punten.push([d.x0 + d.k * afst, y]);
   }
   const lijn = (dik, kleur) => { g.lineStyle(dik, kleur, 1).beginPath(); g.moveTo(d.punten[0][0], d.punten[0][1]); d.punten.forEach(([x, y]) => g.lineTo(x, y)); g.strokePath(); };
-  lijn(9, 0x1a1423); lijn(6, 0xc8303a);
+  lijn(8, 0x1a1423); lijn(6, 0xc8303a);   // Q 3-12: rand 1 px, net als de rest van het spel
   g.lineStyle(1, 0xf2707a, 1).beginPath(); g.moveTo(d.punten[0][0], d.punten[0][1] - 2); d.punten.forEach(([x, y]) => g.lineTo(x, y - 2)); g.strokePath();
   for (let i = 2; i < d.punten.length - 1; i += 3) {           // schuine strepen van het dassenpatroon
     const [x, y] = d.punten[i];
     g.lineStyle(2, 0x7a1a24, 1).lineBetween(x - 2 * d.k, y + 3, x + 2 * d.k, y - 3);
   }
-  g.fillStyle(0x1a1423, 1).fillCircle(d.punten[0][0], d.punten[0][1], 5);       // de knoop
+  g.fillStyle(0x1a1423, 1).fillCircle(d.punten[0][0], d.punten[0][1], 4);       // de knoop
   g.fillStyle(0xa8222c, 1).fillCircle(d.punten[0][0], d.punten[0][1], 3);
   if (d.punt) {
     const [xa, ya] = d.punten[d.punten.length - 2]; const [xb, yb] = d.punten[d.punten.length - 1];
@@ -96,6 +97,8 @@ function laad(scene, klaar) {
   los('sq_masker'); los('sq_das'); los('sq_daspunt'); los('sq_muur');
   if (laadVormen(scene, MAP)) nodig = true;
   if (!scene.textures.exists('sq_golf')) { L.spritesheet('sq_golf', `${MAP}sq_golf.png`, { frameWidth: 28, frameHeight: 22 }); nodig = true; }
+  // Q 3-12: de groeiende schokgolf in 5 maten, elk op ware grootte getekend met 1 px rand (nooit opschalen).
+  GOLFMATEN.forEach(([w, h], i) => { if (!scene.textures.exists(`sq_golf_${i}`)) { L.spritesheet(`sq_golf_${i}`, `${MAP}sq_golf_${i}.png`, { frameWidth: w, frameHeight: h }); nodig = true; } });
   strook('statusquo_normaal_taunt', 96);
   ['overgang_normaal_f1', 'overgang_f2_f3', 'verslagen'].forEach((k) => strook(`statusquo_${k}`));
   // Q 3-12: overgang fase 1 -> 2 op een breed vak (200x160), zodat het jasje en de koffer nooit tegen de rand komen.
@@ -115,7 +118,8 @@ function laad(scene, klaar) {
     maak('sq_verslagen', 'statusquo_verslagen', 9, 0);
     maak('sq_f1_koffer', 'statusquo_f1_koffer', 14, 0);
     maak('sq_f1_knip', 'statusquo_f1_knip', 20, 0);
-    maak('sq_f2_zweep', 'statusquo_f2_zweep', 19, 0);
+    // Q 3-12: 0,4 sec langer opladen: de das zwaait langer boven zijn hoofd (beeld 3 t/m 5 blijven elk 0,13 sec langer staan).
+    if (!A.exists('sq_f2_zweep') && scene.textures.exists('statusquo_f2_zweep')) A.create({ key: 'sq_f2_zweep', frames: fr('statusquo_f2_zweep').map((f, i) => (i >= 3 && i <= 5 ? { ...f, duration: 133 } : f)), frameRate: 19, repeat: 0 });
     maak('sq_f2_storm', 'statusquo_f2_storm', 16, -1);
     maak('sq_f3_maskers', 'statusquo_f3_maskers', 14, 0);
     const deel = (key, tex, van, tot, fps, rep) => { if (!A.exists(key) && scene.textures.exists(tex)) A.create({ key, frames: A.generateFrameNumbers(tex, { start: van, end: tot }), frameRate: fps, repeat: rep }); };
@@ -412,7 +416,7 @@ class StatusQuo {
     else if (a === 'sprong') { this.t = 0.36; this.toon('statusquo_f1_telegraph', 'sq_f1_hurk'); }
     else if (a === 'slaan') { this.t = 0.36; this.toon('statusquo_f1_telegraph', 'sq_f1_slaan'); }   // frame 4 (de klap) valt op het einde van de aankondiging
     else if (a === 'oproepen') { this.t = 0.45; if (this.fase === 1) this.toon('statusquo_f1_oproepen', 'sq_f1_knip'); else this.toon(`statusquo_f${this.fase}_telegraph`); }
-    else if (a === 'zweep') { this.t = 0.5; this.toon('statusquo_f2_telegraph', 'sq_f2_zweep'); }
+    else if (a === 'zweep') { this.t = 0.9; this.toon('statusquo_f2_telegraph', 'sq_f2_zweep'); }
     else if (a === 'storm') { this.t = 0.56; this.toon('statusquo_f2_telegraph', 'sq_f2_aanloop'); }   // als een stier: kop omlaag, voet schrapen
     else if (a === 'maskers') { this.t = 0.6; this.zweef(true, this.vloer + 12); this.toon('statusquo_f3_telegraph', 'sq_f3_maskers'); }
     else if (a === 'grijs') startGrond(this);   // Q 2-12: de grondaanval van fase 3 met echte waarschuwing (sqLeegte.js)
@@ -545,7 +549,10 @@ class StatusQuo {
         // Q 2-12: hoe verder de schokgolf komt, hoe groter hij wordt (tot 2x).
         d.x += d.k * 230 * dt;
         const groot = Math.min(2, 1 + Math.abs(d.x - (d.x0 ?? d.x)) / 120);
-        d.beeld.setPosition(d.x, this.vloer + 1); if (d.beeld.setScale) d.beeld.setScale(Math.round(groot * 4) / 4);
+        d.beeld.setPosition(d.x, this.vloer + 1);
+        const maat = `sq_golf_${Math.round((groot - 1) * 4)}`;
+        if (d.beeld.setTexture && s.textures.exists(maat)) { if (d.beeld.anims) d.beeld.anims.stop(); d.beeld.setTexture(maat, Math.floor(s.time.now / 83) % 4); }
+        else if (d.beeld.setScale) d.beeld.setScale(Math.round(groot * 4) / 4);
         const hoog = 22 * groot;   // een grotere golf raakt ook wie er laag boven springt
         if (!this.over && Math.abs(held.x - d.x) < 9 * groot && held.body.bottom > this.vloer - hoog * 0.75 && held.raak(d.x - d.k * 20)) s.hud.werkBij();
         if (d.t <= 0 || d.x < this.van || d.x > this.tot) { d.beeld.destroy(); return false; }
