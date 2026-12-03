@@ -85,7 +85,9 @@
   "portret_nd_toon": "portretten/portret_nd_toon.png",
   "portret_nd_pont": "portretten/portret_nd_pont.png",
   "ding_sluisdeur_hoog": "dingen/sluisdeur_hoog.png",
-  "portret_voedselverspillers": "portretten/portret_voedselverspillers.png"
+  "portret_voedselverspillers": "portretten/portret_voedselverspillers.png",
+  "ding_sluisdeur_paneel": "dingen/sluisdeur_paneel.png",
+  "ding_sluisdeur_kap": "dingen/sluisdeur_kap.png"
  },
  "stroken": {
   "water": {

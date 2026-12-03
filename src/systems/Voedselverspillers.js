@@ -37,6 +37,11 @@ class VoedselverspillersGevecht {
     this.fase = 'wacht';
     this.t = 0;
     scene.voedselverspillers = this;
+    // In het water gevallen tijdens het gevecht? Dan terug op de schutboot, niet buiten de sluisdeur (Q 3-12).
+    scene.verdrinkPlek = () => {
+      const bt = this.fase === 'gevecht' && this.boot();
+      return bt ? { x: bt.x, y: bt.body.top - 1 } : null;
+    };
     this.maakWater();
     // Voor het filmpje: de supermarkt staat er al, als gewoon plaatje (nog geen vijand).
     this.beeld = this.maakBeeld();
@@ -124,6 +129,16 @@ class VoedselverspillersGevecht {
       this.camera();
       this.blijfOpBoot();
       this.tekenBalk();
+      // Toch links van de deur beland (bijv. teruggezet na een plons)? Dan zakt de deur, anders zit je buitengesloten.
+      // Kom je terug de kolk in, dan gaat hij weer omhoog.
+      if (h.x < this.links - 48) this.muurNeer(true);
+      // Boven het level uit (met muursprongen) kom je er ook niet overheen: de deur is daar net zo goed.
+      else if (this.muur && h.body.left < this.links) {
+        const d = this.links - h.body.left;
+        h.x += d; h.body.x += d;
+        if (h.body.velocity.x < 0) h.setVelocityX(0);
+      }
+      else if (!this.muur && h.x >= this.links + 10 && h.opGrond) this.muurOp();
       if (this.sm && (this.sm.ko || !this.sm.active)) this.gewonnen();
       return;
     }
@@ -198,6 +213,7 @@ class VoedselverspillersGevecht {
   filmpje() {
     const s = this.scene; const h = s.held;
     this.fase = 'film';
+    this.muurOp();
     s.inGesprek = true; s.filmBezig = true;
     s.physics.pause();
     h.setVelocity(0, 0);
@@ -310,6 +326,7 @@ class VoedselverspillersGevecht {
     const s = this.scene;
     if (this.fase === 'opnieuw') this.maakBalk(true);
     this.fase = 'gevecht';
+    this.muurOp();
     this.t = 0; this.stand = 'laag';
     if (this.beeld) { this.beeld.destroy(); this.beeld = null; }
     if (!this.sm || !this.sm.active) this.sm = s.vijanden.zetNeer('Voedselverspillers', this.x, this.kadeY);
@@ -318,6 +335,7 @@ class VoedselverspillersGevecht {
   gewonnen() {
     const s = this.scene;
     this.fase = 'klaar';
+    this.muurNeer();
     this.tekenBalk();
     this.camera(true);
     s.time.delayedCall(700, () => { this.balkWeg(); this.naamWeg(); });
@@ -337,6 +355,64 @@ class VoedselverspillersGevecht {
     this.beeld = this.maakBeeld();
     this.fase = 'opnieuw';
     this.zetPeil(this.laag);
+    this.muurNeer(true);
+  }
+
+  // Q 3-12: de sluisdeur schuift helemaal omhoog zodra het gevecht begint, tot boven uit beeld. Zo loop je de
+  // fight niet meer uit (over de deur en de trap af). Pas als hij knock-out is, zakt de deur weer.
+  // De deur zelf is het rechterstuk van sluisdeur_hoog: 48 pixels breed, direct links van de kolk.
+  muurOp() {
+    if (this.muur) return;
+    const s = this.scene;
+    const x = this.links - 24; const boven = this.kadeY - TEGEL;   // bovenkant van de deur (rij 26, hier sta je op)
+    const voet = boven + 12;   // onderkant van de kap van de getekende deur: daar beginnen de panelen
+    // Tot ruim boven de bovenrand van het level, en een heel aantal panelen (36 hoog), dan sluit de naad onderaan precies.
+    const H = Math.ceil((voet + 96) / 36) * 36;
+    const paneel = s.textures.exists('ding_sluisdeur_paneel');
+    const ts = paneel ? s.add.tileSprite(x, voet, 48, 1, 'ding_sluisdeur_paneel').setOrigin(0.5, 1).setDepth(-1)
+      : s.add.rectangle(x, voet, 48, 1, 0x26232b).setOrigin(0.5, 1).setDepth(-1);
+    const kap = s.textures.exists('ding_sluisdeur_kap') ? s.add.image(x, voet, 'ding_sluisdeur_kap').setOrigin(0.5, 1).setDepth(-1) : null;
+    // Vaste (onzichtbare) tegels in de kolommen van de deur, van de bovenrand van het level tot op de oude deur.
+    // Tegels en geen los raakvlak: dan zie je ook geen richel meer om je aan op te trekken.
+    const laag = s.lvl.laag; const tegels = [];
+    const k1 = Math.floor(this.links / TEGEL) - 1;
+    for (let tx = k1 - 2; tx <= k1; tx++) {
+      for (let ty = 0; ty < Math.floor(boven / TEGEL); ty++) {
+        if (laag.getTileAt(tx, ty)) continue;
+        const t = laag.putTileAt(1, tx, ty); t.setVisible(false); t.setCollision(true, true, true, true); tegels.push(t);
+      }
+    }
+    this.muur = { ts, kap, tegels, voet };
+    // Omhoog: de panelen schuiven mee met de kap, er komt geen gat.
+    const st = { hoe: 1 };
+    this.muur.tween = s.tweens.add({
+      targets: st, hoe: H, duration: 1400, ease: 'Sine.inOut',
+      onUpdate: () => this.zetMuur(st.hoe),
+    });
+    s.cameras.main.shake(1400, 0.002);
+    geluid.effect('klonk', { toon: 0.5 });
+  }
+
+  zetMuur(hoe) {
+    const m = this.muur; if (!m) return;
+    m.ts.height = Math.max(1, hoe);   // het patroon hangt aan de bovenkant: de panelen schuiven mee omhoog
+    if (m.kap) m.kap.y = m.voet - hoe;
+  }
+
+  muurNeer(meteen = false) {
+    const m = this.muur; if (!m) return;
+    this.muur = null;
+    const s = this.scene;
+    if (m.tween) m.tween.stop();
+    m.tegels.forEach((t) => s.lvl.laag.removeTileAt(t.x, t.y));
+    const weg = () => { m.ts.destroy(); if (m.kap) m.kap.destroy(); };
+    if (meteen) { weg(); return; }
+    const st = { hoe: m.ts.height };
+    s.tweens.add({
+      targets: st, hoe: 1, duration: 1600, delay: 900, ease: 'Sine.inOut',
+      onUpdate: () => { m.ts.height = Math.max(1, st.hoe); if (m.kap) m.kap.y = m.voet - st.hoe; },
+      onComplete: weg,
+    });
   }
 }
 

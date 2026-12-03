@@ -189,7 +189,9 @@ export function startVerdrinken(scene, naAfloop) {
       // Dan terug bij dat checkpoint in plaats van helemaal terug naar de kade (Q 1-12).
       const cp = scene.checkpoint; const vp = scene.veiligePlek;
       // Altijd nog langs veiligBij: nooit vlak naast het water terugkomen (Q 1-12).
-      const plek = veiligBij(scene, vp && !(cp && cp.x > vp.x + 32) ? vp : cp);
+      // Een minibaasgevecht kan zelf een plek opgeven (De Voedselverspillers: terug op de schutboot, binnen de arena).
+      const arenaPlek = scene.verdrinkPlek && scene.verdrinkPlek();
+      const plek = arenaPlek || veiligBij(scene, vp && !(cp && cp.x > vp.x + 32) ? vp : cp);
       held.body.enable = true;
       held.setPosition(plek.x, plek.y);
       held.setVelocity(0, 0);
