@@ -14,7 +14,7 @@ const DIEP = 31;   // boven het donker
 export function laadVormen(scene, MAP) {
   const L = scene.load; let nodig = false;
   const strook = (k, b) => { if (!scene.textures.exists(k)) { L.spritesheet(k, `${MAP}${k}.png`, { frameWidth: b, frameHeight: b }); nodig = true; } };
-  strook('sq_bol', 128); strook('sq_void', 160); strook('sq_void_klauw', 160); strook('sq_piek', 64);
+  strook('sq_bol', 128); strook('sq_void', 160); strook('sq_void_klauw', 160); strook('sq_void_roep', 160); strook('sq_void_au', 160); strook('sq_piek', 64);
   ['sq_pak', 'sq_ligt'].forEach((k) => { if (!scene.textures.exists(k)) { L.image(k, `${MAP}${k}.png`); nodig = true; } });
   return nodig;
 }

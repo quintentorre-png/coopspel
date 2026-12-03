@@ -138,7 +138,10 @@ function laad(scene, klaar) {
     deel('sq_scheur_gloei', 'sq_scheur', 5, 7, 10, -1);
     maak('sq_golf', 'sq_golf', 12, -1);
     maak('sq_bol', 'sq_bol', 10, -1);
-    maak('sq_void', 'sq_void', 8, -1);
+    maak('sq_void', 'sq_void', 12, -1);   // Q 3-12: 16 beelden, ademt, rook kronkelt, ogen gloeien
+    deel('sq_void_heffen', 'sq_void_roep', 0, 5, 8, 0);   // armen omhoog (aankondiging handen/schedels)
+    deel('sq_void_slaan', 'sq_void_roep', 6, 11, 14, 0);  // klauwen de grond in
+    maak('sq_void_au', 'sq_void_au', 16, 0);
     maak('sq_void_klauw', 'sq_void_klauw', 16, 0);
     maak('sq_piek', 'sq_piek', 12, -1);
     klaar();
@@ -230,7 +233,7 @@ class StatusQuo {
     // Net geraakt: de au-animatie speelt even uit voor hij weer gewoon staat of loopt.
     if (this.auTot > this.scene.time.now && (!anim || /_(stil|lopen)$/.test(anim))) return;
     if (this.fase >= 3 && this.nieuweVorm) {
-      const k = this.fase === 3 ? 'sq_bol' : (anim === 'sq_void_klauw' ? anim : 'sq_void');
+      const k = this.fase === 3 ? 'sq_bol' : (anim && anim.startsWith('sq_void') && this.scene.anims.exists(anim) ? anim : 'sq_void');
       if (this.scene.anims.exists(k) && (!this.beeld.anims.currentAnim || this.beeld.anims.currentAnim.key !== k || !this.beeld.anims.isPlaying)) this.beeld.play(k);
       return;
     }
@@ -334,6 +337,11 @@ class StatusQuo {
     if (this.beeld.x < minX || this.beeld.x > maxX) {
       this.beeld.x = Phaser.Math.Clamp(this.beeld.x, minX, maxX);
       if (this.actie === 'storm' && this.deel === 'aanval') this.suf();
+    }
+    // Q 3-12: in fase 4 kijkt de leegte je altijd aan (behalve midden in een klauwhaal), met een klein randje zodat hij niet zenuwachtig omklapt.
+    if (this.fase === 4 && !this.over && !(this.L && this.L.soort === 'klauw' && this.deel === 'aanval')) {
+      const dx = this.held.x - this.beeld.x;
+      if (Math.abs(dx) > 10) this.richting = dx < 0 ? -1 : 1;
     }
     if (this.beeld.setFlipX) this.beeld.setFlipX(this.richting < 0);
 
@@ -656,6 +664,11 @@ class StatusQuo {
     if (this.fase <= 2 && this.sprite && s.anims.exists(au) && !['tele', 'aanval'].includes(this.deel) && !this.inSprong && this.actie !== 'storm') {
       this.auTot = 0; this.toon(null, au); this.auTot = s.time.now + 320;
       this.beeld.once('animationcomplete', (an) => { if (an.key === au && !this.over && this.deel !== 'tele' && this.deel !== 'aanval') { this.auTot = 0; this.stil(); } });
+    }
+    // Q 3-12: fase 4 deinst de leegte echt terug (rook spat even uiteen).
+    if (this.fase === 4 && s.anims.exists('sq_void_au') && !['tele', 'aanval'].includes(this.deel) && this.beeld.play) {
+      this.beeld.play('sq_void_au');
+      this.beeld.once('animationcomplete', (an) => { if (an.key === 'sq_void_au' && !this.over && this.fase === 4 && this.deel !== 'tele' && this.deel !== 'aanval') this.beeld.play('sq_void'); });
     }
     if (this.beeld.setScale) {
       const sx = this.beeld.scaleX, sy = this.beeld.scaleY;
