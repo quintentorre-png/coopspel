@@ -60,6 +60,9 @@ export const zuidoost2 = {
     { naam: 'Gierigaard', x: 167, vloer: 20.75 },
     { naam: 'Gierigaard', x: 188, vloer: 20.75 },
     { naam: 'Rendementdenker', x: 56, vloer: 29.0 },
+    // Q 3-12: nog twee rendementdenkers boven op de daken van de honingraatflats.
+    { naam: 'Rendementdenker', x: 90, vloer: 19.94 },
+    { naam: 'Rendementdenker', x: 116, vloer: 23.31 },
     { naam: 'Datacentrale', x: 64, vloer: 25.625 },
     { naam: 'Datacentrale', x: 86, vloer: 30.688 },
     { naam: 'Rendementdenker', x: 98, vloer: 25.625 },
