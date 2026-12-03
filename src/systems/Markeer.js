@@ -7,7 +7,8 @@
 // Mist er een naam? Zet hem in de lijst hieronder, dan werkt het overal tegelijk.
 // In tekstwolkjes boven iemands hoofd worden de markeringen gewoon weggehaald (zonder kleur).
 
-export const KLEUR = { v: '#ff6b6b', o: '#f2b33d', p: '#7fe08a', k: '#7cc8ff' };
+// h = hoop (Q 3-12): fel wit met een gloed, zodat het ook in de zwart-witte wereld opvalt.
+export const KLEUR = { v: '#ff6b6b', o: '#f2b33d', p: '#7fe08a', k: '#7cc8ff', h: '#ffffff' };
 
 // Eigennamen: hoofdletters precies zo. Langste eerst wint vanzelf.
 const NAMEN = {
@@ -37,6 +38,8 @@ const regels = [];
 Object.entries(NAMEN).forEach(([soort, lijst]) => lijst.forEach((n) => regels.push({ soort, bron: ontsnap(n), lang: n.length, vlag: '' })));
 VIJANDWOORDEN.forEach((w) => regels.push({ soort: 'v', bron: w, lang: w.replace(/[^a-z]/g, '').length, vlag: 'i' }));
 KRACHTWOORDEN.forEach((w) => regels.push({ soort: 'k', bron: w, lang: w.length, vlag: 'i' }));
+// Hoop (Q 3-12): "Radicale Hoop" en ook los "hoop" krijgen hun eigen gloed.
+['radicale hoop', 'hoop'].forEach((w) => regels.push({ soort: 'h', bron: w, lang: w.length + 100, vlag: 'i' }));
 regels.sort((a, b) => b.lang - a.lang);
 const PATROON = regels.map((r) => ({ ...r, re: new RegExp(`(?<![${LETTER}])(?:${r.bron})(?![${LETTER}])`, `g${r.vlag}`) }));
 
@@ -45,7 +48,7 @@ export function markeer(invoer) {
   let tekst = '';
   const stukken = [];
   // 1. eigen markeringen [v:...]
-  const hand = /\[([vopk]):([^\]]+)\]/g;
+  const hand = /\[([vopkh]):([^\]]+)\]/g;
   let laatste = 0; let m;
   while ((m = hand.exec(invoer))) {
     tekst += invoer.slice(laatste, m.index);
@@ -68,4 +71,4 @@ export function markeer(invoer) {
 }
 
 // Voor tekstwolkjes: alleen de markeringen weg.
-export function kaal(tekst) { return String(tekst).replace(/\[([vopk]):([^\]]+)\]/g, '$2'); }
+export function kaal(tekst) { return String(tekst).replace(/\[([vopkh]):([^\]]+)\]/g, '$2'); }

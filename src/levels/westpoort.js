@@ -24,7 +24,7 @@ export const westpoort = {
     depri: true,
     glitchVanaf: 44,
     duwers: [2, 3, 4, 7, 8],
-    lopers: { 2: [8, 31], 4: [12, 28], 7: [20, 37] },
+    lopers: { 2: [8, 31], 3: [14, 21, 16], 4: [12, 28], 7: [20, 37], 8: [74, 79, 14] },   // [van, tot, snelheid]: teamleider en bushalte sloffen
     mompel: { totX: 44 },   // Q 3-12: op de achtergrond zegt steeds iemand dat dit normaal is
   }),
   // Q 2-12: je computer met tien ongelezen saaie mails. Allemaal openen (Q 2-12), anders stuurt de collega je terug.
@@ -47,21 +47,21 @@ export const westpoort = {
   // Q 3-12: kantoormensen die gewoon hun ding doen (niet in de maat) en op de achtergrond mompelen.
   omstanders: [
     // 4e: je afdeling
-    { x: 16, vloer: 13, figuur: 'wp_headset', zegt: 'Goedemorgen, u spreekt met de klantenservice. Nee, dat kan niet anders.', wie: 'Klantenservice' },
-    { x: 21, vloer: 13, figuur: 'wp_stapel', spiegel: true, bezig: 'krant', zegt: 'Formulieren. Voor de formulieren.', wie: 'Archivaris' },
-    { x: 27, vloer: 13, figuur: 'wp_pak_c', zegt: 'Ik zit hier al elf jaar. Op dezelfde stoel. Fijne stoel.', wie: 'Pakmens' },
-    { x: 33, vloer: 13, figuur: 'wp_stagiair', spiegel: true, bezig: 'telefoon', zegt: 'Onbetaalde stage. Goed voor je cv, zeggen ze.', wie: 'Stagiair' },
+    { x: 16, vloer: 13, figuur: 'wp_headset', bezig: 'eigen', zegt: 'Goedemorgen, u spreekt met de klantenservice. Nee, dat kan niet anders.', wie: 'Klantenservice' },
+    { x: 21, vloer: 13, figuur: 'wp_stapel', spiegel: true, bezig: 'eigen', zegt: 'Formulieren. Voor de formulieren.', wie: 'Archivaris' },
+    { x: 27, vloer: 13, figuur: 'wp_pak_c', bezig: 'sloffen', zegt: 'Ik zit hier al elf jaar. Op dezelfde stoel. Fijne stoel.', wie: 'Pakmens' },
+    { x: 33, vloer: 13, figuur: 'wp_stagiair', spiegel: true, bezig: 'eigen', zegt: 'Onbetaalde stage. Goed voor je cv, zeggen ze.', wie: 'Stagiair' },
     // 3e: prestatiemeting. Een rij bij de prikklok, iemand die zijn uren telt.
-    { x: 10, vloer: 20, figuur: 'wp_pak_c', spiegel: true, zegt: 'In de rij voor de prikklok. Elke ochtend. Heerlijk vast.', wie: 'Pakmens' },
-    { x: 12, vloer: 20, figuur: 'wp_headset', spiegel: true, bezig: 'telefoon', zegt: 'Mijn wc-pauzes worden gemeten. Dat is goed voor de cijfers.', wie: 'Medewerker' },
-    { x: 25, vloer: 20, figuur: 'wp_stagiair', bezig: 'telefoon', zegt: 'Mijn score is 3,2. Van de 10. Dat is prima, zegt de app.', wie: 'Stagiair' },
-    { x: 36, vloer: 20, figuur: 'wp_stapel', spiegel: true, zegt: 'Lunch aan je bureau. Dan hoef je niet te praten.', wie: 'Archivaris' },
+    { x: 10, vloer: 20, figuur: 'wp_pak_c', spiegel: true, bezig: 'sloffen', ruimte: 1, zegt: 'In de rij voor de prikklok. Elke ochtend. Heerlijk vast.', wie: 'Pakmens' },
+    { x: 12, vloer: 20, figuur: 'wp_headset', spiegel: true, bezig: 'eigen', zegt: 'Mijn wc-pauzes worden gemeten. Dat is goed voor de cijfers.', wie: 'Medewerker' },
+    { x: 25, vloer: 20, figuur: 'wp_stagiair', bezig: 'eigen', zegt: 'Mijn score is 3,2. Van de 10. Dat is prima, zegt de app.', wie: 'Stagiair' },
+    { x: 36, vloer: 20, figuur: 'wp_stapel', spiegel: true, bezig: 'eigen', zegt: 'Lunch aan je bureau. Dan hoef je niet te praten.', wie: 'Archivaris' },
     // 2e: vergaderen
-    { x: 8, vloer: 27, figuur: 'wp_pak_c', zegt: 'Deze vergadering had een mail kunnen zijn. Die mail had een vergadering kunnen zijn.', wie: 'Pakmens' },
-    { x: 10, vloer: 27, figuur: 'wp_pak_e', spiegel: true, zegt: 'Ja. Ja. Helemaal mee eens. Waar ging het over?', wie: 'Pakmens' },
+    { x: 8, vloer: 27, figuur: 'wp_pak_c', bezig: 'sloffen', zegt: 'Deze vergadering had een mail kunnen zijn. Die mail had een vergadering kunnen zijn.', wie: 'Pakmens' },
+    { x: 10, vloer: 27, figuur: 'wp_pak_e', spiegel: true, bezig: 'sloffen', ruimte: 1, zegt: 'Ja. Ja. Helemaal mee eens. Waar ging het over?', wie: 'Pakmens' },
     { x: 23, vloer: 27, figuur: 'wp_headset', bezig: 'eigen', zegt: 'Flexplek? Ik heb al drie jaar geen plek. Heel flexibel.', wie: 'Medewerker' },
     // begane grond
-    { x: 20, vloer: 34, figuur: 'wp_stapel', bezig: 'krant', zegt: 'Er is geen alternatief. Dat staat hier in de krant.', wie: 'Archivaris' },
+    { x: 20, vloer: 34, figuur: 'wp_stapel', bezig: 'eigen', zegt: 'Er is geen alternatief. Stond in de nieuwsbrief.', wie: 'Archivaris' },
   ],
   vanzelfPraten: [1],
   bordjes: [
@@ -116,17 +116,17 @@ export const westpoort = {
       { spreker: 'Collega', tekst: 'Dit is normaal. Zo gaat het nou eenmaal.' },
     ],
     [ // 2 pakmens op de 3e, op weg naar de prikklok
-      { spreker: 'Pakmens', tekst: 'Inklokken. Uitklokken. En tussendoor: klokken.' },
-      { spreker: 'Pakmens', tekst: 'Zwart-wit. Alle kleuren die ik nodig heb!' },
+      { portret: 'portret_wp_pak_d', spreker: 'Pakmens', tekst: 'Inklokken. Uitklokken. En tussendoor: klokken.' },
+      { portret: 'portret_wp_pak_d', spreker: 'Pakmens', tekst: 'Zwart-wit. Alle kleuren die ik nodig heb!' },
     ],
     [ // 3 teamleider met de KPI's
-      { spreker: 'Teamleider', tekst: 'Goedemorgen team! Vandaag meten we hoe vaak we meten.' },
-      { spreker: 'Teamleider', tekst: 'De lijn gaat omlaag. Dat betekent: harder werken. Of minder mensen. Of allebei.' },
-      { spreker: 'Teamleider', tekst: 'Dit is hoe het hoort. Het kan niet anders!' },
+      { portret: 'portret_wp_pak_b', spreker: 'Teamleider', tekst: 'Goedemorgen team! Vandaag meten we hoe vaak we meten.' },
+      { portret: 'portret_wp_pak_b', spreker: 'Teamleider', tekst: 'De lijn gaat omlaag. Dat betekent: harder werken. Of minder mensen. Of allebei.' },
+      { portret: 'portret_wp_pak_b', spreker: 'Teamleider', tekst: 'Dit is hoe het hoort. Het kan niet anders!' },
     ],
     [ // 4 pakmens die heen en weer loopt
-      { spreker: 'Pakmens', tekst: 'Geen tijd. Vergadering. Daarna nog een vergadering. Over de vergadering.' },
-      { spreker: 'Pakmens', tekst: 'De koffie is grijs. Alles is grijs. Prima toch?' },
+      { portret: 'portret_wp_pak_a', spreker: 'Pakmens', tekst: 'Geen tijd. Vergadering. Daarna nog een vergadering. Over de vergadering.' },
+      { portret: 'portret_wp_pak_a', spreker: 'Pakmens', tekst: 'De koffie is grijs. Alles is grijs. Prima toch?' },
     ],
     [ // 5 de manager
       { spreker: 'Manager', tekst: 'Waar ga jij heen? Het is pas negen uur. Ga zitten. Iedereen zit.' },
@@ -136,10 +136,10 @@ export const westpoort = {
       { spreker: 'Receptie', tekst: 'Naar buiten? Er is buiten niks. Alleen de haven. En daarachter... nou ja. Niks.' },
     ],
     [ // 7 pakmens bij de uitgang
-      { spreker: 'Pakmens', tekst: 'Uitgang is voor de lunch. Het is geen lunch.' },
+      { portret: 'portret_wp_pak_d', spreker: 'Pakmens', tekst: 'Uitgang is voor de lunch. Het is geen lunch.' },
     ],
     [ // 8 bij de bushalte
-      { spreker: 'Pakmens', tekst: 'De bus terug naar kantoor gaat om vijf uur. Elke dag. Voor altijd.' },
+      { portret: 'portret_wp_pak_e', spreker: 'Pakmens', tekst: 'De bus terug naar kantoor gaat om vijf uur. Elke dag. Voor altijd.' },
     ],
     [ // 9 vrachtwagenchauffeur: de eerste die twijfelt
       { spreker: 'Chauffeur', tekst: 'Jij ziet er ook niet vrolijk uit.' },

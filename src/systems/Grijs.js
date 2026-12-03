@@ -2,9 +2,11 @@
 //
 // In een level: systemen: [grijzeWereld({ ... })]
 //   kleurVan, kleurTot   (tegels) tussen deze x-en komt de kleur langzaam terug (Ruigoord). Zonder: alles grijs.
-//   glitchVanaf          (tegels) vanaf hier flitst de kleur af en toe even terug, steeds vaker naar rechts.
+//   glitchVanaf          (tegels) vanaf hier flitst de kleur af en toe even terug, steeds vaker en langer naar rechts.
+//   glitchTot            (tegels) hier zijn de flitsen het vaakst en langst (standaard glitchVanaf + 60).
 //   duwers               nummers (vanaf 1) van de 'N'-mensen die je wegduwen als je ze knuffelt of tegen ze aan loopt.
-//   lopers               { nr: [van, tot] } (tegels): die mensen lopen heen en weer (pakmensen op weg naar een vergadering).
+//   lopers               { nr: [van, tot, snelheid?] } (tegels): die mensen lopen heen en weer (pakmensen op weg naar een
+//                        vergadering). Met een lage snelheid sloffen ze (loopanimatie trager mee).
 //   depri                true: de held loopt langzaam en sjokkerig, met hangend hoofd.
 //   duwZinnen            wat een pakmens zegt als hij je wegduwt.
 //   mompel               { totX, zinnen }: op de achtergrond zegt steeds iemand in beeld iets deprimerends (Q 3-12:
@@ -45,7 +47,11 @@ class GrijzeWereld {
       p.duwt = true;
       p.geknuffeld = (h) => this.duw(p, h || held, zinnen[z++ % zinnen.length]);
       const loop = (o.lopers || {})[nr];
-      if (loop) { p.loopVan = loop[0] * TEGEL; p.loopTot = (loop[1] + 1) * TEGEL; p.loopKant = 1; p.setFlipX(false); }
+      if (loop) {
+        p.loopVan = loop[0] * TEGEL; p.loopTot = (loop[1] + 1) * TEGEL; p.loopKant = 1; p.setFlipX(false);
+        p.loopSnel = loop[2] || 38;
+        if (p.anims) p.anims.timeScale = Math.max(0.4, p.loopSnel / 38);
+      }
     });
   }
 
@@ -75,9 +81,10 @@ class GrijzeWereld {
     if (o.glitchVanaf != null && tx > o.glitchVanaf && !s.inGesprek) {
       this.volgendeGlitch -= dt;
       if (this.volgendeGlitch <= 0) {
-        const verder = Phaser.Math.Clamp((tx - o.glitchVanaf) / 60, 0, 1);
-        this.glitch = 0.08 + Math.random() * 0.18 + verder * 0.15;
-        this.volgendeGlitch = Phaser.Math.Linear(6, 1.6, verder) * (0.6 + Math.random() * 0.8);
+        const verder = Phaser.Math.Clamp((tx - o.glitchVanaf) / ((o.glitchTot ?? o.glitchVanaf + 60) - o.glitchVanaf), 0, 1);
+        // Q 3-12: kleur glitcht naar binnen, steeds vaker en steeds langer.
+        this.glitch = 0.08 + Math.random() * 0.15 + verder * (0.35 + Math.random() * 0.6);
+        this.volgendeGlitch = Phaser.Math.Linear(6, 0.9, verder) * (0.6 + Math.random() * 0.8);
         s.cameras.main.shake(70, 0.0025);
         if (Math.random() < 0.5) geluid.effect('munt', { toon: 0.5 + Math.random(), volume: 0.25 });
       }
@@ -92,7 +99,7 @@ class GrijzeWereld {
       if (!p.duwt) return;
       if (p.duwPauze > 0) p.duwPauze -= dt;
       if (p.loopVan != null && !s.inGesprek) {
-        p.x += p.loopKant * 38 * dt;
+        p.x += p.loopKant * p.loopSnel * dt;
         if (p.x > p.loopTot) { p.x = p.loopTot; p.loopKant = -1; }
         if (p.x < p.loopVan) { p.x = p.loopVan; p.loopKant = 1; }
         p.setFlipX(p.loopKant < 0);
