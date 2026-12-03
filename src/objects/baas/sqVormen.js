@@ -30,27 +30,38 @@ function inzuigen(sq, x, y, n = 18) {
 
 // ---------------------------------------------------------------- fase 2 -> 3
 export function naarBol(sq, klaar) {
-  const s = sq.scene; const oud = sq.beeld; const x = oud.x;
+  // Q 3-12: een echte cutscene, alles getekend (geen schalen, geen ronde rookbollen):
+  //   1. statusquo_naar3a: de bruut grijpt naar zijn hoofd en loopt leeg, zijn hoofd wordt zwarte rook die
+  //      opstijgt en het lege pak valt plat op de grond.
+  //   2. statusquo_naar3b: uit het pak krult een rookslierte omhoog, wordt een draaikolk, de bol, en de maskers
+  //      springen er een voor een uit.  (Art: art/centraal/sqr3/bouw3.py)
+  const s = sq.scene; const oud = sq.beeld; const x = oud.x; const cam = s.cameras.main;
   sq.filmAan();
   if (oud.stop) oud.stop();
   geluid.effect('geraakt', { toon: 0.3 });
-  s.tweens.add({ targets: oud, x: x + 3, duration: 45, yoyo: true, repeat: 11 });
-  const rookKlok = s.time.addEvent({ delay: 120, repeat: 10, callback: () => sq.rook(x, sq.vloer - 20, 3) });
-  s.time.delayedCall(1100, () => {
-    rookKlok.remove();
-    s.cameras.main.flash(220, 120, 20, 40); s.cameras.main.shake(500, 0.01);
-    // Het pak zakt in elkaar (de val-animatie), het hoofd stijgt eruit op als bol.
-    if (s.anims.exists('sq_verslagen')) oud.setScale(1).play('sq_verslagen');
-    const bol = s.add.sprite(x, sq.vloer - 50, 'sq_bol').setOrigin(0.5, 1).setDepth(9).setScale(0.1).setAlpha(0.2);
-    if (s.anims.exists('sq_bol')) bol.play('sq_bol');
-    geluid.effect('dash', { toon: 0.4 });
-    s.tweens.add({ targets: bol, scale: 1, alpha: 1, y: sq.vloer + 12, duration: 1300, ease: 'Back.out' });
-    s.time.delayedCall(1300, () => {
-      sq.pak = s.add.image(x, sq.vloer + 1, 'sq_pak').setOrigin(0.5, 1).setDepth(7).setFlipX(oud.flipX);
-      oud.destroy();
-      sq.beeld = bol; sq.nieuweVorm = true;
+  cam.flash(140, 255, 255, 255); cam.shake(300, 0.008);
+  const opBeeld = (spr, key, fn) => { const h = (a, fr) => { if (a.key === key) fn(fr.index); }; spr.on('animationupdate', h); spr.once('animationcomplete', () => spr.off('animationupdate', h)); };
+  oud.setScale(1); if (oud.clearTint) oud.clearTint();
+  oud.play('sq_naar3a');
+  opBeeld(oud, 'sq_naar3a', (i) => {
+    if (i === 6) { cam.shake(250, 0.006); geluid.effect('dash', { toon: 0.4 }); }                 // hij loopt leeg
+    if (i === 13) { cam.flash(120, 60, 40, 80); cam.shake(400, 0.012); geluid.effect('geraakt', { toon: 0.2 }); }   // hoofd wordt rook
+    if (i === 18) { cam.shake(200, 0.01); geluid.effect('geraakt', { toon: 0.5 }); }               // pak valt
+  });
+  oud.once('animationcomplete', () => {
+    sq.pak = s.add.image(x, sq.vloer + 1, 'sq_pak').setOrigin(0.5, 1).setDepth(7).setFlipX(oud.flipX);
+    oud.destroy();
+    const bol = s.add.sprite(x, sq.vloer + 12, 'statusquo_naar3b', 0).setOrigin(0.5, 1).setDepth(9).play('sq_naar3b');
+    sq.beeld = bol; sq.nieuweVorm = true;
+    geluid.effect('dash', { toon: 0.3 });
+    opBeeld(bol, 'sq_naar3b', (i) => {
+      if (i === 9) { cam.shake(300, 0.01); geluid.effect('dash', { toon: 0.6 }); }                // de bol is er
+      if (i === 12) { cam.flash(160, 255, 255, 255); cam.shake(500, 0.014); geluid.effect('geraakt', { toon: 0.35 }); }   // maskers springen eruit
+    });
+    bol.once('animationcomplete', () => {
+      if (s.anims.exists('sq_bol')) bol.play('sq_bol');
       sq.zweef(true, sq.vloer + 12);
-      s.time.delayedCall(250, () => { sq.filmUit(); klaar(); });
+      s.time.delayedCall(350, () => { sq.filmUit(); klaar(); });
     });
   });
 }
@@ -196,7 +207,7 @@ export function afmaakSlag(sq) {
   geluid.effect('raak'); s.hitStop && s.hitStop(120);
   s.cameras.main.flash(300, 255, 244, 176);
   const m = s.textures.exists('sq_masker') ? s.add.image(kop, sq.vloer - 12, 'sq_masker').setDepth(10) : s.add.circle(kop, sq.vloer - 12, 7, 0xf4efe4).setDepth(10);
-  s.tweens.add({ targets: m, y: m.y - 90, x: m.x + (l.flipX ? 30 : -30), angle: 720, duration: 900, ease: 'Quad.out' });
+  s.tweens.add({ targets: m, y: m.y - 90, x: m.x + (l.flipX ? 30 : -30), duration: 900, ease: 'Quad.out' });
   s.tweens.add({ targets: m, alpha: 0, delay: 700, duration: 500, onComplete: () => m.destroy() });
   s.tweens.add({ targets: l, alpha: 0, duration: 1000, delay: 300 });
   sq.munten(l.x, sq.vloer - 10, 16);
