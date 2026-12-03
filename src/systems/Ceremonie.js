@@ -29,7 +29,7 @@ import { schaduwmaatjes } from './Schaduwmaatjes.js';
 const WAVES = [
   { naam: 'Oost', soorten: [['Speculant', 3], ['Melker', 2], ['Wurgcontract', 2], ['Huizenbubbel', 2], ['Huisjeskoe', 1]], tegelijk: 5, doel: 12, pauze: 1.2,
     juich: 'Geen huis te koop hier. Wel een knuffel!' },
-  { naam: 'Zuidoost', soorten: [['Olievreter', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1], ['Olievat', 1]], tegelijk: 6, doel: 18, pauze: 1.1,
+  { naam: 'Zuidoost', soorten: [['Olievat', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1], ['Gierigaard', 1]], tegelijk: 6, doel: 18, pauze: 1.1,
     juich: 'Kijk, de ramen krijgen kleur!' },
   { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1],
     ['Supermarkt', 1]], tegelijk: 6, doel: 24, pauze: 1,

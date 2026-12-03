@@ -67,7 +67,8 @@
   "portret_zo_pionier": "portretten/portret_zo_pionier.png",
   "zo_zonnepaneel": "zo_zonnepaneel.png",
   "portret_mister_money": "portretten/portret_mister_money.png",
-  "portret_rendementdenker": "portretten/portret_rendementdenker.png"
+  "portret_rendementdenker": "portretten/portret_rendementdenker.png",
+  "portret_datacentrale": "portretten/portret_datacentrale.png"
  },
  "stroken": {
   "zo_steward": {
@@ -252,20 +253,20 @@
   },
   "vijand_Olievat": {
    "bestand": "vijanden/vijand_Olievat.png",
-   "b": 64,
-   "h": 64,
+   "b": 96,
+   "h": 80,
    "schaal": 0.7
   },
   "vijand_Olievat_ko": {
    "bestand": "vijanden/vijand_Olievat_ko.png",
-   "b": 64,
-   "h": 64,
+   "b": 96,
+   "h": 80,
    "schaal": 0.7
   },
   "vijand_Olievat_rollen": {
    "bestand": "vijanden/vijand_Olievat_rollen.png",
-   "b": 64,
-   "h": 64,
+   "b": 96,
+   "h": 80,
    "schaal": 0.7
   },
   "vijand_Rivierkreeft": {
@@ -459,6 +460,48 @@
    "b": 64,
    "h": 64,
    "schaal": 0.7
+  },
+  "vijand_Gierigaard": {
+   "bestand": "vijanden/vijand_Gierigaard.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Gierigaard_duik": {
+   "bestand": "vijanden/vijand_Gierigaard_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Gierigaard_ko": {
+   "bestand": "vijanden/vijand_Gierigaard_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Gierigaard_leeg": {
+   "bestand": "vijanden/vijand_Gierigaard_leeg.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Gierigaard_leeg_duik": {
+   "bestand": "vijanden/vijand_Gierigaard_leeg_duik.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Gierigaard_leeg_ko": {
+   "bestand": "vijanden/vijand_Gierigaard_leeg_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.7
+  },
+  "vijand_Rendementdenker_stil": {
+   "bestand": "vijanden/vijand_Rendementdenker_stil.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.75
   }
  },
  "anims": {
@@ -1192,13 +1235,13 @@
    "herhaal": true
   },
   "vijand_Rendementdenker_stil": {
-   "strook": "vijand_Rendementdenker",
+   "strook": "vijand_Rendementdenker_stil",
    "frames": [
     0,
-    0
+    23
    ],
-   "fps": 1,
-   "herhaal": false
+   "fps": 8,
+   "herhaal": true
   },
   "vijand_Rendementdenker_laden": {
    "strook": "vijand_Rendementdenker",
@@ -1249,7 +1292,7 @@
    "strook": "vijand_Rendementdenker_lopen",
    "frames": [
     0,
-    7
+    23
    ],
    "fps": 10,
    "herhaal": true
@@ -1322,6 +1365,78 @@
    "frames": [
     0,
     8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Gierigaard_stil": {
+   "strook": "vijand_Gierigaard",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Gierigaard_lopen": {
+   "strook": "vijand_Gierigaard",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Gierigaard_duik": {
+   "strook": "vijand_Gierigaard_duik",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Gierigaard_ko": {
+   "strook": "vijand_Gierigaard_ko",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Gierigaard_leeg_stil": {
+   "strook": "vijand_Gierigaard_leeg",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Gierigaard_leeg_lopen": {
+   "strook": "vijand_Gierigaard_leeg",
+   "frames": [
+    0,
+    7
+   ],
+   "fps": 10,
+   "herhaal": true
+  },
+  "vijand_Gierigaard_leeg_duik": {
+   "strook": "vijand_Gierigaard_leeg_duik",
+   "frames": [
+    0,
+    3
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Gierigaard_leeg_ko": {
+   "strook": "vijand_Gierigaard_leeg_ko",
+   "frames": [
+    0,
+    7
    ],
    "fps": 12,
    "herhaal": false

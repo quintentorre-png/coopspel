@@ -676,8 +676,8 @@ export const energieprijs = ({ stijg = 24 } = {}) => () => ({
 });
 
 // Mister Money (Q 1-12): de minibaas van deel 1. Een stapel geld in een pak met hoge hoed en monocle.
-// Waggelt op je af en strooit pakjes geld in een boog. Bij 6 en bij 3 levens roept hij hulp in
-// (een datacentrale, dan een rendementdenker). 10 klappen. Zie systems/MisterMoney.js voor het filmpje en de arena.
+// Waggelt op je af en strooit pakjes geld in een boog. Drie datacentrales vechten mee (geen rendementdenkers, Q 3-12).
+// 25 klappen (Q 3-12: 2,5x zoveel als eerst). Zie systems/MisterMoney.js voor het filmpje en de arena.
 export const misterMoney = ({ snelheid = 34, pauze = 2100, bereik = 260 } = {}) => () => ({
   start(v) { v.gooiWacht = 1400; v.hulp = 0; v.hupWacht = 3000; },
   bijwerken(v, dt) {
@@ -703,7 +703,7 @@ export const misterMoney = ({ snelheid = 34, pauze = 2100, bereik = 260 } = {}) 
         g.fillStyle(0xe8d27a, 1).fillRect(5, 0, 2, 7);
       });
       v.gooitTot = s.time.now + 500;
-      const aantal = v.levens <= 5 ? 3 : 2;
+      const aantal = v.levens <= 12 ? 3 : 2;
       for (let i = 0; i < aantal; i++) {
         s.time.delayedCall(220 + i * 140, () => {
           if (!v.active || v.ko) return;
@@ -719,20 +719,20 @@ export const misterMoney = ({ snelheid = 34, pauze = 2100, bereik = 260 } = {}) 
       if (Math.random() < 0.5) s.zegIets(v, kies(['Geld zat!', 'Alles is te koop!', 'Hier, koop maar wat!', 'Kassa!']));
     }
   },
+});
+
+// Gierigaard (Q 3-12): klemt een munt vast en laat die pas los als je hem raakt. Bij de eerste klap valt de munt
+// (te pakken), en vliegt hij verder zonder munt (een eigen plaatje: vijand_Gierigaard_leeg). Tweede klap: knock-out.
+export const gierigaard = () => () => ({
+  start(v) { v.metMunt = true; },
   bijRaak(v) {
+    if (!v.metMunt || v.ko) return;
+    v.metMunt = false;
     const s = v.scene;
-    // Hulp inroepen (na deze klap: levens - 1).
-    const na = v.levens - 1;
-    if ((na === 6 && v.hulp === 0) || (na === 3 && v.hulp === 1)) {
-      const soort = v.hulp === 0 ? 'Datacentrale' : 'Rendementdenker';
-      v.hulp += 1;
-      s.time.delayedCall(300, () => {
-        if (!v.active || v.ko) return;
-        s.zegIets(v, v.hulp === 1 ? 'Ik koop er gewoon nog een!' : 'Denkers, aan het werk!');
-        const kant = v.x < v.held.x ? -1 : 1;
-        const n = s.vijanden.zetNeer(soort, v.x + kant * 40, v.thuis.y);
-        if (n) { n.setAlpha(0); s.tweens.add({ targets: n, alpha: 1, duration: 300 }); if (s.misterMoney) s.misterMoney.helpers.push(n); }
-      });
-    }
+    s.time.delayedCall(10, () => {
+      if (!v.active) return;
+      if (s.strooiMunt) s.strooiMunt(v.x, v.body.bottom);
+      if (s.textures.exists('vijand_Gierigaard_leeg')) v.artSleutel = 'vijand_Gierigaard_leeg';
+    });
   },
 });
