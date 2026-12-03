@@ -1,8 +1,8 @@
 // Ruigoord (Q 3-12): doemscrollen op weg naar het dorp.
 //   1. Bij telefoonX gaat je telefoon af: ding-wolkjes en een uitroepteken boven je hoofd. Een voorbijganger zegt dat je
 //      echt moet kijken, het is heel belangrijk.
-//   2. Je telefoon: een fotoapp (verzonnen, "Kiekje") vol nare posts. Je moet er helemaal doorheen scrollen, en dat
-//      gaat niet sneller dan scrollSnelheid (pijl omlaag ingedrukt houden, of met je vinger omhoog vegen).
+//   2. Je telefoon: een fotoapp (verzonnen, "Kiekje") vol nare posts met pixelart-foto's. Je swipet naar rechts
+//      (pijl rechts, spatie, of vegen/tikken), maar elke post blijft minstens kijkTijd seconde staan.
 //   3. De voorbijganger zegt iets over doemscrollers, en er komen er een paar (aantal) op je af. Zonder zwaard kun je ze
 //      alleen ontwijken.
 //   4. Zie je de ceremoniemeester, dan begint vanzelf een filmpje: hij schiet de doemscrollers kapot met een vuurbal
@@ -15,16 +15,16 @@ const T = TEGEL;
 
 // De posts in de app. beeld = het grote woord in de "foto"; kleur = de grijstint van de foto.
 const POSTS = [
-  { wie: '@perfect.ochtend', beeld: '04:30', kleur: 0x8a8a8a, tekst: 'Ochtendroutine: om half vijf op, ijsbad, twaalf serums. Jij bent te laat. #nofilter (zes filters)', likes: '48.211' },
-  { wie: 'NIEUWS NU', beeld: 'ALLES SLECHT', kleur: 0x5a5a5a, tekst: 'Alles gaat slechter. Ook dingen waar je nog nooit van gehoord had. Lees verder (nee)', likes: '9.004' },
+  { wie: '@perfect.ochtend', beeld: '04:30', kleur: 0x8a8a8a, tekst: 'Om half vijf op, ijsbad, twaalf serums. Jij bent te laat. #nofilter', likes: '48.211' },
+  { wie: 'NIEUWS NU', beeld: 'ALLES SLECHT', kleur: 0x5a5a5a, tekst: 'Alles gaat slechter. Ook dingen waar je nooit van gehoord had.', likes: '9.004' },
   { wie: '@zon.zee.ik', beeld: 'IK > JIJ', kleur: 0xb0b0b0, tekst: 'Mijn vakantie. Jouw dinsdag. Gewoon even ter vergelijking.', likes: '132.870' },
   { wie: '@echte.expert', beeld: 'GEEN HOOP', kleur: 0x4a4a4a, tekst: 'Experts zijn het eens: er is geen hoop. Bron: ik, gisteravond om drie uur.', likes: '77.777' },
   { wie: '@vandaag.mooier', beeld: 'VOOR | NA', kleur: 0x9a9a9a, tekst: 'Zo zie je er uit. Zo zou je er uit moeten zien. Kies maar.', likes: '310.442' },
-  { wie: '@status.quo', beeld: 'NORMAAL', kleur: 0x3a3a3a, tekst: 'Samen iets opbouwen? Coöperatie? Haha. Ieder voor zich. Dat is gewoon normaal.', likes: '1.000.000' },
+  { wie: '@status.quo', beeld: 'NORMAAL', kleur: 0x3a3a3a, tekst: 'Coöperatie? Haha. Ieder voor zich. Dat is gewoon normaal.', likes: '1.000.000' },
   { wie: 'Kiekje', beeld: '3 UUR', kleur: 0x808080, tekst: 'Je bent al drie uur aan het scrollen. Nog vijf minuutjes?', likes: '' },
 ];
 
-export const doemscroll = ({ telefoonX = 14, aantal = 2, scrollSnelheid = 70 } = {}) => (scene) => {
+export const doemscroll = ({ telefoonX = 14, aantal = 2, kijkTijd = 1.3 } = {}) => (scene) => {
   const s = scene;
   let fase = 'begin';
   let voorbij = null;   // de voorbijganger
@@ -70,7 +70,8 @@ export const doemscroll = ({ telefoonX = 14, aantal = 2, scrollSnelheid = 70 } =
     });
   };
 
-  // 2. De app. Een telefoon midden in beeld; de feed schuift omhoog terwijl je scrolt.
+  // 2. De app (Q 3-12: als een echte fotoapp): één post per scherm, met een pixelart-foto, en je swipet naar rechts
+  //    naar de volgende. Elke post blijft minstens kijkTijd seconde staan: sneller kun je er niet doorheen.
   const telefoon = () => {
     fase = 'telefoon';
     stilzetten();
@@ -83,71 +84,72 @@ export const doemscroll = ({ telefoonX = 14, aantal = 2, scrollSnelheid = 70 } =
     voeg(s.add.rectangle(0, 0, 400, 224, 0x000000, 0.55).setOrigin(0), 200);
     voeg(s.add.rectangle(X0, Y0, B, H, 0x161616).setOrigin(0).setStrokeStyle(2, 0xd8d8d8), 200);
     voeg(s.add.rectangle(sx, sy, sb, sh, 0xf4f4f4).setOrigin(0), 200);
-    // De feed.
-    const feed = [];
-    let y = 4;
-    POSTS.forEach((p) => {
-      const stuk = [];
-      const avatar = s.add.circle(sx + 9, 0, 5, p.kleur).setStrokeStyle(1, 0x222222); stuk.push([avatar, 6]);
-      stuk.push([s.add.text(sx + 18, 0, p.wie, { fontFamily: 'monospace', fontSize: '7px', color: '#111111', fontStyle: 'bold' }), 2]);
-      stuk.push([s.add.rectangle(sx + 2, 0, sb - 4, 58, p.kleur).setOrigin(0), 14]);
-      const groot = s.add.text(sx + sb / 2, 0, p.beeld, { fontFamily: 'monospace', fontSize: '12px', color: '#ffffff', fontStyle: 'bold', stroke: '#111111', strokeThickness: 3 }).setOrigin(0.5);
-      stuk.push([groot, 43]);
-      const tekst = s.add.text(sx + 3, 0, p.tekst, { fontFamily: 'monospace', fontSize: '7px', color: '#222222', wordWrap: { width: sb - 6 }, lineSpacing: 1 });
-      stuk.push([tekst, 75]);
-      let hoog = 75 + tekst.height + 2;
-      if (p.likes) { stuk.push([s.add.text(sx + 3, 0, `<3 ${p.likes}   ...   >`, { fontFamily: 'monospace', fontSize: '7px', color: '#666666' }), hoog]); hoog += 10; }
-      stuk.push([s.add.rectangle(sx + 2, 0, sb - 4, 1, 0xcccccc).setOrigin(0), hoog + 4]);
-      stuk.forEach(([o, dy]) => { voeg(o, 201); feed.push({ o, y: y + dy }); });
-      y += hoog + 10;
-    });
-    const eind = s.add.text(sx + sb / 2, 0, 'Je bent helemaal bij!\n\n...\n\nOf toch niet?\nEr is altijd meer.', { fontFamily: 'monospace', fontSize: '7px', color: '#555555', align: 'center' }).setOrigin(0.5, 0);
-    voeg(eind); feed.push({ o: eind, y: y + 10 });
-    const totaal = y + 10 + eind.height + 12;
-    const maxScroll = Math.max(0, totaal - sh);
-    // De rand van de telefoon over de feed heen (zo valt alles netjes binnen het scherm).
-    voeg(s.add.rectangle(X0 + 1, Y0 + 1, B - 2, sy - Y0 - 1, 0x161616).setOrigin(0), 202);
-    voeg(s.add.rectangle(X0 + 1, sy + sh, B - 2, Y0 + H - sy - sh - 1, 0x161616).setOrigin(0), 202);
+    // Alleen binnen het scherm zichtbaar (masker).
+    const vorm = s.make.graphics({ x: 0, y: 0, add: false }).setScrollFactor(0);
+    vorm.fillStyle(0xffffff).fillRect(sx, sy, sb, sh);
+    const masker = vorm.createGeometryMask();
+    // Eén kaart per post: naam, foto, likes, tekst.
+    const maakKaart = (p, i) => {
+      const c = s.add.container(0, 0).setScrollFactor(0).setDepth(201);
+      c.add(s.add.circle(sx + 9, sy + 9, 5, 0x9a9a9a).setStrokeStyle(1, 0x222222));
+      c.add(s.add.text(sx + 18, sy + 5, p.wie, { fontFamily: 'monospace', fontSize: '7px', color: '#111111', fontStyle: 'bold' }));
+      const sleutel = `kiekje_${i}`;
+      const F = 84;   // de foto (vierkant), met daaronder ruimte voor de hele tekst
+      if (s.textures.exists(sleutel)) c.add(s.add.image(sx + sb / 2, sy + 19, sleutel).setOrigin(0.5, 0).setDisplaySize(F, F));
+      else {
+        c.add(s.add.rectangle(sx + sb / 2, sy + 19, F, F, p.kleur).setOrigin(0.5, 0));
+        c.add(s.add.text(sx + sb / 2, sy + 19 + F / 2, p.beeld, { fontFamily: 'monospace', fontSize: '12px', color: '#ffffff', fontStyle: 'bold', stroke: '#111111', strokeThickness: 3 }).setOrigin(0.5));
+      }
+      const fy = sy + 19 + F + 3;
+      if (p.likes) c.add(s.add.text(sx + 3, fy, `<3 ${p.likes}`, { fontFamily: 'monospace', fontSize: '7px', color: '#111111', fontStyle: 'bold' }));
+      c.add(s.add.text(sx + 3, fy + (p.likes ? 10 : 0), p.tekst, { fontFamily: 'monospace', fontSize: '7px', color: '#222222', wordWrap: { width: sb - 6 }, lineSpacing: -2 }));
+      c.setMask(masker);
+      alles.push(c);
+      return c;
+    };
+    const kaarten = POSTS.map(maakKaart);
+    const eind = s.add.container(0, 0).setScrollFactor(0).setDepth(201);
+    eind.add(s.add.text(sx + sb / 2, sy + sh / 2, 'Je bent helemaal bij!\n\n...\n\nOf toch niet?\nEr is altijd meer.', { fontFamily: 'monospace', fontSize: '7px', color: '#555555', align: 'center' }).setOrigin(0.5));
+    eind.setMask(masker); alles.push(eind); kaarten.push(eind);
+    kaarten.forEach((k, i) => k.setX(i === 0 ? 0 : sb + 10));
+    // De rand, de kop en de bolletjes onderaan.
     voeg(s.add.text(sx + 3, Y0 + 7, 'Kiekje', { fontFamily: 'monospace', fontSize: '8px', color: '#f4f4f4', fontStyle: 'bold' }), 203);
     const meld = voeg(s.add.text(sx + sb - 3, Y0 + 7, '99+', { fontFamily: 'monospace', fontSize: '7px', color: '#f4f4f4' }).setOrigin(1, 0), 203);
-    const balkje = voeg(s.add.rectangle(sx + sb - 2, sy, 2, 18, 0x888888).setOrigin(0), 203);
-    const pijl = voeg(s.add.text(X0 + B / 2, sy + sh + 2, 'v', { fontFamily: 'monospace', fontSize: '9px', color: '#f4f4f4', fontStyle: 'bold' }).setOrigin(0.5, 0), 203);
-    s.tweens.add({ targets: pijl, y: sy + sh + 5, yoyo: true, repeat: -1, duration: 350 });
+    const bollen = kaarten.map((k, i) => voeg(s.add.circle(X0 + B / 2 + (i - (kaarten.length - 1) / 2) * 6, sy + sh + 7, 1.5, 0x777777), 203));
+    const pijl = voeg(s.add.text(sx + sb - 4, sy + 19 + 42, '>', { fontFamily: 'monospace', fontSize: '12px', color: '#ffffff', fontStyle: 'bold', stroke: '#111111', strokeThickness: 3 }).setOrigin(1, 0.5), 203);
+    s.tweens.add({ targets: pijl, x: sx + sb - 1, yoyo: true, repeat: -1, duration: 300 });
 
-    let scroll = 0; let wacht = 0.3; let klaarT = -1; let vegen = null; let tikken = 0;
-    const zet = () => {
-      feed.forEach(({ o, y: fy }) => {
-        o.y = sy + fy - scroll;
-        o.setVisible(o.y > sy - 80 && o.y < sy + sh + 4);
-      });
-      balkje.y = sy + (sh - 18) * (maxScroll ? scroll / maxScroll : 1);
+    let nu = 0; let wacht = kijkTijd; let schuift = false; let klaarT = -1; let veegX = null;
+    const kleurBollen = () => bollen.forEach((b, i) => b.setFillStyle(i === nu ? 0xf4f4f4 : 0x777777));
+    kleurBollen();
+    const volgende = () => {
+      if (schuift || wacht > 0 || nu >= kaarten.length - 1) return;
+      schuift = true;
+      const oud = kaarten[nu]; const nieuw = kaarten[nu + 1];
+      geluid.effect('munt', { toon: 2, volume: 0.15 });
+      meld.setText(`${99 + Math.floor(Math.random() * 900)}+`);
+      s.tweens.add({ targets: oud, x: -(sb + 10), duration: 260, ease: 'Quad.out' });
+      s.tweens.add({ targets: nieuw, x: 0, duration: 260, ease: 'Quad.out', onComplete: () => {
+        schuift = false; nu++; wacht = kijkTijd; kleurBollen();
+        if (nu === kaarten.length - 1) { pijl.setVisible(false); klaarT = 2.2; }
+      } });
     };
-    zet();
-    const omlaag = (p) => { if (p.y > Y0 && p.x > X0 - 30 && p.x < X0 + B + 30) vegen = p.y; };
-    const sleep = (p) => { if (vegen != null && p.isDown) { tikken += Math.max(0, vegen - p.y); vegen = p.y; } };
-    const los = () => { vegen = null; };
-    s.input.on('pointerdown', omlaag); s.input.on('pointermove', sleep); s.input.on('pointerup', los);
+    const omlaag = (p) => { veegX = p.x; };
+    const los = (p) => { if (veegX != null && veegX - p.x > 12) volgende(); else if (veegX != null && Math.abs(veegX - p.x) <= 12 && p.x > X0 && p.x < X0 + B) volgende(); veegX = null; };
+    s.input.on('pointerdown', omlaag); s.input.on('pointerup', los);
     const b = s.besturing;
     const stap = (tijd, deltaMs) => {
       const dt = Math.min(deltaMs / 1000, 1 / 20);
-      if (wacht > 0) { wacht -= dt; return; }
-      // Hoe snel je ook duwt of veegt: nooit sneller dan scrollSnelheid (Q 3-12).
-      let wil = 0;
-      if (b.vast('omlaag') || b.vast('spring') || b.vast('sla')) wil = scrollSnelheid * dt;
-      if (tikken > 0) { const n = Math.min(tikken, scrollSnelheid * dt); tikken -= n; wil = Math.max(wil, n); }
-      tikken = Math.min(tikken, 60);
-      if (wil > 0 && scroll < maxScroll) {
-        scroll = Math.min(maxScroll, scroll + wil);
-        if (Math.random() < dt * 1.2) { geluid.effect('munt', { toon: 2, volume: 0.15 }); meld.setText(`${99 + Math.floor(Math.random() * 900)}+`); }
-        zet();
-      }
-      if (scroll >= maxScroll && klaarT < 0) klaarT = 1.6;
+      if (wacht > 0) wacht -= dt;
+      pijl.setAlpha(wacht > 0 ? 0.35 : 1);
+      if (b.vast('rechts') || b.vast('spring') || b.vast('sla')) volgende();
       if (klaarT > 0) {
         klaarT -= dt;
         if (klaarT <= 0) {
           s.events.off('postupdate', stap);
-          s.input.off('pointerdown', omlaag); s.input.off('pointermove', sleep); s.input.off('pointerup', los);
+          s.input.off('pointerdown', omlaag); s.input.off('pointerup', los);
           alles.forEach((o) => o.destroy());
+          vorm.destroy();
           hudZien(true);
           if (uitroep) { uitroep.destroy(); uitroep = null; }
           losLaten();
@@ -164,7 +166,9 @@ export const doemscroll = ({ telefoonX = 14, aantal = 2, scrollSnelheid = 70 } =
     const h = s.held; const vy = s.lvl ? vloer() : h.y;
     for (let i = 0; i < aantal; i++) {
       s.time.delayedCall(300 + i * 700, () => {
-        const x = i % 2 ? h.x + 230 : h.x - 210;
+        // Eén van achter en één van voren. Is er achter je geen ruimte (net begonnen), dan komen ze allebei van voren.
+        const links = h.x - 210;
+        const x = (i % 2 || links < 40) ? h.x + 230 + i * 60 : links;
         s.vijanden && s.vijanden.zetNeer('Doemscroller', x, vy);
       });
     }
@@ -196,7 +200,24 @@ export const doemscroll = ({ telefoonX = 14, aantal = 2, scrollSnelheid = 70 } =
       g.fillStyle(0xfff2b0).fillCircle(7, 7, 2.5);
       g.generateTexture('vuurbal', 14, 14); g.destroy();
     }
-    doelen.forEach((v, i) => s.time.delayedCall(450 + i * 650, () => {
+    // Q 3-12: eerst rennen de doemscrollers je achterna het beeld in, pas dan schiet hij. Jij blijft staan waar je staat.
+    const zicht = s.cameras.main.worldView;
+    let inloop = 0;
+    doelen.forEach((v, i) => {
+      const naar = Phaser.Math.Clamp(v.x, zicht.x + 40 + i * 26, zicht.right - 40 - i * 26);
+      const ms = Math.abs(naar - v.x) / 0.16;
+      if (ms < 60) return;
+      inloop = Math.max(inloop, ms);
+      v.setFlipX(naar < v.x);
+      const loop = v.artSleutel && `${v.artSleutel}_lopen`;
+      if (loop && s.anims.exists(loop)) v.play(loop, true); else if (v.anims) v.anims.resume();
+      s.tweens.add({ targets: v, x: naar, duration: ms, onComplete: () => {
+        const stil = v.artSleutel && `${v.artSleutel}_stil`;
+        if (v.active && stil && s.anims.exists(stil)) v.play(stil, true);
+        if (v.active) v.setFlipX(h.x < v.x);
+      } });
+    });
+    doelen.forEach((v, i) => s.time.delayedCall(inloop + 450 + i * 650, () => {
       const bal = s.add.image(tipX(), tipY, 'vuurbal').setDepth(30);
       const afstand = Phaser.Math.Distance.Between(bal.x, bal.y, v.x, v.y - 18);
       geluid.effect('zwaard', { toon: 0.6, volume: 0.5 });
@@ -212,7 +233,7 @@ export const doemscroll = ({ telefoonX = 14, aantal = 2, scrollSnelheid = 70 } =
           if (v.active && !v.ko) { v.levens = 0; v.sterf(); }
         } });
     }));
-    s.time.delayedCall(450 + doelen.length * 650 + (doelen.length ? 900 : 200), () => {
+    s.time.delayedCall(inloop + 450 + doelen.length * 650 + (doelen.length ? 900 : 200), () => {
       m.alGesproken = true;
       losLaten();
       const eerst = doelen.length ? [
@@ -236,7 +257,7 @@ export const doemscroll = ({ telefoonX = 14, aantal = 2, scrollSnelheid = 70 } =
       if (fase === 'jagen' || fase === 'wacht') {
         const m = s.lvl.personen.find((p) => p.eindigtLevel);
         const zicht = s.cameras.main.worldView;
-        if (m && !m.alGesproken && zicht.contains(m.x, m.y - 20) && m.x - h.x < 190) meesterFilm(m);
+        if (m && !m.alGesproken && zicht.contains(m.x + 30, m.y - 20) && m.x - h.x < 190) meesterFilm(m);
       }
     },
   };

@@ -33,9 +33,8 @@ const WAVES = [
     juich: 'Kijk, de ramen krijgen kleur!' },
   { naam: 'Noord', soorten: [['Gifspuit', 3], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1]], tegelijk: 6, doel: 24, pauze: 1,   // Q 3-12: supermarkt uit het spel
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
-  { naam: 'De Angst', soorten: [['Paniekzaaier', 3], ['Doemscroller', 3], ['Wantrouwen', 3]], tegelijk: 6, doel: 36, pauze: 0.9,   // Q 3-12: Paniekzaaier, Doemscroller en Het Wantrouwen
-   
-    kopie: true, donker: true, schaduwen: true },   // Q 2-12: als laatste je twee buren als schaduw (Schaduwmaatjes.js)
+  { naam: 'De Angst', soorten: [['Paniekzaaier', 3], ['Doemscroller', 3], ['Wantrouwen', 3]], tegelijk: 4, doel: 28, pauze: 1.2,   // Q 3-12: Paniekzaaier, Doemscroller en Het Wantrouwen; iets minder tegelijk
+    donker: true, schaduwen: true },   // Q 2-12: als laatste je twee buren als schaduw (Schaduwmaatjes.js). Q 3-12: je eigen schaduw is geen vijand meer
 ];
 const VLIEGERS = ['Lobby', 'Twijfel', 'Wantrouwen'];
 const AANMOEDIGING = ['Hoop!', 'Samen!', 'Ja!', 'Dóórgaan!', 'Knuffel ze!', 'Wij zijn er nog!'];
@@ -129,7 +128,10 @@ class Ceremonie {
     const balkon = 6 * TEGEL;
     let x; let y;
     if (VLIEGERS.includes(naam)) {
-      x = Phaser.Math.Between(3, 26) * TEGEL; y = naam === 'Lobby' ? balkon + 34 : vloer;
+      // Q 3-12: nooit midden in de kerk opduiken. Vliegers komen aan de rand binnen, het liefst ver van jou vandaan.
+      const randen = [1.5 * TEGEL, 28.5 * TEGEL].filter((px) => Math.abs(px - s.held.x) > 6 * TEGEL);
+      x = Phaser.Utils.Array.GetRandom(randen.length ? randen : [s.held.x < 15 * TEGEL ? 28.5 * TEGEL : 1.5 * TEGEL]);
+      y = naam === 'Lobby' ? balkon + 34 : vloer;
       if (naam === 'Twijfel' || naam === 'Wantrouwen') y = Phaser.Math.Between(4, 9) * TEGEL + 60;
     } else {
       const plekken = [[2.5 * TEGEL, vloer], [27.5 * TEGEL, vloer], [3 * TEGEL, balkon], [26.5 * TEGEL, balkon]]

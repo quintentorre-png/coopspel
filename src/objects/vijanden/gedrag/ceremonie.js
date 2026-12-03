@@ -217,7 +217,8 @@ export const paniekzaaier = ({ snelheid = 30, pauze = 2600 } = {}) => () => ({
   },
 });
 
-export const doemscroller = ({ snelheid = 42, afstand = 110, pauze = 2800 } = {}) => () => ({
+// slaap (px): staat stil tot je zo dichtbij komt (Ruigoord, Q 3-12: twee doemscrollers langs de weg).
+export const doemscroller = ({ snelheid = 42, afstand = 110, pauze = 2800, slaap = 0 } = {}) => () => ({
   start(v) { maakAngstPlaatjes(v.scene); v.wacht = 1000 + Math.random() * 1600; },
   bijwerken(v, dt) {
     if (v.ko || v.knuffelBezig) return;
@@ -227,6 +228,7 @@ export const doemscroller = ({ snelheid = 42, afstand = 110, pauze = 2800 } = {}
     v.richting = v.richtingNaarHeld();
     // Op afstand blijven: dichterbij als je ver weg bent, achteruit als je te dichtbij komt.
     const dx = Math.abs(h.x - v.x);
+    if (slaap && !v.wakker) { if (dx < slaap) v.wakker = true; else { v.setVelocityX(0); return; } }
     let vx = 0;
     if (dx > afstand + 30) vx = v.richting * snelheid; else if (dx < afstand - 30) vx = -v.richting * snelheid * 0.8;
     if (v.body.blocked.left || v.body.blocked.right) vx = 0;
