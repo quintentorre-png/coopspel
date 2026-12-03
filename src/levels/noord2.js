@@ -90,7 +90,7 @@ export const noord2 = {
     { naam: 'Bonusfolder', x: 256, vloer: 27 },
     // de tweede woontoren
     { naam: 'Kiloknaller', x: 268, vloer: 34 }, { naam: 'Kiloknaller', x: 271, vloer: 34 }, { naam: 'Kiloknaller', x: 273, vloer: 34 },
-    { naam: 'Kiloknaller', x: 290, vloer: 34 }, { naam: 'Kiloknaller', x: 295, vloer: 34 }, { naam: 'Supermarkt', x: 278, vloer: 34 },
+    { naam: 'Kiloknaller', x: 262, vloer: 34 }, { naam: 'Kiloknaller', x: 265, vloer: 34 }, { naam: 'Supermarkt', x: 278, vloer: 34 },   // Q 3-12: niet meer voor Gabriel bij De Bol
     // metro Noord: een container onder het perron, kiloknallers op het perron, een bonusfolder
     { naam: 'Container', x: 318, vloer: 34 }, { naam: 'Bonusfolder', x: 326, vloer: 25 },
     { naam: 'Kiloknaller', x: 330, vloer: 28.25 }, { naam: 'Kiloknaller', x: 333, vloer: 28.25 },
@@ -103,7 +103,7 @@ export const noord2 = {
     { naam: 'Noorderling', x: 23, vloer: 34 }, { naam: 'Noorderling', x: 57, vloer: 34 }, { naam: 'Noorderling', x: 77, vloer: 34 },
     { naam: 'Noorderling', x: 84, vloer: 34 }, { naam: 'Noorderling', x: 115, vloer: 34 }, { naam: 'Noorderling', x: 162, vloer: 34 },
     { naam: 'Noorderling', x: 175, vloer: 34 }, { naam: 'Noorderling', x: 246, vloer: 34 }, { naam: 'Noorderling', x: 260, vloer: 34 },
-    { naam: 'Noorderling', x: 293, vloer: 34 }, { naam: 'Noorderling', x: 304, vloer: 34 },
+    { naam: 'Noorderling', x: 293, vloer: 34 }, { naam: 'Noorderling', x: 309, vloer: 34 },   // Q 3-12: Gabriel staat vrij voor het raam van De Bol (303)
   ],
   vanzelfPraten: [1],
   uitroep: [6, 7, 8, 9],
@@ -147,7 +147,7 @@ export const noord2 = {
     "                                                                                                                                                                                                                                                                            o                                                                        ",
     "                               o o o                                                                                                                                                                                                                                                                                                                 ",
     "                                                                                                                                                                                                                                                                                                                                                     ",
-    " P N       N                          C     N                              C            N                                                             C       N                           N                    C                                    C     N                                 NC              N         C                              ",
+    " P N       N                          C     N                              C            N                                                             C       N                           N                    C                                    C     N                                 NC                 N      C                              ",
     "#############################        #############################         ##############################################         ###################################################################################################################################################################################################################",
     "#############################        #############################         ##############################################         ###################################################################################################################################################################################################################"
   ],
