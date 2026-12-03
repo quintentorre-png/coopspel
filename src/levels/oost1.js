@@ -201,8 +201,7 @@ export const oost1 = {
     [ // 2 metro, perron: de bewoonster geeft de missie (praat zelf)
       // Q 30-11: de bewoonster van deel 5 (gebaseerd op de voorzitter van het platform wooncoöperaties) geeft je de missie.
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Hé, daar ben je! De CWB-man zei al dat je zou komen. Welkom in Oost.' },
-      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Eerst even: boven in de metro lopen ratten rond. Die vinden zelfs een plekje in dit station, dat is meer dan de meeste starters lukt.' },
-      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'En buiten duiken de parkieten op je af, en in de grachten springen snoeken omhoog. Die zie je hier vaker dan een betaalbaar huis.' },
+      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Oost is prachtig: grachten, parken, de Hortus. Alleen een betaalbaar huis vinden, dat lukt bijna niemand meer.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Huizen hier worden opgekocht door beleggers. Speculanten kopen ze op, laten ze leeg staan en verkopen ze duurder door. Buren moeten weg.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Maar bij De Nieuwe Meent bouwen bewoners samen een huis dat nooit te koop komt: een wooncoöperatie.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'De Oude Economie wil dat huis inpikken. Loop door Oost naar De Nieuwe Meent en help ons. Ik zie je daar!' },

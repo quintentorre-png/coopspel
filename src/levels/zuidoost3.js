@@ -174,7 +174,7 @@ export const zuidoost3 = {
     ],
     [ // 3 strandwacht (praat zelf, uitroepteken)
       { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Ho! Zwemmen is er nu niet bij, de plas is te diep en te koud. Neem de steigers.' },
-      { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Fossiel & Co heeft olievreters losgelaten. Die slurpen ons water vies. En kijk uit voor de snoekbaarzen tussen de steigers.' },
+      { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Fossiel & Co heeft olievreters losgelaten. Die slurpen ons water vies.' },
       { spreker: 'Strandwacht', portret: 'portret_zo_steward', tekst: 'Te ver? Klim op mijn uitkijktoren, daar kom je verder.' },
     ],
     [ // 4 buurtbewoonster bij De Groene Hub
