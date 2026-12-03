@@ -284,7 +284,7 @@ const LIJST = [
   // Q 2-12: de schutboot gaat niet meer op en neer, hij ligt beneden in het water (stil: deint alleen een beetje).
   { naam: 'Sluisboot', level: 'Noord', b: 72, h: 8, kleur: 0x2f7a3a, onkwetsbaar: true, vast: true, draagbaar: true, schade: 0, stil: true,
     zwaartekracht: false, botst: false, pogoBaar: false, knuffel: false, gedrag: [gondelLift({ snelheid: 40, wachtMs: 1600, kabels: false })] },
-  // Bonusfolder (Q 1-12, deel 3): reclamefolder die naar je toe fladdert. Eén klap.
+  // Bonusfolder (Q 1-12, deel 3): reclamefolder die naar je toe fladdert. Eén klap. In teksten: de Verleidvlieger (Q 3-12).
   { naam: 'Bonusfolder', level: 'Noord', b: 22, h: 20, kleur: 0xf2c230, levens: 1, knuffel: 'ko', schade: 1, pogoBaar: true,
     zwaartekracht: false, botst: false, hoogte: 70, art: 'vijand_Bonusfolder', gedrag: [bonusfolder()] },
   // Reuzenpompoen (design-pass 1-12): stuiterkussen uit de moestuin. Land erop en je springt hoog.
@@ -300,7 +300,7 @@ const LIJST = [
   // De Grondgrijper A (deel 4): onverwoestbare reuzenbulldozer die je door het dorp achternazit. 2 hartjes.
   { naam: 'Grondgrijper', level: 'Noord', b: 136, h: 76, kleur: 0xd8a020, onkwetsbaar: true, vast: true, draagbaar: true, schade: 2,
     zwaartekracht: false, botst: false, knuffel: false, pogoBaar: true, gedrag: [grondgrijper()] },
-  // Snoepautomaat-mech A/B/C (deel 2 en 3): gatling met blikjes, lang salvo, dan afkoelen en kwetsbaar.
+  // In teksten: de Hongerhouder (Q 3-12). Snoepautomaat-mech A/B/C (deel 2 en 3): gatling met blikjes, lang salvo, dan afkoelen en kwetsbaar.
   { naam: 'Snoepmech', level: 'Noord', b: 34, h: 40, kleur: 0xb83a2a, levens: 5, knuffel: 'ko', schade: 1,
     art: ['vijand_Snoepmech_a', 'vijand_Snoepmech_b', 'vijand_Snoepmech_c'], gedrag: [snoepmech()] },
   // Levende gifspuit B (deel 4, moestuinen): pompt zich op en spuit een boog gif die als plas blijft liggen.
