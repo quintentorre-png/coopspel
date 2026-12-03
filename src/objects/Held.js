@@ -76,6 +76,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   get opGrond() { return this.body.blocked.down || this.body.touching.down; }
   get slaat() { return this.slagTijd > 0; }
+  // Q 3-12: De Snelle heeft kort bereik en raakt vijanden dus vaak aan tijdens het slaan. Zolang haar stoot loopt
+  // (ook de combo en de flurry) kost aanraken van een vijand niets. Kogels en andere projectielen raken wel gewoon.
+  // Ook de korte rust tussen twee stoten van de combo telt mee (naSlag), anders val je net in dat gaatje.
+  get slagSchild() { return !!this.fig.slagSchild && (this.slaat || this.naSlag > 0); }
   get knuffelt() { return this.knuffelTijd > 0; }
   get zwaard() { return !!this.vaardig.zwaard; }
   // Schildstoot (kracht van wooncoöperaties): tijdens de dash onkwetsbaar (zie systems/Schildstoot.js).
@@ -128,6 +132,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.buffer = b.net('spring') ? HELD.BUFFER_MS : Math.max(0, this.buffer - ms);
     this.slagTijd = Math.max(0, this.slagTijd - ms);
     this.slagPauze = Math.max(0, this.slagPauze - ms);
+    this.naSlag = this.slaat ? 150 : Math.max(0, (this.naSlag || 0) - ms);   // kort naijlen na een stoot (zie slagSchild)
     this.naDash = Math.max(0, this.naDash - ms);
     this.schildWacht = Math.max(0, (this.schildWacht || 0) - ms);
     this.comboTijd = Math.max(0, (this.comboTijd || 0) - ms);

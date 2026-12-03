@@ -167,6 +167,7 @@ export class Vijandbeheer {
       }
       if (!raakt(held.raakVak, v.body)) return;
       if (held.glijdt || held.schildt) return; // tijdens een slide of schildstoot raak jij hen, niet zij jou
+      if (held.slagSchild) return; // De Snelle (Q 3-12): midden in haar stoot kost aanraken je niets
       // Van boven, in stuiterhouding: stuiteren (en raken als dat kan).
       if (held.pogo && v.pogoBaar && held.body.velocity.y > 0 && held.body.bottom < v.body.top + 8) {
         v.raak(held.x);
