@@ -49,7 +49,9 @@ class VoedselverspillersGevecht {
     const art = s.registry.get('art') || {};
     const sc = (art.stroken && art.stroken[k] && art.stroken[k].schaal) || 1;
     const onder = (art.raakvlakken && art.raakvlakken[k] && art.raakvlakken[k].onder) || 0;
-    return s.add.sprite(this.x, this.kadeY + onder * sc, k, 0).setOrigin(0.5, 1).setScale(sc).setDepth(5);
+    const b = s.add.sprite(this.x, this.kadeY + onder * sc, k, 0).setOrigin(0.5, 1).setScale(sc).setDepth(5);
+    speelAls(b, 'stil');
+    return b;
   }
 
   // Eigen water in de kolk: golfjes bovenop (zelfde tegel als overal) en daaronder diep water, tot de bodem.
@@ -208,12 +210,12 @@ class VoedselverspillersGevecht {
     // Een lading eten de kolk in: zo zonde.
     s.time.delayedCall(700, () => {
       if (!b) return;
-      b.setFrame(1);
+      speelAls(b, 'laden');
       s.tweens.add({ targets: b, x: b.x + 1.5, duration: 45, yoyo: true, repeat: 6 });
     });
     s.time.delayedCall(1200, () => {
       if (!b) return;
-      b.setFrame(2);
+      speelAls(b, 'gooien');
       geluid.effect('klonk');
       for (let i = 0; i < 6; i++) {
         const sleutel = s.textures.exists('vers_1') ? `vers_${1 + i % 9}` : null;
@@ -229,9 +231,12 @@ class VoedselverspillersGevecht {
     // Hij ziet je: draait zich om, springt op, de kade trilt.
     s.time.delayedCall(2400, () => {
       if (!b) return;
-      b.setFrame(0);
-      s.tweens.add({ targets: b, y: b.y - 12, duration: 170, yoyo: true, ease: 'Quad.out',
-        onComplete: () => { s.cameras.main.shake(180, 0.007); geluid.effect('klonk', { toon: 0.6 }); } });
+      speelAls(b, 'stampop');
+      b.once('animationcomplete', () => {
+        speelAls(b, 'stamp');
+        s.time.delayedCall(330, () => { s.cameras.main.shake(180, 0.007); geluid.effect('klonk', { toon: 0.6 }); });
+        b.once('animationcomplete', () => speelAls(b, 'stil'));
+      });
     });
     s.time.delayedCall(3200, () => {
       this.balken(false);
@@ -333,4 +338,10 @@ class VoedselverspillersGevecht {
     this.fase = 'opnieuw';
     this.zetPeil(this.laag);
   }
+}
+
+// Speel een animatie van de grote supermarkt (stil, laden, gooien, stampop, stamp) als die er is.
+function speelAls(b, staat) {
+  const naam = `vijand_Voedselverspillers_${staat}`;
+  if (b && b.scene && b.scene.anims.exists(naam)) b.play(naam);
 }

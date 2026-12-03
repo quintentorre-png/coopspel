@@ -1023,34 +1023,50 @@
    "strook": "vijand_Voedselverspillers",
    "frames": [
     0,
-    0
+    3
    ],
-   "fps": 1,
-   "herhaal": false
+   "fps": 5
   },
   "vijand_Voedselverspillers_laden": {
    "strook": "vijand_Voedselverspillers",
    "frames": [
-    1,
-    1
+    5,
+    8
    ],
-   "fps": 1,
-   "herhaal": false
+   "fps": 10
   },
   "vijand_Voedselverspillers_gooien": {
    "strook": "vijand_Voedselverspillers",
    "frames": [
-    2,
-    2
+    9,
+    15
    ],
-   "fps": 1,
+   "fps": 10,
+   "herhaal": false
+  },
+  "vijand_Voedselverspillers_stampop": {
+   "strook": "vijand_Voedselverspillers",
+   "frames": [
+    16,
+    19
+   ],
+   "fps": 9,
+   "herhaal": false
+  },
+  "vijand_Voedselverspillers_stamp": {
+   "strook": "vijand_Voedselverspillers",
+   "frames": [
+    20,
+    27
+   ],
+   "fps": 12,
    "herhaal": false
   },
   "vijand_Voedselverspillers_ko": {
    "strook": "vijand_Voedselverspillers",
    "frames": [
-    3,
-    3
+    28,
+    28
    ],
    "fps": 1,
    "herhaal": false

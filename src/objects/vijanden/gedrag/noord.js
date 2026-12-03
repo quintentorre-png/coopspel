@@ -1279,7 +1279,8 @@ export const voedselverspillers = ({ pauze = 1500, ladenMs = 800, gooiMs = 1100,
     const naast = Math.abs(dx) < 96 && Math.abs(h.body.bottom - v.body.bottom) < 24;
     if (naast) {
       // Stampen: even door de knieën (laden), dan BOEM.
-      v.fase = 'stamp'; v.staatExtra = 'laden'; v.faseTot = nu + 450;
+      // Uithalen: been omhoog, vuisten in de lucht (stampop), dan BOEM (stamp).
+      v.fase = 'stamp'; v.staatExtra = 'stampop'; v.faseTot = nu + 450;
       s.zegIets(v, Phaser.Utils.Array.GetRandom(['Uit de weg!', 'Opruimen!', 'Alles moet weg!']));
       return;
     }
@@ -1302,7 +1303,8 @@ export const voedselverspillers = ({ pauze = 1500, ladenMs = 800, gooiMs = 1100,
     geluid.effect('klonk');
     const n = boos ? worpen + 2 : worpen;
     for (let i = 0; i < n; i++) {
-      s.time.delayedCall(80 + i * (boos ? 140 : 180), () => {
+      // Pas loslaten als de arm naar voren zwaait (beeld 3 van de gooi-animatie).
+      s.time.delayedCall(300 + i * (boos ? 140 : 180), () => {
         if (!v.active || v.ko) return;
         const tijd = 1.0 + Math.random() * 0.25; const g = s.physics.world.gravity.y;
         const x0 = v.x - 22; const y0 = v.body.top + 44;
@@ -1343,25 +1345,32 @@ export const voedselverspillers = ({ pauze = 1500, ladenMs = 800, gooiMs = 1100,
   },
   stamp(v) {
     const s = v.scene; const h = v.held;
-    v.fase = 'gooien'; v.staatExtra = 'gooien'; v.faseTot = s.time.now + 700; v.naStamp = true;
-    s.tweens.add({ targets: v, y: v.y - 8, duration: 90, yoyo: true, ease: 'Quad.out' });
-    s.time.delayedCall(180, () => {
+    v.fase = 'gooien'; v.staatExtra = 'stamp'; v.faseTot = s.time.now + 700; v.naStamp = true;
+    // De stamp-animatie: uitval naar voren, voet en vuisten op de kade (beeld 4), daarna weer overeind.
+    s.time.delayedCall(330, () => {
       if (!v.active || v.ko) return;
       s.cameras.main.shake(160, 0.008);
       geluid.effect('klonk', { toon: 0.6 });
       const vloer = v.body.bottom;
-      // Schokgolf: stofwolkjes die over de kade wegrollen.
-      [-1, 1].forEach((k) => {
-        for (let i = 0; i < 5; i++) {
-          const w = s.add.circle(v.x + k * (40 + i * 18), vloer - 4, 5, 0xd8cfc0, 0.9).setDepth(8);
-          s.tweens.add({ targets: w, y: w.y - 10, scale: 1.6, alpha: 0, duration: 380, delay: i * 50, onComplete: () => w.destroy() });
-        }
-      });
+      // Schokgolf: vooral naar voren (links) rolt het stof over de kade, met wat steentjes; achter hem een beetje.
+      for (let i = 0; i < 7; i++) {
+        const w = s.add.circle(v.x - 34 - i * 16, vloer - 4, 4 + i * 0.4, 0xd8cfc0, 0.95).setDepth(8);
+        s.tweens.add({ targets: w, y: w.y - 8 - i, scale: 1.8, alpha: 0, duration: 420, delay: i * 45, onComplete: () => w.destroy() });
+      }
+      for (let i = 0; i < 2; i++) {
+        const w = s.add.circle(v.x + 30 + i * 14, vloer - 3, 3, 0xd8cfc0, 0.8).setDepth(8);
+        s.tweens.add({ targets: w, y: w.y - 6, scale: 1.4, alpha: 0, duration: 300, delay: i * 50, onComplete: () => w.destroy() });
+      }
+      for (let i = 0; i < 6; i++) {
+        const st = s.add.rectangle(v.x - 30 - Math.random() * 30, vloer - 2, 2, 2, 0x8a7f72).setDepth(8);
+        s.tweens.add({ targets: st, x: st.x - 20 - Math.random() * 40, y: st.y - 14 - Math.random() * 12, duration: 220, yoyo: true, ease: 'Quad.out', onComplete: () => st.destroy() });
+      }
       if (h.opGrond && Math.abs(h.x - v.x) < 130 && Math.abs(h.body.bottom - vloer) < 12 && h.raak(v.x)) s.hud.werkBij();
     });
   },
   bijDood(v) {
     v.fase = 'rust'; v.staatExtra = null;
+    v.scene.tweens.killTweensOf(v);   // geen schud- of springtween meer: hij ligt meteen stil op de kade
     [...v.scene.projectielen].forEach((p) => p.active && !p.teruggeslagen && p.weg());
   },
 });
