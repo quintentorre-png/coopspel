@@ -55,7 +55,8 @@ export const CODEX = [
     { id: 'opschaler', naam: 'Eindeloze opschaler', map: 'noord3', art: 'vijand_Opschaler_a', soort: 'Opschaler' },
     { id: 'dwarsligger', naam: 'Dwarsligger', map: 'noord3', art: 'vijand_Dwarsligger', soort: 'Dwarsligger' },
     { id: 'grondgraaier', naam: 'De Grondgraaier', map: 'noord3', art: 'vijand_Grondgrijper', baas: 'grondgraaier', soort: 'Grondgrijper', groot: true },
-    { id: 'gifspuit', naam: 'Gifspuit', map: 'noord4', art: 'vijand_Gifspuit', soort: 'Gifspuit' },
+    { id: 'gifspuit', naam: 'Landvergiftiger', map: 'noord4', art: 'vijand_Gifspuit', soort: 'Gifspuit' },
+    { id: 'paniekzaaier', naam: 'Paniekzaaier', map: 'ceremonie', art: 'vijand_Paniekzaaier', soort: 'Paniekzaaier' },
     { id: 'grote_graaiers', naam: 'De Grote Graaiers', map: 'noord5', art: 'baas_grijper', baas: 'grote_grijpers', groot: true },
   ] },
   { wereld: 'Centraal tot Zuid', gehaald: 'centraal3', kleur: '#f2b33d', vijanden: [
@@ -64,7 +65,6 @@ export const CODEX = [
     { id: 'status_quo', naam: 'Status Quo', map: 'centraal3', bestand: 'centraal3/statusquo/statusquo_f1_stil.png', baas: 'status_quo', groot: true },
   ] },
   { wereld: 'De Angst', gehaald: 'westpoort', geheim: true, kleur: '#9a96a3', vijanden: [
-    { id: 'paniekzaaier', naam: 'Paniekzaaier', map: 'ceremonie', art: 'vijand_Paniekzaaier', soort: 'Paniekzaaier' },
     { id: 'doemscroller', naam: 'Doemscroller', map: 'ceremonie', art: 'vijand_Doemscroller', soort: 'Doemscroller' },
     { id: 'wantrouwen', naam: 'Het Wantrouwen', map: 'ceremonie', art: 'vijand_Wantrouwen', soort: 'Wantrouwen' },
   ] },
