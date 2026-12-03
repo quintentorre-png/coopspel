@@ -88,9 +88,9 @@ const LIJST = [
   // Zweeft boven een stuk straat of galerij en duikt op je af. Hij klemt een munt vast en laat die pas los
   // als je hem raakt (eerste klap: de munt valt, tweede klap: knock-out). Vervangt de kauwen en kraaien in deel 1 en 2.
   { naam: 'Gierigaard', level: 'Zuidoost', b: 22, h: 18, kleur: 0x5a3422, levens: 2, knuffel: 'ko', koOnderaan: true,
-    zwaartekracht: false, botst: false, hoogte: 84,   // Q 3-12: iets hoger, en sneller swoopen
+    zwaartekracht: false, botst: false, hoogte: 84,   // Q 3-12: iets hoger; duik op een rustig, goed te ontwijken tempo
     kreten: { geraakt: ['Mijn muntje!', 'Dat is van mij!'], ko: ['Mijn geld...', 'Krrr... blut.'] },
-    gedrag: [meeuwDuik({ wachtMs: 2400, bereik: 180, snelheid: 44, patrouille: 56, duikMs: 760, aanloopMs: 360 }), gierigaard()] },
+    gedrag: [meeuwDuik({ wachtMs: 2600, bereik: 140, snelheid: 40, patrouille: 56, duikMs: 1500, aanloopMs: 600 }), gierigaard()] },
   // Zwarte kraai (deel 2): zit op een flatrand of lantaarnpaal, krast KRA! en duikt dan. In de lucht laat hij walnoten vallen.
   { naam: 'Kraai', level: 'Zuidoost', b: 11, h: 8, kleur: 0x1c1c22, levens: 1, knuffel: 'ko',
     zwaartekracht: false, botst: false, hoogte: 10, vervanger: 'vijand_Meeuw',
