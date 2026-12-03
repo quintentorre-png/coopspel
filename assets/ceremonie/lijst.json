@@ -16,7 +16,8 @@
   "ding_altaar": "dingen/altaar.png",
   "kracht_hoop": "dingen/hoop.png",
   "twijfel_zucht": "vijanden/twijfel_zucht.png",
-  "vijand_Bonusfolder": "../noord1/vijanden/vijand_Bonusfolder.png"
+  "vijand_Bonusfolder": "../noord1/vijanden/vijand_Bonusfolder.png",
+  "wantrouw_glas": "vijanden/wantrouw_glas.png"
  },
  "stroken": {
   "vijand_Folderjongen": {
@@ -2722,9 +2723,9 @@
    "strook": "vijand_Wantrouwen_gooien",
    "frames": [
     0,
-    8
+    16
    ],
-   "fps": 12,
+   "fps": 14,
    "herhaal": false
   },
   "vijand_Wantrouwen_ko": {

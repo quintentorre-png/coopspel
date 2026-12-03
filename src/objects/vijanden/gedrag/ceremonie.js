@@ -257,8 +257,15 @@ export const doemscroller = ({ snelheid = 42, afstand = 110, pauze = 2800 } = {}
 // Het Wantrouwen (Q 3-12, uit "Nog tien vijanden"): een groot oog in een regenjas. Kijk je hem aan, dan verstopt hij
 //   zich in zijn jas en staat hij stil. Draai je je om, dan sluipt hij achter je en schijnt hij met zijn
 //   vergrootglas een zoeklicht op je. Dan weten de andere vijanden in de buurt ook waar je bent: die vallen meteen aan.
-export const wantrouwen = ({ snelheid = 52, pauze = 2600 } = {}) => () => ({
-  start(v) { maakAngstPlaatjes(v.scene); v.wacht = 1500 + Math.random() * 1500; v.zweef = Math.random() * 6; },
+// Q 3-12: elk Wantrouwen heeft een eigen plek in de lucht om je heen (niet op een kluitje), en gooit zijn vergrootglas
+//   naar je (geanimeerd: vijand_Wantrouwen_gooien, 17 beelden). Het glas tolt naar waar je stond en komt terug.
+const WANTROUW_PLEKKEN = [[70, -20], [-60, -70], [20, -100], [130, -45], [-120, -30], [80, -85]];
+export const wantrouwen = ({ snelheid = 64, pauze = 2800 } = {}) => () => ({
+  start(v) {
+    maakAngstPlaatjes(v.scene); v.wacht = 1500 + Math.random() * 1500; v.zweef = Math.random() * 6;
+    const al = (v.scene.vijanden ? v.scene.vijanden.lijst : []).filter((w) => w !== v && w.soort && w.soort.naam === 'Wantrouwen').length;
+    v.plek = WANTROUW_PLEKKEN[al % WANTROUW_PLEKKEN.length];
+  },
   bijwerken(v, dt) {
     if (v.ko || v.knuffelBezig) { v.staatExtra = null; return; }
     const s = v.scene; const h = v.held;
@@ -275,26 +282,47 @@ export const wantrouwen = ({ snelheid = 52, pauze = 2600 } = {}) => () => ({
       return;
     }
     v.staatExtra = null;
-    // Achter de held sluipen, iets boven hem.
-    const doelX = h.x - h.kijkt * 70; const doelY = h.y - 26;
+    // Naar mijn eigen plek om de held heen (vooral achter hem), en een beetje afstand van de anderen.
+    let doelX = h.x - h.kijkt * v.plek[0]; let doelY = h.y - 10 + v.plek[1];
+    (s.vijanden ? s.vijanden.lijst : []).forEach((w) => {
+      if (w === v || !w.active || w.ko || !w.soort || w.soort.naam !== 'Wantrouwen') return;
+      const ax = v.x - w.x; const ay = v.y - w.y; const d2 = ax * ax + ay * ay;
+      if (d2 < 44 * 44 && d2 > 0.01) { const d = Math.sqrt(d2); doelX += ax / d * 30; doelY += ay / d * 30; }
+    });
     const ex = doelX - v.x; const ey = doelY - v.y;
     const d = Math.hypot(ex, ey) || 1;
     const sp = gooit || v.verdoofd > 0 ? 0 : Math.min(snelheid, d * 2);
     v.setVelocity(ex / d * sp, ey / d * sp + Math.sin(v.zweef) * 10);
     v.richting = Math.sign(dx) || v.richting;
-    if (v.wacht > 0 || gooit || v.afstandTotHeld() > 200) return;
-    v.wacht = pauze + Math.random() * 1200;
-    v.gooitTot = s.time.now + 820;
+    if (v.wacht > 0 || gooit || v.glasWeg || v.afstandTotHeld() > 220) return;
+    v.wacht = pauze + Math.random() * 1400;
+    v.gooitTot = s.time.now + 1250;
     praat(v, WANTROUW, 0.5);
-    s.time.delayedCall(520, () => {
+    // Beeld 14 van 17 (bij 14 per seconde): dan laat het glas zijn hand los.
+    s.time.delayedCall(950, () => {
       if (!v.active || v.ko) return;
-      const x0 = v.x + v.richting * 12; const y0 = v.y - 26;
-      const hoek = Phaser.Math.Angle.Between(x0, y0, h.x, h.y - 16);
-      new Projectiel(s, x0, y0, {
-        b: 12, h: 8, plaatje: 'wantrouw_licht', leeftijd: 2400, draai: 'richting', doorMuren: true, slaanbaar: true,
-        vx: Math.cos(hoek) * 120, vy: Math.sin(hoek) * 120,
+      const r = v.richting;
+      const x0 = v.x + r * 14; const y0 = v.y - 24;
+      const doel = { x: h.x, y: h.y - 16 };
+      v.glasWeg = true;
+      let terug = false; let t = 0;
+      const glas = new Projectiel(s, x0, y0, {
+        b: 12, h: 12, plaatje: 'wantrouw_glas', leeftijd: 4000, draai: true, doorMuren: true, slaanbaar: true,
+        vx: 0, vy: 0,
+        bijwerken: (p, dd) => {
+          t += dd;
+          const naar = terug ? (v.active && !v.ko ? { x: v.x + v.richting * 10, y: v.y - 24 } : null) : doel;
+          if (!naar) { p.weg(); return; }
+          const ax = naar.x - p.x; const ay = naar.y - p.y; const afst = Math.hypot(ax, ay) || 1;
+          const snel = terug ? 170 : 150;
+          p.body.setVelocity(ax / afst * snel, ay / afst * snel);
+          if (!terug && (afst < 8 || t > 1.4)) terug = true;
+          else if (terug && afst < 10) p.weg();
+        },
       });
-      // Zoeklicht aan: de anderen in de buurt weten nu waar je bent.
+      glas.once && glas.once('destroy', () => { v.glasWeg = false; });
+      s.time.delayedCall(3800, () => { v.glasWeg = false; });
+      // Zoeklicht: de anderen in de buurt weten nu waar je bent.
       (s.lvl.vijanden || []).forEach((w) => {
         if (w === v || !w.active || w.ko || Phaser.Math.Distance.Between(w.x, w.y, h.x, h.y) > 260) return;
         if (w.wacht != null) w.wacht = Math.min(w.wacht, 250 + Math.random() * 400);
