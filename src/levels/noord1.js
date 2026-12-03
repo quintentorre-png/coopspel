@@ -178,7 +178,10 @@ export const noord1 = {
     [ // 2 de voedselpionier aan het begin (Q 2-12: korter, niets over de fatbikes). Likeness, geen naam in het spel.
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Hé {naam}, daar ben je! Wist je dat een derde van al het eten nooit wordt opgegeten? En wat in de winkel ligt, is vaak goedkoop en ongezond.' },
       { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Aan de overkant telen buren samen hun eten en gooien ze niks weg. Maar De Grote Graaiers pakken alles af voor de grote ketens.' },
-      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Steek over met de pont en laat ze alles teruggeven. Pas op voor de snoepautomaten en de bonusfolders. Succes!' },
+      // Q 3-12: de nieuwe namen. Hongerhouders (de snoepautomaten) en Verleidvliegers (de bonusfolders).
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Pas op voor de Hongerhouders: ze vullen je zonder te voeden, dus blijf je kopen.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'En de Verleidvliegers fladderen je kar in met ongezonde aanbiedingen.' },
+      { spreker: 'Voedselpionier', portret: 'portret_nd_menno', tekst: 'Steek over met de pont en laat ze alles teruggeven. Succes!' },
     ],
     [ // 3 pontwachter (uitroepteken, oranje hesje, Q 2-12)
       { spreker: 'Pontwachter', portret: 'portret_nd_pont', tekst: 'Goeiemorgen! Jij moet naar Noord? De pont is gratis. Stap maar op het dek.' },
@@ -201,7 +204,7 @@ export const noord1 = {
       { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Hé {naam}! Welkom op De Ceuvel. Vroeger een scheepswerf vol gif, nu werkplaatsen in oude woonboten.' },
       { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'De planten maken de grond weer schoon. En alles hier bouwden we zelf, van afgedankt spul.' },
       { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Maar ons contract loopt af. Samen met de buren houden we De Ceuvel, want wat de buurt zelf bouwt, mag niet wijken.' },
-      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'De stoep langs de flat is dicht. Klim maar over de steiger, en pas op voor die automaten.' },
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'De stoep langs de flat is dicht. Klim maar over de steiger, en pas op voor die Hongerhouders.' },
     ],
   ],
 };

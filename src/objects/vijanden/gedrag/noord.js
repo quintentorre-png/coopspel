@@ -945,7 +945,7 @@ export const snoepmech = ({ zicht = 190, warmMs = 650, salvo = 9, tussenMs = 130
       v.setVelocityX(v.richting * snelheid);
       if (Math.abs(dx) < zicht && Math.abs(h.y - v.y) < 60 && v.verdoofd <= 0) {
         v.mfase = 'warm'; v.mT = warmMs; v.richting = Math.sign(dx) || 1; v.setVelocityX(0); v.gooitTot = Infinity;
-        v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Dorst?', 'Suiker!', 'Nog eentje!', 'Gratis refill!']));
+        v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['Nog eentje dan?', 'Vult wel, voedt niet!', 'Al weer trek?', 'Blijf maar kopen!', 'Suiker!', 'Gratis refill!']));   // Q 3-12: Hongerhouder
       }
       return;
     }
@@ -1233,7 +1233,7 @@ export const bonusfolder = ({ snelheid = 46, ziet = 260 } = {}) => () => ({
       v.setVelocity(dx / d * snelheid, dy / d * snelheid * 0.8 + zw);
       if (v.praatT <= 0) {
         v.praatT = 3500 + Math.random() * 3000;
-        if (Math.random() < 0.6) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['BONUS!', '1+1 gratis!', 'Op = op!', 'Alleen vandaag!', 'Spaar zegels!', '2e halve prijs!', 'Nu met 10% meer plastic!', 'Hamsteren!', 'Mega-actie!']));
+        if (Math.random() < 0.6) v.scene.zegIets(v, Phaser.Utils.Array.GetRandom(['BONUS!', 'In je kar ermee!', '1+1 gratis!', 'Op = op!', 'Alleen vandaag!', 'Spaar zegels!', '2e halve prijs!', 'Nu met 10% meer plastic!', 'Hamsteren!', 'Mega-actie!']));
       }
     } else v.setVelocity(0, Math.sin(v.fase) * 12);
     v.setFlipX(dx < 0);
