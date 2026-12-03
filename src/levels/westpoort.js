@@ -10,6 +10,7 @@
 import { grijzeWereld } from '../systems/Grijs.js';
 import { kantoorMail } from '../systems/KantoorMail.js';
 import { maakAankomst } from '../systems/Aankomst.js';
+import { wantrouwSluipers } from '../systems/WantrouwSluipers.js';
 
 export const westpoort = {
   naam: 'Westpoort',
@@ -29,7 +30,9 @@ export const westpoort = {
     mompel: { totX: 44 },   // Q 3-12: op de achtergrond zegt steeds iemand dat dit normaal is
   }),
   // Q 2-12: je computer met tien ongelezen saaie mails. Allemaal openen (Q 2-12), anders stuurt de collega je terug.
-  kantoorMail({ x: 5, y: 13, nodig: 10, collega: 9 })],
+  kantoorMail({ x: 5, y: 13, nodig: 10, collega: 9 }),
+  // Q 3-12: het Wantrouwen sluipt al rond het kantoor (sfeer, geen vijanden); buiten komen er vier echt achter je aan.
+  wantrouwSluipers({ plekken: [[42.5, 9.5], [43.5, 16.5], [42.5, 24], [44, 12], [12, 4.8], [31, 4.8]], buitenX: 41, vloerY: 34, aantal: 4 })],
   // Q 1-12 avond: geen losse blokken, alles om op te staan is getekend (vlakken in pixels van het plaatje).
   eigenDingen: {
     kast: { b: 62, h: 57, vlakken: [[0, 24, 56], [28, 60, 49]] },        // archiefkast + kopieerapparaat
@@ -117,6 +120,7 @@ export const westpoort = {
       { spreker: 'Collega', tekst: 'Goedemorgen. Weer een dag. Je hebt tien ongelezen mails. Die moet je eerst allemaal wegwerken, aan je bureau.' },
       { spreker: 'Collega', tekst: 'Een zwaard? Buren? Coöperaties? Ach. Dat dachten we allemaal een keer.' },
       { spreker: 'Collega', tekst: 'Dit is normaal. Zo gaat het nou eenmaal.' },
+      { spreker: 'Collega', tekst: 'En kijk niet zo naar buiten. We zijn hier omringd door wantrouwen.' },
     ],
     [ // 2 pakmens op de 3e, op weg naar de prikklok
       { portret: 'portret_wp_pak_d', spreker: 'Pakmens', tekst: 'Inklokken. Uitklokken. En tussendoor: klokken.' },
