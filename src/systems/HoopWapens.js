@@ -91,8 +91,9 @@ export function hoopWapens(scene) {
   // De zwaardbeelden (heldz_*) hebben andere tinten huid, haar en spijkerbroek dan held_*: die nooit zwart-wit maken
   // (Q 2-12: anders werd de mond van De Sterke raar zwart).
   LIJF_STERK.forEach((c) => lichaam.add(c));
-  sleutels.filter((k) => /^heldz_/.test(k)).concat(['zwaard']).forEach((k) => schilder(scene, k, REGELS.sterk, lichaam));
+  // Q 3-12: ook het zwaai-blad (de groet van de maatjes), anders springt het wapen daar terug naar het oude.
+  sleutels.filter((k) => /^heldz_/.test(k)).concat(['zwaard', 'zwaai_sterk']).forEach((k) => schilder(scene, k, REGELS.sterk, lichaam));
   ['snel', 'ver'].forEach((id) => {
-    [`fig_${id}_za`, `fig_${id}_zg`, `fig_${id}_zh`, `item_${id}`].forEach((k) => schilder(scene, k, REGELS[id], null, true));
+    [`fig_${id}_za`, `fig_${id}_zg`, `fig_${id}_zh`, `item_${id}`, `zwaai_${id}`].forEach((k) => schilder(scene, k, REGELS[id], null, true));
   });
 }
