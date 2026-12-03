@@ -2,7 +2,7 @@
 import { bovenkant } from '../systems/Kopje.js';
 import { koppelSamen } from '../samen/Spoken.js';
 import { meldGehaald } from '../samen/Gehaald.js';
-import { metNaam } from '../systems/Naam.js';
+import { metNaam, isCheatNaam } from '../systems/Naam.js';
 import { HOOGTE, TEGEL, WERELD, HELD } from '../config.js';
 import { geluid } from '../geluid/Geluid.js';
 
@@ -829,13 +829,14 @@ export class LevelScene extends Phaser.Scene {
     // Samen gespeeld (Q 2-12): dan op de lijst voor teams van 2 of 3, met de punten van het hele team (samen/Teamscore.js).
     const w = wereldVan(this.levelNaam);
     const zoek = new URLSearchParams(location.search);
-    const proef = ['test', 'rapport', 'alles', 'cp'].some((k) => zoek.has(k));
+    const cheat = isCheatNaam();   // naam unlockall (Q 3-12): alles open, score telt niet
+    const proef = cheat || ['test', 'rapport', 'alles', 'cp'].some((k) => zoek.has(k));
     const heel = heleWereld(w, r.delen);
     const team = teamGrootte();
     // Meteen beginnen (tijdens het rapport): bij een team wachten we even op de scores van de anderen.
     const verstuurd = w && heel && !proef ? stuurWereldScore(w.id, r.totaal).catch(() => {}) : Promise.resolve();
     const ranglijst = () => {
-      const melding = !w ? '' : proef ? 'proefrun: deze score telt niet mee' : heel ? '' : 'speel de hele wereld vanaf deel 1 om erop te komen';
+      const melding = !w ? '' : cheat ? 'unlockall: deze score telt niet mee' : proef ? 'proefrun: deze score telt niet mee' : heel ? '' : 'speel de hele wereld vanaf deel 1 om erop te komen';
       if (!w) { this.rapportBezig = false; verder(); return; }
       // Even wachten, zodat je eigen score al binnen is als de lijst laadt (hooguit 6 tellen).
       const open = () => openRanglijst(this, { wereld: w.id, team, melding, verder: () => { this.rapportBezig = false; verder(); } });

@@ -1,6 +1,14 @@
 // Je eigen naam (Q, 1-12): op het startscherm vul je hem in, en mensen in het spel gebruiken hem.
 // Bewaard op dit apparaat. In teksten staat {naam}; zonder naam wordt dat 'buurtgenoot'.
+import { ontgrendelAlles } from './Ontgrendel.js';
+
 const SLEUTEL = 'coopspel_naam';
+
+// Cheatcode (Q 3-12): heet je 'unlockall' (hoofdletters maken niet uit), dan staat meteen alles open.
+// Je scores tellen dan niet mee voor de ranglijsten (Ranglijst.js, Teamscore.js). Samen spelen en PvP werken gewoon.
+export function isCheatNaam(naam = haalNaam()) {
+  return String(naam || '').trim().toLowerCase() === 'unlockall';
+}
 
 export function haalNaam() {
   try { return (localStorage.getItem(SLEUTEL) || '').trim(); } catch (e) { return ''; }
@@ -8,6 +16,10 @@ export function haalNaam() {
 
 export function bewaarNaam(naam) {
   try { localStorage.setItem(SLEUTEL, naam); } catch (e) { /* geen opslag: alleen deze keer */ }
+  if (isCheatNaam(naam) && window.spel) {
+    const lopend = window.spel.scene.getScenes(true).filter((sc) => sc.held);
+    ontgrendelAlles(window.spel, lopend);
+  }
 }
 
 // Zet {naam} in een tekst om (en 'Jij' als spreker wordt je eigen naam).
