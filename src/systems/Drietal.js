@@ -116,7 +116,7 @@ class Drietal {
       const v = VUIST[a.fig];
       const i = this.anderen.indexOf(a);
       const doelX = links - AFSTAND[i] - (gastvrouw <= s.held.x ? 6 : 0) + (v.x - 29.5) * 0.9; const doelY = a.y - (64 - v.y) * 0.9;
-      const ding = maakItem(s, a.fig, doelX, s.cameras.main.worldView.top - 20).setDepth(30);   // De Verre: twee schijven
+      const ding = maakItem(s, a.fig, doelX, s.cameras.main.worldView.top - 20).setDepth(30);   // De Schutter: twee schijven
       s.tweens.add({ targets: ding, angle: 720, duration: 1400, ease: 'Cubic.easeOut' });
       s.tweens.add({
         targets: ding, y: doelY, duration: 1400, ease: 'Cubic.easeOut',

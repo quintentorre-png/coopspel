@@ -119,7 +119,7 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
   // kracht: 1 = gewone slag, 2,5 = derde slag van de combo of de dash-aanval
   // (meer terugslag en langer verdoofd, Q 30-11).
   // schade (Q 1-12): hoeveel leven het kost. Zonder opgave: die van de figuur die je speelt
-  // (De Sterke 1, De Verre 0,75, De Snelle 1,5; zie systems/Figuren.js).
+  // (De Sterke 1, De Schutter 0,75, De Snelle 1,5; zie systems/Figuren.js).
   raak(vanX, kracht = 1, schade) {
     if (!this.active || !this.body.enable) return false;
     for (const g of this.gedrag) {

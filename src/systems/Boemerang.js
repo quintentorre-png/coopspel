@@ -1,4 +1,4 @@
-// De zonneschijven van De Verre (Q 1-12): twee boemerangs. Slaan = een schijf gooien; hij vliegt een stuk
+// De zonneschijven van De Schutter (Q 1-12): twee boemerangs. Slaan = een schijf gooien; hij vliegt een stuk
 // vooruit (of omhoog, of laag over de grond als je bukt), keert om en komt terug naar je hand.
 // Onderweg, heen én terug, raakt hij vijanden, projectielen, dozen en bazen. Pas als er een terug is kun
 // je weer gooien (je hebt er twee).
@@ -10,7 +10,7 @@ const WACHT_MS = 70;   // de arm zwaait eerst, dan pas los
 
 export function maakBoemerang(scene) {
   scene.schijven = [];
-  // Q 2-12: De Verre had soms maar één schijf. Oorzaak: bij elke herstart (dood, checkpoint, volgend deel) kwam er
+  // Q 2-12: De Schutter had soms maar één schijf. Oorzaak: bij elke herstart (dood, checkpoint, volgend deel) kwam er
   // nóg een luisteraar bij, zodat één worp als twee telde. Nu gaat de luisteraar bij het afsluiten weer weg.
   const opGooi = (held) => {
     held.schijvenUit = (held.schijvenUit || 0) + 1;
@@ -34,7 +34,7 @@ function gooi(scene, held, ronde) {
   const s = {
     beeld, x, y, rx: omhoog ? 0 : kant, ry: omhoog ? -1 : 0, weg: 0, max: omhoog ? HEEN.OMHOOG : HEEN.AFSTAND,
     terug: false, tijd: 0, vlak: new Phaser.Geom.Rectangle(0, 0, 18, 12), kracht: 1,
-    snel: (held.fig && held.fig.worp) || 1,   // De Verre: 0,8x zo snel (Q 2-12)
+    snel: (held.fig && held.fig.worp) || 1,   // De Schutter: 0,8x zo snel (Q 2-12)
   };
   scene.schijven.push(s);
   geluid.effect('dash', { toon: 1.6, volume: 0.5 });
