@@ -121,6 +121,7 @@ export const noord5 = {
     ],
     [ // 2 Elzenhagen-Noord
       { spreker: 'Buurtvrouw', portret: 'portret_nd_elz', tekst: 'Al die nieuwe huizen hier, en geen buurtwinkel. Dus komen de kiloknallers langs met hun megapakken.' },
+      { spreker: 'Buurtvrouw', portret: 'portret_nd_elz', tekst: 'Grond, water en voedsel zijn gemeengoed. Die horen niet bij één baas, die beheren we samen.' },
       { spreker: 'Buurtvrouw', portret: 'portret_nd_elz', tekst: 'Wij halen onze groente gewoon bij NoordOogst. En op vrijdag eten we samen op Het Groene Veld.' },
     ],
     [ // 3 bij de poort
