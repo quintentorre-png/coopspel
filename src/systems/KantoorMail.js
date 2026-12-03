@@ -55,9 +55,9 @@ export const kantoorMail = ({ x = 5, y = 13, nodig = 10, collega = 9 } = {}) => 
   const openPostvak = () => {
     geluid.effect('munt', { toon: 0.5, volume: 0.3 });
     let open = null;   // welke mail staat open (null = de lijst)
-    const lijst = () => ({ titel: kopTekst(), kopregel: '', onder: '<- sluiten' });
+    const lijst = () => ({ titel: kopTekst(), kopregel: '', onder: '<- of Esc = sluiten' });
     kiesUit(s, {
-      titel: kopTekst(), regels: lijstRegels(), onder: '<- sluiten', breed: 330, hoog: 172, regelHoogte: 13,
+      titel: kopTekst(), regels: lijstRegels(), onder: '<- of Esc = sluiten', breed: 330, hoog: 172, regelHoogte: 13, sluitKnop: true,
       terugMag: true, rechtsKiest: true,
       alsTerug: (api) => {
         if (open === null) return false;
@@ -77,7 +77,7 @@ export const kantoorMail = ({ x = 5, y = 13, nodig = 10, collega = 9 } = {}) => 
         api.zetRegels([{ tekst: '[ terug ]' }], {
           titel: m.onderwerp.slice(0, 44),
           kopregel: `Van: ${m.van}\n\n${m.tekst}`,
-          onder: `${Math.min(gelezen.size, nodig)}/${nodig} gelezen`,
+          onder: `<- terug   ${Math.min(gelezen.size, nodig)}/${nodig} gelezen`,
           keuze: 0,
         });
       },
