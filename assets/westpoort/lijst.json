@@ -92,6 +92,30 @@
    "b": 64,
    "h": 64,
    "schaal": 0.9
+  },
+  "vijand_Wantrouwen": {
+   "bestand": "../ceremonie/vijanden/vijand_Wantrouwen.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Wantrouwen_verstop": {
+   "bestand": "../ceremonie/vijanden/vijand_Wantrouwen_verstop.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Wantrouwen_gooien": {
+   "bestand": "../ceremonie/vijanden/vijand_Wantrouwen_gooien.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
+  },
+  "vijand_Wantrouwen_ko": {
+   "bestand": "../ceremonie/vijanden/vijand_Wantrouwen_ko.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.78
   }
  },
  "anims": {
@@ -201,6 +225,51 @@
     5
    ],
    "fps": 4,
+   "herhaal": false
+  },
+  "vijand_Wantrouwen_stil": {
+   "strook": "vijand_Wantrouwen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 8,
+   "herhaal": true
+  },
+  "vijand_Wantrouwen_lopen": {
+   "strook": "vijand_Wantrouwen",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 11,
+   "herhaal": true
+  },
+  "vijand_Wantrouwen_verstop": {
+   "strook": "vijand_Wantrouwen_verstop",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 16,
+   "herhaal": false
+  },
+  "vijand_Wantrouwen_gooien": {
+   "strook": "vijand_Wantrouwen_gooien",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
+   "herhaal": false
+  },
+  "vijand_Wantrouwen_ko": {
+   "strook": "vijand_Wantrouwen_ko",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 12,
    "herhaal": false
   }
  },
