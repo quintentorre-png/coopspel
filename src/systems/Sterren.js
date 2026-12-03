@@ -11,7 +11,7 @@ export const STERGEVERS = {
   oost2: { wie: 'Afvalpaleis-coördinator', zin: 'Nog eentje voor jou, die hoeft niet terug. Vang!' },
   oost3: { wie: 'Vrijwilliger', zin: 'Hier, uit de buurtpot. Die is van iedereen, dus ook van jou.' },
   oost4: { wie: 'Meentcoop man', zin: 'Van ons allemaal samen. Vang!' },
-  oost5: { wie: 'Buurvrouw', begin: 'Kijk, stekjes', zin: 'En deze is voor jou. Vang!' },
+  oost5: { wie: 'Bewoonster', zin: 'En deze is voor jou, van het hele huis. Vang!' },
   zuidoost1: { wie: 'Buurtbewoonster', begin: 'Je hebt Mister Money', zin: 'Dit is van het hele plein. Vang!' },
   zuidoost2: { wie: 'Buurtgenoot', zin: 'Een beetje zonnestroom van het Hart van de K-buurt. Vang!' },
   zuidoost3: { wie: 'Tuinier', zin: 'Vers uit de moestuin. Nou ja, bijna. Vang!' },
