@@ -3,7 +3,7 @@
 // grote onthulling van wie je nu speelt (naam, wapen, in de eigen kleur). Daarna vecht je met die figuur verder.
 // Een kort filmpje: je kunt het niet missen en niet overslaan.
 // In een level: systemen: [maakWisselfilm] en wisselFilm: { prater } (nummer van de N vanaf 1, wiens gesprek het start).
-import { FIGUREN, volgendeFiguur, kiesAnim } from './Figuren.js';
+import { FIGUREN, volgendeFiguur, kiesAnim, VUIST, maakItem } from './Figuren.js';
 import { voeten } from './Drietal.js';
 import { geluid } from '../geluid/Geluid.js';
 
@@ -89,7 +89,16 @@ class Wisselfilm {
     if (s.anims.exists('heldz_omhoog')) {
       held.play('heldz_omhoog');
       const beelden = held.anims.currentAnim.frames;
-      s.time.delayedCall(350, () => { if (held.anims.currentAnim) held.anims.pause(beelden[beelden.length - 1]); });
+      s.time.delayedCall(350, () => {
+        if (held.anims.currentAnim) held.anims.pause(beelden[beelden.length - 1]);
+        // Het zwaard van De Sterke zit niet in het beeld (handschoenen en schijven wel): dan los in de vuist (Q 3-12).
+        if (nieuw.id === 'sterk') {
+          const v = VUIST.sterk; const f = held.flipX ? -1 : 1;
+          const x = held.x + (v.x - 96 * held.originX) * held.scaleX * f + 2 * f;
+          const y = held.y + (v.y - 64 * held.originY) * held.scaleY - 12;
+          this.zwaard = maakItem(s, 'sterk', x, y).setDepth(30).setAngle(held.flipX ? 45 : -45).setFlipX(held.flipX);
+        }
+      });
     }
     this.onthul(nieuw);
     // Wie eruit gaat, loopt terug naar de plek van je maatje.
@@ -111,24 +120,30 @@ class Wisselfilm {
     const kleur = Phaser.Display.Color.HexStringToColor(fig.kleur).color;
     const D = 46;
     const groep = [];
-    const band = hud.add.rectangle(200, 116, 400, 84, 0x1a1423, 1).setScrollFactor(0).setDepth(D);
-    const streep1 = hud.add.rectangle(200, 74, 400, 3, kleur).setScrollFactor(0).setDepth(D + 1);
-    const streep2 = hud.add.rectangle(200, 158, 400, 3, kleur).setScrollFactor(0).setDepth(D + 1);
+    const band = hud.add.rectangle(200, 142, 400, 84, 0x1a1423, 1).setScrollFactor(0).setDepth(D);
+    const streep1 = hud.add.rectangle(200, 100, 400, 3, kleur).setScrollFactor(0).setDepth(D + 1);
+    const streep2 = hud.add.rectangle(200, 184, 400, 3, kleur).setScrollFactor(0).setDepth(D + 1);
     groep.push(band, streep1, streep2);
     // De figuur zelf, groot, met het wapen omhoog (of stil als dat beeld er niet is).
     const anim = kiesAnim(s, fig.id, 'omhoog', true) || kiesAnim(s, fig.id, 'stil', true);
     if (anim) {
       // Twee keer zo groot (hele pixels), de voeten op de onderste streep: het hoofd steekt boven de balk uit.
-      const sp = hud.add.sprite(104, 157, 'held').setScrollFactor(0).setDepth(D + 2).setScale(2);
+      const sp = hud.add.sprite(104, 183, 'held').setScrollFactor(0).setDepth(D + 2).setScale(2);
       sp.play(anim); voeten(sp);
       const beelden = sp.anims.currentAnim.frames;
       sp.anims.pause(beelden[beelden.length - 1]);
       groep.push(sp);
+      // De Sterke: het zwaard zit niet in het beeld, dus los in de opgestoken vuist, net als in het spel (Q 3-12).
+      if (fig.id === 'sterk') {
+        const v = VUIST.sterk;
+        const vx = sp.x + (v.x - sp.frame.realWidth * sp.originX) * 2; const vy = sp.y + (v.y - sp.frame.realHeight) * 2;
+        groep.push(maakItem(hud, 'sterk', vx + 4, vy - 20).setScale(2).setAngle(-45).setScrollFactor(0).setDepth(D + 3));
+      }
     }
-    const naam = hud.add.text(186, 104, fig.naam.toUpperCase(), {
+    const naam = hud.add.text(186, 130, fig.naam.toUpperCase(), {
       fontFamily: 'monospace', fontSize: '24px', fontStyle: 'bold', color: fig.kleur, stroke: '#000000', strokeThickness: 4,
     }).setOrigin(0, 0.5).setScrollFactor(0).setDepth(D + 2);
-    const wapen = hud.add.text(188, 132, `met ${fig.id === 'sterk' ? 'het' : 'de'} ${fig.wapen}`, {
+    const wapen = hud.add.text(188, 158, `met ${fig.id === 'sterk' ? 'het' : 'de'} ${fig.wapen}`, {
       fontFamily: 'monospace', fontSize: '10px', color: '#ffffff', stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0, 0.5).setScrollFactor(0).setDepth(D + 2);
     groep.push(naam, wapen);
@@ -145,6 +160,7 @@ class Wisselfilm {
   klaar() {
     const s = this.scene; const held = s.held; const hud = this.hud;
     this.balken.forEach((b, i) => hud.tweens.add({ targets: b, y: i ? 224 : 0, duration: 300, onComplete: () => b.destroy() }));
+    if (this.zwaard) { this.zwaard.destroy(); this.zwaard = null; }
     if (held.anims.isPaused) held.anims.resume();
     held.naloop();
     s.inGesprek = false; s.filmBezig = false;
