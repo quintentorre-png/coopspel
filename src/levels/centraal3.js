@@ -10,6 +10,7 @@ import { heeftHoop } from '../systems/Hoop.js';
 import { statusQuo } from '../objects/baas/StatusQuo.js';
 import { einde } from '../systems/Einde.js';
 import { CENTRAAL_DINGEN } from './centraal_dingen.js';
+import { maakAankomst } from '../systems/Aankomst.js';
 
 const GESPREKKEN = [
     [ // 1 reiziger op het perron (praat zelf)
@@ -31,7 +32,7 @@ const MOED = [
   { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Daar ben je! We hoorden hoe je laatste aanvaring met de Status Quo ging. Ai.' },
   { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Maar we zijn hier om je moed in te spreken. Je staat er niet alleen voor.' },
   { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Met deze coöperatieve beweging kunnen we echt het verschil maken.' },
-  { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Wonen, werk en energie weer in handen van de mensen zelf. Ga, {naam}. Wij geloven in je.' },
+  { spreker: 'Community Wealth Building man', portret: 'portret_cwb-man', tekst: 'Wonen, eten, werk en energie weer in handen van de mensen zelf. Ga, {naam}. Wij geloven in je.' },
 ];
 
 export const centraal3 = {
@@ -44,7 +45,7 @@ export const centraal3 = {
   eigenDingen: CENTRAAL_DINGEN,
   kamers: [{ naam: 'buiten', vanX: 0, totX: 183 }],
   tegelsoorten: [{ soort: 'school', vanX: 0, totX: 183 }],  // natuursteen op het plein bij Zuid
-  systemen: [
+  systemen: [maakAankomst,
     (scene) => {
       // Station Zuid ligt hoog, op een viaduct (Q 1-12: geen kaal blok bakstenen): betonnen dek op pijlers, eronder
       // de passage met verlichte winkeltjes, en een betonnen trap met leuning naar het plein.
@@ -178,6 +179,8 @@ export const centraal3 = {
     { naam: 'Geldgraaier', x: 143, vloer: 34 },
     { naam: 'Geldgraaier', x: 145, vloer: 34 },
   ],
+  // Q 3-12: de eerste persoon van elke wereld komt naar je toe in een filmpje dat je niet kunt missen.
+  aankomst: { prater: 1, afstand: 170, wacht: 2600 },
   vanzelfPraten: [1],
   uitroep: [2],
   // Q 2-12: na Ruigoord (Radicale Hoop) wachten de Ru Paré-vrouw en de CWB-man je op het perron op, in plaats van de reiziger.

@@ -88,7 +88,11 @@ class Verschijning {
   bijwerken() {
     const s = this.scene; const held = s.held;
     if (this.fase !== 'wacht') return;
-    if (Math.abs(held.x - this.x) > this.van) return;
+    // Q 3-12: je kunt hem niet missen. Ben je (springend of dashend) langs hem geschoten, dan begint het filmpje
+    // alsnog zodra je landt. (Alleen als je eerst links van hem was: niet bij een testlink die verderop begint.)
+    if (held.x < this.x) this.wasLinks = true;
+    const dx = held.x - this.x;
+    if (dx < -this.van || (dx > this.van && !this.wasLinks)) return;
     if (s.inGesprek || s.doorDeur || s.ko || s.verdrinkt || s.klaar || s.hitStopBezig) return;
     if (!held.opGrond) return; // eerst landen, dan pas de cutscene: zo sta je nooit stil in de lucht
     this.fase = 'bezig';
