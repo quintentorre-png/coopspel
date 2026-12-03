@@ -150,7 +150,7 @@ export const oost2 = {
       { spreker: 'Parkbezoekster', portret: 'portret_oost_4', tekst: 'Op 1 juli vieren we hier Keti Koti: de ketenen zijn verbroken. Dan staat het hele park vol.' },
     ],
     [ // 4 bij de visbus
-      { spreker: 'Visboer', portret: 'portret_oost_visboer', tekst: 'Hollandse nieuwe! Tenminste, als die reigers er wat van overlaten.' },
+      { spreker: 'Visboer', portret: 'portret_oost_visboer', tekst: 'Hollandse nieuwe! Nog betaalbaar, in tegenstelling tot de huizen hier.' },
     ],
     [ // 5 voor het Afvalpaleis (Q 2-12): de coördinator, figuur naar een echt mens (geen naam in het spel). Alleen decor plus praatje, zoals Eureka in Nieuw-West.
       { spreker: 'Afvalpaleis-coördinator', portret: 'portret_oost2_afvalpaleis', tekst: 'Hoi {naam}! Welkom bij het Afvalpaleis. Hier gooien we niks weg, we geven het door.' },
