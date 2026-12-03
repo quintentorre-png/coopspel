@@ -89,7 +89,7 @@ function laad(scene, klaar) {
   // Q 2-12: veel meer eigen animaties (PixelLab, art/centraal/sqanim): slaan, springen, geraakt, suf, aanloop.
   ['statusquo_f1_slaan', 'statusquo_f1_sprong', 'statusquo_f1_au', 'statusquo_f2_au', 'statusquo_f2_suf', 'statusquo_f2_aanloop'].forEach((k) => strook(k));
   // Q 2-12 ronde 2: nieuw masker (48x32, wit grijnsmasker met rookstaart, zonder dikke rand), oog en scheur.
-  if (!scene.textures.exists('sq_masker_anim')) { L.spritesheet('sq_masker_anim', `${MAP}sq_masker_anim.png`, { frameWidth: 48, frameHeight: 32 }); nodig = true; }
+  if (!scene.textures.exists('sq_masker_anim')) { L.spritesheet('sq_masker_anim', `${MAP}sq_masker_anim.png`, { frameWidth: 22, frameHeight: 24 }); nodig = true; }
   if (!scene.textures.exists('sq_oog')) { L.spritesheet('sq_oog', `${MAP}sq_oog.png`, { frameWidth: 24, frameHeight: 14 }); nodig = true; }
   if (!scene.textures.exists('sq_scheur')) { L.spritesheet('sq_scheur', `${MAP}sq_scheur.png`, { frameWidth: 64, frameHeight: 28 }); nodig = true; }
   // Projectielen (getekend, met dikke rand, zodat altijd duidelijk is wat je raakt).
@@ -98,6 +98,7 @@ function laad(scene, klaar) {
   if (!scene.textures.exists('sq_golf')) { L.spritesheet('sq_golf', `${MAP}sq_golf.png`, { frameWidth: 28, frameHeight: 22 }); nodig = true; }
   strook('statusquo_normaal_taunt', 96);
   ['overgang_normaal_f1', 'overgang_f1_f2', 'overgang_f2_f3', 'verslagen'].forEach((k) => strook(`statusquo_${k}`));
+  strook('statusquo_naar3a', 152); strook('statusquo_naar3b', 128);   // Q 3-12: cutscene fase 2 -> 3
   if (!scene.textures.exists('portret_statusquo_gg')) { L.image('portret_statusquo_gg', `${MAP}portret_statusquo.png`); nodig = true; }
   const anims = () => {
     const A = scene.anims; const fr = (k) => A.generateFrameNumbers(k);
@@ -107,6 +108,8 @@ function laad(scene, klaar) {
     maak('sq_naar1', 'statusquo_overgang_normaal_f1', 9, 0);
     maak('sq_naar2', 'statusquo_overgang_f1_f2', 11, 0);
     maak('sq_naar3', 'statusquo_overgang_f2_f3', 9, 0);
+    maak('sq_naar3a', 'statusquo_naar3a', 9, 0);
+    maak('sq_naar3b', 'statusquo_naar3b', 9, 0);
     maak('sq_verslagen', 'statusquo_verslagen', 9, 0);
     maak('sq_f1_koffer', 'statusquo_f1_koffer', 14, 0);
     maak('sq_f1_knip', 'statusquo_f1_knip', 20, 0);
@@ -557,14 +560,20 @@ class StatusQuo {
         const r = new Phaser.Geom.Rectangle(d.k > 0 ? d.x0 : d.x0 - 56, this.vloer - 66, 56, 66);
         if (!this.over && raakt(r, held.raakVak) && held.raak(this.beeld.x)) s.hud.werkBij();
       } else if (d.soort === 'masker') {
-        // Q 2-12 ronde 2: het masker vliegt met zijn gezicht vooruit, de rookstaart zit in de tekening zelf.
-        d.beeld.x += d.vx * dt; d.beeld.y += d.vy * dt;
-        d.beeld.rotation = d.draai + Math.sin(d.t * 14) * 0.08;
-        const v = Math.hypot(d.vx, d.vy) || 1; const kx = d.beeld.x + (d.vx / v) * 12, ky = d.beeld.y + (d.vy / v) * 12;
-        const r = new Phaser.Geom.Rectangle(kx - 7, ky - 9, 14, 18);
-        if (d.vy > 0 && d.beeld.y > this.vloer - 6) { this.rook(d.beeld.x, this.vloer, 4); d.t = 0; }   // valt kapot op de vloer
+        d.beeld.x += d.vx * dt; d.by += d.vy * dt;
+        d.beeld.y = Math.round(d.by + Math.sin(d.t * 12) * 1.5);   // klein dobberen, geen draaien
+        d.spoor = (d.spoor || 0) - dt;
+        if (d.spoor <= 0) {
+          d.spoor = 0.03;
+          const v = Math.hypot(d.vx, d.vy) || 1; const ax = -d.vx / v, ay = -d.vy / v;
+          const k = [0xb070ff, 0xffd6f4, 0x7a3ab8][Phaser.Math.Between(0, 2)]; const z = Phaser.Math.Between(2, 3);
+          const p = s.add.rectangle(Math.round(d.beeld.x + ax * 9 + Phaser.Math.Between(-3, 3)), Math.round(d.beeld.y + ay * 9 + Phaser.Math.Between(-3, 3)), z, z, k).setDepth(d.diep - 0.1);
+          s.tweens.add({ targets: p, x: p.x + ax * 10, y: p.y + ay * 10, alpha: 0, duration: 260, onComplete: () => p.destroy() });
+        }
+        const r = new Phaser.Geom.Rectangle(d.beeld.x - 8, d.beeld.y - 9, 16, 18);
+        if (d.vy > 0 && d.beeld.y > this.vloer - 9) { this.scherven(d.beeld.x, this.vloer - 6, d.diep); d.t = 0; }   // valt kapot op de vloer
         if (!this.over && raakt(r, held.raakVak) && held.raak(d.beeld.x)) { s.hud.werkBij(); d.t = 0; }
-        if (held.slagVlak && held.slaat && raakt(r, held.slagVlak)) { d.t = 0; geluid.effect('raak'); this.munten(d.beeld.x, d.beeld.y, 3); }
+        if (held.slagVlak && held.slaat && raakt(r, held.slagVlak)) { d.t = 0; geluid.effect('raak'); this.scherven(d.beeld.x, d.beeld.y, d.diep); this.munten(d.beeld.x, d.beeld.y, 3); }
         if (d.t <= 0 || this.over) { d.beeld.destroy(); return false; }
       }
       return true;
@@ -573,13 +582,23 @@ class StatusQuo {
 
   // Een grijnsmasker met rookstaart dat in richting 'hoek' vliegt (fase 3 schieten, fase 4 vallen uit het donker).
   maakMasker(x, y, hoek, snel, diep) {
-    const s = this.scene; const links = Math.cos(hoek) < -0.01;
+    // Q 3-12: een grijnsmasker van de bol (sq_masker_anim, art/centraal/sqr3/masker.py). Nooit draaien: dan worden
+    // de pixels rafelig. Het paarse spoor erachter zijn losse pixelblokjes (spoor in werkDingenBij).
+    const s = this.scene;
     const m = s.anims.exists('sq_masker') ? s.add.sprite(x, y, 'sq_masker_anim').play('sq_masker') : s.add.image(x, y, 'sq_masker');
-    m.setDepth(diep).setFlipX(links);
-    const draai = links ? hoek - Math.PI : hoek;   // de tekening kijkt naar rechts; gespiegeld kijkt hij naar links
-    m.rotation = draai;
-    this.dingen.push({ soort: 'masker', beeld: m, vx: Math.cos(hoek) * snel, vy: Math.sin(hoek) * snel, t: 4, draai });
+    m.setDepth(diep).setFlipX(Math.cos(hoek) < -0.01);
+    this.dingen.push({ soort: 'masker', beeld: m, vx: Math.cos(hoek) * snel, vy: Math.sin(hoek) * snel, t: 4, diep, by: y });
     return m;
+  }
+
+  // Een masker spat uiteen in witte en paarse pixelscherven.
+  scherven(x, y, diep = 9) {
+    const s = this.scene;
+    for (let i = 0; i < 10; i++) {
+      const k = i % 3 === 0 ? 0xb070ff : 0xf4f0f8; const z = i % 4 === 0 ? 3 : 2;
+      const p = s.add.rectangle(Math.round(x), Math.round(y), z, z, k).setDepth(diep);
+      s.tweens.add({ targets: p, x: x + Phaser.Math.Between(-22, 22), y: y - Phaser.Math.Between(4, 22), alpha: 0, duration: 380, ease: 'Quad.out', onComplete: () => p.destroy() });
+    }
   }
 
   munten(x, y, n = 6) {
