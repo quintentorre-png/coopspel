@@ -68,9 +68,9 @@
    "strook": "nd_poort",
    "frames": [
     0,
-    1
+    8
    ],
-   "fps": 1.5,
+   "fps": 6,
    "herhaal": true
   },
   "nd_veld_stil": {

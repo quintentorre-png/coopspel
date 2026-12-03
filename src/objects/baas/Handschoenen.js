@@ -430,7 +430,7 @@ export class Handschoenen {
   bewonersHelpen(h) {
     if (this.handen.some((x) => (x.helpers || []).length)) return;
     h.helpers = [];
-    ['oost5_bewoonster', 'oost5_bewoner'].forEach((sleutel, i) => {
+    ['oost5_bewoonster'].forEach((sleutel, i) => {
       if (!this.s.textures.exists(sleutel)) return;
       const b = this.s.add.sprite(this.links + 24, this.vloer + 40, sleutel).setOrigin(0.5, 1).setScale(0.9).setDepth(9);
       if (this.s.anims.exists(`${sleutel}_stil`)) b.play(`${sleutel}_stil`);
@@ -744,7 +744,7 @@ export class Handschoenen {
       const a = this.a;
       for (let x = a.luik[0]; x <= a.luik[1]; x++) { s.lvl.laag.removeTileAt(x, a.vloer); s.lvl.laag.removeTileAt(x, a.vloer + 1); }
       const wie = [];
-      ['oost5_bewoonster', 'oost5_bewoner'].forEach((sleutel, i) => {
+      ['oost5_bewoonster'].forEach((sleutel, i) => {
         if (!s.textures.exists(sleutel)) return;
         const b = s.add.sprite(this.links + 32, this.vloer + 40, sleutel).setOrigin(0.5, 1).setScale(0.9).setDepth(9);
         if (s.anims.exists(`${sleutel}_stil`)) b.play(`${sleutel}_stil`);
@@ -763,7 +763,7 @@ export class Handschoenen {
   bedankt() {
     const s = this.s;
     const B = (tekst) => ({ spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst });
-    const M = (tekst) => ({ spreker: 'Buurvrouw', portret: 'portret_oost5_bewoner', tekst });
+    const M = B;   // Q 3-12: de keuken-buurvrouw is uit het spel, de bewoonster zegt het zelf
     const gesprek = [
       B('Kijk nou... ze zijn leeg! Er zat helemaal niemand in.'),
       M('Natuurlijk niet. De oude economie is een hand die alles grijpt. Maar er zit geen mens achter.'),
