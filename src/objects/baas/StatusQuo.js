@@ -343,7 +343,8 @@ class StatusQuo {
       const dx = this.held.x - this.beeld.x;
       if (Math.abs(dx) > 10) this.richting = dx < 0 ? -1 : 1;
     }
-    if (this.beeld.setFlipX) this.beeld.setFlipX(this.richting < 0);
+    // De leegte (fase 4) is getekend met het gezicht naar links, de pakken naar rechts.
+    if (this.beeld.setFlipX) this.beeld.setFlipX(this.fase === 4 && this.nieuweVorm ? this.richting > 0 : this.richting < 0);
 
     // Aankondiging in fase 3 en 4: hij licht rood op (de bol en de leegte hebben geen pose om op te letten).
     if (this.fase >= 3 && this.beeld.setTint && !(this.witTot > s.time.now)) {

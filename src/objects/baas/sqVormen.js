@@ -166,7 +166,7 @@ export function naarLeegte(sq, klaar) {
   s.time.delayedCall(1700, () => { bol.destroy(); for (let i = 0; i < 9; i++) s.time.delayedCall(i * 90, () => oog(sq)); });
   // Stilte, ogen... en dan rijst de leegte uit de vloer.
   s.time.delayedCall(2700, () => {
-    const v = s.add.sprite(x, sq.vloer, 'sq_void').setOrigin(0.5, 1).setDepth(DIEP).setScale(1, 0.05).setFlipX(sq.held.x < x);
+    const v = s.add.sprite(x, sq.vloer, 'sq_void').setOrigin(0.5, 1).setDepth(DIEP).setScale(1, 0.05).setFlipX(sq.held.x > x);
     if (s.anims.exists('sq_void')) v.play('sq_void');
     s.cameras.main.shake(1000, 0.014); s.cameras.main.flash(160, 106, 58, 154);
     geluid.effect('geraakt', { toon: 0.15 });
