@@ -4,8 +4,8 @@
 //   zou je?" Hij blijft op een afstandje zweven en blaast af en toe een grijze zucht naar je toe. Raakt de zucht
 //   (of hijzelf) je, dan doet het geen pijn, maar loop je 2 seconden traag. Slaan of knuffelen = knock-out.
 //   Art: assets/ceremonie/vijanden/vijand_Twijfel*.png (zweven, zucht, ko) en twijfel_zucht.png.
-// Grijze kopie: een grijze versie van jou die precies doet wat jij 1 seconde geleden deed. Hij raakt je wel.
-//   Alleen van achteren kun je hem knuffelen.
+// Grijze kopie = je eigen schaduw (Q 3-12): een donkere versie van jou die je achternazit door precies te doen wat
+//   jij 0,7 seconde geleden deed. Hij raakt je wel. Slaan of knuffelen = weg (komt in De Angst na een tijdje terug).
 import { Projectiel } from '../Projectiel.js';
 
 const ZINNEN = ['Heeft toch geen zin...', 'Waarom zou je?', 'Het lukt toch niet.', 'Ach ja.', 'Zo gaat het nou eenmaal.'];
@@ -93,14 +93,14 @@ export const twijfel = ({ snelheid = 46, afstand = 78, pauze = 3200 } = {}) => (
 });
 
 // De grijze kopie volgt een opname van jouw bewegingen, 1 seconde later.
-export const grijzeKopie = ({ vertraging = 1 } = {}) => () => ({
+export const grijzeKopie = ({ vertraging = 0.7 } = {}) => () => ({
   start(v) {
     const s = v.scene; const h = v.held;
     v.soort = { ...v.soort };   // eigen kopie: knuffel hangt ervan af of je achter hem staat
     v.opname = [];
     v.tijd = 0;
     v.setAlpha(0);              // het raakvlak; het beeld is een aparte figuur
-    v.label = s.add.sprite(h.x, h.y, h.texture.key, h.frame.name).setTint(0x6a6a6a).setAlpha(0.85)
+    v.label = s.add.sprite(h.x, h.y, h.texture.key, h.frame.name).setTintFill(0x1c1826).setAlpha(0.82)
       .setOrigin(h.originX, h.originY).setScale(h.scaleX, h.scaleY).setDepth(h.depth - 1);
     v.body.setSize(14, 34);
   },
@@ -117,9 +117,7 @@ export const grijzeKopie = ({ vertraging = 1 } = {}) => () => ({
     // Het raakvlak loopt mee met het beeld.
     v.setVelocity((o.x - v.x) * 12, (o.onder - v.y) * 12);
     v.kijkt = o.kijkt;
-    // Alleen van achteren te knuffelen: sta je achter hem (aan de kant waar hij niet heen kijkt)?
-    const achter = Math.sign(h.x - v.x) === -Math.sign(o.kijkt || 1);
-    v.soort.knuffel = achter ? 'ko' : false;
+    v.soort.knuffel = 'ko';
     v.richting = o.kijkt || 1;
   },
   bijDood(v) {

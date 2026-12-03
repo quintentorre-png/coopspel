@@ -1,14 +1,15 @@
 // De ceremonie in de kerk van Ruigoord (Q 1-12 avond: "ceremonie is akkoord, bouw maar"; wave-voorstel A).
 //
 // De wereldenparade: vier waves in de kerk (Q 3-12: vanaf Oost). Elke wave is een wereld die je al kent, in het grijs; de laatste is
-// de void zelf (pakmensen, Twijfels en een Grijze kopie van jezelf, en halverwege gaan de lichten uit).
+// De Angst zelf (Q 3-12: alleen Onverschilligheid, Angst en Twijfel; je eigen schaduw zit je achterna; halverwege gaan de lichten uit).
+// Hoopbalk (Q 3-12): Oost 12, Zuidoost 1,5x, Noord 2x, De Angst 3x.
 // Je hebt je zwaard gewoon bij je (Q 1-12 avond), en knuffelen mag ook: een geknuffelde vijand gaat in één knuffel om.
 // De hoopmeter bovenin: elke vijand die omgaat vult hem, word je geraakt dan loopt er een stukje uit. Vol = volgende wave.
 // Tijdens de waves glitcht de kleur steeds vaker en langer naar binnen (Q 3-12); pas na de laatste blijft hij. De bewoners staan op het balkon en moedigen je aan,
 // tussen de waves gooien ze je een hartje toe. Na de laatste wave: Radicale Hoop.
 // Ga je knock-out, dan begin je weer bij de wave waar je was.
 //
-// Na de laatste golf (Q 2-12): je twee buren vallen je aan als schaduw van zichzelf (Schaduwmaatjes.js).
+// Na de laatste golf (Q 2-12): je twee buren vallen je aan als schaduw van zichzelf, één voor één (Q 3-12, Schaduwmaatjes.js).
 //
 // Testen: ?level=ceremonie   (&wave=3 = meteen bij wave 3; &hoopnu = meteen Radicale Hoop; &wave=4&schaduw = meteen de schaduwen)
 import { krijgKracht } from './Krachtkrijgen.js';
@@ -28,12 +29,13 @@ import { schaduwmaatjes } from './Schaduwmaatjes.js';
 const WAVES = [
   { naam: 'Oost', soorten: [['Speculant', 3], ['Melker', 2], ['Wurgcontract', 2], ['Huizenbubbel', 2], ['Huisjeskoe', 1]], tegelijk: 5, doel: 12, pauze: 1.2,
     juich: 'Geen huis te koop hier. Wel een knuffel!' },
-  { naam: 'Zuidoost', soorten: [['Olievreter', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1], ['Olievat', 1]], tegelijk: 6, doel: 14, pauze: 1.1,
+  { naam: 'Zuidoost', soorten: [['Olievreter', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1], ['Olievat', 1]], tegelijk: 6, doel: 18, pauze: 1.1,
     juich: 'Kijk, de ramen krijgen kleur!' },
   { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1],
-    ['Supermarkt', 1]], tegelijk: 6, doel: 15, pauze: 1,
+    ['Supermarkt', 1]], tegelijk: 6, doel: 24, pauze: 1,
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
-  { naam: 'De Angst', soorten: [['Twijfel', 3], ['Systeemverdediger', 3], ['Geldgraaier', 2]], tegelijk: 7, doel: 18, pauze: 0.9,
+  { naam: 'De Angst', soorten: [['Twijfel', 3]], tegelijk: 4, vliegers: 4, doel: 36, pauze: 0.9,   // Q 3-12: alleen Onverschilligheid, Angst en Twijfel (ontwerpen volgen)
+   
     kopie: true, donker: true, schaduwen: true },   // Q 2-12: als laatste je twee buren als schaduw (Schaduwmaatjes.js)
 ];
 const VLIEGERS = ['Lobby', 'Twijfel'];
@@ -104,7 +106,7 @@ class Ceremonie {
     const s = this.s;
     this.wave = i; bewaardeWave = i;
     this.w = WAVES[i];
-    this.hoop = 0; this.klok = 1.2; this.bezig = true; this.kopieGezet = false;
+    this.hoop = 0; this.klok = 1.2; this.bezig = true; this.kopieGezet = false; this.kopieKlok = null; this.kopieV = null;
     this.nogNiet = Phaser.Utils.Array.Shuffle(this.w.soorten.map(([n]) => n));   // eerst iedereen één keer
     this.toonMeter(true);
     this.meter.tekst.setText(`HOOP  ·  ${i + 1}/${WAVES.length}  ${this.w.naam.toUpperCase()}`);
@@ -123,6 +125,7 @@ class Ceremonie {
   // Een vijand komt de kerk in: door een van de deuren, of van boven.
   zetVijand(naam) {
     const s = this.s;
+    if (!naam) return;
     const vloer = s.lvl.hoogte - 2 * TEGEL;
     const balkon = 6 * TEGEL;
     let x; let y;
@@ -157,7 +160,8 @@ class Ceremonie {
   kies() {
     const vliegers = [...this.mijn].filter((v) => v.active && !v.ko && !v.soort.vriendelijk && VLIEGERS.includes(v.naam)).length;
     let lijst = this.w.soorten.flatMap(([n, k]) => Array(k).fill(n));
-    if (vliegers >= 2) lijst = lijst.filter((n) => !VLIEGERS.includes(n));
+    if (vliegers >= (this.w.vliegers || 2)) lijst = lijst.filter((n) => !VLIEGERS.includes(n));
+    if (!lijst.length) return null;
     const nieuw = (this.nogNiet || []).find((n) => lijst.includes(n));
     if (nieuw) { this.nogNiet.splice(this.nogNiet.indexOf(nieuw), 1); return nieuw; }
     return Phaser.Utils.Array.GetRandom(lijst);
@@ -294,7 +298,11 @@ class Ceremonie {
       if (v.wegOver <= 0) { this.rook(v.x, v.y - 8); v.ruimOp(); this.mijn.delete(v); }
     });
     // De laatste golf: een grijze kopie van jezelf, en halverwege gaan de lichten uit.
-    if (this.w.kopie && !this.kopieGezet && this.hoop >= 0.25) { this.kopieGezet = true; this.zetKopie(); }
+    // Q 3-12: je eigen schaduw zit je de hele golf achterna; sla je hem weg, dan komt hij na 6 seconden terug.
+    if (this.w.kopie && this.bezig) {
+      const weg = !this.kopieV || !this.kopieV.active || this.kopieV.ko;
+      if (weg) { this.kopieKlok = (this.kopieKlok == null ? 2 : this.kopieKlok) - dt; if (this.kopieKlok <= 0) { this.kopieKlok = 6; this.zetKopie(); } }
+    }
     if (this.w.donker && this.hoop >= 0.5) s.donkerte = 0.62;
     this.lantaarns(this.w.donker && this.hoop >= 0.5);
     // Aanmoedigen vanaf het balkon.
@@ -304,8 +312,10 @@ class Ceremonie {
 
   zetKopie() {
     const s = this.s;
-    this.banier('...WIE BEN JIJ NOU?');
+    this.banier(this.kopieGezet ? 'JE SCHADUW IS TERUG' : '...JE EIGEN SCHADUW?');
+    this.kopieGezet = true;
     const v = s.vijanden.zetNeer('GrijzeKopie', s.held.x, s.held.body.bottom);
+    this.kopieV = v;
     if (v) { v.ceremonie = true; this.mijn.add(v); this.rook(v.x, v.y - 16); }
   }
 
