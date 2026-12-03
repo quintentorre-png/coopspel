@@ -135,6 +135,7 @@ export class CodexScene extends Phaser.Scene {
       fontFamily: 'VT323', fontSize: '10px', color: kent ? ROOD : '#6e6a7c', align: 'center',
       stroke: '#000000', strokeThickness: 2, wordWrap: { width: b - 2 }, lineSpacing: -4,
     }).setOrigin(0.5);
+    if (t.width > b - 2) t.setScale((b - 2) / t.width);   // één heel lang woord (Voedselverspillers): iets kleiner
     this.rooster.add(t);
   }
 
