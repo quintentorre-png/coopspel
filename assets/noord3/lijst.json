@@ -53,7 +53,10 @@
   "portret_nd_plein": "../noord4/portretten/portret_nd_plein.png",
   "portret_nd_zonnehuis": "../noord4/portretten/portret_nd_zonnehuis.png",
   "portret_nd_badhuis": "../noord4/portretten/portret_nd_badhuis.png",
-  "tegels_markt": "../noord4/tegels/tegels.png"
+  "tegels_markt": "../noord4/tegels/tegels.png",
+  "portret_zo_buurvrouw": "portretten/portret_zo_buurvrouw.png",
+  "portret_nd_veldbuur": "portretten/portret_nd_veldbuur.png",
+  "portret_nd_kunstenaar": "portretten/portret_nd_kunstenaar.png"
  },
  "stroken": {
   "nd_veer": {
@@ -126,6 +129,24 @@
   },
   "nd_badhuis": {
    "bestand": "../noord4/personen/nd_badhuis.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "zo_buurvrouw": {
+   "bestand": "personen/zo_buurvrouw.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_veldbuur": {
+   "bestand": "personen/nd_veldbuur.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_kunstenaar": {
+   "bestand": "personen/nd_kunstenaar.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -299,6 +320,33 @@
     1
    ],
    "fps": 1.5,
+   "herhaal": true
+  },
+  "zo_buurvrouw_stil": {
+   "strook": "zo_buurvrouw",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "nd_veldbuur_stil": {
+   "strook": "nd_veldbuur",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "nd_kunstenaar_stil": {
+   "strook": "nd_kunstenaar",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
    "herhaal": true
   }
  },

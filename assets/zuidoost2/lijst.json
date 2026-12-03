@@ -22,7 +22,8 @@
   "ding_zuil_bewoners": "dingen/zuil_bewoners.png",
   "ding_zuil_zon": "dingen/zuil_zon.png",
   "ding_perronbrug": "dingen/perronbrug.png",
-  "portret_zo2_buurtgenoot": "portretten/portret_zo2_buurtgenoot.png"
+  "portret_zo2_buurtgenoot": "portretten/portret_zo2_buurtgenoot.png",
+  "portret_nd_veer": "portretten/portret_nd_veer.png"
  },
  "stroken": {
   "zo_buurman2": {
@@ -45,6 +46,12 @@
   },
   "zo2_buurtgenoot": {
    "bestand": "personen/zo2_buurtgenoot.png",
+   "b": 64,
+   "h": 64,
+   "schaal": 0.9
+  },
+  "nd_veer": {
+   "bestand": "personen/nd_veer.png",
    "b": 64,
    "h": 64,
    "schaal": 0.9
@@ -80,6 +87,15 @@
   },
   "zo2_buurtgenoot_stil": {
    "strook": "zo2_buurtgenoot",
+   "frames": [
+    0,
+    8
+   ],
+   "fps": 6,
+   "herhaal": true
+  },
+  "nd_veer_stil": {
+   "strook": "nd_veer",
    "frames": [
     0,
     8

@@ -160,8 +160,8 @@ export const oost2 = {
       { spreker: 'Buurtwerker', portret: 'portret_oost_dynamo', tekst: 'Elke week een buurtmaaltijd: samen koken, samen eten. Kijk maar op het prikbord.' },
     ],
     [ // 7 voor de OBA
-      { spreker: 'Bibliothecaris', portret: 'portret_oost2_waarschuwer', tekst: 'Dit is de OBA Linnaeusstraat. Hier mag iedereen gewoon binnen zitten.' },
-      { spreker: 'Bibliothecaris', portret: 'portret_oost2_waarschuwer', tekst: 'Maar de stoep verderop is dicht, ze zijn aan het verbouwen. Over ons dak dan maar!' },
+      { spreker: 'Lezeres', portret: 'portret_oost2_waarschuwer', tekst: 'Ik ga naar de OBA, om te zoeken naar boeken over de nieuwe economie!' },
+      { spreker: 'Lezeres', portret: 'portret_oost2_waarschuwer', tekst: 'Maar de stoep verderop is dicht, ze zijn aan het verbouwen. Over het dak dan maar!' },
     ],
   ],
 };

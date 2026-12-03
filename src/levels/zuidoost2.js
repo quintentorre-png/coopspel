@@ -92,7 +92,7 @@ export const zuidoost2 = {
   ],
   vanzelfPraten: [2],
   uitroep: [2],
-  praters: ['zo_vrijwilliger', 'zo_buurvrouw', 'zo2_buurtgenoot'],   // 3 = figuur naar een echt mens (Q 2-12, die/hen)
+  praters: ['zo_vrijwilliger', 'nd_veer', 'zo2_buurtgenoot'],   // 3 = figuur naar een echt mens (Q 2-12, die/hen)
   knuffelZinnen: {
     Poortganger: ['Ach, lief van je!', 'Welkom in de K-buurt!', 'Jij bent hier nieuw, hè?', 'Kom je ook naar het buurtfeest?'],
   },
@@ -151,12 +151,12 @@ export const zuidoost2 = {
       { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Ga naar beneden via het trappenhuis, of laat je zakken: omlaag en springen. Op galerij twee loopt een brug naar het buurthuis.' },
     ],
     [ // 2 buurvrouw op het perron (praat zelf, uitroepteken)
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Hé, welkom in de Bijlmer! Zie je die dingen die overal omhoog zweven? Dat zijn de [v:stijgende energieprijzen].' },
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Sinds [v:Fossiel & Co] hier de stroom levert, gaan ze alleen maar omhoog. Mijn rekening is dit jaar verdubbeld!' },
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Het enige goede eraan: je kunt erop gaan staan en meeliften naar boven. Mijn loon stijgt nooit zo hard.' },
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Jij moet naar Kleiburg? [v:Fossiel & Co] heeft de brug over het water weggehaald. Je komt er alleen nog over door van prijs naar prijs te springen.' },
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'Op de galerijen staan [v:rendementdenkers]. Die kijken alleen naar hun grafiek. Gaat de lijn omhoog, dan zijn ze blij. Of er iemand in de kou zit, staat er niet in.' },
-      { spreker: 'Buurvrouw', portret: 'portret_zo_buurvrouw', tekst: 'En die hoppende koelkasten zijn datacentrales. Ze vreten meer stroom dan de hele flat. Allemaal om filmpjes van katten op te slaan.' },
+      { spreker: 'Buurvrouw', portret: 'portret_nd_veer', tekst: 'Hé, welkom in de Bijlmer! Zie je die dingen die overal omhoog zweven? Dat zijn de [v:stijgende energieprijzen].' },
+      { spreker: 'Buurvrouw', portret: 'portret_nd_veer', tekst: 'Sinds [v:Fossiel & Co] hier de stroom levert, gaan ze alleen maar omhoog. Mijn rekening is dit jaar verdubbeld!' },
+      { spreker: 'Buurvrouw', portret: 'portret_nd_veer', tekst: 'Het enige goede eraan: je kunt erop gaan staan en meeliften naar boven. Mijn loon stijgt nooit zo hard.' },
+      { spreker: 'Buurvrouw', portret: 'portret_nd_veer', tekst: 'Jij moet naar Kleiburg? [v:Fossiel & Co] heeft de brug over het water weggehaald. Je komt er alleen nog over door van prijs naar prijs te springen.' },
+      { spreker: 'Buurvrouw', portret: 'portret_nd_veer', tekst: 'Op de galerijen staan [v:rendementdenkers]. Die kijken alleen naar hun grafiek. Gaat de lijn omhoog, dan zijn ze blij. Of er iemand in de kou zit, staat er niet in.' },
+      { spreker: 'Buurvrouw', portret: 'portret_nd_veer', tekst: 'En die hoppende koelkasten zijn datacentrales. Ze vreten meer stroom dan de hele flat. Allemaal om filmpjes van katten op te slaan.' },
     ],
     [ // 3 buurman bij het buurthuis
       { spreker: 'Buurtgenoot', portret: 'portret_zo2_buurtgenoot', tekst: 'Op ons buurthuis liggen al zonnepanelen. De opbrengst gaat naar de rekening van iedereen in de K-buurt.' },

@@ -95,7 +95,7 @@ export const noord3 = {
   ],
   vanzelfPraten: [1],
   uitroep: [1],
-  praters: ['nd_veer', 'nd_pllek', 'nd_kraan', 'nd_graffiti', 'nd_tuindorp', 'nd_plein', 'nd_zonnehuis', 'nd_badhuis'],
+  praters: ['zo_buurvrouw', 'nd_pllek', 'nd_kraan', 'nd_kunstenaar', 'nd_veldbuur', 'nd_plein', 'nd_zonnehuis', 'nd_badhuis'],
   knuffelZinnen: {
     Noorderling: ['Welkom in Noord!', 'Kom je kijken?', 'Mooi hè, al die kunst?', 'Wat een held!', 'Goeiemorgen!', 'Mooi dorp hè?', 'Tot bij de oogst!'],
   },
@@ -148,12 +148,13 @@ export const noord3 = {
     { x: 238, y: 29, tekst: 'naar het Groene Veld  >>' },
   ],
   gesprekken: [
-    [ // 1 werfbewoonster bij de pont (figuur naar een echt mens, Q 2-12)
-      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Welkom op de NDSM-werf! Hier bouwden ze vroeger schepen. Nu werken hier kunstenaars, makers en koks.' },
-      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Zie je die wankele mannetjes in pak, met een glazen kom als hoofd? Dat zijn eindeloze opschalers.' },
-      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Ze willen maar één ding: groeien. Meer filialen, grotere hallen, meer winst. Het is nooit genoeg.' },
-      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Een buurtzaak die precies goed is zoals hij is? Die kopen ze op en blazen ze op tot een keten. Tot ze over hun eigen groeicijfers struikelen.' },
-      { spreker: 'Werfbewoonster', portret: 'portret_nd_veer', tekst: 'Wij doen het hier anders: klein, samen, en groot genoeg.' },
+    [ // 1 werfbewoonster bij de pont (figuur naar een echt mens; Q 3-12: vertelt over werknemerscoöperaties)
+      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Welkom op de NDSM-werf! Hier bouwden ze vroeger schepen. Nu werken hier kunstenaars, makers en koks.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Zie je die wankele mannetjes in pak, met een glazen kom als hoofd? Dat zijn eindeloze opschalers.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Ze willen maar één ding: groeien. Meer filialen, grotere hallen, meer winst. Het is nooit genoeg.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Een buurtzaak die precies goed is zoals hij is? Die kopen ze op en blazen ze op tot een keten. Tot ze over hun eigen groeicijfers struikelen.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Wij doen het hier anders. Veel werkplaatsen op de werf zijn werknemerscoöperaties: wie er werkt, is samen de baas.' },
+      { spreker: 'Werfbewoonster', portret: 'portret_zo_buurvrouw', tekst: 'Dat is echt belangrijk! De winst blijft bij de mensen die het werk doen. En een bedrijf dat van de werkers zelf is, koopt niemand zomaar op.' },
     ],
     [ // 2 kok bij Pllek
       { spreker: 'Kok', portret: 'portret_nd_pllek', tekst: 'Wij koken hier met groente die de supermarkt niet wil hebben. Krom is ook lekker!' },
@@ -163,14 +164,14 @@ export const noord3 = {
       { spreker: 'Kraanmachinist', portret: 'portret_nd_kraan', tekst: 'Dit is kraan Faralda. Vroeger tilde hij scheepsdelen, nu zit er een hotel in.' },
       { spreker: 'Kraanmachinist', portret: 'portret_nd_kraan', tekst: 'Wil je over het water? Klim de ladder in de toren op en loop over de arm. Vanaf de punt spring je zo op de loods.' },
     ],
-    [ // 4 graffitikunstenaar bij de loods
-      { spreker: 'Graffitikunstenaar', portret: 'portret_nd_graffiti', tekst: 'Mooi hè? Deze muren zijn van iedereen. Ik schilder een lange tafel waar de hele buurt aan eet.' },
-      { spreker: 'Graffitikunstenaar', portret: 'portret_nd_graffiti', tekst: 'Achter de dijk ligt Tuindorp Oostzaan. Daar telen ze hun eigen groente.' },
+    [ // 4 kunstenaar bij de loods (figuur naar een echt mens, Q 3-12)
+      { spreker: 'Kunstenaar', portret: 'portret_nd_kunstenaar', tekst: 'Mooi hè? Deze muren zijn van iedereen. Ik schilder een lange tafel waar de hele buurt aan eet.' },
+      { spreker: 'Kunstenaar', portret: 'portret_nd_kunstenaar', tekst: 'Achter de dijk ligt Tuindorp Oostzaan. Daar telen ze hun eigen groente.' },
     ],
-    [ // 5 buurman in het tuindorp
-      { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'Welkom in Tuindorp Oostzaan! Deze huisjes zijn honderd jaar geleden gebouwd voor de werkers van de werven.' },
-      { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'Iedereen had een tuintje. Groente uit eigen grond. Dat doen we nog steeds.' },
-      { spreker: 'Buurman', portret: 'portret_nd_tuindorp', tekst: 'Maar hoor je een motor brullen? Dat is de Grondgraaier, een reuzenbulldozer. Hij wil het hele dorp platgooien voor bouwgrond.' },
+    [ // 5 buurman in het tuindorp (figuur naar een echt mens, Q 3-12)
+      { spreker: 'Buurman', portret: 'portret_nd_veldbuur', tekst: 'Welkom in Tuindorp Oostzaan! Deze huisjes zijn honderd jaar geleden gebouwd voor de werkers van de werven.' },
+      { spreker: 'Buurman', portret: 'portret_nd_veldbuur', tekst: 'Iedereen had een tuintje. Groente uit eigen grond. Dat doen we nog steeds.' },
+      { spreker: 'Buurman', portret: 'portret_nd_veldbuur', tekst: 'Maar hoor je een motor brullen? Dat is de Grondgraaier, een reuzenbulldozer. Hij wil het hele dorp platgooien voor bouwgrond.' },
     ],
     [ // 6 buurvrouw op het Zonneplein
       { spreker: 'Buurvrouw', portret: 'portret_nd_plein', tekst: 'Dit is het Zonneplein. Onder die poort door kom je in het hart van het dorp.' },
