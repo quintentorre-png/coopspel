@@ -199,12 +199,10 @@ export const noord1 = {
       { spreker: 'Tuinier', portret: 'portret_nd_tuin', tekst: 'Ze noemen ze De Grote Graaiers. Ze zitten bij Het Groene Veld, helemaal in het noorden. Bij NoordOogst weten ze meer.' },
     ],
     [ // 7 de Ceuvelmaker bij Café de Ceuvel (likeness, Q 1-12; geen naam in het spel)
-      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Hé {naam}! Welkom op De Ceuvel. Hier stond vroeger een scheepswerf. De grond zat vol gif.' },
-      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Wij hebben oude woonboten op het land gezet. Nu zijn het werkplaatsen en ateliers, met zonnepanelen en composttoiletten. En dit café.' },
-      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Al die planten hier? Die maken de grond langzaam weer schoon. Alles hier hebben we zelf gebouwd, met afgedankt materiaal.' },
-      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Maar ons contract loopt af. Dan moeten we weg en komen hier nieuwe woningen. Zie je die flat in de steigers? Zo gaat dat hier.' },
-      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Met de buren maken we een plan om De Ceuvel te houden. Want wat de buurt zelf bouwt, mag niet wijken.' },
-      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Wil je naar de sluis? De stoep langs de flat is dicht. Klim maar over de steiger, maar pas op voor die automaten.' },
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Hé {naam}! Welkom op De Ceuvel. Vroeger een scheepswerf vol gif, nu werkplaatsen in oude woonboten.' },
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'De planten maken de grond weer schoon. En alles hier bouwden we zelf, van afgedankt spul.' },
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'Maar ons contract loopt af. Samen met de buren houden we De Ceuvel, want wat de buurt zelf bouwt, mag niet wijken.' },
+      { spreker: 'Ceuvelmaker', portret: 'portret_nd_toon', tekst: 'De stoep langs de flat is dicht. Klim maar over de steiger, en pas op voor die automaten.' },
     ],
   ],
 };

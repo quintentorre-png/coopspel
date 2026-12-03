@@ -11,8 +11,10 @@ export function bewaarNaam(naam) {
 }
 
 // Zet {naam} in een tekst om (en 'Jij' als spreker wordt je eigen naam).
+// Q 3-12: je naam is in elke tekst gemarkeerd ([n:...] = roze in gesprekken; in wolkjes haalt kaal() het weg).
 export function metNaam(tekst) {
-  return String(tekst).replace(/\{naam\}/g, haalNaam() || 'buurtgenoot');
+  const naam = (haalNaam() || 'buurtgenoot').replace(/[[\]]/g, '');
+  return String(tekst).replace(/\{naam\}/g, `[n:${naam}]`);
 }
 export function sprekerNaam(spreker) {
   return spreker === 'Jij' ? (haalNaam() || 'Jij') : spreker;
@@ -40,7 +42,7 @@ export function vraagNaam(scene, klaar) {
   setTimeout(() => veld.focus(), 50);
   doos.querySelector('form').addEventListener('submit', (e) => {
     e.preventDefault();
-    const naam = veld.value.replace(/[<>{}]/g, '').trim().slice(0, 14);
+    const naam = veld.value.replace(/[<>{}[\]]/g, '').trim().slice(0, 14);
     if (!naam) { veld.focus(); veld.classList.add('leeg'); return; }
     bewaarNaam(naam);
     scene.registry.set('naam', naam);
