@@ -34,7 +34,7 @@ const WAVES = [
   { naam: 'Noord', soorten: [['Gifspuit', 2], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1],
     ['Supermarkt', 1]], tegelijk: 6, doel: 24, pauze: 1,
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
-  { naam: 'De Angst', soorten: [['Twijfel', 3]], tegelijk: 4, vliegers: 4, doel: 36, pauze: 0.9,   // Q 3-12: alleen Onverschilligheid, Angst en Twijfel (ontwerpen volgen)
+  { naam: 'De Angst', soorten: [['Paniekzaaier', 3], ['Doemscroller', 3], ['Twijfel', 2]], tegelijk: 6, doel: 36, pauze: 0.9,   // Q 3-12: Paniekzaaier en Doemscroller (Angst); Twijfel/Onverschilligheid volgen na Q's keuze
    
     kopie: true, donker: true, schaduwen: true },   // Q 2-12: als laatste je twee buren als schaduw (Schaduwmaatjes.js)
 ];

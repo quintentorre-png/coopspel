@@ -8,7 +8,7 @@ import {
   zigzag, slingeren, bewaken, stormen, hangenBoven, duiken, meeuwDuik, verkeer, winkelwagen, snoekSprong, huisjeskoe, opvliegen, kraanSlinger, bubbel, steekDuik, stuiterBubbel } from './gedrag/beweging.js';
 import { schimmelSporen, wurgen, horde, jaKnikken } from './gedrag/nacht.js';
 import { graaien } from './gedrag/zuid.js';
-import { twijfel, grijzeKopie } from './gedrag/ceremonie.js';
+import { twijfel, grijzeKopie, paniekzaaier, doemscroller } from './gedrag/ceremonie.js';
 import { supporterStroom, voetbalStroom, olievat, kreeft, netknoop, stroompje,
   datacentrale, lobbyVlucht, scooterStroom, rendementdenker, energieprijs, misterMoney } from './gedrag/zuidoost.js';
 import { kiloknaller, rijdendeContainer, grondgrijper, snoepmech, gifspuit, miniSupermarkt, opschaler, pontVaart, pontDek, pontGanger, pompoen, bonusfolder, fuutDuik, palingGlip, deelscooter, gondelLift, winkelwagentje, prikfles, prikBubbel,
@@ -361,6 +361,11 @@ const LIJST = [
   // De ceremonie in Ruigoord (Q 1-12): de void lekt de kerk in.
   { naam: 'Twijfel', level: 'Ruigoord', b: 22, h: 26, kleur: 0x8e8e8e, vorm: 'rond', levens: 1, knuffel: 'ko', schade: 0,
     zwaartekracht: false, botst: false, hoogte: 60, gedrag: [twijfel()] },
+  // De Angst (Q 3-12): levende dingen met een woordgrap. Hij zaait paniek / hij doomscrollt.
+  { naam: 'Paniekzaaier', level: 'Ruigoord', b: 20, h: 40, kleur: 0xc0662a, levens: 2, knuffel: 'ko', schade: 1, pogoBaar: true,
+    kreten: { ko: ['Oei... het valt eigenlijk wel mee.', 'Toch genoeg voor iedereen?'] }, gedrag: [paniekzaaier()] },
+  { naam: 'Doemscroller', level: 'Ruigoord', b: 22, h: 40, kleur: 0xd8402a, levens: 2, knuffel: 'ko', schade: 1, pogoBaar: true,
+    kreten: { ko: ['Batterij... leeg.', 'Even offline. Lekker.'] }, gedrag: [doemscroller()] },
   { naam: 'GrijzeKopie', level: 'Ruigoord', b: 14, h: 34, kleur: 0x6a6a6a, levens: 1, knuffel: false, schade: 1,
     zwaartekracht: false, botst: false, pogoBaar: false, gedrag: [grijzeKopie()] },
 ];
