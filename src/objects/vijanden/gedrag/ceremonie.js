@@ -201,6 +201,8 @@ export const paniekzaaier = ({ snelheid = 30, pauze = 2600 } = {}) => () => ({
         new Projectiel(s, v.x + r * 10, v.y - 30, {
           b: 6, h: 6, plaatje: 'paniek_zaad', zwaartekracht: true, leeftijd: 3000, draai: true, slaanbaar: true,
           vx: r * (45 + i * 38 + Math.random() * 10), vy: -175 - Math.random() * 30,
+          // Q 4-12: in de lucht doet een zaadje niks (het vliegt door je heen). Pas het paddenstoeltje op de grond doet pijn.
+          bijHeld: () => {},
           // Waar een zaadje landt, schiet een gillend paddenstoeltje op.
           bijwerken: (p) => {
             if (p.body.velocity.y <= 0) return;
@@ -248,14 +250,9 @@ export const doemscroller = ({ snelheid = 42, afstand = 110, pauze = 2800, slaap
       let hoek = Phaser.Math.Angle.Between(x0, y0, h.x, h.y - 18);
       new Projectiel(s, x0, y0, {
         b: 10, h: 9, plaatje: 'doem_melding', leeftijd: 3600, draai: false, doorMuren: true, slaanbaar: true,
+        // Q 4-12: vliegt recht op de plek waar je stond (niet meer achter je aan), dus je kunt hem ontwijken.
         vx: Math.cos(hoek) * 80, vy: Math.sin(hoek) * 80,
-        // Vliegt je een beetje achterna (bocht van hooguit 70 graden per seconde).
-        bijwerken: (p, d) => {
-          const doel = Phaser.Math.Angle.Between(p.x, p.y, h.x, h.y - 18);
-          hoek = Phaser.Math.Angle.RotateTo(hoek, doel, Phaser.Math.DegToRad(70) * d);
-          p.body.setVelocity(Math.cos(hoek) * 80, Math.sin(hoek) * 80);
-          if (p.beeld) p.beeld.setFlipX(p.body.velocity.x < 0);
-        },
+        bijwerken: (p) => { if (p.beeld) p.beeld.setFlipX(p.body.velocity.x < 0); },
       });
     });
   },
