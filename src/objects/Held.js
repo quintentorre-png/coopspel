@@ -12,7 +12,7 @@ import { metHoop } from '../systems/Hoop.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', slag4: 'slag3', vuist: 'knuffelen', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', speerworp: 'slaan', mikken: 'stil', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
+  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', slag4: 'slag3', luchtslag: 'springen', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', speerworp: 'slaan', mikken: 'stil', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -140,7 +140,6 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.terugslag = Math.max(0, this.terugslag - ms);
     this.muurSlot = Math.max(0, this.muurSlot - ms);
     this.knuffelTijd = Math.max(0, this.knuffelTijd - ms);
-    this.vuistTijd = Math.max(0, (this.vuistTijd || 0) - ms);
     this.werpTijd = Math.max(0, (this.werpTijd || 0) - ms);
     this.saltoTijd = grond ? 0 : Math.max(0, this.saltoTijd - ms);
     this.knuffelPauze = Math.max(0, this.knuffelPauze - ms);
@@ -265,7 +264,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       }
     }
     // Tijdens een knuffel sta je stil.
-    if (this.knuffelt || this.vuistTijd > 0) richting = 0;
+    if (this.knuffelt) richting = 0;
 
     // Dash: kort en snel vooruit, zonder zwaartekracht.
     // Met de schildstoot (na Oost) moet je 1,5 seconde wachten voor de volgende (Q 1-12).
@@ -440,7 +439,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.body.setGravityY(extra);
 
     // In de lucht omlaag houden = stuiterhouding.
-    this.pogo = this.vaardig.stuiteren && this.zwaard && !grond && b.vast('omlaag') && !this.slaat;
+    this.pogo = this.vaardig.stuiteren && !grond && b.vast('omlaag') && !this.slaat;
     // Net met je hoofd tegen een plafondhoek: een paar pixels opzij en doorspringen.
     Beweging.hoekCorrectie(this, dt);
     // De derde slag: een stapje vooruit.
@@ -482,13 +481,14 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.laadtBliksem >= 0.35) return 'mikken'; // bliksem vasthouden: arm naar achteren, klaar om te gooien
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
-      && /^heldz_(slaan|bukslaan|omhoogslaan|dashslag|slag\d)$/.test(this.anims.currentAnim.key) && this.slagPauze > 0)) {
-      if (this.anims.currentAnim && this.anims.currentAnim.key === 'heldz_dashslag') return 'dashslag'; // de stoot laten uitspelen
-      if (this.bukSlag && this.bukt) return 'bukslaan';
+      && /^heldz?_(slaan|bukslaan|omhoogslaan|dashslag|luchtslag|slag\d)$/.test(this.anims.currentAnim.key) && this.slagPauze > 0)
+      || this.vuistUitspelen()) {
+      if (this.anims.currentAnim && /^heldz?_dashslag$/.test(this.anims.currentAnim.key)) return 'dashslag'; // de stoot laten uitspelen
+      if (this.bukSlag && (this.bukt || !this.zwaard)) return 'bukslaan';
       if (this.omhoogSlag) return 'omhoogslaan';
+      if (this.luchtSlag) return 'luchtslag';
       return this.comboStap ? `slag${this.comboStap}` : 'slaan';
     }
-    if (this.vuistTijd > 0) return 'vuist';
     if (this.knuffelt) return 'knuffelen';
     if (this.glijdt) return 'slide';
     if (this.bukt) return Math.abs(this.body.velocity.x) > 10 ? 'bukklopen' : 'bukken';
@@ -501,6 +501,18 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (Math.abs(this.body.velocity.x) > 10) return this.rent ? 'rennen' : 'lopen';
     if (this.omhoogVast) return 'omhoogkijken';
     return 'stil';
+  }
+
+  // Vuistgevecht (Q 4-12): de stoot mag helemaal uitspelen (ook het terugtrekken van de vuist), tenzij je gaat lopen,
+  // springt of (na de luchttrap) landt. Anders zie je maar de helft van de beelden.
+  vuistUitspelen() {
+    if (this.zwaard || !this.anims.isPlaying || !this.anims.currentAnim) return false;
+    const k = this.anims.currentAnim.key;
+    if (!/^held_(bukslaan|omhoogslaan|dashslag|luchtslag|slag\d)$/.test(k)) return false;
+    if (k === 'held_luchtslag') return !this.opGrond;
+    if (!this.opGrond && k !== 'held_dashslag') return false;
+    if (k === 'held_bukslaan') return this.bukt;
+    return Math.abs(this.body.velocity.x) < 10 || this.slag3Sprong > 0 || k === 'held_dashslag';
   }
 
   // Vallend en vlak boven de grond? Dan is een druk op springen bedoeld voor de volgende sprong op de grond
@@ -664,17 +676,6 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.naloop();
   }
 
-  // De aanval zonder wapen (Q 3-12): een vuistslag. Raakt vlak voor je (LevelScene kijkt naar vuistRaak).
-  probeerVuist() {
-    if (this.knuffelPauze > 0 || this.knuffelt || this.vuistTijd > 0) return false;
-    geluid.effect('zwaard', { toon: 1.3 });
-    this.vuistTijd = 320;
-    this.knuffelPauze = 380;
-    this.vuistRaak = false;
-    if (this.opGrond) this.setVelocityX(0);
-    return true;
-  }
-
   // Oud: zonder zwaard was je aanval een knuffel (nu alleen nog omlaag bij een bewoner, zie knuffelNu).
   probeerKnuffel() {
     if (this.knuffelPauze > 0 || this.knuffelt || !this.opGrond) return false;
@@ -729,14 +730,16 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   probeerSlag() {
     if (this.slagPauze > 0 || this.pogo) return false;
     // De Schutter: beide zonneschijven onderweg? Dan eerst wachten tot er een terug is (behalve de dash-aanval).
-    if (this.fig.werpt && (this.schijvenUit || 0) >= 2 && !this.magDashSlag()) return false;
+    if (this.fig.werpt && this.zwaard && (this.schijvenUit || 0) >= 2 && !this.magDashSlag()) return false;
+    const vuist = !this.zwaard;   // zonder wapen (begin Nieuw-West): het vuistgevecht (Q 4-12)
     this.slagTijd = HELD.SLAG_MS;
     this.slagPauze = HELD.SLAG_PAUZE_MS;
-    geluid.effect('zwaard');
+    geluid.effect('zwaard', this.zwaard ? undefined : { toon: 1.3 });
     this.slagKracht = 1;
     this.bukSlag = !!this.bukt;
     this.comboStap = 0;
     this.omhoogSlag = false;
+    this.luchtSlag = false;
     this.herstartSlag = true;
     // Net gedasht of aan het rennen: een dash-aanval (verder, harder, je schiet door).
     if (this.magDashSlag()) {
@@ -747,16 +750,21 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     } else if (this.omhoogVast && !this.bukSlag) {
       // Pijl omhoog + slaan: een slag recht omhoog (Q, 30-11).
       this.omhoogSlag = true;
+    } else if (vuist && !this.opGrond) {
+      // Zonder wapen in de lucht: een vliegende trap vooruit.
+      this.luchtSlag = true;
+      this.slagTijd = HELD.SLAG_MS * 1.4;
+      this.slagPauze = HELD.SLAG_PAUZE_MS;
     } else if (!this.bukSlag) {
       // Drieslag (Q, 30-11): snel achter elkaar slaan = slag 1, 2 en een grote derde.
-      const n = this.fig.combo || 3;   // De Snelle: vier stoten, de vierde is de grote (Q 1-12)
+      const n = vuist ? 3 : (this.fig.combo || 3);   // De Snelle: vier stoten, de vierde is de grote (Q 1-12)
       const stap = this.comboTijd > 0 && this.vorigeStap < n ? this.vorigeStap + 1 : 1;
       this.comboStap = stap;
       this.vorigeStap = stap;
       if (stap < n) {
         this.slagPauze = HELD.COMBO_PAUZE_MS;
         this.comboTijd = HELD.COMBO_PAUZE_MS + HELD.COMBO_VENSTER_MS;
-      } else if (this.fig.flurry) {
+      } else if (this.fig.flurry && !vuist) {
         // De Snelle (Q 2-12): de vierde is een flurry. Langer slaan met kleine duwtjes, zodat elke stoot raakt.
         const fl = this.fig.flurry;
         this.slagTijd = fl.ms;
@@ -769,7 +777,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
         this.slagPauze = HELD.SLAG3_PAUZE_MS;
         this.slagKracht = HELD.SLAG3_KRACHT;
         this.comboTijd = 0;
-        this.slag3Sprong = this.fig.werpt ? 0 : 320; // een sprongetje vooruit (tijdens de beelden 2 en 3)
+        this.slag3Sprong = this.fig.werpt && !vuist ? 0 : 320; // een sprongetje vooruit (tijdens de beelden 2 en 3)
       }
     }
     // Aanvalstempo per figuur (De Schutter 0,8x, Q 2-12): slag en pauze duren langer.
@@ -778,8 +786,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       if (this.comboTijd > 0) this.comboTijd = this.slagPauze + HELD.COMBO_VENSTER_MS;
     }
     // De Schutter gooit een zonneschijf (systems/Boemerang.js); de dash-aanval blijft een gewone duw.
-    this.gooitNu = !!this.fig.werpt && this.dashSlagTijd <= 0;
+    this.gooitNu = !!this.fig.werpt && !vuist && this.dashSlagTijd <= 0;
     if (this.gooitNu) { this.scene.events.emit('gooi-schijf', this); return true; }
+    if (vuist) return true;   // de vuist tekent zelf, geen liefde-zwaai
     if (this.scene.anims.exists('slag')) this.slagBeeld.play('slag');
     liefdeZwaai(this, this.slagKracht >= 2 || this.grootsteStap);   // het zwaard straalt liefde uit (Q 1-12)
     return true;
@@ -850,11 +859,21 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
   // De laatste, grote slag van de combo (3 bij het zwaard, 4 bij De Snelle).
   get grootsteStap() { return !!this.comboStap && this.comboStap === (this.fig.combo || 3); }
   // Midden in de flurry van De Snelle: elke stoot doet minder schade (fig.flurry.schade), maar het zijn er veel.
-  get inFlurry() { return !!this.fig.flurry && this.grootsteStap && this.slaat; }
+  get inFlurry() { return !!this.fig.flurry && this.zwaard && this.grootsteStap && this.slaat; }
 
   werkVlakkenBij() {
     const body = this.body;
-    if (this.slaat && this.omhoogSlag) {
+    if (this.slaat && !this.zwaard) {
+      // Vuistgevecht (Q 4-12): de beelden tekenen de stoot zelf; alleen het raakvlak.
+      const v = this.slagVlak; const groot = this.dashSlagTijd > 0 || this.grootsteStap;
+      if (this.omhoogSlag) { v.setSize(30, 36); v.setPosition(body.center.x - 15, body.top - 32); }
+      else if (this.luchtSlag) { v.setSize(36, 30); v.setPosition(this.kijkt > 0 ? body.right - 4 : body.left - 32, body.top + 12); }
+      else {
+        v.setSize(groot ? 44 : 32, this.grootsteStap ? 30 : 24);
+        v.setPosition(this.kijkt > 0 ? body.right - 2 : body.left - v.width + 2, this.bukSlag ? body.bottom - 24 : body.top + 2);
+      }
+      this.slagBeeld.setVisible(false);
+    } else if (this.slaat && this.omhoogSlag) {
       // Omhoog slaan: het raakvlak boven je hoofd.
       this.slagVlak.setSize(34, 40);
       this.slagVlak.setPosition(body.center.x - 17, body.top - 36);
@@ -874,7 +893,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
           || (this.dashSlagTijd > 0 && this.scene.anims.exists('heldz_dashslag'))
           || (this.comboStap && this.scene.anims.exists(`heldz_slag${this.comboStap}`))))); // de steek tekent zelf
     } else if (this.pogo) {
-      this.slagBeeld.setPosition(this.x, body.bottom + 6).setAngle(90).setScale(1, 2.2).setFlipX(false).setFlipY(false).setVisible(true);
+      this.slagBeeld.setPosition(this.x, body.bottom + 6).setAngle(90).setScale(1, 2.2).setFlipX(false).setFlipY(false).setVisible(this.zwaard);   // zonder wapen stamp je met je voeten
     } else {
       this.slagBeeld.setVisible(false);
     }
