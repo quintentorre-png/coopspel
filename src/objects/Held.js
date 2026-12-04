@@ -886,6 +886,11 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       this.slagVlak.height = this.grootsteStap ? 34 : 24;
       const x = this.kijkt > 0 ? body.right : body.left - this.slagVlak.width;
       this.slagVlak.setPosition(x, this.bukSlag ? body.bottom - 30 : body.top + HELD.RAAK_H * 0.15);
+      // De Snelle (Q 4-12): haar dash-aanval is een uppercut, dus het raakvlak gaat schuin omhoog.
+      if (this.dashSlagTijd > 0 && this.fig.opstoot) {
+        this.slagVlak.setSize(40, 52);
+        this.slagVlak.setPosition(this.kijkt > 0 ? body.right - 10 : body.left - 30, body.top - 22);
+      }
       this.slagBeeld.setPosition(this.slagVlak.centerX, this.slagVlak.centerY)
         .setAngle(0).setScale(groot ? 2.1 : this.bukSlag ? 1.7 : 1.5, this.bukSlag || this.dashSlagTijd > 0 ? 0.8 : this.grootsteStap ? 2 : 1.5)
         .setFlipX(this.kijkt < 0).setFlipY(this.comboStap === 2)

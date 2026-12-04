@@ -61,8 +61,29 @@ for id in ['sterk', 'snel', 'ver']:
                             f'fig_{id}_vgo': {'bestand': f'{id}/vgo.png', 'b': 96, 'h': 96, 'schaal': 0.9}},
                 'anims': anims}
 
+# De Snelle MET handschoenen (Q 4-12): de dash-aanval is een echte uppercut, en de vierde stoot een flurry van veel stoten.
+for naam, sleutel, strook, h, keuze, fps in [('snelz_dash', 'heldz_dashslag', 'fig_snel_zu', 96, list(range(1, 9)), 22),
+                                              ('snelz_flurry', 'heldz_slag4', 'fig_snel_zf', 64, list(range(1, 17)), 25)]:
+    s = Image.open(os.path.join(HIER, 'vuist', f'{naam}.png')).convert('RGBA')
+    rij = []
+    for i in keuze:
+        fr = s.crop((i * 96, 0, i * 96 + 96, h)); px = fr.load()
+        for y in range(h):
+            for x in range(96):
+                r, g, b_, a = px[x, y]
+                px[x, y] = (r, g, b_, 255) if a >= 128 else (0, 0, 0, 0)
+        rij.append(fr)
+    blad = Image.new('RGBA', (96 * len(rij), h))
+    for i, fr in enumerate(rij):
+        blad.alpha_composite(fr, (i * 96, 0))
+    bestand = f'snel/{strook.split("_")[-1]}.png'
+    blad.save(os.path.join(REPO, 'assets', 'figuren', bestand), optimize=True)
+    data['snel']['stroken'][strook] = {'bestand': bestand, 'b': 96, 'h': h, 'schaal': 0.9}
+    data['snel']['anims'][sleutel] = {'strook': strook, 'frames': [0, len(rij) - 1], 'fps': fps, 'herhaal': False}
+
 with open(os.path.join(REPO, 'src', 'systems', 'vuistData.js'), 'w') as f:
     f.write('// Gemaakt door tools/figuren/vuist.py: het vuistgevecht zonder wapen (Q 4-12), per figuur.\n')
-    f.write('// Combo (slag1-3), lage stoot, dash-stoot, luchttrap en omhoog slaan. Alleen gebruikt als je nog geen wapen hebt.\n')
+    f.write('// Combo (slag1-3), lage stoot, dash-stoot, luchttrap en omhoog slaan (held_, zonder wapen). Plus De Snelle met\n')
+    f.write('// handschoenen: heldz_dashslag = uppercut, heldz_slag4 = flurry (Q 4-12).\n')
     f.write('export default ' + json.dumps(data) + ';\n')
 print('klaar')

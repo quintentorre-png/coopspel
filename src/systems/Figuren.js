@@ -21,7 +21,7 @@ export const FIGUREN = {
     bliksem: { laad: 1, bereik: 1, kracht: 1, door: 3, schade: 1 },
   },
   snel: {
-    id: 'snel', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.5, combo: 4, opstoot: 230,
+    id: 'snel', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.55, terugduw: 1.2, combo: 4, opstoot: 230,   // Q 4-12: bereik en terugduw iets groter
     slagSchild: true,   // Q 3-12: tijdens het slaan geen schade door aanraken (zie Held.slagSchild)
     herstel: 5,   // Q 2-12: hartje terug elke 5 s (de andere twee 10 s). Bewust nergens in het spel genoemd.
     // Combo (Q 2-12): rechts, links, rechts, en dan een flurry (een regen van snelle stoten, elke stoot raakt).
@@ -139,7 +139,7 @@ export function zetFiguurAnims(scene, id) {
   const speer = id !== 'sterk' && DATA[id] ? DATA[id].speer : { mikken: [8], worp: [8, 9, 10] };
   // De flurry van De Snelle: de vierde stoot van de combo (Q 2-12).
   const fl = FIGUREN[id] && FIGUREN[id].flurry;
-  if (fl && DATA[id]) maak(scene, 'heldz_slag4', { strook: `fig_${id}_za`, frames: [0], fps: Math.round(fl.beelden.length / (fl.ms / 1000)), herhaal: false }, fl.beelden);
+  if (fl && DATA[id] && !(VUIST_DATA[id] && VUIST_DATA[id].anims.heldz_slag4)) maak(scene, 'heldz_slag4', { strook: `fig_${id}_za`, frames: [0], fps: Math.round(fl.beelden.length / (fl.ms / 1000)), herhaal: false }, fl.beelden);
   if (werp) {
     maak(scene, 'heldz_mikken', { ...werp, fps: 1, herhaal: true }, speer.mikken);
     maak(scene, 'heldz_speerworp', { ...werp, fps: 18, herhaal: false }, speer.worp);
