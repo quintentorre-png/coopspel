@@ -18,7 +18,8 @@ export const FIGUREN = {
     balk: { schade: 3, levens: 5, beweging: 2 },   // Q 2-12: 8 hartjes, van begin tot eind
     uitleg: 'Groot zwaard en veel hartjes.',
     zinnen: ['Kom op, laat mij meedoen!', 'Hé! Mag ik er ook in?', 'Tik me in, ik draag de zware dingen!'],
-    bliksem: { laad: 1, bereik: 1, kracht: 1, door: 3, schade: 1 },
+    // Grondgolf (Q 4-12): zwaard in de grond, een bliksemgolf over de vloer naar beide kanten.
+    bliksem: { soort: 'grondgolf', laad: 1, bereik: 1, kracht: 1, door: 3, schade: 1.5 },
   },
   snel: {
     id: 'snel', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.55, terugduw: 1.2, combo: 4, opstoot: 230,   // Q 4-12: bereik en terugduw iets groter
@@ -43,7 +44,8 @@ export const FIGUREN = {
     uitleg: 'Gooit schijven die terugkomen.',
     zinnen: ['Kom op, laat mij meedoen!', 'Hé! Ik wil ook!', 'Zon erop, schijven klaar!'],
     // Bliksempijl: twee keer zo ver, harder, en door alle vijanden heen.
-    bliksem: { laad: 1, bereik: 2, kracht: 1.5, door: 99, pijl: true, schade: 1.5 },
+    // Kettingschijf (Q 4-12): een geladen schijf die van vijand naar vijand springt (tot 5).
+    bliksem: { soort: 'kettingschijf', laad: 1, bereik: 2, kracht: 1.5, door: 5, pijl: true, schade: 1.5 },
   },
 };
 export const VOLGORDE = ['sterk', 'snel', 'ver'];

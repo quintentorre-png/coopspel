@@ -48,7 +48,7 @@ export function werkBliksemBij(scene, dt) {
       // De Snelle: al na een kort tikje telt het; hoe langer geladen, hoe harder.
       const k = bliksemKlaar(scene);
       if (k >= 0.2) krachtStoot(scene, k);
-    } else if (kan && scene.bliksemLaadT && bliksemKlaar(scene) >= 1) werp(scene);
+    } else if (kan && scene.bliksemLaadT && bliksemKlaar(scene) >= 1) werp(scene, figB(scene).soort);
     scene.bliksemLaadT = 0;
   }
   const laad = bliksemKlaar(scene);
@@ -58,6 +58,10 @@ export function werkBliksemBij(scene, dt) {
   // Tijdens het mikken en de worp op de grond stilstaan (in de lucht mag je doorzweven).
   if ((held.werpTijd > 0 || laad >= 0.35) && held.opGrond && figB(scene).soort !== 'oplaadstoot') held.setVelocityX(held.body.velocity.x * 0.5);
   raakMetKrachtStoot(scene);
+  (scene.golven || []).forEach((gv) => beweegGolf(scene, gv, dt));
+  if (scene.golven) scene.golven = scene.golven.filter((gv) => gv.actief);
+  (scene.kettingen || []).forEach((k) => beweegKetting(scene, k, dt));
+  if (scene.kettingen) scene.kettingen = scene.kettingen.filter((k) => k.actief);
   (scene.flitsen || []).forEach((f) => beweeg(scene, f, dt));
   if (scene.flitsen) scene.flitsen = scene.flitsen.filter((f) => f.actief);
 }
@@ -104,11 +108,143 @@ function maakSpeerAnims(scene) {
   scene.anims.create({ key: 'heldz_speerworp', frames: fr([8, 9, 10]), frameRate: 18, repeat: 0 });
 }
 
-function werp(scene) {
+function werp(scene, soort) {
   const held = scene.held;
-  held.werpTijd = WERP_MS;
+  held.werpTijd = soort === 'grondgolf' ? 420 : WERP_MS;
   held.herstartWerp = true;
-  scene.time.delayedCall(LOS_MS, () => { if (held.active && !(held.terugslag > 0)) schiet(scene); });
+  const los = soort === 'grondgolf' ? 170 : LOS_MS;   // De Sterke: de golf start als het zwaard de grond raakt
+  scene.time.delayedCall(los, () => {
+    if (!held.active || held.terugslag > 0) return;
+    if (soort === 'grondgolf') grondgolf(scene);
+    else if (soort === 'kettingschijf') kettingschijf(scene);
+    else schiet(scene);
+  });
+}
+
+// --- De Sterke (Q 4-12): zwaard in de grond, twee bliksemgolven over de vloer, naar links en naar rechts. ---
+const GOLF = { SNELHEID: 280, BEREIK: 170, HOOG: 26 };
+function grondgolf(scene) {
+  const held = scene.held; const fb = figB(scene);
+  const y = held.body.bottom;
+  scene.events.emit('bliksem-werp', held);
+  geluid.effect('knockout', { toon: 0.7 });
+  scene.cameras.main.shake(160, 0.007);
+  const plof = scene.add.ellipse(held.x + held.kijkt * 18, y - 2, 30, 8, 0xfff4b0, 0.9).setDepth(13);
+  scene.tweens.add({ targets: plof, scaleX: 3, scaleY: 1.6, alpha: 0, duration: 260, onComplete: () => plof.destroy() });
+  scene.golven = scene.golven || [];
+  [-1, 1].forEach((kant) => scene.golven.push({ x: held.x + held.kijkt * 18, y, kant, weg: 0, actief: true, geraakt: new Set(),
+    kracht: BLIKSEM.KRACHT * 1.25, schade: fb.schade || 1, beeld: scene.add.graphics().setDepth(14), vlak: new Phaser.Geom.Rectangle(0, 0, 16, GOLF.HOOG) }));
+}
+
+function beweegGolf(scene, gv, dt) {
+  const stap = GOLF.SNELHEID * dt;
+  gv.x += gv.kant * stap; gv.weg += stap;
+  const t = scene.time.now; const g = gv.beeld; g.clear();
+  const rest = 1 - gv.weg / GOLF.BEREIK;
+  // Een rij flikkerende bliksemtongen die uit de grond schieten, de voorste het hoogst.
+  for (let i = 0; i < 5; i++) {
+    const x = gv.x - gv.kant * i * 7; const h = (GOLF.HOOG - i * 4) * (0.6 + 0.4 * Math.sin(t / 30 + i * 2)) * (0.5 + 0.5 * rest);
+    if (h < 2) continue;
+    const pp = [[x, gv.y], [x + 3, gv.y - h * 0.35], [x - 2, gv.y - h * 0.65], [x + 1, gv.y - h]];
+    const lijn = (dik, kleur, a) => { g.lineStyle(dik, kleur, a).beginPath().moveTo(...pp[0]); pp.forEach((p) => g.lineTo(...p)); g.strokePath(); };
+    lijn(5, 0xf2b33d, 0.35); lijn(3, 0xfff4b0, 0.9); lijn(1, 0xffffff, 1);
+  }
+  g.fillStyle(0xfff4b0, 0.5).fillEllipse(gv.x, gv.y - 1, 18, 4);
+  gv.vlak.setPosition(gv.x - 8, gv.y - GOLF.HOOG);
+  scene.vijanden.lijst.forEach((v) => {
+    if (!v.active || !v.body.enable || v.ko || v.soort.vriendelijk || gv.geraakt.has(v)) return;
+    if (!Phaser.Geom.Intersects.RectangleToRectangle(gv.vlak, v.getBounds())) return;
+    gv.geraakt.add(v); v.doorBliksem = scene.time.now; v.raakSlot = 0;
+    v.raak(gv.x - gv.kant * 40, gv.kracht, gv.schade);
+  });
+  scene.vijanden.controleerSlag(gv.vlak, gv.x - gv.kant * 40, gv.kracht);
+  if (scene.baas) scene.baas.raakSlag(gv.vlak);
+  // Stopt bij een muur, boven een gat, of als hij ver genoeg is.
+  const laag = scene.lvl.laag;
+  const muur = laag.getTileAtWorldXY(gv.x + gv.kant * 6, gv.y - 8);
+  const vloer = laag.getTileAtWorldXY(gv.x, gv.y + 4);
+  if (gv.weg > GOLF.BEREIK || (muur && muur.collides) || !(vloer && vloer.collides)) { gv.actief = false; g.destroy(); }
+}
+
+// --- De Schutter (Q 4-12): een geladen zonneschijf die van vijand naar vijand springt. ---
+const KETTING = { SNELHEID: 380, BEREIK: 260, SPRONG: 150 };
+function kettingschijf(scene) {
+  const held = scene.held; const fb = figB(scene);
+  scene.events.emit('bliksem-werp', held);
+  geluid.effect('dash', { toon: 1.5 });
+  const x = held.x + held.kijkt * 16; const y = held.body.top + 12;
+  const beeld = scene.add.image(x, y, scene.textures.exists('item_ver') ? 'item_ver' : 'munt').setDepth(15).setScale(1.3);
+  scene.kettingen = scene.kettingen || [];
+  scene.kettingen.push({ x, y, rx: held.kijkt, ry: 0, weg: 0, actief: true, doel: null, geraakt: new Set(), treffers: 0,
+    door: fb.door || 5, kracht: BLIKSEM.KRACHT * fb.kracht, schade: fb.schade || 1, beeld,
+    vonk: scene.add.graphics().setDepth(14), lijnen: [], vlak: new Phaser.Geom.Rectangle(0, 0, 18, 18) });
+}
+
+function volgendDoel(scene, k) {
+  let best = null; let bestD = KETTING.SPRONG;
+  scene.vijanden.lijst.forEach((v) => {
+    if (!v.active || !v.body.enable || v.ko || v.soort.vriendelijk || k.geraakt.has(v)) return;
+    const d = Phaser.Math.Distance.Between(k.x, k.y, v.x, v.body.center.y);
+    if (d < bestD) { bestD = d; best = v; }
+  });
+  return best;
+}
+
+function beweegKetting(scene, k, dt) {
+  const stap = KETTING.SNELHEID * (scene.held.fig.worp || 1) * dt;
+  if (k.doel && (!k.doel.active || k.doel.ko)) k.doel = volgendDoel(scene, k);
+  if (k.doel) {
+    const dx = k.doel.x - k.x; const dy = k.doel.body.center.y - k.y; const d = Math.hypot(dx, dy) || 1;
+    k.rx = dx / d; k.ry = dy / d;
+  }
+  k.x += k.rx * stap; k.y += k.ry * stap; k.weg += stap;
+  const t = scene.time.now;
+  k.beeld.setPosition(k.x, k.y).setAngle(t * 1.5);
+  // Knetterende vonken om de schijf heen.
+  const g = k.vonk; g.clear();
+  g.fillStyle(0xfff4b0, 0.35).fillCircle(k.x, k.y, 10 + Math.sin(t / 40) * 2);
+  for (let i = 0; i < 3; i++) {
+    const h = t / 70 + i * 2.1; const ax = k.x + Math.cos(h) * 9; const ay = k.y + Math.sin(h) * 9;
+    g.lineStyle(1, 0xffffff, 1).lineBetween(ax, ay, ax + Math.cos(h + 1.2) * 5, ay + Math.sin(h + 1.2) * 5);
+  }
+  k.vlak.setPosition(k.x - 9, k.y - 9);
+  scene.vijanden.lijst.forEach((v) => {
+    if (!k.actief || !v.active || !v.body.enable || v.ko || v.soort.vriendelijk || k.geraakt.has(v)) return;
+    if (!Phaser.Geom.Intersects.RectangleToRectangle(k.vlak, v.getBounds())) return;
+    k.geraakt.add(v); v.doorBliksem = t; v.raakSlot = 0;
+    v.raak(k.x - k.rx * 40, k.kracht, k.schade);
+    k.treffers += 1;
+    // Een bliksemlijn van de vorige plek naar deze vijand blijft even zichtbaar.
+    const van = k.laatste || { x: scene.held.x, y: scene.held.body.top + 12 };
+    flitsLijn(scene, van.x, van.y, k.x, k.y);
+    k.laatste = { x: k.x, y: k.y };
+    k.weg = 0;
+    k.doel = k.treffers < k.door ? volgendDoel(scene, k) : null;
+    if (!k.doel) stopKetting(scene, k);
+    else geluid.effect('munt', { toon: 1.6 + k.treffers * 0.1, volume: 0.3 });
+  });
+  if (!k.actief) return;
+  if (scene.baas && scene.baas.raakBliksem) { if (scene.baas.raakBliksem(k.vlak)) { stopKetting(scene, k); return; } }
+  else if (scene.baas) scene.baas.raakSlag(k.vlak);
+  const tegel = scene.lvl.laag.getTileAtWorldXY(k.x, k.y);
+  if (k.weg > KETTING.BEREIK || (tegel && tegel.index > 0 && (tegel.collideLeft || tegel.collideRight) && !k.doel)) stopKetting(scene, k);
+}
+
+function flitsLijn(scene, x1, y1, x2, y2) {
+  const g = scene.add.graphics().setDepth(14);
+  const pp = [[x1, y1]]; const n = 6;
+  for (let i = 1; i < n; i++) pp.push([x1 + (x2 - x1) * i / n + Phaser.Math.Between(-4, 4), y1 + (y2 - y1) * i / n + Phaser.Math.Between(-5, 5)]);
+  pp.push([x2, y2]);
+  const lijn = (dik, kleur, a) => { g.lineStyle(dik, kleur, a).beginPath().moveTo(...pp[0]); pp.forEach((p) => g.lineTo(...p)); g.strokePath(); };
+  lijn(5, 0xf2b33d, 0.35); lijn(3, 0xfff4b0, 0.9); lijn(1, 0xffffff, 1);
+  scene.tweens.add({ targets: g, alpha: 0, duration: 260, onComplete: () => g.destroy() });
+}
+
+function stopKetting(scene, k) {
+  if (!k.actief) return;
+  k.actief = false;
+  k.vonk.destroy();
+  scene.tweens.add({ targets: k.beeld, alpha: 0, scale: 2, duration: 200, onComplete: () => k.beeld.destroy() });
 }
 
 // Oplaadstoot van De Snelle (Q 4-12): ze schiet vooruit met een enorme stoot. laad 0,2 tot 1.

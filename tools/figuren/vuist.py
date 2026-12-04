@@ -63,7 +63,10 @@ for id in ['sterk', 'snel', 'ver']:
 
 # De Snelle MET handschoenen (Q 4-12): de dash-aanval is een echte uppercut, en de vierde stoot een flurry van veel stoten.
 # En haar oplaadstoot (bliksem, Q 4-12): opladen (mikken), lopend opladen (mikkenlopen) en de stoot (speerworp).
-for naam, sleutel, strook, h, keuze, fps in [('snelz_dash', 'heldz_dashslag', 'fig_snel_zu', 96, list(range(1, 9)), 22),
+# De Sterke (Q 4-12): grondgolf. Opladen = zwaard rechtop voor zich (mikken), loslaten = zwaard in de grond (speerworp).
+for naam, sleutel, strook, h, keuze, fps in [('sterkz_laad', 'heldz_mikken', 'fig_sterk_zl', 96, [3, 4, 5, 6, 7, 8], 10),
+                                              ('sterkz_slam', 'heldz_speerworp', 'fig_sterk_zk', 96, list(range(2, 9)), 17),
+                                              ('snelz_dash', 'heldz_dashslag', 'fig_snel_zu', 96, list(range(1, 9)), 22),
                                               ('snelz_flurry', 'heldz_slag4', 'fig_snel_zf', 64, list(range(1, 17)), 25),
                                               ('snelz_laad2', 'heldz_mikken', 'fig_snel_zl', 64, [3, 4, 5, 6, 7, 8], 10),
                                               ('snelz_laadloop', 'heldz_mikkenlopen', 'fig_snel_zw', 64, list(range(1, 9)), 12),
@@ -80,10 +83,11 @@ for naam, sleutel, strook, h, keuze, fps in [('snelz_dash', 'heldz_dashslag', 'f
     blad = Image.new('RGBA', (96 * len(rij), h))
     for i, fr in enumerate(rij):
         blad.alpha_composite(fr, (i * 96, 0))
-    bestand = f'snel/{strook.split("_")[-1]}.png'
+    fid = strook.split('_')[1]
+    bestand = f'{fid}/{strook.split("_")[-1]}.png'
     blad.save(os.path.join(REPO, 'assets', 'figuren', bestand), optimize=True)
-    data['snel']['stroken'][strook] = {'bestand': bestand, 'b': 96, 'h': h, 'schaal': 0.9}
-    data['snel']['anims'][sleutel] = {'strook': strook, 'frames': [0, len(rij) - 1], 'fps': fps, 'herhaal': sleutel.startswith('heldz_mikken')}
+    data[fid]['stroken'][strook] = {'bestand': bestand, 'b': 96, 'h': h, 'schaal': 0.9}
+    data[fid]['anims'][sleutel] = {'strook': strook, 'frames': [0, len(rij) - 1], 'fps': fps, 'herhaal': sleutel.startswith('heldz_mikken')}
 
 with open(os.path.join(REPO, 'src', 'systems', 'vuistData.js'), 'w') as f:
     f.write('// Gemaakt door tools/figuren/vuist.py: het vuistgevecht zonder wapen (Q 4-12), per figuur.\n')
