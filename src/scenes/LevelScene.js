@@ -371,25 +371,11 @@ export class LevelScene extends Phaser.Scene {
     muziekVoorLevel(this);   // wisselt naar baas- of jachtmuziek en terug
     this.herstelLevens(held, dt);
 
-    if (held.zwaard) {
-      // De Schutter slaat niet zelf: de zonneschijf raakt (systems/Boemerang.js).
-      if (b.net('sla') && held.probeerSlag() && !held.gooitNu) this.controleerSlag();
-      else if (held.slaat && !held.gooitNu) this.controleerSlag();
-    } else {
-      // Geen wapen (Q 3-12): X is een vuistslag. Wie je zo verslaat gaat gewoon knock-out (niet bekeerd).
-      // Knuffelen doe je met omlaag bij een bewoner (hieronder).
-      if (b.net('sla') && held.dashSlagTijd <= 0) {
-        if (held.magDashSlag()) { if (held.knuffelPauze <= 0) { held.beginDashSlag(); held.knuffelPauze = HELD.DASHSLAG_MS + 150; } }
-        else held.probeerVuist();
-      }
-      if (held.vuistTijd > 0 && held.vuistTijd < 230 && !held.vuistRaak) {
-        held.vuistRaak = true;
-        const vb = held.body; const bereik = 26;
-        const vlak = new Phaser.Geom.Rectangle(held.kijkt > 0 ? vb.right - 4 : vb.left - bereik + 4, vb.top + 6, bereik, 22);
-        this.vijanden.controleerSlag(vlak, held.x, 1);
-        if (this.baas) this.baas.raakSlag(vlak);
-      }
-    }
+    // Met of zonder wapen dezelfde aanvallen (Q 4-12: het vuistgevecht helemaal uitgewerkt): combo van drie,
+    // omhoog slaan, lage stoot, dash-stoot, luchttrap en stampen. Zonder wapen gaan zakenmensen gewoon knock-out.
+    // De Schutter slaat met wapen niet zelf: de zonneschijf raakt (systems/Boemerang.js).
+    if (b.net('sla') && held.probeerSlag() && !held.gooitNu) this.controleerSlag();
+    else if (held.slaat && !held.gooitNu) this.controleerSlag();
     // Omlaag bij een vriendelijk iemand: altijd een knuffel, ook met het zwaard (Q, 1-12).
     if (b.net('omlaag') && held.opGrond && !held.knuffelt && !held.slaat && !held.glijdt && held.dashSlagTijd <= 0) {
       const vriend = this.vijanden.zoekVriend(held.knuffelVlak) || this.zoekPersoon(held.knuffelVlak);
@@ -398,8 +384,6 @@ export class LevelScene extends Phaser.Scene {
         vriend.geknuffeld(held);
       }
     }
-    // Dash-aanval zonder wapen: een duik vooruit die raakt (Q 3-12: geen knuffel meer).
-    if (!held.zwaard && held.dashSlagTijd > 0) this.vijanden.controleerSlag(held.knuffelVlak, held.x, 2);
 
     // Een slide raakt alles wat laag voor je staat (Q, 30-11).
     if (held.glijdt) this.vijanden.controleerSlag(held.slideVlak, held.x);

@@ -9,6 +9,7 @@
 // Beelden: assets/figuren/<figuur>/ (gemaakt met tools/figuren/bouw.py), lijst in figurenData.js.
 // Testen: ?figuur=snel of ?figuur=ver in de link; ?kies = meteen het keuzescherm.
 import DATA from './figurenData.js';
+import VUIST_DATA from './vuistData.js';
 
 export const FIGUREN = {
   sterk: {
@@ -75,8 +76,10 @@ export function laadFiguren(scene) {
   // Hoofd in gesprekken als jij praat (Q 3-12): per figuur een eigen portret.
   VOLGORDE.forEach((id) => scene.load.image(`portret_fig_${id}`, `assets/figuren/${id}/portret.png`));
   scene.load.image('kop_sterk', 'assets/figuren/kop_sterk.png');
-  // Vuistslag zonder wapen (Q 3-12): alleen in Nieuw-West, voor je je spullen krijgt. 5 beelden van 64x64 per figuur.
-  VOLGORDE.forEach((id) => scene.load.spritesheet(`fig_${id}_vuist`, `assets/figuren/${id}/vuist.png`, { frameWidth: 64, frameHeight: 64 }));
+  // Vuistgevecht zonder wapen (Q 4-12): alleen in Nieuw-West, voor je je spullen krijgt (vuistData.js).
+  Object.values(VUIST_DATA).forEach((f) => Object.entries(f.stroken).forEach(([k, s]) => {
+    scene.load.spritesheet(k, `assets/figuren/${s.bestand}`, { frameWidth: s.b, frameHeight: s.h });
+  }));
   // Zwaaien (Q 1-12): de maatjes zwaaien naar je als je eraan komt. 9 beelden van 96x64, beeld 0 = stilstaan.
   VOLGORDE.forEach((id) => scene.load.spritesheet(`zwaai_${id}`, `assets/figuren/${id}/zwaai.png`, { frameWidth: 96, frameHeight: 64 }));
 }
@@ -98,13 +101,14 @@ function meldSchaal(scene) {
   if (!art) return null;
   art.stroken = art.stroken || {};
   Object.values(DATA).forEach((f) => Object.entries(f.stroken).forEach(([k, s]) => { if (!art.stroken[k]) art.stroken[k] = { ...s }; }));
-  VOLGORDE.forEach((id) => { if (!art.stroken[`fig_${id}_vuist`]) art.stroken[`fig_${id}_vuist`] = { b: 64, h: 64, schaal: 0.9 }; });
+  Object.values(VUIST_DATA).forEach((f) => Object.entries(f.stroken).forEach(([k, s]) => { if (!art.stroken[k]) art.stroken[k] = { ...s }; }));
   return art;
 }
 
 // Definitie van een held-animatie voor een figuur (of die van de held zelf).
 function definitie(art, id, sleutel) {
-  if (sleutel === 'held_vuist') return { strook: `fig_${id}_vuist`, frames: [0, 4], fps: 16, herhaal: false };
+  // Zonder wapen (held_-sleutels): de aanvallen van het vuistgevecht.
+  if (VUIST_DATA[id] && VUIST_DATA[id].anims[sleutel]) return VUIST_DATA[id].anims[sleutel];
   if (id !== 'sterk' && DATA[id] && DATA[id].anims[sleutel]) return DATA[id].anims[sleutel];
   return art.anims && art.anims[sleutel];
 }
@@ -128,7 +132,7 @@ export function zetFiguurAnims(scene, id) {
   if (!art || !art.anims) return false;
   const sleutels = new Set(Object.keys(art.anims).filter((k) => /^heldz?_/.test(k)));
   Object.values(DATA).forEach((f) => Object.keys(f.anims).forEach((k) => sleutels.add(k)));
-  sleutels.add('held_vuist');
+  Object.values(VUIST_DATA).forEach((f) => Object.keys(f.anims).forEach((k) => sleutels.add(k)));
   sleutels.forEach((k) => maak(scene, k, definitie(art, id, k)));
   // Bliksem: mikken en de worp (zie Bliksemschot.js). De held gebruikt beeld 8 tot 10 van heldz_werpen.
   const werp = definitie(art, id, 'heldz_werpen');
