@@ -269,8 +269,8 @@ class StatusQuo {
     const regels = (s.levelData.baasIntro || [
       { tekst: 'Zo. Daar ben je dan. Helemaal van Nieuw-West tot hier, met je wapen en je buren.' },
       { tekst: 'Coöperaties. Samen delen, samen beslissen. Wat een gedoe. Het ging toch prima zoals het ging?' },
-      { tekst: 'Weet je wat het mooie is van de status quo? Hij hoeft niks te doen. Hij hoeft alleen maar te BLIJVEN.' },
-      { tekst: 'Maar vooruit. Ik zal je laten zien wat er gebeurt als je aan de status quo komt.' },
+      { tekst: 'Weet je wat het mooie is van Status Quo? Hij hoeft niks te doen. Hij hoeft alleen maar te BLIJVEN.' },
+      { tekst: 'Maar vooruit. Ik zal je laten zien wat er gebeurt als je aan Status Quo komt.' },
     ]).map((r) => ({ spreker: 'Status Quo', portret, ...r }));
     s.time.delayedCall(1300, () => {
       s.filmBezig = false;

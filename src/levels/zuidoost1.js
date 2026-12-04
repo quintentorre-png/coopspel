@@ -264,7 +264,7 @@ export const zuidoost1 = {
       { spreker: 'DJ', portret: 'portret_zo_dj', tekst: 'Mijn speakers draaien straks op stroom van ons eigen dak. Als Fossiel & Co ons tenminste met rust laat.' },
     ],
     [ // 5 buurtbewoonster op het Anton de Komplein
-      { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Je hebt Mister Money weggejaagd! Midden op het Anton de Komplein, waar we altijd samenkomen. Zuidoost is veel meer dan het stadion. Hier wonen bijna 90.000 mensen.' },
+      { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Je hebt Mister Money weggejaagd! Hier op het Anton de Komplein komen we altijd samen.' },
       { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Fossiel & Co probeert onze energiecoöperaties over te nemen. Zonnepanelen op ónze daken, en de winst naar hen.' },
       { spreker: 'Buurtbewoonster', portret: 'portret_zo_bewoonster', tekst: 'Ga via het Kraaiennest naar de flats. Daar weten ze meer. En dan door naar De Groene Hub!' },
     ],

@@ -144,8 +144,8 @@ export const oost5 = {
   gesprekken: [
     [ // 1 bewoonster bij de voordeur (praat zelf, uitroepteken)
       { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'Gelukkig, je bent er! Welkom in De Nieuwe Meent. Maar kijk uit: we zijn niet alleen vannacht.' },
-      { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'De Oude Economie zit boven op ons dak, in de daktuin. Twee witte handschoenen en een hoge hoed. Hij wil dat dit huis weer gewoon handelswaar wordt.' },
-      { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'Zijn handlangers zijn overal in het trappenhuis. Klim naar boven, verdieping voor verdieping. Wij houden hier beneden de deur dicht.' },
+      { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'De Oude Economie zit boven op ons dak. Twee witte handschoenen en een hoge hoed. Hij wil ons huis weer verkopen.' },
+      { spreker: 'Bewoonster', portret: 'portret_oost5_bewoonster', tekst: 'Zijn handlangers zitten in het trappenhuis. Klim maar naar boven. Wij houden beneden de deur dicht.' },
     ],
   ],
 };

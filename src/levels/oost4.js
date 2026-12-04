@@ -157,14 +157,13 @@ export const oost4 = {
   gesprekken: [
     [ // 1 buurvrouw met zaklamp, van het Stadsdorp (praat zelf, uitroepteken). Q 1-12: zij legt de ja-knikkers uit.
       { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Psst! Doe voorzichtig. Het is nacht en de ja-knikkers zijn op pad.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Ze zien niks en horen niks. Ze knikken alleen maar ja tegen alles wat het systeem zegt.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Hun hoofd zit op een veer. Hoe hard je ook zegt dat het anders moet, ze veren gewoon terug naar ja.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'En dan de wurgcontracten. Tijdelijk huurcontract, dubbele kosten, kleine lettertjes. Die knellen mensen hier de adem af. Ga maar, ik schijn wel even bij.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'Hun hoofd zit op een veer. Wat je ook zegt, ze knikken gewoon terug naar ja.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost4_buurvrouw', tekst: 'En pas op voor de wurgcontracten. Kleine lettertjes die je de adem afknellen. Ga maar, ik schijn wel even bij.' },
     ],
     [ // 2 buurtwerker op De Brink
       { spreker: 'Meentcoop man', portret: 'portret_oost4_meentcoop', tekst: 'Hoi! Ik ben van Meentcoop. Deze huizen in Betondorp zijn honderd jaar oud, en in veel ervan groeit schimmel.' },
-      { spreker: 'Meentcoop man', portret: 'portret_oost4_meentcoop', tekst: 'Alleen kom je nergens. Maar verenig je in een coöperatie of een vereniging, en ineens ben je met honderden. Dan word je gehoord.' },
-      { spreker: 'Meentcoop man', portret: 'portret_oost4_meentcoop', tekst: 'Na De Brink stuurt het systeem al zijn ja-knikkers tegelijk. Want als bewoners samen iets vragen, schrikken ze zich rot.' },
+      { spreker: 'Meentcoop man', portret: 'portret_oost4_meentcoop', tekst: 'Alleen sta je met een emmer onder de lekkage. Met honderd buren samen word je gehoord.' },
+      { spreker: 'Meentcoop man', portret: 'portret_oost4_meentcoop', tekst: 'Na De Brink komen alle ja-knikkers tegelijk. Als bewoners samen iets vragen, schrikken ze zich rot.' },
     ],
   ],
 };

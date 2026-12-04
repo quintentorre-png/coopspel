@@ -63,7 +63,7 @@ export const oost1 = {
     { soort: 'tramhokje', x: 65 },
     { soort: 'gevel_flat', x: 74 },
     { soort: 'gevel_cafe', x: 83.5 },
-    { soort: 'zuil', poster: '1018', x: 91 },
+    { soort: 'zuil', poster: 'buurtplatformen', x: 91 }, // Coalitie Buurtplatformen (Q 3-12, was nep-poster 1018)
     { soort: 'lantaarn', x: 94 },
     // Nieuwe Herengracht
     { soort: 'woonboot_a', x: 100, y: 34.5 },
@@ -205,7 +205,7 @@ export const oost1 = {
       // Q 30-11: de bewoonster van deel 5 (gebaseerd op de voorzitter van het platform wooncoöperaties) geeft je de missie.
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Hé, daar ben je! De CWB-man zei al dat je zou komen. Welkom in Oost.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Oost is prachtig: grachten, parken, de Hortus. Alleen een betaalbaar huis vinden, dat lukt bijna niemand meer.' },
-      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Huizen hier worden opgekocht door beleggers. Speculanten kopen ze op, laten ze leeg staan en verkopen ze duurder door. Buren moeten weg.' },
+      { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Beleggers kopen de huizen op, laten ze leeg staan en verkopen ze duurder door. Buren moeten weg.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'Maar bij De Nieuwe Meent bouwen bewoners samen een huis dat nooit te koop komt: een wooncoöperatie.' },
       { spreker: 'Bewoonster', portret: 'portret_oost_louisa', tekst: 'De Oude Economie wil dat huis inpikken. Loop door Oost naar De Nieuwe Meent en help ons. Ik zie je daar!' },
     ],
@@ -213,15 +213,14 @@ export const oost1 = {
       { spreker: 'Fietser', portret: 'portret_oost_fietser', tekst: 'Sorry, sorry! Moet door, heb een bezichtiging met 80 andere mensen.' },
     ],
     [ // 4 bij het tramhokje (praat zelf): Status Quo duwde haar net omver (Q 1-12)
-      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Au... Zag je dat, jongen? Die man in dat pak duwde me gewoon omver.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Zo gaat het hier steeds. Wie geen geld heeft, moet opzij. Welkom in Oost.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Au... Zag je dat? Die man in dat pak duwde me gewoon omver.' },
+      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'Zo gaat het hier steeds. Wie geen geld heeft, moet opzij.' },
       // Q 1-12: de oma vertelt nu ook over de speculanten (de bewoner met koffie staat er niet meer).
-      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'En pas op, verderop lopen speculanten! Die kopen huizen niet om erin te wonen. Ze kopen, wachten tot de prijs stijgt en verkopen weer.' },
-      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: "Ze gooien overal met VERKOCHT-bordjes. Huizen zijn voor hen gewoon een boemerang: weggooien en met winst terugkrijgen." },
+      { spreker: 'Buurvrouw', portret: 'portret_oost_buurvrouw', tekst: 'En pas op voor de speculanten verderop. Ze gooien met VERKOCHT-bordjes, en die komen altijd met winst terug.' },
     ],
     [
-      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Zie je die zuil? Buurtorganisatie 1018.' },
-      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Van en voor de buurt: de Plantage, de Weesperbuurt en de eilanden. Ze maken zelfs een eigen buurtblad.' },
+      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Zie je die zuil? De Coalitie Buurtplatformen.' },
+      { spreker: 'Buurtbewoner', portret: 'portret_oost_2', tekst: 'Buurten uit heel Amsterdam die samen opkomen voor hun wijk.' },
     ],
     [
       { spreker: 'Buurman', portret: 'portret_oost_3', tekst: 'Daar achter ligt de Hortus Botanicus. Die tuin is er al sinds 1638!' },

@@ -156,8 +156,8 @@ export const zuidoost3 = {
   gesprekken: [
     [ // 1 buurman vlak na Status Quo (x28, praat zelf, uitroepteken; figuur naar een echt mens, Q 2-12). Q 3-12: geen uitleg
       // over vijanden meer (dat doet Status Quo al), alleen kort over energiearmoede.
-      { spreker: 'Buurman', portret: 'portret_zo3_buurman', tekst: 'Hier zitten mensen in de winter met een trui aan binnen. De rekening is te hoog. Energiearmoede heet dat.' },
-      { spreker: 'Buurman', portret: 'portret_zo3_buurman', tekst: 'Met zonnepanelen van de buurt zelf lossen we dat op. Samen.' },
+      { spreker: 'Buurman', portret: 'portret_zo3_buurman', tekst: 'Hier zitten mensen in de winter met een trui aan binnen. De rekening is te hoog.' },
+      { spreker: 'Buurman', portret: 'portret_zo3_buurman', tekst: 'Met zonnepanelen van de buurt zelf houden we het warm.' },
     ],
     [ // 1 marktkoopman
       { spreker: 'Marktkoopman', portret: 'portret_zo_markt3', tekst: 'Goedenavond! Laatste kans voor verse groente. Wat over blijft, gaat vrijdag naar de buurtmaaltijd.' },

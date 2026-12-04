@@ -90,8 +90,8 @@ export const ruigoord = {
   ],
   missie: [ // de ceremoniemeester bij de kerkdeur
     { spreker: 'Ceremoniemeester', tekst: 'Daar ben je. We zagen je al aankomen, helemaal grijs, met hangende schouders.' },
-    { spreker: 'Ceremoniemeester', tekst: 'Luister. Er is wel een manier om Status Quo te verslaan. Niet met een wapen alleen.' },
-    { spreker: 'Ceremoniemeester', tekst: 'De enige manier om Status Quo te verslaan is met radicale hoop. Daarvoor hebben we de ceremonie nodig.' },
+    { spreker: 'Ceremoniemeester', tekst: 'Luister. Status Quo versla je niet met een wapen alleen.' },
+    { spreker: 'Ceremoniemeester', tekst: 'Daarvoor heb je radicale hoop nodig. En daarvoor hebben we de ceremonie.' },
     { spreker: 'Ceremoniemeester', tekst: 'Kom met ons mee. Dan laten we het je zien.' },
   ],
 };

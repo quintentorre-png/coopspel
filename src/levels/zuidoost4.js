@@ -150,13 +150,13 @@ export const zuidoost4 = {
   ],
   gesprekken: [
     [ // 1 vrijwilliger op de 3e verdieping, vlak onder het dak
-      { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Daarboven op het dak staat hij. Fossiel, van Fossiel & Co. Een dinosaurus van kolen. Hij vindt zonnepanelen een modegril.' },
+      { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Daarboven op het dak staat hij: Fossiel, van Fossiel & Co. Een dinosaurus van kolen.' },
       { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Hij brult dat olie lekker goedkoop is. Goedkoop voor wie? De rekening betalen wij, met onze lucht en onze polders.' },
       { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Hij is al zestig miljoen jaar uitgestorven, maar niemand heeft het hem verteld.' },
       { spreker: 'Vrijwilliger', portret: 'portret_zo_vrijwilliger', tekst: 'Op het dak liggen onze eigen zonnepanelen. Als het echt heet wordt, helpen wij je. Samen krijgen we hem eronder.' },
     ],
     [ // 2 initiatiefnemer van De Groene Hub in het energiecafé (praat zelf, uitroepteken)
-      { spreker: 'Initiatiefnemer', portret: 'portret_zo_initiatiefnemer', tekst: 'Welkom in De Groene Hub! Hier komen alle energiecoöperaties van Zuidoost samen. Normaal drinken we hier koffie en regelen we zonnepanelen voor de hele buurt.' },
+      { spreker: 'Initiatiefnemer', portret: 'portret_zo_initiatiefnemer', tekst: 'Welkom in De Groene Hub! Hier komen alle energiecoöperaties van Zuidoost samen.' },
       { spreker: 'Initiatiefnemer', portret: 'portret_zo_initiatiefnemer', tekst: 'Maar Fossiel & Co heeft overal olieslurpers neergezet. En hun monster zit op ons dak, tussen onze eigen panelen.' },
       { spreker: 'Initiatiefnemer', portret: 'portret_zo_initiatiefnemer', tekst: 'Klim naar boven, verdieping voor verdieping. De ladders staan steeds aan de andere kant.' },
     ],

@@ -10,10 +10,10 @@
 //   tekst     wat er tijdens de reis in beeld komt.
 export const PLEKKEN = [
   {
-    id: 'nieuwwest', level: 'nieuwwest', stadsdeel: 'F', naam: 'Nieuw-West', plek: 'RuParé, Slotervaart', sector: 'Het begin',
+    id: 'nieuwwest', level: 'nieuwwest', stadsdeel: 'F', naam: 'Nieuw-West', plek: 'Ru Paré, Slotervaart', sector: 'Het begin',
     punt: [4.826, 52.356], lucht: '#9ec3e6', voertuig: 'metro', halte: 'Volgende halte: Lelylaan',
     route: [[4.900, 52.379], [4.837, 52.389], [4.834, 52.358], [4.826, 52.356]],
-    tekst: ['Vandaag is de dag.', 'Bij RuParé in Slotervaart wacht iemand op je.', 'De buurt rekent op je!'],
+    tekst: ['Vandaag is de dag.', 'Bij Ru Paré in Slotervaart wacht iemand op je.', 'De buurt rekent op je!'],
   },
   // Volgorde (Q 30-11): Nieuw-West, Oost (wonen, schildstoot), Zuidoost (energie, bliksem), Noord (voedsel, haak), eindwereld.
   {

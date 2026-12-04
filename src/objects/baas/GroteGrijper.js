@@ -681,9 +681,9 @@ export class GroteGrijper {
     const gesprek = [
       P('Het is je gelukt! De Grote Graaiers zijn weg. En kijk: alle oogst rolt terug het veld op.'),
       B('Onze kolen, onze pompoenen, onze appels. Die gaan naar de buurtmaaltijd, de voedselbank en de markt.'),
-      P('Eten is van ons allemaal. Als we samen telen, samen koken en samen delen, heeft niemand grijpers nodig.'),
-      P('Neem dit mee: een rank van onze bonen. De Rankenhaak. Houd D vast bij een knoop van bonenrank, en slinger!'),
-      P('Bij Centraal wacht De Greep, de baas van alle grijpers. Met de haak kom je overal. Succes, held!'),
+      P('Eten is van ons allemaal. Er is genoeg, als we het delen.'),
+      P('Neem dit mee: een rank van onze bonen. De Rankenhaak!'),
+      P('Met de haak kom je overal, zelfs over het IJ. Succes, held!'),
     ];
     s.inGesprek = true;
     s.physics.pause();
