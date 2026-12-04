@@ -32,7 +32,8 @@ const figB = (scene) => (scene.held && scene.held.fig && scene.held.fig.bliksem)
 
 export function bliksemKlaar(scene) {
   if (!scene.bliksemLaadT) return 0;
-  return Math.min(1, (scene.time.now - scene.bliksemLaadT) / (BLIKSEM.OPLADEN_MS * figB(scene).laad));
+  const fb = figB(scene);
+  return Math.min(1, (scene.time.now - scene.bliksemLaadT) / (fb.laadMs || BLIKSEM.OPLADEN_MS * fb.laad));
 }
 
 // Elke frame vanuit LevelScene.
@@ -43,7 +44,11 @@ export function werkBliksemBij(scene, dt) {
   if (kan && b.net('sla')) scene.bliksemLaadT = scene.time.now;
   if (!kan || !b.vast('sla')) {
     // Losgelaten: vol geladen? Dan schieten.
-    if (kan && scene.bliksemLaadT && bliksemKlaar(scene) >= 1) werp(scene);
+    if (kan && scene.bliksemLaadT && figB(scene).soort === 'oplaadstoot') {
+      // De Snelle: al na een kort tikje telt het; hoe langer geladen, hoe harder.
+      const k = bliksemKlaar(scene);
+      if (k >= 0.2) krachtStoot(scene, k);
+    } else if (kan && scene.bliksemLaadT && bliksemKlaar(scene) >= 1) werp(scene);
     scene.bliksemLaadT = 0;
   }
   const laad = bliksemKlaar(scene);
@@ -51,7 +56,8 @@ export function werkBliksemBij(scene, dt) {
   tekenLading(scene, laad);
   maakSpeerAnims(scene);
   // Tijdens het mikken en de worp op de grond stilstaan (in de lucht mag je doorzweven).
-  if ((held.werpTijd > 0 || laad >= 0.35) && held.opGrond) held.setVelocityX(held.body.velocity.x * 0.5);
+  if ((held.werpTijd > 0 || laad >= 0.35) && held.opGrond && figB(scene).soort !== 'oplaadstoot') held.setVelocityX(held.body.velocity.x * 0.5);
+  raakMetKrachtStoot(scene);
   (scene.flitsen || []).forEach((f) => beweeg(scene, f, dt));
   if (scene.flitsen) scene.flitsen = scene.flitsen.filter((f) => f.actief);
 }
@@ -103,6 +109,35 @@ function werp(scene) {
   held.werpTijd = WERP_MS;
   held.herstartWerp = true;
   scene.time.delayedCall(LOS_MS, () => { if (held.active && !(held.terugslag > 0)) schiet(scene); });
+}
+
+// Oplaadstoot van De Snelle (Q 4-12): ze schiet vooruit met een enorme stoot. laad 0,2 tot 1.
+function krachtStoot(scene, laad) {
+  const held = scene.held;
+  const duur = 260 + 160 * laad;
+  held.werpTijd = duur;
+  held.herstartWerp = true;
+  held.krachtStoot = { tijd: duur, duur, kant: held.kijkt, snel: 150 + 280 * laad, laad, geraakt: new Set() };
+  geluid.effect('dash', { toon: 1.15 - 0.35 * laad });
+  scene.cameras.main.shake(70 + 80 * laad, 0.002 + 0.005 * laad);
+  if (laad >= 1) scene.time.delayedCall(90, () => { if (held.active && held.krachtStoot) schiet(scene); });   // vol: ook de bliksemflits
+}
+
+function raakMetKrachtStoot(scene) {
+  const held = scene.held; const ks = held.krachtStoot;
+  if (!ks || ks.tijd <= 0) return;
+  const lb = held.body; const breed = 34 + 22 * ks.laad;
+  const vlak = new Phaser.Geom.Rectangle(ks.kant > 0 ? lb.right - 6 : lb.left - breed + 6, lb.top + 2, breed, 30);
+  const kracht = 1.5 + 2.5 * ks.laad; const schade = 1 + 2.5 * ks.laad;
+  scene.vijanden.lijst.forEach((v) => {
+    if (!v.active || !v.body.enable || v.ko || v.soort.vriendelijk || ks.geraakt.has(v)) return;
+    if (!Phaser.Geom.Intersects.RectangleToRectangle(vlak, v.getBounds())) return;
+    ks.geraakt.add(v);
+    v.raakSlot = 0;
+    v.raak(held.x, kracht, schade);
+  });
+  scene.vijanden.controleerSlag(vlak, held.x, kracht);   // projectielen kapot
+  if (scene.baas) scene.baas.raakSlag(vlak);
 }
 
 function schiet(scene) {

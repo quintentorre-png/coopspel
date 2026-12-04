@@ -62,8 +62,12 @@ for id in ['sterk', 'snel', 'ver']:
                 'anims': anims}
 
 # De Snelle MET handschoenen (Q 4-12): de dash-aanval is een echte uppercut, en de vierde stoot een flurry van veel stoten.
+# En haar oplaadstoot (bliksem, Q 4-12): opladen (mikken), lopend opladen (mikkenlopen) en de stoot (speerworp).
 for naam, sleutel, strook, h, keuze, fps in [('snelz_dash', 'heldz_dashslag', 'fig_snel_zu', 96, list(range(1, 9)), 22),
-                                              ('snelz_flurry', 'heldz_slag4', 'fig_snel_zf', 64, list(range(1, 17)), 25)]:
+                                              ('snelz_flurry', 'heldz_slag4', 'fig_snel_zf', 64, list(range(1, 17)), 25),
+                                              ('snelz_laad2', 'heldz_mikken', 'fig_snel_zl', 64, [3, 4, 5, 6, 7, 8], 10),
+                                              ('snelz_laadloop', 'heldz_mikkenlopen', 'fig_snel_zw', 64, list(range(1, 9)), 12),
+                                              ('snelz_ko', 'heldz_speerworp', 'fig_snel_zk', 64, list(range(2, 9)), 18)]:
     s = Image.open(os.path.join(HIER, 'vuist', f'{naam}.png')).convert('RGBA')
     rij = []
     for i in keuze:
@@ -79,7 +83,7 @@ for naam, sleutel, strook, h, keuze, fps in [('snelz_dash', 'heldz_dashslag', 'f
     bestand = f'snel/{strook.split("_")[-1]}.png'
     blad.save(os.path.join(REPO, 'assets', 'figuren', bestand), optimize=True)
     data['snel']['stroken'][strook] = {'bestand': bestand, 'b': 96, 'h': h, 'schaal': 0.9}
-    data['snel']['anims'][sleutel] = {'strook': strook, 'frames': [0, len(rij) - 1], 'fps': fps, 'herhaal': False}
+    data['snel']['anims'][sleutel] = {'strook': strook, 'frames': [0, len(rij) - 1], 'fps': fps, 'herhaal': sleutel.startswith('heldz_mikken')}
 
 with open(os.path.join(REPO, 'src', 'systems', 'vuistData.js'), 'w') as f:
     f.write('// Gemaakt door tools/figuren/vuist.py: het vuistgevecht zonder wapen (Q 4-12), per figuur.\n')

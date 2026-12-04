@@ -30,8 +30,9 @@ export const FIGUREN = {
     balk: { schade: 5, levens: 3, beweging: 5 },
     uitleg: 'Supersnel en slaat hard, maar kort bereik.',
     zinnen: ['Kom op, laat mij meedoen!', 'Tik me in, ik ben er klaar voor!', 'Mijn handschoenen jeuken!'],
-    // Bliksemvuist: twee keer zo snel opgeladen, kort maar heel hard.
-    bliksem: { laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
+    // Oplaadstoot (Q 4-12, zoals de KO-stoot van een bokser): X vasthouden laadt op (tot 1,4 s), lopen mag gewoon,
+    // loslaten = een stoot vooruit die harder en verder gaat naarmate je langer laadt. Vol = ook een bliksemflits.
+    bliksem: { soort: 'oplaadstoot', laadMs: 1400, laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
   },
   ver: {
     id: 'ver', naam: 'De Schutter', wapen: 'twee zonneschijven', levens: 6, loop: 1, schade: 0.75, bereik: 1,
@@ -140,7 +141,8 @@ export function zetFiguurAnims(scene, id) {
   // De flurry van De Snelle: de vierde stoot van de combo (Q 2-12).
   const fl = FIGUREN[id] && FIGUREN[id].flurry;
   if (fl && DATA[id] && !(VUIST_DATA[id] && VUIST_DATA[id].anims.heldz_slag4)) maak(scene, 'heldz_slag4', { strook: `fig_${id}_za`, frames: [0], fps: Math.round(fl.beelden.length / (fl.ms / 1000)), herhaal: false }, fl.beelden);
-  if (werp) {
+  const eigen = (VUIST_DATA[id] && VUIST_DATA[id].anims) || {};   // De Snelle: eigen oplaadstoot (Q 4-12)
+  if (werp && !eigen.heldz_speerworp) {
     maak(scene, 'heldz_mikken', { ...werp, fps: 1, herhaal: true }, speer.mikken);
     maak(scene, 'heldz_speerworp', { ...werp, fps: 18, herhaal: false }, speer.worp);
   }
