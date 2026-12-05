@@ -18,10 +18,11 @@ export const FIGUREN = {
     balk: { schade: 3, levens: 5, beweging: 2 },   // Q 2-12: 8 hartjes, van begin tot eind
     uitleg: 'Groot zwaard en veel hartjes.',
     zinnen: ['Kom op, laat mij meedoen!', 'Hé! Mag ik er ook in?', 'Tik me in, ik draag de zware dingen!'],
-    bliksem: { laad: 1, bereik: 1, kracht: 1, door: 3, schade: 1 },
+    // Grondgolf (Q 4-12): zwaard in de grond, een bliksemgolf over de vloer naar beide kanten.
+    bliksem: { soort: 'grondgolf', laad: 1, bereik: 1, kracht: 1, door: 3, schade: 1.5 },
   },
   snel: {
-    id: 'snel', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.5, combo: 4, opstoot: 230,
+    id: 'snel', naam: 'De Snelle', wapen: 'bokshandschoenen', levens: 4, loop: 1.15, schade: 1.5, bereik: 0.55, terugduw: 1.2, combo: 4, opstoot: 230,   // Q 4-12: bereik en terugduw iets groter
     slagSchild: true,   // Q 3-12: tijdens het slaan geen schade door aanraken (zie Held.slagSchild)
     herstel: 5,   // Q 2-12: hartje terug elke 5 s (de andere twee 10 s). Bewust nergens in het spel genoemd.
     // Combo (Q 2-12): rechts, links, rechts, en dan een flurry (een regen van snelle stoten, elke stoot raakt).
@@ -30,8 +31,9 @@ export const FIGUREN = {
     balk: { schade: 5, levens: 3, beweging: 5 },
     uitleg: 'Supersnel en slaat hard, maar kort bereik.',
     zinnen: ['Kom op, laat mij meedoen!', 'Tik me in, ik ben er klaar voor!', 'Mijn handschoenen jeuken!'],
-    // Bliksemvuist: twee keer zo snel opgeladen, kort maar heel hard.
-    bliksem: { laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
+    // Oplaadstoot (Q 4-12, zoals de KO-stoot van een bokser): X vasthouden laadt op (tot 1,4 s), lopen mag gewoon,
+    // loslaten = een stoot vooruit die harder en verder gaat naarmate je langer laadt. Vol = ook een bliksemflits.
+    bliksem: { soort: 'oplaadstoot', laadMs: 1400, laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
   },
   ver: {
     id: 'ver', naam: 'De Schutter', wapen: 'twee zonneschijven', levens: 6, loop: 1, schade: 0.75, bereik: 1,
@@ -42,7 +44,8 @@ export const FIGUREN = {
     uitleg: 'Gooit schijven die terugkomen.',
     zinnen: ['Kom op, laat mij meedoen!', 'Hé! Ik wil ook!', 'Zon erop, schijven klaar!'],
     // Bliksempijl: twee keer zo ver, harder, en door alle vijanden heen.
-    bliksem: { laad: 1, bereik: 2, kracht: 1.5, door: 99, pijl: true, schade: 1.5 },
+    // Kettingschijf (Q 4-12): een geladen schijf die van vijand naar vijand springt (tot 5).
+    bliksem: { soort: 'kettingschijf', laad: 1, bereik: 2, kracht: 1.5, door: 5, pijl: true, schade: 1.5 },
   },
 };
 export const VOLGORDE = ['sterk', 'snel', 'ver'];
@@ -139,8 +142,9 @@ export function zetFiguurAnims(scene, id) {
   const speer = id !== 'sterk' && DATA[id] ? DATA[id].speer : { mikken: [8], worp: [8, 9, 10] };
   // De flurry van De Snelle: de vierde stoot van de combo (Q 2-12).
   const fl = FIGUREN[id] && FIGUREN[id].flurry;
-  if (fl && DATA[id]) maak(scene, 'heldz_slag4', { strook: `fig_${id}_za`, frames: [0], fps: Math.round(fl.beelden.length / (fl.ms / 1000)), herhaal: false }, fl.beelden);
-  if (werp) {
+  if (fl && DATA[id] && !(VUIST_DATA[id] && VUIST_DATA[id].anims.heldz_slag4)) maak(scene, 'heldz_slag4', { strook: `fig_${id}_za`, frames: [0], fps: Math.round(fl.beelden.length / (fl.ms / 1000)), herhaal: false }, fl.beelden);
+  const eigen = (VUIST_DATA[id] && VUIST_DATA[id].anims) || {};   // De Snelle: eigen oplaadstoot (Q 4-12)
+  if (werp && !eigen.heldz_speerworp) {
     maak(scene, 'heldz_mikken', { ...werp, fps: 1, herhaal: true }, speer.mikken);
     maak(scene, 'heldz_speerworp', { ...werp, fps: 18, herhaal: false }, speer.worp);
   }

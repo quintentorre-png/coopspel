@@ -145,8 +145,9 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
       return true;
     }
     const weg = this.x < vanX ? -1 : 1;
-    if (this.body.allowGravity && !this.soort.vast && !this.soort.zwaar) this.setVelocity(weg * 80 * kracht, -100 - 40 * (kracht - 1));
-    else if (kracht >= 2 && !this.soort.vast) this.setVelocityX(weg * 60 * kracht); // ook zware types wankelen even
+    const duw = (h && h.zwaard && h.fig && h.fig.terugduw) || 1;   // De Snelle duwt harder terug (Q 4-12: 1,2x)
+    if (this.body.allowGravity && !this.soort.vast && !this.soort.zwaar) this.setVelocity(weg * 80 * kracht * duw, -100 - 40 * (kracht - 1));
+    else if (kracht >= 2 && !this.soort.vast) this.setVelocityX(weg * 60 * kracht * duw); // ook zware types wankelen even
     return false;
   }
 

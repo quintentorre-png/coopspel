@@ -12,7 +12,7 @@ import { metHoop } from '../systems/Hoop.js';
 
 const TERUGVAL = {
   rennen: 'lopen', dash: 'rennen', vallen: 'springen', muurglijden: 'vallen', stuiteren: 'vallen', geraakt: 'vallen', neer: 'geraakt',
-  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', slag4: 'slag3', luchtslag: 'springen', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', speerworp: 'slaan', mikken: 'stil', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
+  landen: 'stil', bukken: 'stil', bukklopen: 'bukken', bukslaan: 'bukken', omhoogslaan: 'slaan', omhoogkijken: 'stil', slide: 'bukken', dashslag: 'slaan', slag1: 'slaan', slag2: 'slaan', slag3: 'slaan', slag4: 'slag3', luchtslag: 'springen', dubbelsprong: 'springen', knuffelen: 'stil', werpen: 'slaan', speerworp: 'slaan', mikken: 'stil', mikkenlopen: 'mikken', omhoog: 'stil', klimmen: 'springen', hangen: 'klimmen', optrekken: 'klimmen',
 };
 
 // Wat de held kan. Per level aan of uit te zetten (level.vaardigheden), bijvoorbeeld in
@@ -232,6 +232,16 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       this.kijkt = richting;
       this.pasRaakvlakAan();
       this.stofWolkje();
+      this.naloop();
+      return;
+    }
+
+    // Oplaadstoot van De Snelle (Q 4-12, systems/Bliksemschot.js): ze schiet vooruit met haar vuist.
+    const ks = this.krachtStoot;
+    if (ks && ks.tijd > 0) {
+      ks.tijd -= ms;
+      this.setVelocityX(ks.kant * ks.snel * (0.15 + 0.85 * Math.max(0, ks.tijd / ks.duur)));
+      if (ks.tijd <= 0) this.krachtStoot = null;
       this.naloop();
       return;
     }
@@ -478,6 +488,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     if (this.dashTijd > 0 && this.dashRicht && this.dashRicht.y < 0) return 'springen';
     if (this.dashTijd > 0) return 'dash';
     if (this.werpTijd > 0) return 'speerworp'; // bliksem gooien als een speer (Q 1-12)
+    // De Snelle laadt haar stoot op en mag daarbij lopen (Q 4-12).
+    if (this.laadtBliksem >= 0.2 && this.fig.bliksem && this.fig.bliksem.soort === 'oplaadstoot') {
+      return this.opGrond && Math.abs(this.body.velocity.x) > 10 ? 'mikkenlopen' : 'mikken';
+    }
     if (this.laadtBliksem >= 0.35) return 'mikken'; // bliksem vasthouden: arm naar achteren, klaar om te gooien
     // De zwaardslag is langer dan het raakmoment: laat de animatie uitspelen.
     if (this.slaat || (this.anims.isPlaying && this.anims.currentAnim
@@ -832,6 +846,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
 
   omver(vanX, vx, vy) {
     this.knuffelTijd = 0;
+    this.krachtStoot = null;
     if (this.hangt) Beweging.laatLos(this, 400);
     if (this.klimt) this.stopKlimmen();
     this.dashTijd = 0;
@@ -886,6 +901,11 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       this.slagVlak.height = this.grootsteStap ? 34 : 24;
       const x = this.kijkt > 0 ? body.right : body.left - this.slagVlak.width;
       this.slagVlak.setPosition(x, this.bukSlag ? body.bottom - 30 : body.top + HELD.RAAK_H * 0.15);
+      // De Snelle (Q 4-12): haar dash-aanval is een uppercut, dus het raakvlak gaat schuin omhoog.
+      if (this.dashSlagTijd > 0 && this.fig.opstoot) {
+        this.slagVlak.setSize(40, 52);
+        this.slagVlak.setPosition(this.kijkt > 0 ? body.right - 10 : body.left - 30, body.top - 22);
+      }
       this.slagBeeld.setPosition(this.slagVlak.centerX, this.slagVlak.centerY)
         .setAngle(0).setScale(groot ? 2.1 : this.bukSlag ? 1.7 : 1.5, this.bukSlag || this.dashSlagTijd > 0 ? 0.8 : this.grootsteStap ? 2 : 1.5)
         .setFlipX(this.kijkt < 0).setFlipY(this.comboStap === 2)
