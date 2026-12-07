@@ -219,14 +219,14 @@ export const nieuwwest = {
       { spreker: 'Jij', tekst: 'Mmm! Wat lekker. Mag ik er nog een?' },
       { spreker: 'Marktkoopvrouw', portret: 'portret_prater_2', tekst: 'Turks brood, roti, baklava, kibbeling. Op dit plein eet je de hele wereld rond.' },
     ],
-    // Initiatiefnemer = Han de Jong (likeness, Q 2-12, altijd in zijn kleurige blousje; geen naam in beeld). Wooncoöperatie Eureka! (Slotermeer, Research ronde 8): 100 woningen, CO2-neutraal, betaald met obligettes van buurtgenoten.
+    // Initiatiefnemer = Han de Jong (likeness, Q 2-12, altijd in zijn kleurige blousje; geen naam in beeld). Wooncoöperatie Eureka! (Slotermeer, Research ronde 8): 100 woningen, CO2-neutraal, betaald met obligaties van buurtgenoten.
     [
       { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Hé {naam}! Leuk je hier te zien!' },
       { spreker: 'Jij', tekst: 'Mooi blousje!' },
       { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Haha, die heb ik altijd aan. Zo herkent de hele bouwplaats me.' },
       { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Dit wordt Eureka!, ons huis. Honderd woningen, en we bouwen het samen als wooncoöperatie.' },
       { spreker: 'Jij', tekst: 'Samen? Van wie is het dan?' },
-      { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Van ons allemaal. De buurt heeft meebetaald met obligettes. Van baby tot opa van honderd woont hier straks.' },
+      { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Van ons allemaal. De buurt heeft meebetaald met obligaties. Van baby tot opa van honderd woont hier straks.' },
       { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Groet ze in de buurtkamer van me.' },
     ],
     // Picknick aan de Sloterplas.
