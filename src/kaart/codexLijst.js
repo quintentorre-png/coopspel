@@ -40,7 +40,7 @@ export const CODEX = [
   { wereld: 'Noord', gehaald: 'voedsel', kleur: '#8bbd5a', vijanden: [
     { id: 'hongerhouder', naam: 'Hongerhouder', map: 'noord1', art: 'vijand_Snoepmech_a', soort: 'Snoepmech' },
     { id: 'verleidvlieger', naam: 'Verleidvlieger', map: 'noord1', art: 'vijand_Bonusfolder', soort: 'Bonusfolder' },
-    { id: 'voedselverspillers', naam: 'De Voedselverspillers', map: 'noord1', art: 'vijand_Voedselverspillers', baas: 'voedselverspillers', soort: 'Voedselverspillers', groot: true },
+    { id: 'voedselverspillers', naam: 'De Voedselverspiller', map: 'noord1', art: 'vijand_Voedselverspillers', baas: 'voedselverspillers', soort: 'Voedselverspillers', groot: true },
     { id: 'kiloknaller', naam: 'Kiloknaller', map: 'noord2', art: 'vijand_Kiloknaller_a', soort: 'Kiloknaller' },
     { id: 'overdatumbak', naam: 'Overdatumbak', map: 'noord2', art: 'vijand_Container', soort: 'Container' },
     { id: 'opschaler', naam: 'Eindeloze opschaler', map: 'noord3', art: 'vijand_Opschaler_a', soort: 'Opschaler' },

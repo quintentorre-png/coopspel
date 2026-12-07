@@ -1251,7 +1251,9 @@ export const bonusfolder = ({ snelheid = 46, ziet = 260 } = {}) => () => ({
 // - Eten kun je terugslaan: vliegt het terug in zijn winkel, dan is dat een klap. Zo raak je hem ook als het water laag staat.
 // - Sta je naast hem op de kade, dan stampt hij: een schokgolf over de kade (springen!).
 // - Langs hem heen glippen kan niet: hij duwt je terug ("Hier geen doorgang!").
-export const voedselverspillers = ({ pauze = 1500, ladenMs = 800, gooiMs = 1100, worpen = 5, bereik = 360 } = {}) => () => ({
+// Q 7-12: makkelijker. 0,66x zo veel eten per worp (5 -> 3, boos 7 -> 5) en 0,66x zo vaak gooien: een hele ronde
+// (laden + gooien + rust) duurde 3,4 s (boos 2,6 s), nu 5,15 s (boos 3,9 s). Daarom pauze 3250 en boos x0,68.
+export const voedselverspillers = ({ pauze = 3250, boosPauze = 0.68, ladenMs = 800, gooiMs = 1100, worpen = 3, bereik = 360 } = {}) => () => ({
   // Het plaatje kijkt al naar links (de kolk in) met leesbare tekst: richting blijft 1, dan spiegelt Vijand niets.
   start(v) { v.fase = 'rust'; v.faseTot = 0; v.wacht = 1200; v.richting = 1; v.duwSlot = 0; zorgVoorVers(v.scene); },
   bijwerken(v, dt) {
@@ -1264,14 +1266,14 @@ export const voedselverspillers = ({ pauze = 1500, ladenMs = 800, gooiMs = 1100,
     if (h.x > v.x + 14 && h.body.bottom > v.body.top - 70 && h.body.bottom <= v.body.bottom + 4 && nu > v.duwSlot) {
       v.duwSlot = nu + 700;
       h.omver(v.body.right + 30, 320, -280);
-      s.zegIets(v, Phaser.Utils.Array.GetRandom(['Hier geen doorgang!', 'Wij zijn gesloten!', 'Eruit!']));
+      s.zegIets(v, Phaser.Utils.Array.GetRandom(['Hier geen doorgang!', 'Ik ben gesloten!', 'Eruit!']));
     }
     const boos = v.levens <= v.soort.levens / 2;
     if (v.fase === 'laden' || v.fase === 'gooien' || v.fase === 'stamp') {
       if (nu >= v.faseTot) {
         if (v.fase === 'laden') this.gooi(v, boos);
         else if (v.fase === 'stamp') this.stamp(v);
-        else { v.fase = 'rust'; v.staatExtra = null; v.wacht = v.naStamp ? 550 : pauze * (boos ? 0.6 : 1); v.naStamp = false; }
+        else { v.fase = 'rust'; v.staatExtra = null; v.wacht = v.naStamp ? 550 : pauze * (boos ? boosPauze : 1); v.naStamp = false; }
       }
       return;
     }
