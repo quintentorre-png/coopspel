@@ -1,4 +1,4 @@
-// De Voedselverspillers (Q 3-12): minibaas van Noord deel 1, bij de Willem I-sluis.
+// De Voedselverspiller (Q 3-12; Q 7-12: enkelvoud): minibaas van Noord deel 1, bij de Willem I-sluis.
 // Een reuzensupermarkt staat op de hoge kade en smijt vers eten de sluiskolk in. Het water in de kolk stijgt en daalt
 // echt (tot helemaal boven, gelijk met de kade), en de schutboot drijft mee: bij hoog water stap je zo de kade op.
 // Bij laag water kun je het eten terugslaan, zijn winkel in (dat is ook een klap).
@@ -19,7 +19,7 @@ import { toonBaasNaam } from '../ui/BaasNaam.js';
 export const voedselverspillers = (o = {}) => (scene) => new VoedselverspillersGevecht(scene, o);
 
 const PORTRET = 'portret_voedselverspillers';
-const NAAM = 'De Voedselverspillers';
+const NAAM = 'De Voedselverspiller';
 // Het water: zo lang laag, stijgen, hoog, dalen (ms).
 const LAAG_MS = 3200; const STIJG_MS = 3400; const HOOG_MS = 5200; const DAAL_MS = 3400;
 
@@ -297,7 +297,7 @@ class VoedselverspillersGevecht {
   maakBalk(metNaam) {
     const s = this.scene;
     this.balkWeg();
-    if (metNaam || !this.balkNaam) this.balkNaam = toonBaasNaam(s, 'voedselverspillers', 'DE VOEDSELVERSPILLERS', 46, 1);
+    if (metNaam || !this.balkNaam) this.balkNaam = toonBaasNaam(s, 'voedselverspillers', 'DE VOEDSELVERSPILLER', 46, 1);
     this.balk = s.add.graphics().setScrollFactor(0).setDepth(45);
     this.tekenBalk();
   }
