@@ -313,8 +313,8 @@ const LIJST = [
   { naam: 'Supermarkt', level: 'Noord', b: 40, h: 46, kleur: 0x8a4a3a, levens: 4,   // Q 2-12: twee levens meer
     knuffel: 'ko', schade: 1, zwaar: true,
     art: ['vijand_Supermarkt_a', 'vijand_Supermarkt_b', 'vijand_Supermarkt_c'], gedrag: [miniSupermarkt()] },
-  // De Voedselverspillers (Q 3-12): minibaas bij de Willem I-sluis, een reuzensupermarkt op de kade (systems/Voedselverspillers.js).
-  { naam: 'Voedselverspillers', level: 'Noord', b: 88, h: 100, kleur: 0x8a4a3a, levens: 30, knuffel: false, schade: 1, zwaar: true, vast: true, vasteKant: true,
+  // De Voedselverspiller (Q 3-12, Q 7-12: enkelvoud, levens 30 -> 20): minibaas bij de Willem I-sluis, een reuzensupermarkt op de kade (systems/Voedselverspillers.js).
+  { naam: 'Voedselverspillers', level: 'Noord', b: 88, h: 100, kleur: 0x8a4a3a, levens: 20, knuffel: false, schade: 1, zwaar: true, vast: true, vasteKant: true,
     pogoBaar: true, kreten: { ko: ['Gesloten...!', 'Uitverkocht...'] }, gedrag: [voedselverspillers()] },
   // Eindeloze opschalers A/B/C: klein en dronken-onhandig, in groepjes, struikelen. Eén klap.
   { naam: 'Opschaler', level: 'Noord', b: 18, h: 30, kleur: 0x5a5a6a, levens: 1, knuffel: 'ko', schade: 1,

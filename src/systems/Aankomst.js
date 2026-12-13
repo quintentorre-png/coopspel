@@ -18,7 +18,9 @@ export function maakAankomst(scene, levelData) {
   allen.forEach((p) => { p.alGesproken = true; if (p.uitroep) { scene.tweens.killTweensOf(p.uitroep); p.uitroep.destroy(); p.uitroep = null; } });
   const held = scene.held;
   // Begin je verderop (testlink &cp=N), dan geen filmpje.
-  if (parseInt(new URLSearchParams(location.search).get('cp'), 10) > 0) return {};
+  // Q 7-12: ook niet met &baas (dan sta je meteen bij de baas of minibaas).
+  const zoekA = new URLSearchParams(location.search);
+  if (parseInt(zoekA.get('cp'), 10) > 0 || zoekA.has('baas')) return {};
   // Eén tel wachten tot de held echt staat (zijn eerste beeld krijgt hij pas in de eerste frames), dan alles stil.
   scene.filmBezig = true;
   scene.time.delayedCall(120, () => { scene.inGesprek = true; scene.physics.pause(); held.setVelocity(0, 0); });

@@ -7,8 +7,8 @@
 //   109-137  Het EYE en de A'DAM Toren: met de bak van de glazenwassers langs de gevel omhoog, het uitkijkdek op.
 //   138-139  Het bouwhek van Overhoeks: vanaf het uitkijkdek van de A'DAM Toren spring je eroverheen.
 //   140-168  Overhoeks (zo hoog als de flat): op het dak landen en de golvende witte balkons af.
-//   169-196  De Tolhuistuin: paviljoen met rode luifel (snoepautomaat op de luifel).
-//   191-221  Café de Ceuvel (Q 3-12: 6 tegels dichter bij de Tolhuistuin, alles erna schoof 6 op), in zijn geheel. De Ceuvelmaker vertelt erover.
+//   169-196  De Tolhuistuin: paviljoen met rode luifel (snoepautomaat op de luifel), de tuinier bij de moestuinbakken.
+//   191-221  Café de Ceuvel (Q 3-12: 6 tegels dichter bij de Tolhuistuin, alles erna schoof 6 op), in zijn geheel. De Ceuvelmaker staat voor het café (Q 7-12).
 //   222-249  Buiksloterham: flat in de steigers. Steigerdoek en bouwcontainers blokkeren de stoep: de steiger op, omlaag aan de overkant.
 //   245-254  De hoge sluisdeur van de Willem I-sluis: stenen trap op, de deur is een echte muur (Q 3-12).
 //   255-266  De sluiskolk: minibaas De Voedselverspillers (systems/Voedselverspillers.js). Het water stijgt en daalt,
@@ -70,12 +70,11 @@ export const noord1 = {
     // de toren en Overhoeks.
     // Q 1-12 (eigen verdeling): deel 1 = snoepautomaten, meeuwen van boven, veel fatbikes bij de pont en containers.
     // Q 1-12: flink meer snoepautomaten (5 levens, overal te raken), geen pompoen en geen bonenstaken meer.
-    { naam: 'Snoepmech', x: 163, vloer: 34 },
     // Overhoeks (Q 2-12 avond): een snoepautomaat op een balkon halverwege en een extra bonusfolder.
     { naam: 'Snoepmech', x: 149, vloer: 25.56 }, { naam: 'Bonusfolder', x: 152, vloer: 30 },
-    { naam: 'Snoepmech', x: 185, vloer: 29 }, { naam: 'Snoepmech', x: 192, vloer: 34 },
-    // De Ceuvel: voor het café en op het dakterras
-    { naam: 'Bonusfolder', x: 195, vloer: 32 }, { naam: 'Snoepmech', x: 202, vloer: 28 },
+    // Q 7-12: rond de Tolhuistuin en De Ceuvel veel te veel vijanden. Nu nog maar één snoepautomaat (op de luifel
+    // van de Tolhuistuin) en één bonusfolder (achter het café). De fatbike bij de Tolhuistuin is ook weg.
+    { naam: 'Snoepmech', x: 185, vloer: 29 },
     // De flat in de steigers: op de tweede plank links, de derde plank rechts en op de bouwcontainers
     // Q 3-12: één snoepautomaat minder op de flat (die op de derde plank rechts is weg).
     { naam: 'Snoepmech', x: 226, vloer: 28.2 }, { naam: 'Snoepmech', x: 242, vloer: 31 },
@@ -83,12 +82,11 @@ export const noord1 = {
     // Q 3-12: geen bonusfolders meer boven de pont, en daarna iets minder (8 in plaats van 12).
     { naam: 'Bonusfolder', x: 104, vloer: 30 },
     { naam: 'Bonusfolder', x: 146, vloer: 22 },
-    { naam: 'Bonusfolder', x: 179, vloer: 28 }, { naam: 'Bonusfolder', x: 212, vloer: 30 },
+    { naam: 'Bonusfolder', x: 212, vloer: 30 },
     { naam: 'Bonusfolder', x: 246, vloer: 34 },
     // Fatbikes: de bestaande uit Nieuw-West (niet te verslaan, ontwijken). vloer 33.9: net boven de straat, anders rijdt hij niet weg.
     // Q 2-12: na de pont twee fatbikes (niet drie), bij Overhoeks en de Tolhuistuin nog maar één.
     { naam: 'Fatbike', x: 100, vloer: 33.9 }, { naam: 'Fatbike', x: 116, vloer: 33.9 },
-    { naam: 'Fatbike', x: 172, vloer: 33.9 },
     // Q 2-12: meeuwen alleen boven het IJ, niet meer vanaf het EYE.
     // Q 3-12: boven de pont maar twee meeuwen, en die vliegen hoog (boven de daken van de stuurhuizen).
     { naam: 'Meeuw', x: 46, vloer: 27.5 }, { naam: 'Meeuw', x: 72, vloer: 27.5 },
@@ -156,7 +154,7 @@ export const noord1 = {
     "                                                                                                                                   o      ##                                                                                              ####             ####            ###############",
     "                                                                                      o o o                                               ##          o                                                                                   ##########       ####      o o o ###############",
     "                                                                                                                                          ##                                                                                              ##########       ####            ###############",
-    "    P     N         C   N                                                                       CN                            C           ##                              C  N                                              N C           ##########    C  ####            ###############",
+    "    P     N         C   N                                                                       CN                            C           ##                              C  N            N                  N                C           ##########    C  ####            ###############",
     "##########################                                                                  ########         ##################################################################################################################################################            ###############",
     "##########################                                                                  ########         ##################################################################################################################################################            ###############"
   ],

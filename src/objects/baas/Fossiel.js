@@ -26,9 +26,12 @@ const Rect = Phaser.Geom.Rectangle;
 
 const S = 1.1;               // schaal van het 128x128-plaatje
 const ZAK = 4;               // zo ver staan de poten in het sedum
-const PER_FASE = 6;
+// Q 7-12: Fossiel 0,8x zo moeilijk: 5 klappen per fase (was 6), trager (was 1, 1.25, 1.5), minder kolen en
+// klodders tegelijk, en hij hijgt wat langer (dan kun je hem raken).
+const PER_FASE = 5;
+const HIJG = 1.2;
 const PER_OPENING = 3;
-const TEMPO = [1, 1.25, 1.5];
+const TEMPO = [0.85, 1.05, 1.25];
 // Raakvlakken in plaatje-pixels (kijkend naar rechts): [x0, y0, x1, y1].
 const KOP = [84, 8, 127, 52];
 const KOP_LAAG = [88, 14, 128, 62];   // tijdens het hijgen helt hij voorover (kop lager en verder naar voren)
@@ -413,6 +416,7 @@ export class Fossiel extends OlieMonster {
 
   // Na een aanval: hijgen met de kop omlaag. Dan is hij te raken.
   hijg(ms) {
+    ms *= HIJG;
     this.raakbaar = true; this.gevaar = false; this.staartVlak = null; this.bijtVlak = null;
     this.openTreffers = 0;
     this.kijkNaarHeld();
@@ -459,7 +463,7 @@ export class Fossiel extends OlieMonster {
         this.s.cameras.main.shake(250, 0.01);
         this.stof(this.d.x, 14);
         [-1, 1].forEach((r) => this.golf(this.d.x + r * 40, r));
-        const n = 2 + this.fase * 2;
+        const n = 1 + this.fase * 2;
         for (let i = 0; i < n; i++) this.later(250 + i * 260, () => this.kool(i === 0 ? this.held.x : null));
       });
       this.later(900 / this.k, () => this.hijg(1700));
@@ -492,7 +496,7 @@ export class Fossiel extends OlieMonster {
     this.kijkNaarHeld();
     this.gevaar = true;
     this.praat(this.d, Phaser.Utils.Array.GetRandom(KRETEN.spuug), 1100);
-    const n = 3 + this.fase;
+    const n = 2 + this.fase;
     // Elke klodder: kop naar achter, dan eruit (beeld 3 van de spuw-animatie).
     for (let i = 0; i < n; i++) {
       this.later((i * 420) / this.k, () => { this.kijkNaarHeld(); this.speel('spuwen'); this.d.anims.timeScale = 1.4 * this.k; });
@@ -579,8 +583,8 @@ export class Fossiel extends OlieMonster {
     this.gevaar = true;
     this.brul();
     this.praat(this.d, 'Kolen erop!', 900);
-    for (let i = 0; i < 4; i++) {
-      this.later((340 + i * 90) / this.k, () => { const b = this.punt(BEK); this.klodder(b.x, b.y, this.held.x + (i - 1.5) * 34, 0.7, true); });
+    for (let i = 0; i < 3; i++) {
+      this.later((340 + i * 90) / this.k, () => { const b = this.punt(BEK); this.klodder(b.x, b.y, this.held.x + (i - 1) * 40, 0.7, true); });
     }
     this.later(1300 / this.k, () => this.hijg(1700));
   }
@@ -634,7 +638,7 @@ export class Fossiel extends OlieMonster {
           this.d.anims.timeScale = 1;
           s.cameras.main.shake(350, 0.014);
           this.stof(this.d.x + (naarRechts ? 40 : -40), 16);
-          for (let i = 0; i < 2 + this.fase; i++) this.later(200 + i * 220, () => this.kool());
+          for (let i = 0; i < 1 + this.fase; i++) this.later(200 + i * 220, () => this.kool());
           s.tweens.add({ targets: this.d, x: this.d.x + (naarRechts ? -14 : 14), duration: 250, ease: 'Quad.out' });
           this.sterren(this.d.x, this.d.y - 120);
           this.hijg(2600);

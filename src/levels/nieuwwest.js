@@ -73,11 +73,12 @@ export const nieuwwest = {
   // Q (30-11): met het zwaard ga je door de achterdeur naar buiten, oefent daar, en loopt rechts het scherm uit.
   deurPlaatje: 'deur_groot', // houten deuren op de maat van de held (Q 30-11)
   slotDeuren: [2],     // deze deur (en zijn tweeling) gaat pas open als je het zwaard hebt
+  deurFilm: { deur: 2 }, // Q 13-12: na het gesprek loop je vanzelf door deze deur naar buiten (systems/Deurfilm.js)
   uitgangRechts: true, // rechts het scherm uit = level gehaald
   naMissie: [
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Achter de achterdeur lopen een paar zakenmensen. Test het maar uit!' },
   ],
-  zwaardKlaarTekst: 'Jullie zijn met z\'n drieën! Ga door de achterdeur naar buiten.',
+  zwaardKlaarTekst: 'Op naar het oefenplein! Loop naar rechts.',
   tegelsoorten: [
     { soort: 'vloer', vanX: 253, totX: 275, vanY: 12, totY: 12 },
     { soort: 'school', vanX: 251, totX: 285 },
@@ -219,14 +220,14 @@ export const nieuwwest = {
       { spreker: 'Jij', tekst: 'Mmm! Wat lekker. Mag ik er nog een?' },
       { spreker: 'Marktkoopvrouw', portret: 'portret_prater_2', tekst: 'Turks brood, roti, baklava, kibbeling. Op dit plein eet je de hele wereld rond.' },
     ],
-    // Initiatiefnemer = Han de Jong (likeness, Q 2-12, altijd in zijn kleurige blousje; geen naam in beeld). Wooncoöperatie Eureka! (Slotermeer, Research ronde 8): 100 woningen, CO2-neutraal, betaald met obligettes van buurtgenoten.
+    // Initiatiefnemer = Han de Jong (likeness, Q 2-12, altijd in zijn kleurige blousje; geen naam in beeld). Wooncoöperatie Eureka! (Slotermeer, Research ronde 8): 100 woningen, CO2-neutraal, betaald met obligaties van buurtgenoten.
     [
       { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Hé {naam}! Leuk je hier te zien!' },
       { spreker: 'Jij', tekst: 'Mooi blousje!' },
       { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Haha, die heb ik altijd aan. Zo herkent de hele bouwplaats me.' },
       { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Dit wordt Eureka!, ons huis. Honderd woningen, en we bouwen het samen als wooncoöperatie.' },
       { spreker: 'Jij', tekst: 'Samen? Van wie is het dan?' },
-      { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Van ons allemaal. De buurt heeft meebetaald met obligettes. Van baby tot opa van honderd woont hier straks.' },
+      { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Van ons allemaal. De buurt heeft meebetaald met obligaties. Van baby tot opa van honderd woont hier straks.' },
       { spreker: 'Initiatiefnemer Eureka!', portret: 'portret_eureka_han', tekst: 'Groet ze in de buurtkamer van me.' },
     ],
     // Picknick aan de Sloterplas.
