@@ -5,7 +5,7 @@ import { geluid } from './Geluid.js';
 import { MUZIEK } from './lijst.js';
 
 // Levels zonder eigen nummer (test-levels) spelen het hoofdthema.
-const LEVEL_NUMMER = { testlevel: 'nieuwwest', speeltuin: 'nieuwwest', haaktest: 'nieuwwest', wonen: 'oost1', voedsel: 'noord1' };
+const LEVEL_NUMMER = { testlevel: 'nieuwwest', speeltuin: 'nieuwwest', haaktest: 'nieuwwest', wonen: 'oost1', voedsel: 'noord1', eindgevecht: 'centraal3' };
 
 function gevechtsMuziek(scene) {
   const b = scene.baas;

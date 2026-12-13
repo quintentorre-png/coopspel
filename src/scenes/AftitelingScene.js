@@ -5,6 +5,7 @@ import { BREEDTE, HOOGTE } from '../config.js';
 import { muziekVoorScherm } from '../geluid/Muziekregie.js';
 import { gaNaar } from '../systems/Wissel.js';
 import { isOntgrendeld } from '../systems/Ontgrendel.js';
+import { CODE_KOP, CODE_TEKST } from '../systems/Code612.js';
 
 // Q 1-12: kort en mooi. Eerst dank aan Meentcoop, dan een oproep om mee te doen, en wie het spel maakte.
 // Geen lijst met levels en geen "gemaakt met".
@@ -38,12 +39,10 @@ const REGELS = [
   ['', 'Bedankt voor het spelen!'],
 ];
 
-// Q 2-12: vóór de aftiteling eerst een apart bericht van Quinten (letterlijk zijn tekst). Een toets of tik gaat verder.
-const BERICHT_KOP = 'DAMN!';
-const BERICHT = 'Wat ben jij een sick cool persoon dat je dit daadwerkelijk hebt uitgespeeld. '
-  + 'Ik zou je hier je hint geven voor mijn bday, maar lol, ik ben eigenlijk nog niet zo ver... '
-  + 'je krijgt het wel echt van me tho, dus app om te bewijzen dat je dit echt gedaan hebt, '
-  + 'DAMN QUINTEN YOU SLOW, naar me! (niet in de groepschat), en dan krijg je een bonus voor je team.';
+// Q 2-12: vóór de aftiteling eerst een apart bericht van Quinten. Een toets of tik gaat verder.
+// Q 13-12: geen 'app me' meer, maar meteen de code voor de escape room (systems/Code612.js).
+const BERICHT_KOP = CODE_KOP;
+const BERICHT = CODE_TEKST;
 
 export class AftitelingScene extends Phaser.Scene {
   constructor() { super('aftiteling'); }
@@ -95,8 +94,8 @@ export class AftitelingScene extends Phaser.Scene {
     const kop = this.add.text(BREEDTE / 2, 16, BERICHT_KOP, {
       fontFamily: 'monospace', fontSize: '28px', fontStyle: 'bold', color: '#f2b33d', stroke: '#1a1423', strokeThickness: 4,
     }).setOrigin(0.5, 0);
-    const tekst = this.add.text(BREEDTE / 2, 54, BERICHT, {
-      fontFamily: 'monospace', fontSize: '10px', color: '#ffffff', align: 'center', lineSpacing: 3,
+    const tekst = this.add.text(BREEDTE / 2, 56, BERICHT, {
+      fontFamily: 'monospace', fontSize: '8px', color: '#ffffff', align: 'center', lineSpacing: 2,
       wordWrap: { width: BREEDTE - 48 },
     }).setOrigin(0.5, 0);
     const verder = this.add.text(BREEDTE / 2, HOOGTE - 6, 'druk op een toets', {

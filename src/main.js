@@ -60,7 +60,7 @@ maakScherp(spel);
 window.spel = spel;
 
 // Wie is er online (Q 2-12): knopje linksboven buiten de levels, berichtjes en uitnodigingen overal.
-if (spel) startHal();
+if (spel && !new URLSearchParams(location.search).has('statusquo')) startHal();   // niet in het losse eindgevecht
 
 // Controller (PS4 via USB, Q 13-12): wordt vanzelf herkend, zie systems/Controller.js.
 if (spel) startController();
