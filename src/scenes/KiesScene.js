@@ -9,6 +9,14 @@ import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { geluid } from '../geluid/Geluid.js';
 
 const VAK = { b: 124, top: 30, onder: 196 };
+const GEZIEN = 'coopspel_kies_gezien';
+
+// De allereerste keer (Q 7-12): alleen de figuren met hun naam, geen balkjes, sterren of hartjes.
+// Vanaf de volgende keer staat de extra info er wel bij. Los testen: ?kies&eerste.
+function eersteKeer() {
+  if (new URLSearchParams(location.search).has('eerste')) return true;
+  try { return !localStorage.getItem(GEZIEN) && !localStorage.getItem('coopspel_figuur'); } catch (e) { return false; }
+}
 const BALKEN = [['schade', 'Schade', 0xe8574a], ['levens', 'Levens', 0xff6f9c], ['beweging', 'Beweging', 0x6fd3ff]];
 
 export class KiesScene extends Phaser.Scene {
@@ -25,6 +33,7 @@ export class KiesScene extends Phaser.Scene {
     this.add.text(BREEDTE / 2, 4, 'KIES JE FIGUUR', {
       fontFamily: 'monospace', fontSize: '12px', color: '#ffe14a', stroke: '#1a1423', strokeThickness: 3,
     }).setOrigin(0.5, 0);
+    this.kaal = eersteKeer();
     this.keuze = VOLGORDE.indexOf(huidigeFiguur(this));
     if (this.keuze < 0) this.keuze = 0;
     this.vakken = VOLGORDE.map((id, i) => this.maakVak(id, i));
@@ -44,13 +53,16 @@ export class KiesScene extends Phaser.Scene {
     const links = x - VAK.b / 2;
     const h = VAK.onder - VAK.top;
     const rand = this.add.rectangle(x, VAK.top + h / 2, VAK.b, h, 0x2a2038, 0.92).setStrokeStyle(1, 0x5a4a6e);
-    // De figuur met wapen, iets groter dan in het spel.
-    const sp = this.add.sprite(x, VAK.top + 70, kiesAnim(this, id, 'stil', true) || 'held').setScale(1.15).setDepth(5);   // vóór de vakken ernaast (zwaardpunt, Q 2-12)
+    // De figuur met wapen, iets groter dan in het spel. De eerste keer nog wat groter en lager, want er staat niets onder.
+    const voetY = this.kaal ? VAK.top + 112 : VAK.top + 70;
+    const sp = this.add.sprite(x, voetY, kiesAnim(this, id, 'stil', true) || 'held').setScale(this.kaal ? 1.5 : 1.15).setDepth(5);   // vóór de vakken ernaast (zwaardpunt, Q 2-12)
     voeten(sp);
     // Alleen een beschrijvende naam in de eigen kleur (Q 1-12: geen eigennamen, weinig tekst).
-    const naam = this.add.text(x, VAK.top + 78, f.naam.toUpperCase(), {
+    const naam = this.add.text(x, voetY + (this.kaal ? 12 : 8), f.naam.toUpperCase(), {
       fontFamily: 'monospace', fontSize: '11px', fontStyle: 'bold', color: f.kleur, stroke: '#1a1423', strokeThickness: 3,
     }).setOrigin(0.5, 0);
+    rand.setInteractive().on('pointerdown', () => { if (this.keuze === i) this.kies(); else { this.keuze = i; this.toon(); } });
+    if (this.kaal) return { id, rand, sp, naam };
     // Balkjes: 5 blokjes per eigenschap.
     const g = this.add.graphics();
     BALKEN.forEach(([sleutel, label, kleur], r) => {
@@ -69,8 +81,6 @@ export class KiesScene extends Phaser.Scene {
     // Hartjes in het echt.
     const yh = ym + 13;
     for (let b = 0; b < f.levens; b++) this.add.image(links + 6 + b * 9, yh, 'hart').setOrigin(0);
-    // Tikken: eerst kiezen, nog een keer = deze.
-    rand.setInteractive().on('pointerdown', () => { if (this.keuze === i) this.kies(); else { this.keuze = i; this.toon(); } });
     return { id, rand, sp, naam };
   }
 
@@ -96,6 +106,7 @@ export class KiesScene extends Phaser.Scene {
     this.weg = true;
     const id = VOLGORDE[this.keuze];
     bewaarFiguur(this, id);
+    try { localStorage.setItem(GEZIEN, '1'); } catch (e) { /* alleen deze sessie */ }
     zetFiguurAnims(this, id);
     geluid.effect('munt', { toon: 1.2 });
     const v = this.vakken[this.keuze];
