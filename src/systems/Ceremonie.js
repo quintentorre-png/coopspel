@@ -173,7 +173,7 @@ class Ceremonie {
   knuffelde(v) {
     if (!v.ceremonie || !this.bezig) return;
     const s = this.s;
-    this.hoop = Math.min(1, this.hoop + 1 / this.w.doel);
+    this.hoop = Math.min(1, this.hoop + 1.33 / this.w.doel);   // Q 13-12: de hoopbalk loopt 1,33x zo snel vol
     s.hartjes(v.x, v.y - 20, 4);
     // Even in kleur (ook als de rest nog grijs is), dan weg.
     this.flits(v.x, v.y - 12);

@@ -199,7 +199,7 @@ export const paniekzaaier = ({ snelheid = 30, pauze = 2600 } = {}) => () => ({
       if (!v.active || v.ko) return;
       for (let i = 0; i < 3; i++) {
         new Projectiel(s, v.x + r * 10, v.y - 30, {
-          b: 6, h: 6, plaatje: 'paniek_zaad', zwaartekracht: true, leeftijd: 3000, draai: true, slaanbaar: true,
+          b: 6, h: 6, plaatje: 'paniek_zaad', zwaartekracht: true, leeftijd: 3000, draai: true, slaanbaar: true, raakMarge: 8,
           vx: r * (45 + i * 38 + Math.random() * 10), vy: -175 - Math.random() * 30,
           // Q 4-12: in de lucht doet een zaadje niks (het vliegt door je heen). Pas het paddenstoeltje op de grond doet pijn.
           bijHeld: () => {},
@@ -211,7 +211,7 @@ export const paniekzaaier = ({ snelheid = 30, pauze = 2600 } = {}) => () => ({
             const top = tegel.pixelY;
             p.weg();
             // Q 3-12: het paddenstoeltje blijft niet liggen: even opschieten, dan krimpt het weg.
-            const paddo = new Projectiel(s, p.x, top - 6, { b: 9, h: 11, plaatje: 'paniek_paddo', leeftijd: 1100, draai: false, doorMuren: true, slaanbaar: true });
+            const paddo = new Projectiel(s, p.x, top - 6, { b: 9, h: 11, plaatje: 'paniek_paddo', leeftijd: 1100, draai: false, doorMuren: true, slaanbaar: true, raakMarge: 8 });
             if (paddo.beeld) {
               paddo.beeld.setScale(0.2);
               s.tweens.add({ targets: paddo.beeld, scale: 1, duration: 220, ease: 'Back.out' });
@@ -249,7 +249,7 @@ export const doemscroller = ({ snelheid = 42, afstand = 110, pauze = 2800, slaap
       const x0 = v.x + v.richting * 8; const y0 = v.y - 34;
       let hoek = Phaser.Math.Angle.Between(x0, y0, h.x, h.y - 18);
       new Projectiel(s, x0, y0, {
-        b: 10, h: 9, plaatje: 'doem_melding', leeftijd: 3600, draai: false, doorMuren: true, slaanbaar: true,
+        b: 10, h: 9, plaatje: 'doem_melding', leeftijd: 3600, draai: false, doorMuren: true, slaanbaar: true, raakMarge: 8,
         // Q 4-12: vliegt recht op de plek waar je stond (niet meer achter je aan), dus je kunt hem ontwijken.
         vx: Math.cos(hoek) * 80, vy: Math.sin(hoek) * 80,
         bijwerken: (p) => { if (p.beeld) p.beeld.setFlipX(p.body.velocity.x < 0); },
@@ -311,7 +311,7 @@ export const wantrouwen = ({ snelheid = 64, pauze = 2800 } = {}) => () => ({
       v.glasWeg = true;
       let terug = false; let t = 0;
       const glas = new Projectiel(s, x0, y0, {
-        b: 12, h: 12, plaatje: 'wantrouw_glas', leeftijd: 4000, draai: true, doorMuren: true, slaanbaar: true,
+        b: 12, h: 12, plaatje: 'wantrouw_glas', leeftijd: 4000, draai: true, doorMuren: true, slaanbaar: true, raakMarge: 8,
         vx: 0, vy: 0,
         bijwerken: (p, dd) => {
           t += dd;
