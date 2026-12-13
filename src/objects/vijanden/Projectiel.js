@@ -52,6 +52,7 @@ export class Projectiel extends Phaser.GameObjects.Rectangle {
 
   weg() {
     if (!this.active) return;
+    this.scene.events.emit('samenProjectielWeg', this);   // samen spelen: niet opnieuw nadoen (src/samen/Poppen.js)
     this.scene.projectielen = this.scene.projectielen.filter((p) => p !== this);
     if (this.beeld) this.beeld.destroy();
     this.destroy();

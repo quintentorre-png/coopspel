@@ -1,7 +1,6 @@
 // Samen spelen (Q 1-12), stap 2: samen vechten.
 // - Sla jij een vijand knock-out, dan gaat hij bij je vrienden ook knock-out (en andersom).
-// - De baas van de kamer (wie er het eerst in zat) houdt bij waar de vijanden zijn. Staat een vijand
-//   bij een vriend te ver weg van die plek, dan wordt hij er rustig naartoe geschoven.
+// - Waar de vijanden zijn en wat ze doen: één regisseur per deel, de rest ziet precies hetzelfde (Poppen.js).
 // - Ga je knock-out terwijl er een vriend in hetzelfde deel is, dan blijf je liggen met "Knuffel mij!".
 //   Je vriend loopt naar je toe en drukt omlaag (knuffel): je staat weer op met 3 hartjes.
 //   Komt er na 20 seconden niemand, of ligt iedereen, dan gewoon het knock-out-scherm.
@@ -10,9 +9,8 @@
 import { kamer } from './Kamer.js';
 import { SOORTEN } from '../objects/vijanden/soorten.js';
 import { gaNaar } from '../systems/Wissel.js';
+import { koppelPoppen } from './Poppen.js';
 
-const VIJAND_MS = 250;      // de baas stuurt 4x per seconde waar de vijanden zijn
-const TE_VER = 24;          // pas bijschuiven als een vijand verder dan dit afwijkt
 const KNUFFEL_AFSTAND = 30;
 const OP_LEVENS = 3;
 // Per extra speler: zoveel keer meer levens voor een vijand (2 spelers 1,6x, 3 spelers 2,2x).
@@ -31,7 +29,7 @@ function zetExtraNeer(scene, aantal, nieuw) {
     if (!nodig || scene.vijanden.lijst.some((v) => v.samenNr === nr) || scene.samenExtraGehad.has(nr)) return;
     scene.samenExtraGehad.add(nr);
     const kant = i % 2 ? -1 : 1;
-    const v = scene.vijanden.zetNeer(p.naam, p.x + kant * 22, p.y, p.extra);
+    const v = scene.vijanden.zetNeer(p.naam, p.x + kant * 22, p.y, p.extra, nr);
     if (v) { v.samenNr = nr; nieuw(v); }
   });
 }
@@ -58,7 +56,7 @@ export function koppelVechten(scene) {
       const af = voor - v.levens;
       if (af > 0) {
         v.samenAf += af;
-        if (!v.ko) kamer.stuur('raak', { id: kamer.ik.id, l: scene.levelNaam, n: v.samenNr, s: Math.round(af * 100) / 100 });
+        if (!v.ko) kamer.stuur('raak', { id: kamer.ik.id, l: scene.levelNaam, n: v.samenNr, s: Math.round(af * 100) / 100, x: Math.round(arg[0] || 0), k: arg[1] || 1 });
       }
       return uit;
     };
@@ -82,9 +80,8 @@ export function koppelVechten(scene) {
     zetExtraNeer(scene, n, maakKlaar);
   };
   const uitAantal = kamer.opWijziging(opAantal);
+  koppelPoppen(scene, maakKlaar);   // één regisseur per deel, de rest ziet dezelfde vijanden (Poppen.js)
   const vijandMet = (nr) => lijst.find((v) => v.samenNr === nr);
-  let vorigeVijandTijd = 0;
-  const doel = new Map();    // nr -> { x, y } van de baas
 
   // 1. Knock-out delen.
   const opKO = (v) => {
@@ -105,35 +102,19 @@ export function koppelVechten(scene) {
       v.samenAf = (v.samenAf || 0) + m.s;
       v.setTintFill(0xffffff);
       scene.time.delayedCall(90, () => v.active && !v.ko && v.clearTint());
-      if (v.levens < 0.01) { v.samenVanAnder = true; v.sterf(); }
-    } else if (soort === 'v' && !kamer.ikBenBaas) {
-      m.e.forEach(([nr, x, y]) => doel.set(nr, { x, y }));
+      if (v.levens < 0.01) { v.samenVanAnder = true; v.sterf(); return; }
+      // Ook even verdoofd en een duwtje, net als bij een eigen klap (bij de regisseur zie je dat dan bij iedereen).
+      const k = m.k || 1;
+      v.verdoofd = Math.max(v.verdoofd || 0, 250 * k);
+      if (m.x && v.body && v.body.allowGravity && !v.soort.vast && !v.soort.zwaar) v.setVelocity((v.x < m.x ? -1 : 1) * 80 * k, -100 - 40 * (k - 1));
     } else if (soort === 'op' && m.wie === kamer.ik.id) {
       opgeknuffeld(m.naam);
     }
   };
   const uit = kamer.opBericht(opBericht);
 
-  // 2. Elk beeld: de baas stuurt de vijanden, de anderen schuiven bij. En: kan ik iemand opknuffelen?
+  // 2. Elk beeld: kan ik iemand opknuffelen? (Waar de vijanden staan regelt Poppen.js.)
   const elkBeeld = () => {
-    const nu = performance.now();
-    if (kamer.ikBenBaas) {
-      if (kamer.spelers.size && nu - vorigeVijandTijd > VIJAND_MS) {
-        vorigeVijandTijd = nu;
-        const e = lijst.filter((v) => v.active && !v.ko && !v.soort.vriendelijk && v.samenNr !== undefined)
-          .map((v) => [v.samenNr, Math.round(v.x), Math.round(v.y)]);
-        if (e.length) kamer.stuur('v', { id: kamer.ik.id, l: scene.levelNaam, e });
-      }
-    } else {
-      doel.forEach((d, nr) => {
-        const v = vijandMet(nr);
-        if (!v || !v.active || v.ko || v.soort.vriendelijk || !v.body || !v.body.enable) return;
-        const dx = d.x - v.x; const dy = d.y - v.y;
-        if (Math.abs(dx) > 120 || Math.abs(dy) > 120) { v.setPosition(d.x, d.y); return; }
-        if (Math.abs(dx) > TE_VER) v.x += dx * 0.08;
-        if (Math.abs(dy) > TE_VER) v.y += dy * 0.08;
-      });
-    }
     kijkKnuffel();
   };
 

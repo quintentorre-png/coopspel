@@ -102,6 +102,8 @@ export class Vijand extends Phaser.Physics.Arcade.Sprite {
 
   bijwerken(dt) {
     if (!this.active || this.ko) return;
+    // Samen spelen (src/samen/Poppen.js): bij een vriend die het spel regisseert denkt deze vijand niet zelf na.
+    if (!this.soort.vriendelijk && this.scene.samenStuurPop && this.scene.samenStuurPop(this)) return;
     this.verdoofd = Math.max(0, this.verdoofd - dt * 1000);
     this.gedrag.forEach((g) => this.scene && g.bijwerken && g.bijwerken(this, dt));
     if (!this.scene || !this.active) return; // tijdens zijn eigen beurt opgeruimd (bijv. knock-out)

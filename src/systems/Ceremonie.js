@@ -71,7 +71,7 @@ class Ceremonie {
     // De eerste keer: de ceremoniemeester legt het uit. Na een knock-out: meteen verder.
     s.time.delayedCall(600, () => {
       if (start > 0) { this.startWave(start); return; }
-      s.startGesprek(this.uitleg(), false, () => this.startWave(0));
+      s.startGesprek(this.uitleg(), false, () => { if (this.wave < 0) this.startWave(0); });
     });
   }
 
@@ -105,6 +105,7 @@ class Ceremonie {
     const s = this.s;
     this.wave = i; bewaardeWave = i;
     this.w = WAVES[i];
+    this.samenFase = 'golf';
     this.hoop = 0; this.klok = 1.2; this.bezig = true; this.kopieGezet = false; this.kopieKlok = null; this.kopieV = null;
     this.nogNiet = Phaser.Utils.Array.Shuffle(this.w.soorten.map(([n]) => n));   // eerst iedereen één keer
     this.toonMeter(true);
@@ -200,6 +201,7 @@ class Ceremonie {
     const s = this.s;
     if (this.schaduw || !this.bezig) return;
     this.bezig = false;
+    this.samenFase = 'schaduw';
     [...this.mijn].forEach((v) => { if (v.active && !v.ko) { this.rook(v.x, v.y - 10); v.ruimOp(); } });
     this.mijn.clear();
     s.donkerte = 0.35;
@@ -226,6 +228,7 @@ class Ceremonie {
     geluid.effect('munt', { toon: 1.4 });
     s.cameras.main.flash(300, 255, 255, 255);
     const laatste = this.wave >= WAVES.length - 1;
+    this.samenFase = laatste ? 'einde' : 'tussen';
     this.doelKleur = laatste ? 1 : 0;   // Q 3-12: geen vaste kleur per golf, wel steeds meer kleurflitsen (bijwerken)
     if (laatste) { this.toonMeter(false); s.time.delayedCall(900, () => this.einde()); return; }
     // De bewoners juichen en gooien een hartje.
@@ -237,7 +240,8 @@ class Ceremonie {
         onComplete: () => { hart.destroy(); s.krijgLevens(s.held, 1); } });
     }
     this.banier('GEHAALD!');
-    s.time.delayedCall(3200, () => this.startWave(this.wave + 1));
+    const volgende = this.wave + 1;
+    s.time.delayedCall(3200, () => { if (this.wave < volgende) this.startWave(volgende); });   // samen: misschien al begonnen
   }
 
   bewoner() {
@@ -289,7 +293,8 @@ class Ceremonie {
     this.vorigeLevens = held.levens;
     // Nieuwe vijanden.
     this.klok -= dt;
-    if (this.klok <= 0 && this.levend() < this.w.tegelijk) {
+    // Samen spelen: bij een vriend die regisseert komen zijn vijanden ook bij jou (src/samen/Poppen.js), niet je eigen.
+    if (this.klok <= 0 && this.levend() < this.w.tegelijk && !(s.samenPop && s.samenPop())) {
       this.klok = this.w.pauze * (0.7 + Math.random() * 0.6);
       this.zetVijand(this.kies());
     }
@@ -333,6 +338,30 @@ class Ceremonie {
   }
 
   zetTerug() {}
+
+  // ------------------------------------------------------------- samen spelen (src/samen/Poppen.js)
+  // De regisseur stuurt waar de ceremonie is; de anderen doen mee: dezelfde golf, dezelfde hoopmeter.
+  samenStand() {
+    const fasen = ['', 'golf', 'tussen', 'schaduw', 'einde'];
+    return [this.wave, Math.round(this.hoop * 100) / 100, Math.max(0, fasen.indexOf(this.samenFase || ''))];
+  }
+
+  samenVolg([wave, hoop, f]) {
+    const fase = ['', 'golf', 'tussen', 'schaduw', 'einde'][f] || '';
+    if (this.samenFase === 'einde' || !fase) return;
+    if (fase === 'einde') {
+      // De ceremonie is klaar: ook hier (je eigen schaduwen lossen op).
+      if (this.schaduw) { this.schaduw.weg(); this.schaduw = null; }
+      this.wave = WAVES.length - 1; this.w = WAVES[this.wave];
+      this.waveKlaar();
+      return;
+    }
+    if (wave > this.wave) { this.startWave(wave); return; }
+    if (wave < this.wave) return;
+    if (fase === 'golf' && this.samenFase === 'golf') this.hoop = hoop;
+    else if (fase === 'schaduw' && this.samenFase === 'golf') this.startSchaduwen();
+    else if (fase === 'tussen' && this.samenFase === 'golf') this.waveKlaar();
+  }
 }
 
 // Na de ceremonie: Radicale Hoop krijgen, kleur terug, naar de kaart.
