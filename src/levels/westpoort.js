@@ -68,7 +68,7 @@ export const westpoort = {
     { x: 20, vloer: 34, figuur: 'wp_stapel', bezig: 'eigen', zegt: 'Er is geen alternatief. Stond in de nieuwsbrief.', wie: 'Archivaris' },
   ],
   // Q 3-12: de eerste persoon van elke wereld komt naar je toe in een filmpje dat je niet kunt missen.
-  aankomst: { prater: 1, afstand: 34, wacht: 500 },
+  aankomst: { prater: 1, afstand: 34, wacht: 500, terug: true },   // Q 13-12: daarna terug naar haar eigen bureau (niet op jouw computer)
   vanzelfPraten: [1],
   bordjes: [
     { x: 8, y: 8, tekst: 'Westpoort. Maandag, 08:59' },
