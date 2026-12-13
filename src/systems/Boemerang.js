@@ -6,7 +6,8 @@ import { geluid } from '../geluid/Geluid.js';
 
 const HEEN = { SNELHEID: 330, AFSTAND: 120, OMHOOG: 95 };
 const TERUG = { SNELHEID: 360, PAK: 12, MAX_MS: 2600 };
-const WACHT_MS = 70;   // de arm zwaait eerst, dan pas los
+const WACHT_MS = 70;
+export const PVP_SNEL = 0.65;   // Q 13-12: in de PvP-arena vliegt de schijf langzamer   // de arm zwaait eerst, dan pas los
 
 export function maakBoemerang(scene) {
   scene.schijven = [];
@@ -34,7 +35,7 @@ function gooi(scene, held, ronde) {
   const s = {
     beeld, x, y, rx: omhoog ? 0 : kant, ry: omhoog ? -1 : 0, weg: 0, max: omhoog ? HEEN.OMHOOG : HEEN.AFSTAND,
     terug: false, tijd: 0, vlak: new Phaser.Geom.Rectangle(0, 0, 18, 12), kracht: 1,
-    snel: (held.fig && held.fig.worp) || 1,   // De Schutter: 0,8x zo snel (Q 2-12)
+    snel: ((held.fig && held.fig.worp) || 1) * (scene.levelData && scene.levelData.pvp ? PVP_SNEL : 1),   // De Schutter: 0,8x zo snel (Q 2-12), in de PvP-arena nog langzamer (Q 13-12)
   };
   scene.schijven.push(s);
   geluid.effect('dash', { toon: 1.6, volume: 0.5 });

@@ -58,7 +58,7 @@ export function koppelSamen(scene) {
     const naam = scene.add.text(0, 0, speler.naam, {
       fontFamily: 'monospace', fontSize: '8px', color: kamer.kleurVan(speler.id), stroke: '#1a1423', strokeThickness: 3,
     }).setOrigin(0.5, 1).setDepth(31).setVisible(false);
-    const spook = { lijf, slag, naam };
+    const spook = { lijf, slag, naam, schijven: [] };
     spoken.set(speler.id, spook);
     return spook;
   };
@@ -66,6 +66,7 @@ export function koppelSamen(scene) {
     const s = spoken.get(id);
     if (!s) return;
     s.lijf.destroy(); s.slag.destroy(); s.naam.destroy();
+    s.schijven.forEach((x) => x.destroy());
     spoken.delete(id);
   };
 
@@ -78,14 +79,16 @@ export function koppelSamen(scene) {
     const slag = held.slagBeeld && held.slagBeeld.visible ? beeldVan(held.slagBeeld) : null;
     const b = beeldVan(lijf);
     const ko = scene.ko ? 1 : 0;
-    const sleutel = JSON.stringify([scene.levelNaam, b, slag, ko]);
+    // De zonneschijven van De Schutter (Q 13-12: die zag je vriend niet, ook niet in de PvP-arena).
+    const sj = (scene.schijven || []).filter((x) => !x.klaar).map((x) => [Math.round(x.x), Math.round(x.y)]);
+    const sleutel = JSON.stringify([scene.levelNaam, b, slag, ko, sj]);
     const nu = performance.now();
     if (sleutel === vorige && nu - vorigeTijd < STIL_MS) return;
     if (nu - vorigeTijd < ELKE_MS) return;
     vorige = sleutel; vorigeTijd = nu;
     const v = scene.vaardigheden || {};
     const kr = `${v.schildstoot ? 's' : ''}${v.bliksem ? 'b' : ''}${v.haak ? 'h' : ''}`;
-    kamer.stuur('s', { id: kamer.ik.id, naam: kamer.ik.naam, sinds: kamer.ik.sinds, l: scene.levelNaam, b, sl: slag, ko, kr });
+    kamer.stuur('s', { id: kamer.ik.id, naam: kamer.ik.naam, sinds: kamer.ik.sinds, l: scene.levelNaam, b, sl: slag, ko, kr, sj });
   };
 
   // De anderen tekenen, iets achter de werkelijkheid, vloeiend tussen twee berichtjes in.
@@ -96,7 +99,7 @@ export function koppelSamen(scene) {
       const laatste = snaps[snaps.length - 1];
       let spook = spoken.get(id);
       // In een ander deel van het spel? Dan zie je hem niet.
-      if (!laatste || laatste.l !== scene.levelNaam) { if (spook) spook.lijf.setVisible(false), spook.slag.setVisible(false), spook.naam.setVisible(false); return; }
+      if (!laatste || laatste.l !== scene.levelNaam) { if (spook) spook.lijf.setVisible(false), spook.slag.setVisible(false), spook.naam.setVisible(false), tekenSchijven(spook, []); return; }
       if (!spook) spook = maakSpook(speler);
       // Twee berichtjes rond 'tijd' zoeken.
       let a = snaps[0]; let b = laatste;
@@ -114,6 +117,9 @@ export function koppelSamen(scene) {
       spook.lijf.setPosition(x, y).setVisible(zichtbaar);
       if (nu.sl && zetBeeld(spook.slag, nu.sl)) spook.slag.setPosition(nu.sl[2] + (x - nu.b[2]), nu.sl[3] + (y - nu.b[3])).setVisible(true);
       else spook.slag.setVisible(false);
+      // Zijn schijven: tussen twee berichtjes in schuiven, net als hijzelf.
+      const sa = a.sj || []; const sb = b.sj || [];
+      tekenSchijven(spook, sb.map((p, i) => (sa[i] && !ver ? [sa[i][0] + (p[0] - sa[i][0]) * t, sa[i][1] + (p[1] - sa[i][1]) * t] : p)));
       // Ligt hij knock-out? Dan vraagt hij om een knuffel (omlaag bij hem drukken).
       const naamTekst = laatste.ko ? `${speler.naam}\nKnuffel mij!` : speler.naam;
       if (spook.naam.text !== naamTekst) spook.naam.setText(naamTekst).setAlign('center');
@@ -121,6 +127,16 @@ export function koppelSamen(scene) {
       spook.naam.setPosition(Math.round(x), Math.round(spook.lijf.getBounds().top) - 1).setVisible(zichtbaar);
     });
     spoken.forEach((s, id) => { if (!kamer.spelers.has(id)) weg(id); });
+  };
+
+  const tekenSchijven = (spook, lijst) => {
+    const tex = scene.textures.exists('item_ver') ? 'item_ver' : 'munt';
+    while (spook.schijven.length < lijst.length) spook.schijven.push(scene.add.image(0, 0, tex).setDepth(14));
+    const tol = Math.abs(Math.cos(performance.now() / 45)) * 0.5 + 0.5;
+    spook.schijven.forEach((img, i) => {
+      if (i < lijst.length) img.setPosition(Math.round(lijst[i][0]), Math.round(lijst[i][1])).setScale(tol, 1).setVisible(true);
+      else img.setVisible(false);
+    });
   };
 
   // Samen (Q 13-12): heeft een vriend een kracht (schildstoot, bliksemworp, rankenhaak), dan kun jij hem hier ook gebruiken.

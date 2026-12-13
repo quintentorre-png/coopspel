@@ -3,6 +3,7 @@
 //
 // Wat hij doet: naar de dichtstbijzijnde tegenstander lopen, springen als die hoger staat of als er een gevaar
 // aankomt, slaan als hij dichtbij is. De Schutter gooit zijn zonneschijf. Hoe sterk: makkelijk, normaal, pittig.
+import { PVP_SNEL } from '../systems/Boemerang.js';
 import { FIGUREN, kiesAnim } from '../systems/Figuren.js';
 import { HELD, TEGEL } from '../config.js';
 import { schaalVan, raakvlakOnder } from '../systems/Art.js';
@@ -100,17 +101,23 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
   }
 
   // Geraakt (door een speler, een andere bot of een gevaar).
-  raak(vanX, k = 1) {
-    if (this.uit || this.onkwetsbaar > 0 || this.a.fase !== 'vecht') return false;
+  // gevaar = de arena zelf; een klap van een vechter (Q 13-12): geen onkwetsbare tijd, klein duwtje.
+  raak(vanX, k = 1, gevaar = false) {
+    if (this.uit || (gevaar && this.onkwetsbaar > 0) || this.a.fase !== 'vecht') return false;
     this.levens -= 1;
     geluid.effect('geraakt', { volume: 0.6 });
     const kwijt = weg6(this.levens, arenaLevens(this.fig));
     const zwak = 1 + kwijt * 0.17;
     const harder = k >= 2 ? 1.35 : 1;
     const weg = this.x < vanX ? -1 : 1;
-    this.setVelocity(weg * 150 * zwak * harder, -(170 + 22 * kwijt) * (k >= 2 ? 1.15 : 1));
-    this.neerTijd = 0.32;
-    this.onkwetsbaar = 0.65;
+    if (gevaar) {
+      this.setVelocity(weg * 150 * zwak * harder, -(170 + 22 * kwijt) * (k >= 2 ? 1.15 : 1));
+      this.neerTijd = 0.32;
+      this.onkwetsbaar = 0.65;
+    } else {
+      this.setVelocity(weg * 55 * zwak * harder, this.body.blocked.down ? -70 : Math.min(this.body.velocity.y, -35));
+      this.neerTijd = 0.11;
+    }
     this.slagTijd = 0;
     this.setTintFill(0xffffff);
     this.s.time.delayedCall(80, () => this.active && this.clearTint());
@@ -261,7 +268,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
     const sj = this.schijf;
     if (!sj) return;
     sj.t += dt;
-    const T = 0.9 / (this.f.worp || 1);   // De Schutter: schijf 0,8x zo snel (Q 2-12)
+    const T = 0.9 / ((this.f.worp || 1) * PVP_SNEL);   // net zo langzaam als bij een speler in de arena   // De Schutter: schijf 0,8x zo snel (Q 2-12)
     const u = sj.t / T;
     sj.angle += 900 * dt;
     if (u < 0.5) sj.x = sj.x0 + sj.kant * 130 * Math.sin(u * Math.PI);
