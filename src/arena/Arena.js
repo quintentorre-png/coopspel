@@ -46,6 +46,17 @@ const raakt = Phaser.Geom.Intersects.RectangleToRectangle;
 // Het lijf van een speler (het plaatje is veel groter dan het figuur): 18 breed, 41 hoog boven de voeten.
 export const lijfVan = (x, y, r = new Phaser.Geom.Rectangle()) => r.setTo(x - 9, y - 42, 18, 41);
 
+// PvP (Q 13-12): raken moet preciezer en nauwer dan in de rest van het spel. Elke klap (zwaard, schijf, bliksem,
+// van speler of bot) telt hier met een kleiner vlak, en het lijf van wie geraakt wordt is ook smaller.
+export const PRECIES = { KLAP_B: 0.7, KLAP_H: 0.75, LIJF_B: 0.65, LIJF_H: 0.85 };
+const KLAP_TMP = new Phaser.Geom.Rectangle(); const LIJF_TMP = new Phaser.Geom.Rectangle();
+// Kleiner om het midden (lijf: de voeten blijven op de grond).
+function krimp(r, fb, fh, uit, voeten) {
+  const b = r.width * fb; const h = r.height * fh;
+  const y = voeten ? r.y + r.height - h : r.y + (r.height - h) / 2;
+  return uit.setTo(r.x + (r.width - b) / 2, y, b, h);
+}
+
 export const arena = (opzet) => (scene) => new Arena(scene, opzet);
 
 class Arena {
@@ -353,8 +364,9 @@ class Arena {
     if (van === 'ik' && this.uit) return;
     const nu = performance.now();
     const doelen = this.doelen(van);
+    const klap = krimp(vlak, PRECIES.KLAP_B, PRECIES.KLAP_H, KLAP_TMP, false);
     doelen.forEach((d) => {
-      if (!raakt(vlak, d.lijf)) return;
+      if (!raakt(klap, krimp(d.lijf, PRECIES.LIJF_B, PRECIES.LIJF_H, LIJF_TMP, true))) return;
       const sleutel = `${van}>${d.id}`;
       if ((this.wacht.get(sleutel) || 0) > nu) return;
       this.wacht.set(sleutel, nu + RAAK_WACHT_MS);
