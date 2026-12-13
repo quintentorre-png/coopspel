@@ -81,6 +81,9 @@ export function koppelSamen(scene) {
     const ko = scene.ko ? 1 : 0;
     // De zonneschijven van De Schutter (Q 13-12: die zag je vriend niet, ook niet in de PvP-arena).
     const sj = (scene.schijven || []).filter((x) => !x.klaar).map((x) => [Math.round(x.x), Math.round(x.y)]);
+    // Mijn echte raakvlak (t.o.v. mijn plaatje): zo raakt een vriend in de PvP-arena precies mijn lijf (Q 13-12).
+    const rk = held.raakVak;
+    const rv = rk ? [Math.round(rk.x - held.x), Math.round(rk.y - held.y), Math.round(rk.width), Math.round(rk.height)] : null;
     const sleutel = JSON.stringify([scene.levelNaam, b, slag, ko, sj]);
     const nu = performance.now();
     if (sleutel === vorige && nu - vorigeTijd < STIL_MS) return;
@@ -88,7 +91,7 @@ export function koppelSamen(scene) {
     vorige = sleutel; vorigeTijd = nu;
     const v = scene.vaardigheden || {};
     const kr = `${v.schildstoot ? 's' : ''}${v.bliksem ? 'b' : ''}${v.haak ? 'h' : ''}`;
-    kamer.stuur('s', { id: kamer.ik.id, naam: kamer.ik.naam, sinds: kamer.ik.sinds, l: scene.levelNaam, b, sl: slag, ko, kr, sj });
+    kamer.stuur('s', { id: kamer.ik.id, naam: kamer.ik.naam, sinds: kamer.ik.sinds, l: scene.levelNaam, b, sl: slag, ko, kr, sj, rv });
   };
 
   // De anderen tekenen, iets achter de werkelijkheid, vloeiend tussen twee berichtjes in.
@@ -115,6 +118,7 @@ export function koppelSamen(scene) {
       krachtenVan(laatste.kr);
       const zichtbaar = zetBeeld(spook.lijf, nu.b);
       spook.lijf.setPosition(x, y).setVisible(zichtbaar);
+      spook.rv = laatste.rv ? [x + laatste.rv[0], y + laatste.rv[1], laatste.rv[2], laatste.rv[3]] : null;
       if (nu.sl && zetBeeld(spook.slag, nu.sl)) spook.slag.setPosition(nu.sl[2] + (x - nu.b[2]), nu.sl[3] + (y - nu.b[3])).setVisible(true);
       else spook.slag.setVisible(false);
       // Zijn schijven: tussen twee berichtjes in schuiven, net als hijzelf.

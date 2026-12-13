@@ -9,7 +9,7 @@ import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 import * as Beweging from './HeldBeweging.js';
 import { FIGUREN, huidigeFiguur, zetFiguurAnims } from '../systems/Figuren.js';
 const PVP_TEMPO = 0.8;   // lopen, rennen en dash in de PvP-arena (Q 13-12: iedereen te snel)
-export const PVP_AANVAL = 0.7;   // aanvalssnelheid in de PvP-arena (Q 13-12)
+export const PVP_AANVAL = 0.85;   // aanvalssnelheid in de PvP-arena (Q 13-12: 0,85x)
 import { metHoop } from '../systems/Hoop.js';
 
 const TERUGVAL = {
