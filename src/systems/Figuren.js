@@ -31,9 +31,10 @@ export const FIGUREN = {
     balk: { schade: 5, levens: 3, beweging: 5 },
     uitleg: 'Supersnel en slaat hard, maar kort bereik.',
     zinnen: ['Kom op, laat mij meedoen!', 'Tik me in, ik ben er klaar voor!', 'Mijn handschoenen jeuken!'],
-    // Oplaadstoot (Q 4-12, zoals de KO-stoot van een bokser): X vasthouden laadt op (tot 1,4 s), lopen mag gewoon,
+    // Oplaadstoot (Q 4-12, zoals de KO-stoot van een bokser): X vasthouden laadt op, lopen mag gewoon,
     // loslaten = een stoot vooruit die harder en verder gaat naarmate je langer laadt. Vol = ook een bliksemflits.
-    bliksem: { soort: 'oplaadstoot', laadMs: 1400, laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
+    // Q 13-12: sterker. Laadt sneller op (0,9 s i.p.v. 1,4 s), doet meer schade en brengt je verder (zie krachtStoot in Bliksemschot.js).
+    bliksem: { soort: 'oplaadstoot', laadMs: 900, laad: 0.5, bereik: 0.3, kracht: 3, door: 3, vuist: true, schade: 2 },
   },
   ver: {
     id: 'ver', naam: 'De Schutter', wapen: 'twee zonneschijven', levens: 6, loop: 1, schade: 0.75, bereik: 1,
