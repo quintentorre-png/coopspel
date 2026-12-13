@@ -93,7 +93,6 @@ export const kantoorMail = ({ x = 5, y = 13, nodig = 10, collega = 9 } = {}) => 
       if (!h || s.inGesprek) return;
       const bij = Math.abs(h.x - plekX) < 14 && Math.abs(h.body.bottom - vloer) < 6 && h.opGrond;
       pijl.setVisible(bij);
-      s.omhoogBezet = bij;   // Q 13-12: bij je computer gaat omhoog naar je mail, niet naar een gesprek
       if (bij && s.besturing.net('omhoog')) { openPostvak(); return; }
       // De collega stuurt je terug zolang je je mail niet hebt gedaan (alleen op jullie verdieping).
       const grens = collega * T + T / 2 + 22;

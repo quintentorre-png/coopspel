@@ -46,6 +46,7 @@ export function maakAankomst(scene, levelData) {
     allen.forEach((p) => { p.x += sprong; if (p.wolkje) p.wolkje.x = p.x; if (p.uitroep) p.uitroep.x = p.x; });
   }
   const vloer = wie.y;
+  const thuisX = wie.x;   // a.terug: na het gesprek loopt ze terug naar hier (Q 13-12: de collega stond anders op je computer)
   const duur = Math.max(600, Math.abs(wie.x - doelX) * 14);
   // Wie meeloopt houdt dezelfde afstand tot de prater; iedereen kijkt naar de held.
   const mee = allen.slice(1).map((p) => ({ p, dx: p.x - wie.x, y: p.y, flip: p.flipX }));
@@ -89,6 +90,13 @@ export function maakAankomst(scene, levelData) {
         scene.startGesprek(gesprek, false, () => {
           balken.forEach((b, i) => hud.tweens.add({ targets: b, y: i ? 224 : 0, duration: 300, onComplete: () => b.destroy() }));
           if (uitlegAan && !uitleg.zelfDicht) uitleg.tekst.setVisible(true);
+          if (a.terug && wie.active) {
+            wie.setFlipX(thuisX < wie.x);
+            if (kan('lopen')) wie.play(`${sleutel}_lopen`);
+            scene.tweens.add({ targets: wie, x: thuisX, duration: Math.max(500, Math.abs(wie.x - thuisX) * 14), ease: 'Sine.inOut',
+              onUpdate: () => { if (wie.wolkje) wie.wolkje.x = wie.x; },
+              onComplete: () => { wie.setFlipX(held.x < wie.x); if (kan('stil')) wie.play(`${sleutel}_stil`); } });
+          }
         });
       });
     },
