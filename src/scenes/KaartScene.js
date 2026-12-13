@@ -21,6 +21,7 @@ import { gaNaar } from '../systems/Wissel.js';
 import { westOpen, openLobby } from '../kaart/ArenaKeuze.js';
 import { maakCodexKnop } from './CodexScene.js';
 import { isCheatNaam } from '../systems/Naam.js';
+import { maakVolgendeArt, maakWijzer, speelOntgrendeling } from '../kaart/Volgende.js';
 
 const TEKST = { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' };
 const KLEUR = { F: '#3fa39b', E: '#e8a87c', B: '#9a96a3', A: '#d64045', N: '#8bbd5a', K: '#7fb4d9', M: '#8a5ab5', T: '#f2b33d' };
@@ -35,7 +36,14 @@ const OP = 3;          // zo ver komt het gekozen stadsdeel omhoog
 export class KaartScene extends Phaser.Scene {
   constructor() { super('kaart'); }
 
-  init(data) { this.vorige = data && data.vorige; this.nieuwHart = !!(data && data.nieuwHart); }
+  init(data) {
+    this.vorige = data && data.vorige; this.nieuwHart = !!(data && data.nieuwHart);
+    // Net voor het eerst een wereld gehaald (LevelScene): dan het filmpje dat de volgende plek opengaat.
+    // Testen: ?kaart&net=nieuwwest (doet alsof je Nieuw-West net gehaald hebt).
+    const net = new URLSearchParams(location.search).get('net');
+    this.eersteKeer = !!(data && data.eersteKeer);
+    if (net && !this.netGetest) { this.netGetest = true; this.vorige = net; this.eersteKeer = true; }
+  }
 
   create() {
     muziekVoorScherm('titel');   // spoor Geluid
@@ -67,6 +75,14 @@ export class KaartScene extends Phaser.Scene {
     // West (Q 2-12): gewoon een stadsdeel om te kiezen, na het uitspelen. Daar is de online ladder (de arena's).
     this.knoppen.push({ p: WEST, bestaat: true, open: !void_ && westOpen(klaar, alles), gedaan: false, vorigeNaam: 'Zuid',
       dichtTekst: void_ ? 'Alles is grijs.' : null });
+    // Welke plek is nu aan de beurt? Die krijgt de wijzer (lichtbundel, handje). En als je de wereld
+    // ervoor net voor het eerst gehaald hebt, gaat hij open in een filmpje.
+    this.beurtIndex = this.knoppen.findIndex((k) => k.open && !k.gedaan && !k.p.arena && k.bestaat);
+    const vorigeIndex = this.knoppen.findIndex((k) => k.p.level === this.vorige);
+    const nieuw = this.knoppen[this.beurtIndex];
+    this.intro = !!(this.eersteKeer && nieuw && vorigeIndex >= 0 && this.beurtIndex === vorigeIndex + 1
+      && this.knoppen[vorigeIndex].gedaan && nieuw.p.route.length && !alles);
+    this.eersteKeer = false;
     const perDeel = Object.fromEntries(this.knoppen.map((k) => [k.p.stadsdeel, k]));
 
     // De stadsdelen, van noord naar zuid (zodat de zijkanten goed over elkaar vallen).
@@ -81,7 +97,7 @@ export class KaartScene extends Phaser.Scene {
       const [ix, iy] = data.stadsdelen[c].icoon;
       const icoon = this.add.image(ix - 12, iy - 20, `icoon_${c}`).setOrigin(0).setDepth(40);
       if (!k) { blok.setTint(0xb8b8b8); icoon.setTint(0xb8b8b8); }                      // geen level: stiller
-      else if (!k.open) this.grijs([blok, icoon]);                                       // nog dicht: grijs
+      else if (!k.open || (this.intro && k === nieuw)) this.grijs([blok, icoon]);        // nog dicht: grijs
       if (k) {
         blok.setInteractive({ pixelPerfect: true }).on('pointerdown', () => this.tik(this.knoppen.indexOf(k)));
         // Geen stuiterende tekeningetjes meer (Q 2-12): het pijltje en de opgetilde rand laten zien wat je kiest.
@@ -92,7 +108,7 @@ export class KaartScene extends Phaser.Scene {
     // Routes als stippelpad (metro) of golfjes (pont), alleen naar plekken die open zijn.
     const pad = this.add.graphics().setDepth(42);
     this.knoppen.forEach(({ p, open }, i) => {
-      if (i === 0 || !open || !p.route.length) return;
+      if (i === 0 || !open || !p.route.length || (this.intro && i === this.beurtIndex)) return;
       const pt = p.route.map((q) => this.naarKaart(q));
       let tel = 0;
       for (let s = 1; s < pt.length; s++) {
@@ -112,10 +128,13 @@ export class KaartScene extends Phaser.Scene {
       const { x, y } = this.naarKaart(k.p.punt);
       Object.assign(k, { x, y });
       const speld = this.add.container(x, y).setDepth(50);
-      speld.add(this.add.circle(0, 0, 4, k.gedaan ? 0xcde07a : k.open ? 0xf2b33d : 0x6e6a7c).setStrokeStyle(2, 0x1a1423));
-      speld.add(this.add.circle(-1, -1, 1, 0xffffff, k.open ? 0.9 : 0.3));
-      if (k.gedaan) speld.add(this.add.image(5, -5, 'kaart_vinkje'));
-      else if (!k.open) speld.add(this.add.image(0, 0, 'kaart_slot'));
+      const dicht = !k.open || (this.intro && i === this.beurtIndex);   // in het filmpje gaat hij pas open
+      k.bol = this.add.circle(0, 0, 4, k.gedaan ? 0xcde07a : !dicht ? 0xf2b33d : 0x6e6a7c).setStrokeStyle(2, 0x1a1423);
+      k.glim = this.add.circle(-1, -1, 1, 0xffffff, !dicht ? 0.9 : 0.3);
+      speld.add([k.bol, k.glim]);
+      k.speld = speld;
+      if (k.gedaan) { k.vinkje = this.add.image(5, -5, 'kaart_vinkje'); speld.add(k.vinkje); }
+      else if (dicht) { k.slot = this.add.image(0, 0, 'kaart_slot'); speld.add(k.slot); }
       this.add.zone(x, y, 28, 28).setInteractive().setDepth(51).on('pointerdown', () => this.tik(i));
     });
 
@@ -128,6 +147,7 @@ export class KaartScene extends Phaser.Scene {
     this.tweens.add({ targets: this.pijl, displayOriginY: -3, duration: 350, yoyo: true, repeat: -1 });
 
     this.maakKaartje();
+    maakVolgendeArt(this);
     maakPauzeknop(this, 'kaart');
     const beker = maakBekerknop(this, BREEDTE - 32, 11);   // ranglijst (Q 1-12)
     const vol = maakVolschermKnop(this, BREEDTE - (beker ? 52 : 32), 11, true);   // volledig scherm (Q 2-12)
@@ -146,8 +166,78 @@ export class KaartScene extends Phaser.Scene {
     // Begin bij de plek die nu aan de beurt is (of waar je net vandaan komt).
     let start = this.knoppen.findIndex((k) => k.open && !k.gedaan);
     if (this.vorige && (start < 0 || !this.nieuwHart)) start = this.knoppen.findIndex((k) => k.p.level === this.vorige);
+    if (this.intro) {
+      this.pijl.setVisible(false);
+      this.kies(vorigeIndex, true, true);
+      this.speelIntro(this.knoppen[vorigeIndex], nieuw);
+      return;
+    }
     this.kies(Math.max(0, start), true);
+    this.zetWijzer();
     if (this.nieuwHart) this.toonNieuwHart();
+  }
+
+  // Het filmpje: de volgende plek gaat open (kaart/Volgende.js). Daarna staat de keuze op die plek.
+  speelIntro(van, naar) {
+    const d = this.delen[naar.p.stadsdeel];
+    speelOntgrendeling(this, {
+      van, naar, blok: d.blok,
+      routePunten: naar.p.route.map((q) => this.naarKaart(q)),
+      kleurBlok: () => {
+        d.blok.clearTint(); d.icoon.clearTint();
+        naar.bol.setFillStyle(0xf2b33d); naar.glim.setAlpha(0.9);
+        if (naar.slot) naar.slot.setVisible(false);
+      },
+      klaar: () => {
+        this.intro = false;
+        // Het stippelpad blijft staan (zoals bij elke open plek).
+        this.tekenRoute(naar.p);
+        this.pijl.setVisible(true);
+        this.kies(this.beurtIndex);
+        this.zetWijzer();
+        if (this.samenNaIntro) this.toonSamenVraag();
+      },
+    });
+  }
+
+  tekenRoute(p) {
+    const pad = this.add.graphics().setDepth(42);
+    const pt = p.route.map((q) => this.naarKaart(q));
+    let tel = 0;
+    for (let s = 1; s < pt.length; s++) {
+      const a = pt[s - 1]; const b = pt[s];
+      const n = Math.max(1, Math.round(Phaser.Math.Distance.Between(a.x, a.y, b.x, b.y)));
+      for (let k = 0; k < n; k++, tel++) {
+        if (tel % 5) continue;
+        const x = Math.round(a.x + (b.x - a.x) * k / n); const y = Math.round(a.y + (b.y - a.y) * k / n);
+        pad.fillStyle(0x1a1423).fillRect(x - 1, y - 1, 3, 3);
+        pad.fillStyle(p.pontVanaf !== undefined && s > p.pontVanaf ? 0x7fb4d9 : 0xffffff).fillRect(x, y, 1, 1);
+      }
+    }
+  }
+
+  // De wijzer op de plek die aan de beurt is (Q 13-12): lichtbundel, ringen, bordje VOLGENDE en een tikkend handje.
+  zetWijzer() {
+    if (this.wijzer) { this.wijzer.weg(); this.wijzer = null; }
+    const k = this.knoppen[this.beurtIndex];
+    if (!k) return;
+    this.wijzer = maakWijzer(this, k.x, k.y);
+    this.events.once('shutdown', () => { if (this.wijzer) { this.wijzer.weg(); this.wijzer = null; } });
+    this.werkKnopBij();
+  }
+
+  // Staat de keuze op de plek die aan de beurt is? Dan pulseert INSTAPPEN.
+  werkKnopBij() {
+    if (!this.knop) return;
+    this.tweens.killTweensOf(this.knop);
+    this.knop.setScale(1);
+    if (this.knopGlans) { this.knopGlans.remove(); this.knopGlans = null; }
+    if (this.intro || this.keuze !== this.beurtIndex || !this.knoppen[this.keuze].open) return;
+    this.tweens.add({ targets: this.knop, scale: 1.1, duration: 380, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    let aan = false;
+    this.knopGlans = this.time.addEvent({ delay: 380, loop: true, callback: () => {
+      aan = !aan; this.knop.setBackgroundColor(aan ? '#ffe14a' : '#f2b33d');
+    } });
   }
 
   // Net een wereld gehaald: er komt blijvend een hartje bij.
@@ -262,12 +352,18 @@ export class KaartScene extends Phaser.Scene {
     this.events.once('shutdown', uitKamer);
     k.add([this.band, this.naam, this.plaatje, this.plek, this.sector, this.status, this.record, this.knop, this.samenKnop]);
     // De eerste keer op de kaart (Q 3-12): kort zeggen dat je ook samen kunt spelen.
-    if (!kamer.aan) this.time.delayedCall(600, () => {
-      if (this.onderweg || this.samenOpen || this.arenaPaneel || !this.scene.isActive()
+    if (!kamer.aan) this.time.delayedCall(600, () => this.toonSamenVraag());
+  }
+
+  toonSamenVraag() {
+    if (this.intro) { this.samenNaIntro = true; return; }
+    this.samenNaIntro = false;
+    {
+      if (kamer.aan || this.onderweg || this.samenOpen || this.arenaPaneel || !this.scene.isActive()
         || inVoid() || (this.knoppen[this.keuze] && this.knoppen[this.keuze].p.arena)) return;
       const terug = () => { this.samenOpen = false; this.input.keyboard.enabled = true; };
       if (toonSamenUitleg(() => { terug(); this.samen(); }, terug)) { this.samenOpen = true; this.input.keyboard.enabled = false; }
-    });
+    }
   }
 
   // Samen spelen: nog geen kamer? Eerst kamer maken of code invullen, daarna samen dit deel in.
@@ -290,10 +386,10 @@ export class KaartScene extends Phaser.Scene {
     return { nieuwwest: 0, oost: 1, zuidoost: 2, noord: 3, centraal: 4, zuid: 4, westpoort: 5 }[id] || 0;
   }
 
-  tik(i) { if (this.keuze === i) this.instappen(); else this.kies(i); }
+  tik(i) { if (this.intro) return; if (this.keuze === i) this.instappen(); else this.kies(i); }
 
-  kies(i, stil) {
-    if (this.onderweg || this.arenaPaneel) return;
+  kies(i, stil, filmpje) {
+    if (this.onderweg || this.arenaPaneel || (this.intro && !filmpje)) return;
     if (!stil) geluid.effect('munt', { toon: 1.4, volume: 0.5 });
     const oud = this.knoppen[this.keuze];
     if (oud) this.zak(oud.p.stadsdeel);
@@ -320,12 +416,14 @@ export class KaartScene extends Phaser.Scene {
     let onder = this.sector.y + this.sector.height + 4;
     if (st[0]) { this.status.setY(onder + this.status.height / 2); onder += this.status.height; }
     const record = p.arena ? 0 : wereldRecord(p.id);
-    this.record.setVisible(bestaat && !p.arena).setText(record ? `Highscore ${record.toLocaleString('nl-NL')}` : 'Nog geen score')
+    this.record.setVisible(bestaat && !p.arena && !(gedaan && !record))   // gehaald zonder score: geen 'Nog geen score' over GEHAALD! heen
+      .setText(record ? `Highscore ${record.toLocaleString('nl-NL')}` : 'Nog geen score')
       .setColor(record ? '#ffe14a' : '#8a8690');
     this.record.setY(Math.min(onder + 2 + this.record.height / 2, 174 - this.record.height / 2));
     this.knop.setText(!open ? 'DICHT' : p.arena ? 'ZOEK SPELERS' : 'INSTAPPEN').setBackgroundColor(open ? '#f2b33d' : '#4a4458');
     // In West speel je altijd online (de ladder), dus geen aparte samen-knop.
     this.samenKnop.setVisible(!p.arena);
+    this.werkKnopBij();
   }
 
   zak(c) {
@@ -337,7 +435,7 @@ export class KaartScene extends Phaser.Scene {
 
   instappen() {
     const k = this.knoppen[this.keuze];
-    if (this.onderweg || this.samenOpen || this.arenaPaneel) return;
+    if (this.onderweg || this.samenOpen || this.arenaPaneel || this.intro) return;
     if (!k.open) {
       geluid.effect('geraakt', { volume: 0.4 });
       this.tweens.add({ targets: this.knop, x: this.knop.x + 3, duration: 50, yoyo: true, repeat: 2 });
@@ -347,6 +445,7 @@ export class KaartScene extends Phaser.Scene {
     geluid.effect('dubbelsprong');
     this.onderweg = true;
     this.pijl.setVisible(false);
+    if (this.wijzer) { this.wijzer.weg(); this.wijzer = null; }
     this.tweens.add({ targets: this.kaartje, x: 110, duration: 300, ease: 'Quad.easeIn' });
     // Geen metrofilmpje meer: kort inzoomen op de plek en meteen het level in.
     const { x, y } = this.naarKaart(k.p.punt);
