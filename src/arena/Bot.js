@@ -103,7 +103,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
   // Geraakt (door een speler, een andere bot of een gevaar).
   // gevaar = de arena zelf; een klap van een vechter (Q 13-12): geen onkwetsbare tijd, klein duwtje.
   raak(vanX, k = 1, gevaar = false) {
-    if (this.uit || (gevaar && this.onkwetsbaar > 0) || this.a.fase !== 'vecht') return false;
+    if (this.uit || (gevaar && this.gevaarWacht > 0) || this.a.fase !== 'vecht') return false;
     this.levens -= 1;
     geluid.effect('geraakt', { volume: 0.6 });
     const kwijt = weg6(this.levens, arenaLevens(this.fig));
@@ -113,7 +113,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
     if (gevaar) {
       this.setVelocity(weg * 150 * zwak * harder, -(170 + 22 * kwijt) * (k >= 2 ? 1.15 : 1));
       this.neerTijd = 0.32;
-      this.onkwetsbaar = 0.65;
+      this.gevaarWacht = 0.9;   // niet onkwetsbaar (Q 13-12), een gevaar raakt alleen niet elk beeld
     } else {
       this.setVelocity(weg * 55 * zwak * harder, this.body.blocked.down ? -70 : Math.min(this.body.velocity.y, -35));
       this.neerTijd = 0.11;
@@ -143,6 +143,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
     const s = this.s; const a = this.a;
     if (!this.active) return;
     this.onkwetsbaar = Math.max(0, this.onkwetsbaar - dt);
+    this.gevaarWacht = Math.max(0, (this.gevaarWacht || 0) - dt);
     this.neerTijd = Math.max(0, this.neerTijd - dt);
     this.doorvallen = Math.max(0, this.doorvallen - dt);
     this.slagWacht -= dt;
@@ -156,7 +157,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
       if (inWater) this.plons();
       this.levens -= 1;
       const p = a.spawn(Math.floor(Math.random() * 3));
-      this.body.reset(p.x, p.y); this.onkwetsbaar = 1.2;
+      this.body.reset(p.x, p.y); this.gevaarWacht = 1.2;
       if (this.levens <= 0) this.valtUit();
       return;
     }
