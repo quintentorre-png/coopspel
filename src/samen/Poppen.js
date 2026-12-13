@@ -60,6 +60,8 @@ export function koppelPoppen(scene, maakKlaar) {
   // Pop zijn alleen als de regisseur echt berichtjes stuurt (anders zouden vijanden stilstaan).
   const ikBenPop = () => !ikRegisseer() && performance.now() - laatsteVV < 1500;
   scene.samenPop = ikBenPop;
+  scene.samenRegisseur = () => ikRegisseer() && inDitDeel().length > 0;
+  scene.samenInDeel = () => inDitDeel();
 
   // ---- Nieuwe vijanden krijgen een nummer (en wie pop is krijgt de bestaande pop terug).
   const zetNeer = beheer.zetNeer.bind(beheer);
@@ -105,6 +107,7 @@ export function koppelPoppen(scene, maakKlaar) {
     }
     const m = { id: kamer.ik.id, l, e, p };
     if (scene.ceremonie && scene.ceremonie.samenStand) m.c = scene.ceremonie.samenStand();
+    if (scene.samenFoto) { const b = scene.samenFoto(); if (b) m.b = b; }   // baas en schaduwen (BaasSamen.js)
     kamer.stuur('vv', m);
   };
 
@@ -148,6 +151,7 @@ export function koppelPoppen(scene, maakKlaar) {
       projectielen.delete(nr);
     });
     if (m.c && scene.ceremonie && scene.ceremonie.samenVolg) scene.ceremonie.samenVolg(m.c);
+    if (m.b && scene.samenZetFoto) scene.samenZetFoto(m.b);
   };
   const uit = kamer.opBericht(opBericht);
 
@@ -208,5 +212,7 @@ export function koppelPoppen(scene, maakKlaar) {
     uit();
     scene.samenStuurPop = null;
     scene.samenPop = null;
+    scene.samenRegisseur = null;
+    scene.samenInDeel = null;
   });
 }

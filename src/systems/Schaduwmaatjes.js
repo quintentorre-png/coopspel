@@ -9,6 +9,9 @@ import { Bot } from '../arena/Bot.js';
 import { arenaLevens } from '../arena/Arena.js';
 import { FIGUREN, VOLGORDE } from './Figuren.js';
 import { TEGEL } from '../config.js';
+import { BotSpook } from '../arena/BotSpook.js';
+import { lijfVan } from '../arena/Arena.js';
+import { kamer } from '../samen/Kamer.js';
 
 const DEEL = 0.6;
 const SCHADUW = 0x3c3350;
@@ -40,7 +43,13 @@ class Schaduw extends Bot {
 }
 
 export function schaduwmaatjes(s, klaar) {
+  // Samen spelen (Q 13-12): bij een vriend die regisseert zie je zijn schaduwen (één gevecht voor iedereen).
+  if (s.samenPop && s.samenPop()) return spiegelSchaduwen(s);
   const held = s.held;
+  // Samen: de vrienden in de kerk (hun plek zoals jij ze ziet).
+  const vrienden = () => [...(s.samenSpoken || new Map()).entries()]
+    .filter(([, sp]) => sp.lijf.visible && sp.naam.visible && !String(sp.naam.text).includes('Knuffel'))
+    .map(([id, sp]) => ({ id, x: sp.lijf.x, y: sp.lijf.y }));
   const vloer = s.lvl.hoogte - 2 * TEGEL;
   const plekken = [{ x: 3 * TEGEL, y: vloer }, { x: 27 * TEGEL, y: vloer }, { x: 15 * TEGEL, y: vloer }];
   // Wat de bot van "de arena" nodig heeft: waar hij is, wie hij aanvalt en wat zijn slag raakt.
@@ -48,9 +57,17 @@ export function schaduwmaatjes(s, klaar) {
     fase: 'vecht',
     gevaren: null,
     spawn: (i) => plekken[i % plekken.length],
-    doelen: () => (held.active && held.levens > 0 ? [{ x: held.x, y: held.y }] : []),
+    doelen: () => [...(held.active && held.levens > 0 && !s.ko ? [{ x: held.x, y: held.y }] : []), ...vrienden()],
     slagRaakt: (vlak, vanX) => {
       if (raakt(vlak, held.raakVak) && held.raak(vanX) && s.hud) s.hud.werkBij();
+      // Een vriend geraakt: dat zeggen we hem, hij doet de klap zelf (net als in de arena).
+      vrienden().forEach((v) => {
+        if (!raakt(vlak, lijfVan(v.x, v.y))) return;
+        const nu = s.time.now;
+        if ((s.samenSchaduwRaak || {})[v.id] > nu) return;
+        s.samenSchaduwRaak = { ...(s.samenSchaduwRaak || {}), [v.id]: nu + 400 };
+        kamer.stuur('sraak', { id: kamer.ik.id, l: s.levelNaam, wie: v.id, x: Math.round(vanX) });
+      });
     },
   };
   const mijnFig = (held.fig && held.fig.id) || 'sterk';
@@ -100,5 +117,44 @@ export function schaduwmaatjes(s, klaar) {
       s.time.delayedCall(900, () => { verdwijn(nu); s.time.delayedCall(700, klaar); });
     },
     weg() { vb.controleerSlag = oud; bots.forEach((b) => b.active && b.weg()); },
+  };
+}
+
+// Samen spelen: de schaduwen zoals de regisseur ze stuurt (via Poppen.js, foto.s = [[id, fig, beeld, levens, uit]]).
+// Raak jij er een, dan zeggen we dat tegen de regisseur ('shit'); hij doet de klap.
+function spiegelSchaduwen(s) {
+  const spoken = new Map();
+  const vb = s.vijanden;
+  const oud = vb.controleerSlag;
+  const slot = {};
+  vb.controleerSlag = function (vlak, vanX, kracht = 1, ...rest) {
+    spoken.forEach((b, id) => {
+      if (b.uit || !b.zichtbaar || !raakt(vlak, b.lijf) || (slot[id] || 0) > s.time.now) return;
+      slot[id] = s.time.now + 300;
+      b.lijfBeeld.setTintFill(0xffffff);
+      s.time.delayedCall(80, () => b.lijfBeeld.active && b.lijfBeeld.setTint(SCHADUW));
+      kamer.stuur('shit', { id: kamer.ik.id, l: s.levelNaam, bot: id, x: Math.round(vanX), k: kracht });
+    });
+    return oud.call(this, vlak, vanX, kracht, ...rest);
+  };
+  s.samenSchaduwZet = (lijst) => {
+    const gezien = new Set();
+    lijst.forEach(([id, fig, beeld, lev, uit]) => {
+      gezien.add(id);
+      let b = spoken.get(id);
+      if (!b) {
+        b = new BotSpook(s, id, fig);
+        b.naam.setText(`schaduw ${FIGUREN[fig] ? FIGUREN[fig].naam : ''}`).setColor('#9b8fb8');
+        spoken.set(id, b);
+      }
+      b.zet(fig, beeld, lev, uit);
+      b.lijfBeeld.setTint(SCHADUW);
+    });
+    spoken.forEach((b, id) => { if (!gezien.has(id)) { b.weg(); spoken.delete(id); } });
+  };
+  return {
+    bots: [],
+    bijwerken(dt) { spoken.forEach((b) => b.bijwerken(dt)); },
+    weg() { vb.controleerSlag = oud; spoken.forEach((b) => b.weg()); spoken.clear(); s.samenSchaduwZet = null; },
   };
 }

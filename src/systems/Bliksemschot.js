@@ -126,13 +126,17 @@ const GOLF = { SNELHEID: 280, BEREIK: 170, HOOG: 26 };
 function grondgolf(scene) {
   const held = scene.held; const fb = figB(scene);
   const y = held.body.bottom;
-  scene.events.emit('bliksem-werp', held);
+  scene.events.emit('bliksem-werp', held, { soort: 'grondgolf', x: Math.round(held.x + held.kijkt * 18), y: Math.round(y) });
   geluid.effect('knockout', { toon: 0.7 });
   scene.cameras.main.shake(160, 0.007);
   const plof = scene.add.ellipse(held.x + held.kijkt * 18, y - 2, 30, 8, 0xfff4b0, 0.9).setDepth(13);
   scene.tweens.add({ targets: plof, scaleX: 3, scaleY: 1.6, alpha: 0, duration: 260, onComplete: () => plof.destroy() });
+  maakGolven(scene, held.x + held.kijkt * 18, y, fb, false);
+}
+
+function maakGolven(scene, x0, y, fb, nep) {
   scene.golven = scene.golven || [];
-  [-1, 1].forEach((kant) => scene.golven.push({ x: held.x + held.kijkt * 18, y, kant, weg: 0, actief: true, geraakt: new Set(),
+  [-1, 1].forEach((kant) => scene.golven.push({ x: x0, y, kant, weg: 0, actief: true, geraakt: new Set(), nep,
     kracht: BLIKSEM.KRACHT * 1.25, schade: fb.schade || 1, beeld: scene.add.graphics().setDepth(14), vlak: new Phaser.Geom.Rectangle(0, 0, 16, GOLF.HOOG) }));
 }
 
@@ -151,14 +155,14 @@ function beweegGolf(scene, gv, dt) {
   }
   g.fillStyle(0xfff4b0, 0.5).fillEllipse(gv.x, gv.y - 1, 18, 4);
   gv.vlak.setPosition(gv.x - 8, gv.y - GOLF.HOOG);
-  scene.vijanden.lijst.forEach((v) => {
+  if (!gv.nep) scene.vijanden.lijst.forEach((v) => {
     if (!v.active || !v.body.enable || v.ko || v.soort.vriendelijk || gv.geraakt.has(v)) return;
     if (!Phaser.Geom.Intersects.RectangleToRectangle(gv.vlak, v.getBounds())) return;
     gv.geraakt.add(v); v.doorBliksem = scene.time.now; v.raakSlot = 0;
     v.raak(gv.x - gv.kant * 40, gv.kracht, gv.schade);
   });
-  scene.vijanden.controleerSlag(gv.vlak, gv.x - gv.kant * 40, gv.kracht);
-  if (scene.baas) scene.baas.raakSlag(gv.vlak);
+  if (!gv.nep) scene.vijanden.controleerSlag(gv.vlak, gv.x - gv.kant * 40, gv.kracht);
+  if (scene.baas && !gv.nep) scene.baas.raakSlag(gv.vlak);
   // Stopt bij een muur, boven een gat, of als hij ver genoeg is.
   const laag = scene.lvl.laag;
   const muur = laag.getTileAtWorldXY(gv.x + gv.kant * 6, gv.y - 8);
@@ -170,12 +174,16 @@ function beweegGolf(scene, gv, dt) {
 const KETTING = { SNELHEID: 380, BEREIK: 260, SPRONG: 150 };
 function kettingschijf(scene) {
   const held = scene.held; const fb = figB(scene);
-  scene.events.emit('bliksem-werp', held);
   geluid.effect('dash', { toon: 1.5 });
   const x = held.x + held.kijkt * 16; const y = held.body.top + 12;
+  scene.events.emit('bliksem-werp', held, { soort: 'kettingschijf', x: Math.round(x), y: Math.round(y), kant: held.kijkt, door: fb.door || 5 });
+  maakKetting(scene, x, y, held.kijkt, fb, false);
+}
+
+function maakKetting(scene, x, y, kijkt, fb, nep) {
   const beeld = scene.add.image(x, y, scene.textures.exists('item_ver') ? 'item_ver' : 'munt').setDepth(15).setScale(1.3);
   scene.kettingen = scene.kettingen || [];
-  scene.kettingen.push({ x, y, rx: held.kijkt, ry: 0, weg: 0, actief: true, doel: null, geraakt: new Set(), treffers: 0,
+  scene.kettingen.push({ x, y, rx: kijkt, ry: 0, weg: 0, actief: true, doel: null, geraakt: new Set(), treffers: 0, nep,
     door: fb.door || 5, kracht: BLIKSEM.KRACHT * fb.kracht, schade: fb.schade || 1, beeld,
     vonk: scene.add.graphics().setDepth(14), lijnen: [], vlak: new Phaser.Geom.Rectangle(0, 0, 18, 18) });
 }
@@ -211,11 +219,11 @@ function beweegKetting(scene, k, dt) {
   scene.vijanden.lijst.forEach((v) => {
     if (!k.actief || !v.active || !v.body.enable || v.ko || v.soort.vriendelijk || k.geraakt.has(v)) return;
     if (!Phaser.Geom.Intersects.RectangleToRectangle(k.vlak, v.getBounds())) return;
-    k.geraakt.add(v); v.doorBliksem = t; v.raakSlot = 0;
-    v.raak(k.x - k.rx * 40, k.kracht, k.schade);
+    k.geraakt.add(v);
+    if (!k.nep) { v.doorBliksem = t; v.raakSlot = 0; v.raak(k.x - k.rx * 40, k.kracht, k.schade); }
     k.treffers += 1;
     // Een bliksemlijn van de vorige plek naar deze vijand blijft even zichtbaar.
-    const van = k.laatste || { x: scene.held.x, y: scene.held.body.top + 12 };
+    const van = k.laatste || { x: k.x0 ?? scene.held.x, y: k.y0 ?? scene.held.body.top + 12 };
     flitsLijn(scene, van.x, van.y, k.x, k.y);
     k.laatste = { x: k.x, y: k.y };
     k.weg = 0;
@@ -224,7 +232,8 @@ function beweegKetting(scene, k, dt) {
     else geluid.effect('munt', { toon: 1.6 + k.treffers * 0.1, volume: 0.3 });
   });
   if (!k.actief) return;
-  if (scene.baas && scene.baas.raakBliksem) { if (scene.baas.raakBliksem(k.vlak)) { stopKetting(scene, k); return; } }
+  if (k.nep) { /* van een vriend: alleen te zien, zijn klappen komen via hem */ }
+  else if (scene.baas && scene.baas.raakBliksem) { if (scene.baas.raakBliksem(k.vlak)) { stopKetting(scene, k); return; } }
   else if (scene.baas) scene.baas.raakSlag(k.vlak);
   const tegel = scene.lvl.laag.getTileAtWorldXY(k.x, k.y);
   if (k.weg > KETTING.BEREIK || (tegel && tegel.index > 0 && (tegel.collideLeft || tegel.collideRight) && !k.doel)) stopKetting(scene, k);
@@ -278,13 +287,15 @@ function raakMetKrachtStoot(scene) {
 
 function schiet(scene) {
   const held = scene.held;
-  scene.events.emit('bliksem-werp', held);
   geluid.effect('dash', { toon: 1.3 });
   const kant = held.kijkt;
   const y = held.body.bottom - 39; // de hand bij het loslaten
   const fb = figB(scene);
+  const snel = (held.fig && held.fig.worp) || 1;   // De Schutter: ook de bliksempijl 0,8x zo snel (Q 2-12)
+  scene.events.emit('bliksem-werp', held, { soort: 'schicht', x: Math.round(held.x + kant * 32), y: Math.round(y), kant, snel,
+    bereik: BLIKSEM.BEREIK * fb.bereik, dik: fb.pijl ? 1.5 : fb.vuist ? 1.3 : 1 });
   const f = { x: held.x + kant * 32, y, kant, weg: 0, actief: true, geraakt: new Set(),
-    snel: (held.fig && held.fig.worp) || 1,   // De Schutter: ook de bliksempijl 0,8x zo snel (Q 2-12)
+    snel,
     bereik: BLIKSEM.BEREIK * fb.bereik, kracht: BLIKSEM.KRACHT * fb.kracht, schade: fb.schade || 1, door: fb.door, dik: fb.pijl ? 1.5 : fb.vuist ? 1.3 : 1,
     beeld: scene.add.graphics().setDepth(14), vlak: new Phaser.Geom.Rectangle(0, 0, 26, 14) };
   scene.flitsen = scene.flitsen || [];
@@ -321,7 +332,8 @@ function beweeg(scene, f, dt) {
   f.vlak.setPosition(f.x - (f.kant > 0 ? f.vlak.width : 0), f.y - f.vlak.height / 2);
   // Vijanden die hij raakt (elke vijand één keer). Gedrag kan reageren via v.doorBliksem.
   // Q 1-12: de schicht gaat door tot 3 vijanden heen (pas bij de derde, of bij iets dat hem tegenhoudt, stopt hij).
-  scene.vijanden.lijst.forEach((v) => {
+  // Een schicht van een vriend (nep): alleen te zien. Zijn klappen tellen al via hem (src/samen).
+  if (!f.nep) scene.vijanden.lijst.forEach((v) => {
     if (!f.actief) return;
     if (!v.active || !v.body.enable || v.ko || v.soort.vriendelijk || f.geraakt.has(v)) return;
     if (!Phaser.Geom.Intersects.RectangleToRectangle(f.vlak, v.getBounds())) return;
@@ -333,9 +345,12 @@ function beweeg(scene, f, dt) {
     if (blok || f.treffers >= f.door) stop(scene, f);
   });
   if (!f.actief) return;
-  scene.vijanden.controleerSlag(f.vlak, f.x - f.kant * 40, f.kracht); // projectielen kapot
-  if (scene.baas && scene.baas.raakBliksem) { if (scene.baas.raakBliksem(f.vlak)) { stop(scene, f); return; } }
-  else if (scene.baas) scene.baas.raakSlag(f.vlak);
+  if (f.nep) { /* alleen te zien */ }
+  else {
+    scene.vijanden.controleerSlag(f.vlak, f.x - f.kant * 40, f.kracht); // projectielen kapot
+    if (scene.baas && scene.baas.raakBliksem) { if (scene.baas.raakBliksem(f.vlak)) { stop(scene, f); return; } }
+    else if (scene.baas) scene.baas.raakSlag(f.vlak);
+  }
   // Tegen een muur, of te ver: weg. Platforms waar je van onderen door kunt springen (bijv. het AEX-bord op Zuid)
   // houden de bliksem niet tegen (Q 1-12).
   const t = scene.lvl.laag.getTileAtWorldXY(f.x, f.y);
@@ -351,4 +366,23 @@ function stop(scene, f) {
     scene.tweens.add({ targets: v, x: f.x + Phaser.Math.Between(-14, 14), y: f.y + Phaser.Math.Between(-12, 12),
       alpha: 0, duration: 220, onComplete: () => v.destroy() });
   }
+}
+
+// Samen spelen (Q 13-12): de bliksem van een vriend ook bij jou zien (src/samen/Spoken.js stuurt 'bw').
+// Alleen te zien: zijn klappen op de vijanden komen al via hem binnen.
+export function bliksemVanVriend(scene, m) {
+  if (!scene.held || !m) return;
+  if (m.soort === 'grondgolf') { maakGolven(scene, m.x, m.y, { schade: 0 }, true); return; }
+  if (m.soort === 'kettingschijf') {
+    maakKetting(scene, m.x, m.y, m.kant || 1, { door: m.door || 5, kracht: 0, schade: 0 }, true);
+    const k = scene.kettingen[scene.kettingen.length - 1]; k.x0 = m.x; k.y0 = m.y;
+    return;
+  }
+  const f = { x: m.x, y: m.y, kant: m.kant || 1, weg: 0, actief: true, geraakt: new Set(), nep: true, snel: m.snel || 1,
+    bereik: m.bereik || BLIKSEM.BEREIK, kracht: 0, schade: 0, door: 99, dik: m.dik || 1,
+    beeld: scene.add.graphics().setDepth(14), vlak: new Phaser.Geom.Rectangle(0, 0, 26, 14) };
+  scene.flitsen = scene.flitsen || [];
+  scene.flitsen.push(f);
+  const gloed = scene.add.circle(m.x - f.kant * 22, m.y, 10, 0xfff4b0, 0.8).setDepth(13);
+  scene.tweens.add({ targets: gloed, scale: 2.2, alpha: 0, duration: 180, onComplete: () => gloed.destroy() });
 }

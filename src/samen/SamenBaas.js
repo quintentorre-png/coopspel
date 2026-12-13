@@ -116,7 +116,8 @@ export function koppelBaas(scene) {
     if (!m || m.l !== l) return;
     if (soort === 'baasp') {
       doel = Math.max(doel, m.p || 0);
-      if (m.d) {
+      // Bij bazen die klap voor klap bij iedereen worden nagedaan (BaasSamen.js) telt alleen de stand, anders dubbel.
+      if (m.d && !(scene.samenLockstep && scene.samenLockstep())) {
         const b = vindBaas(scene);
         if (b) doel = Math.max(doel, b.stand() + m.d);
       }
