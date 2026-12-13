@@ -6,6 +6,7 @@
 // Q 1-12: staat altijd aan: de held valt om, GAME OVER, en het level begint opnieuw. Met &snel meteen opnieuw.
 
 import { veiligBij } from './Verdrinken.js';
+import { volgendTeam } from './Eindgevecht.js';
 
 export const KO_AAN = () => !new URLSearchParams(location.search).has('snel');
 export const KO_TEST = () => new URLSearchParams(location.search).has('verlies');
@@ -132,6 +133,8 @@ function gameOver(scene) {
   laag.tweens.add({ targets: doek, fillAlpha: 0.85, duration: 600 });
   laag.tweens.add({ targets: tekst, alpha: 1, duration: 400, delay: 300 });
   // Q 2-12: daarna kies je zelf: opnieuw, of terug naar de kaart.
+  // Het losse eindgevecht (?statusquo): alleen door naar het volgende team.
+  if (scene.levelData && scene.levelData.eindgevecht) { scene.time.delayedCall(1100, () => volgendTeam(scene, laag, tekst)); return; }
   scene.time.delayedCall(1100, () => kiesNaGameOver(scene, laag, doek, tekst));
 }
 

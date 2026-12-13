@@ -22,7 +22,7 @@ if (zoek().has('geenhoop')) { try { localStorage.removeItem(VOID); localStorage.
 export function heeftHoop() {
   const z = zoek();
   if (z.has('geenhoop')) return false;
-  if (z.has('hoop')) return true;
+  if (z.has('hoop') || z.has('statusquo')) return true;   // het losse eindgevecht: zoals in het echte spel, met hoop
   return nuHoop ?? lees(HOOP);
 }
 
