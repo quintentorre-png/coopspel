@@ -22,7 +22,8 @@ const BALKEN = [['schade', 'Schade', 0xe8574a], ['levens', 'Levens', 0xff6f9c], 
 export class KiesScene extends Phaser.Scene {
   constructor() { super('kies'); }
 
-  init(data) { this.los = !!(data && data.los); }
+  // naar: meteen dit level na het kiezen (het losse eindgevecht, ?statusquo).
+  init(data) { this.los = !!(data && data.los); this.naar = data && data.naar; }
 
   create() {
     this.cameras.main.fadeIn(250, 0, 0, 0);
@@ -115,7 +116,8 @@ export class KiesScene extends Phaser.Scene {
     this.time.delayedCall(450, () => {
       this.cameras.main.fadeOut(300, 0, 0, 0);
       this.cameras.main.once('camerafadeoutcomplete', () => {
-        if (this.los) this.scene.start('level', { level: 'nieuwwest' });
+        if (this.naar) this.scene.start('level', { level: this.naar });
+        else if (this.los) this.scene.start('level', { level: 'nieuwwest' });
         else this.scene.start('kaart');
       });
     });

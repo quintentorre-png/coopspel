@@ -11,7 +11,7 @@ import { baasVerslagen } from './Score.js';
 import { VOLGORDE, kiesAnim } from './Figuren.js';
 import { voeten } from './Drietal.js';
 
-export const einde = (o = {}) => (scene, level) => {
+export const einde = (o = {}) => Object.assign((scene, level) => {
   const vloer = (o.vloer ?? 34) * TEGEL;
   const midden = (o.x ?? 0) * TEGEL;
   const wie = level.eindPersonen || [];
@@ -116,4 +116,4 @@ export const einde = (o = {}) => (scene, level) => {
     }));
   });
   return {};
-};
+}, { isEinde: true });   // het losse eindgevecht (Eindgevecht.js) laat dit einde weg

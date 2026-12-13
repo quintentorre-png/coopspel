@@ -59,7 +59,7 @@ maakScherp(spel);
 window.spel = spel;
 
 // Wie is er online (Q 2-12): knopje linksboven buiten de levels, berichtjes en uitnodigingen overal.
-if (spel) startHal();
+if (spel && !new URLSearchParams(location.search).has('statusquo')) startHal();   // niet in het losse eindgevecht
 
 // Samen spelen (online, Q 1-12): dezelfde link met ?samen erachter (of ?samen=CODE van een vriend).
 if (spel && new URLSearchParams(location.search).has('samen')) {
