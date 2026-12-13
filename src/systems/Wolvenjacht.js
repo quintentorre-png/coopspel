@@ -61,8 +61,10 @@ class Wolvenjacht {
   // Terug naar het checkpoint (na een treffer of vallen): de roedel begint weer achter je.
   zetTerug() {
     if (!this.bezig) return;
-    this.voorkant = Math.min(this.scene.checkpoint.x - 170, this.voorkant);
-    this.voorkant = Math.max(this.voorkant, this.scene.checkpoint.x - 260);
+    // Achter waar je nu staat (na verdrinken kan dat vóór het checkpoint zijn, Q 13-12), niet alleen achter het checkpoint.
+    const x = Math.min(this.scene.checkpoint.x, this.scene.held.x);
+    this.voorkant = Math.min(x - 170, this.voorkant);
+    this.voorkant = Math.max(this.voorkant, x - 260);
     this.wacht = this.wachtMs;
   }
 
@@ -87,19 +89,25 @@ class Wolvenjacht {
     if (this.voorkant > held.x + 40) this.zetTerug();
 
     // Ingehaald?
-    if (!this.gestopt && this.wacht <= 0 && held.body.left < this.voorkant - 6 && !s.inGesprek) {
+    if (!this.gestopt && this.wacht <= 0 && held.body.left < this.voorkant - 6 && !s.inGesprek && !s.verdrinkt) {
       // Precies één hartje (Q 1-12). Geen terugslag: die gooide je soms een bouwput in, en dat kostte er nog één.
       if (held.onkwetsbaar <= 0 && !held.schildt) {
         held.levens -= 1;
         held.onkwetsbaar = 1500;
         held.setVelocity(0, 0);
+        // Q 13-12: ingehaald boven een bouwput of gracht? Dan bleef je even hangen en viel je erin: een tweede hartje
+        // en je zakte weg op het checkpoint. Nu blijf je stil in de lucht tot je teruggezet wordt.
         geluid.effect('geraakt');
         s.cameras.main.shake(160, 0.006);
         s.hud.werkBij();
         if (held.levens > 0) {
           // Terug naar het checkpoint, net als bij een val.
           this.wacht = 99999;
-          s.time.delayedCall(250, () => { if (held.levens > 0) { s.naarCheckpoint(); this.zetTerug(); } });
+          held.body.setAllowGravity(false);
+          s.time.delayedCall(250, () => {
+            held.body.setAllowGravity(true);
+            if (held.levens > 0 && !s.verdrinkt) { s.naarCheckpoint(); this.zetTerug(); }
+          });
         }
       }
     }

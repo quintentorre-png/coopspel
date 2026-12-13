@@ -789,6 +789,9 @@ export class LevelScene extends Phaser.Scene {
   }
 
   naarCheckpoint() {
+    // Q 13-12: tijdens het verdrinken regelt Verdrinken.js zelf waar je terugkomt. Kwam hier tegelijk nog een
+    // terugzetter doorheen (de geldwolven in Centraal), dan zakte je op het checkpoint 'in het water' en verloor je 2 hartjes.
+    if (this.verdrinkt) return;
     this.kapotteBlokken.forEach(({ x, y }) => this.lvl.blokken.create(x, y, 'breekbaar'));
     this.kapotteBlokken = [];
     // Nooit boven water terugkomen (Q 1-12): dan de dichtstbijzijnde vaste grond.
