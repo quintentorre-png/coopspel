@@ -73,11 +73,12 @@ export const nieuwwest = {
   // Q (30-11): met het zwaard ga je door de achterdeur naar buiten, oefent daar, en loopt rechts het scherm uit.
   deurPlaatje: 'deur_groot', // houten deuren op de maat van de held (Q 30-11)
   slotDeuren: [2],     // deze deur (en zijn tweeling) gaat pas open als je het zwaard hebt
+  deurFilm: { deur: 2 }, // Q 13-12: na het gesprek loop je vanzelf door deze deur naar buiten (systems/Deurfilm.js)
   uitgangRechts: true, // rechts het scherm uit = level gehaald
   naMissie: [
     { spreker: 'Ru Paré-vrouw', portret: 'portret_ruparevrouw', tekst: 'Achter de achterdeur lopen een paar zakenmensen. Test het maar uit!' },
   ],
-  zwaardKlaarTekst: 'Jullie zijn met z\'n drieën! Ga door de achterdeur naar buiten.',
+  zwaardKlaarTekst: 'Op naar het oefenplein! Loop naar rechts.',
   tegelsoorten: [
     { soort: 'vloer', vanX: 253, totX: 275, vanY: 12, totY: 12 },
     { soort: 'school', vanX: 251, totX: 285 },

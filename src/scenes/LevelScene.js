@@ -1,4 +1,5 @@
 // Het speelbare level: held, grond, vijanden, munten, gesprekken.
+import { deurFilm } from '../systems/Deurfilm.js';
 import { bovenkant } from '../systems/Kopje.js';
 import { koppelSamen } from '../samen/Spoken.js';
 import { meldGehaald } from '../samen/Gehaald.js';
@@ -594,7 +595,9 @@ export class LevelScene extends Phaser.Scene {
           this.inGesprek = false;
           const verder = () => {
             this.gesprekPauze = 0;
-            if (this.levelData.uitgangRechts) this.toonUitgang();
+            // Q 13-12: na het gesprek loop je vanzelf door de achterdeur naar buiten (filmpje, systems/Deurfilm.js).
+            if (this.levelData.uitgangRechts && this.levelData.deurFilm) deurFilm(this, () => this.toonUitgang());
+            else if (this.levelData.uitgangRechts) this.toonUitgang();
             else this.levelKlaar('Je hebt je wapen!');
           };
           if (this.levelData.uitgangRechts) this.startGesprek(naMissie, false, verder);
