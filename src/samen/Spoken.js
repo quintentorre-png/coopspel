@@ -8,7 +8,9 @@
 import { kamer } from './Kamer.js';
 import { koppelVechten } from './SamenVechten.js';
 import { koppelBaas } from './SamenBaas.js';
+import { koppelBaasSpel } from './BaasSamen.js';
 import { meldWaar } from './Volgen.js';
+import { bliksemVanVriend } from '../systems/Bliksemschot.js';
 
 const ELKE_MS = 100;        // 10x per seconde als je beweegt
 const STIL_MS = 1000;       // 1x per seconde als er niets verandert
@@ -41,7 +43,9 @@ export function koppelSamen(scene) {
   // Samen kun je wel knock-out gaan (ook in de speeltuin), zodat een vriend je kan opknuffelen.
   if (scene.lvl) scene.lvl.oneindigLeven = false;
   koppelVechten(scene);
-  koppelBaas(scene);   // bazen: dezelfde levens, en samen naar het gevecht (SamenBaas.js)
+  koppelBaas(scene);   // bazen
+  koppelBaasSpel(scene); // bazen doen bij iedereen hetzelfde (BaasSamen.js)
+  // (regel hierboven): dezelfde levens, en samen naar het gevecht (SamenBaas.js)
   meldWaar(scene);   // als je de baas van de kamer bent: de anderen gaan mee naar dit deel
   const spoken = new Map();   // id -> { lijf, slag, naam }
   scene.samenSpoken = spoken;  // ook voor meekijken als geest (SamenVechten.js)
@@ -79,7 +83,9 @@ export function koppelSamen(scene) {
     if (sleutel === vorige && nu - vorigeTijd < STIL_MS) return;
     if (nu - vorigeTijd < ELKE_MS) return;
     vorige = sleutel; vorigeTijd = nu;
-    kamer.stuur('s', { id: kamer.ik.id, naam: kamer.ik.naam, sinds: kamer.ik.sinds, l: scene.levelNaam, b, sl: slag, ko });
+    const v = scene.vaardigheden || {};
+    const kr = `${v.schildstoot ? 's' : ''}${v.bliksem ? 'b' : ''}${v.haak ? 'h' : ''}`;
+    kamer.stuur('s', { id: kamer.ik.id, naam: kamer.ik.naam, sinds: kamer.ik.sinds, l: scene.levelNaam, b, sl: slag, ko, kr });
   };
 
   // De anderen tekenen, iets achter de werkelijkheid, vloeiend tussen twee berichtjes in.
@@ -103,6 +109,7 @@ export function koppelSamen(scene) {
       const x = ver ? b.b[2] : a.b[2] + (b.b[2] - a.b[2]) * t;
       const y = ver ? b.b[3] : a.b[3] + (b.b[3] - a.b[3]) * t;
       const nu = t < 1 ? a : b;
+      krachtenVan(laatste.kr);
       const zichtbaar = zetBeeld(spook.lijf, nu.b);
       spook.lijf.setPosition(x, y).setVisible(zichtbaar);
       if (nu.sl && zetBeeld(spook.slag, nu.sl)) spook.slag.setPosition(nu.sl[2] + (x - nu.b[2]), nu.sl[3] + (y - nu.b[3])).setVisible(true);
@@ -116,10 +123,30 @@ export function koppelSamen(scene) {
     spoken.forEach((s, id) => { if (!kamer.spelers.has(id)) weg(id); });
   };
 
+  // Samen (Q 13-12): heeft een vriend een kracht (schildstoot, bliksemworp, rankenhaak), dan kun jij hem hier ook gebruiken.
+  const krachtenVan = (kr) => {
+    if (!kr || !scene.vaardigheden || (scene.levelData && scene.levelData.zonderKrachten)) return;
+    [['s', 'schildstoot'], ['b', 'bliksem'], ['h', 'haak']].forEach(([letter, naam]) => {
+      if (!kr.includes(letter) || scene.vaardigheden[naam]) return;
+      scene.vaardigheden[naam] = true;
+      if (scene.held && scene.held.vaardig) scene.held.vaardig[naam] = true;
+    });
+  };
+
+  // Mijn bliksem ook bij de anderen te zien (alleen het beeld; de klappen gaan via SamenVechten).
+  const opWerp = (held, info) => { if (info) kamer.stuur('bw', { id: kamer.ik.id, l: scene.levelNaam, ...info }); };
+  scene.events.on('bliksem-werp', opWerp);
+  const uitBw = kamer.opBericht((soort, m) => {
+    if (soort !== 'bw' || !m || m.l !== scene.levelNaam || m.id === kamer.ik.id) return;
+    scene.time.delayedCall(VERTRAGING, () => bliksemVanVriend(scene, m));   // net als de vriend zelf: iets achter
+  });
+
   const elkBeeld = () => { stuurMij(); tekenAnderen(); };
   scene.events.on('postupdate', elkBeeld);
   scene.events.once('shutdown', () => {
     scene.events.off('postupdate', elkBeeld);
+    scene.events.off('bliksem-werp', opWerp);
+    uitBw();
     [...spoken.keys()].forEach(weg);
   });
 }
