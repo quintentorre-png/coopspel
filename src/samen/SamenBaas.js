@@ -27,7 +27,7 @@ const KLEIN = 0.001;
 function vijandBaas(gevecht, pak) {
   const v = () => { const x = pak(); return x && x.active !== undefined ? x : null; };
   const max = (x) => {
-    if (x.samenMax === undefined) { x.samenMax = x.levens; x.samenNr = 9000; }   // 9000: ook samen knock-out en dezelfde plek (SamenVechten)
+    if (x.samenMax === undefined) x.samenMax = x.levens;   // zijn nummer (zelfde plek, samen knock-out) krijgt hij in Poppen.js
     return x.samenMax;
   };
   return {
