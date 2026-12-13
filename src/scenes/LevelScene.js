@@ -299,7 +299,8 @@ export class LevelScene extends Phaser.Scene {
     // Praten gaat voor springen en slaan: bij iemand met een wolkje praat je.
     // Na een gesprek eerst 3 seconden niet opnieuw beginnen (anders start de laatste klik hem weer).
     this.gesprekPauze = Math.max(0, (this.gesprekPauze || 0) - deltaMs);
-    const persoon = this.gesprekPauze > 0 ? null
+    // omhoogBezet: een systeem gebruikt omhoog hier zelf (bijv. je computer in Westpoort), dan geen gesprek.
+    const persoon = this.gesprekPauze > 0 || this.omhoogBezet ? null
       : this.lvl.personen.find((p) => p.dichtbij(held) && held.opGrond);
     this.lvl.personen.forEach((p) => p.toonWolkje(p === persoon));
     // Praten alleen met omhoog (Q 30-11): springen en slaan bij iemand doen gewoon wat ze altijd doen.
