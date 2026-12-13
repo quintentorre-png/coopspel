@@ -38,14 +38,21 @@ export function veiligBij(scene, plek) {
   const laag = scene.lvl.laag; const water = scene.lvl.water || new Set();
   const H = laag.layer.height; const B = laag.layer.width;
   const startRij = Math.max(0, Math.floor((plek.y - 1) / TEGEL));
+  // Een vloer waar je op kunt staan: een vaste tegel met 2 lege tegels erboven.
+  const staan = (tx, ty) => {
+    const t = laag.getTileAt(tx, ty);
+    if (!t || !t.collides) return false;
+    return [1, 2].every((d) => { const b = ty - d < 0 ? null : laag.getTileAt(tx, ty - d); return !b || !b.collides; });
+  };
+  // Q 13-12: eerst zochten we alleen omlaag vanaf je voeten. Stond het checkpoint naast een tramhalte of een
+  // stoep die hoger ligt, dan telde die niet mee en kwam je ver terug, vóór de bouwput die je al gehaald had.
+  // Nu de dichtstbijzijnde vloer: op dezelfde hoogte, dan om en om iets hoger (hooguit 6 tegels) of lager.
   const grondIn = (tx) => {
     if (tx < 0 || tx >= B || water.has(tx)) return null;
-    for (let ty = startRij; ty < H; ty++) {
-      const t = laag.getTileAt(tx, ty);
-      if (t && t.collides) {
-        // er moet ruimte boven zijn (2 tegels) om te staan
-        const boven = [1, 2].every((d) => { const b = laag.getTileAt(tx, ty - d); return !b || !b.collides; });
-        return boven ? ty : null;
+    for (let d = 0; d < H; d++) {
+      for (const ty of d ? [startRij + d, startRij - d] : [startRij]) {
+        if (ty < 0 || ty >= H || ty < startRij - 6) continue;
+        if (staan(tx, ty)) return ty;
       }
     }
     return null;
@@ -64,12 +71,15 @@ export function veiligBij(scene, plek) {
     const x = tx * TEGEL + TEGEL / 2;
     return !vijanden.some((v) => Math.abs(v.x - x) < VIJAND_AFSTAND && Math.abs(v.y - plek.y) < 80);
   };
-  for (const zonderVijand of [true, false]) {
+  // Q 13-12 (Centraal): je kwam soms terug vóór een gat of gracht die je al gehaald had, en verdronk dan opnieuw
+  // op dezelfde plek. Daarom eerst alleen plekken zonder water tussen de gekozen plek en de plek zelf.
+  const overWater = (tx) => { if (water.has(tx0)) return false; const [a, b] = tx < tx0 ? [tx, tx0] : [tx0, tx]; for (let k = a; k <= b; k++) if (water.has(k)) return true; return false; };
+  for (const [zonderVijand, nietOverWater, ver] of [[true, true, 12], [false, true, 60], [false, false, 60]]) {
     // Zonder vijand zoeken we hooguit 12 tegels ver (Q 3-12: niet ineens ver terug of juist voorbij het water).
-    for (let d = 0; d < (zonderVijand ? 12 : 60); d++) {
+    for (let d = 0; d < ver; d++) {
       for (const tx of d ? [tx0 - d, tx0 + d] : [tx0]) {
         const r = kolom(tx);
-        if (r !== null && (!zonderVijand || vrij(tx))) return { x: d ? tx * TEGEL + TEGEL / 2 : plek.x, y: r * TEGEL };
+        if (r !== null && (!zonderVijand || vrij(tx)) && (!nietOverWater || !overWater(tx))) return { x: d ? tx * TEGEL + TEGEL / 2 : plek.x, y: r * TEGEL };
       }
     }
   }
@@ -197,6 +207,8 @@ export function startVerdrinken(scene, naAfloop) {
       held.setVelocity(0, 0);
       held.body.reset(plek.x, plek.y);
       scene.zetKamer(plek.x);
+      // De roedel geldwolven (Centraal) en andere achtervolgers beginnen weer achter je (Q 13-12).
+      (scene.systemen || []).forEach((sys) => sys.zetTerug && sys.zetTerug());
       held.levens -= 1;
       held.onkwetsbaar = 2250; // 1,5 x zo lang (Q)
       held.setAlpha(1);
