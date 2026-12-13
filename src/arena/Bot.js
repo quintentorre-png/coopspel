@@ -171,7 +171,7 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
       this.denk = this.n.reactie * (0.6 + Math.random() * 0.8);
       this.besluit(doel);
     }
-    const snel = HELD.LOOP * (this.f.loop || 1) * this.n.snel;
+    const snel = HELD.LOOP * (this.f.loop || 1) * this.n.snel * 0.8;   // net zo traag als spelers in de arena (Held.pvpTempo)
     if (this.slagTijd > 0) {
       this.slagTijd -= dt;
       this.setVelocityX(this.body.velocity.x * 0.85);

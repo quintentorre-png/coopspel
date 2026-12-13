@@ -8,6 +8,7 @@ import { geluid } from '../geluid/Geluid.js';
 import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 import * as Beweging from './HeldBeweging.js';
 import { FIGUREN, huidigeFiguur, zetFiguurAnims } from '../systems/Figuren.js';
+const PVP_TEMPO = 0.8;   // lopen, rennen en dash in de PvP-arena (Q 13-12: iedereen te snel)
 import { metHoop } from '../systems/Hoop.js';
 
 const TERUGVAL = {
@@ -325,7 +326,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       this.dashTijd -= ms;
       this.body.setAllowGravity(false);
       const r = this.dashRicht || { x: this.kijkt, y: 0 };
-      this.setVelocity(r.x * HELD.DASH_SNELHEID, r.y * HELD.DASH_SNELHEID);
+      this.setVelocity(r.x * HELD.DASH_SNELHEID * this.pvpTempo(), r.y * HELD.DASH_SNELHEID * this.pvpTempo());
       if (this.dashGlij && Math.random() < 0.5) this.stofWolkje();
       if (this.dashTijd <= 0) {
         this.body.setAllowGravity(true); this.naDash = HELD.DASHSLAG_VENSTER;
@@ -349,7 +350,7 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       if (richting !== 0) {
         if (!this.slaat) this.kijkt = richting;
         const snel = this.bukt ? HELD.BUK_LOOP_FACTOR : this.rent ? HELD.RENNEN_FACTOR : 1;
-        let doel = richting * HELD.LOOP * this.fig.loop * snel * this.snelheidsFactor;
+        let doel = richting * HELD.LOOP * this.fig.loop * snel * this.snelheidsFactor * this.pvpTempo();
         // Vaart uit een dash of rennen blijft in de lucht bewaard (zolang je dezelfde kant op stuurt).
         if (!grond && this.luchtVaart > Math.abs(doel) && Math.sign(vx) === richting) doel = richting * this.luchtVaart;
         const stap = HELD.VERSNELLING * stuur * dt * (Math.sign(doel) !== Math.sign(vx) ? 2 : 1);
@@ -817,6 +818,9 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
     this.coyote = 0;
     this.dashKlaar = true; // na een stuiter mag je weer dashen
   }
+
+  // PvP-arena (Q 13-12): iedereen beweegt daar trager dan in de rest van het spel.
+  pvpTempo() { const l = this.scene.levelData; return l && l.pvp ? PVP_TEMPO : 1; }
 
   raak(vanX) {
     if (this.onkwetsbaar > 0 || this.schildt) return false;
