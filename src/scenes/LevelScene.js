@@ -865,10 +865,12 @@ export class LevelScene extends Phaser.Scene {
     this.scene.stop('hud');
     if (this.klaar && this.vanKaart) {
       const plek = plekVanLevel(this.vanKaart);
-      const nieuw = !gehaald().includes(this.vanKaart) && !!plek && geeftHart(plek);
+      const eersteKeer = !gehaald().includes(this.vanKaart);
+      const nieuw = eersteKeer && !!plek && geeftHart(plek);
       markeerGehaald(this.vanKaart);
       markeerGehaald(this.levelNaam);
-      this.scene.start('kaart', { vorige: this.vanKaart, nieuwHart: nieuw });
+      // eersteKeer: op de kaart gaat de volgende plek open in een filmpje (kaart/Volgende.js, Q 13-12).
+      this.scene.start('kaart', { vorige: this.vanKaart, nieuwHart: nieuw, eersteKeer });
       return;
     }
     this.scene.restart();
