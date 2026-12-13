@@ -681,6 +681,24 @@ class StatusQuo {
     if (this.fase < 4) this.nieuweFase(); else this.verslagen();
   }
 
+  // Samen spelen (src/samen/SamenBaas.js): alle spelers hebben dezelfde Status Quo met dezelfde levens.
+  samenStand() {
+    if (this.over) return TREFFERS.reduce((a, b) => a + b, 0);
+    let n = this.treffers;
+    for (let f = 1; f < this.fase; f++) n += TREFFERS[f];
+    return n;
+  }
+  samenKan() { return this.vecht && !this.over; }
+  samenTreffer() {
+    if (!this.samenKan()) return;
+    this.treffers += 1;
+    this.witTot = this.scene.time.now + 110; this.witAan = true; this.witFlits();
+    const max = TREFFERS[this.fase];
+    this.balk.width = 200 * (1 - this.treffers / max);
+    if (this.treffers < max) return;
+    if (this.fase < 4) this.nieuweFase(); else this.verslagen();
+  }
+
   ruimDingen() { this.dingen.forEach((d) => { if (d.beeld) d.beeld.destroy(); if (d.punt) d.punt.destroy(); }); this.dingen = []; }
 
   nieuweFase() {

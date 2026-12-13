@@ -7,6 +7,7 @@
 // Daarom niet vaker dan 10 keer per seconde, en maar 1 keer per seconde als je stilstaat.
 import { kamer } from './Kamer.js';
 import { koppelVechten } from './SamenVechten.js';
+import { koppelBaas } from './SamenBaas.js';
 import { meldWaar } from './Volgen.js';
 
 const ELKE_MS = 100;        // 10x per seconde als je beweegt
@@ -40,6 +41,7 @@ export function koppelSamen(scene) {
   // Samen kun je wel knock-out gaan (ook in de speeltuin), zodat een vriend je kan opknuffelen.
   if (scene.lvl) scene.lvl.oneindigLeven = false;
   koppelVechten(scene);
+  koppelBaas(scene);   // bazen: dezelfde levens, en samen naar het gevecht (SamenBaas.js)
   meldWaar(scene);   // als je de baas van de kamer bent: de anderen gaan mee naar dit deel
   const spoken = new Map();   // id -> { lijf, slag, naam }
   scene.samenSpoken = spoken;  // ook voor meekijken als geest (SamenVechten.js)

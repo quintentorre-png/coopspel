@@ -782,6 +782,7 @@ export class LevelScene extends Phaser.Scene {
       this.zetKamer(naar.x);
       cam.centerOn(naar.x, naar.y);
       this.checkpoint = { x: naar.x, y: naar.y };
+      this.events.emit('doorDeur', naar);   // samen spelen: je vrienden komen mee (src/samen/Volgen.js)
       cam.fadeIn(200, 0, 0, 0);
       this.physics.resume();
       this.doorDeur = false;
