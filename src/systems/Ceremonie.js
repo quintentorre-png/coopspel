@@ -26,14 +26,15 @@ import { schaduwmaatjes } from './Schaduwmaatjes.js';
 // Q 3-12: begin bij Oost (geen Nieuw-West meer), elke golf 1,5x zo lang (doel), alleen vijanden die echt in het spel
 // zitten, en elke vijand uit die wereld komt minstens één keer langs (eerst allemaal één keer, dan willekeurig).
 // Niet in de kerk: GEEN dieren (Q 3-12, ook geen vogels of ratten), geen voertuigen of dingen waar je op staat, geen bazen.
+// Q 13-12: Ruigoord iets te moeilijk, 0,8x zoveel vijanden (tegelijk en doel).
 const WAVES = [
-  { naam: 'Oost', soorten: [['Speculant', 3], ['Melker', 2], ['Wurgcontract', 2], ['Huizenbubbel', 2], ['Huisjeskoe', 1]], tegelijk: 5, doel: 12, pauze: 1.2,
+  { naam: 'Oost', soorten: [['Speculant', 3], ['Melker', 2], ['Wurgcontract', 2], ['Huizenbubbel', 2], ['Huisjeskoe', 1]], tegelijk: 4, doel: 10, pauze: 1.2,
     juich: 'Geen huis te koop hier. Wel een knuffel!' },
-  { naam: 'Zuidoost', soorten: [['Olievat', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1], ['Gierigaard', 1]], tegelijk: 6, doel: 18, pauze: 1.1,
+  { naam: 'Zuidoost', soorten: [['Olievat', 2], ['Rendementdenker', 2], ['Datacentrale', 1], ['Lobby', 1], ['Gierigaard', 1]], tegelijk: 5, doel: 14, pauze: 1.1,
     juich: 'Kijk, de ramen krijgen kleur!' },
-  { naam: 'Noord', soorten: [['Gifspuit', 3], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1]], tegelijk: 6, doel: 24, pauze: 1,   // Q 3-12: supermarkt uit het spel
+  { naam: 'Noord', soorten: [['Gifspuit', 3], ['Kiloknaller', 2], ['Opschaler', 2], ['Bonusfolder', 2], ['Snoepmech', 1]], tegelijk: 5, doel: 19, pauze: 1,   // Q 3-12: supermarkt uit het spel
     juich: 'Nog één! Hij komt zelf, de grijsheid. Hou vol!' },
-  { naam: 'De Angst', soorten: [['Paniekzaaier', 3], ['Doemscroller', 3], ['Wantrouwen', 3]], tegelijk: 4, doel: 28, pauze: 1.2,   // Q 3-12: Paniekzaaier, Doemscroller en Het Wantrouwen; iets minder tegelijk
+  { naam: 'De Angst', soorten: [['Paniekzaaier', 3], ['Doemscroller', 3], ['Wantrouwen', 3]], tegelijk: 3, doel: 22, pauze: 1.2,   // Q 3-12: Paniekzaaier, Doemscroller en Het Wantrouwen; iets minder tegelijk
     donker: true, schaduwen: true },   // Q 2-12: als laatste je twee buren als schaduw (Schaduwmaatjes.js). Q 3-12: je eigen schaduw is geen vijand meer
 ];
 const VLIEGERS = ['Lobby', 'Twijfel', 'Wantrouwen'];
