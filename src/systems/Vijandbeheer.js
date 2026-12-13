@@ -121,7 +121,9 @@ export class Vijandbeheer {
       if (v.active && v.body.enable && !v.soort.vriendelijk && raakt(vlak, v.getBounds())) v.raak(vanX, kracht);
     });
     [...this.scene.projectielen].forEach((p) => {
-      if (!p.active || !p.slaanbaar || p.teruggeslagen || !raakt(vlak, p.getBounds())) return;
+      // raakMarge (px): dit projectiel raak je al als je slag er net naast gaat (Ruigoord, Q 13-12).
+      const pb = p.getBounds(); if (p.opties.raakMarge) Phaser.Geom.Rectangle.Inflate(pb, p.opties.raakMarge, p.opties.raakMarge);
+      if (!p.active || !p.slaanbaar || p.teruggeslagen || !raakt(vlak, pb)) return;
       // Sommige dingen sla je echt terug naar wie ze gooide (Q: het TE KOOP-bord); de rest sla je kapot.
       if (p.opties.terugslaan) { p.teruggeslagen = true; p.opties.terugslaan(p); return; }
       // Kapotgeslagen: een kleine spat (bijv. melk uit de fles van de huisjesmelker, Q 30-11).
