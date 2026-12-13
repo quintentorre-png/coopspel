@@ -27,6 +27,7 @@ const Rect = Phaser.Geom.Rectangle;
 const SCHAAL = 0.75;          // het plaatje is 128x128: zo is hij 96 groot
 const PER_FASE = 6;   // Q 2-12 (3e ronde): 1,5x zoveel levens (was 4)
 const WAARSCHUW = [800, 650, 500];
+const HOOG = 138;           // Q 13-12: hoe hoog hij in fase 2 hangt (was 150): zo zit de zwakke schakel onder de score in beeld
 const AFSTAND = 112;          // Q 1-12: zoveel ruimte tussen de plekken waar de twee omlaag klappen
 const KRETEN = {
   intro: 'Wat een oogst! Die graai ik mee!',
@@ -69,6 +70,12 @@ export class GroteGrijper {
     this.lijf = scene.add.image(this.kx, this.ky, this.bestaat('baas_grijper') ? 'baas_grijper' : '__WHITE')
       .setOrigin(0.5, 0).setScale(SCHAAL).setDepth(8).setVisible(false);
     this.kabel = scene.add.graphics().setDepth(7);
+    // Q 13-12: zichtbaar maken WAT je moet raken en WANNEER: sterretjes boven zijn kop als hij versuft is (fase 1 en 2),
+    // en in fase 2 een gloeiende, roestige zwakke schakel in zijn kabel met vonken.
+    this.sterG = scene.add.graphics().setDepth(10);
+    this.schakelG = scene.add.graphics().setDepth(9);
+    this.vonken = [];
+    this.vonkWacht = 0;
     this.hart = scene.add.image(0, 0, this.bestaat('baas_grijper_hart') ? 'baas_grijper_hart' : '__WHITE').setDepth(9).setVisible(false);
     // Plank op zijn kop (fase 3): daar kun je op meerijden.
     this.plank = scene.add.rectangle(this.kx, this.ky, 52, 6, 0xffffff, 0);
@@ -96,7 +103,7 @@ export class GroteGrijper {
   get kopVlak() { return new Rect(this.kx - 30, this.ky + 6, 60, 40); }
   // Q 1-12: de neerklap moet echt raken: het gevaarvlak is 1,6x zo breed (vingers plus de klap ernaast).
   get vingerVlak() { return new Rect(this.kx - 55, this.ky + 40, 110, 54); }
-  get kabelVlak() { return new Rect(this.kx - 7, this.boven - 20, 14, Math.max(0, this.ky - this.boven + 20)); }
+  get kabelVlak() { return new Rect(this.kx - 10, this.boven - 20, 20, Math.max(0, this.ky - this.boven + 26)); }
   get hartVlak() { return this.hart.visible ? new Rect(this.hart.x - 16, this.hart.y - 14, 32, 28) : null; }
 
   praat(wie, tekst, ms = 2200) {
@@ -112,7 +119,7 @@ export class GroteGrijper {
       const zicht = this.s.cameras.main.worldView;
       const boven = wie === this.lijf ? this.ky + 8 : wie.y - wie.displayHeight;
       t.x = Phaser.Math.Clamp(wie.x, zicht.x + t.width / 2 + 2, zicht.right - t.width / 2 - 2);
-      t.y = Phaser.Math.Clamp(boven - 4, zicht.y + t.height + 2, zicht.bottom - 30);
+      t.y = Phaser.Math.Clamp(boven - 4, zicht.y + t.height + 22, zicht.bottom - 30);   // Q 13-12: niet over de score
     };
     volg();
     this.s.events.on('update', volg);
@@ -286,7 +293,9 @@ export class GroteGrijper {
     this.zetBeeld('dicht');
     this.s.cameras.main.shake(160, 0.008);
     this.stof(this.kx, this.vloer - 4, 10);
-    this.later(1900 / this.woede, () => this.omhoog(() => this.volg()));
+    // Q 13-12: in fase 1 vaker schade kunnen doen: hij zit langer vast en je mag 3x slaan per keer dat hij vastzit.
+    this.valTreffers = 0;
+    this.later(3000 / this.woede, () => this.omhoog(() => this.volg()));
   }
 
   omhoog(daarna, tot = this.vloer - 190) {
@@ -338,7 +347,7 @@ export class GroteGrijper {
 
   herstel() {
     this.kabelHeel = true; this.raakbaar = false;
-    this.omhoog(() => this.fase2Lus(), this.vloer - 150);
+    this.omhoog(() => this.fase2Lus(), this.vloer - HOOG);
   }
 
   // ---------- Fase 3: slingeren als een sloopkogel
@@ -377,7 +386,7 @@ export class GroteGrijper {
       if (held.x > this.links + 20 && held.body.bottom <= this.vloer + 2 && held.body.blocked.down) this.start();
       return;
     }
-    if (this.over) { this.tekenKabel(); return; }
+    if (this.over) { this.tekenKabel(); this.tekenSchakel(dt); this.sterG.clear(); return; }
     const ms = dt * 1000; this.tijd += dt;
     this.onkw = Math.max(0, this.onkw - ms);
     const k = 1 + this.fase * 0.25;
@@ -394,7 +403,7 @@ export class GroteGrijper {
     } else if (this.staat === 'hoog') {
       const doel = Phaser.Math.Clamp(held.x, this.links + 70, this.rechts - 70);
       this.kx += Phaser.Math.Clamp(doel - this.kx, -40 * this.woede * dt, 40 * this.woede * dt);
-      this.ky = this.vloer - 150 + Math.sin(this.tijd * 2) * 4;
+      this.ky = this.vloer - HOOG + Math.sin(this.tijd * 2) * 4;
     } else if (this.staat === 'slinger') {
       const d = this.draai;
       this.slingerTijd += dt;
@@ -449,6 +458,8 @@ export class GroteGrijper {
     if (this.staat !== 'mik') this.lijf.setPosition(this.kx, this.ky);
     if (this.draai && this.staat === 'slinger') this.lijf.setAngle(-this.draai.th * 57.3 * 0.6); else this.lijf.setAngle(0);
     this.tekenKabel();
+    this.tekenSchakel(dt);
+    this.tekenSterren();
     this.aanraking();
     if (location.search.includes('vlakken')) this.tekenVlakken();
   }
@@ -470,9 +481,64 @@ export class GroteGrijper {
     }
     g.lineStyle(4, 0x1a1423).lineBetween(van.x, van.y, this.kx, this.ky + 4);
     g.lineStyle(2, 0xc8c4cc).lineBetween(van.x, van.y, this.kx, this.ky + 4);
-    if (this.fase === 1 && this.staat === 'hoog') {
-      // In fase 2 gloeit de kabel een beetje: daar moet je zijn.
-      g.lineStyle(1, 0xfff4b0, 0.5 + Math.sin(this.tijd * 8) * 0.4).lineBetween(this.kx + 3, this.boven - 20, this.kx + 3, this.ky);
+  }
+
+  get schakelY() { return this.ky - 14; }
+
+  // Fase 2: de zwakke schakel in zijn kabel, vlak boven zijn kop. Alleen als je hem kunt raken (hij hangt hoog en de
+  // kabel is heel) gloeit hij fel, knippert hij en springen er vonken af. Anders is het een doffe, roestige schakel.
+  tekenSchakel(dt) {
+    const g = this.schakelG; g.clear();
+    const toon = this.fase === 1 && this.kabelHeel && this.lijf.visible && !this.over;
+    if (!toon) { this.vonken.forEach((v) => v.d.destroy()); this.vonken = []; return; }
+    const nu = this.staat === 'hoog';
+    const x = Math.round(this.kx); const y = Math.round(this.schakelY);
+    const puls = 0.5 + 0.5 * Math.sin(this.tijd * 9);
+    if (nu) {
+      // gloed eromheen
+      g.fillStyle(0xffd84a, 0.18 + puls * 0.22).fillCircle(x, y, 17 + puls * 4);
+      g.fillStyle(0xfff4b0, 0.25 + puls * 0.25).fillCircle(x, y, 9 + puls * 2);
+    }
+    const flits = nu && Math.floor(this.tijd * 6) % 2 === 0;
+    const kern = nu ? (flits ? 0xfff4b0 : 0xff9a2e) : 0x8a4a2a;
+    const rand = nu ? 0xd2122e : 0x4a2a1a;
+    // twee schakels: een staande en een liggende, dik omlijnd (stijl B)
+    const schakel = (cx, cy, b, h) => {
+      g.lineStyle(5, 0x1a1423, 1).strokeEllipse(cx, cy, b, h);
+      g.lineStyle(3, rand, 1).strokeEllipse(cx, cy, b, h);
+      g.lineStyle(1, kern, 1).strokeEllipse(cx, cy, b - 1, h - 1);
+    };
+    schakel(x, y - 7, 10, 15);
+    schakel(x, y + 6, 15, 9);
+    // een barst in de schakel
+    g.lineStyle(2, 0x1a1423, 1).lineBetween(x + 4, y + 3, x + 7, y + 9);
+    if (!nu) return;
+    // vonken die eraf springen en vallen
+    this.vonkWacht -= dt * 1000;
+    if (this.vonkWacht <= 0) {
+      this.vonkWacht = 90;
+      const d = this.s.add.rectangle(x + (Math.random() - 0.5) * 8, y, 2, 2, Math.random() < 0.5 ? 0xfff4b0 : 0xffb030).setDepth(9);
+      this.vonken.push({ d, vx: (Math.random() - 0.5) * 90, vy: -40 - Math.random() * 60, t: 0 });
+    }
+    this.vonken = this.vonken.filter((v) => {
+      v.t += dt; v.vy += 300 * dt; v.d.x += v.vx * dt; v.d.y += v.vy * dt; v.d.alpha = 1 - v.t / 0.6;
+      if (v.t > 0.6) { v.d.destroy(); return false; }
+      return true;
+    });
+  }
+
+  // Versuft: drie sterretjes draaien boven zijn kop zolang je hem kunt slaan.
+  tekenSterren() {
+    const g = this.sterG; g.clear();
+    if (!this.raakbaar || this.staat !== 'vast' || this.over) return;
+    const cx = this.kx; const cy = this.ky + 4;
+    for (let i = 0; i < 3; i++) {
+      const a = this.tijd * 5 + i * (Math.PI * 2 / 3);
+      const x = Math.round(cx + Math.cos(a) * 26); const y = Math.round(cy + Math.sin(a) * 7);
+      // een dikke vijfpuntige ster met zwarte rand (stijl B), knippert wit-geel
+      const pt = (r1, r2) => { const p = []; for (let k = 0; k < 10; k++) { const r = k % 2 ? r2 : r1; const h = -Math.PI / 2 + k * Math.PI / 5 + this.tijd * 3; p.push({ x: x + Math.cos(h) * r, y: y + Math.sin(h) * r }); } return p; };
+      g.fillStyle(0x1a1423, 1).fillPoints(pt(8, 4), true);
+      g.fillStyle(Math.floor(this.tijd * 8 + i) % 2 ? 0xffd84a : 0xfff4b0, 1).fillPoints(pt(6, 2.6), true);
     }
   }
 
@@ -538,15 +604,15 @@ export class GroteGrijper {
   raakKop() {
     if (!this.raakbaar || this.onkw > 0) return;
     this.onkw = 450;
-    if (this.fase === 1) {
+    if (this.fase <= 1) {
       this.valTreffers = (this.valTreffers || 0) + 1;
-      if (this.valTreffers >= 2) this.raakbaar = false;
+      if (this.valTreffers >= (this.fase === 0 ? 3 : 2)) this.raakbaar = false;
     } else {
       this.raakbaar = false;
     }
     this.treffer();
     if (this.over || this.fase !== this.faseBijTreffer) return;
-    if (this.fase === 0) { this.token += 1; this.later(350, () => this.omhoog(() => this.volg())); }
+    if (this.fase === 0 && !this.raakbaar) { this.token += 1; this.later(350, () => this.omhoog(() => this.volg())); }
     else if (this.fase === 1 && !this.raakbaar) { this.token += 1; this.later(350, () => this.herstel()); }
   }
 
@@ -584,7 +650,7 @@ export class GroteGrijper {
     if (this.fase === 1) {
       this.praat(this.lijf, KRETEN.fase2, 2600);
       this.kabelHeel = true;
-      this.omhoog(() => {}, this.vloer - 150);
+      this.omhoog(() => {}, this.vloer - HOOG);
       this.later(1600, () => this.tip('Hij durft niet meer naar beneden!', 1));
       this.later(2400, () => this.fase2Lus());
       // Niet via later(): een geknapte kabel zou deze afspraak anders annuleren.
