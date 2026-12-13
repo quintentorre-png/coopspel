@@ -262,3 +262,28 @@ html, body {
   border: 2px solid #000;
   cursor: pointer;
 }
+
+/* Klein icoontje als er een controller aangesloten wordt (src/systems/Controller.js). */
+#controller-icoon {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  background: rgba(26, 20, 35, 0.9);
+  border: 2px solid #efeae0;
+  border-radius: 6px;
+  color: #efeae0;
+  font: 18px 'VT323', monospace;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+#controller-icoon.zien { opacity: 1; transform: none; }
+#controller-icoon.weg { opacity: 0; transform: translateY(8px); }
+/* Knopje dat je met de controller gekozen hebt. */
+.pad-focus { outline: 3px solid #f2b33d !important; outline-offset: 2px; }

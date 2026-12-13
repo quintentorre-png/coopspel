@@ -3,6 +3,8 @@
 // Met H of het hulpknopje rechtsboven (?) krijg je de hele lijst.
 
 // Elke rij: [toets, wat het doet, alleen als (vaardigheid)]. 'aanval' wordt het wapen van je figuur, of zonder wapen 'aanvallen' (Q 3-12).
+import { controllerAan } from '../systems/Controller.js';
+
 const TOETSEN = [
   ['pijltjes', 'lopen'],
   ['spatie', 'springen (langer = hoger)'],
@@ -58,6 +60,34 @@ const AANRAAK = [
   ['?', 'uitleg aan of uit'],
 ];
 
+// Met een controller (Q 13-12, systems/Controller.js): PS4-namen, Xbox zit op dezelfde plekken.
+const CONTROLLER = [
+  ['stick/pijltjes', 'lopen'],
+  ['kruisje', 'springen (langer = hoger)'],
+  ['omhoog', 'omhoog kijken (+ vierkant: omhoog slaan)'],
+  ['vierkant', 'aanval'],
+  ['omlaag', 'bukken'],
+  ['omlaag bij bewoner', 'knuffelen'],
+  ['omlaag + kruisje', 'door een dak naar beneden'],
+  ['rondje of R1', 'dash (vasthouden = rennen)'],
+  ['rondje + richting', 'dash in 8 richtingen'],
+  ['rondje + omlaag', 'grondstoot'],
+  ['in de lucht omlaag', 'stuiteren op vijand of blok', 'stuiteren'],
+  ['omhoog bij wolkje of deur', 'praten of naar binnen'],
+  ['vierkant 1 sec vasthouden', 'bliksemschot', 'bliksem'],
+  ['driehoek of L1 vasthouden', 'rankenhaak', 'haak'],
+  ['nog eens kruisje in de lucht', 'dubbelsprong', 'dubbelsprong'],
+  ['3x kruisje op de landing', 'drie-sprong: hoger, derde = salto'],
+  ['OPTIONS / SHARE', 'pauze / uitleg aan of uit'],
+];
+const CONTROLLER_KORT = [
+  ['stick/pijltjes', 'lopen'],
+  ['kruisje', 'springen (3x snel = salto)'],
+  ['vierkant', 'aanval'],
+  ['rondje', 'dash'],
+  ['omlaag bij bewoner', 'knuffelen'],
+];
+
 // Wat slaan is, per figuur (Q 1-12, systems/Figuren.js).
 const AANVAL = { sterk: 'slaan met het zwaard', snel: 'stoten', ver: 'schijf gooien' };
 
@@ -95,11 +125,12 @@ export class Uitleg {
 
   vulTekst() {
     this.aanraak = this.knoppen.aan;
-    if (this.toets) this.toets.setVisible(!this.aanraak);   // H-toetsje alleen met toetsenbord
+    this.pad = !this.aanraak && controllerAan();
+    if (this.toets) this.toets.setVisible(!this.aanraak && !this.pad);   // H-toetsje alleen met toetsenbord
     const held = this.scene.level && this.scene.level.held;
     const kan = (held && held.vaardig) || {};
     const zwaard = !held || held.zwaard;
-    const rijen = (this.aanraak ? AANRAAK : this.kort ? KORT : TOETSEN)
+    const rijen = (this.aanraak ? AANRAAK : this.pad ? (this.kort ? CONTROLLER_KORT : CONTROLLER) : this.kort ? KORT : TOETSEN)
       .filter((r) => {
         if (!r[2]) return true;
         if (r[2] === 'bliksem' || r[2] === 'haak') return kan[r[2]] === true;   // krachten: alleen als je ze hebt
@@ -118,7 +149,7 @@ export class Uitleg {
 
   // Elke frame: hoe ver de held al van de start is.
   bijwerken(afstand) {
-    if (this.aanraak !== this.knoppen.aan) {
+    if (this.aanraak !== this.knoppen.aan || this.pad !== (!this.knoppen.aan && controllerAan())) {
       this.vulTekst();
       if (this.aanraak && !this.zelfDicht) this.verberg();
     }
