@@ -387,7 +387,9 @@ class Arena {
       const a = this.anderen.get(id);
       if (!sp.lijf.visible || (a && a.uit) || id === van) return;
       if (!this.rooster.some((r) => r[0] === id)) return;
-      uit.push({ id, lijf: lijfVan(sp.lijf.x, sp.lijf.y), x: sp.lijf.x, y: sp.lijf.y });
+      // Zijn echte raakvlak (Spoken.js stuurt het mee); het plaatje zelf staat niet op zijn voeten.
+      const lijf = sp.rv ? new Phaser.Geom.Rectangle(sp.rv[0], sp.rv[1], sp.rv[2], sp.rv[3]) : lijfVan(sp.lijf.x, sp.lijf.y);
+      uit.push({ id, lijf, x: sp.lijf.x, y: sp.lijf.y });
     });
     if (kamer.ikBenBaas) this.bots.forEach((b) => { if (!b.uit && b.id !== van) uit.push({ id: b.id, bot: b, lijf: b.lijf, x: b.x, y: b.y }); });
     else this.botSpoken.forEach((b, id) => { if (!b.uit && id !== van && b.zichtbaar) uit.push({ id, lijf: b.lijf, x: b.x, y: b.y }); });

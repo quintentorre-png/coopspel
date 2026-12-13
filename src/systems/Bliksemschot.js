@@ -232,6 +232,8 @@ function beweegKetting(scene, k, dt) {
     else geluid.effect('munt', { toon: 1.6 + k.treffers * 0.1, volume: 0.3 });
   });
   if (!k.actief) return;
+  // PvP-arena (Q 13-12): de kettingschijf van De Schutter raakte daar geen spelers of bots.
+  if (!k.nep && scene.arena) scene.arena.slagRaakt(k.vlak, k.x - k.rx * 40, k.kracht, 'ik');
   if (k.nep) { /* van een vriend: alleen te zien, zijn klappen komen via hem */ }
   else if (scene.baas && scene.baas.raakBliksem) { if (scene.baas.raakBliksem(k.vlak)) { stopKetting(scene, k); return; } }
   else if (scene.baas) scene.baas.raakSlag(k.vlak);

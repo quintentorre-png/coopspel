@@ -4,6 +4,7 @@
 // Wat hij doet: naar de dichtstbijzijnde tegenstander lopen, springen als die hoger staat of als er een gevaar
 // aankomt, slaan als hij dichtbij is. De Schutter gooit zijn zonneschijf. Hoe sterk: makkelijk, normaal, pittig.
 import { PVP_SNEL } from '../systems/Boemerang.js';
+import { PVP_AANVAL } from '../objects/Held.js';
 import { FIGUREN, kiesAnim } from '../systems/Figuren.js';
 import { HELD, TEGEL } from '../config.js';
 import { schaalVan, raakvlakOnder } from '../systems/Art.js';
@@ -241,8 +242,8 @@ export class Bot extends Phaser.Physics.Arcade.Sprite {
 
   begin_slag(kant) {
     this.kijkt = kant; this.setFlipX(kant < 0);
-    this.slagWacht = this.n.wacht * (this.fig === 'snel' ? 0.6 : 1) * (0.8 + Math.random() * 0.5) / (this.f.tempo || 1);
-    this.slagTijd = this.fig === 'snel' ? 0.2 : 0.3;
+    this.slagWacht = this.n.wacht * (this.fig === 'snel' ? 0.6 : 1) * (0.8 + Math.random() * 0.5) / ((this.f.tempo || 1) * PVP_AANVAL);
+    this.slagTijd = (this.fig === 'snel' ? 0.2 : 0.3) / PVP_AANVAL;   // aanvallen 0,85x zo snel (Q 13-12)
     this.geslagen = false;
     this.speel(this.fig === 'ver' ? 'werpen' : Phaser.Math.RND.pick(['slag1', 'slag2']));
   }
