@@ -383,18 +383,24 @@ class Arena {
   }
 
   // Ik word geraakt (door een speler, een bot of een gevaar).
-  geraakt(vanX, k = 1, schade = 1) {
+  // gevaar = de arena zelf (trein, water, bubbel): dan vallen en even onkwetsbaar, anders raakt hij je elk beeld.
+  // Een klap van een speler of bot (Q 13-12): GEEN onkwetsbare tijd en maar een klein duwtje terug.
+  geraakt(vanX, k = 1, schade = 1, gevaar = false) {
     const s = this.s; const h = s.held;
     if (this.uit || this.fase !== 'vecht' || s.verdrinkt) return false;
-    if (h.onkwetsbaar > 0 || h.schildt) return false;
+    if ((gevaar && h.onkwetsbaar > 0) || h.schildt) return false;
     h.levens -= schade;
     geluid.effect('geraakt');
     // Hoe minder hartjes, hoe verder je vliegt.
     const kwijt = weg6(h.levens, arenaLevens(this.fig));
     const zwak = 1 + kwijt * 0.17;
     const harder = k >= 2 ? 1.35 : 1;
-    h.omver(vanX, 150 * zwak * harder, -(170 + 22 * kwijt) * (k >= 2 ? 1.15 : 1));
-    h.onkwetsbaar = 650;
+    if (gevaar) {
+      h.omver(vanX, 150 * zwak * harder, -(170 + 22 * kwijt) * (k >= 2 ? 1.15 : 1));
+      h.onkwetsbaar = 650;
+    } else {
+      duwtje(h, vanX, zwak * harder);
+    }
     s.hitStop && s.hitStop(45);
     s.cameras.main.shake(90, 0.004);
     s.hud && s.hud.werkBij();
@@ -441,12 +447,12 @@ class Arena {
         const g = this.gevaren.raakt(s.held.raakVak, s.held);
         // duw = een mensenmassa die je opzij duwt (geen hartje), anders een echte klap.
         if (g && g.duw) s.held.x += g.duw * dt;
-        else if (g) this.geraakt(g.x, g.k || 2, g.schade || 1);
+        else if (g) this.geraakt(g.x, g.k || 2, g.schade || 1, true);
       }
       if (kamer.ikBenBaas) this.bots.forEach((b) => {
         if (b.uit) return;
         const g = this.gevaren.raakt(b.lijf, b);
-        if (g && g.duw) b.x += g.duw * dt; else if (g) b.raak(g.x, g.k || 2);
+        if (g && g.duw) b.x += g.duw * dt; else if (g) b.raak(g.x, g.k || 2, true);
       });
     }
     // Uit de arena gevallen (onder de wereld): een hartje kwijt en terug.
@@ -486,4 +492,15 @@ class Arena {
     if (!v) return '';
     return v.bot ? `${FIGUREN[v.fig].naam} (bot)` : v.naam;
   }
+}
+
+// PvP (Q 13-12): een klap duwt je maar een klein stukje weg; je valt niet om en kunt meteen weer.
+export const DUW = { VX: 55, VY: -70, MS: 110 };
+function duwtje(h, vanX, f) {
+  const weg = h.x < vanX ? -1 : 1;
+  h.knuffelTijd = 0; h.dashTijd = 0; h.dashSlagTijd = 0;
+  h.setVelocity(weg * DUW.VX * f, h.body.blocked.down ? DUW.VY : Math.min(h.body.velocity.y, DUW.VY * 0.5));
+  h.terugslag = DUW.MS;
+  h.setTintFill(0xffffff);
+  h.scene.time.delayedCall(70, () => h.active && h.clearTint());
 }
