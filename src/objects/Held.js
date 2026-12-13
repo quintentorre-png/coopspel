@@ -9,6 +9,7 @@ import { speel, schaalVan, raakvlakOnder } from '../systems/Art.js';
 import * as Beweging from './HeldBeweging.js';
 import { FIGUREN, huidigeFiguur, zetFiguurAnims } from '../systems/Figuren.js';
 const PVP_TEMPO = 0.8;   // lopen, rennen en dash in de PvP-arena (Q 13-12: iedereen te snel)
+export const PVP_AANVAL = 0.7;   // aanvalssnelheid in de PvP-arena (Q 13-12)
 import { metHoop } from '../systems/Hoop.js';
 
 const TERUGVAL = {
@@ -796,8 +797,10 @@ export class Held extends Phaser.Physics.Arcade.Sprite {
       }
     }
     // Aanvalstempo per figuur (De Schutter 0,8x, Q 2-12): slag en pauze duren langer.
-    if (this.fig.tempo && this.fig.tempo !== 1) {
-      this.slagTijd /= this.fig.tempo; this.slagPauze /= this.fig.tempo;
+    // In de PvP-arena nog eens 0,7x zo snel (Q 13-12).
+    const tempo = (this.fig.tempo || 1) * (this.pvpTempo() === 1 ? 1 : PVP_AANVAL);
+    if (tempo !== 1) {
+      this.slagTijd /= tempo; this.slagPauze /= tempo;
       if (this.comboTijd > 0) this.comboTijd = this.slagPauze + HELD.COMBO_VENSTER_MS;
     }
     // De Schutter gooit een zonneschijf (systems/Boemerang.js); de dash-aanval blijft een gewone duw.
