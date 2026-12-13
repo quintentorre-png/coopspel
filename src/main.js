@@ -18,6 +18,7 @@ import { zetLettertype, laadLettertype } from './systems/Lettertype.js';
 import { maakScherp } from './systems/Scherp.js';
 import { startApp } from './systems/App.js';
 import { startHal } from './samen/HalMenu.js';
+import { startController } from './systems/Controller.js';
 
 // Als app: alles bewaren na de eerste keer (sw.js), zie systems/App.js.
 startApp();
@@ -60,6 +61,9 @@ window.spel = spel;
 
 // Wie is er online (Q 2-12): knopje linksboven buiten de levels, berichtjes en uitnodigingen overal.
 if (spel) startHal();
+
+// Controller (PS4 via USB, Q 13-12): wordt vanzelf herkend, zie systems/Controller.js.
+if (spel) startController();
 
 // Samen spelen (online, Q 1-12): dezelfde link met ?samen erachter (of ?samen=CODE van een vriend).
 if (spel && new URLSearchParams(location.search).has('samen')) {
