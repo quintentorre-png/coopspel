@@ -11,7 +11,7 @@ export const ceremonieLevel = {
   art: 'ceremonie',     // assets/ceremonie/ (erft ruigoord; vijanden van alle werelden)
   zonderKrachten: true,
   geenMaatjes: true,    // Q 2-12: binnen geen wisselen; je buren staan buiten (Ruigoord, maatjesPlek)
-  vaardigheden: { zwaard: true, dubbelsprong: true },   // Q 1-12: gewoon je wapen in de ceremonie
+  vaardigheden: { zwaard: true, dubbelsprong: true, schildstoot: true, bliksem: true },   // Q 1-12: gewoon je wapen in de ceremonie. Q 13-12: ook je oplaadaanval en je dash met schade
   klaarTekst: 'Radicale hoop!',
   kamers: [{ naam: 'kerk', vanX: 0, totX: 29 }],
   tegelsoorten: [{ soort: 'vloer' }],
