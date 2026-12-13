@@ -400,7 +400,8 @@ class Arena {
   geraakt(vanX, k = 1, schade = 1, gevaar = false) {
     const s = this.s; const h = s.held;
     if (this.uit || this.fase !== 'vecht' || s.verdrinkt) return false;
-    if ((gevaar && h.onkwetsbaar > 0) || h.schildt) return false;
+    // Q 13-12: in PvP nooit onkwetsbaar (en dus nooit knipperen). Een gevaar raakt je alleen niet elk beeld opnieuw.
+    if ((gevaar && performance.now() < (this.gevaarTot || 0)) || h.schildt) return false;
     h.levens -= schade;
     geluid.effect('geraakt');
     // Hoe minder hartjes, hoe verder je vliegt.
@@ -409,7 +410,7 @@ class Arena {
     const harder = k >= 2 ? 1.35 : 1;
     if (gevaar) {
       h.omver(vanX, 150 * zwak * harder, -(170 + 22 * kwijt) * (k >= 2 ? 1.15 : 1));
-      h.onkwetsbaar = 650;
+      this.gevaarTot = performance.now() + 900;
     } else {
       duwtje(h, vanX, zwak * harder);
     }
@@ -472,7 +473,7 @@ class Arena {
     if (!this.uit && h.y > s.lvl.hoogte + 30 && !s.verdrinkt) {
       h.levens -= 1;
       const p = this.spawn(this.plekVan(this.ikId));
-      h.body.reset(p.x, p.y); h.onkwetsbaar = 1200;
+      h.body.reset(p.x, p.y); this.gevaarTot = performance.now() + 1200;
       s.hud && s.hud.werkBij();
       this.stuurMijn();
       if (h.levens <= 0) this.ikUit();
