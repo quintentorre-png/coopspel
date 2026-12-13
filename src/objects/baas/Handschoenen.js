@@ -463,6 +463,19 @@ export class Handschoenen {
     } else this.praat(this.hoed, Phaser.Utils.Array.GetRandom(KRETEN.geraakt), 1200);
   }
 
+  // ---------- Samen spelen (src/samen/SamenBaas.js): alle spelers hebben dezelfde baas met dezelfde levens.
+  // samenStand: hoeveel klappen hij al heeft gehad. samenTreffer: een klap van een vriend (alleen de levensbalk
+  // en de fases; wat hij op dat moment doet, bepaalt elk scherm zelf).
+  samenStand() { return this.over ? 3 * 3 : this.fase * 3 + this.treffers; }
+  samenTreffer() {
+    if (!this.gestart || this.over) return;
+    this.treffers += 1;
+    this.tekenBalk();
+    const b = this.hoed;
+    if (b && b.setTintFill) { b.setTintFill(0xffffff); this.s.time.delayedCall(90, () => b.active && !this.over && b.clearTint()); }
+    if (this.treffers >= 3) { if (this.fase >= 2) this.verslagen(); else this.volgendeFase(); }
+  }
+
   // Onkwetsbaar: je slaat er met een klink vanaf (vonkjes, de hoed schudt even).
   klink() {
     this.hoed.onkw = 300;

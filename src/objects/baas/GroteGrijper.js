@@ -575,6 +575,19 @@ export class GroteGrijper {
     this.praat(this.lijf, Phaser.Utils.Array.GetRandom(KRETEN.geraakt), 1000);
   }
 
+  // ---------- Samen spelen (src/samen/SamenBaas.js): alle spelers hebben dezelfde baas met dezelfde levens.
+  // samenStand: hoeveel klappen hij al heeft gehad. samenTreffer: een klap van een vriend (alleen de levensbalk
+  // en de fases; wat hij op dat moment doet, bepaalt elk scherm zelf).
+  samenStand() { return this.over ? 3 * PER_FASE : this.fase * PER_FASE + this.treffers; }
+  samenTreffer() {
+    if (!this.gestart || this.over) return;
+    this.treffers += 1;
+    this.tekenBalk();
+    const b = this.lijf;
+    if (b && b.setTintFill) { b.setTintFill(0xffffff); this.s.time.delayedCall(90, () => b.active && !this.over && b.clearTint()); }
+    if (this.treffers >= PER_FASE) { if (this.fase >= 2) this.verslagen(); else this.volgendeFase(); }
+  }
+
   volgendeFase() {
     this.token += 1;
     this.fase += 1; this.treffers = 0; this.faseBijTreffer = -1;

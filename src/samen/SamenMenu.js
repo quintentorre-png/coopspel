@@ -1,5 +1,6 @@
 // Samen spelen (Q 1-12): het schermpje om een kamer te maken of mee te doen, en het bordje onderin
 // met de code en wie er meespeelt. Te openen vanaf het titelscherm (knop SAMEN SPELEN), of los met ?samen (speeltuin). Gewone HTML over het spel heen (dan werkt het toetsenbord van een telefoon ook).
+import { zetBaasAan } from './SamenBaas.js';
 import { kamer, MAX_SPELERS, nieuweCode, netteCode } from './Kamer.js';
 import { haalNaam, bewaarNaam } from '../systems/Naam.js';
 import { zetVolgenAan } from './Volgen.js';
@@ -30,6 +31,7 @@ export function startSamen(opties = {}) {
   zetVolgenAan();
   zetGehaaldAan();
   zetTeamscoreAan();
+  zetBaasAan();
   opKlaar = opties.opKlaar || null;
   opTerug = opties.opTerug || null;
   const code = netteCode(new URLSearchParams(location.search).get('samen'));
@@ -41,7 +43,7 @@ export function startSamen(opties = {}) {
 export function openSamen(opties) { startSamen({ ...opties, altijdKeuze: true }); }
 
 // Ook voor uitnodigingen (Lobby): een kamer in gaan zonder schermpje.
-export function gaKamer(code, naam) { maakBordje(); zetVolgenAan(); zetGehaaldAan(); zetTeamscoreAan(); opKlaar = null; ga(code, naam); }
+export function gaKamer(code, naam) { maakBordje(); zetVolgenAan(); zetGehaaldAan(); zetTeamscoreAan(); zetBaasAan(); opKlaar = null; ga(code, naam); }
 export { nieuweCode };
 
 function ga(code, naam) {

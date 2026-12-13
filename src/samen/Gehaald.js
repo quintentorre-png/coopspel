@@ -33,6 +33,8 @@ export function zetGehaaldAan() {
     if (!sm || !sm.isActive('level')) return;
     const lv = sm.getScene('level');
     if (!lv || lv.levelNaam !== m.level || lv.klaar || lv.arena) return;
+    // Baas ook hier net verslagen (SamenBaas.js): eerst zijn eigen einde (bedankje, nieuwe kracht), dat meldt het zelf.
+    if (lv.baas && lv.baas.over && lv.baas.bedankt && !lv.ko) return;
     // Lag je knock-out als geest mee te kijken: dat stopt nu, het level is gehaald.
     if (lv.ko && lv.samenStopWacht) lv.samenStopWacht();
     lv.levelKlaar(m.titel || 'Gehaald!', m.eind, true);

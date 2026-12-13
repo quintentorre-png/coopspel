@@ -703,6 +703,19 @@ export class Fossiel extends OlieMonster {
   }
 
   // ---------- Fases
+  // ---------- Samen spelen (src/samen/SamenBaas.js): alle spelers hebben dezelfde baas met dezelfde levens.
+  // samenStand: hoeveel klappen hij al heeft gehad. samenTreffer: een klap van een vriend (alleen de levensbalk
+  // en de fases; wat hij op dat moment doet, bepaalt elk scherm zelf).
+  samenStand() { return this.over ? 3 * PER_FASE : this.fase * PER_FASE + this.treffers; }
+  samenTreffer() {
+    if (!this.gestart || this.over) return;
+    this.treffers += 1;
+    this.tekenBalk();
+    const b = this.d;
+    if (b && b.setTintFill) { b.setTintFill(0xffffff); this.s.time.delayedCall(90, () => { if (!b.active || this.over) return; b.clearTint(); if (this.fase === 2) b.setTint(0xffb08a); }); }
+    if (this.treffers >= PER_FASE) { if (this.fase >= 2) this.verslagen(); else this.volgendeFase(); }
+  }
+
   volgendeFase() {
     const s = this.s;
     this.token += 1;
