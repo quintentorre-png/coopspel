@@ -34,6 +34,12 @@ export class KiesScene extends Phaser.Scene {
     this.add.text(BREEDTE / 2, 4, 'KIES JE FIGUUR', {
       fontFamily: 'monospace', fontSize: '12px', color: '#ffe14a', stroke: '#1a1423', strokeThickness: 3,
     }).setOrigin(0.5, 0);
+    // Het losse eindgevecht voor de escape room (?statusquo, Q 17-12): letterlijk de tekst van Q onderaan.
+    if (this.naar === 'eindgevecht') {
+      this.add.text(BREEDTE / 2, HOOGTE - 3, 'Let op! Als je team het spel eerder verslagen heeft kun je deze asset overslaan\n(of de code voor de Asset hier gebruiken).', {
+        fontFamily: 'monospace', fontSize: '6px', color: '#ff6f9c', align: 'center', lineSpacing: 0, stroke: '#1a1423', strokeThickness: 2,
+      }).setOrigin(0.5, 1).setDepth(10);
+    }
     this.kaal = eersteKeer();
     this.keuze = VOLGORDE.indexOf(huidigeFiguur(this));
     if (this.keuze < 0) this.keuze = 0;
