@@ -203,7 +203,7 @@ export class BootScene extends Phaser.Scene {
     else if (zoek.has('menu') || zoek.has('spel') || zoek.has('ranglijst')) this.scene.start('titel');
     else if (zoek.has('kaart')) this.scene.start('kaart');
     else if (zoek.has('void-film')) this.scene.start('void');   // de void los bekijken (Q 1-12, systems/Hoop.js)
-    else if (zoek.has('statusquo')) this.scene.start('kies', { los: true, naar: 'eindgevecht' });   // escape room (Q 13-12)
+    else if (zoek.has('statusquo')) this.scene.start('spelers', { naar: 'eindgevecht' });   // escape room (Q 13-12): eerst 1 of 2 spelers (Q 18-12)
     else if (zoek.has('kies')) this.scene.start('kies', { los: true });   // het keuzescherm los testen
     else this.scene.start('level', { level: this.keuze.naam });
   }
