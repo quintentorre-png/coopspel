@@ -675,11 +675,14 @@ class StatusQuo {
       const sx = this.beeld.scaleX, sy = this.beeld.scaleY;
       s.tweens.add({ targets: this.beeld, scaleX: sx * 1.06, scaleY: sy * 0.94, duration: 60, yoyo: true, onComplete: () => this.beeld.setScale(sx, sy) });
     }
-    const max = TREFFERS[this.fase];
+    const max = this.maxTreffers();
     this.balk.width = 200 * (1 - this.treffers / max);
     if (this.treffers < max) return;
     if (this.fase < 4) this.nieuweFase(); else this.verslagen();
   }
+
+  // Treffers in deze fase. Met twee spelers op één scherm 1,5x zoveel (Q 18-12, TweeSpelers.js zet trefferSchaal).
+  maxTreffers() { return Math.round(TREFFERS[this.fase] * (this.trefferSchaal || 1)); }
 
   // Samen spelen (src/samen/SamenBaas.js): alle spelers hebben dezelfde Status Quo met dezelfde levens.
   samenStand() {
@@ -693,7 +696,7 @@ class StatusQuo {
     if (!this.samenKan()) return;
     this.treffers += 1;
     this.witTot = this.scene.time.now + 110; this.witAan = true; this.witFlits();
-    const max = TREFFERS[this.fase];
+    const max = this.maxTreffers();
     this.balk.width = 200 * (1 - this.treffers / max);
     if (this.treffers < max) return;
     if (this.fase < 4) this.nieuweFase(); else this.verslagen();

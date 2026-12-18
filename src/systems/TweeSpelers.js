@@ -108,7 +108,9 @@ export function maakSpeler2(scene) {
   }).setOrigin(0.5, 1).setDepth(40);
   const pijl = (nr) => scene.add.triangle(0, 0, 0, 0, 6, 0, 3, 4, KLEURNR[nr]).setOrigin(0.5, 0).setDepth(40).setStrokeStyle(1, 0x1a1423);
   const bord = { 1: [bordje(1), pijl(1)], 2: [bordje(2), pijl(2)] };
+  let beelden = 0;
   const zet = () => {
+    if (beelden++ < 150 && h.active && h1.active && Math.abs(h.x - h1.x) > 60) { h.setPosition(Math.max(12, h1.x - 22), h1.y - 2); h.setVelocity(0, 0); }
     [[1, h1], [2, h]].forEach(([nr, wie]) => {
       if (!wie.active || !wie.body) return;
       const [t, p] = bord[nr];
@@ -121,6 +123,8 @@ export function maakSpeler2(scene) {
   // Door een deur: speler 2 komt meteen mee.
   const deur = () => terug(scene, false);
   scene.events.on('doorDeur', deur);
+  // Zet een systeem van het level speler 1 nog ergens anders neer (het losse eindgevecht: meteen in de arena),
+  // dan komt speler 2 daar ook naast te staan (anders kon hij buiten de muur van de arena beginnen).
   koppelStatusQuo(scene);
   speler2Pad(true);
   scene.events.once('shutdown', () => {
@@ -154,6 +158,17 @@ export function houdSpeler2Stil(scene) {
     const zw = h.zwaard && scene.anims.exists('heldz_stil');
     h.play(zw ? 'heldz_stil' : 'held_stil', true);
   }
+}
+
+// Veilig: gaat er bij speler 2 iets mis, dan mag dat nooit het hele spel laten bevriezen (Q 18-12: met z'n
+// tweeën liep het een keer vast). Een fout wordt gemeld in de console en het spel gaat gewoon door.
+export function veiligSpeler2(scene, dt) {
+  try { werkSpeler2Bij(scene, dt); } catch (e) { meldFout(scene, e); }
+  try { werkUitBeeld(scene); } catch (e) { meldFout(scene, e); }
+}
+function meldFout(scene, e) {
+  const nu = scene.time.now;
+  if (nu - (scene.speler2Fout || -9999) > 2000) { scene.speler2Fout = nu; console.error('Twee spelers:', e); }
 }
 
 // De beurt van speler 2, elke frame vanuit LevelScene.update (na speler 1).
@@ -272,6 +287,30 @@ export function knuffelSpeler2(scene) {
   return true;
 }
 
+// Wie uit ligt krijgt een ring die leegloopt (in zijn eigen kleur) met een kloppend hartje erin: zo zie je
+// dat hij zo weer opstaat, of eerder als de ander hem knuffelt. Anders lijkt het alsof het spel vastzit.
+function werkUitBeeld(scene) {
+  const p = scene.speler2;
+  if (!p) return;
+  [[1, scene.speler1, p.uit1], [2, p.held, p.uit]].forEach(([nr, h, ms]) => {
+    const k = `uitRing${nr}`;
+    if (!(ms > 0) || !h.active) { if (p[k]) { p[k].g.destroy(); p[k].hart.destroy(); p[k] = null; } return; }
+    if (!p[k]) {
+      p[k] = { g: scene.add.graphics().setDepth(41), hart: scene.add.image(0, 0, 'hart').setDepth(42) };
+    }
+    const { g, hart } = p[k];
+    const x = Math.round(h.x); const y = Math.round(h.body.bottom - 34);
+    const deel = Math.max(0, Math.min(1, ms / UIT_MS));
+    g.clear();
+    g.fillStyle(0x1a1423, 0.7).fillCircle(x, y, 9);
+    g.lineStyle(3, 0x3e3350, 1).strokeCircle(x, y, 8);
+    g.lineStyle(3, KLEURNR[nr], 1).beginPath()
+      .arc(x, y, 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * deel, false).strokePath();
+    const klop = 1 + Math.max(0, Math.sin(scene.time.now / 120)) * 0.25;
+    hart.setPosition(x, y).setScale(klop);
+  });
+}
+
 function valUit(scene, h, p, sleutel) {
   // Allebei uit: het gewone game over (Knockout.js), met speler 1 in beeld.
   const ander = sleutel === 'uit' ? p.uit1 : p.uit;
@@ -312,6 +351,7 @@ function koppelStatusQuo(scene) {
   const sq = scene.baas;
   if (!sq || typeof sq.werkDingenBij !== 'function' || typeof sq.startActie !== 'function') return;
   const p = scene.speler2; const h1 = scene.speler1; const h2 = p.held;
+  sq.trefferSchaal = 1.5;   // Q 18-12: met z'n tweeën heeft hij 1,5x zoveel levens
   // De fase-tekst linksboven een rijtje lager: daar staan nu de hartjes van speler 2.
   if (sq.faseTekst) sq.faseTekst.setY(sq.faseTekst.y + 10);
   // De muren van de arena houden speler 2 ook tegen.
@@ -329,9 +369,12 @@ function koppelStatusQuo(scene) {
   sq.bijwerken = (dt) => {
     if (!scene.speler2) { sq.held = h1; werk(dt); return; }
     if (!staat(doel)) kies();
-    sq.held = doel;
+    // Ligt hij op het eind (afmaken), dan gaat het om speler 1 (die heeft de knuffelknop); anders om het doelwit.
+    sq.held = sq.ligt || sq.over ? h1 : doel;
     try {
       werk(dt);
+      // Fase 4 (De Leegte): het lichte plekje in het donker blijft altijd bij speler 1 (de camera volgt hem).
+      if (sq.donker && h1.body) { const cam = scene.cameras.main; sq.donker.setPosition(h1.x - cam.worldView.x, h1.body.center.y - cam.worldView.y); }
       const ander = doel === h1 ? h2 : h1;
       if (sq.gestart && sq.vecht && !sq.over && !scene.inGesprek && staat(ander)) {
         sq.held = ander;
@@ -344,6 +387,6 @@ function koppelStatusQuo(scene) {
           else if (ander.raak(sq.beeld.x)) scene.hud.werkBij();
         }
       }
-    } finally { sq.held = h1; }
+    } catch (e) { meldFout(scene, e); } finally { sq.held = h1; }
   };
 }
