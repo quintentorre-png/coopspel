@@ -6,6 +6,7 @@ import { Uitleg } from '../ui/Uitleg.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { maakVolschermKnop } from '../ui/Volschermknop.js';
 import { totaal, uitslagTekst } from '../systems/Score.js';
+import { KLEUR } from '../systems/TweeSpelers.js';
 
 
 export class HudScene extends Phaser.Scene {
@@ -41,12 +42,23 @@ export class HudScene extends Phaser.Scene {
   // Opnieuw als het aantal verandert (wisselen van figuur: andere hartjes).
   maakHarten() {
     this.harten.forEach((h) => h.destroy());
-    const x0 = 8;
+    (this.harten2 || []).forEach((h) => h.destroy());
+    (this.spelerNrs || []).forEach((t) => t.destroy());
+    this.harten2 = []; this.spelerNrs = [];
+    // Twee spelers (Q 18-12): een geel 1 voor de hartjes van speler 1, daaronder een roze 2 met die van speler 2.
+    const p2 = this.level.speler2;
+    const x0 = p2 ? 16 : 8;
     this.hartX = x0;
     // Meer dan 8 (in de arena 1,5x zoveel, Q 2-12): twee rijtjes, anders lopen ze onder de namen door.
     const n = this.aantalHarten();
     this.hartRij = n > 8 ? Math.ceil(n / 2) : n;
     this.harten = Array.from({ length: n }, (_, i) => this.add.image(x0 + (i % this.hartRij) * 9, 8 + Math.floor(i / this.hartRij) * 9, 'hart').setOrigin(0));
+    if (!p2) return;
+    const nr = (t, y, kleur) => this.add.text(6, y, t, { fontFamily: 'monospace', fontSize: '8px', fontStyle: 'bold', color: kleur, stroke: '#1a1423', strokeThickness: 3 }).setOrigin(0, 0);
+    const y2 = 8 + Math.ceil(n / this.hartRij) * 9 + 2;
+    this.spelerNrs.push(nr('1', 7, KLEUR[1]), nr('2', y2 - 1, KLEUR[2]));
+    const n2 = p2.max; const rij2 = n2 > 8 ? Math.ceil(n2 / 2) : n2;
+    this.harten2 = Array.from({ length: n2 }, (_, i) => this.add.image(x0 + (i % rij2) * 9, y2 + Math.floor(i / rij2) * 9, 'hart').setOrigin(0));
   }
 
   // In de PvP-arena geen hartjes linksboven: daar staan de levensbalken bij de namen (Q 2-12).
@@ -54,8 +66,11 @@ export class HudScene extends Phaser.Scene {
 
   werkBij() {
     if (this.harten.length !== this.aantalHarten()) this.maakHarten();
-    const levens = this.level.held.levens;
+    // speler1: bij twee spelers staat tijdens de beurt van speler 2 even hij op level.held (TweeSpelers.js).
+    const levens = (this.level.speler1 || this.level.held).levens;
     this.harten.forEach((h, i) => h.setTexture(i < levens ? 'hart' : 'hartLeeg'));
+    const p2 = this.level.speler2;
+    if (p2 && this.harten2) this.harten2.forEach((h, i) => h.setTexture(i < p2.held.levens ? 'hart' : 'hartLeeg'));
     this.muntTekst.setText(`munten ${this.level.munten}`);
     this.scoreTekst.setText(`SCORE ${String(totaal(this.level)).padStart(6, '0')}`);
   }

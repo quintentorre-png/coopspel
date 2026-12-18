@@ -22,14 +22,15 @@ const TERUGVAL = {
 export const ALLE_VAARDIGHEDEN = { zwaard: true, dubbelsprong: true, stuiteren: true };
 
 export class Held extends Phaser.Physics.Arcade.Sprite {
-  constructor(scene, x, y) {
+  // figId: welke figuur (speler 2 speelt een andere dan speler 1, zie TweeSpelers.js). Leeg = de gekozen figuur.
+  constructor(scene, x, y, figId = null) {
     super(scene, x, y, 'held');
     scene.add.existing(this);
     scene.physics.add.existing(this);
 
     this.setOrigin(0.5, 1);
     // Welke figuur speel je (De Sterke, De Snelle of De Schutter)? Zie systems/Figuren.js.
-    this.fig = metHoop(FIGUREN[huidigeFiguur(scene)]);   // met Radicale Hoop 1,33x schade
+    this.fig = metHoop(FIGUREN[(figId && FIGUREN[figId]) ? figId : huidigeFiguur(scene)]);   // met Radicale Hoop 1,33x schade
     this.pasRaakvlakAan();
     this.setDepth(10);
 
