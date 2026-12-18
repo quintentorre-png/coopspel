@@ -7,6 +7,8 @@ import { kiesAnim } from '../systems/Figuren.js';
 import { voeten } from '../systems/Drietal.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { geluid } from '../geluid/Geluid.js';
+import { maakVolschermKnop } from '../ui/Volschermknop.js';
+import { wisselVolScherm, kanVolScherm } from '../systems/App.js';
 import { aantalSpelers, zetAantalSpelers, KLEUR, KLEURNR } from '../systems/TweeSpelers.js';
 
 const VAK = { b: 150, h: 140, y: 108 };
@@ -38,6 +40,11 @@ export class SpelersScene extends Phaser.Scene {
       volgende: () => this.ga(2),
       vorige: () => this.ga(1),
     });
+    // Volledig scherm (Q 18-12): knopje rechtsboven, of F.
+    if (maakVolschermKnop(this, BREEDTE - 16, 16)) {
+      this.add.text(BREEDTE - 16, 29, 'F', { fontFamily: 'monospace', fontSize: '6px', color: '#f2b33d' }).setOrigin(0.5, 0);
+    }
+    this.input.keyboard.on('keydown-F', () => { if (kanVolScherm()) wisselVolScherm(); });
     this.weg = false;
   }
 
