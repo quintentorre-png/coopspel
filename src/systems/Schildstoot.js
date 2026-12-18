@@ -66,8 +66,11 @@ export function werkSchildstootBij(scene) {
       // Net klaar: het schild vervaagt nog even, de held is weer gewoon van kleur.
       scene.schildAan = false;
       held.clearTint();
-      if (scene.schildBeeld) scene.tweens.add({ targets: scene.schildBeeld, alpha: 0, scale: 1.6 * held.kijkt, duration: 180,
-        onComplete: () => { if (!scene.schildAan) scene.schildBeeld.setVisible(false); } });
+      // Q 18-12: het eigen schild onthouden. Met twee spelers stond bij het einde van de tween het schild van de
+      // ander op de scène (of geen), en dan liep het hele spel vast. Opnieuw dashen stopt deze tween (killTweensOf).
+      const beeld = scene.schildBeeld;
+      if (beeld) scene.tweens.add({ targets: beeld, alpha: 0, scale: 1.6 * held.kijkt, duration: 180,
+        onComplete: () => { if (beeld.active) beeld.setVisible(false); } });
     }
     return;
   }

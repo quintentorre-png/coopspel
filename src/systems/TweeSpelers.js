@@ -68,7 +68,8 @@ export class Besturing2 {
 }
 
 // Wat per speler apart is. Tijdens de beurt van speler 2 staan zijn waarden op de scène.
-const EIGEN = ['held', 'besturing', 'bliksemLaadT', 'ladingBeeld', 'ladingVol', 'golven', 'kettingen', 'flitsen',
+// Golven, kettingschijven, schichten en zonneschijven zijn van iedereen samen: die bewegen één keer per frame.
+const EIGEN = ['held', 'besturing', 'bliksemLaadT', 'ladingBeeld', 'ladingVol',
   'schildAan', 'schildSchaduw', 'schildVlak', 'schildBeeld', 'haakRank', 'haakDoel', 'haakVorige', 'haakVorigeTot'];
 function wissel(scene) {
   const st = scene.speler2.staat;
@@ -78,6 +79,7 @@ function wissel(scene) {
 // In LevelScene.create, nadat de held er staat (en eventueel naar &cp of &baas is gezet).
 export function maakSpeler2(scene) {
   scene.speler2 = null;
+  scene.metSpeler = null;
   const l = scene.levelData;
   if (aantalSpelers() < 2 || kamer.aan || l.pvp || scene.arena) return;
   const h1 = scene.held;
@@ -101,6 +103,12 @@ export function maakSpeler2(scene) {
   if (scene.haakRank) { staat.haakRank = scene.add.graphics().setDepth(9); staat.haakDoel = scene.add.graphics().setDepth(9); }
   scene.speler1 = h1;
   scene.speler2 = { held: h, besturing: staat.besturing, staat, max, klok: 0, vorige: max, uit: 0, uit1: 0, weg: 0 };
+  // Iets dat later pas gebeurt (een geladen worp) toch als speler 2 doen: zijn waarden even op de scène.
+  scene.metSpeler = (held, fn) => {
+    if (!scene.speler2 || held !== h || scene.held === h) return fn();
+    wissel(scene);
+    try { return fn(); } finally { wissel(scene); }
+  };
 
   // Bordjes boven de hoofden: 1 geel en 2 roze.
   const bordje = (nr) => scene.add.text(0, 0, `${nr}`, {
@@ -321,6 +329,11 @@ function valUit(scene, h, p, sleutel) {
   h.aanHaak = null; h.body.setAllowGravity(true);
   h.setVelocityX(0);
   h.slagBeeld && h.slagBeeld.setVisible(false);
+  // Was hij aan het opladen? Dan gaat de gloed uit (anders bleef die stilhangen).
+  const plek = h === scene.speler1 ? scene : p.staat;
+  plek.bliksemLaadT = 0; plek.ladingVol = false;
+  if (plek.ladingBeeld) plek.ladingBeeld.clear();
+  h.laadtBliksem = 0; h.krachtStoot = null; h.werpTijd = 0;
   geluid.effect('geraakt');
   if (h.anims.exists('held_verlies') || scene.anims.exists('held_verlies')) {
     h.play('held_verlies');
