@@ -100,5 +100,7 @@ function spoor(scene, s) {
 export function haalSchijvenTerug(scene) {
   (scene.schijven || []).forEach((s) => { if (!s.klaar) { s.klaar = true; s.beeld.destroy(); } });
   scene.schijven = [];
-  if (scene.held) { scene.held.schijvenUit = 0; scene.held.schijfRonde = (scene.held.schijfRonde || 0) + 1; }
+  [scene.held, scene.speler2 && scene.speler2.held].forEach((h) => {
+    if (h) { h.schijvenUit = 0; h.schijfRonde = (h.schijfRonde || 0) + 1; }
+  });
 }

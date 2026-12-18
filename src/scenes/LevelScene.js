@@ -24,7 +24,7 @@ import { OlieMonster } from '../objects/baas/OlieMonster.js';
 import { GroteGrijper } from '../objects/baas/GroteGrijper.js';
 import { Fossiel } from '../objects/baas/Fossiel.js';
 import { heeftSchildstoot, werkSchildstootBij } from '../systems/Schildstoot.js';
-import { heeftBliksem, werkBliksemBij } from '../systems/Bliksemschot.js';
+import { heeftBliksem, werkBliksemBij, werkBliksemEffecten } from '../systems/Bliksemschot.js';
 import { heeftHaak, maakHaakpunten, werkHaakBij } from '../systems/Rankenhaak.js';
 import { maakBoemerang, werkBoemerangBij } from '../systems/Boemerang.js';
 import { maakMaatjes } from '../systems/Maatjes.js';
@@ -257,6 +257,8 @@ export class LevelScene extends Phaser.Scene {
     // Twee spelers: speler 1 ligt even uit. Speler 2 en de vijanden gaan door (systems/TweeSpelers.js).
     if (speler1LigtUit(this, dt)) {
       veiligSpeler2(this, dt);
+      werkBliksemEffecten(this, dt);
+      werkBoemerangBij(this, dt);
       this.vijanden.bijwerken(dt);
       if (this.baas) this.baas.bijwerken(dt);
       this.systemen.forEach((sys) => sys.bijwerken && sys.bijwerken(dt));
@@ -407,10 +409,12 @@ export class LevelScene extends Phaser.Scene {
     if (held.glijdt) this.vijanden.controleerSlag(held.slideVlak, held.x);
     werkSchildstootBij(this);
     werkBliksemBij(this, dt);
-    werkBoemerangBij(this, dt);
     werkHaakBij(this, dt);
     this.vijanden.controleerAanraking();
     veiligSpeler2(this, dt);   // twee spelers: nu is speler 2 aan de beurt
+    // Daarna pas alles wat vliegt, van allebei de spelers (Q 18-12: anders hing dat van speler 2 soms stil).
+    werkBliksemEffecten(this, dt);
+    werkBoemerangBij(this, dt);
 
     // Stuiteren op een doos: het brede vlak onder de voeten telt.
     if (held.pogo && held.body.velocity.y > -20) {

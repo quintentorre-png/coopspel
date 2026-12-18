@@ -58,6 +58,11 @@ export function werkBliksemBij(scene, dt) {
   // Tijdens het mikken en de worp op de grond stilstaan (in de lucht mag je doorzweven).
   if ((held.werpTijd > 0 || laad >= 0.35) && held.opGrond && figB(scene).soort !== 'oplaadstoot') held.setVelocityX(held.body.velocity.x * 0.5);
   raakMetKrachtStoot(scene);
+}
+
+// Golven, kettingschijven en schichten bewegen: één keer per frame voor iedereen (Q 18-12: met twee spelers
+// bleven die van speler 2 anders stilhangen zodra hij even niet aan de beurt was).
+export function werkBliksemEffecten(scene, dt) {
   (scene.golven || []).forEach((gv) => beweegGolf(scene, gv, dt));
   if (scene.golven) scene.golven = scene.golven.filter((gv) => gv.actief);
   (scene.kettingen || []).forEach((k) => beweegKetting(scene, k, dt));
@@ -108,6 +113,13 @@ function maakSpeerAnims(scene) {
   scene.anims.create({ key: 'heldz_speerworp', frames: fr([8, 9, 10]), frameRate: 18, repeat: 0 });
 }
 
+// Twee spelers (Q 18-12): een worp die later pas vertrekt, moet van de held komen die hem gooide,
+// niet van wie er op dat moment toevallig op de scène staat (systems/TweeSpelers.js zet scene.metSpeler).
+function metHeld(scene, held, fn) {
+  if (scene.held !== held && scene.metSpeler) return scene.metSpeler(held, fn);
+  return fn();
+}
+
 function werp(scene, soort) {
   const held = scene.held;
   held.werpTijd = soort === 'grondgolf' ? 420 : WERP_MS;
@@ -115,9 +127,11 @@ function werp(scene, soort) {
   const los = soort === 'grondgolf' ? 170 : LOS_MS;   // De Sterke: de golf start als het zwaard de grond raakt
   scene.time.delayedCall(los, () => {
     if (!held.active || held.terugslag > 0) return;
-    if (soort === 'grondgolf') grondgolf(scene);
-    else if (soort === 'kettingschijf') kettingschijf(scene);
-    else schiet(scene);
+    metHeld(scene, held, () => {
+      if (soort === 'grondgolf') grondgolf(scene);
+      else if (soort === 'kettingschijf') kettingschijf(scene);
+      else schiet(scene);
+    });
   });
 }
 
@@ -177,13 +191,13 @@ function kettingschijf(scene) {
   geluid.effect('dash', { toon: 1.5 });
   const x = held.x + held.kijkt * 16; const y = held.body.top + 12;
   scene.events.emit('bliksem-werp', held, { soort: 'kettingschijf', x: Math.round(x), y: Math.round(y), kant: held.kijkt, door: fb.door || 5 });
-  maakKetting(scene, x, y, held.kijkt, fb, false);
+  maakKetting(scene, x, y, held.kijkt, fb, false, held);
 }
 
-function maakKetting(scene, x, y, kijkt, fb, nep) {
+function maakKetting(scene, x, y, kijkt, fb, nep, held = null) {
   const beeld = scene.add.image(x, y, scene.textures.exists('item_ver') ? 'item_ver' : 'munt').setDepth(15).setScale(1.3);
   scene.kettingen = scene.kettingen || [];
-  scene.kettingen.push({ x, y, rx: kijkt, ry: 0, weg: 0, actief: true, doel: null, geraakt: new Set(), treffers: 0, nep,
+  scene.kettingen.push({ x, y, x0: x, y0: y, held, rx: kijkt, ry: 0, weg: 0, actief: true, doel: null, geraakt: new Set(), treffers: 0, nep,
     door: fb.door || 5, kracht: BLIKSEM.KRACHT * fb.kracht, schade: fb.schade || 1, beeld,
     vonk: scene.add.graphics().setDepth(14), lijnen: [], vlak: new Phaser.Geom.Rectangle(0, 0, 18, 18) });
 }
@@ -199,7 +213,8 @@ function volgendDoel(scene, k) {
 }
 
 function beweegKetting(scene, k, dt) {
-  const stap = KETTING.SNELHEID * (scene.held.fig.worp || 1) * dt;
+  const eigenaar = k.held && k.held.active ? k.held : scene.held;
+  const stap = KETTING.SNELHEID * ((eigenaar && eigenaar.fig && eigenaar.fig.worp) || 1) * dt;
   if (k.doel && (!k.doel.active || k.doel.ko)) k.doel = volgendDoel(scene, k);
   if (k.doel) {
     const dx = k.doel.x - k.x; const dy = k.doel.body.center.y - k.y; const d = Math.hypot(dx, dy) || 1;
@@ -223,7 +238,7 @@ function beweegKetting(scene, k, dt) {
     if (!k.nep) { v.doorBliksem = t; v.raakSlot = 0; v.raak(k.x - k.rx * 40, k.kracht, k.schade); }
     k.treffers += 1;
     // Een bliksemlijn van de vorige plek naar deze vijand blijft even zichtbaar.
-    const van = k.laatste || { x: k.x0 ?? scene.held.x, y: k.y0 ?? scene.held.body.top + 12 };
+    const van = k.laatste || { x: k.x0, y: k.y0 };
     flitsLijn(scene, van.x, van.y, k.x, k.y);
     k.laatste = { x: k.x, y: k.y };
     k.weg = 0;
@@ -268,7 +283,7 @@ function krachtStoot(scene, laad) {
   held.krachtStoot = { tijd: duur, duur, kant: held.kijkt, snel: 180 + 400 * laad, laad, geraakt: new Set() };
   geluid.effect('dash', { toon: 1.15 - 0.35 * laad });
   scene.cameras.main.shake(80 + 110 * laad, 0.002 + 0.007 * laad);
-  if (laad >= 1) scene.time.delayedCall(90, () => { if (held.active && held.krachtStoot) schiet(scene); });   // vol: ook de bliksemflits
+  if (laad >= 1) scene.time.delayedCall(90, () => { if (held.active && held.krachtStoot) metHeld(scene, held, () => schiet(scene)); });   // vol: ook de bliksemflits
 }
 
 function raakMetKrachtStoot(scene) {
