@@ -38,7 +38,7 @@ import { openRanglijst } from './RanglijstScene.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij, houdUitWater } from '../systems/Verdrinken.js';
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
 import { gaNaar, laadVooruit, volgendeDelen } from '../systems/Wissel.js';
-import { maakSpeler2, leesSpeler2, werkSpeler2Bij, speler2Drukt, houdSpeler2Stil, speler1Uit, speler1LigtUit, knuffelSpeler2 } from '../systems/TweeSpelers.js';
+import { maakSpeler2, leesSpeler2, veiligSpeler2, speler2Drukt, houdSpeler2Stil, speler1Uit, speler1LigtUit, knuffelSpeler2 } from '../systems/TweeSpelers.js';
 
 // Besturing zonder knoppen (Arena West: tijdens het aftellen).
 const Arenaloos = { net: () => false, vast: () => false, los: () => false };
@@ -256,7 +256,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.doorDeur) return;
     // Twee spelers: speler 1 ligt even uit. Speler 2 en de vijanden gaan door (systems/TweeSpelers.js).
     if (speler1LigtUit(this, dt)) {
-      werkSpeler2Bij(this, dt);
+      veiligSpeler2(this, dt);
       this.vijanden.bijwerken(dt);
       if (this.baas) this.baas.bijwerken(dt);
       this.systemen.forEach((sys) => sys.bijwerken && sys.bijwerken(dt));
@@ -410,7 +410,7 @@ export class LevelScene extends Phaser.Scene {
     werkBoemerangBij(this, dt);
     werkHaakBij(this, dt);
     this.vijanden.controleerAanraking();
-    werkSpeler2Bij(this, dt);   // twee spelers: nu is speler 2 aan de beurt
+    veiligSpeler2(this, dt);   // twee spelers: nu is speler 2 aan de beurt
 
     // Stuiteren op een doos: het brede vlak onder de voeten telt.
     if (held.pogo && held.body.velocity.y > -20) {
