@@ -5,6 +5,7 @@ import { Aanraakknoppen } from '../ui/Aanraakknoppen.js';
 import { Uitleg } from '../ui/Uitleg.js';
 import { maakPauzeknop } from '../ui/Pauzeknop.js';
 import { maakVolschermKnop } from '../ui/Volschermknop.js';
+import { kanVolScherm, wisselVolScherm } from '../systems/App.js';
 import { totaal, uitslagTekst } from '../systems/Score.js';
 import { KLEUR } from '../systems/TweeSpelers.js';
 
@@ -24,6 +25,8 @@ export class HudScene extends Phaser.Scene {
     }).setOrigin(0.5, 0).setDepth(90);
     // Volledig scherm (Q 2-12): naast de pauzeknop, even groot. De munten en het vraagteken schuiven dan een stukje op.
     this.volKnop = !!maakVolschermKnop(this, BREEDTE - 32, 11, true);
+    // Losse eindgevecht (?statusquo, Q 18-12): F = volledig scherm aan of uit.
+    if (new URLSearchParams(location.search).has('statusquo')) this.input.keyboard.on('keydown-F', () => { if (kanVolScherm()) wisselVolScherm(); });
     if (this.volKnop) this.muntTekst.setX(BREEDTE - 45);
     this.knoppen = new Aanraakknoppen(this);
     this.uitleg = new Uitleg(this, this.knoppen);

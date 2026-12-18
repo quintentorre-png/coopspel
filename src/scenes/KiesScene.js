@@ -10,6 +10,8 @@ import { geluid } from '../geluid/Geluid.js';
 import { aantalSpelers, figuur2, bewaarFiguur2, KLEUR, KLEURNR } from '../systems/TweeSpelers.js';
 import { speler2, speler2Pad } from '../systems/Controller.js';
 import { kamer } from '../samen/Kamer.js';
+import { maakVolschermKnop } from '../ui/Volschermknop.js';
+import { wisselVolScherm, kanVolScherm } from '../systems/App.js';
 
 const VAK = { b: 124, top: 30, onder: 196 };
 const GEZIEN = 'coopspel_kies_gezien';
@@ -69,6 +71,11 @@ export class KiesScene extends Phaser.Scene {
       vorige: () => this.ga(-1),
       terug: () => this.terug(),
     });
+    // Losse eindgevecht (Q 18-12): ook hier het knopje voor volledig scherm (of F).
+    if (this.naar === 'eindgevecht') {
+      maakVolschermKnop(this, BREEDTE - 16, 14);
+      this.input.keyboard.on('keydown-F', () => { if (kanVolScherm()) wisselVolScherm(); });
+    }
     // Rondje (op het toetsenbord shift) = terug naar het menu met 1 of 2 spelers (Q 18-12).
     this.input.keyboard.on('keydown-SHIFT', (e) => { if (!e.repeat) this.terug(); });
     this.weg = false;
