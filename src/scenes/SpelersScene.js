@@ -23,7 +23,7 @@ export class SpelersScene extends Phaser.Scene {
     this.add.rectangle(0, 0, BREEDTE, HOOGTE, 0x1a1423).setOrigin(0);
     const gloed = this.add.graphics();
     for (let i = 0; i < 6; i++) gloed.fillStyle(0x3b2a52, 0.18).fillEllipse(BREEDTE / 2, HOOGTE / 2 + 10, 420 - i * 50, 200 - i * 26);
-    const kop = this.add.text(BREEDTE / 2, 6, 'MET HOEVEEL SPELERS?', {
+    const kop = this.add.text(BREEDTE / 2 - 30, 6, 'MET HOEVEEL SPELERS?', {
       fontFamily: 'monospace', fontSize: '12px', color: '#ffe14a', stroke: '#1a1423', strokeThickness: 3,
     }).setOrigin(0.5, 0).setScale(1.4).setAlpha(0);
     this.tweens.add({ targets: kop, scale: 1, alpha: 1, duration: 300, ease: 'Back.out' });
@@ -42,7 +42,8 @@ export class SpelersScene extends Phaser.Scene {
     });
     // Volledig scherm (Q 18-12): knopje rechtsboven, of F.
     if (maakVolschermKnop(this, BREEDTE - 16, 16)) {
-      this.add.text(BREEDTE - 16, 29, 'F', { fontFamily: 'monospace', fontSize: '6px', color: '#f2b33d' }).setOrigin(0.5, 0);
+      this.add.text(BREEDTE - 30, 16, 'VOLLEDIG SCHERM (F)', { fontFamily: 'monospace', fontSize: '6px', color: '#f2b33d', backgroundColor: 'rgba(26,20,35,0.9)', padding: { x: 2, y: 1 } })
+        .setOrigin(1, 0.5).setDepth(94).setInteractive({ useHandCursor: true }).on('pointerdown', () => wisselVolScherm());
     }
     this.input.keyboard.on('keydown-F', () => { if (kanVolScherm()) wisselVolScherm(); });
     this.weg = false;

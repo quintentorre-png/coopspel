@@ -67,7 +67,10 @@ export function alsApp() {
 
 export function kanVolScherm() {
   const e = elem();
-  return !alsApp() && !!(e.requestFullscreen || e.webkitRequestFullscreen) && (doc.fullscreenEnabled || doc.webkitFullscreenEnabled);
+  // Losse eindgevecht (?statusquo, Q 18-12): de knop altijd laten zien als de browser het kan, ook als het venster
+  // op de Mac al groot staat (groene knop) of als app draait. Dan verdwijnen ook de balken van de browser.
+  const altijd = new URLSearchParams(location.search).has('statusquo');
+  return (altijd || !alsApp()) && !!(e.requestFullscreen || e.webkitRequestFullscreen) && (doc.fullscreenEnabled || doc.webkitFullscreenEnabled);
 }
 
 export function isVolScherm() {
