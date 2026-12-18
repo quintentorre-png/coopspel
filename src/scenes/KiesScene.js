@@ -7,6 +7,9 @@ import { FIGUREN, VOLGORDE, huidigeFiguur, bewaarFiguur, kiesAnim, zetFiguurAnim
 import { voeten } from '../systems/Drietal.js';
 import { luisterNaarToetsen } from '../kaart/toetsen.js';
 import { geluid } from '../geluid/Geluid.js';
+import { aantalSpelers, figuur2, bewaarFiguur2, KLEUR, KLEURNR } from '../systems/TweeSpelers.js';
+import { speler2, speler2Pad } from '../systems/Controller.js';
+import { kamer } from '../samen/Kamer.js';
 
 const VAK = { b: 124, top: 30, onder: 196 };
 const GEZIEN = 'coopspel_kies_gezien';
@@ -23,7 +26,9 @@ export class KiesScene extends Phaser.Scene {
   constructor() { super('kies'); }
 
   // naar: meteen dit level na het kiezen (het losse eindgevecht, ?statusquo).
-  init(data) { this.los = !!(data && data.los); this.naar = data && data.naar; }
+  init(data) { this.los = !!(data && data.los); this.naar = data && data.naar;
+    // Twee spelers (Q 18-12): allebei een eigen figuur kiezen, speler 1 geel en speler 2 roze. Niet in het losse eindgevecht.
+    this.twee = aantalSpelers() === 2 && !this.naar && !kamer.aan; }
 
   create() {
     this.cameras.main.fadeIn(250, 0, 0, 0);
@@ -44,14 +49,71 @@ export class KiesScene extends Phaser.Scene {
     this.keuze = VOLGORDE.indexOf(huidigeFiguur(this));
     if (this.keuze < 0) this.keuze = 0;
     this.vakken = VOLGORDE.map((id, i) => this.maakVak(id, i));
+    this.vast1 = false; this.vast2 = false;
+    if (this.twee) {
+      this.keuze2 = VOLGORDE.indexOf(figuur2(VOLGORDE[this.keuze]));
+      this.p2rand = this.add.graphics().setDepth(6);
+      this.labels = [1, 2].map((nr) => this.add.text(0, VAK.onder + 9, `SPELER ${nr}`, {
+        fontFamily: 'monospace', fontSize: '7px', fontStyle: 'bold', color: KLEUR[nr], stroke: '#1a1423', strokeThickness: 3,
+        padding: { x: 3, y: 1 },
+      }).setOrigin(0.5).setDepth(8));
+      speler2Pad(true);
+      this.events.once('shutdown', () => speler2Pad(false));
+      this.vorige2 = {};
+    }
     this.toon();
 
     luisterNaarToetsen(this, {
       doorgaan: () => this.kies(),
       volgende: () => this.ga(1),
       vorige: () => this.ga(-1),
+      terug: () => this.terug(),
     });
+    // Rondje (op het toetsenbord shift) = terug naar het menu met 1 of 2 spelers (Q 18-12).
+    this.input.keyboard.on('keydown-SHIFT', (e) => { if (!e.repeat) this.terug(); });
     this.weg = false;
+  }
+
+  // Terug naar het allereerste menu (1 of 2 spelers) op het titelscherm.
+  terug() {
+    if (this.weg || this.naar) return;
+    this.weg = true;
+    geluid.effect('springen', { toon: 0.8, volume: 0.25 });
+    this.cameras.main.fadeOut(220, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('titel'));
+  }
+
+  // Speler 2 met zijn controller: links/rechts, kruisje of vierkant = kiezen, rondje = terug.
+  update() {
+    if (!this.twee || this.weg) return;
+    const w = speler2.wil; const v = this.vorige2;
+    const net = (k) => w[k] && !v[k];
+    if (net('links') || net('omhoog')) this.ga2(-1);
+    else if (net('rechts') || net('omlaag')) this.ga2(1);
+    else if (net('spatie') || net('x')) this.kies2();
+    else if (net('shift') || net('esc')) this.terug();
+    this.vorige2 = { ...w };
+  }
+
+  ga2(stap) {
+    if (this.vast2) return;
+    let k = this.keuze2;
+    do k = (k + stap + VOLGORDE.length) % VOLGORDE.length; while (this.vast1 && k === this.keuze);
+    this.keuze2 = k;
+    geluid.effect('springen', { toon: 1.7, volume: 0.25 });
+    this.toon();
+  }
+
+  // Speler 2 kiest (of zet zijn keuze weer los). Nooit dezelfde figuur als speler 1.
+  kies2() {
+    if (this.vast2) { this.vast2 = false; this.toon(); return; }
+    if (this.vast1 && this.keuze2 === this.keuze) return;
+    this.vast2 = true;
+    geluid.effect('munt', { toon: 1.5 });
+    const v = this.vakken[this.keuze2];
+    this.tweens.add({ targets: v.sp, y: v.sp.y - 8, duration: 140, yoyo: true });
+    this.toon();
+    if (this.vast1) this.allebeiGekozen();
   }
 
   maakVak(id, i) {
@@ -92,24 +154,59 @@ export class KiesScene extends Phaser.Scene {
   }
 
   ga(stap) {
-    if (this.weg) return;
-    this.keuze = (this.keuze + stap + VOLGORDE.length) % VOLGORDE.length;
+    if (this.weg || this.vast1) return;
+    let k = this.keuze;
+    do k = (k + stap + VOLGORDE.length) % VOLGORDE.length; while (this.twee && this.vast2 && k === this.keuze2);
+    this.keuze = k;
     geluid.effect('springen', { toon: 1.4, volume: 0.25 });
     this.toon();
   }
 
   toon() {
+    if (this.twee) this.toonTwee();
     this.vakken.forEach((v, i) => {
-      const aan = i === this.keuze;
-      v.rand.setStrokeStyle(aan ? 2 : 1, aan ? 0xffe14a : 0x5a4a6e).setFillStyle(aan ? 0x3b2a52 : 0x2a2038, 0.92);
+      const aan = i === this.keuze || (this.twee && i === this.keuze2);
+      if (!this.twee) v.rand.setStrokeStyle(aan ? 2 : 1, aan ? 0xffe14a : 0x5a4a6e).setFillStyle(aan ? 0x3b2a52 : 0x2a2038, 0.92);
       const k = kiesAnim(this, v.id, aan ? 'lopen' : 'stil', true);
       if (k && (!v.sp.anims.currentAnim || v.sp.anims.currentAnim.key !== k)) { v.sp.play(k); voeten(v.sp); }
       v.sp.setAlpha(aan ? 1 : 0.6);
     });
   }
 
+  // Twee spelers: speler 1 geel, speler 2 roze. Een rand om het vak waar je staat (staan jullie op hetzelfde vak:
+  // geel buiten, roze binnen) en onderin SPELER 1 / SPELER 2. Gekozen = het label wordt een vol blokje.
+  toonTwee() {
+    const g = this.p2rand; g.clear();
+    const h = VAK.onder - VAK.top;
+    this.vakken.forEach((v, i) => {
+      const p1 = i === this.keuze; const p2 = i === this.keuze2;
+      v.rand.setStrokeStyle(1, 0x5a4a6e).setFillStyle(p1 || p2 ? 0x3b2a52 : 0x2a2038, 0.92);
+      const x = v.rand.x - VAK.b / 2; const y = VAK.top;
+      if (p1) g.lineStyle(2, KLEURNR[1], 1).strokeRect(x, y, VAK.b, h);
+      if (p2) g.lineStyle(2, KLEURNR[2], 1).strokeRect(x + (p1 ? 3 : 0), y + (p1 ? 3 : 0), VAK.b - (p1 ? 6 : 0), h - (p1 ? 6 : 0));
+    });
+    [[1, this.keuze, this.vast1], [2, this.keuze2, this.vast2]].forEach(([nr, k, vast], j) => {
+      const l = this.labels[nr - 1];
+      const zelfde = this.keuze === this.keuze2;
+      l.setPosition(this.vakken[k].rand.x + (zelfde ? (j ? 26 : -26) : 0), VAK.onder + 9);
+      l.setColor(vast ? '#1a1423' : KLEUR[nr]).setBackgroundColor(vast ? KLEUR[nr] : 'rgba(0,0,0,0)')
+        .setStroke('#1a1423', vast ? 0 : 3);
+    });
+  }
+
   kies() {
     if (this.weg) return;
+    if (this.twee) {
+      if (this.vast1) { this.vast1 = false; this.toon(); return; }   // nog een keer = keuze weer los
+      if (this.vast2 && this.keuze === this.keuze2) return;
+      this.vast1 = true;
+      geluid.effect('munt', { toon: 1.2 });
+      const v = this.vakken[this.keuze];
+      this.tweens.add({ targets: v.sp, y: v.sp.y - 8, duration: 140, yoyo: true });
+      this.toon();
+      if (this.vast2) this.allebeiGekozen();
+      return;
+    }
     this.weg = true;
     const id = VOLGORDE[this.keuze];
     bewaarFiguur(this, id);
@@ -129,6 +226,22 @@ export class KiesScene extends Phaser.Scene {
     });
   }
 }
+
+// Twee spelers: allebei gekozen, dan samen door naar de kaart.
+KiesScene.prototype.allebeiGekozen = function allebeiGekozen() {
+  if (this.weg) return;
+  this.weg = true;
+  const id = VOLGORDE[this.keuze];
+  bewaarFiguur(this, id);
+  bewaarFiguur2(VOLGORDE[this.keuze2]);
+  try { localStorage.setItem(GEZIEN, '1'); } catch (e) { /* alleen deze sessie */ }
+  zetFiguurAnims(this, id);
+  this.cameras.main.flash(160, 255, 244, 176);
+  this.time.delayedCall(550, () => {
+    this.cameras.main.fadeOut(300, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(this.los ? 'level' : 'kaart', this.los ? { level: 'nieuwwest' } : undefined));
+  });
+};
 
 function ster(g, x, y, kleur) {
   g.fillStyle(kleur, 1).fillPoints([

@@ -117,11 +117,13 @@ function definitie(art, id, sleutel) {
   return art.anims && art.anims[sleutel];
 }
 
-function maak(scene, sleutel, def, frames) {
-  if (scene.anims.exists(sleutel)) scene.anims.remove(sleutel);
+// doel: waar de animatie komt. Normaal de scène (voor iedereen); bij speler 2 alleen op zijn eigen sprite
+// (sprite.anims), want die speelt een andere figuur met dezelfde namen (held_lopen, ...). Zie TweeSpelers.js.
+function maak(scene, sleutel, def, frames, doel = scene.anims) {
+  if (doel.exists(sleutel)) doel.remove(sleutel);
   if (!def || !scene.textures.exists(def.strook)) return false;
   const [van, tot] = def.frames;
-  scene.anims.create({
+  doel.create({
     key: sleutel,
     frames: scene.anims.generateFrameNumbers(def.strook, frames ? { frames } : { start: van, end: tot ?? van }),
     frameRate: def.fps || 8,
@@ -131,25 +133,28 @@ function maak(scene, sleutel, def, frames) {
 }
 
 // Alle held_/heldz_-animaties opnieuw maken voor deze figuur. Geeft true als het gelukt is.
-export function zetFiguurAnims(scene, id) {
+// sprite: alleen voor die ene sprite (speler 2), anders voor de hele scène.
+export function zetFiguurAnims(scene, id, sprite = null) {
+  const doel = sprite ? sprite.anims : scene.anims;
   const art = meldSchaal(scene);
   if (!art || !art.anims) return false;
   const sleutels = new Set(Object.keys(art.anims).filter((k) => /^heldz?_/.test(k)));
   Object.values(DATA).forEach((f) => Object.keys(f.anims).forEach((k) => sleutels.add(k)));
   Object.values(VUIST_DATA).forEach((f) => Object.keys(f.anims).forEach((k) => sleutels.add(k)));
-  sleutels.forEach((k) => maak(scene, k, definitie(art, id, k)));
+  sleutels.forEach((k) => maak(scene, k, definitie(art, id, k), undefined, doel));
   // Bliksem: mikken en de worp (zie Bliksemschot.js). De held gebruikt beeld 8 tot 10 van heldz_werpen.
   const werp = definitie(art, id, 'heldz_werpen');
   const speer = id !== 'sterk' && DATA[id] ? DATA[id].speer : { mikken: [8], worp: [8, 9, 10] };
   // De flurry van De Snelle: de vierde stoot van de combo (Q 2-12).
   const fl = FIGUREN[id] && FIGUREN[id].flurry;
-  if (fl && DATA[id] && !(VUIST_DATA[id] && VUIST_DATA[id].anims.heldz_slag4)) maak(scene, 'heldz_slag4', { strook: `fig_${id}_za`, frames: [0], fps: Math.round(fl.beelden.length / (fl.ms / 1000)), herhaal: false }, fl.beelden);
+  if (fl && DATA[id] && !(VUIST_DATA[id] && VUIST_DATA[id].anims.heldz_slag4)) maak(scene, 'heldz_slag4', { strook: `fig_${id}_za`, frames: [0], fps: Math.round(fl.beelden.length / (fl.ms / 1000)), herhaal: false }, fl.beelden, doel);
+  else if (sprite && doel.exists('heldz_slag4')) doel.remove('heldz_slag4');
   const eigen = (VUIST_DATA[id] && VUIST_DATA[id].anims) || {};   // De Snelle: eigen oplaadstoot (Q 4-12)
   if (werp && !eigen.heldz_speerworp) {
-    maak(scene, 'heldz_mikken', { ...werp, fps: 1, herhaal: true }, speer.mikken);
-    maak(scene, 'heldz_speerworp', { ...werp, fps: 18, herhaal: false }, speer.worp);
+    maak(scene, 'heldz_mikken', { ...werp, fps: 1, herhaal: true }, speer.mikken, doel);
+    maak(scene, 'heldz_speerworp', { ...werp, fps: 18, herhaal: false }, speer.worp, doel);
   }
-  scene.registry.set('figuurAnims', id);
+  if (!sprite) scene.registry.set('figuurAnims', id);
   return true;
 }
 

@@ -33,7 +33,7 @@ class Maatjes {
 
   get uit() {
     const lv = this.scene;
-    if (kamer.aan || lv.levelData.geenMaatjes || (lv.lvl && lv.lvl.geenWissel)) return true;
+    if (kamer.aan || lv.speler2 || lv.levelData.geenMaatjes || (lv.lvl && lv.lvl.geenWissel)) return true;
     // level.wisselVanaf (tegel): pas vanaf daar kun je wisselen (Nieuw-West: het oefenplein, Q 2-12).
     const vanaf = lv.levelData.wisselVanaf;
     return vanaf !== undefined && (!lv.held || lv.held.x < vanaf * T);

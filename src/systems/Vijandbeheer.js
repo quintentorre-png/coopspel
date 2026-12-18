@@ -84,6 +84,14 @@ export class Vijandbeheer {
       [...s.projectielen].forEach((p) => p.active && p.x > grens && p.x < totX && p.weg());
     }
 
+    this.raakHeld(dt);
+    this.donker.setAlpha(Phaser.Math.Linear(this.donker.alpha, s.donkerte, 0.1));
+  }
+
+  // Wat de held zelf raakt: meerijden, projectielen en asfalt. Apart, zodat speler 2 het ook krijgt (TweeSpelers.js).
+  raakHeld(dt) {
+    const s = this.scene;
+    const held = s.held;
     // Meerijden op iets waar je op staat (bijvoorbeeld een kolenkarretje).
     this.lijst.forEach((v) => {
       if (!v.soort.draagbaar || !v.active) return;
@@ -111,8 +119,6 @@ export class Vijandbeheer {
         }
       });
     }
-
-    this.donker.setAlpha(Phaser.Math.Linear(this.donker.alpha, s.donkerte, 0.1));
   }
 
   // De slag van de held raakt vijanden en projectielen.

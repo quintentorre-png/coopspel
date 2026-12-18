@@ -10,6 +10,8 @@ import { kamer } from '../samen/Kamer.js';
 import { wisOpslag } from '../systems/Ontgrendel.js';
 import { toonVraag } from '../ui/Vraag.js';
 import { maakAppknop } from '../ui/Appvraag.js';
+import { aantalSpelers, zetAantalSpelers, KLEUR, KLEURNR } from '../systems/TweeSpelers.js';
+import { geluid } from '../geluid/Geluid.js';
 
 export class TitelScene extends Phaser.Scene {
   constructor() { super('titel'); }
@@ -65,14 +67,11 @@ export class TitelScene extends Phaser.Scene {
     });
 
     const opTelefoon = this.sys.game.device.input.touch;
-    const start = this.add.text(BREEDTE - 92, HOOGTE - 22, opTelefoon ? 'TIK OM TE STARTEN' : 'DRUK OP SPATIE', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#f2b33d', fontStyle: 'bold',
-      backgroundColor: 'rgba(26,20,35,0.85)', padding: { x: 6, y: 3 },
-    }).setOrigin(0.5).setAlpha(0);
-    this.add.text(BREEDTE - 92, HOOGTE - 42, 'Vecht voor een nieuwe economie', {
+    this.ondertitel = this.add.text(BREEDTE - 92, HOOGTE - 52, 'Vecht voor een nieuwe economie', {
       fontFamily: 'monospace', fontSize: '7px', color: '#efeae0', backgroundColor: 'rgba(26,20,35,0.7)', padding: { x: 4, y: 2 },
     }).setOrigin(0.5);
-    this.time.delayedCall(1600, () => this.tweens.add({ targets: start, alpha: { from: 1, to: 0.3 }, duration: 550, yoyo: true, repeat: -1 }));
+    // Het allereerste menu (Q 18-12): 1 SPELER of 2 SPELERS. Pijltjes links/rechts, spatie (kruisje) = kiezen.
+    this.maakSpelersMenu();
 
     maakVolschermKnop(this, BREEDTE - 14, 14);   // volledig scherm (Q 1-12; niet op iPhone of als app)
     // Ranglijst (Q 1-12): bekerknop rechtsboven, of R / pijl omhoog. ?ranglijst opent hem meteen.
@@ -86,7 +85,11 @@ export class TitelScene extends Phaser.Scene {
     // Speel als app (Q 2-12): op telefoon vraagt het titelscherm of je het spel op je beginscherm zet.
     maakAppknop(this, 8, HOOGTE - 22);
 
-    luisterNaarToetsen(this, { doorgaan: () => this.verder() });
+    luisterNaarToetsen(this, {
+      doorgaan: () => this.verder(),
+      volgende: () => this.kiesSpelers(2),
+      vorige: () => this.kiesSpelers(1),
+    });
     this.input.on('pointerdown', (p, dingen) => { if (!dingen || !dingen.length) this.verder(); });
     this.weg = false;
   }
@@ -114,9 +117,61 @@ export class TitelScene extends Phaser.Scene {
     this.tweens.add({ targets: m, alpha: 0, delay: 1400, duration: 500, onComplete: () => m.destroy() });
   }
 
+  // Twee knoppen naast elkaar, met de hoofdjes van de figuren erop: één bij 1 SPELER, twee bij 2 SPELERS.
+  maakSpelersMenu() {
+    this.spelers = aantalSpelers();
+    const y = HOOGTE - 24;
+    const knop = (n, x) => {
+      const c = this.add.container(x, y + 30).setDepth(50).setAlpha(0);
+      const vak = this.add.rectangle(0, 0, 72, 38, 0x1a1423, 0.88).setStrokeStyle(1, 0x5a4a6e);
+      const koppen = n === 1
+        ? [this.add.image(0, -7, 'kop_ver')]
+        : [this.add.image(-9, -7, 'kop_ver'), this.add.image(9, -7, 'kop_snel')];
+      const rand = koppen.map((k, i) => this.add.rectangle(k.x, k.y + 11, 14, 2, n === 1 ? KLEURNR[1] : KLEURNR[i + 1]));
+      const tekst = this.add.text(0, 10, n === 1 ? '1 SPELER' : '2 SPELERS', {
+        fontFamily: 'monospace', fontSize: '9px', fontStyle: 'bold', color: '#f2b33d', stroke: '#1a1423', strokeThickness: 2,
+      }).setOrigin(0.5, 0.5);
+      c.add([vak, ...koppen, ...rand, tekst]);
+      vak.setInteractive({ useHandCursor: true }).on('pointerdown', (p, lx, ly, e) => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (this.spelers === n) this.verder(); else this.kiesSpelers(n);
+      });
+      this.tweens.add({ targets: c, y, alpha: 1, duration: 420, delay: 1250 + n * 120, ease: 'Back.easeOut' });
+      return { n, c, vak, koppen, tekst };
+    };
+    this.knoppen = [knop(1, BREEDTE - 130), knop(2, BREEDTE - 52)];
+    this.time.addEvent({ delay: 16, loop: true, callback: () => {
+      const t = this.time.now;
+      this.knoppen.forEach((k) => k.koppen.forEach((kop, i) => { kop.y = -7 + (k.n === this.spelers ? Math.round(Math.sin(t / 160 + i * 1.6) * 1.5) : 0); }));
+    } });
+    this.toonSpelers();
+  }
+
+  kiesSpelers(n) {
+    if (this.weg || this.vraag || this.spelers === n) return;
+    this.spelers = n;
+    geluid.effect('springen', { toon: 1.4, volume: 0.25 });
+    this.toonSpelers();
+  }
+
+  toonSpelers() {
+    this.knoppen.forEach((k) => {
+      const aan = k.n === this.spelers;
+      k.vak.setStrokeStyle(aan ? 2 : 1, aan ? 0xffe14a : 0x5a4a6e).setFillStyle(aan ? 0x3b2a52 : 0x1a1423, 0.9);
+      k.tekst.setColor(aan ? '#ffe14a' : '#9a8fae');
+      k.koppen.forEach((kop) => kop.setAlpha(aan ? 1 : 0.55));
+      k.c.setScale(aan ? 1.06 : 1);
+    });
+    // Met 2 spelers: even zeggen dat speler 2 een controller nodig heeft (Q 18-12).
+    if (this.spelers === 2) this.ondertitel.setText('Speler 2 speelt met controller').setColor(KLEUR[2]);
+    else this.ondertitel.setText('Vecht voor een nieuwe economie').setColor('#efeae0');
+  }
+
   verder() {
     if (this.weg || this.vraag) return;
     this.weg = true;
+    zetAantalSpelers(this.spelers || 1);
+    geluid.effect('munt', { toon: 1.2 });
     // Eerst je naam (Q, 1-12), dan kies je je figuur (Q 1-12), dan naar de kaart.
     // Zit je al in een kamer (link van een vriend), dan weten we je naam al.
     if (kamer.aan && haalNaam()) { this.naarKeuze(); return; }

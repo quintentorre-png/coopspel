@@ -38,6 +38,7 @@ import { openRanglijst } from './RanglijstScene.js';
 import { onthoudVeiligePlek, valtInWater, startVerdrinken, veiligBij, houdUitWater } from '../systems/Verdrinken.js';
 import { muziekVoorLevel } from '../geluid/Muziekregie.js';
 import { gaNaar, laadVooruit, volgendeDelen } from '../systems/Wissel.js';
+import { maakSpeler2, leesSpeler2, werkSpeler2Bij, speler2Drukt, houdSpeler2Stil, speler1Uit, speler1LigtUit, knuffelSpeler2 } from '../systems/TweeSpelers.js';
 
 // Besturing zonder knoppen (Arena West: tijdens het aftellen).
 const Arenaloos = { net: () => false, vast: () => false, los: () => false };
@@ -177,6 +178,10 @@ export class LevelScene extends Phaser.Scene {
       this.time.delayedCall(900, () => this.levelKlaar('', true));
     }
 
+    // Twee spelers op één scherm (Q 18-12): speler 2 naast je (systems/TweeSpelers.js).
+    this.allebeiUit = false;
+    maakSpeler2(this);
+
     const cam = this.cameras.main;
     this.zetKamer(this.held.x);
     // Horizontaal zit de camera strak vast aan de held (lerp 1): anders schuift de held
@@ -202,6 +207,7 @@ export class LevelScene extends Phaser.Scene {
     // Aanraakknoppen eerst uitlezen, anders reageert de telefoon een beeldje later dan het toetsenbord.
     if (this.hud && this.hud.knoppen) this.hud.knoppen.bijwerken();
     b.bijwerken();
+    leesSpeler2(this);
     this.physics.world.gravity.y = WERELD.ZWAARTEKRACHT;
 
     if (this.inGesprek) {
@@ -225,7 +231,8 @@ export class LevelScene extends Phaser.Scene {
         });
       }
       // filmBezig: een filmpje zonder tekstvak (bijv. Mister Money), dan doen de knoppen even niks.
-      if (!this.filmBezig && (b.net('spring') || b.net('sla') || b.net('omhoog') || this.hud.getikt)) this.hud.dialoog.verder();
+      houdSpeler2Stil(this);
+      if (!this.filmBezig && (b.net('spring') || b.net('sla') || b.net('omhoog') || speler2Drukt(this) || this.hud.getikt)) this.hud.dialoog.verder();
       this.hud.getikt = false;
       return;
     }
@@ -247,6 +254,16 @@ export class LevelScene extends Phaser.Scene {
     const held = this.held;
 
     if (this.doorDeur) return;
+    // Twee spelers: speler 1 ligt even uit. Speler 2 en de vijanden gaan door (systems/TweeSpelers.js).
+    if (speler1LigtUit(this, dt)) {
+      werkSpeler2Bij(this, dt);
+      this.vijanden.bijwerken(dt);
+      if (this.baas) this.baas.bijwerken(dt);
+      this.systemen.forEach((sys) => sys.bijwerken && sys.bijwerken(dt));
+      if (this.allebeiUit && KO_AAN()) { this.hud.werkBij(); startKnockout(this); } else if (this.allebeiUit) this.herstart();
+      this.werkAchtergrondBij(this.cameras.main);
+      return;
+    }
     // Arena West (src/arena): tijdens aftellen, uitslag of als je uit bent staat de held stil.
     if (this.arena && this.arena.houdtHeldVast()) {
       // Geen knoppen: de held staat stil (of ligt, als hij uit is), maar valt en landt gewoon.
@@ -378,7 +395,7 @@ export class LevelScene extends Phaser.Scene {
     if (b.net('sla') && held.probeerSlag() && !held.gooitNu) this.controleerSlag();
     else if (held.slaat && !held.gooitNu) this.controleerSlag();
     // Omlaag bij een vriendelijk iemand: altijd een knuffel, ook met het zwaard (Q, 1-12).
-    if (b.net('omlaag') && held.opGrond && !held.knuffelt && !held.slaat && !held.glijdt && held.dashSlagTijd <= 0) {
+    if (b.net('omlaag') && held.opGrond && !held.knuffelt && !held.slaat && !held.glijdt && held.dashSlagTijd <= 0 && !knuffelSpeler2(this)) {
       const vriend = this.vijanden.zoekVriend(held.knuffelVlak) || this.zoekPersoon(held.knuffelVlak);
       if (vriend && held.knuffelNu()) {
         held.kijkt = vriend.x < held.x ? -1 : 1;
@@ -393,6 +410,7 @@ export class LevelScene extends Phaser.Scene {
     werkBoemerangBij(this, dt);
     werkHaakBij(this, dt);
     this.vijanden.controleerAanraking();
+    werkSpeler2Bij(this, dt);   // twee spelers: nu is speler 2 aan de beurt
 
     // Stuiteren op een doos: het brede vlak onder de voeten telt.
     if (held.pogo && held.body.velocity.y > -20) {
@@ -422,7 +440,7 @@ export class LevelScene extends Phaser.Scene {
       this.naarCheckpoint();
     }
     if (this.lvl.oneindigLeven && held.levens < 1) { held.levens = this.maxLevens; this.hud.werkBij(); }
-    if (this.arena) { if (held.levens <= 0) this.arena.ikUit(); } else if (held.levens <= 0) { if (KO_AAN()) { this.hud.werkBij(); startKnockout(this); } else this.herstart(); }
+    if (this.arena) { if (held.levens <= 0) this.arena.ikUit(); } else if (held.levens <= 0 && !speler1Uit(this)) { if (KO_AAN()) { this.hud.werkBij(); startKnockout(this); } else this.herstart(); }
 
     this.werkAchtergrondBij(this.cameras.main);
   }

@@ -34,7 +34,7 @@ function gooi(scene, held, ronde) {
   const beeld = scene.add.image(x, y, scene.textures.exists('item_ver') ? 'item_ver' : 'munt').setDepth(14);
   const s = {
     beeld, x, y, rx: omhoog ? 0 : kant, ry: omhoog ? -1 : 0, weg: 0, max: omhoog ? HEEN.OMHOOG : HEEN.AFSTAND,
-    terug: false, tijd: 0, vlak: new Phaser.Geom.Rectangle(0, 0, 18, 12), kracht: 1,
+    held, terug: false, tijd: 0, vlak: new Phaser.Geom.Rectangle(0, 0, 18, 12), kracht: 1,
     snel: ((held.fig && held.fig.worp) || 1) * (scene.levelData && scene.levelData.pvp ? PVP_SNEL : 1),   // De Schutter: 0,8x zo snel (Q 2-12), in de PvP-arena nog langzamer (Q 13-12)
   };
   scene.schijven.push(s);
@@ -44,8 +44,8 @@ function gooi(scene, held, ronde) {
 // Elke frame vanuit LevelScene.
 export function werkBoemerangBij(scene, dt) {
   if (!scene.schijven || !scene.schijven.length) return;
-  const held = scene.held;
   scene.schijven.forEach((s) => {
+    const held = s.held && s.held.active ? s.held : scene.held;   // twee spelers: de schijf gaat terug naar wie hem gooide
     s.tijd += dt * 1000;
     if (!s.terug) {
       // Heen: snel weg, op het eind even afremmen.

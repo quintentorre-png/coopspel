@@ -52,6 +52,14 @@ let gestart = false;
 
 export const controllerAan = () => aantal > 0;
 
+// Twee spelers op één scherm (Q 18-12, zie TweeSpelers.js). Staat 'speler2Pad' aan (in een level en op het
+// keuzescherm met 2 spelers), dan drukt één controller geen toetsen meer in maar is die van speler 2:
+//   twee controllers: de eerste = speler 1 (net als het toetsenbord), de tweede = speler 2
+//   één controller:   die is van speler 2 (speler 1 speelt dan op het toetsenbord)
+// Wat speler 2 nu indrukt staat in speler2.wil (zelfde namen als hierboven: links, spatie, x, shift, ...).
+export const speler2 = { pad: false, wil: {}, heeft: false };
+export function speler2Pad(aan) { speler2.pad = !!aan; if (!aan) { speler2.wil = {}; speler2.heeft = false; } }
+
 function stuur(type, naam) {
   const [key, code, keyCode] = T[naam];
   const e = new KeyboardEvent(type, { key, code, bubbles: true, cancelable: true });
@@ -104,7 +112,14 @@ function tik() {
   const html = a && a.offsetParent !== null && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)
     || (a.tagName === 'BUTTON' && !!a.closest('.samenscherm, #naamvraag')));
   const wil = {};
-  pads.forEach((p) => Object.assign(wil, lees(p)));
+  let eigen = pads;
+  if (speler2.pad && pads.length) {
+    const p2 = pads.length >= 2 ? pads[1] : pads[0];
+    speler2.wil = lees(p2);
+    speler2.heeft = true;
+    eigen = pads.filter((p) => p !== p2);
+  } else if (speler2.heeft) { speler2.wil = {}; speler2.heeft = false; }
+  eigen.forEach((p) => Object.assign(wil, lees(p)));
   if (html) {
     bedienHtml(a, wil);
     // Alles loslaten, en wat nog vastgehouden wordt stil bijhouden: daarna telt het pas bij een nieuwe druk.

@@ -148,6 +148,8 @@ function toonCode(verder) {
 // De eerste keer op de kaart (Q 3-12): je kunt alleen spelen of samen.
 const UITLEG_GEZIEN = 'coopspel_samenuitleg';
 export function toonSamenUitleg(opSamen, opDicht) {
+  // Met twee spelers op één scherm (Q 18-12, TweeSpelers.js) speel je al samen: dan deze vraag niet.
+  try { if (sessionStorage.getItem('coopspel_spelers') === '2') return false; } catch (e) { /* gewoon tonen */ }
   try { if (localStorage.getItem(UITLEG_GEZIEN)) return false; localStorage.setItem(UITLEG_GEZIEN, '1'); } catch (e) { return false; }
   kortScherm('samenuitleg', `
       <div class="kop">ALLEEN OF SAMEN?</div>
