@@ -1,4 +1,5 @@
-// Twee spelers op één scherm (Q 18-12). Op het titelscherm kies je eerst 1 SPELER of 2 SPELERS.
+// Twee spelers op één scherm (Q 18-12). ALLEEN op de losse link van het eindgevecht (?statusquo, escape room):
+// daar kies je eerst 1 SPELER of 2 SPELERS (SpelersScene). Het gewone spel blijft voor 1 speler.
 // Met 2 spelers kiezen jullie allebei een figuur (nooit dezelfde): speler 1 geel, speler 2 roze.
 //
 // Besturing: speler 1 speelt zoals altijd (toetsenbord of de eerste controller). Speler 2 speelt met een
@@ -13,7 +14,7 @@
 // Hoe: speler 2 is een tweede Held met zijn eigen animaties (op de sprite zelf, zelfde namen als de held).
 // Elke frame zet TweeSpelers even speler 2 op de plek van de held (scene.held, scene.besturing en de
 // toestand van bliksem, schild en haak), laat dezelfde code draaien als voor speler 1, en zet alles terug.
-// Testen: ?level=oost1&twee (&figuur2=snel). Speler 2 zonder controller kan niet; in de test zet je een nep-controller.
+// Testen: ?statusquo, of ?level=oost1&twee (&figuur2=snel). Speler 2 zonder controller kan niet; in de test zet je een nep-controller.
 import { Held } from '../objects/Held.js';
 import { FIGUREN, VOLGORDE, zetFiguurAnims } from './Figuren.js';
 import { speler2, speler2Pad } from './Controller.js';
@@ -24,6 +25,7 @@ import { werkSchildstootBij } from './Schildstoot.js';
 import { werkBliksemBij } from './Bliksemschot.js';
 import { werkHaakBij } from './Rankenhaak.js';
 import { geluid } from '../geluid/Geluid.js';
+import { werkLeegteBij, werkGrondBij } from '../objects/baas/sqLeegte.js';
 
 export const KLEUR = { 1: '#ffe14a', 2: '#ff6f9c' };
 export const KLEURNR = { 1: 0xffe14a, 2: 0xff6f9c };
@@ -35,6 +37,7 @@ const zoek = () => new URLSearchParams(location.search);
 
 export function aantalSpelers() {
   if (zoek().has('twee')) return 2;
+  if (!zoek().has('statusquo')) return 1;
   try { return sessionStorage.getItem(MODUS) === '2' ? 2 : 1; } catch (e) { return 1; }
 }
 export function zetAantalSpelers(n) {
@@ -118,6 +121,7 @@ export function maakSpeler2(scene) {
   // Door een deur: speler 2 komt meteen mee.
   const deur = () => terug(scene, false);
   scene.events.on('doorDeur', deur);
+  koppelStatusQuo(scene);
   speler2Pad(true);
   scene.events.once('shutdown', () => {
     scene.events.off('postupdate', zet);
@@ -299,4 +303,47 @@ function staOp(scene, h, p, sleutel) {
   scene.hartjes(h.x, h.body.top - 4, 5);
   geluid.effect('munt', { toon: 1.3 });
   if (scene.hud) scene.hud.werkBij();
+}
+
+// Status Quo (het losse eindgevecht) vecht tegen jullie allebei. Bij elke nieuwe aanval kiest hij om de beurt
+// speler 1 of speler 2 als doelwit (wie er nog staat). Wat hij doet (golf, zweep, maskers, pieken, aanraken)
+// raakt jullie allebei: na zijn gewone beurt kijkt hij nog een keer, zonder te bewegen, of hij de ander raakt.
+function koppelStatusQuo(scene) {
+  const sq = scene.baas;
+  if (!sq || typeof sq.werkDingenBij !== 'function' || typeof sq.startActie !== 'function') return;
+  const p = scene.speler2; const h1 = scene.speler1; const h2 = p.held;
+  // De fase-tekst linksboven een rijtje lager: daar staan nu de hartjes van speler 2.
+  if (sq.faseTekst) sq.faseTekst.setY(sq.faseTekst.y + 10);
+  // De muren van de arena houden speler 2 ook tegen.
+  if (sq.hek) scene.physics.add.collider(h2, sq.hek);
+  if (sq.rechts) scene.physics.add.collider(h2, sq.rechts);
+  const staat = (h) => h.active && h.levens > 0 && !(h === h1 ? p.uit1 > 0 : p.uit > 0);
+  let doel = h1; let beurt = 0;
+  const kies = () => {
+    const wie = [h1, h2].filter(staat);
+    doel = wie.length ? wie[beurt++ % wie.length] : h1;
+  };
+  const start = sq.startActie.bind(sq);
+  sq.startActie = (...a) => { kies(); sq.held = doel; return start(...a); };
+  const werk = sq.bijwerken.bind(sq);
+  sq.bijwerken = (dt) => {
+    if (!scene.speler2) { sq.held = h1; werk(dt); return; }
+    if (!staat(doel)) kies();
+    sq.held = doel;
+    try {
+      werk(dt);
+      const ander = doel === h1 ? h2 : h1;
+      if (sq.gestart && sq.vecht && !sq.over && !scene.inGesprek && staat(ander)) {
+        sq.held = ander;
+        sq.werkDingenBij(0);
+        if (sq.fase === 4) werkLeegteBij(sq, 0);
+        if (sq.actie === 'grijs') werkGrondBij(sq, 0);
+        const v = sq.vlak;
+        if (v && Phaser.Geom.Intersects.RectangleToRectangle(v, ander.raakVak)) {
+          if (ander.pogo && ander.body.velocity.y > -20 && ander.body.bottom < v.top + 16) { sq.raak(); ander.stuiter(); }
+          else if (ander.raak(sq.beeld.x)) scene.hud.werkBij();
+        }
+      }
+    } finally { sq.held = h1; }
+  };
 }

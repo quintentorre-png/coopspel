@@ -25,7 +25,7 @@ export const eindgevechtSysteem = (scene, level) => {
 function naarKies(scene) {
   if (scene.koOpruimen) scene.koOpruimen();
   scene.scene.stop('hud');
-  scene.scene.start('kies', KIES);
+  scene.scene.start('spelers', { naar: KIES.naar });   // terug naar het eerste menu: 1 of 2 spelers (Q 18-12)
 }
 
 // Een knop onderin. Pas na een paar tellen te gebruiken, zodat je hem niet per ongeluk wegdrukt.

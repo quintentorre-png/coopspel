@@ -27,8 +27,8 @@ export class KiesScene extends Phaser.Scene {
 
   // naar: meteen dit level na het kiezen (het losse eindgevecht, ?statusquo).
   init(data) { this.los = !!(data && data.los); this.naar = data && data.naar;
-    // Twee spelers (Q 18-12): allebei een eigen figuur kiezen, speler 1 geel en speler 2 roze. Niet in het losse eindgevecht.
-    this.twee = aantalSpelers() === 2 && !this.naar && !kamer.aan; }
+    // Twee spelers (Q 18-12): allebei een eigen figuur kiezen, speler 1 geel en speler 2 roze. Alleen in het losse eindgevecht.
+    this.twee = aantalSpelers() === 2 && this.naar === 'eindgevecht' && !kamer.aan; }
 
   create() {
     this.cameras.main.fadeIn(250, 0, 0, 0);
@@ -53,7 +53,7 @@ export class KiesScene extends Phaser.Scene {
     if (this.twee) {
       this.keuze2 = VOLGORDE.indexOf(figuur2(VOLGORDE[this.keuze]));
       this.p2rand = this.add.graphics().setDepth(6);
-      this.labels = [1, 2].map((nr) => this.add.text(0, VAK.onder + 9, `SPELER ${nr}`, {
+      this.labels = [1, 2].map((nr) => this.add.text(0, VAK.onder - 8, `SPELER ${nr}`, {
         fontFamily: 'monospace', fontSize: '7px', fontStyle: 'bold', color: KLEUR[nr], stroke: '#1a1423', strokeThickness: 3,
         padding: { x: 3, y: 1 },
       }).setOrigin(0.5).setDepth(8));
@@ -76,11 +76,11 @@ export class KiesScene extends Phaser.Scene {
 
   // Terug naar het allereerste menu (1 of 2 spelers) op het titelscherm.
   terug() {
-    if (this.weg || this.naar) return;
+    if (this.weg || this.naar !== 'eindgevecht') return;   // alleen in het losse eindgevecht is er dat menu
     this.weg = true;
     geluid.effect('springen', { toon: 0.8, volume: 0.25 });
     this.cameras.main.fadeOut(220, 0, 0, 0);
-    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('titel'));
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('spelers', { naar: this.naar }));
   }
 
   // Speler 2 met zijn controller: links/rechts, kruisje of vierkant = kiezen, rondje = terug.
@@ -188,7 +188,7 @@ export class KiesScene extends Phaser.Scene {
     [[1, this.keuze, this.vast1], [2, this.keuze2, this.vast2]].forEach(([nr, k, vast], j) => {
       const l = this.labels[nr - 1];
       const zelfde = this.keuze === this.keuze2;
-      l.setPosition(this.vakken[k].rand.x + (zelfde ? (j ? 26 : -26) : 0), VAK.onder + 9);
+      l.setPosition(this.vakken[k].rand.x + (zelfde ? (j ? 26 : -26) : 0), VAK.onder - 8);
       l.setColor(vast ? '#1a1423' : KLEUR[nr]).setBackgroundColor(vast ? KLEUR[nr] : 'rgba(0,0,0,0)')
         .setStroke('#1a1423', vast ? 0 : 3);
     });
@@ -239,7 +239,10 @@ KiesScene.prototype.allebeiGekozen = function allebeiGekozen() {
   this.cameras.main.flash(160, 255, 244, 176);
   this.time.delayedCall(550, () => {
     this.cameras.main.fadeOut(300, 0, 0, 0);
-    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(this.los ? 'level' : 'kaart', this.los ? { level: 'nieuwwest' } : undefined));
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      if (this.naar) this.scene.start('level', { level: this.naar });
+      else this.scene.start(this.los ? 'level' : 'kaart', this.los ? { level: 'nieuwwest' } : undefined);
+    });
   });
 };
 

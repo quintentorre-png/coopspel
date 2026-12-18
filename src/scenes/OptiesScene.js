@@ -38,6 +38,12 @@ export class OptiesScene extends Phaser.Scene {
       ['Naar het titelscherm', () => this.naar('titel')],
     ];
     // Volledig scherm (Q 1-12): alleen waar het kan (niet op iPhone, en niet als het spel al als app draait).
+    // Het losse eindgevecht (?statusquo, escape room, Q 18-12): je kunt niet weg. Geen kaart, geen titelscherm,
+    // niet opnieuw beginnen; na winst of verlies is OPNIEUW de enige knop (Eindgevecht.js).
+    if (this.van === 'level' && new URLSearchParams(location.search).has('statusquo')) {
+      for (let i = opties.length - 1; i >= 0; i--) if (/kaart|titelscherm|opnieuw/i.test(String(opties[i][0]))) opties.splice(i, 1);
+      this.losGevecht = true;
+    }
     if (kanVolScherm()) opties.splice(3, 0, [() => `Volledig scherm: ${isVolScherm() ? 'AAN' : 'UIT'}`, () => { wisselVolScherm(); this.time.delayedCall(300, () => this.vul()); }]);
     this.opties = opties;
 
@@ -47,7 +53,7 @@ export class OptiesScene extends Phaser.Scene {
     this.add.rectangle(x, y, b, h, 0x2e2639).setOrigin(0).setStrokeStyle(2, 0xf2b33d);
     this.add.rectangle(x + 4, y + 4, b - 8, 18, 0xf2b33d).setOrigin(0);
     this.add.text(BREEDTE / 2, y + 13, 'PAUZE', { ...TEKST, fontSize: '11px', fontStyle: 'bold', color: '#1a1423' }).setOrigin(0.5);
-    this.maakSlot(x + b - 14, y + 13);
+    if (!this.losGevecht) this.maakSlot(x + b - 14, y + 13);   // niet in het losse eindgevecht
 
     this.regels = opties.map((o, i) => {
       const ry = y + 30 + i * 20;
